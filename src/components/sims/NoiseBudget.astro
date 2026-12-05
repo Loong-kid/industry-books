@@ -1,0 +1,64 @@
+---
+// 오류 예산: 게이트 G개, 게이트당 오류 p → 성공 확률 ≈ (1-p)^G
+// 확률적 오류 상쇄(PEC)의 샘플 수 배수 ≈ γ², γ ≈ (1+2p)^G (탈분극 잡음 근사)
+---
+<div class="sim" id="nb-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>오류 예산: 회로가 커지면 무엇이 무너지나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>2큐비트 게이트 오류율 p<output id="nb-p-out"></output>
+        <input id="nb-p" type="range" min="-5" max="-1" step="0.05" value="-3" />
+      </label>
+      <label>회로 안의 2큐비트 게이트 수 G<output id="nb-g-out"></output>
+        <input id="nb-g" type="range" min="1" max="10" step="0.05" value="3" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>오류 없이 끝날 확률</span><strong id="nb-ok"></strong></div>
+      <div><span>평균 오류 개수 (p × G)</span><strong id="nb-mean"></strong></div>
+      <div><span>성공 확률 50%를 지키는 최대 게이트 수</span><strong id="nb-max"></strong></div>
+      <div><span>오류 완화(PEC)에 드는 샘플 배수</span><strong id="nb-pec"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>p = 0.1%(지금 좋은 기계 수준)에서 G를 1,000으로 두자. 오류 없이 끝날 확률이 약 37%다. 게이트 1,000개가 이 시기 기계의 실질적 한계인 이유다.</li>
+      <li>G를 10억(10⁹)으로 올려 보자. 쇼어 알고리즘에 필요한 규모다. p를 아무리 낮춰도 물리 큐비트만으로는 닿을 수 없다. 오류 정정이 필요한 이유다(6장).</li>
+      <li>G = 1,000에서 오류 완화 샘플 배수를 보자. 평균 오류 개수(p × G)가 1을 넘기 시작하면 배수가 지수적으로 폭발한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 게이트 오류가 서로 독립이고 오류 하나만 나도 결과가 틀린다고 본다. 1큐비트 게이트·측정 오류와 결어긋남은 빠져 있다. 오류 완화 배수는 탈분극 잡음에서 γ ≈ (1+2p)^G, 샘플 수 배수 γ²로 잡은 대략값이다.</p>
+</div>
+<script>
+  const root = document.getElementById('nb-sim');
+  if (root) {
+    const pEl = document.getElementById('nb-p') as HTMLInputElement;
+    const gEl = document.getElementById('nb-g') as HTMLInputElement;
+    const set = (id: string, v: string) => { document.getElementById(id)!.textContent = v; };
+    const sup = (n: number) => String(n).split('').map((c) => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]).join('');
+    const sci = (x: number) => {
+      if (!isFinite(x) || x > 1e300) return '10³⁰⁰ 이상';
+      if (x < 1e4 && x >= 0.01) return x >= 100 ? Math.round(x).toLocaleString('ko-KR') : x.toFixed(2);
+      const e = Math.floor(Math.log10(x));
+      return `${(x / 10 ** e).toFixed(1)}×10${sup(e)}`;
+    };
+    function update() {
+      const p = 10 ** Number(pEl.value);
+      const G = Math.round(10 ** Number(gEl.value));
+      const ok = Math.exp(G * Math.log1p(-p));
+      const maxG = Math.log(2) / -Math.log1p(-p);
+      const logGamma = G * Math.log1p(2 * p);
+      const pec = Math.exp(2 * logGamma);
+      set('nb-p-out', `${(p * 100).toPrecision(2)}%`);
+      set('nb-g-out', sci(G));
+      set('nb-ok', ok < 1e-4 ? `${sci(ok * 100)}%` : `${(ok * 100).toFixed(1)}%`);
+      set('nb-mean', sci(p * G));
+      set('nb-max', sci(maxG));
+      set('nb-pec', 2 * logGamma > 690 ? '10³⁰⁰ 이상' : `${sci(pec)}배`);
+    }
+    pEl.addEventListener('input', update);
+    gEl.addEventListener('input', update);
+    update();
+  }
+</script>
