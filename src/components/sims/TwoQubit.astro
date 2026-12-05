@@ -1,0 +1,108 @@
+---
+// 2큐비트 상태 벡터 계산기. 게이트: H, X, Z (각 큐비트), CNOT(q0→q1). 진폭은 실수로 충분하다.
+// 기저 순서 |q0 q1⟩: 00, 01, 10, 11
+---
+<div class="sim" id="tq-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>2큐비트 회로를 조립해 보기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="tq-buttons">
+      <div><span class="tq-lbl">q0</span>
+        <button type="button" data-g="H0">H</button><button type="button" data-g="X0">X</button><button type="button" data-g="Z0">Z</button>
+      </div>
+      <div><span class="tq-lbl">q1</span>
+        <button type="button" data-g="H1">H</button><button type="button" data-g="X1">X</button><button type="button" data-g="Z1">Z</button>
+      </div>
+      <div><span class="tq-lbl">둘</span>
+        <button type="button" data-g="CX">CNOT (q0 → q1)</button>
+      </div>
+      <div class="tq-util">
+        <button type="button" id="tq-undo">되돌리기 (마지막 게이트를 한 번 더 걸기)</button>
+        <button type="button" id="tq-reset">처음으로 (|00⟩)</button>
+      </div>
+    </div>
+    <p class="tq-seq">회로: <span id="tq-seq">(비어 있음)</span></p>
+    <div class="tq-bars" id="tq-bars"></div>
+    <p class="tq-ent" id="tq-ent"></p>
+    <ol class="sim-try">
+      <li>q0에 H, 그다음 CNOT. 결과가 00 아니면 11뿐이다. 01과 10은 절대 나오지 않는다. 이것이 벨 상태(얽힘)다.</li>
+      <li>처음으로 돌아가 q0에 H를 두 번 걸어 보자. 첫 H 뒤에는 반반이던 확률이 두 번째 H 뒤에 |00⟩으로 돌아온다. 1로 가는 두 경로의 진폭이 상쇄됐다(간섭).</li>
+      <li>아무 회로나 만든 뒤 "마지막 게이트 한 번 더 걸기"를 반복해 보자. H, X, Z, CNOT은 두 번 걸면 원래대로 돌아온다. 양자 게이트는 정보를 버리지 않는다(가역성).</li>
+      <li>q0에 H, q0에 Z, q0에 H. 확률 계산상으로는 Z가 아무것도 안 바꾼 것처럼 보였는데 결과가 달라진다. 위상이 간섭에서 드러난 것이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">막대 길이는 진폭 크기, 색은 부호(파랑 +, 빨강 −)를 나타낸다. 오른쪽 숫자는 측정 확률(진폭의 제곱). 노이즈 없는 이상적 계산이다.</p>
+</div>
+<style is:global>
+  .tq-buttons { display: grid; gap: .5rem; }
+  .tq-buttons div { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .tq-lbl { display: inline-block; width: 2rem; font-size: .85rem; color: var(--ink-3); }
+  .tq-buttons button { font: inherit; font-size: .88rem; padding: .3rem .75rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  .tq-buttons button:hover { border-color: var(--accent); }
+  .tq-util { margin-top: .25rem; }
+  .tq-seq { font-size: .9rem; color: var(--ink-2); margin: 0; font-family: var(--mono); }
+  .tq-bars { display: grid; gap: .45rem; }
+  .tq-row { display: grid; grid-template-columns: 3rem 1fr 4rem 3.5rem; gap: .6rem; align-items: center; font-variant-numeric: tabular-nums; font-size: .9rem; }
+  .tq-row .k { font-family: var(--mono); color: var(--ink-2); }
+  .tq-track { position: relative; height: 14px; background: var(--bg); border-radius: 4px; }
+  .tq-fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 4px; transition: width .2s; }
+  .tq-row .amp { text-align: right; color: var(--ink-2); }
+  .tq-row .pr { text-align: right; font-weight: 700; }
+  .tq-ent { font-size: .9rem; margin: 0; color: var(--ink-2); }
+</style>
+<script>
+  const root = document.getElementById('tq-sim');
+  if (root) {
+    const S = Math.SQRT1_2;
+    let st = [1, 0, 0, 0];
+    let seq: string[] = [];
+    const names: Record<string, string> = { H0: 'H(q0)', X0: 'X(q0)', Z0: 'Z(q0)', H1: 'H(q1)', X1: 'X(q1)', Z1: 'Z(q1)', CX: 'CNOT' };
+    function apply(g: string) {
+      const s = st.slice();
+      const q = g.endsWith('0') ? 0 : 1;
+      const bit = (i: number) => (q === 0 ? (i >> 1) & 1 : i & 1);
+      const flip = (i: number) => (q === 0 ? i ^ 2 : i ^ 1);
+      if (g === 'CX') { st = [s[0], s[1], s[3], s[2]]; return; }
+      const n = [0, 0, 0, 0];
+      for (let i = 0; i < 4; i++) {
+        if (g[0] === 'X') n[flip(i)] += s[i];
+        else if (g[0] === 'Z') n[i] += bit(i) ? -s[i] : s[i];
+        else if (g[0] === 'H') {
+          const j = flip(i);
+          if (bit(i) === 0) { n[i] += S * s[i]; n[j] += S * s[i]; }
+          else { n[j] += S * s[i]; n[i] -= S * s[i]; }
+        }
+      }
+      st = n.map((v) => (Math.abs(v) < 1e-12 ? 0 : v));
+    }
+    function render() {
+      const bars = document.getElementById('tq-bars')!;
+      bars.innerHTML = '';
+      ['00', '01', '10', '11'].forEach((k, i) => {
+        const a = st[i];
+        const row = document.createElement('div');
+        row.className = 'tq-row';
+        const color = a < 0 ? 'var(--qday)' : 'var(--accent)';
+        row.innerHTML = `<span class="k">|${k}⟩</span><span class="tq-track"><span class="tq-fill" style="width:${Math.abs(a) * 100}%;background:${color}"></span></span><span class="amp">${a === 0 ? '0' : (a > 0 ? '+' : '−') + Math.abs(a).toFixed(3)}</span><span class="pr">${(a * a * 100).toFixed(0)}%</span>`;
+        bars.appendChild(row);
+      });
+      document.getElementById('tq-seq')!.textContent = seq.length ? seq.map((g) => names[g]).join(' → ') : '(비어 있음)';
+      // 곱 상태 판정: a00*a11 == a01*a10
+      const ent = Math.abs(st[0] * st[3] - st[1] * st[2]) > 1e-9;
+      document.getElementById('tq-ent')!.textContent = ent
+        ? '지금 두 큐비트는 얽혀 있다. q0과 q1의 상태를 따로 적을 수 없다.'
+        : '지금 두 큐비트는 얽혀 있지 않다. 각각의 상태를 따로 적을 수 있다.';
+    }
+    root.querySelectorAll<HTMLButtonElement>('button[data-g]').forEach((b) =>
+      b.addEventListener('click', () => { apply(b.dataset.g!); seq.push(b.dataset.g!); render(); }));
+    document.getElementById('tq-undo')!.addEventListener('click', () => {
+      const g = seq[seq.length - 1];
+      if (!g) return;
+      apply(g); seq.pop(); render();
+    });
+    document.getElementById('tq-reset')!.addEventListener('click', () => { st = [1, 0, 0, 0]; seq = []; render(); });
+    render();
+  }
+</script>

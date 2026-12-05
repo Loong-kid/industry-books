@@ -10,6 +10,8 @@ import Quiz from '../../components/Quiz.astro';
 import Timeline from '../../components/Timeline.astro';
 import QecOverhead from '../../components/sims/QecOverhead.astro';
 import BlochSphere from '../../components/sims/BlochSphere.astro';
+import TwoQubit from '../../components/sims/TwoQubit.astro';
+import Circuit from '../../components/Circuit.astro';
 
 export async function getStaticPaths() {
   const all = await getCollection('chapters');
@@ -35,7 +37,7 @@ const next = chapters[idx + 1];
 const href = (c: (typeof chapters)[number]) => `${base}${bookId}/${chapterSlug(c.id)}/`;
 const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
 const isAppendix = d.order >= 100;
-const components = { Box, Claim, Term, Quiz, Timeline, QecOverhead, BlochSphere };
+const components = { Box, Claim, Term, Quiz, Timeline, QecOverhead, BlochSphere, TwoQubit, Circuit };
 ---
 <Base
   title={`${d.title} — ${book.title}`}

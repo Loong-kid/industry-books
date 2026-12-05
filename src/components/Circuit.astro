@@ -1,0 +1,66 @@
+---
+// 양자 회로도. 예:
+// <Circuit labels={['q0','q1']} gates={[{t:'H',q:0,col:0},{t:'CNOT',c:0,q:1,col:1},{t:'M',q:0,col:2},{t:'M',q:1,col:2}]} caption="그림 3-1. 벨 상태" />
+// t: 'H' | 'X' | 'Z' | 'T' | 'S' | 'U' | 'M'(측정) | 'CNOT' | 'CZ' | 'TOF'(c, c2, q) | 텍스트 라벨(box)
+interface Gate { t: string; q: number; col: number; c?: number; c2?: number; label?: string }
+interface Props { labels: string[]; gates: Gate[]; caption?: string; init?: string[] }
+const { labels, gates, caption, init } = Astro.props;
+const cols = Math.max(...gates.map((g) => g.col)) + 1;
+const W = 64, H = 52, L = 70, R = 30, T = 26;
+const width = L + cols * W + R;
+const height = T + labels.length * H;
+const x = (col: number) => L + col * W + W / 2;
+const y = (q: number) => T + q * H + H / 2 - 10;
+---
+<figure class="circuit">
+  <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={caption ?? '양자 회로'} style={`max-width:${width}px`}>
+    {labels.map((lb, i) => (
+      <>
+        <text x={L - 12} y={y(i) + 5} text-anchor="end" font-size="14" fill="var(--ink-2)">{init ? `${lb} ${init[i]}` : lb}</text>
+        <line x1={L - 6} y1={y(i)} x2={width - R + 10} y2={y(i)} stroke="var(--ink-3)" stroke-width="1.5" />
+      </>
+    ))}
+    {gates.map((g) => {
+      if (g.t === 'CNOT' || g.t === 'CZ' || g.t === 'TOF') {
+        const ctrls = [g.c!, ...(g.c2 !== undefined ? [g.c2] : [])];
+        const ys = [...ctrls, g.q].map(y);
+        return (
+          <>
+            <line x1={x(g.col)} y1={Math.min(...ys)} x2={x(g.col)} y2={Math.max(...ys)} stroke="var(--ink)" stroke-width="1.8" />
+            {ctrls.map((c) => <circle cx={x(g.col)} cy={y(c)} r="5" fill="var(--ink)" />)}
+            {g.t === 'CZ'
+              ? <circle cx={x(g.col)} cy={y(g.q)} r="5" fill="var(--ink)" />
+              : <>
+                  <circle cx={x(g.col)} cy={y(g.q)} r="11" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8" />
+                  <line x1={x(g.col) - 11} y1={y(g.q)} x2={x(g.col) + 11} y2={y(g.q)} stroke="var(--ink)" stroke-width="1.8" />
+                  <line x1={x(g.col)} y1={y(g.q) - 11} x2={x(g.col)} y2={y(g.q) + 11} stroke="var(--ink)" stroke-width="1.8" />
+                </>}
+          </>
+        );
+      }
+      if (g.t === 'M') {
+        return (
+          <>
+            <rect x={x(g.col) - 17} y={y(g.q) - 15} width="34" height="30" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5" />
+            <path d={`M ${x(g.col) - 10} ${y(g.q) + 7} A 11 11 0 0 1 ${x(g.col) + 10} ${y(g.q) + 7}`} fill="none" stroke="var(--ink)" stroke-width="1.4" />
+            <line x1={x(g.col)} y1={y(g.q) + 7} x2={x(g.col) + 8} y2={y(g.q) - 8} stroke="var(--ink)" stroke-width="1.4" />
+          </>
+        );
+      }
+      const text = g.label ?? g.t;
+      const w = Math.max(34, text.length * 9 + 14);
+      return (
+        <>
+          <rect x={x(g.col) - w / 2} y={y(g.q) - 15} width={w} height="30" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+          <text x={x(g.col)} y={y(g.q) + 5} text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">{text}</text>
+        </>
+      );
+    })}
+  </svg>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+<style>
+  .circuit { margin: 1.75rem 0; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; }
+  .circuit svg { display: block; width: 100%; margin: 0 auto; }
+  .circuit figcaption { font-size: .85rem; color: var(--ink-3); margin-top: .5rem; text-align: center; }
+</style>
