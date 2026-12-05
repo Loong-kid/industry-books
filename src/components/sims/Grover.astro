@@ -1,0 +1,85 @@
+---
+// 그로버 탐색: N개 중 정답 1개. k번 반복 후 성공 확률 = sin²((2k+1)θ), sin θ = 1/√N
+---
+<div class="sim" id="gr-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>그로버 탐색: 몇 번 돌려야 정답이 나오나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>후보 수 N (2의 거듭제곱)<output id="gr-n-out"></output>
+        <input id="gr-n" type="range" min="2" max="30" step="1" value="10" />
+      </label>
+      <label>그로버 반복 횟수 k<output id="gr-k-out"></output>
+        <input id="gr-k" type="range" min="0" max="60" step="1" value="12" />
+      </label>
+    </div>
+    <svg id="gr-chart" viewBox="0 0 400 140" class="gr-chart" role="img" aria-label="반복 횟수에 따른 성공 확률">
+      <line x1="30" y1="10" x2="30" y2="120" stroke="var(--line)" />
+      <line x1="30" y1="120" x2="390" y2="120" stroke="var(--line)" />
+      <text x="24" y="14" text-anchor="end" font-size="10" fill="var(--ink-3)">100%</text>
+      <text x="24" y="123" text-anchor="end" font-size="10" fill="var(--ink-3)">0</text>
+      <polyline id="gr-line" fill="none" stroke="var(--accent)" stroke-width="2" />
+      <line id="gr-mark" y1="10" y2="120" stroke="var(--qday)" stroke-dasharray="3 3" />
+      <text id="gr-xmax" x="390" y="134" text-anchor="end" font-size="10" fill="var(--ink-3)"></text>
+      <text x="30" y="134" font-size="10" fill="var(--ink-3)">k = 0</text>
+    </svg>
+    <div class="sim-out">
+      <div><span>지금 k에서 성공 확률</span><strong id="gr-p"></strong></div>
+      <div><span>최적 반복 횟수 (≈ π/4 · √N)</span><strong id="gr-opt"></strong></div>
+      <div><span>고전: 평균 확인 횟수 (N/2)</span><strong id="gr-cl"></strong></div>
+      <div><span>속도 향상 배수</span><strong id="gr-ratio"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>N = 2¹⁰(약 1,000)에서 k를 0부터 올려 보자. 확률이 올라가다 최적점(25번 근처)을 지나면 다시 떨어진다. 그로버는 "많이 돌릴수록 좋은" 알고리즘이 아니다.</li>
+      <li>N을 2²⁰, 2³⁰으로 키워 보자. 고전은 N에 비례해 늘지만 그로버는 √N에 비례해 는다. 배수는 √N 정도에 그친다.</li>
+      <li>N = 2³⁰(약 10억)이면 그로버 반복이 약 2.6만 번이다. 반복 한 번이 오류 정정 기계에서 수 밀리초 걸린다면, 같은 시간에 고전 칩은 몇 번 확인할 수 있을까?</li>
+    </ol>
+  </div>
+  <p class="sim-assume">정답이 정확히 하나인 비구조 탐색, 노이즈 없는 이상적 계산. 고전 쪽은 무작위 순서로 하나씩 확인할 때의 평균 횟수다. 실제 비교에는 반복 한 번의 시간 차이(오류 정정 오버헤드)가 들어가야 한다.</p>
+</div>
+<style>
+  .gr-chart { width: 100%; max-width: 32rem; }
+</style>
+<script>
+  const root = document.getElementById('gr-sim');
+  if (root) {
+    const nEl = document.getElementById('gr-n') as HTMLInputElement;
+    const kEl = document.getElementById('gr-k') as HTMLInputElement;
+    const set = (id: string, v: string) => { document.getElementById(id)!.textContent = v; };
+    const fmt = (x: number) => (x >= 1e6 ? x.toExponential(2).replace('e+', '×10^') : Math.round(x).toLocaleString('ko-KR'));
+    function update() {
+      const bits = Number(nEl.value);
+      const N = 2 ** bits;
+      const th = Math.asin(1 / Math.sqrt(N));
+      const opt = Math.max(0, Math.round(Math.PI / (4 * th) - 0.5));
+      const kmax = Math.max(4, Math.ceil(opt * 2.2));
+      kEl.max = String(kmax);
+      if (Number(kEl.value) > kmax) kEl.value = String(kmax);
+      const k = Number(kEl.value);
+      const p = Math.sin((2 * k + 1) * th) ** 2;
+      set('gr-n-out', `2^${bits} = ${fmt(N)}`);
+      set('gr-k-out', String(k));
+      set('gr-p', `${(p * 100).toFixed(1)}%`);
+      set('gr-opt', fmt(opt));
+      set('gr-cl', fmt(N / 2));
+      set('gr-ratio', `약 ${fmt(N / 2 / Math.max(opt, 1))}배`);
+      const pts: string[] = [];
+      const steps = 200;
+      for (let i = 0; i <= steps; i++) {
+        const kk = (kmax * i) / steps;
+        const pp = Math.sin((2 * kk + 1) * th) ** 2;
+        pts.push(`${30 + (360 * i) / steps},${120 - pp * 110}`);
+      }
+      document.getElementById('gr-line')!.setAttribute('points', pts.join(' '));
+      const mx = 30 + (360 * k) / kmax;
+      const mark = document.getElementById('gr-mark')!;
+      mark.setAttribute('x1', String(mx)); mark.setAttribute('x2', String(mx));
+      set('gr-xmax', `k = ${kmax}`);
+    }
+    nEl.addEventListener('input', update);
+    kEl.addEventListener('input', update);
+    update();
+  }
+</script>
