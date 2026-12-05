@@ -1,0 +1,117 @@
+---
+// 블로흐 구 — 단일 큐비트 상태 cos(θ/2)|0> + e^{iφ} sin(θ/2)|1>
+---
+<div class="sim" id="bloch-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>블로흐 구: 큐비트 하나의 상태와 측정 확률</h4>
+  </div>
+  <div class="sim-body">
+    <div class="bloch-grid">
+      <svg viewBox="-130 -130 260 260" class="bloch-svg" role="img" aria-label="블로흐 구">
+        <circle r="100" fill="none" stroke="var(--line)" stroke-width="1.5" />
+        <ellipse rx="100" ry="30" fill="none" stroke="var(--line)" stroke-dasharray="4 4" />
+        <line x1="0" y1="-112" x2="0" y2="112" stroke="var(--ink-3)" stroke-width="1" />
+        <line x1="-112" y1="0" x2="112" y2="0" stroke="var(--ink-3)" stroke-width="1" />
+        <line x1="-60" y1="22" x2="60" y2="-22" stroke="var(--ink-3)" stroke-width="1" />
+        <text x="0" y="-117" text-anchor="middle" font-size="12" fill="var(--ink-2)">|0⟩</text>
+        <text x="0" y="127" text-anchor="middle" font-size="12" fill="var(--ink-2)">|1⟩</text>
+        <text x="118" y="4" font-size="11" fill="var(--ink-3)">+y</text>
+        <text x="-76" y="36" font-size="11" fill="var(--ink-3)">+x</text>
+        <line id="bloch-vec" x1="0" y1="0" x2="0" y2="-100" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" />
+        <circle id="bloch-tip" cx="0" cy="-100" r="5" fill="var(--accent)" />
+        <line id="bloch-shadow" x1="0" y1="0" x2="0" y2="0" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3" opacity=".6" />
+      </svg>
+      <div class="sim-controls">
+        <label>극각 θ (북극에서 내려온 각도)<output id="bloch-t-out"></output>
+          <input id="bloch-t" type="range" min="0" max="180" step="1" value="0" />
+        </label>
+        <label>위상 φ (적도 방향의 회전)<output id="bloch-p-out"></output>
+          <input id="bloch-p" type="range" min="0" max="359" step="1" value="0" />
+        </label>
+        <div class="bloch-presets">
+          <button type="button" data-t="0" data-p="0">|0⟩</button>
+          <button type="button" data-t="180" data-p="0">|1⟩</button>
+          <button type="button" data-t="90" data-p="0">|+⟩</button>
+          <button type="button" data-t="90" data-p="180">|−⟩</button>
+          <button type="button" data-t="90" data-p="90">|+i⟩</button>
+        </div>
+      </div>
+    </div>
+    <div class="sim-out">
+      <div><span>진폭 α (|0⟩)</span><strong id="bloch-a"></strong></div>
+      <div><span>진폭 β (|1⟩)</span><strong id="bloch-b"></strong></div>
+      <div><span>0이 나올 확률</span><strong id="bloch-p0"></strong></div>
+      <div><span>1이 나올 확률</span><strong id="bloch-p1"></strong></div>
+    </div>
+    <div class="bloch-shots">
+      <button type="button" id="bloch-measure">같은 상태를 100번 준비해 측정하기</button>
+      <span id="bloch-result">아직 측정하지 않았다.</span>
+    </div>
+    <ol class="sim-try">
+      <li>|+⟩와 |−⟩를 번갈아 눌러 보자. 측정 확률은 둘 다 50 : 50으로 똑같다. 그런데 두 상태는 구 위에서 정반대 쪽에 있다. 이 차이는 측정이 아니라 간섭에서 드러난다(3장).</li>
+      <li>φ만 돌려 보자. 확률은 전혀 변하지 않는다. 위상은 측정으로 바로 보이지 않는 정보다.</li>
+      <li>θ = 60°로 두고 100번 측정을 여러 번 눌러 보자. 결과가 매번 조금씩 다르다. 확률을 정확히 알려면 같은 상태를 많이 준비해 측정해야 한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">그림은 블로흐 구를 비스듬히 내려다본 투영이다. 위상 φ는 +x 축에서 +y 축 쪽으로 잰다. 진폭은 전역 위상을 빼고 α를 실수로 맞춘 표기다.</p>
+</div>
+<style>
+  .bloch-grid { display: grid; grid-template-columns: minmax(0, 15rem) 1fr; gap: 1.25rem; align-items: center; }
+  .bloch-svg { width: 100%; max-width: 15rem; justify-self: center; }
+  .bloch-presets { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .bloch-presets button, .bloch-shots button {
+    font: inherit; font-size: .85rem; padding: .3rem .7rem; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer;
+  }
+  .bloch-presets button:hover, .bloch-shots button:hover { border-color: var(--accent); }
+  .bloch-shots { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; font-size: .9rem; color: var(--ink-2); }
+  @media (max-width: 560px) { .bloch-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+  const root = document.getElementById('bloch-sim');
+  if (root) {
+    const t = document.getElementById('bloch-t') as HTMLInputElement;
+    const p = document.getElementById('bloch-p') as HTMLInputElement;
+    const set = (id: string, v: string) => { document.getElementById(id)!.textContent = v; };
+    const fmt = (x: number) => (Math.abs(x) < 0.0005 ? '0' : x.toFixed(3));
+    function cplx(re: number, im: number) {
+      if (Math.abs(im) < 0.0005) return fmt(re);
+      if (Math.abs(re) < 0.0005) return `${fmt(im)}i`;
+      return `${fmt(re)} ${im < 0 ? '−' : '+'} ${fmt(Math.abs(im))}i`;
+    }
+    function draw() {
+      const th = (Number(t.value) * Math.PI) / 180;
+      const ph = (Number(p.value) * Math.PI) / 180;
+      const x = Math.sin(th) * Math.cos(ph), y = Math.sin(th) * Math.sin(ph), z = Math.cos(th);
+      // 투영: +x 는 왼쪽 아래, +y 는 오른쪽, +z 는 위
+      const sx = y * 100 - x * 60, sy = -z * 100 + x * 22;
+      const vec = document.getElementById('bloch-vec')!;
+      vec.setAttribute('x2', String(sx)); vec.setAttribute('y2', String(sy));
+      const tip = document.getElementById('bloch-tip')!;
+      tip.setAttribute('cx', String(sx)); tip.setAttribute('cy', String(sy));
+      const sh = document.getElementById('bloch-shadow')!;
+      sh.setAttribute('x1', String(sx)); sh.setAttribute('y1', String(sy));
+      sh.setAttribute('x2', String(y * 100 - x * 60)); sh.setAttribute('y2', String(x * 22));
+      const a = Math.cos(th / 2), b = Math.sin(th / 2);
+      set('bloch-t-out', `${t.value}°`);
+      set('bloch-p-out', `${p.value}°`);
+      set('bloch-a', fmt(a));
+      set('bloch-b', cplx(b * Math.cos(ph), b * Math.sin(ph)));
+      set('bloch-p0', `${(a * a * 100).toFixed(1)}%`);
+      set('bloch-p1', `${(b * b * 100).toFixed(1)}%`);
+    }
+    [t, p].forEach((el) => el.addEventListener('input', draw));
+    root.querySelectorAll<HTMLButtonElement>('.bloch-presets button').forEach((btn) => {
+      btn.addEventListener('click', () => { t.value = btn.dataset.t!; p.value = btn.dataset.p!; draw(); });
+    });
+    document.getElementById('bloch-measure')!.addEventListener('click', () => {
+      const th = (Number(t.value) * Math.PI) / 180;
+      const p0 = Math.cos(th / 2) ** 2;
+      let zeros = 0;
+      for (let i = 0; i < 100; i++) if (Math.random() < p0) zeros++;
+      set('bloch-result', `0이 ${zeros}번, 1이 ${100 - zeros}번 나왔다.`);
+    });
+    draw();
+  }
+</script>
