@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { getBook } from '../../data/books';
+import { chapterLabel, chapterSlug, statusText, fmtDate } from '../../lib/chapters';
+import Box from '../../components/Box.astro';
+import Claim from '../../components/Claim.astro';
+import Term from '../../components/Term.astro';
+import Quiz from '../../components/Quiz.astro';
+import Timeline from '../../components/Timeline.astro';
+import QecOverhead from '../../components/sims/QecOverhead.astro';
+
+export async function getStaticPaths() {
+  const all = await getCollection('chapters');
+  return all.map((entry) => ({
+    params: { book: entry.id.split('/')[0], slug: chapterSlug(entry.id) },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const bookId = Astro.params.book!;
+const book = getBook(bookId);
+const base = import.meta.env.BASE_URL;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+
+const chapters = (await getCollection('chapters'))
+  .filter((c) => c.id.startsWith(bookId + '/'))
+  .sort((a, b) => a.data.order - b.data.order);
+const idx = chapters.findIndex((c) => c.id === entry.id);
+const prev = chapters[idx - 1];
+const next = chapters[idx + 1];
+const href = (c: (typeof chapters)[number]) => `${base}${bookId}/${chapterSlug(c.id)}/`;
+const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
+const isAppendix = d.order >= 100;
+const components = { Box, Claim, Term, Quiz, Timeline, QecOverhead };
+---
+<Base
+  title={`${d.title} — ${book.title}`}
+  description={d.question}
+  withMenu
+  crumbs={[{ href: `${base}${bookId}/`, text: book.title }]}
+>
+  <div class="chapter-wrap">
+    <nav class="sidebar" aria-label="책 차례">
+      <a class="book-link" href={`${base}${bookId}/`}>{book.title}</a>
+      {book.parts.map((p) => {
+        const list = chapters.filter((c) => c.data.part === p.id);
+        if (!list.length) return null;
+        return (
+          <>
+            <p class="pt">{p.label} · {p.title}</p>
+            <ul>
+              {list.map((c) => (
+                <li>
+                  <a href={href(c)} aria-current={c.id === entry.id ? 'page' : undefined} class={c.data.status === 'outline' ? 'outline' : undefined}>
+                    <span class="n">{chapterLabel(c.data)}</span>{c.data.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        );
+      })}
+    </nav>
+
+    <article class="chapter">
+      <header class="ch-head">
+        <div class="ch-no">{isAppendix ? `부록 ${chapterLabel(d)}` : `CHAPTER ${chapterLabel(d)}`}</div>
+        <h1>{d.title}</h1>
+        <p class="question">{d.question}</p>
+      </header>
+      <div class="ch-meta">
+        <span class={`status ${d.status}`}>{statusText[d.status]}</span>
+        <span>마지막 수정 {fmtDate(d.updated)}</span>
+        {d.asOf && <span>숫자 기준일 {fmtDate(d.asOf)}</span>}
+      </div>
+      {d.status === 'outline' && (
+        <p class="outline-banner">아직 골격 단계인 장이다. 절 제목과 다룰 질문, 조사할 자료만 정해 두었다.</p>
+      )}
+      {d.goals.length > 0 && (
+        <div class="goals">
+          <p>이 장에서 배우는 것</p>
+          <ul>{d.goals.map((g) => <li>{g}</li>)}</ul>
+        </div>
+      )}
+      <div class="prose">
+        <Content components={components} />
+      </div>
+      <nav class="pager">
+        {prev && <a class="prev" href={href(prev)}><span class="dir">이전</span>{chapterLabel(prev.data)} {prev.data.title}</a>}
+        {next && <a class="next" href={href(next)}><span class="dir">다음</span>{chapterLabel(next.data)} {next.data.title}</a>}
+      </nav>
+    </article>
+
+    <aside class="onpage">
+      {toc.length > 0 && (
+        <>
+          <p>이 장의 절</p>
+          <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </>
+      )}
+    </aside>
+  </div>
+</Base>

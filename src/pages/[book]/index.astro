@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { books, getBook, levelText } from '../../data/books';
+import { chapterLabel, statusText, chapterSlug } from '../../lib/chapters';
+
+export function getStaticPaths() {
+  return books.map((b) => ({ params: { book: b.id } }));
+}
+const { book: bookId } = Astro.params;
+const book = getBook(bookId!);
+const base = import.meta.env.BASE_URL;
+const chapters = (await getCollection('chapters'))
+  .filter((c) => c.id.startsWith(bookId + '/'))
+  .sort((a, b) => a.data.order - b.data.order);
+const first = chapters[0];
+const href = (c: (typeof chapters)[number]) => `${base}${bookId}/${chapterSlug(c.id)}/`;
+const bySlug = (s: string) => `${base}${bookId}/${s}/`;
+
+// 산업 지도: 위에서 아래로 쌓이는 스택. 각 층에서 관련 장으로 연결.
+const stack = [
+  { layer: '응용', who: '화학·소재 시뮬레이션, 최적화, 금융, 암호 해독과 그 대비', to: 'applications' },
+  { layer: '소프트웨어 · 클라우드', who: 'Qiskit, Cirq, CUDA-Q, AWS Braket, Azure Quantum', to: 'software' },
+  { layer: '오류 정정 · 제어', who: '디코더, 마이크로파·레이저 제어 장비, 극저온 CMOS', to: 'control' },
+  { layer: '큐비트 하드웨어', who: '초전도 · 이온트랩 · 중성원자 · 광자 · 스핀 · 위상', to: 'comparison' },
+  { layer: '극저온 · 부품 · 소재', who: '희석냉동기, 헬륨-3, 레이저, 광학, 진공, 동위원소 실리콘', to: 'cryogenics' },
+];
+---
+<Base title={`${book.title} — 리서치 서가`} description={book.lede} crumbs={[{ href: `${base}${bookId}/`, text: book.title }]}>
+  <main class="cover">
+    <p class="eyebrow">리서치 서가 · {book.started} 시작</p>
+    <h1>{book.title}</h1>
+    <p class="subtitle">{book.subtitle}</p>
+    <p class="lede">{book.lede}</p>
+    <div class="actions">
+      {first && <a class="btn" href={href(first)}>1장부터 읽기</a>}
+      <a class="btn ghost" href={bySlug('timeline')}>연표 보기</a>
+      <a class="btn ghost" href={bySlug('open-questions')}>확인할 것들</a>
+    </div>
+
+    <h2 class="section-title">숫자로 보는 지금</h2>
+    <div class="numbers">
+      {book.keyNumbers.map((k) => (
+        <div class="num-card">
+          <div class="v">{k.value}{k.unit && <small>{k.unit}</small>}</div>
+          <div class="l">{k.label}</div>
+          <div class="s"><span class={`badge ${k.level}`}>{levelText[k.level]}</span> {k.source} · {k.asOf}</div>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="section-title">산업 지도</h2>
+    <div class="stack">
+      {stack.map((s) => (
+        <a href={bySlug(s.to)}><span class="layer">{s.layer}</span><span class="who">{s.who}</span></a>
+      ))}
+    </div>
+
+    <h2 class="section-title">이 책을 꿰는 사례: Q-Day 계산서</h2>
+    <p class="lede">
+      "RSA-2048 암호를 깨는 양자컴퓨터는 언제, 얼마에 만들어지나?" 이 질문 하나를 장마다 들고 다닌다.
+      큐비트의 원리에서 필요한 연산 수를, 오류 정정에서 물리 큐비트 수를, 하드웨어에서 칩과 냉동기 수를,
+      공급망에서 비용을, 정책에서 시점을 한 줄씩 채운다. 20장(암호)에서 계산서를 합산하고, 27장에서 투자 판단으로 옮긴다.
+    </p>
+
+    <h2 class="section-title">차례</h2>
+    <div class="parts">
+      {book.parts.map((p) => {
+        const list = chapters.filter((c) => c.data.part === p.id);
+        if (!list.length) return null;
+        return (
+          <section class="part">
+            <h3><span>{p.label}</span>{p.title}</h3>
+            <p class="blurb">{p.blurb}</p>
+            <ul class="toc-list">
+              {list.map((c) => (
+                <li>
+                  <a href={href(c)}>
+                    <span class="no">{chapterLabel(c.data)}</span>
+                    <span>{c.data.title}<span class="q">{c.data.question}</span></span>
+                    <span class={`status ${c.data.status}`}>{statusText[c.data.status]}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
+  </main>
+</Base>

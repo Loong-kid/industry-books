@@ -1,0 +1,16 @@
+---
+// <Timeline items={[{ when: '2019-10', what: '제목', detail: '설명', href: '링크', level: 'peer' }]} />
+import Claim from './Claim.astro';
+interface Item { when: string; what: string; detail?: string; href?: string; level?: 'peer' | 'preprint' | 'press' | 'official' | 'disputed' }
+interface Props { items: Item[] }
+const { items } = Astro.props;
+---
+<ol class="timeline">
+  {items.map((it) => (
+    <li>
+      <span class="when">{it.when}</span> {it.level && <Claim level={it.level} />}
+      <span class="what">{it.href ? <a href={it.href} target="_blank" rel="noopener">{it.what}</a> : it.what}</span>
+      {it.detail && <span class="detail">{it.detail}</span>}
+    </li>
+  ))}
+</ol>

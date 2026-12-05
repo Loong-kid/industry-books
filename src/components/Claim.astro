@@ -1,0 +1,19 @@
+---
+// 주장 수준 표시. 양자컴퓨터는 과장이 많으므로, 숫자나 성과를 적을 때 근거의 등급을 붙인다.
+//  peer     — 동료심사 논문
+//  preprint — arXiv 등 프리프린트(검증 전)
+//  press    — 회사 보도자료·로드맵(검증 전)
+//  official — 정부·표준기구 공식 문서
+//  disputed — 반박·재현 실패가 나온 주장
+interface Props { level: 'peer' | 'preprint' | 'press' | 'official' | 'disputed' }
+const { level } = Astro.props;
+const text = {
+  peer: '동료심사',
+  preprint: '프리프린트',
+  press: '회사 발표',
+  official: '공식 문서',
+  disputed: '논란 중',
+};
+const cls = level === 'disputed' ? 'press' : level;
+---
+<span class={`badge ${cls}`} title="근거 등급">{text[level]}</span>

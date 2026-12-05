@@ -1,0 +1,86 @@
+---
+title: "암호: Q-Day와 양자내성암호"
+part: p4
+order: 20
+question: "암호가 깨지는 날은 언제이고, 그 전에 무엇을 바꿔야 하나?"
+goals:
+  - "RSA · 타원곡선 암호가 쇼어 알고리즘에 깨지는 원리를 안다"
+  - "자원 추정이 2012 → 2019 → 2025년 어떻게 줄었는지 추적한다"
+  - "\"지금 저장, 나중에 해독(HNDL)\" 위협과 이행 일정을 정리한다"
+  - "PQC 표준과 이행 시장, QKD와의 차이를 안다"
+status: outline
+updated: 2026-12-06
+---
+
+## 무엇이 깨지고 무엇이 버티나
+
+다룰 것:
+
+- RSA, 타원곡선(ECDSA, 비트코인 서명 포함)은 깨진다
+- AES · SHA는 키·출력 길이를 늘리면 버틴다
+
+## 자원 추정의 역사
+
+다룰 것:
+
+- Fowler 외(2012) 약 10억 → Gidney-Ekerå(2019) 2천만 → Gidney(2025) 100만 미만
+- 타원곡선 추정(Roetteler 외 2017)
+
+## Q-Day 계산서 합산
+
+다룰 것:
+
+- 1~19장에서 채운 칸을 한 표로 모아 시나리오별 시점 추정
+
+## 지금 저장, 나중에 해독
+
+다룰 것:
+
+- 수명이 긴 비밀(국가 기밀, 의료, 금융)은 이미 위험
+- 모스카 부등식: 보존 기간 + 교체 기간 > 위협 도래 시간이면 늦었다
+
+## 양자내성암호(PQC) 표준
+
+다룰 것:
+
+- NIST FIPS 203(ML-KEM), 204(ML-DSA), 205(SLH-DSA), 2024-08-13 발표
+- NIST IR 8547의 이행 일정, 미국 NSA CNSA 2.0
+
+## PQC 이행 시장
+
+다룰 것:
+
+- 누가 무엇을 파나: 칩(HSM, 보안칩), 소프트웨어, 컨설팅
+- 한국의 PQC 정책
+
+## QKD는 다른 이야기
+
+다룰 것:
+
+- 양자 키 분배의 원리와 한계, PQC와의 관계 — 21장
+
+<Box kind="qday">
+
+이 책의 사례를 여기서 합산한다. 칸마다 출처 장과 근거 등급을 붙이고, 낙관 · 기준 · 비관 세 시나리오로 시점을 낸다.
+
+</Box>
+
+<Box kind="money">
+
+PQC 교체는 양자컴퓨터가 늦게 와도 생기는 확정된 지출이다. 규제 일정이 정해져 있어 "양자 산업" 중 가장 예측 가능한 시장일 수 있다.
+
+</Box>
+
+<Box kind="check">
+
+NIST IR 8547 최종본 여부와 일정(2030년 이후 권고 중단, 2035년 금지로 알려진 초안)을 원문으로 확인.
+
+</Box>
+
+## 조사할 원자료
+
+- NIST FIPS 203 / 204 / 205 (2024)
+- NIST IR 8547, Transition to Post-Quantum Cryptography Standards (초안 2024-11)
+- M. Roetteler 외, "Quantum resource estimates for computing elliptic curve discrete logarithms", ASIACRYPT (2017)
+- Global Risk Institute, Quantum Threat Timeline Report (연간)
+- Gidney-Ekerå (2021), Gidney (2025) — 6장과 공유

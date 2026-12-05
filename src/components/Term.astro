@@ -1,0 +1,6 @@
+---
+// 용어 첫 등장: <Term en="Superposition" tip="짧은 풀이">중첩</Term>
+interface Props { en?: string; tip?: string }
+const { en, tip } = Astro.props;
+---
+<span class="term" title={tip}><slot />{en && <>({en})</>}</span>

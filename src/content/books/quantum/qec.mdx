@@ -1,0 +1,97 @@
+---
+title: "양자 오류 정정: 논리 큐비트의 경제학"
+part: p1
+order: 6
+question: "물리 큐비트 몇 개가 모여야 믿을 수 있는 논리 큐비트 하나가 되나?"
+goals:
+  - "복제 불가 정리가 있는데도 오류 정정이 가능한 이유를 안다"
+  - "서피스 코드, 임계값, 코드 거리의 관계를 계산기로 익힌다"
+  - "qLDPC 같은 새 코드가 오버헤드를 얼마나 줄이는지 비교한다"
+  - "마법 상태 증류와 실시간 디코더가 왜 병목인지 안다"
+status: outline
+updated: 2026-12-06
+---
+
+## 복제 없이 지키기: 신드롬 측정
+
+다룰 것:
+
+- 데이터를 읽지 않고 "어디가 틀렸는지"만 읽는 방법
+- 반복 코드로 시작하기
+
+## 서피스 코드
+
+다룰 것:
+
+- 2차원 격자, 이웃끼리만 연결 — 초전도 칩 구조와 잘 맞는 이유
+- 데이터 큐비트와 측정 큐비트
+
+## 임계값과 코드 거리
+
+다룰 것:
+
+- 물리 오류율이 임계값(약 1%) 아래면 거리 d를 키울수록 논리 오류가 지수적으로 줄어든다
+- 반대로 임계값 위면 키울수록 나빠진다
+
+## 2024 Willow: 임계값 아래의 첫 증거
+
+다룰 것:
+
+- 거리 3 → 5 → 7에서 논리 오류율이 단계마다 절반 이하로 줄어든 결과
+- "논리 큐비트가 가장 좋은 물리 큐비트보다 오래 산다"의 의미
+- 남은 과제: 논리 게이트, 상관 오류
+
+## qLDPC와 새 코드들
+
+다룰 것:
+
+- IBM의 gross code(2024): 같은 보호에 큐비트 약 10분의 1
+- 대가: 멀리 떨어진 큐비트를 잇는 배선 — 하드웨어 방식별 유불리
+- 고양이 큐비트(AWS Ocelot, Alice & Bob): 오류 한 종류를 물리적으로 억제
+
+## 마법 상태와 T 공장
+
+다룰 것:
+
+- T 게이트는 서피스 코드에서 직접 못 해서 "마법 상태"를 만들어 주입한다
+- 공장이 칩 면적의 상당 부분을 차지한다
+
+## 디코더: 숨은 고전 컴퓨팅 수요
+
+다룰 것:
+
+- 마이크로초 안에 오류 위치를 계산해야 한다
+- FPGA · ASIC · GPU 디코더 — 16장 제어 장비와 연결
+
+<Box kind="qday">
+
+이 장이 계산서의 가장 큰 숫자를 정한다.
+
+- Gidney · Ekerå(2019): RSA-2048에 물리 큐비트 약 2천만 개, 약 8시간 <Claim level="peer" />
+- Gidney(2025): 물리 큐비트 100만 개 미만, 일주일 미만 <Claim level="preprint" />
+
+무엇이 20분의 1로 줄였나(근사 산술, yoked surface code, 마법 상태 재배양 등)를 이 장에서 풀어 쓴다. 두 추정 모두 물리 오류율 0.1%, 서피스 코드 격자 연결, 1마이크로초 사이클을 가정한다는 점도 적는다.
+
+</Box>
+
+<Box kind="money">
+
+오버헤드가 곧 장비 수요다. 물리 큐비트 수는 제어 채널 수, 냉동기 냉각 용량, 디코더 연산량으로 그대로 옮겨 간다. 오버헤드를 줄이는 코드는 양자컴퓨터 도래 시점을 앞당기지만, 큐비트당 장비 매출은 줄인다.
+
+</Box>
+
+<Box kind="check">
+
+Gidney(2025)의 가정 목록과 시간 추정을 원문 표에서 다시 옮겨 적기. 2026년에 나온 후속 추정이 있는지 확인.
+
+</Box>
+
+<QecOverhead />
+
+## 조사할 원자료
+
+- A. Fowler 외, "Surface codes: Towards practical large-scale quantum computation", Phys. Rev. A 86 (2012)
+- Google Quantum AI, "Quantum error correction below the surface code threshold", Nature (2024)
+- S. Bravyi 외(IBM), "High-threshold and low-overhead fault-tolerant quantum memory", Nature (2024)
+- C. Gidney & M. Ekerå, "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits", Quantum 5 (2021)
+- C. Gidney, "How to factor 2048 bit RSA integers with less than a million noisy qubits", arXiv (2025)

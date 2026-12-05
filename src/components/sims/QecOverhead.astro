@@ -1,0 +1,64 @@
+---
+// 서피스 코드 오버헤드 계산기 — 교육용 근사 모델
+//   논리 오류율 ≈ A · (p / p_th)^((d+1)/2)
+//   논리 큐비트 하나당 물리 큐비트 ≈ 2d² − 1 (데이터 d² + 측정 d² − 1)
+---
+<div class="sim" id="qec-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>논리 큐비트 하나에 물리 큐비트가 몇 개 드나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>물리 오류율 p (게이트당)<output id="qec-p-out"></output>
+        <input id="qec-p" type="range" min="-4" max="-2" step="0.05" value="-2.5" />
+      </label>
+      <label>코드 거리 d<output id="qec-d-out"></output>
+        <input id="qec-d" type="range" min="3" max="41" step="2" value="7" />
+      </label>
+      <label>필요한 논리 큐비트 수<output id="qec-n-out"></output>
+        <input id="qec-n" type="range" min="1" max="6000" step="1" value="1400" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>p / 임계값</span><strong id="qec-ratio"></strong></div>
+      <div><span>논리 오류율 (라운드당)</span><strong id="qec-pl"></strong></div>
+      <div><span>논리 큐비트당 물리 큐비트</span><strong id="qec-per"></strong></div>
+      <div><span>전체 물리 큐비트</span><strong id="qec-total"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>p를 임계값(1%) 위로 올려 보자. 거리 d를 키울수록 오히려 나빠진다.</li>
+      <li>p를 0.1%로 두고 d를 3에서 25로 키워 보자. 오류율이 몇 자리씩 내려가는지 보자.</li>
+      <li>논리 오류율 10⁻¹²를 맞추려면 p가 0.3%일 때와 0.1%일 때 물리 큐비트 수가 얼마나 다른가?</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 임계값 p_th = 1%, 상수 A = 0.1, 큐비트 수 2d²−1. 마법 상태 공장·라우팅 공간·디코더 지연은 빠져 있어 실제 필요량은 이보다 크다. 실제 자원 추정은 6장과 20장의 원 논문을 따른다.</p>
+</div>
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const fmtSci = (x: number) => {
+    if (x >= 0.01) return x.toFixed(3);
+    const e = Math.floor(Math.log10(x));
+    const m = x / 10 ** e;
+    return `${m.toFixed(1)}×10^${e}`.replace(/\^(-?\d+)/, (_, n) => n.split('').map((c: string) => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]).join(''));
+  };
+  const fmtInt = (x: number) => Math.round(x).toLocaleString('ko-KR');
+  function update() {
+    const p = 10 ** Number($('qec-p').value);
+    const d = Number($('qec-d').value);
+    const n = Number($('qec-n').value);
+    const pth = 0.01, A = 0.1;
+    const ratio = p / pth;
+    const pl = Math.min(1, A * ratio ** ((d + 1) / 2));
+    const per = 2 * d * d - 1;
+    $('qec-p-out').textContent = (p * 100).toFixed(3) + '%';
+    $('qec-d-out').textContent = String(d);
+    $('qec-n-out').textContent = fmtInt(n);
+    document.getElementById('qec-ratio')!.textContent = ratio.toFixed(2) + (ratio >= 1 ? ' (임계값 위)' : '');
+    document.getElementById('qec-pl')!.textContent = fmtSci(pl);
+    document.getElementById('qec-per')!.textContent = fmtInt(per);
+    document.getElementById('qec-total')!.textContent = fmtInt(per * n);
+  }
+  ['qec-p', 'qec-d', 'qec-n'].forEach((id) => $(id)?.addEventListener('input', update));
+  if (document.getElementById('qec-sim')) update();
+</script>

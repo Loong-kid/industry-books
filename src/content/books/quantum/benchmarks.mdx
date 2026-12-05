@@ -1,0 +1,68 @@
+---
+title: "성능을 읽는 법: 큐비트 수의 함정"
+part: p2
+order: 7
+question: "보도자료의 \"1,000큐비트\"는 얼마나 의미가 있나?"
+goals:
+  - "큐비트 수 말고 봐야 할 지표(오류율, 연결성, 속도)를 안다"
+  - "양자 볼륨, EPLG, CLOPS, #AQ 같은 회사별 지표를 해독한다"
+  - "\"논리 큐비트 N개 시연\" 발표를 읽는 체크리스트를 만든다"
+  - "양자 우위 주장과 고전 시뮬레이션의 반박이 오간 역사를 안다"
+status: outline
+updated: 2026-12-06
+---
+
+## 큐비트 수만으로는 아무것도 알 수 없다
+
+다룰 것:
+
+- IBM Condor(1,121큐비트, 2023)보다 Heron(133큐비트)이 주력이 된 이유
+
+## 봐야 할 세 축: 오류율 · 연결성 · 속도
+
+다룰 것:
+
+- 2큐비트 게이트 오류율, 측정 오류율
+- 전연결 vs 최근접 연결
+- 게이트 시간과 회로 반복 속도
+
+## 회사마다 다른 지표
+
+다룰 것:
+
+- 양자 볼륨(IBM, Quantinuum), EPLG·CLOPS(IBM), 알고리즘 큐비트 #AQ(IonQ)
+- 회사가 자기에게 유리한 지표를 고르는 구조
+
+## 논리 큐비트 발표 읽기
+
+다룰 것:
+
+- 오류 검출인가 정정인가
+- 사후 선택(실패한 시도를 버림)을 했는가
+- 논리 게이트를 했는가, 보관만 했는가
+- 몇 라운드를 반복했는가
+
+## 양자 우위의 공방
+
+다룰 것:
+
+- Sycamore(2019) "1만 년" 주장 → 텐서 네트워크로 고전 재현(2022)
+- 이후 주장들과 반박 목록 — 연표와 연결
+
+## 체크리스트
+
+다룰 것:
+
+- 발표를 읽을 때 순서대로 확인할 질문 10개 — 본문 완성 뒤 표로 정리
+
+<Box kind="money">
+
+지표를 고르는 일 자체가 마케팅이다. 상장사 투자자 자료(23장)에 나오는 지표를 이 장의 체크리스트로 다시 읽는다.
+
+</Box>
+
+## 조사할 원자료
+
+- A. Cross 외, "Validating quantum computers using randomized model circuits", Phys. Rev. A 100 (2019) — 양자 볼륨
+- D. McKay 외(IBM), "Benchmarking quantum processor performance at scale", arXiv (2023) — EPLG
+- F. Pan, K. Chen, P. Zhang, "Solving the sampling problem of the Sycamore quantum circuits", PRL 129 (2022)

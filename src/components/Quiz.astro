@@ -1,0 +1,26 @@
+---
+// <Quiz q="질문" choices={['가', '나', '다', '라']} answer={1} why="해설" />
+interface Props { q: string; choices: string[]; answer: number; why: string }
+const { q, choices, answer, why } = Astro.props;
+---
+<div class="quiz" data-answer={answer}>
+  <p class="qq">{q}</p>
+  <ol>
+    {choices.map((c, i) => <li><button type="button" data-i={i}>{String.fromCharCode(9312 + i)} {c}</button></li>)}
+  </ol>
+  <p class="why">{why}</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.quiz').forEach((quiz) => {
+    const ans = Number(quiz.dataset.answer);
+    quiz.querySelectorAll<HTMLButtonElement>('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        const i = Number(b.dataset.i);
+        quiz.querySelectorAll('button').forEach((x) => x.classList.remove('right', 'wrong'));
+        b.classList.add(i === ans ? 'right' : 'wrong');
+        quiz.querySelectorAll<HTMLButtonElement>('button')[ans].classList.add('right');
+        quiz.classList.add('answered');
+      });
+    });
+  });
+</script>
