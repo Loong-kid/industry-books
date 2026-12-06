@@ -1,0 +1,82 @@
+---
+// 5장: 키 길이별 무차별 대입 시간. 기준점 = 1998년 EFF DES 해독기(약 25만 달러, 초당 약 9 × 10^10 키).
+// 같은 돈으로 살 수 있는 계산량이 T년마다 두 배가 된다고 가정한다.
+---
+<div class="sim" id="ks-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>키 길이는 돈 문제다: 무차별 대입에 걸리는 시간</h4>
+  </div>
+  <div class="sim-body">
+    <div class="ks-presets">
+      <button type="button" data-b="56">DES 56비트</button>
+      <button type="button" data-b="80">80비트</button>
+      <button type="button" data-b="112">3중 DES 112비트</button>
+      <button type="button" data-b="128">AES-128</button>
+    </div>
+    <div class="sim-controls">
+      <label>키 길이<output id="ks-b-out"></output>
+        <input id="ks-b" type="range" min="40" max="128" step="1" value="56" />
+      </label>
+      <label>공격자 예산(장비 구입비)<output id="ks-m-out"></output>
+        <input id="ks-m" type="range" min="3" max="11" step="0.1" value="5.4" />
+      </label>
+      <label>연도<output id="ks-y-out"></output>
+        <input id="ks-y" type="range" min="1998" max="2040" step="1" value="1998" />
+      </label>
+      <label>같은 돈으로 계산량이 두 배가 되는 기간<output id="ks-t-out"></output>
+        <input id="ks-t" type="range" min="1.5" max="4" step="0.1" value="2" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>초당 시험하는 키</span><strong id="ks-rate"></strong></div>
+      <div><span>평균 해독 시간(키 공간의 절반)</span><strong id="ks-time"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(1998년, 25만 달러, 56비트)은 실제 EFF 해독기 조건이다. 평균 약 4.5일이 나온다. 실제 해독기는 1998년 7월 운 좋게 56시간 만에 키를 찾았다.</li>
+      <li>연도를 2026년으로 옮기면 같은 25만 달러로 30초가 안 걸린다. 56비트는 이제 장난감이다.</li>
+      <li>AES-128을 누르고 예산을 최대(1,000억 달러), 연도를 2040년으로 올려 보자. 계산량이 2년마다 두 배가 된다는 낙관적 가정에서도 약 7,000만 년이 걸린다. 키를 72비트 늘리는 것은 연산을 2⁷²배, 약 4.7 × 10²¹배로 늘리는 일이라 돈과 시간으로 메울 수 없다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 기준점은 1998년 EFF DES 해독기(약 25만 달러, 초당 약 9 × 10¹⁰개 키). 같은 돈으로 살 수 있는 계산량이 일정 기간마다 두 배가 된다고 가정했고, 전기료 · 운영비는 넣지 않았다. AES는 DES보다 키 하나 시험하는 비용이 크므로 실제로는 이보다 더 오래 걸린다.</p>
+</div>
+<style is:global>
+  #ks-sim .ks-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #ks-sim .ks-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #ks-sim .ks-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('ks-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const bEl = $('ks-b') as HTMLInputElement, mEl = $('ks-m') as HTMLInputElement, yEl = $('ks-y') as HTMLInputElement, tEl = $('ks-t') as HTMLInputElement;
+    const PER_DOLLAR_1998 = 9.2e10 / 250000;
+    const sci = (v: number) => { const e = Math.floor(Math.log10(v)); return e < 4 ? v.toFixed(0) : `${(v / 10 ** e).toFixed(1)} × 10^${e}`; };
+    const money = (d: number) => d >= 1e8 ? `${(d / 1e8).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}억 달러` : d >= 1e4 ? `${(d / 1e4).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}만 달러` : `${Math.round(d).toLocaleString('ko-KR')}달러`;
+    const dur = (s: number) => {
+      if (s < 1) return '1초 미만';
+      if (s < 120) return `${s.toFixed(0)}초`;
+      if (s < 7200) return `${(s / 60).toFixed(0)}분`;
+      if (s < 172800) return `${(s / 3600).toFixed(1)}시간`;
+      const y = s / 3.156e7;
+      if (y < 1) return `${(s / 86400).toFixed(1)}일`;
+      if (y < 1e4) return `${y.toFixed(y < 10 ? 1 : 0)}년`;
+      const u = y / 1.38e10;
+      return u < 1 ? `${sci(y)}년` : `우주 나이의 ${sci(u)}배`;
+    };
+    function upd() {
+      const bits = Number(bEl.value), dollars = 10 ** Number(mEl.value), year = Number(yEl.value), T = Number(tEl.value);
+      const rate = dollars * PER_DOLLAR_1998 * 2 ** ((year - 1998) / T);
+      const sec = 2 ** (bits - 1) / rate;
+      $('ks-b-out').textContent = `${bits}비트`;
+      $('ks-m-out').textContent = money(dollars);
+      $('ks-y-out').textContent = `${year}년`;
+      $('ks-t-out').textContent = `${T.toFixed(1)}년`;
+      $('ks-rate').textContent = sci(rate);
+      $('ks-time').textContent = dur(sec);
+    }
+    [bEl, mEl, yEl, tEl].forEach((el) => el.addEventListener('input', upd));
+    root.querySelectorAll<HTMLButtonElement>('[data-b]').forEach((b) => b.addEventListener('click', () => { bEl.value = b.dataset.b!; upd(); }));
+    upd();
+  }
+</script>

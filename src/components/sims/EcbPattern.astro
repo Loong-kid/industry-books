@@ -1,0 +1,73 @@
+---
+// 5장: 운용 모드 ECB vs CTR. 같은 블록이 같은 암호문이 되는 ECB는 그림의 윤곽을 남긴다.
+// 실제 AES 대신 32비트 섞기 함수로 "블록 → 무작위처럼 보이는 값"을 흉내 낸다.
+---
+<div class="sim" id="ecb-sim">
+  <div class="sim-head">
+    <span class="tag">그림</span>
+    <h4>같은 블록은 같은 암호문: ECB 모드가 남기는 윤곽</h4>
+  </div>
+  <div class="sim-body">
+    <div class="ecb-row">
+      <figure><canvas width="96" height="96" data-mode="plain"></canvas><figcaption>원본 그림</figcaption></figure>
+      <figure><canvas width="96" height="96" data-mode="ecb"></canvas><figcaption>블록마다 따로 암호화(ECB)</figcaption></figure>
+      <figure><canvas width="96" height="96" data-mode="ctr"></canvas><figcaption>블록 번호를 섞어 암호화(CTR)</figcaption></figure>
+    </div>
+    <ol class="sim-try">
+      <li>가운데 그림은 모든 블록이 "암호화"되었는데도 자물쇠 모양이 그대로 보인다. 같은 색 블록이 늘 같은 암호문이 되기 때문이다.</li>
+      <li>오른쪽은 블록마다 위치 번호를 함께 섞었다. 같은 색 블록도 자리마다 다른 암호문이 되어 윤곽이 사라진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 그림. 가로 8픽셀을 한 블록으로 묶고, AES 대신 32비트 섞기 함수(같은 입력 → 같은 출력)로 블록을 바꿨다. 원리는 실제 AES-ECB와 같다.</p>
+</div>
+<style is:global>
+  #ecb-sim .ecb-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  #ecb-sim figure { margin: 0; display: grid; gap: 6px; justify-items: center; }
+  #ecb-sim canvas { width: 100%; max-width: 200px; aspect-ratio: 1; image-rendering: pixelated; border-radius: 8px; border: 1px solid var(--line); }
+  #ecb-sim figcaption { font-size: .78rem; color: var(--ink-3); text-align: center; }
+</style>
+<script>
+  const root = document.getElementById('ecb-sim');
+  if (root) {
+    const N = 96, B = 8;
+    // 원본: 자물쇠 실루엣(0 = 배경, 1 = 몸통, 2 = 고리 · 열쇠 구멍)
+    const px = (x: number, y: number) => {
+      const cx = 48;
+      const inBody = x >= 22 && x < 74 && y >= 44 && y < 86;
+      const r = Math.hypot(x - cx, y - 44);
+      const inShackle = y < 46 && r >= 15 && r < 23;
+      const inHole = Math.hypot(x - cx, y - 60) < 6 || (x >= 45 && x < 51 && y >= 60 && y < 74);
+      if (inBody && !inHole) return 1;
+      if (inShackle || inHole) return 2;
+      return 0;
+    };
+    const fmix = (h: number) => { h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; return h >>> 0; };
+    const base = ['#efe9df', '#2f6f8a', '#c0703a'];
+    root.querySelectorAll<HTMLCanvasElement>('canvas').forEach((cv) => {
+      const ctx = cv.getContext('2d')!;
+      const img = ctx.createImageData(N, N);
+      const mode = cv.dataset.mode;
+      for (let y = 0; y < N; y++) {
+        for (let bx = 0; bx < N / B; bx++) {
+          let blockVal = 0;
+          for (let i = 0; i < B; i++) blockVal = blockVal * 3 + px(bx * B + i, y);
+          for (let i = 0; i < B; i++) {
+            const x = bx * B + i;
+            let r: number, g: number, b: number;
+            if (mode === 'plain') {
+              const c = base[px(x, y)];
+              r = parseInt(c.slice(1, 3), 16); g = parseInt(c.slice(3, 5), 16); b = parseInt(c.slice(5, 7), 16);
+            } else {
+              const ctr = mode === 'ctr' ? (y * (N / B) + bx) * 0x9e3779b9 : 0;
+              const h = fmix((blockVal ^ ctr ^ (i * 0x27d4eb2d)) >>> 0);
+              r = h & 255; g = (h >>> 8) & 255; b = (h >>> 16) & 255;
+            }
+            const o = (y * N + x) * 4;
+            img.data[o] = r; img.data[o + 1] = g; img.data[o + 2] = b; img.data[o + 3] = 255;
+          }
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+    });
+  }
+</script>
