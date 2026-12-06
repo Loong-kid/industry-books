@@ -1,0 +1,74 @@
+---
+// 19장: 그로버 알고리즘으로 AES 키를 찾는 데 걸리는 시간.
+// 기계 M대로 나누면 기계당 반복 = (π/4)·√(2^n / M). 병렬화 이득은 √M 뿐이다.
+---
+<div class="sim" id="gk-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>그로버로 AES 키 찾기: 왜 대칭키는 버티나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gk-presets">
+      <button type="button" data-b="128" class="on">AES-128</button>
+      <button type="button" data-b="192">AES-192</button>
+      <button type="button" data-b="256">AES-256</button>
+    </div>
+    <div class="sim-controls">
+      <label>그로버 반복 한 번에 걸리는 시간(오류 정정 포함)<output id="gk-t-out"></output>
+        <input id="gk-t" type="range" min="-6" max="-1" step="0.5" value="-3" />
+      </label>
+      <label>동시에 돌리는 양자컴퓨터 수<output id="gk-m-out"></output>
+        <input id="gk-m" type="range" min="0" max="9" step="0.5" value="0" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>기계 한 대가 할 반복 수</span><strong id="gk-it"></strong></div>
+      <div><span>키를 찾는 데 걸리는 시간</span><strong id="gk-time"></strong></div>
+      <div><span>기계를 늘린 효과(시간 단축 배수)</span><strong id="gk-x"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(AES-128, 반복 1밀리초, 기계 1대)은 수억 년이다. 그로버가 2¹²⁸을 2⁶⁴으로 줄여도 2⁶⁴번의 반복은 하나씩 차례로 해야 한다.</li>
+      <li>기계를 100만 대로 늘려 보자. 시간은 100만 배가 아니라 1,000배만 줄어든다. 그로버는 나눠서 돌리면 이득이 제곱근으로 줄어든다. 고전 컴퓨터의 무차별 대입(5장)은 100만 대면 100만 배 빨라지는 것과 대조적이다.</li>
+      <li>반복 시간을 1마이크로초(매우 낙관적)로 줄이고 기계 10억 대를 써도 AES-128은 10년 넘게 걸린다. AES-256은 어떤 값을 넣어도 닿지 않는다. 그래서 대칭키 칸은 "길이만 늘리면 되는" 칸이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 필요한 그로버 반복은 (π/4)·√(키 공간 ÷ 기계 수)로 잡았고, 반복 한 번은 AES 회로 전체를 오류 정정된 논리 연산으로 한 번 실행하는 시간이다. 실제 추정은 AES 회로 깊이와 오류 정정 주기에 따라 수 밀리초 이상으로 더 길다(Jaques 외 2020 등). 양자컴퓨터 한 대에 필요한 큐비트 수와 비용은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #gk-sim .gk-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #gk-sim .gk-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #gk-sim .gk-presets button.on { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+</style>
+<script>
+  const root = document.getElementById('gk-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const tEl = $('gk-t') as HTMLInputElement, mEl = $('gk-m') as HTMLInputElement;
+    let bits = 128;
+    const sci = (v: number) => { if (v < 1e4) return v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString('ko-KR'); const e = Math.floor(Math.log10(v)); return `${(v / 10 ** e).toFixed(1)} × 10^${e}`; };
+    const dur = (s: number) => {
+      const y = s / 3.156e7;
+      if (y < 1) return `${(s / 86400).toFixed(1)}일`;
+      if (y < 1e4) return `${y.toFixed(y < 10 ? 1 : 0)}년`;
+      const u = y / 1.38e10;
+      return u < 1 ? `${sci(y)}년` : `우주 나이의 ${sci(u)}배`;
+    };
+    const tLabel = (t: number) => t >= 1e-3 ? `${(t * 1e3).toPrecision(2)}밀리초` : `${(t * 1e6).toPrecision(2)}마이크로초`;
+    function upd() {
+      const t = 10 ** Number(tEl.value), M = 10 ** Number(mEl.value);
+      const iters = (Math.PI / 4) * Math.sqrt(2 ** bits / M);
+      $('gk-t-out').textContent = tLabel(t);
+      $('gk-m-out').textContent = M >= 1e8 ? `${(M / 1e8).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}억 대` : M >= 1e4 ? `${(M / 1e4).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}만 대` : `${Math.round(M).toLocaleString('ko-KR')}대`;
+      $('gk-it').textContent = `${sci(iters)}번`;
+      $('gk-time').textContent = dur(iters * t);
+      $('gk-x').textContent = `${sci(Math.sqrt(M))}배`;
+    }
+    [tEl, mEl].forEach((el) => el.addEventListener('input', upd));
+    root.querySelectorAll<HTMLButtonElement>('[data-b]').forEach((b) => b.addEventListener('click', () => {
+      bits = Number(b.dataset.b);
+      root.querySelectorAll('[data-b]').forEach((x) => x.classList.toggle('on', x === b));
+      upd();
+    }));
+    upd();
+  }
+</script>
