@@ -1,0 +1,107 @@
+---
+// 6장: 작은 소수로 해 보는 디피-헬먼. 앨리스 · 밥 · 엿듣는 이브 세 사람의 시점.
+// 이브는 공개값만 보고 g^x mod p = A 를 만족하는 x 를 1부터 차례로 찾는다(무차별 이산로그).
+const primes = [23, 1019, 104729, 15485863];
+---
+<div class="sim" id="dh-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>디피-헬먼: 엿듣는 사람 앞에서 같은 비밀 만들기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="dh-presets">
+      <span>공개 소수 p</span>
+      {primes.map((p, i) => <button type="button" data-p={p} class={i === 1 ? 'on' : ''}>{p.toLocaleString('ko-KR')}</button>)}
+    </div>
+    <p class="dh-pub">모두에게 공개: p = <b id="dh-p"></b>, 밑 g = <b id="dh-g"></b></p>
+    <div class="dh-grid">
+      <div class="dh-card">
+        <h5>앨리스</h5>
+        <label>비밀 수 a<input id="dh-a" type="number" min="2" value="347" /></label>
+        <p>보내는 값 A = g<sup>a</sup> mod p</p><p class="dh-v" id="dh-A"></p>
+        <p>받은 B로 계산: B<sup>a</sup> mod p</p><p class="dh-v dh-s" id="dh-sa"></p>
+      </div>
+      <div class="dh-card dh-eve">
+        <h5>엿듣는 이브</h5>
+        <p>보이는 것: p, g, A, B</p>
+        <p>A = g<sup>x</sup> mod p 인 x를 1부터 차례로 찾기</p>
+        <button type="button" id="dh-brute">찾아보기</button>
+        <p class="dh-v" id="dh-eve"></p>
+      </div>
+      <div class="dh-card">
+        <h5>밥</h5>
+        <label>비밀 수 b<input id="dh-b" type="number" min="2" value="721" /></label>
+        <p>보내는 값 B = g<sup>b</sup> mod p</p><p class="dh-v" id="dh-B"></p>
+        <p>받은 A로 계산: A<sup>b</sup> mod p</p><p class="dh-v dh-s" id="dh-sb"></p>
+      </div>
+    </div>
+    <ol class="sim-try">
+      <li>앨리스와 밥이 마지막에 계산한 값(굵은 색)이 같다. 둘 다 g<sup>ab</sup> mod p를 계산했기 때문이다. 이 값을 대칭키로 쓴다.</li>
+      <li>이브의 "찾아보기"를 눌러 보자. p = 1,019에서는 순식간이다. p를 1,548만 정도로 키우면 시험 횟수가 수백만 번으로 늘고, 시간도 눈에 띄게 걸린다.</li>
+      <li>p가 10배 커질 때 이브의 일도 대략 10배 커진다. 실제 디피-헬먼의 p는 2048비트, 즉 617자리 수다. 이 방법으로는 우주가 끝나도 못 찾는다. 다만 더 영리한 방법이 있어서 필요한 p의 크기가 정해진다(본문).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 밑 g는 각 p의 가장 작은 원시근을 계산해 쓴다. 비밀 수는 p보다 작은 범위로 자동 조정된다. 이브의 방법은 가장 단순한 차례대로 찾기이고, 실제 공격(수체 체 등)은 훨씬 빠르다.</p>
+</div>
+<style is:global>
+  #dh-sim .dh-presets { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .85rem; }
+  #dh-sim .dh-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+  #dh-sim .dh-presets button.on { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  #dh-sim .dh-pub { margin: 0; font-size: .9rem; }
+  #dh-sim .dh-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  #dh-sim .dh-card { background: var(--bg); border-radius: 8px; padding: .7rem .8rem; font-size: .82rem; display: grid; gap: 4px; align-content: start; }
+  #dh-sim .dh-card h5 { margin: 0 0 4px; font-size: .95rem; }
+  #dh-sim .dh-card p { margin: 0; color: var(--ink-2); }
+  #dh-sim .dh-card label { display: grid; gap: 2px; }
+  #dh-sim .dh-card input { font: inherit; font-size: .95rem; padding: .25rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); width: 100%; box-sizing: border-box; }
+  #dh-sim .dh-v { font-family: var(--serif); font-size: 1.15rem; font-variant-numeric: tabular-nums; color: var(--ink) !important; margin-bottom: 4px !important; }
+  #dh-sim .dh-s { color: var(--accent) !important; font-weight: 700; }
+  #dh-sim .dh-eve { border: 1px dashed var(--qday); }
+  #dh-sim .dh-eve button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--qday); background: var(--surface); color: var(--qday); cursor: pointer; }
+  @media (max-width: 640px) { #dh-sim .dh-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+  const root = document.getElementById('dh-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const mulmod = (a: number, b: number, m: number) => { const x = a * b; return x < 9007199254740992 ? x % m : Number((BigInt(a) * BigInt(b)) % BigInt(m)); };
+    const powmod = (g: number, e: number, m: number) => { let r = 1, x = g % m; while (e > 0) { if (e & 1) r = mulmod(r, x, m); x = mulmod(x, x, m); e = Math.floor(e / 2); } return r; };
+    const primRoot = (p: number) => {
+      const fs: number[] = []; let n = p - 1;
+      for (let d = 2; d * d <= n; d++) if (n % d === 0) { fs.push(d); while (n % d === 0) n /= d; }
+      if (n > 1) fs.push(n);
+      for (let g = 2; g < p; g++) if (fs.every((q) => powmod(g, (p - 1) / q, p) !== 1)) return g;
+      return 2;
+    };
+    let p = 1019, g = primRoot(p);
+    const aEl = $('dh-a') as HTMLInputElement, bEl = $('dh-b') as HTMLInputElement;
+    const fmt = (v: number) => v.toLocaleString('ko-KR');
+    function clamp(el: HTMLInputElement) { let v = Math.floor(Number(el.value) || 2); v = Math.min(Math.max(v, 2), p - 2); el.value = String(v); el.max = String(p - 2); return v; }
+    function upd() {
+      const a = clamp(aEl), b = clamp(bEl);
+      const A = powmod(g, a, p), B = powmod(g, b, p);
+      $('dh-p').textContent = fmt(p); $('dh-g').textContent = String(g);
+      $('dh-A').textContent = fmt(A); $('dh-B').textContent = fmt(B);
+      $('dh-sa').textContent = fmt(powmod(B, a, p)); $('dh-sb').textContent = fmt(powmod(A, b, p));
+      $('dh-eve').textContent = '';
+    }
+    $('dh-brute').addEventListener('click', () => {
+      const A = powmod(g, clamp(aEl), p);
+      const t0 = performance.now();
+      let x = 1, v = g % p;
+      while (v !== A && x < p) { v = mulmod(v, g, p); x++; }
+      const ms = performance.now() - t0;
+      $('dh-eve').textContent = `x = ${fmt(x)} 찾음 · ${fmt(x)}번 시험 · ${ms < 1 ? '1ms 미만' : ms.toFixed(0) + 'ms'}`;
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-p]').forEach((btn) => btn.addEventListener('click', () => {
+      p = Number(btn.dataset.p); g = primRoot(p);
+      root.querySelectorAll('[data-p]').forEach((x) => x.classList.toggle('on', x === btn));
+      if (p > 100000) { aEl.value = String(Math.floor(p * 0.61)); bEl.value = String(Math.floor(p * 0.37)); }
+      else if (p < 100) { aEl.value = '6'; bEl.value = '15'; }
+      else { aEl.value = String(Math.floor(p * 0.34)); bEl.value = String(Math.floor(p * 0.71)); }
+      upd();
+    }));
+    aEl.addEventListener('input', upd); bEl.addEventListener('input', upd);
+    upd();
+  }
+</script>
