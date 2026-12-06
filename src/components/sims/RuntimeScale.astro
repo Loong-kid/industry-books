@@ -1,0 +1,72 @@
+---
+// Q-Day 실행 시간 환산: Gidney(2025)는 오류 정정 주기 1 μs 가정에서 4.96일 → 약 4.3×10¹¹ 주기.
+// 같은 주기 수를 다른 주기 시간으로 돌리면 얼마나 걸리나(단순 비례).
+---
+<div class="sim" id="rs-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>RSA-2048을 깨는 데 걸리는 시간은 주기 시간에 비례한다</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>오류 정정 한 주기(라운드) 시간<output id="rs-t-out"></output>
+        <input id="rs-t" type="range" min="-7" max="-1" step="0.05" value="-6" />
+      </label>
+      <div class="sim-presets">
+        <button type="button" data-t="-6">초전도 (1 μs)</button>
+        <button type="button" data-t="-3">1 ms</button>
+        <button type="button" data-t="-1.26">이온 오늘 (한 층 55 ms)</button>
+      </div>
+    </div>
+    <div class="sim-out">
+      <div><span>필요한 주기 수 (Gidney 2025 기준)</span><strong>약 4.3×10¹¹</strong></div>
+      <div><span>실행 시간</span><strong id="rs-run"></strong></div>
+      <div><span>1 μs 기계 대비</span><strong id="rs-ratio"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>초전도 수준인 1 μs에서는 약 5일이다. Gidney(2025)가 낸 "1주일 미만"이다.</li>
+      <li>1 ms로 바꾸면 약 14년이다. 오류율과 큐비트 수가 같아도 주기가 1,000배 느리면 실행 시간도 1,000배다.</li>
+      <li>"이온 오늘"은 Helios가 98큐비트 전체에 게이트 한 층을 거는 평균 시간(55 ms)을 한 주기로 놓은 것이다. 실제 오류 정정 한 라운드는 여러 층이라 더 걸린다. 이온 방식이 Q-Day에 다가가려면 속도를 몇 자릿수 올려야 한다는 뜻이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 비례 모델: Gidney(2025)의 주기 수를 그대로 두고 주기 시간만 바꾼다. 실제로는 방식마다 쓰는 코드와 회로 배치가 달라 주기 수 자체가 바뀌고(예: 전연결 기계는 더 효율적인 코드를 쓸 수 있다), 반응 시간(측정 후 다음 동작까지)도 따로 영향을 준다. 자릿수 감을 잡는 용도다.</p>
+</div>
+<style is:global>
+  #rs-sim .sim-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #rs-sim .sim-presets button {
+    font: inherit; font-size: .85rem; padding: .3rem .7rem; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer;
+  }
+  #rs-sim .sim-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('rs-sim');
+  if (root) {
+    const tEl = document.getElementById('rs-t') as HTMLInputElement;
+    const set = (id: string, v: string) => { document.getElementById(id)!.textContent = v; };
+    const CYCLES = 4.96 * 86400 / 1e-6;
+    const fmtT = (s: number) => {
+      if (s < 1e-3) return `${(s * 1e6).toPrecision(3)} μs`;
+      if (s < 1) return `${(s * 1e3).toPrecision(3)} ms`;
+      return `${s.toPrecision(3)} s`;
+    };
+    const human = (s: number) => {
+      const d = s / 86400, y = d / 365.25;
+      if (s < 3600) return `${Math.round(s / 60)}분`;
+      if (d < 2) return `${(s / 3600).toFixed(1)}시간`;
+      if (y < 2) return `${Math.round(d).toLocaleString('ko-KR')}일`;
+      if (y < 1e4) return `약 ${Math.round(y).toLocaleString('ko-KR')}년`;
+      return `약 ${(y / 1e4).toPrecision(2)}만 년`;
+    };
+    function update() {
+      const t = 10 ** Number(tEl.value);
+      set('rs-t-out', fmtT(t));
+      set('rs-run', human(CYCLES * t));
+      const r = t / 1e-6;
+      set('rs-ratio', r >= 1 ? `${r < 100 ? r.toPrecision(2) : Math.round(r).toLocaleString('ko-KR')}배 느림` : `${(1 / r).toPrecision(2)}배 빠름`);
+    }
+    tEl.addEventListener('input', update);
+    root.querySelectorAll<HTMLButtonElement>('.sim-presets button').forEach((b) => b.addEventListener('click', () => { tEl.value = b.dataset.t!; update(); }));
+    update();
+  }
+</script>
