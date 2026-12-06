@@ -1,0 +1,85 @@
+---
+// Q-Day 기계(초전도, 물리 큐비트 897,864개 — Gidney 2025)를 냉동기 여러 대에 나눠 담으면
+// 몇 대, 얼마, 헬륨-3 몇 리터가 드나. 대당 수용 큐비트 · 가격 · 헬륨-3 충전량은 모두 가정값.
+---
+<div class="sim" id="ff-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>Q-Day 기계 한 대에 냉동기가 몇 대 필요한가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>냉동기 한 대에 담는 물리 큐비트<output id="ff-q-out"></output>
+        <input id="ff-q" type="range" min="2" max="4.3" step="0.01" value="3" />
+      </label>
+      <div class="sim-presets">
+        <button type="button" data-q="2.3">오늘의 칩 수준 (200)</button>
+        <button type="button" data-q="3">1,000 (KIDE 공식 목표)</button>
+        <button type="button" data-q="3.7">5,000 (배선 혁신 가정)</button>
+        <button type="button" data-q="4.3">2만 (먼 미래 가정)</button>
+      </div>
+      <label>냉동기 한 대 가격 (가정)<output id="ff-p-out"></output>
+        <input id="ff-p" type="range" min="0.3" max="5" step="0.1" value="1" />
+      </label>
+      <label>냉동기 한 대에 넣는 헬륨-3 (리터)<output id="ff-h-out"></output>
+        <input id="ff-h" type="range" min="10" max="200" step="5" value="40" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>필요한 냉동기</span><strong id="ff-n"></strong></div>
+      <div><span>냉동기 값만</span><strong id="ff-cost"></strong></div>
+      <div><span>헬륨-3 합계</span><strong id="ff-he"></strong></div>
+      <div><span>미국 정부 연간 공급(약 1만 4천 리터, 2014 기준) 대비</span><strong id="ff-years"></strong></div>
+      <div><span>Bluefors 누적 출하(1,700대 이상, 2025) 대비</span><strong id="ff-bf"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(대당 1,000큐비트, 100만 달러, 40리터)이면 냉동기 약 900대, 냉동기 값만 약 9억 달러, 헬륨-3 약 3만 6천 리터다. 헬륨-3은 미국 정부 연간 공급량의 2년 반 치가 넘는다.</li>
+      <li>"오늘의 칩 수준"을 누르면 냉동기가 4천 대를 넘는다. 세계 최대 업체가 17년 동안 판 양의 두 배가 넘는다.</li>
+      <li>"2만"을 누르면 50대 이하로 줄어든다. 냉동기 업체에 진짜 문제는 "몇 대 파나"가 아니라 "한 대에 몇 큐비트를 담나"다. 이 숫자가 커질수록 대수는 줄고 대당 값은 오른다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">물리 큐비트 수는 Gidney(2025)의 897,864개로 고정했다. 대당 수용 큐비트는 배선 열 부하와 공간이 정하며 공개된 표준값이 없다. 가격은 중국 관영 매체가 전한 수입 장비 가격(400만~600만 위안)과 대형 기종을 감안한 가정이고, 헬륨-3 40리터는 Bluefors XLD1000의 최소 요구량이다(더 큰 기종은 더 많이 필요할 수 있다). 냉동기 사이를 잇는 마이크로파 링크 비용과 배선 · 제어 장비(16장)는 넣지 않았다.</p>
+</div>
+<style is:global>
+  #ff-sim .sim-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #ff-sim .sim-presets button {
+    font: inherit; font-size: .85rem; padding: .3rem .7rem; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer;
+  }
+  #ff-sim .sim-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('ff-sim');
+  if (root) {
+    const Q = 897864, DOE = 14000, BF = 1700;
+    const qEl = document.getElementById('ff-q') as HTMLInputElement;
+    const pEl = document.getElementById('ff-p') as HTMLInputElement;
+    const hEl = document.getElementById('ff-h') as HTMLInputElement;
+    const set = (id: string, v: string) => { document.getElementById(id)!.textContent = v; };
+    const ko = (n: number) => Math.round(n).toLocaleString('ko-KR');
+    const money = (millions: number) => {
+      // millions → 한국식 표기 (억 달러 = 100 million)
+      const eok = millions / 100;
+      if (eok >= 1) return `약 ${eok >= 10 ? Math.round(eok).toLocaleString('ko-KR') : eok.toFixed(1).replace(/.0$/, '')}억 달러`;
+      return `약 ${Math.round(millions * 100).toLocaleString('ko-KR')}만 달러`;
+    };
+    function update() {
+      const per = Math.round(10 ** Number(qEl.value) / 10) * 10;
+      const price = Number(pEl.value);
+      const he = Number(hEl.value);
+      const n = Math.ceil(Q / per);
+      set('ff-q-out', `${ko(per)}큐비트`);
+      set('ff-p-out', `${Math.round(price * 100).toLocaleString('ko-KR')}만 달러`);
+      set('ff-h-out', `${he}리터`);
+      set('ff-n', `${ko(n)}대`);
+      set('ff-cost', money(n * price));
+      set('ff-he', `${ko(n * he)}리터`);
+      set('ff-years', `${(n * he / DOE).toFixed(1)}년 치`);
+      const r = n / BF;
+      set('ff-bf', r >= 1 ? `${r.toFixed(1)}배` : `${Math.round(r * 100)}%`);
+    }
+    [qEl, pEl, hEl].forEach((el) => el.addEventListener('input', update));
+    root.querySelectorAll<HTMLButtonElement>('.sim-presets button').forEach((b) => b.addEventListener('click', () => { qEl.value = b.dataset.q!; update(); }));
+    update();
+  }
+</script>

@@ -4,52 +4,217 @@ part: p3
 order: 15
 question: "절대온도 0.01도를 만드는 기계는 누가 만들고, 무엇이 부족한가?"
 goals:
-  - "희석냉동기의 원리와 냉각 용량의 의미를 안다"
-  - "헬륨-3 공급 구조와 병목을 정리한다"
-  - "주요 기업과 상장사 노출도를 파악한다"
-status: outline
+  - "희석냉동기가 어떻게 0.01 K를 만드는지 안다"
+  - "냉각 용량이 왜 냉동기 한 대에 담을 수 있는 큐비트 수를 정하는지 이해한다"
+  - "헬륨-3의 공급 구조와 2009년 부족 사태, 달 채굴 계약의 의미를 정리한다"
+  - "냉동기 업체 지형과 상장사 노출도, 수출 통제를 파악한다"
+status: draft
 updated: 2026-12-06
+asOf: 2026-12-06
 ---
 
-## 희석냉동기는 어떻게 차가워지나
+2부에서는 방식별로 무엇이 막혀 있는지를 봤다. 3부는 질문을 바꾼다. **어느 방식이 이기든 무엇이 팔리나?** 양자컴퓨터를 만드는 회사는 수십 곳이지만, 그 회사들이 사 가는 장비와 부품을 만드는 회사는 훨씬 적다. 금광보다 곡괭이를 보자는 이야기다.
 
-다룰 것:
+첫 곡괭이는 냉동기다. 8장에서 초전도 큐비트를 절대온도 약 0.01 K(영하 273.14도)까지 식혀야 하는 이유를 계산기로 확인했다. 이 온도를 만드는 기계가 **희석냉동기**이고, 연료 격인 **헬륨-3**은 세계 공급량이 한 해 수만 리터 수준인 희귀 동위원소다. 이 장은 그 기계의 원리, 기계 한 대가 품을 수 있는 큐비트의 한계, 헬륨-3의 공급 구조, 그리고 이 시장에서 돈을 버는 회사를 차례로 본다.
 
-- 헬륨-3/헬륨-4 혼합물, 단계별 냉각판
+## 희석냉동기는 어떻게 0.01 K를 만드나
 
-## 냉각 용량이 곧 큐비트 수의 상한
+<Term en="Dilution refrigerator" tip="헬륨-3과 헬륨-4 혼합액을 이용해 절대온도 수 mK까지 연속으로 냉각하는 장치">희석냉동기</Term>를 사진으로 보면 금색 원판 여러 장이 위에서 아래로 매달린 샹들리에처럼 생겼다. 원판 하나가 냉각 단계 하나이고, 아래로 내려갈수록 차가워진다.[^bfsys] <Claim level="official" />
 
-다룰 것:
+| 단계 | 온도(대략) | 무엇으로 식히나 |
+|---|---|---|
+| 1단 | 약 50 K | 펄스튜브 냉각기 1단 |
+| 2단 | 약 4 K | 펄스튜브 냉각기 2단 |
+| 스틸(still) | 약 0.8 K | 혼합액에서 헬륨-3을 증발시켜 퍼 올림 |
+| 콜드 플레이트 | 약 0.1 K | 열교환기 |
+| 혼합실 | 약 0.01 K | 헬륨-3이 묽은 층으로 녹아 들어가며 열을 흡수 |
 
-- 수 마이크로와트 냉각 용량과 배선 열 부하
+4 K까지는 비교적 평범한 기술이다. 2000년대 이전에는 액체 헬륨 통에 장치를 담갔고, 지금은 전기로 돌리는 **펄스튜브 냉각기**가 그 일을 한다. 액체 헬륨을 계속 사서 붓지 않아도 되는 "건식" 희석냉동기가 2010년대에 널리 퍼졌고, 이것이 양자컴퓨터 회사가 연구실 밖에서 기계를 돌릴 수 있게 된 조건이었다.
 
-## 헬륨-3
+4 K 아래가 희석냉동기의 고유한 부분이다. 핵심은 헬륨의 두 동위원소가 섞인 액체다.
 
-다룰 것:
+1. 헬륨-3과 헬륨-4 혼합액을 약 0.87 K 아래로 식히면 기름과 물처럼 두 층으로 나뉜다. 위는 헬륨-3이 대부분인 **진한 층**, 아래는 헬륨-4 속에 헬륨-3이 조금 녹아 있는 **묽은 층**이다.
+2. 헬륨-3 원자가 진한 층에서 묽은 층으로 넘어갈 때 열을 흡수한다. 물이 증발하며 피부를 식히는 것과 비슷하다. 이 경계면이 있는 곳이 맨 아래 **혼합실**이다.
+3. 묽은 층의 헬륨-3은 위쪽 스틸로 올라가 증발하고, 상온의 펌프가 이를 빨아 올려 다시 식혀서 진한 층으로 돌려보낸다. 순환이 끊기지 않는 한 혼합실은 계속 차갑다.
 
-- 공급원(트리튬 붕괴), 미국 정부 배분 구조, 가격 — 조사
-- 달 헬륨-3 채굴 같은 장기 이야기는 따로 구분
+<Box kind="note">
 
-## 어떤 방식에 필요한가
+헬륨-3은 **닫힌 고리 안에서 돈다.** 냉동기를 돌린다고 헬륨-3이 닳지 않는다. 한 번 채워 넣으면(대형 기종 기준 수십 리터) 기계 수명 동안 다시 쓴다. 그래서 헬륨-3 수요는 "냉동기를 얼마나 오래 돌리나"가 아니라 "**새 냉동기를 몇 대 만드나**"에 비례한다. 이 차이가 뒤의 공급 계산에서 중요하다.
 
-다룰 것:
+</Box>
 
-- 초전도·스핀은 필수, 이온·중성원자·광자는 다른 냉각·진공 장비
+## 냉각 용량이 큐비트 수의 상한을 정한다
 
-## 기업
+희석냉동기의 성능은 최저 온도보다 **냉각 용량**으로 따진다. 특정 온도를 유지하면서 빼낼 수 있는 열의 양이다. 숫자가 놀랍도록 작다. Bluefors의 대형 기종 XLD1000sl의 보증 사양은 20 mK에서 **30 μW 이상**, 100 mK에서 1,000 μW 이상이다.[^bfxld] <Claim level="official" /> 30 μW는 30와트 전구가 내는 열의 100만분의 1이다. 온도를 5배 낮추면 냉각 용량은 30분의 1 넘게 줄어든다. 냉각 용량이 온도의 제곱에 가깝게 떨어지기 때문이다.
 
-다룰 것:
+이 작은 열 예산을 큐비트 칩과 배선이 나눠 쓴다. 초전도 큐비트 하나에는 상온에서 내려오는 신호선이 여러 가닥(구동선, 주파수 조절선, 판독선) 붙는다. 열은 두 경로로 들어온다.
 
-- Bluefors, Oxford Instruments, Maybell, ULVAC, ICEoxford 등 — 상장 여부와 매출 비중
+- **전도 열**: 동축 케이블 자체가 위쪽의 따뜻한 열을 아래로 전달한다. 선이 많을수록 늘어난다.
+- **신호 열**: 상온의 잡음을 걸러 내려고 각 단계에 감쇠기를 다는데, 신호 에너지가 그 자리에서 열로 바뀐다. 게이트를 많이 걸수록 늘어난다.
+
+ETH 취리히 연구진은 2019년 이 열을 실측해 당시 냉동기 구조로는 공간 제약을 빼고 계산해도 **큐비트 약 1,000개 정도가 한계**라고 추정했다.[^krinner] <Claim level="peer" /> 8장에서 본 "배선 병목"의 정체가 이것이다. 큐비트를 더 담으려면 세 가지 길이 있다.
+
+1. **냉동기를 키운다.** IBM은 2022년 실험 공간 약 1.7 m³의 시제품 **골든아이**(Goldeneye)를 공개했다. 이전 대형 냉동기는 0.4~0.7 m³였다.[^goldeneye] <Claim level="press" /> Bluefors는 대형 플랫폼 **KIDE**를 "1,000큐비트 이상을 지원하는 첫 상용 시스템"으로 소개한다.[^kide] <Claim level="press" /> KIDE의 20 mK 냉각 용량은 90 μW 이상으로 알려져 있으나 이는 논문에 인용된 2차 출처다.[^thermal] <Claim level="preprint" />
+2. **선을 줄인다.** 여러 큐비트의 판독 신호를 한 선에 싣는 다중화, 얇은 평판 케이블, 그리고 제어 칩 자체를 냉동기 안 4 K 단계에 넣는 극저온 반도체(16장)다.
+3. **냉동기를 잇는다.** 한 대에 다 담지 않고 여러 대를 극저온 마이크로파 링크로 연결한다. ETH 취리히는 2023년 냉동기 두 대를 30 m 길이의 극저온 관으로 이어 초전도 큐비트 사이의 얽힘을 실험으로 보였다.[^storz] <Claim level="peer" /> IBM은 냉동기를 모듈로 이어 붙이는 구조로 냉동기 하나에 큐비트 수천 개를 담겠다고 밝혔다.[^ibmmod] <Claim level="press" />
+
+<FridgeFleet />
 
 <Box kind="qday">
 
-냉동기 한 대당 수용 가능한 물리 큐비트 수를 정하고, 100만 큐비트 기계에 필요한 대수와 가격을 계산서에 넣는다.
+**Q-Day 계산서 — 냉각 칸.** 초전도 방식으로 Gidney(2025)의 물리 큐비트 약 90만 개를 담으려면, 냉동기 한 대에 1,000큐비트씩이면 **약 900대**가 필요하다. 대당 100만 달러로 가정하면 냉동기 값만 약 9억 달러, 대당 헬륨-3 40리터면 약 3만 6천 리터다. 그리고 계산서에 새 줄이 하나 생긴다. Gidney의 가정은 큐비트가 이웃끼리 붙은 하나의 격자인데, 냉동기 900대로 쪼개면 **냉동기 사이를 잇는 링크의 오류율과 속도**가 칩 안 연결만큼 좋아야 한다. 이 칸에 넣을 실측값은 아직 없다.
 
 </Box>
+
+## 헬륨-3: 핵무기가 만든 희귀 자원
+
+헬륨-3은 땅에서 거의 나지 않는다. 지구 대기와 천연가스의 헬륨 중 헬륨-3 비율은 100만분의 1 수준이다. 실제 공급원은 **삼중수소**(트리튬)다. 핵무기에 쓰는 삼중수소는 반감기 약 12.3년으로 붕괴하며 헬륨-3을 남기고, 무기용 삼중수소를 정제할 때 이 헬륨-3을 걸러 낸다. 미국 에너지부(DOE)가 파는 헬륨-3의 유일한 공급원은 국가핵안보청(NNSA)의 국방 사업이다.[^doehe3] <Claim level="official" /> 공급량은 수요가 아니라 핵무기 정책이 정한다.
+
+### 2009년 부족 사태
+
+2001년 9·11 이후 미국은 항만과 국경에 방사선 감시 장비를 대량으로 깔았다. 그 장비의 중성자 검출기가 헬륨-3을 썼다. 2009년 수요는 약 21만 3천 리터로 추정됐는데 쓸 수 있는 양은 약 4만 5천 리터였다.[^aip2010] <Claim level="official" /> 연구용 냉동기 업체가 1년 전 리터당 약 100달러에 사던 헬륨-3을 2010년 초 약 2,150달러에 샀다는 보도가 나왔다.[^spectrum] <Claim level="press" /> 미국 정부는 부처 합동으로 배분을 관리하기 시작했고, 검출기를 다른 기술로 바꾸면서 수요가 줄었다.
+
+2014년 DOE 발표 자료에 따르면 미국산 헬륨-3은 해마다 약 1만 4천 리터를 공급할 수 있고, 그중 최대 4천 리터를 경매에 부칠 수 있었다.[^doe2014] <Claim level="official" /> 지금 DOE는 동위원소를 "원가 회수 가격과 시장 가격 중 높은 쪽"으로 판다.[^doebudget] <Claim level="official" /> 2026년 미국 회계감사원(GAO)은 DOE가 동위원소 수요를 체계적으로 파악하고 부족 품목에 대응할 방법을 만들라고 권고했고, DOE는 이를 받아들였다.[^gao] <Claim level="official" />
+
+공개 시장 가격은 없다. 보도마다 리터당 2,000달러에서 1만 5,000달러까지 범위가 넓다.[^he3price] <Claim level="press" />
+
+### 달에서 캐겠다는 계약
+
+2025년 9월 Bluefors는 미국 우주 자원 회사 **Interlune**에서 2028년부터 2037년까지 **해마다 최대 1만 리터**의 헬륨-3을 사기로 계약했다.[^interlune] <Claim level="press" /> Interlune은 달 표토에서 헬륨-3을 걸러 내겠다는 회사다. 계약 규모가 3억 달러를 넘는다는 보도가 있지만 단가는 공개되지 않았다.[^cim] <Claim level="press" />
+
+이 계약은 두 가지로 읽어야 한다.
+
+- **수요 신호로서는 진짜다.** 1만 리터는 미국 정부 연간 공급량과 맞먹는다. XLD1000 기준(대당 최소 40리터)으로 냉동기 약 250대분이다.[^bfsys] 세계 최대 냉동기 업체가 10년 치 원료를 미리 잡아 두려 한다는 것은, 대형 냉동기 수요가 지금 공급망으로 감당이 안 된다고 본다는 뜻이다.
+- **공급원으로서는 검증되지 않았다.** 달에서 자원을 캐서 지구로 가져온 상업 사례는 아직 없다. 이 책은 달 헬륨-3을 "확보된 공급"이 아니라 **선택권**으로 본다.
+
+<Box kind="note">
+
+달 헬륨-3은 원래 **핵융합 연료** 이야기로 유명했다. 그 이야기는 상용 핵융합로가 있어야 성립하는 먼 미래다. 양자컴퓨터용 헬륨-3은 이미 수요자와 가격이 있는 시장이라는 점에서 다르다. 두 이야기를 섞은 기사는 걸러 읽는다.
+
+</Box>
+
+## 어떤 방식에 필요한가
+
+희석냉동기가 필수인 방식과 아닌 방식이 갈린다. 냉동기 업체에 투자한다는 것은 이 표의 위쪽 방식에 거는 것이다.
+
+| 방식 | 필요한 냉각 | 희석냉동기 |
+|---|---|---|
+| 초전도(8장) | 약 10 mK | 필수 |
+| 어닐링(13장, D-Wave) | 약 10 mK | 필수 |
+| 위상(12장) | 수십 mK 이하 | 필수 |
+| 실리콘 스핀(12장) | 오늘은 0.1 K 이하, 연구 목표는 1 K 이상 | 오늘은 필요. 1 K에서 돌면 더 단순한 냉각기로 충분할 수 있다 |
+| 광자(11장) | 단일 광자 검출기 수 K | 불필요. 4 K급 기계식 냉각기 |
+| 이온트랩(9장) | 이온은 레이저로 식힌다 | 불필요. 핵심 장비는 초고진공과 레이저 |
+| 중성원자(10장) | 원자는 레이저로 식힌다 | 불필요. 핵심 장비는 초고진공과 레이저 · 광학계 |
+
+14장의 결론은 "아직 승자가 없다"였다. 냉동기 수요도 같은 불확실성을 진다. 이온이나 중성원자가 이기면 희석냉동기 시장은 연구용과 초전도 진영의 크기에 머문다. 반대로 펄스튜브 같은 4 K급 냉각기는 광자 방식과 극저온 반도체에도 쓰여 더 넓게 걸친다.
+
+## 누가 만드나
+
+| 회사 | 국가 · 상장 | 위치 |
+|---|---|---|
+| **Bluefors** | 핀란드, 비상장 | 희석냉동기 선두. 2025년 매출 2억 1,700만 유로, 누적 냉동기 1,700대 이상 · 냉각기 1만 5천 대 이상[^bfco] <Claim level="press" /> |
+| Quantum Design | 미국, 비상장 | 2025년 Oxford Instruments의 냉동기 사업(NanoScience) 인수[^oi] <Claim level="press" /> |
+| Oxford Instruments | 영국, 런던 상장 | 위 매각으로 양자 냉동기 사업에서 빠짐 |
+| Maybell Quantum | 미국, 비상장 | 소형 희석냉동기. 2025년 9월 4,000만 달러 투자 유치[^maybell] <Claim level="press" /> |
+| ULVAC Cryogenics | 일본, ULVAC 계열 | 극저온 냉각기. 리켄 · Bluefors와 대규모 열 설계 공동 연구[^thermal] |
+| 스미토모중공업 | 일본, 도쿄 상장 | 4 K급 냉각기 주요 공급사. 회사 전체 매출에서 비중은 작다[^shi] |
+| Origin Quantum 외 | 중국 | 국산 희석냉동기. 2024년 100 mK에서 1,000 μW를 내는 SL1000 양산 발표(관영 매체)[^cgtn] <Claim level="press" /> |
+
+### Bluefors가 보여 주는 것
+
+Bluefors는 2008년 건식 희석냉동기로 출발했고, 2023년 미국 펄스튜브 냉각기 업체 Cryomech를 인수해 4 K 단계까지 직접 만든다.[^cryomech] <Claim level="press" /> 2025년 영업이익은 3,800만 유로를 넘어 영업이익률이 약 17%다.[^tnw] <Claim level="press" /> 2026년 12월 3일 대주주인 사모펀드 DevCo는 Bluefors 한 회사만 담는 11억 유로 규모의 "계속 펀드"를 만들었다. Blackstone과 Coller EQT가 주도했고, DevCo는 이 회사의 연 매출을 약 2억 4천만 유로로 밝혔다.[^devco] <Claim level="press" />
+
+같은 시기 2위권이던 Oxford Instruments의 냉동기 사업은 2025 회계연도에 매출 약 5,900만 파운드, 조정 영업이익 약 100만 파운드를 내고 6,000만 파운드에 팔렸다.[^oi] <Claim level="official" /> 한쪽은 17% 마진으로 11억 유로를 끌어들이고, 다른 쪽은 이익이 거의 없어 매출 1년 치 값에 팔렸다. 이 시장은 **규모의 경제와 선두 효과가 강하다**고 읽을 수 있다.
+
+<Box kind="money">
+
+**돈의 흐름: 냉동기는 "곡괭이"인가.**
+
+- **수요는 냉동기 대수가 아니라 "대당 큐비트 수"가 정한다.** 위 계산기에서 대당 큐비트가 늘면 대수는 줄고, 대신 한 대가 커지고 비싸진다. 대형기를 만들 수 있는 업체 쪽으로 매출이 몰린다.
+- **상장사로 이 시장에 직접 투자하기는 어렵다.** 선두 Bluefors와 2위 Quantum Design이 모두 비상장이고, 런던 상장사 Oxford Instruments는 빠져나갔다. 일본 냉각기 업체는 양자 비중이 작다. 23장에서 상장사 노출도를 다시 정리한다.
+- **시장 보고서 숫자는 의심한다.** 유료 보고서들은 2025년 세계 희석냉동기 시장을 1억 2,300만 달러에서 6억 달러까지 제각각으로 잡는다.[^mkt] Bluefors 한 회사 매출(냉각기 포함)이 2억 유로를 넘는 것과 비교하면 아래쪽 추정은 맞지 않는다. 22장에서 시장 전망치를 읽는 법을 다룬다.
+
+</Box>
+
+### 수출 통제: 냉동기는 전략 물자다
+
+2024년 9월 6일 미국 상무부는 양자 관련 수출 통제를 새로 걸면서 **0.1 K 이하에서 600 μW 이상의 냉각 용량을 48시간 넘게 유지하는 냉각 시스템**과 **4 K 아래를 유지하는 2단 펄스튜브 냉각기**를 통제 품목(ECCN 3A904)에 넣었다.[^bis] <Claim level="official" /> 동맹국은 같은 수준의 통제를 하면 허가 예외를 받는다.
+
+이 기준을 위의 사양과 나란히 놓으면 의미가 보인다. Bluefors XLD1000sl의 100 mK 냉각 용량(1,000 μW 이상)은 이 기준을 넘는다(필자 계산). 중국이 2024년 "100 mK에서 1,000 μW"를 내는 국산 냉동기 양산을 대대적으로 발표한 것은 이 선을 넘는 장비를 직접 만들겠다는 뜻이다. 2023년 중국 관영 매체는 수입 장비 가격을 대당 400만~600만 위안으로 전했다.[^chinadaily] <Claim level="press" /> 25장(지정학)에서 이어 본다.
 
 <Box kind="check">
 
-희석냉동기 대당 가격대, 연간 출하 대수, 헬륨-3 가격 추이 — 출처 있는 숫자 찾기.
+- 희석냉동기 대당 가격(기종별)과 연간 세계 출하 대수: 유료 보고서 하나는 2025년 수요 약 600대 · 평균 가격 약 45만 8천 달러로 적었으나 방법론 미확인[^mkt]
+- KIDE의 냉각 용량 · 헬륨-3 충전량 원문(Bluefors 사양서)
+- 헬륨-3 최근 가격과 미국 연간 공급량 최신값(2014년 자료가 마지막 확인값)
+- Bluefors-Interlune 계약 규모 "3억 달러 이상"의 출처, Interlune의 다른 공급 계약
+- Oxford Instruments 냉동기 사업 매각 완료 여부
+- 중국 국산 희석냉동기의 2025~2026년 실제 납품 규모(관영 매체 외 독립 확인)
+- 페르미 연구소 Colossus 등 다른 대형 냉동기 사양
 
 </Box>
+
+<Box kind="summary">
+
+1. 희석냉동기는 헬륨-3이 헬륨-4 속으로 녹아 들어가며 열을 흡수하는 원리로 약 0.01 K를 만든다. 4 K까지는 전기로 도는 펄스튜브 냉각기가 맡는다.
+2. 냉각 용량은 20 mK에서 수십 μW에 불과하고, 이 예산을 배선 열이 잡아먹는다. 오늘 구조로는 냉동기 한 대에 큐비트 약 1,000개가 현실적 한계로 추정된다.
+3. 길은 냉동기 대형화, 선 줄이기(다중화 · 극저온 반도체), 냉동기 사이 연결 세 가지다. Q-Day 계산서에는 "냉동기 간 링크"라는 새 칸이 생긴다.
+4. 헬륨-3은 핵무기용 삼중수소의 부산물이라 공급량을 정책이 정한다. 2009년 수요가 공급의 약 5배로 치솟아 가격이 20배 넘게 뛰었다.
+5. 헬륨-3은 냉동기 안에서 순환하므로 수요는 새로 만드는 냉동기 대수에 비례한다. Bluefors의 달 헬륨-3 계약은 진짜 수요 신호이지만 공급원은 검증되지 않았다.
+6. 희석냉동기는 초전도 · 어닐링 · 위상 · (오늘의) 스핀 방식에만 필수다. 이온과 중성원자가 이기면 이 시장은 작게 남는다.
+7. 선두 Bluefors(매출 약 2억 유로대, 영업이익률 약 17%)와 2위 Quantum Design이 모두 비상장이라, 상장 주식으로 이 시장에 직접 투자할 길은 좁다. 냉동기는 미국 수출 통제 품목이다.
+
+</Box>
+
+## 확인 퀴즈
+
+<Quiz
+  q="희석냉동기 수천 대가 10년 동안 돌아가면 헬륨-3 수요는 어떻게 되나?"
+  choices={['돌리는 시간에 비례해 계속 늘어난다', '헬륨-3은 냉동기 안에서 순환하므로, 수요는 주로 새로 만드는 냉동기 대수에 비례한다', '헬륨-4로 바꿔 넣으면 된다', '냉동기는 헬륨-3을 만들어 낸다']}
+  answer={1}
+  why="헬륨-3은 닫힌 고리 안에서 증발과 응축을 되풀이한다. 한 번 채우면 기계 수명 동안 다시 쓰므로, 공급 부족은 새 냉동기를 대량으로 만들 때 드러난다."
+/>
+
+<Quiz
+  q="냉동기 한 대에 담을 수 있는 초전도 큐비트 수를 가장 직접적으로 제한하는 것은?"
+  choices={['혼합실의 최저 온도', '20 mK에서의 냉각 용량과, 큐비트마다 붙는 신호선이 들여오는 열', '헬륨-3의 가격', '냉동기의 높이']}
+  answer={1}
+  why="냉각 용량은 20 mK에서 수십 μW뿐이다. 큐비트마다 여러 가닥의 선이 위쪽 열을 전달하고 감쇠기에서 신호가 열로 바뀌므로, 선이 늘수록 열 예산을 넘는다."
+/>
+
+<Quiz
+  q="냉동기 업체 투자 관점에서 가장 정확한 설명은?"
+  choices={['어느 방식이 이기든 희석냉동기는 반드시 대량으로 팔린다', '초전도 등 일부 방식에만 필수라서, 이온 · 중성원자가 이기면 시장이 작게 남는다', '헬륨-3이 무한해서 원가 위험이 없다', '선두 업체들이 모두 상장돼 있어 투자하기 쉽다']}
+  answer={1}
+  why="희석냉동기는 방식에 걸린 곡괭이다. 4 K급 냉각기처럼 여러 방식에 걸치는 장비와 구분해서 봐야 한다."
+/>
+
+[^bfsys]: Bluefors, "Dilution refrigerator measurement systems" 제품 안내(기종별 최소 헬륨-3 요구량: SD 12 L, LD · XLD450 18 L, XLD1000 40 L). https://bluefors.com/products/dilution-refrigerator-measurement-systems/
+[^bfxld]: Bluefors, "XLD dilution refrigerator" 사양(XLD1000sl: 최저 10 mK, 20 mK에서 30 μW 이상, 100 mK에서 1,000 μW 이상). https://bluefors.com/products/xld-dilution-refrigerator/
+[^krinner]: S. Krinner 외(ETH 취리히), "Engineering cryogenic setups for 100-qubit scale superconducting circuit systems", EPJ Quantum Technology 6, 2 (2019). arXiv:1806.07862
+[^goldeneye]: IBM Research, "Goldeneye cryogenic concept system" (2022-09). https://www.ibm.com/quantum/blog/goldeneye-cryogenic-concept-system
+[^kide]: Bluefors, "Introducing KIDE – the New Cryogenic Platform" 발표 자료. https://news.cision.com/bluefors-oy/r/introducing-kide---the-new-cryogenic-platform,c3456522
+[^thermal]: "Revisiting Thermal Scalability for Large-Scale Superconducting Quantum Systems", arXiv:2608.00990 (2026, 리켄 · 오사카대 · ULVAC Cryogenics · Bluefors). KIDE 냉각 용량은 이 논문의 인용(2차 출처).
+[^storz]: S. Storz 외(ETH 취리히), "Loophole-free Bell inequality violation with superconducting circuits", Nature 617, 265 (2023).
+[^ibmmod]: IBM Quantum, "IBM's new modular architecture for cryogenic systems". https://ibm.com/quantum/blog/modular-cryogenics
+[^doehe3]: DOE Isotope Program, "Supply and Demand of Helium-3". https://www.isotopes.gov/Supply-and-Demand-of-Helium-3
+[^aip2010]: AIP FYI, "Science Committee Hearing Spotlights Shortage of Critical Isotope" (2010). 하원 청문회 자료 인용. https://www.aip.org/fyi/2010/science-committee-hearing-spotlights-shortage-critical-isotope
+[^spectrum]: IEEE Spectrum, "Physics Projects Deflate for Lack of Helium-3" (2010). Leiden Cryogenics 구매 가격. https://spectrum.ieee.org/physics-projects-deflate-for-lack-of-helium3
+[^doe2014]: DOE Isotope Program, 헬륨-3 워크숍 발표 자료(2014). https://sc.osti.gov/-/media/Isotope-Research-Development-and-Production/pdf/workshops/2014/presentations/Jehanne_Workshop_2014_he3.pdf
+[^doebudget]: DOE Office of Science, FY 2026 Isotope R&D and Production 예산 요구서. https://sc-drcds.osti.gov/-/media/budget/pdf/sc-budget-request-to-congress/2026/FY-2026-Isotope-RD-and-Production-Budget-Request.pdf
+[^gao]: 미국 회계감사원, GAO-26-108053 (2026). https://www.gao.gov/products/gao-26-108053
+[^he3price]: The Quantum Insider, "Bluefors Enters Deal to Secure Lunar Helium-3 Supply From Interlune" (2025-09-17). https://thequantuminsider.com/2025/09/17/bluefors-enters-deal-to-secure-lunar-helium-3-supply-from-interlune/
+[^interlune]: Bluefors 보도자료, "Bluefors to source Helium-3 from the Moon with Interlune" (2025-09-16). https://bluefors.com/press-releases/bluefors-to-source-Helium-3-from-the-moon-with-interlune-to-power-next-phase-of-quantum-industry-growth/
+[^cim]: CIM Magazine, "Mining the Moon's helium" (2025). https://magazine.cim.org/en/news/2025/mining-the-moon-s-helium-en/
+[^bfco]: Bluefors 회사 소개(2025년 숫자). https://bluefors.com/company/
+[^tnw]: The Next Web, "DevCo raises €1.1bn fund to grow Finnish quantum cooling firm Bluefors" (2026-12). 재무제표 인용(2차 출처). https://thenextweb.com/news/devco-bluefors-1-1bn-continuation-fund
+[^devco]: The Quantum Insider, "DevCo Raises €1.1 Billion to Support Bluefors' Next Phase of Growth" (2026-12-03). https://thequantuminsider.com/2026/12/03/devco-raises-e1-1-billion-to-support-bluefors-next-phase-of-growth/
+[^cryomech]: Bluefors, "Bluefors closes the acquisition of Cryomech" (2023-03). https://bluefors.com/press-releases/bluefors-closes-the-acquisition-of-cryomech/
+[^oi]: Oxford Instruments, "Sale of Oxford Instruments' quantum business, NanoScience" (2025-06-10). 요약: https://thequantuminsider.com/2025/06/10/oxford-instruments-to-sell-its-nanoscience-business-to-quantum-design-international/
+[^maybell]: The Quantum Insider, "Maybell Quantum Secures 40 Million Series B" (2025-09-03). https://thequantuminsider.com/2025/09/03/maybell-quantum-secures-40-million-series-b-led-by-addition-to-accelerate-next-generation-quantum-infrastructure-to-market/
+[^shi]: SHI Cryogenics Group(스미토모중공업 극저온 부문). https://www.shicryogenics.com/
+[^cgtn]: CGTN, "China makes breakthrough in quantum computing dilution refrigerator" (2024-06-12). https://news.cgtn.com/news/2024-06-12/China-makes-breakthrough-in-quantum-computing-dilution-refrigerator-1umShj1D8L6/share_amp.html
+[^chinadaily]: China Daily, "Key component of quantum computer developed in east China" (2023-10-18). https://govt.chinadaily.com.cn/s/202310/18/WS653390cc498ed2d7b7e9e1da/key-component-of-quantum-computer-developed-in-east-china.html
+[^bis]: 미국 상무부 산업안보국, "Commerce Control List Additions and Revisions; Implementation of Controls on Advanced Technologies", Federal Register 89권 173호 (2024-09-06). https://www.federalregister.gov/documents/2024/09/06/2024-19633/commerce-control-list-additions-and-revisions-implementation-of-controls-on-advanced-technologies
+[^mkt]: 유료 시장 보고서 요약 페이지들(GlobalInfoResearch, MarketsandMarkets 등, 2025~2026). 예: https://www.marketresearch.com/GlobalInfoResearch-v4117/Global-Dilution-Refrigerators-Supply-Demand-43624187
