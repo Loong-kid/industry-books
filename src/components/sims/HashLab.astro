@@ -1,0 +1,78 @@
+---
+// 11장: ① 브라우저 내장 SHA-256으로 눈사태 효과(한 글자 차이 → 비트 절반 변화)
+// ② 생일 역설: n비트 해시에서 충돌 확률 50%에 필요한 시도 ≈ 1.1774 × 2^(n/2)
+---
+<div class="sim" id="hl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>해시: 한 글자의 차이와 생일 역설</h4>
+  </div>
+  <div class="sim-body">
+    <p class="hl-h">① 한 글자만 바꿔 보자 (SHA-256)</p>
+    <label class="hl-in">문장 A<input id="hl-a" type="text" value="10만 원을 홍길동에게 보낸다" /></label>
+    <label class="hl-in">문장 B<input id="hl-b" type="text" value="10만 원을 홍길동에게 보낸다." /></label>
+    <div class="hl-hex"><span>A의 해시</span><code id="hl-ha"></code></div>
+    <div class="hl-hex"><span>B의 해시</span><code id="hl-hb"></code></div>
+    <div class="hl-bits" id="hl-bits" aria-label="256비트 중 달라진 비트"></div>
+    <div class="sim-out">
+      <div><span>256비트 중 달라진 비트</span><strong id="hl-diff"></strong></div>
+    </div>
+
+    <p class="hl-h">② 생일 역설: 충돌은 생각보다 빨리 나온다</p>
+    <div class="sim-controls">
+      <label>해시 출력 길이<output id="hl-n-out"></output>
+        <input id="hl-n" type="range" min="16" max="256" step="8" value="64" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>같은 출력을 갖는 두 입력을 50% 확률로 찾는 데 필요한 시도</span><strong id="hl-col"></strong></div>
+      <div><span>정해진 출력 하나를 맞히는 데 필요한 시도(역상)</span><strong id="hl-pre"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>①에서 문장 B 끝의 마침표 하나 때문에 256비트 중 약 절반(128비트 안팎)이 바뀐다. 아래 칸에서 색칠된 칸이 달라진 비트다. 비슷한 입력이 비슷한 출력이 되지 않는다.</li>
+      <li>②를 16비트로 두자. 6만 5천 가지 출력인데 300번쯤만 시도하면 충돌 확률이 절반이다. 23명만 모여도 생일이 같은 두 사람이 있을 확률이 절반을 넘는 것과 같은 원리다.</li>
+      <li>160비트(SHA-1)는 충돌에 약 2⁸⁰번, 256비트(SHA-256)는 약 2¹²⁸번이 필요하다. 그래서 해시는 원하는 보안 비트의 두 배 길이로 만든다. SHA-1은 이 2⁸⁰보다 훨씬 빠른 수학적 지름길이 발견되어 무너졌다(본문).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">①은 브라우저의 Web Crypto API로 문장을 UTF-8로 바꿔 SHA-256을 계산한다. ②의 충돌 시도 수는 생일 역설 근사식 √(2 ln 2 × 2ⁿ) ≈ 1.18 × 2^(n/2)이고, 역상 시도 수는 평균 2ⁿ⁻¹로 잡았다.</p>
+</div>
+<style is:global>
+  #hl-sim .hl-h { margin: .4rem 0 -.3rem; font-weight: 700; font-size: .95rem; }
+  #hl-sim .hl-in { display: grid; gap: 3px; font-size: .82rem; color: var(--ink-3); }
+  #hl-sim .hl-in input { font: inherit; font-size: .95rem; padding: .35rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+  #hl-sim .hl-hex { display: grid; grid-template-columns: 5rem 1fr; gap: 8px; align-items: center; font-size: .8rem; color: var(--ink-3); }
+  #hl-sim .hl-hex code { font-family: ui-monospace, Consolas, monospace; font-size: .78rem; color: var(--ink); background: var(--bg); padding: .35rem .5rem; border-radius: 6px; word-break: break-all; }
+  #hl-sim .hl-bits { display: grid; grid-template-columns: repeat(32, 1fr); gap: 2px; }
+  #hl-sim .hl-bits i { display: block; aspect-ratio: 1; background: var(--bg); border-radius: 2px; }
+  #hl-sim .hl-bits i.d { background: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('hl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const aEl = $('hl-a') as HTMLInputElement, bEl = $('hl-b') as HTMLInputElement;
+    const sha = async (s: string) => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
+    const hex = (u: Uint8Array) => Array.from(u).map((b) => b.toString(16).padStart(2, '0')).join('');
+    async function upd1() {
+      if (!crypto?.subtle) { $('hl-ha').textContent = '이 브라우저에서는 계산할 수 없다'; return; }
+      const [ha, hb] = await Promise.all([sha(aEl.value), sha(bEl.value)]);
+      $('hl-ha').textContent = hex(ha); $('hl-hb').textContent = hex(hb);
+      let diff = 0; const cells: string[] = [];
+      for (let i = 0; i < 32; i++) for (let k = 7; k >= 0; k--) { const d = ((ha[i] ^ hb[i]) >> k) & 1; diff += d; cells.push(`<i class="${d ? 'd' : ''}"></i>`); }
+      $('hl-bits').innerHTML = cells.join('');
+      $('hl-diff').textContent = `${diff}개 (${Math.round((diff / 256) * 100)}%)`;
+    }
+    aEl.addEventListener('input', upd1); bEl.addEventListener('input', upd1);
+    upd1();
+    const nEl = $('hl-n') as HTMLInputElement;
+    const fmt = (log2: number) => log2 < 40 ? `${Math.round(2 ** log2).toLocaleString('ko-KR')}번` : `약 2^${log2.toFixed(1)}번 (10^${(log2 * Math.log10(2)).toFixed(0)})`;
+    function upd2() {
+      const n = Number(nEl.value);
+      $('hl-n-out').textContent = `${n}비트`;
+      $('hl-col').textContent = fmt(n / 2 + Math.log2(Math.sqrt(2 * Math.LN2)));
+      $('hl-pre').textContent = fmt(n - 1);
+    }
+    nEl.addEventListener('input', upd2);
+    upd2();
+  }
+</script>
