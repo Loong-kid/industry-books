@@ -1,0 +1,67 @@
+---
+// 광섬유 QKD의 거리 한계: 투과율 η = 10^(-αL/10). 중계기 없는 점대점 키 생성률의 이론 상한(PLOB) = -log2(1-η) 비트/펄스.
+// 트윈필드 방식은 대략 √η 로 줄어든다(상한 비교용 단순화).
+---
+<div class="sim" id="qk-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>광섬유 양자 키 분배는 왜 멀리 못 가나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>광섬유 길이<output id="qk-l-out"></output>
+        <input id="qk-l" type="range" min="10" max="1000" step="10" value="100" />
+      </label>
+      <label>광섬유 손실 (dB/km)<output id="qk-a-out"></output>
+        <input id="qk-a" type="range" min="0.15" max="0.3" step="0.01" value="0.2" />
+      </label>
+      <label>초당 펄스 수<output id="qk-r-out"></output>
+        <input id="qk-r" type="range" min="8" max="10" step="0.1" value="9" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>광자가 끝까지 살아남을 확률</span><strong id="qk-eta"></strong></div>
+      <div><span>키 생성률 이론 상한 (중계 없음)</span><strong id="qk-plob"></strong></div>
+      <div><span>트윈필드 방식 어림 (√η 비례)</span><strong id="qk-tf"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>100 km에서는 상한이 초당 수 Mb다. 도시 안 연결로는 쓸 만하다.</li>
+      <li>500 km로 늘리면 상한이 초당 1비트 아래로 떨어진다. 손실이 거리에 지수적으로 늘기 때문이다. 고전 통신처럼 중간에 신호를 증폭할 수도 없다(복제 불가 정리).</li>
+      <li>그래서 장거리 QKD는 중간 거점에서 키를 일단 풀었다 다시 암호화하는 "신뢰 노드"나 위성을 쓴다. 신뢰 노드는 그 자리가 도청 지점이 될 수 있다는 약점이 있다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">상한은 Pirandola 외(2017)의 점대점 한계(PLOB) −log₂(1−η)로, 실제 장비는 검출기 효율 · 잡음 때문에 이보다 낮다. 트윈필드 줄은 키 생성률이 √η에 비례하는 성질만 보여 주는 어림값이다(비례 상수 0.01 가정). 짧은 거리에서는 기존 방식보다 낮고, 수백 km부터 상한을 넘어선다. 일반 단일 모드 광섬유 손실은 약 0.2 dB/km, 초저손실 광섬유는 약 0.16 dB/km.</p>
+</div>
+<script>
+  const root = document.getElementById('qk-sim');
+  if (root) {
+    const lEl = document.getElementById('qk-l') as HTMLInputElement;
+    const aEl = document.getElementById('qk-a') as HTMLInputElement;
+    const rEl = document.getElementById('qk-r') as HTMLInputElement;
+    const set = (id: string, v: string) => { document.getElementById(id)!.textContent = v; };
+    const rate = (bps: number) => {
+      if (bps >= 1e6) return `초당 ${(bps / 1e6).toPrecision(3)} Mb`;
+      if (bps >= 1e3) return `초당 ${(bps / 1e3).toPrecision(3)} kb`;
+      if (bps >= 1) return `초당 ${bps.toPrecision(3)} 비트`;
+      if (bps * 86400 >= 1) return `하루 ${(bps * 86400).toPrecision(3)} 비트`;
+      return `1년에 ${(bps * 86400 * 365).toPrecision(2)} 비트`;
+    };
+    const prob = (p: number) => {
+      const e = Math.floor(Math.log10(p));
+      return e >= -2 ? `${(p * 100).toPrecision(2)}%` : `${(p / 10 ** e).toFixed(1)} × 10^${e}`;
+    };
+    function update() {
+      const L = Number(lEl.value), a = Number(aEl.value), R = 10 ** Number(rEl.value);
+      const eta = 10 ** (-a * L / 10);
+      const plob = -Math.log2(1 - eta);
+      set('qk-l-out', `${L} km`);
+      set('qk-a-out', `${a.toFixed(2)}`);
+      set('qk-r-out', `${(R / 1e9).toPrecision(2)} GHz`);
+      set('qk-eta', prob(eta));
+      set('qk-plob', rate(plob * R));
+      set('qk-tf', rate(Math.sqrt(eta) * R * 0.01));
+    }
+    [lEl, aEl, rEl].forEach((el) => el.addEventListener('input', update));
+    update();
+  }
+</script>
