@@ -1,0 +1,103 @@
+---
+// 큐비트 수 vs 쓸 수 있는 크기: 양자 볼륨식 정사각 회로(폭 n = 깊이 n)를 통과하는 최대 n 을 어림한다.
+// 층마다 무작위 쌍 n/2 개에 SU(4) 하나씩, SU(4) ≈ 2큐비트 게이트 3개.
+// 격자 연결이면 SWAP 때문에 게이트 수가 (1 + 0.75√n) 배로 는다고 본다(거친 근사).
+// 성공(충실도) F ≈ exp(−p · 게이트 수), 무거운 출력 확률 HOP ≈ 0.5 + 0.347F > 2/3 이면 통과.
+---
+<div class="sim" id="qv-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>큐비트 1,000개 중 실제로 쓸 수 있는 것은 몇 개인가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>칩의 물리 큐비트 수 N<output id="qv-n-out"></output>
+        <input id="qv-n" type="range" min="1" max="3.1" step="0.01" value="2" />
+      </label>
+      <label>2큐비트 게이트 오류율 p<output id="qv-p-out"></output>
+        <input id="qv-p" type="range" min="-4" max="-1.3" step="0.05" value="-2.5" />
+      </label>
+      <label class="qv-conn">연결 방식
+        <span class="qv-radios">
+          <label><input type="radio" name="qv-conn" value="all" checked /> 전연결(아무 쌍이나 바로)</label>
+          <label><input type="radio" name="qv-conn" value="grid" /> 격자(이웃끼리만)</label>
+        </span>
+      </label>
+      <div class="sim-presets">
+        <button type="button" data-n="1000" data-p="-2" data-c="grid">많고 거친 칩</button>
+        <button type="button" data-n="56" data-p="-3" data-c="all">적고 정밀한 칩</button>
+        <button type="button" data-n="156" data-p="-2.52" data-c="grid">중간</button>
+      </div>
+    </div>
+    <div class="sim-out">
+      <div><span>통과하는 정사각 회로의 폭 n (= log₂ QV)</span><strong id="qv-w"></strong></div>
+      <div><span>양자 볼륨 어림값 2ⁿ</span><strong id="qv-qv"></strong></div>
+      <div><span>이 회로에서 놀고 있는 큐비트</span><strong id="qv-idle"></strong></div>
+      <div><span>폭 n 회로에 든 2큐비트 게이트 수</span><strong id="qv-g"></strong></div>
+    </div>
+    <div class="qv-bar" aria-hidden="true"><div id="qv-fill"></div></div>
+    <p class="qv-bar-cap" id="qv-cap"></p>
+    <ol class="sim-try">
+      <li>"많고 거친 칩"을 누르자. 큐비트가 1,000개여도 통과하는 폭은 4~5에 머문다. 나머지 995개는 이 기준에서 아무 일도 하지 않는다.</li>
+      <li>"적고 정밀한 칩"을 누르자. 56큐비트인데 폭이 20을 넘는다. 오류율을 10분의 1로 줄이면 폭은 약 √10 ≈ 3배 커진다.</li>
+      <li>같은 칩에서 연결만 격자로 바꿔 보자. 먼 쌍을 잇는 SWAP 비용 때문에 폭이 줄어든다. 이온트랩이 양자 볼륨에서 강한 이유다.</li>
+      <li>N을 아무리 키워도 p가 그대로면 폭은 거의 그대로다. 큐비트 수 경쟁보다 오류율 경쟁이 먼저다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 양자 볼륨 시험처럼 폭 n, 깊이 n 의 무작위 회로를 생각한다. 층마다 n/2 쌍에 2큐비트 게이트 3개씩, 격자 연결이면 SWAP 때문에 게이트 수가 (1 + 0.75√n)배로 는다고 거칠게 잡았다. 오류는 서로 독립이고, 1큐비트 게이트·측정 오류, 누화, 컴파일 최적화는 빠져 있다. 실제 양자 볼륨 값과는 몇 단계 차이 날 수 있다.</p>
+</div>
+<style is:global>
+  #qv-sim .qv-conn { display: flex; flex-direction: column; gap: 6px; }
+  #qv-sim .qv-radios { display: flex; flex-wrap: wrap; gap: 4px 16px; font-weight: 400; }
+  #qv-sim .qv-radios label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  #qv-sim .qv-radios input { width: auto; margin: 0; }
+  #qv-sim .sim-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #qv-sim .sim-presets button {
+    font: inherit; font-size: .85rem; padding: .3rem .7rem; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer;
+  }
+  #qv-sim .sim-presets button:hover { border-color: var(--accent); }
+  #qv-sim .qv-bar { margin: 14px 0 4px; height: 14px; border-radius: 7px; background: var(--line); overflow: hidden; }
+  #qv-sim #qv-fill { height: 100%; background: var(--accent); min-width: 2px; transition: width .2s; }
+  #qv-sim .qv-bar-cap { margin: 0 0 10px; font-size: .85rem; color: var(--ink-3); }
+</style>
+<script>
+  const root = document.getElementById('qv-sim');
+  if (root) {
+    const nEl = document.getElementById('qv-n') as HTMLInputElement;
+    const pEl = document.getElementById('qv-p') as HTMLInputElement;
+    const radios = Array.from(root.querySelectorAll('input[name="qv-conn"]')) as HTMLInputElement[];
+    const set = (id: string, v: string) => { document.getElementById(id)!.textContent = v; };
+    const fmt = (x: number) => Math.round(x).toLocaleString('ko-KR');
+    const gatesFor = (n: number, grid: boolean) => 3 * Math.floor(n / 2) * n * (grid ? 1 + 0.75 * Math.sqrt(n) : 1);
+    function update() {
+      const N = Math.round(10 ** Number(nEl.value));
+      const p = 10 ** Number(pEl.value);
+      const grid = radios.find((r) => r.checked)?.value === 'grid';
+      let w = 1;
+      for (let n = 2; n <= N; n++) {
+        const F = Math.exp(-p * gatesFor(n, grid));
+        if (0.5 + 0.347 * F > 2 / 3) w = n; else break;
+      }
+      set('qv-n-out', fmt(N));
+      set('qv-p-out', `${(p * 100).toPrecision(2)}% (충실도 ${(100 - p * 100).toPrecision(4)}%)`);
+      set('qv-w', String(w));
+      set('qv-qv', w <= 40 ? fmt(2 ** w) : `2^${w}`);
+      set('qv-idle', `${fmt(N - w)}개 (${((1 - w / N) * 100).toFixed(1)}%)`);
+      set('qv-g', fmt(gatesFor(w, grid)));
+      (document.getElementById('qv-fill') as HTMLElement).style.width = `${(w / N) * 100}%`;
+      set('qv-cap', `막대 전체 = 물리 큐비트 ${fmt(N)}개, 색칠된 부분 = 통과한 폭 ${w}${w >= 50 ? ' (폭 50 근처부터는 고전 컴퓨터로 정답을 검산할 수 없어 실제 시험이 불가능하다)' : ''}`);
+    }
+    nEl.addEventListener('input', update);
+    pEl.addEventListener('input', update);
+    radios.forEach((r) => r.addEventListener('change', update));
+    root.querySelectorAll('.sim-presets button').forEach((b) => b.addEventListener('click', () => {
+      const d = (b as HTMLElement).dataset;
+      nEl.value = String(Math.log10(Number(d.n)));
+      pEl.value = d.p!;
+      radios.forEach((r) => { r.checked = r.value === d.c; });
+      update();
+    }));
+    update();
+  }
+</script>
