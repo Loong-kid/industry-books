@@ -1,0 +1,74 @@
+---
+// 전망치 분해: 응용이 만드는 경제적 가치(V) × 공급자 몫(c) × 채택률(도래 시점 이후 S자 곡선).
+// 채택률 a(t) = 1/(1+exp(-(t - 도래 - h)·4/h)), 도래 전에는 0. h = 채택률 50%까지 걸리는 해.
+---
+<div class="sim" id="fd-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>"2040년 8,500억 달러"를 공급자 매출로 바꾸면</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>완전히 보급됐을 때 고객이 얻는 연간 경제적 가치<output id="fd-v-out"></output>
+        <input id="fd-v" type="range" min="50" max="1000" step="10" value="850" />
+      </label>
+      <label>그중 양자 공급자(하드웨어 · 소프트웨어 · 서비스)의 몫<output id="fd-c-out"></output>
+        <input id="fd-c" type="range" min="5" max="40" step="1" value="20" />
+      </label>
+      <label>오류 내성 양자 이점이 실제로 오는 해<output id="fd-a-out"></output>
+        <input id="fd-a" type="range" min="2027" max="2045" step="1" value="2033" />
+      </label>
+      <label>채택률 50%까지 걸리는 기간<output id="fd-h-out"></output>
+        <input id="fd-h" type="range" min="3" max="20" step="1" value="8" />
+      </label>
+      <label>전망 대상 연도<output id="fd-t-out"></output>
+        <input id="fd-t" type="range" min="2030" max="2050" step="1" value="2040" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>공급자 매출 상한 (가치 × 몫)</span><strong id="fd-cap"></strong></div>
+      <div><span>그해 채택률</span><strong id="fd-adopt"></strong></div>
+      <div><span>그해 공급자 매출</span><strong id="fd-rev"></strong></div>
+      <div><span>2025년 실제 매출(약 10억 달러)에서 필요한 연평균 성장률</span><strong id="fd-cagr"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 BCG의 상단 가치(8,500억 달러)와 그 보고서의 공급자 몫(약 20%)이다. 이점이 2033년에 와서 8년 걸려 절반이 쓰면, 2040년 공급자 매출은 약 640억 달러다. 2025년 실제 매출에서 해마다 30% 넘게 커져야 하는 숫자다.</li>
+      <li>전망 대상 연도를 2035년으로 옮겨 보자. 같은 가정에서 약 80억 달러다. "2035년 수백억 달러" 전망은 이점이 2030년 전후에 온다고 가정해야 나온다.</li>
+      <li>도래 시점을 2038년(20장의 비관 쪽)으로 늦추면 2040년 매출이 수십억 달러로 줄어든다. 시장 전망의 가장 큰 변수는 시장 크기가 아니라 <strong>도래 시점</strong>이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모델. 경제적 가치는 고객이 얻는 이익(비용 절감 · 신제품)이고, 공급자 매출은 그중 양자 회사가 가져가는 부분이다. BCG(2024)는 2040년 가치 4,500억~8,500억 달러, 공급자 시장 900억~1,700억 달러로 제시했다(몫 약 20%). 채택 곡선 모양과 2025년 실제 매출(McKinsey 2026: 양자컴퓨팅 회사 매출 10억 달러 이상)은 단순화한 값이다.</p>
+</div>
+<script>
+  const root = document.getElementById('fd-sim');
+  if (root) {
+    const ids = ['v', 'c', 'a', 'h', 't'];
+    const el: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => { el[k] = document.getElementById(`fd-${k}`) as HTMLInputElement; });
+    const set = (id: string, v: string) => { document.getElementById(id)!.textContent = v; };
+    const won = (b: number) => {
+      // b = 10억 달러 단위(billion USD) → 한국식 표기
+      const eok = b * 10;
+      if (eok >= 1) return `약 ${Math.round(eok).toLocaleString('ko-KR')}억 달러`;
+      return `약 ${Math.round(b * 1e5).toLocaleString('ko-KR')}만 달러`;
+    };
+    function update() {
+      const V = Number(el.v.value), c = Number(el.c.value) / 100, A = Number(el.a.value), h = Number(el.h.value), T = Number(el.t.value);
+      const cap = V * c;
+      const adopt = T < A ? 0 : 1 / (1 + Math.exp(-(T - A - h) * 4 / h));
+      const rev = cap * adopt;
+      set('fd-v-out', won(V));
+      set('fd-c-out', `${Math.round(c * 100)}%`);
+      set('fd-a-out', `${A}년`);
+      set('fd-h-out', `${h}년`);
+      set('fd-t-out', `${T}년`);
+      set('fd-cap', won(cap));
+      set('fd-adopt', `${(adopt * 100).toFixed(adopt < 0.1 ? 1 : 0)}%`);
+      set('fd-rev', rev < 0.001 ? '거의 0' : won(rev));
+      const years = T - 2025;
+      set('fd-cagr', rev <= 1 ? '성장 불필요 또는 감소' : `연 ${((Math.pow(rev / 1, 1 / years) - 1) * 100).toFixed(0)}%`);
+    }
+    ids.forEach((k) => el[k].addEventListener('input', update));
+    update();
+  }
+</script>
