@@ -1,0 +1,95 @@
+---
+// 12장(21장과 공유): 핸드셰이크 방식 · 키 교환 · 인증서 크기 · 왕복 지연에 따른 첫 응답까지 시간.
+// 서버 첫 묶음이 TCP 초기 전송창(10세그먼트 ≈ 14,600바이트)을 넘으면 왕복 1번이 더 든다고 근사.
+---
+<div class="sim" id="hs-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>자물쇠가 켜지기까지: 왕복 횟수와 바이트 수</h4>
+  </div>
+  <div class="sim-body">
+    <div class="hs-grid">
+      <label>규약
+        <select id="hs-proto">
+          <option value="12">TLS 1.2 (TCP 위, 왕복 2번)</option>
+          <option value="13" selected>TLS 1.3 (TCP 위, 왕복 1번)</option>
+          <option value="q">TLS 1.3 + QUIC(HTTP/3)</option>
+          <option value="0">TLS 1.3 재접속 0-RTT</option>
+        </select>
+      </label>
+      <label>키 교환
+        <select id="hs-kx">
+          <option value="32,32">X25519</option>
+          <option value="1216,1120" selected>X25519MLKEM768 (하이브리드)</option>
+        </select>
+      </label>
+      <label>인증서 체인 · 서버 서명
+        <select id="hs-cert">
+          <option value="2600,72">ECDSA P-256 (약 2.6KB)</option>
+          <option value="4149,256" selected>RSA-2048 (이 책 사이트 실측 4.1KB)</option>
+          <option value="8300,2420">ML-DSA-44 (추정 약 8.3KB)</option>
+          <option value="13100,2420">ML-DSA-44 + 투명성 증명까지 (추정 약 13KB)</option>
+        </select>
+      </label>
+    </div>
+    <div class="sim-controls">
+      <label>왕복 지연(RTT)<output id="hs-rtt-out"></output>
+        <input id="hs-rtt" type="range" min="5" max="300" step="5" value="40" />
+      </label>
+    </div>
+    <div class="hs-bar" id="hs-bar"></div>
+    <div class="sim-out">
+      <div><span>브라우저가 보내는 첫 메시지</span><strong id="hs-ch"></strong></div>
+      <div><span>서버의 첫 묶음</span><strong id="hs-sf"></strong></div>
+      <div><span>첫 응답 바이트까지</span><strong id="hs-ttfb"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>TLS 1.2와 1.3을 바꿔 보자. 왕복 한 번이 줄어든다. 서울 안 서버(RTT 약 10~20ms)에서는 작은 차이지만, 서울에서 미국 동부(RTT 150~200ms)라면 체감된다.</li>
+      <li>키 교환을 하이브리드로 바꾸면 첫 메시지가 1KB 넘게 커지지만 왕복 수는 그대로다. 2024~2026년 브라우저들이 양자내성 키 교환을 기본으로 켤 수 있었던 이유다.</li>
+      <li>인증서를 ML-DSA로 바꿔 보자. 서버 첫 묶음이 12KB를 넘어 한계에 바짝 붙는다. 인증서 투명성 증명의 서명까지 ML-DSA로 바꾸면 약 14.6KB(TCP가 처음에 한 번에 보내는 양)를 넘어 왕복이 하나 더 붙는다. 양자내성 인증서가 키 교환보다 늦게 오는 이유다(21장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 메시지 크기는 2026-12-06 이 책 사이트(GitHub Pages) 실측(ClientHello 1,550바이트, 인증서 4,149바이트, 서버 서명 256바이트)을 기준으로, 키 교환 · 인증서 부분만 바꿔 계산했다. ML-DSA 체인 크기는 인증서 2장(공개키 1,312바이트 + 서명 2,420바이트 + 기타 약 400바이트) 추정이고, 인증서 투명성 증명 서명 2개(각 2,420바이트)까지 ML-DSA로 바꾼 경우를 따로 두었다. TCP 초기 전송창 10세그먼트(약 14,600바이트), DNS 조회 · 서버 처리 시간 제외, HTTP 요청 · 응답 왕복 1번 포함.</p>
+</div>
+<style is:global>
+  #hs-sim .hs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  #hs-sim .hs-grid label { display: grid; gap: 3px; font-size: .82rem; color: var(--ink-3); }
+  #hs-sim select { font: inherit; font-size: .85rem; padding: .3rem .4rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); min-width: 0; }
+  #hs-sim .hs-bar { display: flex; gap: 3px; flex-wrap: wrap; }
+  #hs-sim .hs-bar span { flex: 1 1 0; min-width: 4.2rem; padding: .45rem .4rem; border-radius: 6px; font-size: .75rem; text-align: center; line-height: 1.3; color: #fff; }
+  #hs-sim .hs-bar .tcp { background: #7a8a99; }
+  #hs-sim .hs-bar .tls { background: var(--accent); }
+  #hs-sim .hs-bar .cw { background: var(--qday); }
+  #hs-sim .hs-bar .http { background: #6b8f5e; }
+  @media (max-width: 640px) { #hs-sim .hs-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+  const root = document.getElementById('hs-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const proto = $('hs-proto') as HTMLSelectElement, kx = $('hs-kx') as HTMLSelectElement, cert = $('hs-cert') as HTMLSelectElement, rtt = $('hs-rtt') as HTMLInputElement;
+    const CWND = 14600;
+    const kb = (b: number) => `${(b / 1000).toFixed(1)}KB`;
+    function upd() {
+      const p = proto.value, R = Number(rtt.value);
+      const [kc, ks] = kx.value.split(',').map(Number);
+      const [cb, sig] = cert.value.split(',').map(Number);
+      const ch = 1550 - 1258 + (kc === 32 ? 38 : 1258);
+      const sf = 90 + ks + 20 + cb + 12 + sig + 40 + 5 * 22;
+      const steps: [string, string][] = [];
+      if (p !== 'q') steps.push(['tcp', 'TCP 연결']);
+      if (p === '12') { steps.push(['tls', 'TLS 왕복 1']); steps.push(['tls', 'TLS 왕복 2']); }
+      else if (p === '13' || p === 'q') steps.push(['tls', p === 'q' ? 'QUIC+TLS 왕복' : 'TLS 왕복']);
+      const extra = p !== '0' && sf > CWND;
+      if (extra) steps.push(['cw', '전송창 초과 +1']);
+      steps.push(['http', p === '0' ? '요청을 첫 메시지에 실어 보냄 · 응답' : 'HTTP 요청 · 응답']);
+      $('hs-bar').innerHTML = steps.map(([c, t]) => `<span class="${c}">${t}<br>${R}ms</span>`).join('');
+      $('hs-rtt-out').textContent = `${R}ms`;
+      $('hs-ch').textContent = kb(ch);
+      $('hs-sf').textContent = p === '0' ? '인증서 생략(재접속)' : `${kb(sf)}${extra ? ' · 초기 전송창 초과' : ''}`;
+      $('hs-ttfb').textContent = `${steps.length * R}ms (왕복 ${steps.length}번)`;
+    }
+    [proto, kx, cert, rtt].forEach((el) => el.addEventListener('input', upd));
+    upd();
+  }
+</script>
