@@ -1,0 +1,98 @@
+---
+// 8장: 작은 소수로 해 보는 교과서 RSA. 키 생성 → 암호화 · 복호화 → 서명 · 검증,
+// 그리고 글자 하나씩 암호화하면 같은 글자가 같은 암호문이 되는 위험(패딩이 필요한 이유).
+const primes = [11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113];
+---
+<div class="sim" id="rsa-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>작은 수로 직접 해 보는 RSA</h4>
+  </div>
+  <div class="sim-body">
+    <p class="rsa-h">① 키 만들기</p>
+    <div class="rsa-in">
+      <label>소수 p<select id="rsa-p">{primes.map((x) => <option value={x} selected={x === 61}>{x}</option>)}</select></label>
+      <label>소수 q<select id="rsa-q">{primes.map((x) => <option value={x} selected={x === 53}>{x}</option>)}</select></label>
+      <label>공개 지수 e<input id="rsa-e" type="number" min="3" value="17" /></label>
+    </div>
+    <div class="sim-out">
+      <div><span>공개 n = p × q</span><strong id="rsa-n"></strong></div>
+      <div><span>φ(n) = (p−1)(q−1) · 비밀</span><strong id="rsa-phi"></strong></div>
+      <div><span>비밀 지수 d (e의 역원 mod φ)</span><strong id="rsa-d"></strong></div>
+    </div>
+    <p class="rsa-warn" id="rsa-warn"></p>
+
+    <p class="rsa-h">② 잠그고 열기 · 서명하고 확인하기</p>
+    <div class="rsa-in">
+      <label>메시지 숫자 m (n보다 작게)<input id="rsa-m" type="number" min="0" value="65" /></label>
+    </div>
+    <div class="rsa-rows">
+      <div><span>암호화 c = m<sup>e</sup> mod n (누구나)</span><b id="rsa-c"></b></div>
+      <div><span>복호화 c<sup>d</sup> mod n (비밀키 주인만)</span><b id="rsa-dec"></b></div>
+      <div><span>서명 s = m<sup>d</sup> mod n (비밀키 주인만)</span><b id="rsa-s"></b></div>
+      <div><span>검증 s<sup>e</sup> mod n = m 인가 (누구나)</span><b id="rsa-v"></b></div>
+    </div>
+
+    <p class="rsa-h">③ 교과서 RSA로 글자 하나씩 암호화하면</p>
+    <label class="rsa-txt">영문 메시지<input id="rsa-text" type="text" maxlength="40" value="ATTACK AT DAWN" spellcheck="false" /></label>
+    <div class="rsa-cells" id="rsa-cells"></div>
+    <ol class="sim-try">
+      <li>①은 8장 본문의 예(p = 61, q = 53, e = 17)다. d = 2753이 나온다. 7장에서 계산한 "3120을 법으로 17의 역원"이 바로 이것이다.</li>
+      <li>②에서 m = 65를 암호화하면 2790, 그것을 d로 풀면 다시 65다. 서명은 같은 계산을 거꾸로 한 것이다. 비밀 지수로 만들고 공개 지수로 확인한다.</li>
+      <li>③을 보자. 같은 글자(A, T)가 늘 같은 숫자가 된다. 교과서 RSA는 결정적이라, 글자 단위로 쓰면 2장의 단순 치환과 같아져 빈도 분석에 무너진다. A는 숫자 1이라 몇 제곱을 해도 1, 암호화해도 그대로 1이다. 실제 RSA가 무작위 덧붙임(패딩)을 섞는 이유다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 실제 RSA는 1024비트 소수 두 개(n 2048비트)를 쓰고, e는 보통 65537이며, 메시지에는 반드시 OAEP(암호화) · PSS(서명) 같은 패딩을 적용한다. ③은 글자를 A = 1 … Z = 26, 공백 = 27로 바꿔 하나씩 암호화했다.</p>
+</div>
+<style is:global>
+  #rsa-sim .rsa-h { margin: .4rem 0 -.3rem; font-weight: 700; font-size: .95rem; }
+  #rsa-sim .rsa-in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  #rsa-sim .rsa-in label, #rsa-sim .rsa-txt { display: grid; gap: 3px; font-size: .82rem; color: var(--ink-3); }
+  #rsa-sim select, #rsa-sim input { font: inherit; font-size: .95rem; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); min-width: 0; }
+  #rsa-sim #rsa-text { font-family: ui-monospace, Consolas, monospace; text-transform: uppercase; }
+  #rsa-sim .rsa-warn { margin: -.4rem 0 0; font-size: .82rem; color: var(--qday); min-height: 1em; }
+  #rsa-sim .rsa-rows { display: grid; gap: 4px; }
+  #rsa-sim .rsa-rows div { display: flex; justify-content: space-between; gap: 10px; background: var(--bg); border-radius: 6px; padding: .4rem .8rem; font-size: .85rem; }
+  #rsa-sim .rsa-rows b { font-family: var(--serif); font-size: 1.1rem; font-variant-numeric: tabular-nums; color: var(--accent); }
+  #rsa-sim .rsa-cells { display: flex; flex-wrap: wrap; gap: 4px; }
+  #rsa-sim .rsa-cells span { display: grid; justify-items: center; min-width: 2.6rem; padding: .25rem .3rem; border-radius: 6px; background: var(--bg); font-size: .75rem; color: var(--ink-3); border: 1px solid transparent; }
+  #rsa-sim .rsa-cells span b { font-family: ui-monospace, Consolas, monospace; font-size: .9rem; color: var(--ink); }
+  #rsa-sim .rsa-cells span.rep { border-color: var(--qday); }
+  @media (max-width: 560px) { #rsa-sim .rsa-in { grid-template-columns: 1fr; } }
+</style>
+<script>
+  const root = document.getElementById('rsa-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const pmod = (b: bigint, e: bigint, m: bigint) => { let r = 1n; b %= m; while (e > 0n) { if (e & 1n) r = (r * b) % m; b = (b * b) % m; e >>= 1n; } return r; };
+    const gcd = (a: bigint, b: bigint): bigint => (b === 0n ? a : gcd(b, a % b));
+    const inv = (a: bigint, m: bigint) => { let [r0, r1, s0, s1] = [m, a % m, 0n, 1n]; while (r1 !== 0n) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; } return r0 === 1n ? ((s0 % m) + m) % m : -1n; };
+    const fmt = (v: bigint) => Number(v).toLocaleString('ko-KR');
+    function upd() {
+      const p = BigInt(($('rsa-p') as HTMLSelectElement).value), q = BigInt(($('rsa-q') as HTMLSelectElement).value);
+      const e = BigInt(Math.max(3, Math.floor(Number(($('rsa-e') as HTMLInputElement).value) || 3)));
+      const n = p * q, phi = (p - 1n) * (q - 1n);
+      let warn = '';
+      if (p === q) warn = 'p와 q는 서로 다른 소수여야 한다.';
+      const d = inv(e, phi);
+      if (!warn && (gcd(e, phi) !== 1n || d < 0n)) warn = `e = ${e}는 φ(n) = ${phi}와 공약수가 있어 역원이 없다. 다른 e를 골라 보자(3, 7, 17 등).`;
+      $('rsa-n').textContent = fmt(n); $('rsa-phi').textContent = fmt(phi); $('rsa-d').textContent = d > 0n && !warn ? fmt(d) : '-';
+      $('rsa-warn').textContent = warn;
+      const mEl = $('rsa-m') as HTMLInputElement;
+      let m = BigInt(Math.max(0, Math.floor(Number(mEl.value) || 0)));
+      if (m >= n) { m = n - 1n; mEl.value = String(m); }
+      if (warn) { ['rsa-c', 'rsa-dec', 'rsa-s', 'rsa-v'].forEach((id) => ($(id).textContent = '-')); $('rsa-cells').innerHTML = ''; return; }
+      const c = pmod(m, e, n), s = pmod(m, d, n);
+      $('rsa-c').textContent = fmt(c); $('rsa-dec').textContent = fmt(pmod(c, d, n));
+      $('rsa-s').textContent = fmt(s); $('rsa-v').textContent = pmod(s, e, n) === m ? `${fmt(pmod(s, e, n))} · 맞다` : '틀림';
+      const txt = ($('rsa-text') as HTMLInputElement).value.toUpperCase().replace(/[^A-Z ]/g, '');
+      const codes = Array.from(txt).map((ch) => (ch === ' ' ? 27n : BigInt(ch.charCodeAt(0) - 64)));
+      const enc = codes.map((x) => pmod(x, e, n).toString());
+      const count: Record<string, number> = {};
+      enc.forEach((x) => (count[x] = (count[x] || 0) + 1));
+      $('rsa-cells').innerHTML = Array.from(txt).map((ch, i) => `<span class="${count[enc[i]] > 1 ? 'rep' : ''}">${ch === ' ' ? '공백' : ch}<b>${enc[i]}</b></span>`).join('');
+    }
+    root.querySelectorAll('select, input').forEach((el) => el.addEventListener('input', upd));
+    upd();
+  }
+</script>
