@@ -14,6 +14,7 @@ import TwoQubit from '../../components/sims/TwoQubit.astro';
 import Grover from '../../components/sims/Grover.astro';
 import NoiseBudget from '../../components/sims/NoiseBudget.astro';
 import QvEstimator from '../../components/sims/QvEstimator.astro';
+import ThermalPop from '../../components/sims/ThermalPop.astro';
 import Circuit from '../../components/Circuit.astro';
 
 export async function getStaticPaths() {
@@ -40,7 +41,7 @@ const next = chapters[idx + 1];
 const href = (c: (typeof chapters)[number]) => `${base}${bookId}/${chapterSlug(c.id)}/`;
 const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
 const isAppendix = d.order >= 100;
-const components = { Box, Claim, Term, Quiz, Timeline, QecOverhead, BlochSphere, TwoQubit, Grover, NoiseBudget, QvEstimator, Circuit };
+const components = { Box, Claim, Term, Quiz, Timeline, QecOverhead, BlochSphere, TwoQubit, Grover, NoiseBudget, QvEstimator, ThermalPop, Circuit };
 ---
 <Base
   title={`${d.title} — ${book.title}`}

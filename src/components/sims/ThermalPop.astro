@@ -1,0 +1,81 @@
+---
+// 열 들뜸: 주파수 f 의 2준위계가 온도 T 에서 위 준위에 있을 확률 p = 1 / (1 + e^{hf/kT})
+---
+<div class="sim" id="tp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>왜 절대온도 0.01도까지 식혀야 하나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>큐비트 주파수 f<output id="tp-f-out"></output>
+        <input id="tp-f" type="range" min="0.1" max="10" step="0.1" value="5" />
+      </label>
+      <label>온도 T<output id="tp-t-out"></output>
+        <input id="tp-t" type="range" min="0" max="4.5" step="0.01" value="1.3" />
+      </label>
+      <div class="sim-presets">
+        <button type="button" data-t="1.3">희석냉동기 (20 mK)</button>
+        <button type="button" data-t="2.0">100 mK</button>
+        <button type="button" data-t="3.6">액체 헬륨 (4 K)</button>
+        <button type="button" data-t="4.48">상온 (300 K)</button>
+      </div>
+    </div>
+    <div class="sim-out">
+      <div><span>에너지 간격을 온도로 바꾸면 (hf / k)</span><strong id="tp-e"></strong></div>
+      <div><span>hf / kT (클수록 조용하다)</span><strong id="tp-x"></strong></div>
+      <div><span>저절로 1 상태에 가 있을 확률</span><strong id="tp-p"></strong></div>
+      <div><span>큐비트 1,000개 중 저절로 들뜬 개수</span><strong id="tp-n"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>주파수 5 GHz, 20 mK에서 들뜰 확률은 100만 분의 몇 수준이다. 큐비트를 0으로 초기화해 두면 0에 머문다.</li>
+      <li>온도를 100 mK로 올려 보자. 열 때문에 열에 한 개꼴로 저절로 1이 된다. 계산을 시작하기도 전에 오류가 나 있는 셈이다.</li>
+      <li>4 K(액체 헬륨)에서는 0과 1이 거의 반반이다. 큐비트가 아니라 동전이다. 초전도 큐비트에 희석냉동기가 필요한 이유이고, 15장의 냉동기 공급망이 여기서 시작된다.</li>
+      <li>주파수를 0.5 GHz로 낮춰 보자(플럭소늄 수준). 같은 온도에서도 훨씬 잘 들뜬다. 낮은 주파수 큐비트는 능동 초기화가 필요한 이유다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모델: 큐비트를 2준위계로 보고 볼츠만 분포의 열평형 값만 계산한다. 실제 칩은 마이크로파 배선을 타고 들어오는 열 잡음 때문에 냉동기 온도보다 "뜨겁게" 행동하는 경우가 많고(유효 온도 40~60 mK 수준이 흔하다고 보고된다), 측정 후 능동 초기화로 들뜬 상태를 지운다.</p>
+</div>
+<style is:global>
+  #tp-sim .sim-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #tp-sim .sim-presets button {
+    font: inherit; font-size: .85rem; padding: .3rem .7rem; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer;
+  }
+  #tp-sim .sim-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('tp-sim');
+  if (root) {
+    const fEl = document.getElementById('tp-f') as HTMLInputElement;
+    const tEl = document.getElementById('tp-t') as HTMLInputElement;
+    const set = (id: string, v: string) => { document.getElementById(id)!.textContent = v; };
+    const H = 6.62607015e-34, K = 1.380649e-23;
+    const sup = (n: number) => String(n).split('').map((c) => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]).join('');
+    const sci = (x: number) => {
+      if (x === 0) return '0';
+      if (x >= 0.001) return x.toPrecision(3);
+      const e = Math.floor(Math.log10(x));
+      return `${(x / 10 ** e).toFixed(1)}×10${sup(e)}`;
+    };
+    const fmtT = (mK: number) => (mK >= 1000 ? `${(mK / 1000).toPrecision(3)} K` : `${mK.toPrecision(3)} mK`);
+    function update() {
+      const f = Number(fEl.value) * 1e9;
+      const mK = 10 ** Number(tEl.value);
+      const T = mK / 1000;
+      const x = (H * f) / (K * T);
+      const p = 1 / (1 + Math.exp(x));
+      set('tp-f-out', `${Number(fEl.value).toFixed(1)} GHz`);
+      set('tp-t-out', fmtT(mK));
+      set('tp-e', fmtT(((H * f) / K) * 1000));
+      set('tp-x', x.toFixed(x < 10 ? 2 : 1));
+      set('tp-p', p < 1e-300 ? '사실상 0' : `${sci(p * 100)}%`);
+      const n = p * 1000;
+      set('tp-n', n < 0.001 ? `${sci(n)}개 (사실상 0)` : `${n < 10 ? n.toPrecision(2) : Math.round(n)}개`);
+    }
+    fEl.addEventListener('input', update);
+    tEl.addEventListener('input', update);
+    root.querySelectorAll<HTMLButtonElement>('.sim-presets button').forEach((b) => b.addEventListener('click', () => { tEl.value = b.dataset.t!; update(); }));
+    update();
+  }
+</script>
