@@ -1,0 +1,82 @@
+---
+// 광자 손실 예산: 광원 → 도파관 → 스위치 → 결합부 → 검출기를 지나는 동안 살아남는 확률.
+// dB 손실은 더하고, 투과율 = 10^(−dB/10). 기준선: 융합 기반 계산(FBQC)의 융합당 광자 손실 문턱 약 10.4%.
+---
+<div class="sim" id="lb-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>광자 하나가 칩을 지나 살아남을 확률</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>도파관 길이<output id="lb-len-out"></output>
+        <input id="lb-len" type="range" min="0" max="50" step="0.5" value="10" />
+      </label>
+      <label>도파관 손실 (cm당)<output id="lb-wg-out"></output>
+        <input id="lb-wg" type="range" min="-3" max="0" step="0.05" value="-1" />
+      </label>
+      <label>지나가는 광 스위치 수<output id="lb-sw-out"></output>
+        <input id="lb-sw" type="range" min="0" max="30" step="1" value="10" />
+      </label>
+      <label>스위치 하나의 손실<output id="lb-swl-out"></output>
+        <input id="lb-swl" type="range" min="-3" max="-0.3" step="0.05" value="-1.3" />
+      </label>
+      <label>칩 · 광섬유 결합부 수 (하나 0.1 dB 가정)<output id="lb-cp-out"></output>
+        <input id="lb-cp" type="range" min="0" max="6" step="1" value="2" />
+      </label>
+      <label>검출기 효율<output id="lb-det-out"></output>
+        <input id="lb-det" type="range" min="80" max="99.9" step="0.1" value="95" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>합계 손실</span><strong id="lb-db"></strong></div>
+      <div><span>광자가 사라질 확률</span><strong id="lb-loss"></strong></div>
+      <div><span>문턱 약 10.4% 대비</span><strong id="lb-vs"></strong></div>
+      <div><span>가장 큰 손실원</span><strong id="lb-top"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(도파관 10 cm × 0.1 dB, 스위치 10개 × 0.05 dB, 결합부 2개, 검출기 95%)에서 손실이 이미 30%를 넘는다. 문턱의 세 배다.</li>
+      <li>문턱 10.4%는 dB로 약 0.48 dB다. 이 예산 안에 광원부터 검출기까지 모든 부품의 손실을 넣어야 한다. 검출기 효율만 95%여도 예산의 절반이 사라진다.</li>
+      <li>스위치 손실을 0.01 dB로, 도파관을 0.01 dB/cm로 낮춰 보자. 그래도 문턱 위다. 결합부를 0개로, 검출기를 99%로 더 올리면 그제야 문턱 아래가 보인다. 모든 부품을 동시에 한 자릿수씩 개선해야 한다는 뜻이고, 광자 회사들이 재료(질화규소)와 공정에 매달리는 이유다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 손실이 서로 독립이라 dB를 더하고, 광원 효율은 빼고 계산했다. 비교 기준 10.4%는 Bartolucci 외(2023)의 "융합 한 번당 광자 손실" 문턱이며, 광자 하나가 지나는 경로 전체 손실과 정의가 정확히 같지는 않다. 문턱은 자원 상태 · 코드 설계에 따라 달라진다.</p>
+</div>
+<script>
+  const root = document.getElementById('lb-sim');
+  if (root) {
+    const g = (id: string) => document.getElementById(id) as HTMLInputElement;
+    const set = (id: string, v: string) => { document.getElementById(id)!.textContent = v; };
+    const ids = ['lb-len', 'lb-wg', 'lb-sw', 'lb-swl', 'lb-cp', 'lb-det'];
+    const d2 = (x: number) => (x < 0.1 ? x.toFixed(3) : x.toFixed(2));
+    function update() {
+      const len = Number(g('lb-len').value);
+      const wg = 10 ** Number(g('lb-wg').value);
+      const sw = Number(g('lb-sw').value);
+      const swl = 10 ** Number(g('lb-swl').value);
+      const cp = Number(g('lb-cp').value);
+      const det = Number(g('lb-det').value) / 100;
+      const parts: [string, number][] = [
+        ['도파관', len * wg],
+        ['스위치', sw * swl],
+        ['결합부', cp * 0.1],
+        ['검출기', -10 * Math.log10(det)],
+      ];
+      const db = parts.reduce((a, [, v]) => a + v, 0);
+      const loss = 1 - 10 ** (-db / 10);
+      set('lb-len-out', `${len} cm`);
+      set('lb-wg-out', `${d2(wg)} dB`);
+      set('lb-sw-out', `${sw}개`);
+      set('lb-swl-out', `${d2(swl)} dB`);
+      set('lb-cp-out', `${cp}개`);
+      set('lb-det-out', `${det * 100 >= 99.5 ? (det * 100).toFixed(1) : (det * 100).toFixed(1)}%`);
+      set('lb-db', `${db.toFixed(2)} dB`);
+      set('lb-loss', `${(loss * 100).toFixed(1)}%`);
+      set('lb-vs', loss <= 0.104 ? `문턱 아래 (여유 ${((0.104 - loss) * 100).toFixed(1)}%p)` : `문턱의 ${(loss / 0.104).toFixed(1)}배`);
+      const top = parts.slice().sort((a, b) => b[1] - a[1])[0];
+      set('lb-top', db > 0 ? `${top[0]} (${Math.round((top[1] / db) * 100)}%)` : '—');
+    }
+    ids.forEach((id) => g(id).addEventListener('input', update));
+    update();
+  }
+</script>
