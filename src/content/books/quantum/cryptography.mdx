@@ -4,84 +4,214 @@ part: p4
 order: 20
 question: "암호가 깨지는 날은 언제이고, 그 전에 무엇을 바꿔야 하나?"
 goals:
-  - "RSA · 타원곡선 암호가 쇼어 알고리즘에 깨지는 원리를 안다"
-  - "자원 추정이 2012 → 2019 → 2025년 어떻게 줄었는지 추적한다"
-  - "\"지금 저장, 나중에 해독(HNDL)\" 위협과 이행 일정을 정리한다"
-  - "PQC 표준과 이행 시장, QKD와의 차이를 안다"
-status: outline
+  - "쇼어 알고리즘에 깨지는 암호와 버티는 암호를 구분한다"
+  - "RSA · 타원곡선 해독 자원 추정이 2012 → 2026년 어떻게 줄었는지 추적한다"
+  - "1~19장의 Q-Day 계산서를 한 표로 합산하고 시나리오별 시점을 낸다"
+  - "'지금 저장, 나중에 해독' 위협과 모스카 부등식을 이해한다"
+  - "PQC 표준 · 이행 일정 · 시장을 정리한다"
+status: draft
 updated: 2026-12-06
+asOf: 2026-12-06
 ---
+
+이 책은 1장부터 "RSA-2048을 깨는 기계"를 기준 사례로 삼아 왔다. 이 장에서 그 계산서를 닫는다. 칸마다 어디까지 왔는지 모으고, 언제쯤 다 채워질지 시나리오를 낸다.
+
+그런데 이 장을 쓰는 사이 기준이 바뀌었다. 2026년 3월 구글 연구진은 **타원곡선 암호**(비트코인 서명, 인터넷 연결의 키 교환에 쓰이는 방식)를 깨는 데 RSA-2048보다 훨씬 작은 기계, 물리 큐비트 50만 개 미만으로 **몇 분** 안에 가능하다는 추정을 냈다. Q-Day의 첫 피해자는 RSA가 아니라 타원곡선일 가능성이 높아졌다.
+
+그리고 이 장의 두 번째 결론은 첫 번째보다 중요하다. **Q-Day가 언제 오든, 바꾸는 일은 지금 시작해야 한다.** 그 이유가 "지금 저장, 나중에 해독" 위협과 모스카 부등식이다.
 
 ## 무엇이 깨지고 무엇이 버티나
 
-다룰 것:
+| 암호 | 쓰이는 곳 | 양자 공격 | 결과 |
+|---|---|---|---|
+| RSA | 인증서, 옛 키 교환, 전자서명 | 쇼어(지수 향상) | **깨진다** |
+| 타원곡선(ECDH · ECDSA · EdDSA) | 오늘의 인터넷 키 교환 대부분(TLS), 비트코인 · 이더리움 서명, 메신저 | 쇼어 | **깨진다**. RSA보다 적은 자원으로 |
+| 디피-헬먼(유한체) | 옛 키 교환 | 쇼어 | **깨진다** |
+| AES(대칭키 암호) | 데이터 자체의 암호화 | 그로버(제곱근) | 버틴다. AES-256이면 여유가 크다 |
+| SHA-2 · SHA-3(해시) | 무결성 확인, 비밀번호 저장, 채굴 | 그로버 | 버틴다 |
 
-- RSA, 타원곡선(ECDSA, 비트코인 서명 포함)은 깨진다
-- AES · SHA는 키·출력 길이를 늘리면 버틴다
+구조는 단순하다. **공개키 암호**(서로 모르는 두 사람이 비밀을 나누고 서명을 확인하는 방식)는 쇼어 알고리즘에 깨진다. **대칭키 암호와 해시**는 그로버의 제곱근 향상만 받으므로, 19장의 계산기처럼 오류 정정 비용까지 넣으면 사실상 위협이 되지 않는다. NIST도 AES와 SHA-2 · SHA-3을 계속 승인한다.[^ir8547] <Claim level="official" />
 
-## 자원 추정의 역사
+문제는 인터넷의 모든 보안 연결이 처음에 공개키 암호로 대칭키를 나눈다는 점이다. 공개키가 깨지면 그 연결로 나눈 대칭키도 드러난다.
 
-다룰 것:
+## 자원 추정의 역사: 10억에서 50만으로
 
-- 2010년대 초반 추정들(Fowler 외 2012 등, 원문 수치 확인 필요) → Gidney-Ekerå(2019) 2천만 → Gidney(2025) 100만 미만(6장에서 확인)
-- 근사 잉여 산술(Chevignard · Fouque · Schrottenloher 2024)의 논리 큐비트 약 0.5n, 토폴리 약 2조 개 추정
-- 타원곡선 추정(Roetteler 외 2017)
+| 연도 | 대상 | 추정 | 무엇이 줄였나 |
+|---|---|---|---|
+| 2012 | RSA-2048 | 물리 큐비트 약 10억 개, 약 하루(Fowler 외)[^fowler] <Claim level="peer" /> | 표면 코드로 처음 종단 간 계산 |
+| 2017 | 타원곡선 P-256 | 논리 큐비트 약 2,330개, Toffoli 약 1.3×10¹¹(Roetteler 외)[^roetteler] <Claim level="peer" /> | 타원곡선 첫 회로 수준 추정 |
+| 2019 | RSA-2048 | 물리 큐비트 2,000만 개, 8시간(Gidney · Ekerå)[^ge] <Claim level="peer" /> | 산술 회로 · 마법 상태 공장 개선 |
+| 2024 | RSA-2048 | 논리 큐비트 약 0.5n(약 1,700개 미만), Toffoli 약 2조 개(Chevignard · Fouque · Schrottenloher)[^cfs] <Claim level="peer" /> | 큐비트를 줄이는 대신 게이트를 늘림 |
+| 2025 | RSA-2048 | 논리 1,399개, Toffoli 6.5×10⁹, **물리 약 90만 개, 약 5일**(Gidney)[^g25] <Claim level="preprint" /> | 2024년 기법 + 게이트 100배 이상 절감 |
+| 2026 | 타원곡선 256비트 | 논리 1,200개 미만, Toffoli 9,000만 미만, **물리 50만 개 미만, 수 분**(구글 외)[^ecc] <Claim level="peer" /> | 타원곡선 점 덧셈 회로 최적화 |
+
+같은 하드웨어 가정(오류 0.1%, 주기 1 μs)에서 RSA는 14년 동안 약 1,000분의 1로 줄었다. 18장에서 말한 대로 이것은 하드웨어 성과가 아니다. 하드웨어가 멈춰 있어도 Q-Day는 논문으로 다가온다.
+
+### 타원곡선 추정이 특별한 이유
+
+2026년 구글 추정에서 숫자보다 중요한 것은 "**수 분**"이라는 실행 시간이다. 비트코인 거래는 네트워크에 공개된 뒤 블록에 담기기까지 평균 약 10분을 기다린다. 이 사이에 거래의 공개키에서 비밀키를 계산해 내면, 같은 돈을 다른 주소로 보내는 거래를 끼워 넣을 수 있다. 저자들은 첫 "빠른 주기" 양자컴퓨터가 이런 **송금 중 공격**을 가능하게 할 것이라 경고하고, 취약한 암호화폐 공동체가 지체 없이 PQC로 옮겨 가라고 촉구했다.[^ecc]
+
+공개 방식도 새로웠다. 구글은 해독 회로 자체를 공개하지 않고, 회로가 존재하며 주장한 자원으로 작동한다는 사실만 **영지식 증명**으로 검증할 수 있게 했다.[^googleblog] <Claim level="press" /> 공격 설계도를 내놓지 않고 위험을 알리는 방식이다. 암호 분야의 "책임 있는 공개" 관행이 양자 공격에도 들어온 것이다.
 
 ## Q-Day 계산서 합산
 
-다룰 것:
+1장부터 채워 온 칸을 한 표로 모은다. "필요"는 Gidney(2025) 가정이고, 타원곡선은 규모가 조금 작다.
 
-- 1~19장에서 채운 칸을 한 표로 모아 시나리오별 시점 추정
+| 칸 | 필요 | 2026년 12월 현재 최선 | 출처 장 |
+|---|---|---|---|
+| 2큐비트 오류율 | 0.1% | 이온 2큐비트 0.079%(유효 0.2%), 초전도 약 0.3% | 7 · 9 · 14 |
+| 물리 큐비트 | 약 90만(RSA) · 50만 미만(타원곡선) | 중성원자 배열 6,100개, 초전도 운영 칩 156개 | 10 · 14 |
+| 오류 정정 주기 | 1 μs | 초전도 약 1.1 μs(충족), 이온 수십 ms | 8 · 9 · 14 |
+| 반응 시간(디코딩) | 10 μs | 실시간 디코딩 시연 약 63 μs(초전도) | 16 |
+| 논리 큐비트 · 연산 | 1,399개 · Toffoli 65억 | 논리 큐비트 수십 개 수준 시연 | 6 · 7 · 10 |
+| 냉동기 · 연결 | 약 900대 + 냉동기 간 링크(초전도) | 1,000큐비트급 냉동기, 2대 연결 시연 | 15 |
+| 제어 · 데이터 | 채널 약 220만, 신드롬 초당 약 450 Gb | 랙당 1,000채널, GPU 연결 400 Gb/s | 16 |
+| 제조 | 칩 수백 장을 같은 품질로 | 웨이퍼 단위 수율 미공개 | 17 |
+
+한 방식이 모든 칸을 채운 경우는 없다(14장). 가장 먼 칸은 **물리 큐비트 규모**로, 초전도 기준 수천 배가 남았다.
+
+### 시나리오
+
+공식 로드맵과 전문가 설문을 기준으로 세 시나리오를 둔다. 이 표는 **이 책의 판단**이다.
+
+| 시나리오 | 타원곡선 해독 가능 시점 | 근거 |
+|---|---|---|
+| 낙관 | 2030~2032 | 큐비트 수가 해마다 두 배 이상 늘고, qLDPC 같은 코드가 필요한 물리 큐비트를 더 줄이는 경우 |
+| 기준 | 2033~2037 | IBM의 2033년 이후 목표 Blue Jay(논리 큐비트 2,000개, 연산 10억 번)[^ibm] <Claim level="press" />가 타원곡선 추정(논리 1,200개 미만, Toffoli 9,000만 미만)을 넘는 규모다(필자 비교, 코드 · 구조 차이 있음). 전문가 설문의 "10년 안 28~49%"와도 맞는다[^gri] <Claim level="press" /> |
+| 비관 | 2040년 이후 | 배선 · 냉동기 연결 · 수율(15~17장) 중 하나가 막혀 큐비트 증가가 둔화되는 경우 |
+
+<QDayClock />
 
 ## 지금 저장, 나중에 해독
 
-다룰 것:
+Q-Day가 2035년이라면 2026년에 할 일이 있을까? 있다. 오늘 암호화해 주고받은 데이터를 누군가 **지금 저장해 두었다가** Q-Day 뒤에 해독할 수 있기 때문이다. 이를 "지금 저장, 나중에 해독"(HNDL, Harvest Now Decrypt Later)이라 한다. 국가 기밀, 의료 기록, 유전체 정보, 장기 금융 계약처럼 10~30년 뒤에도 비밀이어야 하는 정보는 이미 위험하다.
 
-- 수명이 긴 비밀(국가 기밀, 의료, 금융)은 이미 위험
-- 모스카 부등식: 보존 기간 + 교체 기간 > 위협 도래 시간이면 늦었다
+워털루대 미셸 모스카는 이를 부등식 하나로 정리했다.
+
+$$
+x + y > z
+$$
+
+이 부등식이 성립하면 이미 늦은 것이다.
+
+- $x$: 그 정보가 비밀로 남아야 하는 기간
+- $y$: 조직이 암호 체계를 전부 바꾸는 데 걸리는 기간(대형 조직은 5~10년 이상)
+- $z$: 암호를 깨는 양자컴퓨터가 나올 때까지 남은 기간
+
+위 계산기의 x · y 막대가 이 판정을 한다. 의료 기록(x = 25년)이면 Q-Day가 2050년대라도 이미 늦다. **Q-Day 날짜 논쟁과 상관없이 PQC 전환을 지금 시작해야 하는 이유**가 이것이다.
 
 ## 양자내성암호(PQC) 표준
 
-다룰 것:
+**양자내성암호**는 양자컴퓨터로도 풀기 어렵다고 믿어지는 수학 문제(격자, 해시, 부호)에 기반한 새 공개키 암호다. 양자 장비가 필요 없고 소프트웨어 업데이트로 바꿀 수 있다.
 
-- NIST FIPS 203(ML-KEM), 204(ML-DSA), 205(SLH-DSA), 2024-08-13 발표
-- NIST IR 8547의 이행 일정, 미국 NSA CNSA 2.0
+| 표준 | 알고리즘 | 용도 | 상태 |
+|---|---|---|---|
+| FIPS 203 | ML-KEM(옛 이름 Kyber) | 키 교환 | 2024-08-13 확정[^fips] <Claim level="official" /> |
+| FIPS 204 | ML-DSA(Dilithium) | 전자서명 | 2024-08-13 확정 |
+| FIPS 205 | SLH-DSA(SPHINCS+) | 전자서명(해시 기반, 예비) | 2024-08-13 확정 |
+| FIPS 206 | FN-DSA(Falcon) | 전자서명(짧은 서명) | 초안 단계 |
+| (예정) | HQC | 키 교환(ML-KEM의 예비) | 2025년 선정, 표준 작업 중[^hqc] <Claim level="press" /> |
+
+### 이행 일정
+
+| 주체 | 일정 |
+|---|---|
+| NIST IR 8547 최종본(2026-10) | 양자에 취약한 공개키 알고리즘은 키 길이와 무관하게 **2030년 이후 비권장, 2035년 이후 금지**[^ir8547] <Claim level="official" /> |
+| 미국 NSA CNSA 2.0(국가안보 시스템) | 소프트웨어 · 펌웨어 서명 2030년, 네트워크 장비 2030년, 브라우저 · 서버 · 클라우드 · 운영체제 2033년까지 PQC만 사용[^cnsa] <Claim level="official" /> |
+| 한국 | 2023년 PQC 전환 마스터플랜으로 2035년까지 국가 주요 정보통신 기반시설 전환 목표. 2025년 1월 자체 공모전 KpqC 최종 선정: 전자서명 HAETAE · AIMer, 키 교환 SMAUG-T · NTRU+[^kpqc] <Claim level="press" /> |
+
+### 실제 전환은 어디까지 왔나
+
+인터넷 연결의 키 교환은 생각보다 빨리 바뀌었다. 크롬 등 주요 브라우저가 기존 타원곡선과 ML-KEM을 함께 쓰는 혼합 방식(X25519MLKEM768)을 기본으로 켜면서, Cloudflare를 지나는 브라우저 트래픽 중 양자내성 키 교환의 비중은 2024년 초 3% 미만에서 2026년 2월 60% 이상으로 올랐다.[^cf] <Claim level="press" />
+
+반면 **서명과 인증서**, 그리고 수명이 긴 장비(산업 제어, 자동차, 스마트카드, 위성, 금융 단말)는 훨씬 느리다. 서명 크기가 커져 프로토콜과 하드웨어를 고쳐야 하고, 한번 설치하면 10~20년 쓰는 장비가 많기 때문이다. 비트코인처럼 합의로 규칙을 바꾸는 시스템은 기술보다 **합의**가 병목이다.
 
 ## PQC 이행 시장
 
-다룰 것:
+PQC는 양자컴퓨터가 늦게 와도 생기는 **확정된 지출**이다. 규제 일정(2030 · 2035)이 정해져 있어 "양자 산업" 중 가장 예측 가능한 시장일 수 있다. 다만 돈이 어디로 가는지는 따져 봐야 한다.
 
-- 누가 무엇을 파나: 칩(HSM, 보안칩), 소프트웨어, 컨설팅
-- 한국의 PQC 정책
-
-## QKD는 다른 이야기
-
-다룰 것:
-
-- 양자 키 분배의 원리와 한계, PQC와의 관계 — 21장
-
-<Box kind="qday">
-
-이 책의 사례를 여기서 합산한다. 칸마다 출처 장과 근거 등급을 붙이고, 낙관 · 기준 · 비관 세 시나리오로 시점을 낸다.
-
-</Box>
+| 층 | 내용 | 돈이 되나 |
+|---|---|---|
+| 브라우저 · 운영체제 · 클라우드 | 소프트웨어 업데이트로 무료 반영 | 별도 매출이 거의 없다 |
+| 하드웨어 보안 모듈(HSM) · 보안 칩 | 인증 기관, 은행, 스마트카드, IoT 칩 교체 | **교체 수요**가 생긴다. 장비 수명 주기가 길수록 크다 |
+| 암호 자산 조사 · 컨설팅 | 조직 안 어디에 어떤 암호가 있는지 목록화하고 전환 계획 수립 | 규제 대응 수요. 사람 중심 사업 |
+| PQC 소프트웨어 · IP | 라이브러리, 칩 설계 IP | 표준이 공개돼 차별화가 어렵다 |
 
 <Box kind="money">
 
-PQC 교체는 양자컴퓨터가 늦게 와도 생기는 확정된 지출이다. 규제 일정이 정해져 있어 "양자 산업" 중 가장 예측 가능한 시장일 수 있다.
+**돈의 흐름: PQC는 "양자 산업"이 아니라 "보안 교체 주기"다.**
+
+- 확정된 수요지만, 가장 큰 부분(브라우저 · 운영체제)은 무료 업데이트로 흡수된다. 매출은 **하드웨어 교체**(HSM, 보안 칩, 장기 수명 장비)와 **조사 · 컨설팅**에 몰린다.
+- 시점은 규제가 정한다. 2030년(비권장)과 2035년(금지) 전에 교체 수요가 몰린다. 양자컴퓨터 하드웨어 회사의 성패와 무관하다.
+- 한국 PQC 관련주는 17장의 기준처럼 "공시로 확인되는 PQC 매출"로 걸러야 한다(26장). 공공 부문의 2035년 목표가 국내 수요의 축이다.
+
+</Box>
+
+<Box kind="note">
+
+**QKD는 다른 이야기다.** 양자 키 분배(QKD)는 양자역학으로 도청을 감지하는 방식으로, 전용 광섬유나 위성 장비가 필요하다. PQC가 소프트웨어 교체라면 QKD는 하드웨어 신규 구축이다. 미국 NSA는 국가안보 시스템에 QKD를 권장하지 않고 PQC를 택했다. 원리와 시장은 21장에서 본다.
 
 </Box>
 
 <Box kind="check">
 
-NIST IR 8547 최종본 여부와 일정(2030년 이후 권고 중단, 2035년 금지로 알려진 초안)을 원문으로 확인.
+- NIST IR 8547 최종본 원문(nvlpubs.nist.gov)의 세부 일정. 보도 일부는 비권장 기간을 2031~2035로 표기
+- 미국 연방 기관 기한(행정명령 14412, OMB M-26-15에 따른 2030 · 2031년 기한 보도) 원문
+- Fowler 외(2012) 원문 수치(10억은 Gidney · Ekerå 2019 비교표 기준, 다른 문헌은 약 2.3억으로 요약)
+- Chevignard 외(2024) 논리 큐비트 수(1,700 미만 · 1,730 등 표기 차이)
+- Global Risk Institute 2025년 보고서 원문(28~49%는 2차 출처)
+- HQC 표준 초안 발표 여부, FIPS 206 최종 여부
+- 한국 PQC 전환 마스터플랜 원문과 연도별 세부 일정
 
 </Box>
 
-## 조사할 원자료
+<Box kind="summary">
 
-- NIST FIPS 203 / 204 / 205 (2024)
-- NIST IR 8547, Transition to Post-Quantum Cryptography Standards (초안 2024-11)
-- M. Roetteler 외, "Quantum resource estimates for computing elliptic curve discrete logarithms", ASIACRYPT (2017)
-- Global Risk Institute, Quantum Threat Timeline Report (연간)
-- Gidney-Ekerå (2021), Gidney (2025) — 6장과 공유
+1. 공개키 암호(RSA · 타원곡선 · 디피-헬먼)는 쇼어 알고리즘에 깨지고, 대칭키 암호와 해시는 길이만 충분하면 버틴다.
+2. RSA-2048 해독 추정은 2012년 물리 큐비트 약 10억 개에서 2025년 약 90만 개로 줄었다. 하드웨어가 아니라 알고리즘의 성과다.
+3. 2026년 구글 추정으로 타원곡선은 50만 큐비트 미만 · 수 분으로, RSA보다 먼저 깨질 가능성이 높아졌다. 수 분이라는 시간은 비트코인 송금 중 공격을 가능하게 한다.
+4. Q-Day 계산서에서 가장 먼 칸은 물리 큐비트 규모다. 이 책의 기준 시나리오는 타원곡선 해독 2033~2037년이다.
+5. 모스카 부등식(x + y > z): 오래 지켜야 할 비밀은 Q-Day 날짜와 무관하게 이미 늦었을 수 있다.
+6. PQC 표준(FIPS 203 · 204 · 205)이 2024년 확정됐고, NIST는 취약한 공개키를 2030년 이후 비권장, 2035년 이후 금지한다. 한국도 2035년을 목표로 한다.
+7. PQC는 확정된 지출이지만 상당 부분이 무료 업데이트로 흡수되고, 매출은 하드웨어 교체와 컨설팅에 몰린다.
+
+</Box>
+
+## 확인 퀴즈
+
+<Quiz
+  q="AES-256으로 암호화한 파일이 양자컴퓨터 시대에 위험해지는 가장 현실적인 경로는?"
+  choices={['그로버 알고리즘으로 AES-256을 직접 깬다', '파일을 주고받을 때 AES 키를 나눈 공개키 암호(RSA · 타원곡선)가 쇼어 알고리즘에 깨진다', 'AES는 양자컴퓨터에서 실행되지 않는다', '해시 함수가 깨진다']}
+  answer={1}
+  why="대칭키 자체는 그로버의 제곱근 향상만 받아 버틴다. 그러나 그 키를 나누는 데 쓴 공개키 암호가 깨지면 저장해 둔 통신 기록에서 키를 되찾을 수 있다."
+/>
+
+<Quiz
+  q="2026년 구글의 타원곡선 해독 추정에서 ‘수 분’이라는 실행 시간이 특히 중요한 이유는?"
+  choices={['논문이 짧아서', '비트코인 거래가 블록에 담기기까지의 대기 시간(평균 약 10분) 안에 비밀키를 계산해 송금을 가로챌 수 있기 때문', '양자컴퓨터 전기료가 싸져서', 'RSA가 더 이상 쓰이지 않아서']}
+  answer={1}
+  why="RSA 해독의 5일과 달리, 수 분은 공개된 거래가 확정되기 전에 공격할 수 있는 시간이다. 저장 후 해독이 아니라 실시간 공격이 가능해진다."
+/>
+
+<Quiz
+  q="병원이 25년간 비밀이어야 하는 기록을 보관하고, 암호 전환에 7년이 걸린다. Q-Day가 15년 뒤라면 모스카 부등식의 판정은?"
+  choices={['여유가 있다', '25 + 7 = 32 > 15 이므로 이미 늦었다', '판정할 수 없다', 'Q-Day가 오면 그때 바꾸면 된다']}
+  answer={1}
+  why="x + y > z 이면 늦은 것이다. 오늘 전송 · 저장되는 기록은 Q-Day 이후에도 비밀이어야 하므로 지금 저장해 둔 공격자에게 노출된다."
+/>
+
+[^ir8547]: NIST IR 8547, "Transition to Post-Quantum Cryptography Standards" 최종본(2026-10). https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf · 요약: https://quantumcomputingreport.com/nist-releases-final-ir-8547-establishing-definitive-post-quantum-cryptography-transition-timeline-and-deprecation-schedules/amp/
+[^fowler]: A. Fowler 외, "Surface codes: Towards practical large-scale quantum computation", Physical Review A 86, 032324 (2012). 수치는 Gidney · Ekerå(2019) 비교표 기준(오류 0.1%, 주기 1 μs). 이 표의 각주는 마법 상태 생산분만 약 2.2억이라고 적는다.
+[^roetteler]: M. Roetteler, M. Naehrig, K. Svore, K. Lauter, "Quantum resource estimates for computing elliptic curve discrete logarithms", ASIACRYPT 2017. arXiv:1706.06752. P-256 수치는 후속 문헌의 인용(2차 출처).
+[^ge]: C. Gidney, M. Ekerå, "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits", Quantum 5, 433 (2021). arXiv:1905.09749
+[^cfs]: C. Chevignard, P.-A. Fouque, A. Schrottenloher, "Reducing the number of qubits in quantum factoring", IACR ePrint 2024/222, CRYPTO 2025. Toffoli 수는 Gidney(2025)의 요약. https://eprint.iacr.org/2024/222
+[^g25]: C. Gidney, "How to factor 2048 bit RSA integers with less than a million noisy qubits", arXiv:2505.15917 (2025).
+[^ecc]: R. Babbush, C. Gidney 외, "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations", arXiv:2603.28846 (2026-03-30), IACR ePrint 2026/625, PRX Quantum 게재 승인. https://arxiv.org/abs/2603.28846
+[^googleblog]: Google Research, "Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly" (2026). https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/
+[^ibm]: IBM, "IBM Sets the Course to Build World's First Large-Scale, Fault-Tolerant Quantum Computer" (2025-06-10). https://newsroom.ibm.com/2025-06-10-IBM-Sets-the-Course-to-Build-Worlds-First-Large-Scale,-Fault-Tolerant-Quantum-Computer-at-New-IBM-Quantum-Data-Center
+[^gri]: Global Risk Institute · evolutionQ(M. Mosca, M. Piani), "Quantum Threat Timeline Report 2025". 전문가 26명. 28~49%는 2차 출처 요약. https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/
+[^fips]: NIST, FIPS 203 · 204 · 205 (2024-08-13). https://csrc.nist.gov/pubs/fips/203/final
+[^hqc]: SecurityWeek, "NIST Announces HQC as Fifth Standardized Post-Quantum Algorithm" (2025). https://www.securityweek.com/nist-announces-hqc-as-fifth-standardized-post-quantum-algorithm/
+[^cnsa]: NSA, "Commercial National Security Algorithm Suite 2.0" 권고 및 FAQ. 일정 요약: https://www.entrust.com/blog/2022/10/nsa-announces-new-post-quantum-resistant-algorithm-suite-2-0-and-transition-timetable
+[^kpqc]: 프랑스 ANSSI, "L'algorithme HAETAE lauréat de la compétition coréenne de cryptographie post-quantique" (2025). https://cyber.gouv.fr/actualites/lalgorithme-haetae-laureat-de-la-competition-coreenne-de-cryptographie-post-quantique · 2035년 목표: 다음뉴스 "2026 양자보안 솔루션 리포트" (2026-02-12). https://v.daum.net/v/20260212151751457
+[^cf]: Cloudflare, "Post-Quantum Encryption and Key Transparency on Cloudflare Radar" (2026-02-27). https://developers.cloudflare.com/changelog/post/2026-02-27-radar-pq-key-transparency/
