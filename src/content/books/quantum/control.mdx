@@ -4,46 +4,161 @@ part: p3
 order: 16
 question: "큐비트 하나를 움직이는 데 어떤 장비가 얼마나 붙나?"
 goals:
-  - "마이크로파·레이저 제어 체인을 처음부터 끝까지 따라간다"
-  - "큐비트 수에 비례하는 채널 수 병목을 이해한다"
-  - "극저온 CMOS와 실시간 디코더의 역할을 안다"
-status: outline
+  - "마이크로파 · 레이저 제어 체인을 처음부터 끝까지 따라간다"
+  - "큐비트 수에 비례하는 채널 수 병목을 숫자로 본다"
+  - "극저온 제어 칩이 왜 필요하고 무엇이 막혀 있는지 안다"
+  - "실시간 디코더와 GPU 연결(NVQLink)의 역할을 이해한다"
+  - "제어 장비 업체 지형과 돈의 흐름을 정리한다"
+status: draft
 updated: 2026-12-06
+asOf: 2026-12-06
 ---
 
-## 제어 체인
+냉동기 안의 큐비트 칩은 혼자서는 아무것도 하지 못한다. 게이트 하나를 걸 때마다 상온의 전자 장비가 정확한 모양의 마이크로파 펄스를 만들어 내려보내고, 측정할 때마다 돌아온 미약한 신호를 증폭해 0과 1로 읽어 낸다. 사진 속 양자컴퓨터 옆에 늘어선 랙들이 이 일을 한다.
 
-다룰 것:
+이 층은 3부에서 **이미 매출이 나는** 곳이다. 큐비트 칩을 직접 만드는 연구소도 제어 장비는 사서 쓰는 경우가 많다. 그리고 큐비트가 늘면 장비도 거의 비례해서 는다. 이 장은 신호가 지나가는 길을 따라가며, 그 비례 관계가 어디서 무너지는지를 본다.
 
-- 파형 생성(AWG) → 상향 변환 → 감쇠 → 큐비트 → 증폭 → 판독
+## 신호가 지나가는 길
+
+초전도 큐비트 기준으로, 게이트 하나와 측정 하나가 지나가는 길은 다음과 같다.
+
+**보내는 쪽 (게이트)**
+
+1. **컴파일러**가 회로를 펄스 일정표로 바꾼다. "큐비트 3번에 20나노초짜리 펄스"처럼.
+2. **파형 발생기**(AWG, 고속 DAC)가 그 펄스 모양을 초당 수십억 번 찍어 낸다.
+3. 이 신호를 큐비트 주파수(대략 4~8 GHz)로 **올려 바꾼다**(상향 변환). 요즘은 RF 신호를 디지털로 바로 만드는 칩(RFSoC)이 이 단계를 흡수하는 추세다.
+4. 동축 케이블이 냉동기 안으로 신호를 내려보낸다. 단계마다 **감쇠기**가 상온의 열잡음을 걸러 낸다(15장의 신호 열이 여기서 생긴다).
+5. 큐비트가 펄스를 받아 상태를 바꾼다.
+
+**받는 쪽 (측정)**
+
+1. 큐비트마다 붙은 공진기에 약한 탐침 신호를 보낸다. 큐비트가 0이냐 1이냐에 따라 돌아오는 신호의 위상이 살짝 달라진다.
+2. 신호가 너무 약해서 혼합실 근처의 **양자 한계 증폭기**(TWPA 등)로 먼저 키우고, 4 K 단계의 **HEMT 증폭기**로 한 번 더 키운다.
+3. 상온에서 다시 증폭해 **ADC**로 디지털화하고, FPGA가 위상을 계산해 0 또는 1을 판정한다. 여기까지가 대략 1 μs 안팎이다.
+
+이온트랩과 중성원자는 길이 다르다. 게이트를 레이저로 걸기 때문에 마이크로파 대신 **레이저와 음향광학 소자**(AOM · AOD, 빛의 세기와 방향을 전기 신호로 바꾸는 소자)가 핵심이고, 판독은 원자가 내는 빛을 카메라나 광검출기로 센다. 이온을 옮기는 트랩 전극에는 수백 채널의 DAC가 붙는다. 장비 목록은 달라도 "큐비트 수에 비례해 채널이 는다"는 구조는 같다.
 
 ## 채널 수 병목
 
-다룰 것:
+초전도 큐비트 하나에는 보통 **구동선**과 **주파수 조절선**이 하나씩 붙고, 판독선은 여러 큐비트가 주파수를 나눠 한 선을 같이 쓴다(주파수 다중화). 대략 큐비트당 2~3채널이다. 페르미 연구소는 상용 장비를 조합하면 **큐비트당 수만 달러**가 들 수 있다고 썼다.[^fnal] <Claim level="press" /> 이 연구소가 시카고대와 만든 오픈소스 보드 QICK는 기존 장비보다 제작비가 약 10분의 1이고, 가장 단순한 구성으로 큐비트 8개를 다룬다.
 
-- 큐비트당 필요한 채널, 랙 하나의 비용 — 조사
+2026년 3월 Zurich Instruments는 19인치 랙 하나에 **1,000채널 이상**을 넣는 제어 시스템 ZQCS를 발표했다.[^zqcs] <Claim level="press" /> 이 숫자로 계산해 보면 문제가 바로 보인다.
 
-## 극저온 CMOS
+<ControlBudget />
 
-다룰 것:
+<Box kind="qday">
 
-- 제어 전자장치를 냉동기 안으로
+**Q-Day 계산서 — 제어 칸.** 물리 큐비트 약 90만 개, 큐비트당 2.5채널이면 채널이 약 **220만 개**, 랙당 1,000채널이면 상온 랙 **2,200개 이상**이다. 냉동기 약 900대(15장)마다 랙 두세 개와 동축선 수천 가닥이 붙는다. 그리고 표면 코드의 측정 결과(신드롬)가 1 μs마다 쏟아진다. 큐비트 절반이 1비트씩이면 **초당 약 450 Gb**이고, Gidney(2025)의 가정은 이것을 측정 후 **10 μs 안에** 해독해 다음 동작을 정하는 것이다(반응 시간). 계산서에 "제어 채널 수"와 "디코더 처리량" 두 칸이 생긴다.
 
-## 실시간 디코더와 양자-HPC 연결
+</Box>
 
-다룰 것:
+## 극저온 제어 칩: 랙을 냉동기 안으로
 
-- FPGA · ASIC · GPU, NVIDIA의 역할 — 6장 디코더와 연결
+선 수 문제의 정공법은 제어 장비를 냉동기 안으로 들여보내는 것이다. 4 K 단계에 제어 칩을 두면 상온에서 내려오는 선은 디지털 몇 가닥으로 줄고, 칩이 그 자리에서 큐비트별 신호를 만든다. 이를 **극저온 CMOS**(cryo-CMOS)라 한다. 보통 반도체 공정으로 만들되 4 K에서 동작하도록 설계한 칩이다.
 
-## 기업
+- **구글**은 2019년 3 K에서 동작하는 큐비트 1개용 제어 칩을 공개했다. 크기 1 × 1.6 mm, 전력 **2 mW 미만**이다.[^google] <Claim level="press" />
+- **인텔**은 22 nm 공정의 극저온 제어 칩 **Horse Ridge**로 실리콘 스핀 큐비트 두 개를 제어해 Nature에 발표했다.[^xue] <Claim level="peer" /> 후속으로 혼합실 근처(10~20 mK)에 두는 칩 **Pando Tree**를 내놨는데, 위에서 받은 신호를 최대 64개 단자로 나눠 줘 4 K와 mK 단계 사이의 선을 줄이는 역할이다.[^pando] <Claim level="press" />
 
-다룰 것:
+문제는 **열**이다. 4 K 단계를 식히는 펄스튜브 냉각기 한 대의 냉각 용량은 약 2 W다(Cryomech PT420 기준).[^pt420] <Claim level="official" /> 큐비트당 2 mW면 냉각기 한 대가 큐비트 1,000개분 제어 칩의 열만 겨우 감당한다. 위 계산기에서 확인했듯 90만 큐비트를 이 전력으로 돌리려면 4 K 냉각기가 900대 필요하다. 극저온 제어 칩이 실용이 되려면 큐비트당 전력이 **0.1 mW 아래**로 내려가야 하고, 그게 이 분야의 핵심 숙제다.
 
-- Quantum Machines, Qblox, Zurich Instruments, Keysight, NVIDIA
-- 레이저: Toptica, Coherent 등
+12장의 "1 K에서 도는 실리콘 스핀 큐비트"가 중요한 이유도 여기서 나온다. 1 K 근처는 냉각 용량이 mK보다 훨씬 크기 때문에, 큐비트와 제어 칩을 같은 칩이나 가까운 단계에 둘 수 있다. 반도체 회사들이 스핀 방식에 관심을 두는 이유 중 하나다.
+
+<Box kind="note">
+
+극저온에서 디지털 펄스를 다루는 다른 길로 **단일 자속 양자**(SFQ) 회로가 있다. 초전도 소자로 만든 디지털 논리라 발열이 작다. 미국 Seeqc가 이 방식을 밀며 "상온 랙을 없애 비용과 복잡도를 자릿수로 줄인다"고 주장한다. 회사 주장이며 대규모 실증은 아직이다.
+
+</Box>
+
+## 실시간 디코더와 GPU
+
+6장에서 오류 정정은 "측정 → 해독 → 보정"을 끊임없이 되풀이한다고 했다. 해독(디코딩)이 측정보다 느리면 처리 못 한 신드롬이 쌓이고, 쌓인 만큼 계산이 기다려야 한다. 그래서 디코더는 **주기마다 들어오는 데이터를 그 속도로 계속** 처리해야 한다.
+
+- **구글 Willow**(2024)는 코드 거리 5에서 실시간 디코딩을 시연했고, 평균 디코딩 지연은 약 63 μs였다(주기 1.1 μs).[^willow] <Claim level="peer" /> 처리량은 따라갔지만 지연은 Gidney 가정(10 μs)보다 6배 이상 길다.
+- **FPGA · 전용 칩**: 영국 Riverlane이 이 길의 대표다. FPGA 기반 디코더 Deltaflow를 여러 하드웨어 회사에 공급하며, 2024년 7,500만 달러, 2026년 1억 4,000만 달러를 조달했다고 보도됐다.[^riverlane] <Claim level="press" />
+- **GPU**: NVIDIA는 2025년 10월 양자 제어 장비와 GPU를 잇는 규격 **NVQLink**를 발표했다. 지연 4 μs 미만, 처리량 400 Gb/s이고, 하드웨어 회사 17곳과 연구소 9곳이 참여했다.[^nvqlink] <Claim level="press" /> Quantinuum Helios(9장)에서 qLDPC 코드용 디코더를 GPU로 돌려 중앙값 **67 μs**에 해독했고, NVIDIA는 이것이 Helios의 요구치(2 ms)보다 32배 빠르다고 밝혔다.[^nvblog] <Claim level="press" />
+
+마지막 숫자를 9장과 같이 읽으면 재밌다. 이온은 주기가 ms 단위라 GPU에 여유가 있다. 같은 67 μs가 초전도 기계(주기 약 1 μs)에서는 60주기가 넘는 지연이다. **느린 방식일수록 GPU 디코딩이 쉽고, 빠른 방식일수록 FPGA · 전용 칩이 필요하다.** 위 계산서의 초당 450 Gb라는 숫자가 NVQLink 한 줄의 처리량(400 Gb/s)과 비슷하다는 점도 눈여겨볼 만하다(필자 계산).
+
+## 누가 만드나
+
+| 회사 | 국가 · 상장 | 위치 |
+|---|---|---|
+| **Quantum Machines** | 이스라엘, 비상장 | 제어 장비 전문 선두권. 2025년 2월 1억 7,000만 달러 조달(누적 2억 8,000만 달러), 양자컴퓨터 개발사의 절반 이상이 고객이라고 밝힘[^qm] <Claim level="press" /> |
+| Zurich Instruments | 스위스, Rohde & Schwarz 그룹 | 측정 장비 회사 출신. 2026년 랙당 1,000채널 이상 ZQCS 발표[^zqcs] |
+| Qblox | 네덜란드, 비상장 | 델프트 공대 출신. 2024년 2,600만 달러 조달[^qblox] <Claim level="press" /> |
+| Keysight | 미국, 뉴욕 상장 | 계측 대기업. 양자 제어 시스템 판매, "세계 최대 규모 제어 시스템 납품"을 내세움[^keysight] <Claim level="press" /> |
+| NVIDIA | 미국, 나스닥 상장 | 큐비트도 제어 장비도 만들지 않고 GPU · 연결 규격(NVQLink) · 소프트웨어(CUDA-Q)로 들어옴 |
+| Riverlane | 영국, 비상장 | 디코더 전문 |
+| 자체 개발 | IBM, 구글 등 | 큰 회사는 제어 장비와 극저온 칩을 스스로 만든다 |
+
+레이저 쪽(이온 · 중성원자 · 광자)은 Toptica(독일, 비상장), Coherent(미국, 뉴욕 상장) 같은 과학용 레이저 회사와 음향광학 소자 · 광학 부품 업체가 공급한다. 17장에서 부품 단위로 다시 본다.
 
 <Box kind="money">
 
-제어 장비는 이미 매출이 나는 층이다. 연구소가 큐비트 칩을 직접 만들더라도 제어 장비는 사서 쓰기 때문이다. 큐비트 수에 비례하는 매출 구조를 숫자로 확인한다.
+**돈의 흐름: 제어 장비는 매출이 나지만, 자리가 옮겨 간다.**
+
+- **지금**: 연구소와 스타트업이 상온 랙을 산다. 큐비트 수에 비례하는 매출이고, Quantum Machines가 고객 수로 보여 주듯 방식을 가리지 않는다. 3부에서 가장 "곡괭이"다운 층이다.
+- **큰 고객은 직접 만든다.** IBM과 구글은 제어 장비를 내재화했다. 시장이 커질수록 가장 큰 구매자가 빠져나가는 구조다.
+- **극저온 제어 칩으로 넘어가면 가치가 칩 설계자에게 간다.** 랙 회사가 칩 회사로 변신하거나, 반도체 회사(인텔 등)가 그 자리를 차지한다.
+- **NVIDIA는 하드웨어 경쟁에 돈을 걸지 않고 모든 진영에 GPU를 판다.** 어느 방식이 이겨도 디코딩과 하이브리드 계산이 필요하다면, 가장 위험이 작은 곡괭이다. 다만 양자 관련 매출은 NVIDIA 전체에서 보이지 않을 만큼 작다.
 
 </Box>
+
+<Box kind="check">
+
+- 상용 제어 장비의 채널당 · 큐비트당 실제 가격(업체 견적이나 동료심사 비용 분석)
+- Quantum Machines 매출, Zurich Instruments가 Rohde & Schwarz 그룹에 속하게 된 시점 원문
+- Riverlane 2026년 시리즈 D의 정확한 날짜와 기업가치(보도상 12억 달러 이상)
+- 구글 Willow 실시간 디코딩 지연 63 μs의 원문 조건
+- Horse Ridge II · 최신 극저온 제어 칩의 큐비트당 전력
+- 레이저 업체(Toptica, Coherent 등)의 양자 관련 매출 비중
+
+</Box>
+
+<Box kind="summary">
+
+1. 초전도 큐비트의 게이트는 파형 발생 → 상향 변환 → 감쇠 → 큐비트, 측정은 탐침 → 양자 한계 증폭 → HEMT → ADC → FPGA 판정의 길을 지난다. 이온 · 중성원자는 레이저와 음향광학 소자가 핵심이다.
+2. 초전도 큐비트 하나에 대략 2~3채널이 붙고, 상용 장비로 큐비트당 수만 달러가 들 수 있다.
+3. Q-Day 기계는 채널 약 220만 개, 랙 2,000개 이상이 필요해 상온 랙을 늘리는 길은 막혀 있다.
+4. 극저온 제어 칩은 선을 줄이지만, 큐비트당 2 mW면 4 K 냉각기가 900대 필요하다. 0.1 mW 아래가 숙제다.
+5. 디코더는 1 μs마다 쏟아지는 신드롬(Q-Day 기계 기준 초당 약 450 Gb)을 10 μs 안에 처리해야 한다. 느린 방식은 GPU, 빠른 방식은 FPGA · 전용 칩이 유리하다.
+6. 제어 장비는 이미 매출이 나는 층이지만, 큰 고객의 내재화와 극저온 칩 전환으로 가치의 자리가 옮겨 간다. NVIDIA는 모든 진영에 GPU를 파는 위치를 잡았다.
+
+</Box>
+
+## 확인 퀴즈
+
+<Quiz
+  q="극저온 제어 칩이 ‘작동한다’는 것만으로 큐비트 확장 문제가 풀리지 않는 이유는?"
+  choices={['극저온에서는 반도체가 작동하지 않아서', '4 K 단계의 냉각 용량이 수 W 수준이라, 큐비트당 수 mW면 수십만 큐비트의 열을 감당할 수 없어서', '선을 더 많이 써야 해서', '상온 장비보다 느려서']}
+  answer={1}
+  why="펄스튜브 냉각기 한 대가 4 K에서 약 2 W를 뺀다. 큐비트당 2 mW면 1,000큐비트가 한 대분이다. 큐비트당 전력을 자릿수로 줄여야 한다."
+/>
+
+<Quiz
+  q="GPU 디코더가 Helios에서 67 μs에 해독했다는 결과를 초전도 기계에 그대로 적용하기 어려운 이유는?"
+  choices={['GPU가 초전도 기계와 호환되지 않아서', '초전도 기계는 주기가 약 1 μs라 67 μs면 수십 주기의 지연이 되기 때문', '초전도 기계는 디코더가 필요 없어서', '67 μs는 너무 빨라서']}
+  answer={1}
+  why="이온은 주기가 ms 단위라 67 μs는 여유가 크다. 같은 지연이 초전도에서는 60주기 이상이다. 디코더 요구는 방식의 속도에 따라 달라진다."
+/>
+
+<Quiz
+  q="제어 장비 시장에서 ‘가장 큰 고객이 빠져나가는 구조’란 무엇을 말하나?"
+  choices={['고객이 양자컴퓨터를 포기한다', 'IBM · 구글처럼 규모가 큰 회사일수록 제어 장비를 직접 만들어, 시장이 커져도 외부 구매가 비례해서 늘지 않을 수 있다', '정부가 구매를 금지한다', '제어 장비가 필요 없어진다']}
+  answer={1}
+  why="큰 회사는 성능과 원가 때문에 제어 장비와 극저온 칩을 내재화한다. 독립 제어 장비 회사의 고객은 주로 연구소와 중소 하드웨어 회사가 된다."
+/>
+
+[^fnal]: Fermilab, "Fermilab engineers develop new control electronics for quantum computers that improve performance, cut costs" (2022-04). https://news.fnal.gov/2022/04/fermilab-engineers-develop-new-control-electronics-for-quantum-computers-that-improve-performance-cut-costs/
+[^zqcs]: The Quantum Insider, "Zurich Instruments Launches the ZQCS Quantum Control System" (2026-03-09). https://thequantuminsider.com/2026/03/09/zurich-instruments-zqcs-quantum-control-system-logical-qubits/
+[^google]: Google Research, "On the Path to Cryogenic Control of Quantum Processors" (2019-02). J. Bardin 외, ISSCC 2019. https://research.google/blog/on-the-path-to-cryogenic-control-of-quantum-processors/
+[^xue]: X. Xue 외, "CMOS-based cryogenic control of silicon quantum circuits", Nature 593, 205 (2021). arXiv:2009.14185
+[^pando]: Intel, "Intel's Millikelvin Quantum Research Control Chip Provides Higher Fidelity" (Pando Tree). https://community.intel.com/t5/Blogs/Tech-Innovation/Data-Center/Intel-s-Millikelvin-Quantum-Research-Control-Chip-Provides/post/1608558
+[^pt420]: Cryomech PT420 사양(4.2 K에서 2.0 W). 비교표: https://www.lakeshore.com/products/product-detail/janis/pulse-tube-cryocoolers-vs.-gifford-mcmahon-cryocoolers
+[^willow]: Google Quantum AI, "Quantum error correction below the surface code threshold", Nature 638, 920 (2025). 실시간 디코딩 실험 포함.
+[^riverlane]: Tech.eu, "Riverlane raises 75M Series C" (2024-08-06). https://tech.eu/2024/08/06/riverlane-raises-75m-series-c-for-quantum-error-correction-technology/ · HPCwire, "Riverlane Raises 140M Series D" (2026). https://www.hpcwire.com/off-the-wire/riverlane-raises-140m-series-d-for-quantum-error-correction/
+[^nvqlink]: NVIDIA, "NVIDIA Introduces NVQLink — Connecting Quantum and GPU Computing for 17 Quantum Builders and Nine Scientific Labs" (2025-10-28). https://nvidianews.nvidia.com/news/nvidia-nvqlink-quantum-gpu-computing
+[^nvblog]: NVIDIA Technical Blog, "NVIDIA NVQLink Architecture Integrates Accelerated Computing with Quantum Processors". https://developer.nvidia.com/blog/nvidia-nvqlink-architecture-integrates-accelerated-computing-with-quantum-processors
+[^qm]: The Quantum Insider, "Quantum Machines Raises 170 Million as Its Customer Base Exceeds 50% of Companies Developing Quantum Computers" (2025-02-25). https://thequantuminsider.com/2025/02/25/quantum-machines-raises-170-million-as-its-customer-base-exceeds-50-of-companies-developing-quantum-computers/
+[^qblox]: The Quantum Insider, "Qblox Says 26 Million in Series A Funding" (2024-06-20). https://thequantuminsider.com/2024/06/20/qblox-says-26-million-in-series-a-funding-to-accelerate-quantum-control-stack-development/
+[^keysight]: Keysight, Quantum Control Systems 제품 안내. https://www.keysight.com/ca/en/products/quantum-design-and-test/quantum-control-systems.html

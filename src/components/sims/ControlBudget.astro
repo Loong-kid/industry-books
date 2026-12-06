@@ -1,0 +1,80 @@
+---
+// 초전도 큐비트 N개를 제어하려면: 신호 채널 수, 상온 랙 수, 극저온 CMOS로 옮겼을 때 4 K 발열,
+// 오류 정정 신드롬 데이터 속도. 모든 계수는 가정값(본문 각주 참고).
+---
+<div class="sim" id="cb-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>큐비트를 늘리면 제어 장비는 얼마나 늘어나나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>물리 큐비트<output id="cb-n-out"></output>
+        <input id="cb-n" type="range" min="2" max="6" step="0.01" value="3" />
+      </label>
+      <div class="sim-presets">
+        <button type="button" data-n="2.193">오늘의 칩 (156)</button>
+        <button type="button" data-n="3">1,000</button>
+        <button type="button" data-n="5.953">Q-Day 기계 (약 90만)</button>
+      </div>
+      <label>큐비트당 신호 채널<output id="cb-c-out"></output>
+        <input id="cb-c" type="range" min="1" max="4" step="0.5" value="2.5" />
+      </label>
+      <label>극저온 제어 칩의 큐비트당 전력 (4 K 단계)<output id="cb-p-out"></output>
+        <input id="cb-p" type="range" min="-2" max="1" step="0.05" value="0.3" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>신호 채널 합계</span><strong id="cb-ch"></strong></div>
+      <div><span>상온 제어 랙 (랙당 1,000채널)</span><strong id="cb-rack"></strong></div>
+      <div><span>제어 칩을 4 K로 옮기면 발열</span><strong id="cb-heat"></strong></div>
+      <div><span>필요한 4 K 냉각기 (대당 2 W)</span><strong id="cb-pt"></strong></div>
+      <div><span>신드롬 데이터 (1 μs 주기)</span><strong id="cb-data"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"Q-Day 기계"를 누르면 채널이 200만 개를 넘고 상온 랙이 2,000개를 넘는다. 랙을 그대로 늘리는 길은 막혀 있다.</li>
+      <li>그래서 제어 칩을 냉동기 안 4 K로 옮기려 한다. 그런데 큐비트당 2 mW(구글 2019년 시제품 수준)면 90만 큐비트에 약 1.8 kW다. 대당 2 W인 4 K 냉각기가 900대 필요하다.</li>
+      <li>전력 막대를 0.1 mW 아래로 내려 보자. 냉각기가 수십 대로 줄어든다. 극저온 제어 칩의 숙제는 "작동하나"가 아니라 "큐비트당 전력을 몇 십분의 1로 줄일 수 있나"다.</li>
+      <li>신드롬 데이터는 큐비트 절반이 1 μs마다 1비트씩 내놓는다고 본 값이다. Q-Day 기계는 초당 약 450 Gb이고, 이것을 10 μs 안에 해독해야 한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델. 큐비트당 채널 2.5는 구동선 · 주파수 조절선 각 1개에 판독선을 여러 큐비트가 나눠 쓰는 경우를 어림한 가정이다. 랙당 1,000채널은 Zurich Instruments가 2026년 발표한 제품 사양, 4 K 냉각기 2 W는 Cryomech PT420 사양, 2 mW는 구글이 2019년 공개한 극저온 제어 칩 값이다. 신드롬 데이터는 표면 코드에서 측정용 큐비트가 절반이라고 놓고 1 μs마다 1비트씩 계산했다.</p>
+</div>
+<style is:global>
+  #cb-sim .sim-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #cb-sim .sim-presets button {
+    font: inherit; font-size: .85rem; padding: .3rem .7rem; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer;
+  }
+  #cb-sim .sim-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('cb-sim');
+  if (root) {
+    const nEl = document.getElementById('cb-n') as HTMLInputElement;
+    const cEl = document.getElementById('cb-c') as HTMLInputElement;
+    const pEl = document.getElementById('cb-p') as HTMLInputElement;
+    const set = (id: string, v: string) => { document.getElementById(id)!.textContent = v; };
+    const ko = (n: number) => Math.round(n).toLocaleString('ko-KR');
+    const watts = (w: number) => w >= 1000 ? `약 ${(w / 1000).toFixed(1)} kW` : w >= 1 ? `약 ${w.toPrecision(2)} W` : `약 ${Math.round(w * 1000)} mW`;
+    const bits = (b: number) => b >= 1e9 ? `초당 약 ${ko(b / 1e9)} Gb` : `초당 약 ${ko(b / 1e6)} Mb`;
+    function update() {
+      const n = Math.round(10 ** Number(nEl.value));
+      const c = Number(cEl.value);
+      const p = 10 ** Number(pEl.value); // mW
+      const ch = n * c;
+      const heat = n * p / 1000; // W
+      set('cb-n-out', `${ko(n)}개`);
+      set('cb-c-out', `${c}개`);
+      set('cb-p-out', p < 1 ? `${p.toFixed(2)} mW` : `${p.toFixed(1)} mW`);
+      set('cb-ch', `${ko(ch)}개`);
+      set('cb-rack', `${ko(Math.ceil(ch / 1000))}개`);
+      set('cb-heat', watts(heat));
+      set('cb-pt', `${ko(Math.ceil(heat / 2))}대`);
+      set('cb-data', bits(n / 2 * 1e6));
+    }
+    [nEl, cEl, pEl].forEach((el) => el.addEventListener('input', update));
+    root.querySelectorAll<HTMLButtonElement>('.sim-presets button').forEach((b) => b.addEventListener('click', () => { nEl.value = b.dataset.n!; update(); }));
+    update();
+  }
+</script>
