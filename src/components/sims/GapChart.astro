@@ -1,0 +1,77 @@
+---
+// Q-Day 사양서(Gidney 2025 가정)까지의 격차를 방식별로 로그 막대로 그린다.
+// 기준: 2큐비트 오류 0.1%, 물리 큐비트 약 90만 개, 오류 정정 주기 1 μs.
+// 값은 14장 본문 표의 대표값(2026-12 기준, 대략값).
+interface Row { name: string; err: number | null; size: number | null; cycle: number | null; note: string }
+const rows: Row[] = [
+  { name: '초전도', err: 0.003, size: 156, cycle: 1.1e-6, note: '오류 약 0.3% · 운영 칩 약 150큐비트 · 주기 1.1 μs' },
+  { name: '이온트랩', err: 0.002, size: 98, cycle: 55e-3, note: '유효 오류 약 0.2% · 98큐비트 · 한 층 55 ms' },
+  { name: '중성원자', err: 0.005, size: 6100, cycle: 1e-3, note: '오류 약 0.5% · 배열 6,100원자 · 라운드 약 1 ms(대략)' },
+  { name: '실리콘 스핀', err: 0.01, size: 12, cycle: null, note: '공장 소자 오류 약 1% · 공개 배열 십여 개 · 주기 측정값 없음' },
+  { name: '광자', err: null, size: null, cycle: null, note: '오류 정정 단위의 실측값 없음' },
+  { name: '위상', err: null, size: null, cycle: null, note: '2큐비트 게이트 실측값 없음' },
+];
+const T = { err: 0.001, size: 9e5, cycle: 1e-6 };
+const gap = (r: Row) => ({
+  err: r.err === null ? null : Math.max(1, r.err / T.err),
+  size: r.size === null ? null : Math.max(1, T.size / r.size),
+  cycle: r.cycle === null ? null : Math.max(1, r.cycle / T.cycle),
+});
+const MAXLOG = 5; // 10^5 배를 막대 끝으로
+const w = (g: number) => Math.min(100, (Math.log10(g) / MAXLOG) * 100);
+const fmt = (g: number) => (g < 10 ? g.toFixed(1) : Math.round(g).toLocaleString('ko-KR')) + '배';
+const axes: [keyof typeof T, string][] = [['err', '오류율'], ['size', '규모'], ['cycle', '속도']];
+---
+<div class="sim gap-chart">
+  <div class="sim-head">
+    <span class="tag">그림</span>
+    <h4>Q-Day 사양서까지 남은 거리 (로그 눈금, 1배 = 이미 도달)</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gc-legend">
+      {axes.map(([k, label]) => <span class={`gc-key gc-${k}`}>{label}</span>)}
+      <span class="gc-scale">막대 끝 = 10만 배</span>
+    </div>
+    {rows.map((r) => {
+      const g = gap(r);
+      return (
+        <div class="gc-row">
+          <div class="gc-name">{r.name}</div>
+          <div class="gc-bars">
+            {axes.map(([k, label]) => (
+              <div class="gc-line">
+                <span class="gc-label">{label}</span>
+                {g[k] === null
+                  ? <span class="gc-na">측정값 없음</span>
+                  : <span class="gc-track"><span class={`gc-bar gc-${k}`} style={`width:${Math.max(1.5, w(g[k] as number))}%`}></span><span class="gc-val">{fmt(g[k] as number)}</span></span>}
+              </div>
+            ))}
+            <div class="gc-note">{r.note}</div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+  <p class="sim-assume">기준선은 Gidney(2025)의 가정(오류 0.1%, 물리 큐비트 약 90만 개, 주기 1 μs)이다. 방식마다 쓰는 코드가 달라 필요한 큐비트 수와 주기 수가 바뀌므로(예: qLDPC 코드는 큐비트를 줄인다), 이 그림은 자릿수 감을 위한 것이다. 값의 출처는 8~12장 각 장의 각주.</p>
+</div>
+<style>
+  .gc-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: .85rem; margin-bottom: 12px; color: var(--ink-2); }
+  .gc-key::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .gc-key.gc-err::before { background: #c0703a; }
+  .gc-key.gc-size::before { background: #2f6f8a; }
+  .gc-key.gc-cycle::before { background: #6b5aa6; }
+  .gc-scale { margin-left: auto; color: var(--ink-3); }
+  .gc-row { display: grid; grid-template-columns: 7em 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .gc-name { font-weight: 700; padding-top: 2px; }
+  .gc-line { display: grid; grid-template-columns: 3.5em 1fr; align-items: center; gap: 8px; margin: 3px 0; font-size: .85rem; }
+  .gc-label { color: var(--ink-3); }
+  .gc-track { position: relative; display: flex; align-items: center; gap: 8px; }
+  .gc-bar { display: inline-block; height: 12px; border-radius: 3px; }
+  .gc-bar.gc-err { background: #c0703a; }
+  .gc-bar.gc-size { background: #2f6f8a; }
+  .gc-bar.gc-cycle { background: #6b5aa6; }
+  .gc-val { font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+  .gc-na { color: var(--ink-3); font-style: italic; }
+  .gc-note { font-size: .8rem; color: var(--ink-3); margin-top: 4px; }
+  @media (max-width: 560px) { .gc-row { grid-template-columns: 1fr; } }
+</style>
