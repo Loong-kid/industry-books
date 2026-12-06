@@ -1,0 +1,158 @@
+---
+// 10장: ① 실수 위 곡선 y² = x³ − x + 1 의 점 덧셈(직선 → 세 번째 교점 → 위아래 뒤집기)
+// ② 유한체 F_97 위 곡선 y² = x³ + 2x + 3 의 점 구름과 스칼라 곱 kG 의 자취
+---
+<div class="sim" id="ec-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>타원곡선의 점 덧셈과 유한체 위의 점 구름</h4>
+  </div>
+  <div class="sim-body">
+    <p class="ec-h">① 실수 위의 곡선 y² = x³ − x + 1: P + Q 구하기</p>
+    <svg id="ec-real" viewBox="0 0 520 360" class="ec-svg" role="img" aria-label="실수 타원곡선 위 점 덧셈"></svg>
+    <div class="sim-controls">
+      <label>P의 x 좌표(위쪽 가지)<output id="ec-px-out"></output>
+        <input id="ec-px" type="range" min="-1.3" max="2.1" step="0.01" value="-0.9" />
+      </label>
+      <label>Q의 x 좌표<output id="ec-qx-out"></output>
+        <input id="ec-qx" type="range" min="-1.3" max="2.1" step="0.01" value="0.6" />
+      </label>
+    </div>
+    <div class="ec-btns">
+      <label><input type="checkbox" id="ec-qneg" /> Q를 아래쪽 가지에</label>
+      <button type="button" id="ec-dbl">Q = P로 두기(P + P = 2P)</button>
+    </div>
+    <p class="ec-res" id="ec-res"></p>
+
+    <p class="ec-h">② 유한체 위의 같은 규칙: y² = x³ + 2x + 3 (mod 97)</p>
+    <svg id="ec-ff" viewBox="0 0 420 420" class="ec-svg ec-ff" role="img" aria-label="유한체 위 타원곡선 점 구름"></svg>
+    <div class="sim-controls">
+      <label>G를 몇 번 더했나(k)<output id="ec-k-out"></output>
+        <input id="ec-k" type="range" min="1" max="100" step="1" value="12" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>곡선 위 점의 수(무한원점 포함)</span><strong id="ec-n"></strong></div>
+      <div><span>kG의 좌표</span><strong id="ec-kg"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>①에서 P와 Q를 움직여 보자. P와 Q를 잇는 직선은 곡선과 꼭 한 번 더 만난다. 그 점을 위아래로 뒤집은 것이 P + Q다.</li>
+      <li>"Q = P로 두기"를 누르면 직선 대신 접선을 쓴다. 이것이 2P, 점 두 배다. 2P에 P를 더하면 3P … 이렇게 같은 점을 거듭 더하는 것이 스칼라 곱 kG다.</li>
+      <li>②는 같은 규칙을 0~96의 정수 격자 위에서 한 것이다. 매끈한 곡선이 흩어진 점들이 된다. k를 한 칸씩 올리면 kG가 격자 위를 예측할 수 없이 뛰어다닌다. kG의 좌표만 보고 k를 거꾸로 찾는 것이 타원곡선 이산로그 문제다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 실제 암호에 쓰는 곡선은 256비트 크기의 소수 위에서 정의되어 점이 약 10⁷⁷개 있다. ②의 G는 점 구름에서 위수가 가장 큰 점 하나를 자동으로 골랐다.</p>
+</div>
+<style is:global>
+  #ec-sim .ec-h { margin: .4rem 0 -.3rem; font-weight: 700; font-size: .95rem; }
+  #ec-sim .ec-svg { width: 100%; height: auto; display: block; background: var(--bg); border-radius: 8px; }
+  #ec-sim .ec-ff { max-width: 420px; margin: 0 auto; }
+  #ec-sim .ec-svg .axis { stroke: var(--line); }
+  #ec-sim .ec-svg .curve { fill: none; stroke: var(--ink-2); stroke-width: 2; }
+  #ec-sim .ec-svg .line { stroke: var(--qday); stroke-width: 1.3; }
+  #ec-sim .ec-svg .refl { stroke: var(--ink-3); stroke-dasharray: 4 4; }
+  #ec-sim .ec-svg .lab { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #ec-sim .ec-svg .dot { fill: var(--line); }
+  #ec-sim .ec-svg .path { fill: none; stroke: var(--accent); stroke-width: .8; opacity: .45; }
+  #ec-sim .ec-btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: .85rem; }
+  #ec-sim .ec-btns button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #ec-sim .ec-res { margin: 0; font-size: .9rem; font-variant-numeric: tabular-nums; }
+</style>
+<script>
+  const root = document.getElementById('ec-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, attrs: Record<string, string | number>, text?: string) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, String(attrs[k])); if (text) e.textContent = text; return e; };
+
+    // ① 실수 곡선
+    const A = -1, B = 1;
+    const f = (x: number) => x * x * x + A * x + B;
+    const X0 = -1.8, X1 = 2.6, Y0 = -4.2, Y1 = 4.2, W = 520, H = 360;
+    const sx = (x: number) => ((x - X0) / (X1 - X0)) * W, sy = (y: number) => H - ((y - Y0) / (Y1 - Y0)) * H;
+    const svg = $('ec-real') as unknown as SVGSVGElement;
+    const root3 = -1.3247179572;
+    const branch = (sgn: number) => { const pts: string[] = []; for (let x = root3; x <= X1; x += 0.01) { const y = sgn * Math.sqrt(Math.max(0, f(x))); if (Math.abs(y) <= Y1) pts.push(`${sx(x).toFixed(1)},${sy(y).toFixed(1)}`); } return pts.join(' '); };
+    const pxEl = $('ec-px') as HTMLInputElement, qxEl = $('ec-qx') as HTMLInputElement, qneg = $('ec-qneg') as HTMLInputElement;
+    let dbl = false;
+    function drawReal() {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      svg.appendChild(el('line', { x1: 0, x2: W, y1: sy(0), y2: sy(0), class: 'axis' }));
+      svg.appendChild(el('line', { x1: sx(0), x2: sx(0), y1: 0, y2: H, class: 'axis' }));
+      svg.appendChild(el('polyline', { points: branch(1), class: 'curve' }));
+      svg.appendChild(el('polyline', { points: branch(-1), class: 'curve' }));
+      const px = Number(pxEl.value), py = Math.sqrt(f(px));
+      let qx = Number(qxEl.value), qy = (qneg.checked ? -1 : 1) * Math.sqrt(f(qx));
+      if (dbl) { qx = px; qy = py; }
+      $('ec-px-out').textContent = px.toFixed(2);
+      $('ec-qx-out').textContent = dbl ? 'P와 같음' : qx.toFixed(2);
+      let s: number;
+      const same = Math.abs(px - qx) < 1e-9;
+      if (same && Math.abs(py + qy) < 1e-9) {
+        svg.appendChild(el('line', { x1: sx(px), x2: sx(px), y1: 0, y2: H, class: 'line' }));
+        [[px, py, 'P'], [qx, qy, 'Q']].forEach(([x, y, n]) => { svg.appendChild(el('circle', { cx: sx(x as number), cy: sy(y as number), r: 5, fill: 'var(--ink)' })); svg.appendChild(el('text', { x: sx(x as number) + 8, y: sy(y as number) - 6, class: 'lab' }, n as string)); });
+        $('ec-res').textContent = 'P와 Q가 위아래로 마주 보면 직선이 수직이라 세 번째 교점이 없다. 이때 P + Q는 "무한원점" O로 정의한다(덧셈의 0 역할).';
+        return;
+      }
+      s = same ? (3 * px * px + A) / (2 * py) : (qy - py) / (qx - px);
+      const x3 = s * s - px - qx, y3l = py + s * (x3 - px), y3 = -y3l;
+      const lx0 = X0, lx1 = X1;
+      svg.appendChild(el('line', { x1: sx(lx0), y1: sy(py + s * (lx0 - px)), x2: sx(lx1), y2: sy(py + s * (lx1 - px)), class: 'line' }));
+      svg.appendChild(el('line', { x1: sx(x3), y1: sy(y3l), x2: sx(x3), y2: sy(y3), class: 'refl' }));
+      const pts: [number, number, string, string][] = [[px, py, 'P', 'var(--ink)'], [x3, y3l, '', 'none'], [x3, y3, same ? '2P' : 'P+Q', 'var(--accent)']];
+      if (!same) pts.splice(1, 0, [qx, qy, 'Q', 'var(--ink)']);
+      pts.forEach(([x, y, n, c]) => {
+        if (Math.abs(y) > Y1 + 0.5) return;
+        svg.appendChild(el('circle', { cx: sx(x), cy: sy(y), r: 5, fill: c, stroke: c === 'none' ? 'var(--qday)' : 'none', 'stroke-width': 2 }));
+        if (n) svg.appendChild(el('text', { x: sx(x) + 8, y: sy(y) - 6, class: 'lab' }, n));
+      });
+      const off = Math.abs(y3) > Y1 ? ' (그림 밖)' : '';
+      $('ec-res').textContent = `${same ? '2P' : 'P + Q'} = (${x3.toFixed(2)}, ${y3.toFixed(2)})${off} · 직선 기울기 ${s.toFixed(2)}`;
+    }
+    pxEl.addEventListener('input', drawReal);
+    qxEl.addEventListener('input', () => { dbl = false; drawReal(); });
+    qneg.addEventListener('change', () => { dbl = false; drawReal(); });
+    $('ec-dbl').addEventListener('click', () => { dbl = true; drawReal(); });
+    drawReal();
+
+    // ② 유한체
+    const p = 97, a = 2, b = 3;
+    const md = (v: number) => ((v % p) + p) % p;
+    const inv = (v: number) => { let r = 1, x = md(v), e = p - 2; while (e) { if (e & 1) r = (r * x) % p; x = (x * x) % p; e >>= 1; } return r; };
+    type Pt = [number, number] | null;
+    const add = (P: Pt, Q: Pt): Pt => {
+      if (!P) return Q; if (!Q) return P;
+      if (P[0] === Q[0] && md(P[1] + Q[1]) === 0) return null;
+      const s = P[0] === Q[0] && P[1] === Q[1] ? md((3 * P[0] * P[0] + a) * inv(2 * P[1])) : md((Q[1] - P[1]) * inv(Q[0] - P[0]));
+      const x = md(s * s - P[0] - Q[0]);
+      return [x, md(s * (P[0] - x) - P[1])];
+    };
+    const pts: [number, number][] = [];
+    for (let x = 0; x < p; x++) for (let y = 0; y < p; y++) if (md(y * y - (x * x * x + a * x + b)) === 0) pts.push([x, y]);
+    const order = (G: Pt) => { let k = 1, R = G; while (R) { R = add(R, G); k++; } return k; };
+    let G: [number, number] = pts[0], best = 0;
+    for (const c of pts) { const o = order(c); if (o > best) { best = o; G = c; } }
+    const kEl = $('ec-k') as HTMLInputElement;
+    kEl.max = String(best - 1);
+    $('ec-n').textContent = `${pts.length + 1}개`;
+    const ff = $('ec-ff') as unknown as SVGSVGElement;
+    const S = 420, M = 14, cs = (v: number) => M + (v / (p - 1)) * (S - 2 * M), cy = (v: number) => S - M - (v / (p - 1)) * (S - 2 * M);
+    function drawFF() {
+      while (ff.firstChild) ff.removeChild(ff.firstChild);
+      ff.appendChild(el('rect', { x: M - 4, y: M - 4, width: S - 2 * M + 8, height: S - 2 * M + 8, fill: 'none', class: 'axis' }));
+      pts.forEach(([x, y]) => ff.appendChild(el('circle', { cx: cs(x), cy: cy(y), r: 2.6, class: 'dot' })));
+      const k = Number(kEl.value);
+      const trail: string[] = [];
+      let R: Pt = null;
+      for (let i = 1; i <= k; i++) { R = add(R, G); if (R) trail.push(`${cs(R[0]).toFixed(1)},${cy(R[1]).toFixed(1)}`); }
+      ff.appendChild(el('polyline', { points: trail.join(' '), class: 'path' }));
+      ff.appendChild(el('circle', { cx: cs(G[0]), cy: cy(G[1]), r: 5, fill: 'var(--ink)' }));
+      ff.appendChild(el('text', { x: cs(G[0]) + 7, y: cy(G[1]) - 6, class: 'lab' }, 'G'));
+      if (R) { ff.appendChild(el('circle', { cx: cs(R[0]), cy: cy(R[1]), r: 6, fill: 'var(--accent)' })); ff.appendChild(el('text', { x: cs(R[0]) + 8, y: cy(R[1]) + 4, class: 'lab' }, `${k}G`)); }
+      $('ec-k-out').textContent = `${k}번`;
+      $('ec-kg').textContent = R ? `(${R[0]}, ${R[1]})` : '무한원점';
+    }
+    kEl.addEventListener('input', drawFF);
+    drawFF();
+  }
+</script>
