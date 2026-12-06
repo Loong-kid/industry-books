@@ -1,0 +1,70 @@
+---
+// 13장: 인증서 최대 유효기간 단축(398 → 200 → 100 → 47일)에 따른 연간 갱신 횟수와 수작업 부담.
+---
+<div class="sim" id="cr-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>47일 인증서: 사람 손으로는 감당할 수 있을까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="cr-presets">
+      <button type="button" data-d="398">2026-03 이전(398일)</button>
+      <button type="button" data-d="200">2026-03~(200일)</button>
+      <button type="button" data-d="100">2027-03~(100일)</button>
+      <button type="button" data-d="47" class="on">2029-03~(47일)</button>
+    </div>
+    <div class="sim-controls">
+      <label>관리하는 인증서 수<output id="cr-n-out"></output>
+        <input id="cr-n" type="range" min="1" max="4" step="0.1" value="2.5" />
+      </label>
+      <label>수작업 갱신 1건에 드는 시간(신청 · 검증 · 설치 · 확인)<output id="cr-h-out"></output>
+        <input id="cr-h" type="range" min="0.25" max="4" step="0.25" value="1" />
+      </label>
+      <label>만료 며칠 전에 갱신하나<output id="cr-m-out"></output>
+        <input id="cr-m" type="range" min="1" max="30" step="1" value="10" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>인증서 1장의 연간 갱신 횟수</span><strong id="cr-r"></strong></div>
+      <div><span>전체 연간 갱신 건수</span><strong id="cr-total"></strong></div>
+      <div><span>수작업이면 필요한 인력(연 1,800시간 기준)</span><strong id="cr-fte"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>398일에서는 인증서 300장 남짓도 1년에 300번 갱신, 담당자 한 명이 짬짬이 할 수 있다.</li>
+      <li>47일을 누르면 같은 인증서가 1년에 10번 가까이 갱신된다. 인증서가 수천 장인 은행 · 대기업이라면 수작업 인력만 여러 명이 필요하다.</li>
+      <li>그래서 47일 일정은 사실상 "자동 갱신(ACME 등)을 쓰라"는 요구다. 인증서를 자동으로 바꿀 수 있게 된 조직은 21장의 양자내성 인증서 교체도 같은 통로로 할 수 있다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 연간 갱신 횟수 = 365 ÷ (최대 유효기간 − 만료 전 여유 일수). 유효기간 일정은 CA/B 포럼 SC-081v3(2025-04 통과)의 최대값이고, 실제 발급 기간은 이보다 짧을 수 있다(Let's Encrypt는 90일). 인력은 연 1,800시간을 1명으로 쳤다.</p>
+</div>
+<style is:global>
+  #cr-sim .cr-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #cr-sim .cr-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #cr-sim .cr-presets button.on { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+</style>
+<script>
+  const root = document.getElementById('cr-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const nEl = $('cr-n') as HTMLInputElement, hEl = $('cr-h') as HTMLInputElement, mEl = $('cr-m') as HTMLInputElement;
+    let days = 47;
+    function upd() {
+      const n = Math.round(10 ** Number(nEl.value)), h = Number(hEl.value), m = Math.min(Number(mEl.value), days - 1);
+      const per = 365 / (days - m);
+      const total = per * n;
+      $('cr-n-out').textContent = `${n.toLocaleString('ko-KR')}장`;
+      $('cr-h-out').textContent = `${h}시간`;
+      $('cr-m-out').textContent = `${m}일 전`;
+      $('cr-r').textContent = `${per.toFixed(1)}번`;
+      $('cr-total').textContent = `${Math.round(total).toLocaleString('ko-KR')}건`;
+      $('cr-fte').textContent = `${((total * h) / 1800).toFixed(1)}명`;
+    }
+    [nEl, hEl, mEl].forEach((el) => el.addEventListener('input', upd));
+    root.querySelectorAll<HTMLButtonElement>('[data-d]').forEach((b) => b.addEventListener('click', () => {
+      days = Number(b.dataset.d);
+      root.querySelectorAll('[data-d]').forEach((x) => x.classList.toggle('on', x === b));
+      upd();
+    }));
+    upd();
+  }
+</script>
