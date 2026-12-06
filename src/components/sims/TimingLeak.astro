@@ -1,0 +1,84 @@
+---
+// 18장: 타이밍 공격 모형. 비밀 값을 앞에서부터 한 글자씩 비교하다 틀리면 바로 끝나는 코드는
+// 맞은 글자 수만큼 오래 걸린다. 공격자는 응답 시간만 재서 한 글자씩 맞혀 간다. 상수 시간 비교를 켜면 실패한다.
+---
+<div class="sim" id="tl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>시간이 비밀을 흘린다: 타이밍 공격</h4>
+  </div>
+  <div class="sim-body">
+    <div class="tl-row">
+      <label><input type="checkbox" id="tl-ct" /> 상수 시간 비교 쓰기(틀려도 끝까지 비교)</label>
+      <label>측정 잡음<select id="tl-noise"><option value="0.3">작음</option><option value="1" selected>보통</option><option value="3">큼</option></select></label>
+      <label>글자당 반복 측정<select id="tl-rep"><option value="1">1번</option><option value="10" selected>10번</option><option value="100">100번</option></select></label>
+    </div>
+    <div class="tl-btns">
+      <button type="button" id="tl-step">다음 글자 공격</button>
+      <button type="button" id="tl-all">끝까지 자동</button>
+      <button type="button" id="tl-new">새 비밀번호</button>
+    </div>
+    <p class="tl-guess">공격자가 알아낸 것: <code id="tl-g"></code></p>
+    <div class="tl-bars" id="tl-bars"></div>
+    <p class="tl-cap" id="tl-cap"></p>
+    <div class="sim-out">
+      <div><span>지금까지 보낸 시도</span><strong id="tl-tries"></strong></div>
+      <div><span>무작위로 다 해 볼 때(6글자 · 26가지)</span><strong>약 3억 900만 번</strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"다음 글자 공격"을 누르자. 26개 글자 후보마다 응답 시간을 재면, 맞는 글자 하나가 한 단계 더 비교되느라 조금 더 오래 걸린다. 가장 긴 막대가 정답이다.</li>
+      <li>잡음을 "큼", 반복을 "1번"으로 하면 틀린 글자를 고르기도 한다. 반복 측정을 늘리면 평균을 내서 다시 맞힌다. 실제 원격 공격도 수천~수백만 번 재서 평균을 낸다.</li>
+      <li>"상수 시간 비교"를 켜면 막대 높이가 잡음뿐이라 공격이 무너진다. 무작위 대입이면 3억 번이 넘게 필요한 일을 수백 번으로 줄여 준 것은 수학이 아니라 시간이었다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 응답 시간 = (비교한 글자 수 × 1단위) + 정규분포 잡음. 비밀은 영문 대문자 6글자. 실제 타이밍 공격은 나노초 단위 차이를 네트워크 지연 속에서 통계로 뽑아낸다.</p>
+</div>
+<style is:global>
+  #tl-sim .tl-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: .85rem; }
+  #tl-sim .tl-row select { font: inherit; font-size: .82rem; margin-left: 4px; padding: .15rem .3rem; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: var(--ink); }
+  #tl-sim .tl-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  #tl-sim .tl-btns button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #tl-sim .tl-guess { margin: 0; font-size: .9rem; }
+  #tl-sim .tl-guess code { font-family: ui-monospace, Consolas, monospace; font-size: 1.15rem; letter-spacing: .25em; color: var(--accent); font-weight: 700; }
+  #tl-sim .tl-bars { display: grid; grid-template-columns: repeat(26, 1fr); gap: 2px; align-items: end; height: 110px; }
+  #tl-sim .tl-bars div { display: grid; grid-template-rows: 1fr auto; height: 100%; }
+  #tl-sim .tl-bars i { align-self: end; display: block; background: var(--line); border-radius: 2px 2px 0 0; }
+  #tl-sim .tl-bars i.best { background: var(--accent); }
+  #tl-sim .tl-bars i.ans { outline: 2px solid var(--qday); }
+  #tl-sim .tl-bars span { font-size: .62rem; text-align: center; color: var(--ink-3); font-family: ui-monospace, Consolas, monospace; }
+  #tl-sim .tl-cap { margin: -.4rem 0 0; font-size: .8rem; color: var(--ink-3); min-height: 1.2em; }
+</style>
+<script>
+  const root = document.getElementById('tl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    let secret = '', known = '', tries = 0;
+    const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+    const timeOf = (guess: string) => {
+      const ct = ($('tl-ct') as HTMLInputElement).checked;
+      let steps = 0;
+      for (let i = 0; i < secret.length; i++) { steps++; if (guess[i] !== secret[i] && !ct) break; }
+      return steps + gauss() * Number(($('tl-noise') as HTMLSelectElement).value);
+    };
+    function newSecret() { secret = Array.from({ length: 6 }, () => A[Math.floor(Math.random() * 26)]).join(''); known = ''; tries = 0; $('tl-bars').innerHTML = ''; $('tl-cap').textContent = ''; show(); }
+    function show() { $('tl-g').textContent = (known + '______').slice(0, 6); $('tl-tries').textContent = `${tries.toLocaleString('ko-KR')}번`; }
+    function step() {
+      if (known.length >= 6) return;
+      const rep = Number(($('tl-rep') as HTMLSelectElement).value);
+      const avg = A.split('').map((c) => { let s = 0; for (let r = 0; r < rep; r++) s += timeOf((known + c).padEnd(6, 'A')); tries += rep; return s / rep; });
+      const lo = Math.min(...avg), hi = Math.max(...avg), best = avg.indexOf(hi);
+      const ans = A.indexOf(secret[known.length]);
+      $('tl-bars').innerHTML = avg.map((v, i) => `<div><i class="${i === best ? 'best' : ''} ${i === ans ? 'ans' : ''}" style="height:${8 + ((v - lo) / (hi - lo || 1)) * 92}%"></i><span>${A[i]}</span></div>`).join('');
+      const pick = A[best];
+      $('tl-cap').textContent = `${known.length + 1}번째 글자: 가장 오래 걸린 '${pick}'를 고름 (빨간 테두리가 진짜 글자${pick === secret[known.length] ? ' · 맞음' : ' · 틀림'})`;
+      known += pick;
+      show();
+    }
+    $('tl-step').addEventListener('click', step);
+    $('tl-all').addEventListener('click', () => { while (known.length < 6) step(); });
+    $('tl-new').addEventListener('click', newSecret);
+    newSecret();
+    step();
+  }
+</script>
