@@ -1,0 +1,95 @@
+---
+// 3장: 에니그마식 3회전자 기계 모형. 배선은 공개된 에니그마 I의 회전자 I · II · III과 반사판 B.
+// 링 설정 · 플러그보드는 뺐다. 이중 스텝(double stepping) 포함.
+const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const names = ['왼쪽(I)', '가운데(II)', '오른쪽(III)'];
+---
+<div class="sim" id="rm-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>회전자 기계: 같은 글자를 쳐도 매번 다른 글자가 나온다</h4>
+  </div>
+  <div class="sim-body">
+    <div class="rm-rotors">
+      {names.map((n, i) => (
+        <label>{n}
+          <select data-r={i}>{letters.map((l) => <option value={l}>{l}</option>)}</select>
+        </label>
+      ))}
+    </div>
+    <label class="rm-in">평문(영문만, 나머지는 무시)
+      <textarea id="rm-text" rows="2" spellcheck="false">AAAAAAAAAAAAAAAAAAAA</textarea>
+    </label>
+    <div class="rm-btns">
+      <button type="button" data-fill="AAAAAAAAAAAAAAAAAAAA">A 스무 번</button>
+      <button type="button" data-fill="WETTERBERICHT">WETTERBERICHT(날씨 보고)</button>
+      <button type="button" id="rm-swap">암호문을 평문 칸에 넣기</button>
+    </div>
+    <p class="rm-out" id="rm-out"></p>
+    <div class="sim-out">
+      <div><span>입력 글자 수</span><strong id="rm-n"></strong></div>
+      <div><span>자기 자신으로 바뀐 글자</span><strong id="rm-self"></strong></div>
+      <div><span>끝난 뒤 회전자 위치</span><strong id="rm-end"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"A 스무 번"의 결과를 보자. 같은 글자를 쳐도 오른쪽 회전자가 한 칸씩 돌아 매번 다른 글자가 나온다. 단순 치환의 빈도 분석이 그대로는 통하지 않는다.</li>
+      <li>"자기 자신으로 바뀐 글자"는 아무리 쳐도 0이다. 반사판 구조 때문에 어떤 글자도 자기 자신이 되지 않는다. 블레츨리 파크는 이 결함을 이용해 예상 평문을 암호문 어디에 겹칠 수 있는지 걸러 냈다.</li>
+      <li>"암호문을 평문 칸에 넣기"를 누르면 같은 시작 위치에서 원래 평문이 다시 나온다. 암호화와 복호화가 같은 조작이라, 받는 쪽은 시작 위치(키)만 알면 된다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 회전자 배선은 공개된 에니그마 I의 회전자 I · II · III과 반사판 B를 썼고, 오른쪽 회전자가 매 글자 돌고 가운데 회전자의 이중 스텝을 넣었다. 실제 기계의 링 설정과 플러그보드(전선 10개로 글자 20개를 맞바꿈)는 뺐으므로 같은 시작 위치를 넣어도 실제 군용 에니그마와 출력이 다를 수 있다. 실제 육군 에니그마의 키 공간(회전자 순서 60 × 시작 위치 17,576 × 플러그보드 약 1.5 × 10¹⁴)은 약 1.6 × 10²⁰이다.</p>
+</div>
+<style is:global>
+  #rm-sim .rm-rotors { display: flex; gap: 10px; flex-wrap: wrap; }
+  #rm-sim .rm-rotors label { display: grid; gap: 4px; font-size: .82rem; color: var(--ink-3); }
+  #rm-sim .rm-rotors select { font: inherit; font-family: ui-monospace, Consolas, monospace; font-size: 1.2rem; font-weight: 700; padding: .2rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+  #rm-sim .rm-in { display: grid; gap: 4px; font-size: .85rem; }
+  #rm-sim textarea { font: inherit; font-family: ui-monospace, Consolas, monospace; font-size: .9rem; padding: .5rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); resize: vertical; text-transform: uppercase; }
+  #rm-sim .rm-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  #rm-sim .rm-btns button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #rm-sim .rm-btns button:hover { border-color: var(--accent); }
+  #rm-sim .rm-out { font-family: ui-monospace, Consolas, monospace; font-size: 1rem; letter-spacing: .12em; background: var(--bg); border-radius: 8px; padding: .6rem .8rem; margin: 0; word-break: break-all; color: var(--accent); font-weight: 700; min-height: 1.6em; }
+</style>
+<script>
+  const root = document.getElementById('rm-sim');
+  if (root) {
+    const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const W = ['EKMFLGDQVZNTOWYHXUSPAIBRCJ', 'AJDKSIRUXBLHWTMCQGZNPVOEFY', 'BDFHJLCPRTXVZNYEIWGAKMUSQO'];
+    const NOTCH = ['Q', 'E', 'V'];
+    const REF = 'YRUHQSLDPXNGOKMIEBFZCWVJAT';
+    const sels = Array.from(root.querySelectorAll<HTMLSelectElement>('select'));
+    const text = document.getElementById('rm-text') as HTMLTextAreaElement;
+    const $ = (id: string) => document.getElementById(id)!;
+    function run(src: string) {
+      const p = sels.map((s) => A.indexOf(s.value));
+      let out = '', self = 0, n = 0;
+      for (const ch of src.toUpperCase()) {
+        let c = A.indexOf(ch);
+        if (c < 0) continue;
+        n++;
+        if (A[p[1]] === NOTCH[1]) { p[1] = (p[1] + 1) % 26; p[0] = (p[0] + 1) % 26; }
+        else if (A[p[2]] === NOTCH[2]) p[1] = (p[1] + 1) % 26;
+        p[2] = (p[2] + 1) % 26;
+        const c0 = c;
+        for (const r of [2, 1, 0]) c = (A.indexOf(W[r][(c + p[r]) % 26]) - p[r] + 26) % 26;
+        c = A.indexOf(REF[c]);
+        for (const r of [0, 1, 2]) c = (W[r].indexOf(A[(c + p[r]) % 26]) - p[r] + 26) % 26;
+        if (c === c0) self++;
+        out += A[c];
+      }
+      return { out, self, n, end: p.map((x) => A[x]).join(' ') };
+    }
+    function upd() {
+      const r = run(text.value);
+      $('rm-out').textContent = r.out.replace(/(.{5})/g, '$1 ').trim();
+      $('rm-n').textContent = String(r.n);
+      $('rm-self').textContent = String(r.self);
+      $('rm-end').textContent = r.end;
+    }
+    text.addEventListener('input', upd);
+    sels.forEach((s) => s.addEventListener('change', upd));
+    root.querySelectorAll<HTMLButtonElement>('[data-fill]').forEach((b) => b.addEventListener('click', () => { text.value = b.dataset.fill!; upd(); }));
+    $('rm-swap').addEventListener('click', () => { text.value = run(text.value).out; upd(); });
+    upd();
+  }
+</script>
