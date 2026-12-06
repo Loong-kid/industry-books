@@ -1,0 +1,91 @@
+---
+// 7장: "제곱하고 곱하기"로 g^e mod m 계산. 지수를 2진수로 읽으며 비트마다 제곱, 1이면 곱하기.
+---
+<div class="sim" id="mp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>제곱하고 곱하기: 큰 거듭제곱을 몇 번의 곱셈으로 끝내나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="mp-presets">
+      <button type="button" data-g="7" data-e="117" data-m="187">작은 예: 7의 117제곱 mod 187</button>
+      <button type="button" data-g="2" data-e="1000000" data-m="1000003">2의 100만 제곱</button>
+      <button type="button" data-big="1">RSA 크기(2048비트 지수)</button>
+    </div>
+    <div class="mp-in">
+      <label>밑 g<input id="mp-g" type="text" inputmode="numeric" value="7" /></label>
+      <label>지수 e<input id="mp-e" type="text" inputmode="numeric" value="117" /></label>
+      <label>나누는 수 m<input id="mp-m" type="text" inputmode="numeric" value="187" /></label>
+    </div>
+    <p class="mp-bin">지수를 2진수로: <span id="mp-bits"></span></p>
+    <div class="mp-table-wrap"><table class="mp-table"><thead><tr><th>읽은 비트</th><th>한 일</th><th>지금 값</th></tr></thead><tbody id="mp-rows"></tbody></table></div>
+    <div class="sim-out">
+      <div><span>결과 g^e mod m</span><strong id="mp-res"></strong></div>
+      <div><span>제곱하고 곱하기의 곱셈 수</span><strong id="mp-n"></strong></div>
+      <div><span>g를 하나씩 곱하면</span><strong id="mp-naive"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>작은 예에서 지수 117은 2진수로 7자리다. 비트마다 제곱 한 번, 비트가 1이면 곱하기 한 번 더. 곱셈 열 번 남짓이면 끝난다.</li>
+      <li>"2의 100만 제곱"은 g를 하나씩 곱하면 곱셈이 거의 100만 번 필요하지만, 제곱하고 곱하기로는 30번 안팎이다.</li>
+      <li>"RSA 크기"는 지수가 617자리 수다. 하나씩 곱하는 방법은 우주가 끝나도 못 하지만, 이 방법으로는 곱셈 약 3,000번이면 된다. 1장에서 잰 RSA 서명 한 번(약 0.6밀리초)이 바로 이 계산이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">표는 처음 16단계까지만 보여 준다. 곱셈 수는 첫 비트를 뺀 비트 수만큼의 제곱과, 1인 비트 수만큼의 곱하기를 더한 값이다. 실제 구현은 부채널 공격을 막기 위해 비트 값과 관계없이 같은 시간이 걸리게 만든다(18장).</p>
+</div>
+<style is:global>
+  #mp-sim .mp-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #mp-sim .mp-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #mp-sim .mp-presets button:hover { border-color: var(--accent); }
+  #mp-sim .mp-in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  #mp-sim .mp-in label { display: grid; gap: 3px; font-size: .82rem; color: var(--ink-3); }
+  #mp-sim .mp-in input { font: inherit; font-family: ui-monospace, Consolas, monospace; font-size: .88rem; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); min-width: 0; text-overflow: ellipsis; }
+  #mp-sim .mp-bin { margin: 0; font-size: .85rem; word-break: break-all; }
+  #mp-sim .mp-bin span { font-family: ui-monospace, Consolas, monospace; letter-spacing: .08em; color: var(--accent); font-weight: 700; }
+  #mp-sim .mp-table-wrap { max-height: 300px; overflow: auto; border-radius: 8px; background: var(--bg); }
+  #mp-sim .mp-table { display: table; width: 100%; border-collapse: collapse; font-size: .82rem; margin: 0; }
+  #mp-sim .mp-table th, #mp-sim .mp-table td { padding: .3rem .7rem; border-bottom: 1px solid var(--line); text-align: left; }
+  #mp-sim .mp-table td:last-child { font-family: ui-monospace, Consolas, monospace; word-break: break-all; }
+  @media (max-width: 560px) { #mp-sim .mp-in { grid-template-columns: 1fr; } }
+</style>
+<script>
+  const root = document.getElementById('mp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const gEl = $('mp-g') as HTMLInputElement, eEl = $('mp-e') as HTMLInputElement, mEl = $('mp-m') as HTMLInputElement;
+    const big = (s: string) => { try { const v = BigInt(s.replace(/[^0-9]/g, '') || '0'); return v; } catch { return 0n; } };
+    const short = (v: bigint) => { const s = v.toString(); return s.length > 24 ? `${s.slice(0, 10)}…${s.slice(-6)} (${s.length}자리)` : Number(s).toLocaleString('ko-KR'); };
+    function upd() {
+      const g = big(gEl.value), e = big(eEl.value), m = big(mEl.value);
+      if (m < 2n || e < 1n) { $('mp-res').textContent = '-'; return; }
+      const bits = e.toString(2);
+      $('mp-bits').textContent = bits.length > 64 ? `${bits.slice(0, 32)}…${bits.slice(-16)} (${bits.length}비트)` : bits;
+      let r = g % m, n = 0;
+      const rows: string[] = [`<tr><td>1 (첫 비트)</td><td>시작: g</td><td>${short(r)}</td></tr>`];
+      for (let i = 1; i < bits.length; i++) {
+        r = (r * r) % m; n++;
+        let what = '제곱';
+        if (bits[i] === '1') { r = (r * g) % m; n++; what = '제곱 후 g 곱하기'; }
+        if (rows.length < 16) rows.push(`<tr><td>${bits[i]}</td><td>${what}</td><td>${short(r)}</td></tr>`);
+      }
+      if (bits.length > 16) rows.push(`<tr><td colspan="3">… 나머지 ${bits.length - 16}단계 생략</td></tr>`);
+      $('mp-rows').innerHTML = rows.join('');
+      $('mp-res').textContent = short(r);
+      $('mp-n').textContent = `${n.toLocaleString('ko-KR')}번`;
+      const naive = e - 1n;
+      $('mp-naive').textContent = naive < 10n ** 15n ? `${Number(naive).toLocaleString('ko-KR')}번` : `약 10^${naive.toString().length - 1}번`;
+    }
+    [gEl, eEl, mEl].forEach((el) => el.addEventListener('input', upd));
+    root.querySelectorAll<HTMLButtonElement>('.mp-presets button').forEach((b) => b.addEventListener('click', () => {
+      if (b.dataset.big) {
+        // 2048비트 지수와 법: 결정적으로 만든 큰 홀수(교육용)
+        let x = 0x9e3779b97f4a7c15n, s = '1';
+        while (s.length < 617) { x = (x * 6364136223846793005n + 1442695040888963407n) % (1n << 64n); s += (x % 10n).toString(); }
+        let t = '3';
+        while (t.length < 617) { x = (x * 6364136223846793005n + 1442695040888963407n) % (1n << 64n); t += (x % 10n).toString(); }
+        gEl.value = '65537'; eEl.value = s; mEl.value = t.slice(0, -1) + '7';
+      } else { gEl.value = b.dataset.g!; eEl.value = b.dataset.e!; mEl.value = b.dataset.m!; }
+      upd();
+    }));
+    upd();
+  }
+</script>
