@@ -1,0 +1,70 @@
+---
+// 시나리오별로 각 층의 돈이 "의미 있게" 커지는 시기(이 책의 판단). 20 · 24장 시나리오와 3 · 4부 분석의 요약.
+type Row = { layer: string; ch: string; why: string; y: [number, number, number] }; // [낙관, 기준, 비관] 시작 연도
+const rows: Row[] = [
+  { layer: 'PQC 교체(보안 칩 · HSM · 컨설팅)', ch: '20', why: '규제 일정(2030 비권장 · 2035 금지)이 정함. Q-Day 시점과 거의 무관', y: [2026, 2027, 2028] },
+  { layer: '양자 센싱(항법 · 시계 · 탐사)', ch: '21', why: '오류 정정 불필요. 국방 수요가 이미 있음', y: [2025, 2026, 2028] },
+  { layer: '장비 · 부품(냉동기 · 제어 · 레이저)', ch: '15~17', why: '하드웨어 회사의 연구 · 구축 지출. 방식이 정해질수록 승자 쪽으로 쏠림', y: [2025, 2025, 2027] },
+  { layer: '양자컴퓨터 하드웨어 — 정부 · 연구소 판매', ch: '22~25', why: '지금 매출의 중심. 예산 일정에 좌우', y: [2024, 2024, 2024] },
+  { layer: '양자컴퓨터 하드웨어 — 기업이 이점 때문에 구매', ch: '19 · 24', why: '오류 내성 이점(물리 시뮬레이션 · 화학)이 증명된 뒤', y: [2030, 2034, 2040] },
+  { layer: '암호 해독 능력(국가 안보 수요)', ch: '20', why: '타원곡선 해독 규모 기계. 시장이라기보다 안보 지출', y: [2031, 2035, 2042] },
+  { layer: '최적화 · 금융 · 머신러닝 응용', ch: '19', why: '제곱근 향상 · 데이터 입력 병목. 가장 늦음', y: [2036, 2042, 2050] },
+];
+const names = ['낙관', '기준', '비관'];
+const Y0 = 2024, Y1 = 2050;
+const pct = (y: number) => ((Math.min(Math.max(y, Y0), Y1) - Y0) / (Y1 - Y0)) * 100;
+const ticks = [2025, 2030, 2035, 2040, 2045];
+---
+<div class="sim" id="lt-sim" data-s="1">
+  <div class="sim-head">
+    <span class="tag">그림</span>
+    <h4>시나리오별로 어느 층에 돈이 먼저 오나 (이 책의 판단)</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-presets" role="tablist">
+      {names.map((n, i) => <button type="button" data-s={i} class={i === 1 ? 'on' : ''}>{n}</button>)}
+    </div>
+    <div class="lt-axis">
+      {ticks.map((t) => <span style={`left:${pct(t)}%`}>{t}</span>)}
+    </div>
+    {rows.map((r) => (
+      <div class="lt-row">
+        <div class="lt-label"><strong>{r.layer}</strong><span>{r.ch}장 · {r.why}</span></div>
+        <div class="lt-track">
+          {r.y.map((y, i) => <span class={`lt-bar s${i}`} style={`left:${pct(y)}%`} data-year={y}></span>)}
+          {r.y.map((y, i) => <span class={`lt-year s${i}`} style={`left:${pct(y)}%`}>{y <= Y0 ? '이미' : String(y) + '~'}</span>)}
+        </div>
+      </div>
+    ))}
+    <ol class="sim-try">
+      <li>시나리오를 바꿔도 위의 세 층(PQC · 센싱 · 장비)은 거의 움직이지 않는다. Q-Day 시점에 덜 민감한 층이다.</li>
+      <li>아래 세 층(기업의 이점 구매 · 암호 해독 · 최적화)은 시나리오에 따라 10년 이상 움직인다. 순수 양자컴퓨터 회사의 장기 가치는 이 층에 걸려 있다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">막대가 시작하는 곳은 그 층의 매출이 "의미 있게" 커지기 시작한다고 이 책이 판단한 연도다. 예측이 아니라 3 · 4부 분석과 20 · 24장 시나리오를 한 장에 모은 요약이며, 이정표(위 체크리스트)가 나올 때마다 고친다.</p>
+</div>
+<style is:global>
+  #lt-sim .sim-presets { display: flex; gap: 6px; margin-bottom: 14px; }
+  #lt-sim .sim-presets button { font: inherit; font-size: .85rem; padding: .3rem .9rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #lt-sim .sim-presets button.on { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  #lt-sim .lt-axis { position: relative; height: 18px; margin-left: 38%; font-size: .75rem; color: var(--ink-3); }
+  #lt-sim .lt-axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  #lt-sim .lt-row { display: grid; grid-template-columns: 38% 1fr; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+  #lt-sim .lt-label { display: flex; flex-direction: column; font-size: .85rem; line-height: 1.35; }
+  #lt-sim .lt-label span { color: var(--ink-3); font-size: .75rem; }
+  #lt-sim .lt-track { position: relative; height: 22px; background: var(--bg); border-radius: 4px; overflow: hidden; }
+  #lt-sim .lt-bar { position: absolute; top: 0; bottom: 0; right: 0; background: var(--accent); opacity: .85; display: none; }
+  #lt-sim .lt-year { position: absolute; top: 2px; padding-left: 6px; font-size: .75rem; font-weight: 700; color: #fff; display: none; white-space: nowrap; }
+  #lt-sim[data-s="0"] .s0, #lt-sim[data-s="1"] .s1, #lt-sim[data-s="2"] .s2 { display: block; }
+  @media (max-width: 560px) { #lt-sim .lt-row { grid-template-columns: 1fr; } #lt-sim .lt-axis { margin-left: 0; } }
+</style>
+<script>
+  const root = document.getElementById('lt-sim');
+  if (root) {
+    root.dataset.s = '1';
+    root.querySelectorAll<HTMLButtonElement>('.sim-presets button').forEach((b) => b.addEventListener('click', () => {
+      root.dataset.s = b.dataset.s!;
+      root.querySelectorAll('.sim-presets button').forEach((x) => x.classList.toggle('on', x === b));
+    }));
+  }
+</script>
