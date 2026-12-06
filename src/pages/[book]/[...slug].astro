@@ -19,6 +19,7 @@ import RuntimeScale from '../../components/sims/RuntimeScale.astro';
 import LossBudget from '../../components/sims/LossBudget.astro';
 import FridgeFleet from '../../components/sims/FridgeFleet.astro';
 import ControlBudget from '../../components/sims/ControlBudget.astro';
+import SpeedupBreakEven from '../../components/sims/SpeedupBreakEven.astro';
 import GapChart from '../../components/sims/GapChart.astro';
 import Circuit from '../../components/Circuit.astro';
 
@@ -46,7 +47,7 @@ const next = chapters[idx + 1];
 const href = (c: (typeof chapters)[number]) => `${base}${bookId}/${chapterSlug(c.id)}/`;
 const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
 const isAppendix = d.order >= 100;
-const components = { Box, Claim, Term, Quiz, Timeline, QecOverhead, BlochSphere, TwoQubit, Grover, NoiseBudget, QvEstimator, ThermalPop, RuntimeScale, LossBudget, GapChart, FridgeFleet, ControlBudget, Circuit };
+const components = { Box, Claim, Term, Quiz, Timeline, QecOverhead, BlochSphere, TwoQubit, Grover, NoiseBudget, QvEstimator, ThermalPop, RuntimeScale, LossBudget, GapChart, FridgeFleet, ControlBudget, SpeedupBreakEven, Circuit };
 ---
 <Base
   title={`${d.title} — ${book.title}`}
