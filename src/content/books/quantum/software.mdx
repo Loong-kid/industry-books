@@ -4,40 +4,144 @@ part: p3
 order: 18
 question: "하드웨어가 이기면 소프트웨어 회사는 무엇을 팔 수 있나?"
 goals:
-  - "양자 소프트웨어 스택(SDK, 컴파일러, 오류 완화, 디코더)을 정리한다"
-  - "클라우드 유통 구조와 마진을 이해한다"
+  - "양자 소프트웨어 스택(SDK, 컴파일러, 오류 완화, 디코더)을 층별로 정리한다"
+  - "SDK가 왜 대부분 공짜이고 누가 소유하는지 안다"
+  - "클라우드 유통 구조와 실제 매출이 어디서 나는지 확인한다"
   - "양자-HPC 하이브리드와 NVIDIA CUDA-Q의 위치를 안다"
-status: outline
+  - "독립 소프트웨어 회사의 생존 조건을 정리한다"
+status: draft
 updated: 2026-12-06
+asOf: 2026-12-06
 ---
 
-## 소프트웨어 스택
+15~17장은 손에 잡히는 물건을 봤다. 이 장은 손에 잡히지 않는 층, 소프트웨어와 클라우드다. 보통 IT 산업에서 돈은 결국 소프트웨어와 플랫폼으로 모였다. 양자도 그럴까?
 
-다룰 것:
+이 장의 답은 "아직은 아니다"에 가깝다. 양자 소프트웨어의 핵심 도구는 대부분 **하드웨어 회사가 공짜로 나눠 주는** 것이고, 클라우드는 유통 창구일 뿐 큰 매출원이 아니다. 그런데도 소프트웨어는 Q-Day를 가장 크게 앞당긴 층이다. 이 모순을 정리하는 것이 이 장의 일이다.
 
-- Qiskit, Cirq, PennyLane, tket 등
-- 컴파일러와 회로 최적화
+## 소프트웨어 스택: 회로가 펄스가 되기까지
 
-## 클라우드 유통
+사용자가 쓴 알고리즘이 큐비트에 닿기까지 여러 층을 지난다.
 
-다룰 것:
+| 층 | 하는 일 | 대표 도구 · 회사 |
+|---|---|---|
+| 응용 · 알고리즘 라이브러리 | 화학 · 최적화 · 금융 문제를 회로로 바꾼다 | 각 SDK의 응용 모듈, 응용 특화 스타트업 |
+| **SDK**(개발 도구) | 회로를 짜고 시뮬레이션하고 기계에 보낸다 | Qiskit(IBM), Cirq(구글), PennyLane(Xanadu), tket(Quantinuum), CUDA-Q(NVIDIA) |
+| **컴파일러**(트랜스파일러) | 회로를 그 기계의 게이트 종류와 연결 구조에 맞게 바꾸고 줄인다 | SDK에 포함, 회로 최적화 전문 회사 |
+| 오류 억제 · 완화 | 펄스 모양을 다듬고, 결과에서 잡음 영향을 통계적으로 빼낸다 | IBM, Q-CTRL 등 |
+| 오류 정정 · 디코더 | 실시간으로 신드롬을 해독한다(16장) | Riverlane, NVIDIA, 하드웨어 회사 자체 |
+| 제어 펌웨어 | 게이트를 펄스로 바꿔 장비에 보낸다(16장) | 제어 장비 회사 |
 
-- AWS Braket, Azure Quantum, IBM Quantum — 하드웨어 회사와 클라우드의 매출 분배
+컴파일러가 하는 일은 7장의 "연결성" 이야기와 이어진다. 이웃끼리만 연결된 초전도 칩에서 멀리 떨어진 큐비트 둘에 게이트를 걸려면, 큐비트 상태를 옮기는 **SWAP 게이트**를 중간에 끼워야 한다. 게이트가 늘면 오류도 는다. 좋은 컴파일러는 같은 계산을 더 적은 게이트로 만든다. 하드웨어를 바꾸지 않고 오류율을 낮추는 효과다.
 
-## 양자-HPC 하이브리드
+### SDK는 왜 공짜인가
 
-다룰 것:
+위 표의 SDK는 모두 오픈소스이고 무료다. 그리고 대부분 **하드웨어 회사가 만들었다.** IBM의 Qiskit은 IBM 기계에, Quantinuum의 tket은 Quantinuum 기계에 가장 잘 맞는다. SDK는 팔아서 돈을 버는 제품이 아니라, 개발자를 자기 하드웨어로 데려오는 **입구**다.
 
-- 슈퍼컴퓨터 센터에 양자 장비 설치, CUDA-Q
+입구 경쟁의 승자는 아직 IBM이다. 비영리 단체 Unitary Foundation의 오픈소스 설문에서 Qiskit 사용률은 2025년 69.1%였다. 2026년 설문(응답 1,216명)에서는 56.8%로 내려왔고, 같은 기간 PennyLane은 30.8%에서 34.3%로 올랐다.[^unitary] <Claim level="press" /> 한 회사가 독점하던 입구가 조금씩 나뉘는 흐름이다.
 
-## 소프트웨어 회사의 사업 모델
+## 클라우드: 창구이지 금고가 아니다
 
-다룰 것:
+대부분의 사람은 양자컴퓨터를 클라우드로 처음 쓴다. 창구는 크게 둘이다.
 
-- 컨설팅, 라이선스, 응용 특화 — 독립 소프트웨어 회사의 생존 조건
+- **하드웨어 회사의 자체 클라우드**: IBM Quantum Platform이 대표다. IBM은 자기 기계를 아마존이나 마이크로소프트 클라우드에 올리지 않는다.
+- **대형 클라우드의 장터**: AWS Braket, Azure Quantum, Google Cloud Marketplace에 여러 하드웨어 회사가 입점한다. Azure Quantum에는 2026년 현재 IonQ, Quantinuum, Rigetti, Pasqal 등이 올라 있고, **가격은 하드웨어 회사가 정한다**고 명시돼 있다.[^azure] <Claim level="official" /> 과금은 회사마다 다르다. IonQ는 게이트 수 × 측정 횟수(샷)로, Rigetti는 실행 시간으로 받는다.
+
+그런데 숫자를 보면 클라우드 사용료는 큰돈이 아니다. 매출이 가장 큰 순수 양자 상장사 IonQ의 2025년 매출은 1억 3,000만 달러였다. 사업보고서는 이를 **하드웨어 약 6,990만 달러**와 **플랫폼 · 컨설팅 · 지원 서비스 약 6,010만 달러**로 나눈다.[^ionq] <Claim level="official" /> 클라우드 장터별 매출은 공개하지 않는다. IBM은 2017년부터 쌓은 양자 사업 규모가 "10억 달러에 다가간다"고 밝혔는데, 이는 매출이 아니라 여러 해에 걸친 계약 · 수주 · 지식재산 수입을 합친 숫자라고 IBM이 직접 정정했다.[^ibm1b] <Claim level="press" />
+
+정리하면 양자 회사의 큰돈은 **기계를 통째로 파는 데서**(정부 · 연구소 · 슈퍼컴퓨터 센터에 설치) 나오고, 클라우드는 고객이 처음 써 보는 창구 역할을 한다. 23장에서 상장사 매출 구성을 같은 틀로 다시 본다.
+
+## 양자-HPC 하이브리드: 슈퍼컴퓨터 옆에 놓다
+
+16장의 디코더처럼, 양자컴퓨터는 혼자 일하지 않는다. 회로를 컴파일하고, 결과에서 잡음을 빼고, 변분 알고리즘(4장)의 매개변수를 고치고, 오류 정정 신드롬을 해독하는 일은 모두 고전 컴퓨터가 한다. 그래서 양자컴퓨터를 **슈퍼컴퓨터의 가속기**로 붙이는 흐름이 생겼다.
+
+- **일본 ABCI-Q**: 산업기술총합연구소(AIST)의 G-QuAT 센터에 NVIDIA H100 GPU 2,020개를 묶은 슈퍼컴퓨터를 두고, 후지쯔의 초전도 기계, QuEra의 중성원자 기계, OptQC의 광자 기계를 함께 붙였다. NVIDIA의 CUDA-Q로 묶는다.[^abciq] <Claim level="press" /> 방식 셋을 한곳에 모은 것은 "아직 승자를 모르니 모두 붙여 본다"는 14장 결론의 실물판이다.
+- **리켄 · IBM**: IBM은 2025년 6월 일본 리켄에 미국 밖 첫 IBM Quantum System Two를 설치해 슈퍼컴퓨터 후가쿠와 연결했다고 발표했다.[^riken] <Claim level="press" />
+- **NVIDIA**: 2025년 보스턴에 GPU 576개 규모의 양자 연구 센터(NVAQC)를 세운다고 발표했고, 2025년 10월 연결 규격 NVQLink(16장)를 내놨다.
+
+NVIDIA의 전략은 익숙하다. GPU 시장에서 CUDA가 개발자를 묶어 둔 것처럼, **CUDA-Q는 어느 양자 하드웨어든 GPU와 함께 쓰게 하는 중립 계층**을 노린다. 하드웨어 경쟁의 승패와 상관없이, 양자 계산 옆에 놓이는 고전 계산을 NVIDIA가 가져가는 구조다.
+
+<Box kind="qday">
+
+**Q-Day 계산서 — 소프트웨어 칸.** 이 책의 기준 숫자인 Gidney(2025)의 "물리 큐비트 90만 개 미만, 1주일 미만"은 하드웨어 성과가 아니라 **알고리즘 · 컴파일 성과**다. 같은 저자가 2019년 같은 가정(오류 0.1%, 주기 1 μs)으로 낸 추정은 **물리 큐비트 2,000만 개, 8시간**이었다.[^g2019] <Claim level="peer" /> 6년 동안 하드웨어 조건은 그대로 두고 필요한 큐비트가 20분의 1 넘게 줄었다.[^g2025] <Claim level="preprint" /> 계산 시간은 늘었지만, 큐비트 수가 가장 큰 병목이라는 점(14장)을 생각하면 Q-Day를 가장 크게 앞당긴 것은 소프트웨어다. 계산서의 큐비트 칸은 하드웨어 발표뿐 아니라 **자원 추정 논문**으로도 바뀐다.
+
+</Box>
+
+## 독립 소프트웨어 회사는 살아남을 수 있나
+
+하드웨어 회사가 SDK를 공짜로 주고, 대형 클라우드가 유통을 쥐고, NVIDIA가 중립 계층을 노린다. 그 사이에서 하드웨어 없이 소프트웨어만 파는 회사의 자리는 좁다.
+
+**Zapata**가 대표적인 사례다. 2017년 하버드에서 나온 양자 소프트웨어 회사로, 2023년 스팩 합병으로 상장했고 생성형 AI로 방향을 틀었지만 2024년 10월 운영을 중단했다. 보도에 따르면 약 480만 달러의 부채를 감당하지 못했다.[^zapata] <Claim level="press" /> 2025년 9월 구조조정을 거쳐 특허 50여 건을 유지한 채 Zapata Quantum으로 재출범했다.[^zapata2] <Claim level="press" />
+
+살아남는 독립 소프트웨어 회사는 대체로 세 유형이다.
+
+1. **하드웨어 회사가 반드시 필요로 하는 층을 판다.** 디코더(Riverlane), 오류 억제(Q-CTRL)처럼 하드웨어 회사가 직접 만들기 어려운 전문 영역이다. 고객이 하드웨어 회사라 그들의 성패에 같이 걸린다.
+2. **방식을 가리지 않는 개발 도구를 판다.** 여러 하드웨어에서 돌아가는 회로 설계 · 최적화 도구(예: 이스라엘 Classiq)다. 하드웨어가 하나로 모일수록 "어디서나 돈다"는 가치가 줄어드는 위험이 있다.
+3. **응용 컨설팅을 판다.** 기업 고객과 함께 양자로 풀 문제를 찾아 준다. 매출은 나지만 사람에 비례하는 사업이라 마진과 규모에 한계가 있다.
+
+양자내성암호(PQC) 소프트웨어는 이름에 "양자"가 붙지만 양자컴퓨터를 **쓰는** 소프트웨어가 아니라 양자컴퓨터에 **대비하는** 소프트웨어다. 시장의 크기와 타이밍이 완전히 다르므로 20장에서 따로 본다.
 
 <Box kind="money">
 
-하드웨어 방식이 정해지지 않은 지금은 "어디서나 돌아가는" 소프트웨어와 클라우드가 유통을 쥔다. 하드웨어가 하나로 모이면 이 협상력이 어떻게 바뀌는지가 질문이다.
+**돈의 흐름: 소프트웨어는 플랫폼에 흡수된다.**
+
+- 지금 양자 소프트웨어의 가치는 대부분 **하드웨어 회사와 대형 플랫폼**(IBM, 구글, NVIDIA, 클라우드 3사)에 쌓인다. SDK는 입구, 클라우드는 창구 역할을 한다.
+- 하드웨어 방식이 정해지지 않은 지금은 "어디서나 돌아가는" 계층(CUDA-Q, 클라우드 장터, 범용 개발 도구)이 협상력을 갖는다. 하드웨어가 한두 방식으로 모이면 그 승자가 소프트웨어를 수직 통합할 가능성이 크다. IBM이 지금 그 모델이다.
+- 독립 소프트웨어 회사에 투자할 때는 **고객이 누구인지**를 본다. 하드웨어 회사가 고객이면 하드웨어 업황에, 기업 고객이면 "양자 이점이 실제로 나오는 응용"(19장)에 걸린다.
 
 </Box>
+
+<Box kind="check">
+
+- Unitary Foundation 2026년 설문 최종 결과(설문 페이지 원문)
+- IonQ 매출 중 클라우드 장터 경유 비중, AWS Braket 2026년 입점 회사 · 가격 원문
+- IBM-리켄 System Two 설치 발표 원문, NVIDIA NVAQC 가동 여부
+- Classiq · Q-CTRL의 최근 투자 유치 · 매출 숫자
+- 양자 소프트웨어 시장 규모 추정치의 정의(22장과 공유)
+
+</Box>
+
+<Box kind="summary">
+
+1. 양자 소프트웨어는 응용 → SDK → 컴파일러 → 오류 억제 · 완화 → 디코더 → 제어 펌웨어의 층으로 이뤄진다.
+2. 주요 SDK는 모두 무료 오픈소스이고 대부분 하드웨어 회사 소유다. SDK는 제품이 아니라 개발자를 데려오는 입구다. Qiskit이 선두지만 비중은 줄고 있다.
+3. 클라우드는 창구다. 가격은 하드웨어 회사가 정하고, 큰 매출은 기계를 통째로 파는 데서 나온다(IonQ 2025년 매출의 절반 이상이 하드웨어).
+4. 양자컴퓨터는 슈퍼컴퓨터의 가속기로 붙는 흐름이다. 일본 ABCI-Q는 세 방식을 GPU 2,020개 옆에 함께 붙였다.
+5. NVIDIA는 CUDA-Q · NVQLink로 하드웨어 승패와 무관한 중립 계층을 노린다.
+6. Q-Day를 가장 크게 앞당긴 것은 소프트웨어다. 같은 하드웨어 가정에서 필요 큐비트가 2019년 2,000만 개에서 2025년 90만 개 미만으로 줄었다.
+7. 독립 소프트웨어 회사는 하드웨어 회사가 필요로 하는 전문 층, 범용 도구, 컨설팅 중 하나로 살아남는다. Zapata는 실패 사례다.
+
+</Box>
+
+## 확인 퀴즈
+
+<Quiz
+  q="IBM · 구글 · Quantinuum 같은 하드웨어 회사가 SDK를 무료로 공개하는 가장 큰 이유는?"
+  choices={['SDK는 만드는 비용이 거의 없어서', '개발자를 자기 하드웨어 생태계로 데려오는 입구이기 때문', '법으로 정해져 있어서', 'SDK로는 회로를 실행할 수 없어서']}
+  answer={1}
+  why="각 SDK는 만든 회사의 기계에 가장 잘 맞는다. 개발자가 익숙해진 도구가 곧 하드웨어 선택으로 이어지므로, SDK는 팔기보다 나눠 주는 편이 이득이다."
+/>
+
+<Quiz
+  q="Gidney의 RSA-2048 자원 추정이 2019년 2,000만 큐비트에서 2025년 90만 큐비트 미만으로 줄어든 주된 이유는?"
+  choices={['큐비트 오류율이 20배 좋아져서', '같은 하드웨어 가정에서 알고리즘과 회로 배치(컴파일)가 개선돼서', '양자컴퓨터 주기가 빨라져서', 'RSA-2048의 정의가 바뀌어서']}
+  answer={1}
+  why="두 추정 모두 오류 0.1%, 주기 1 μs를 가정했다. 필요 큐비트를 줄인 것은 알고리즘 · 오류 정정 배치 같은 소프트웨어 쪽 개선이다."
+/>
+
+<Quiz
+  q="‘하드웨어 방식이 하나로 모이면’ 범용 양자 개발 도구 회사에 생길 수 있는 위험은?"
+  choices={['고객이 더 많아진다', '“여러 하드웨어에서 돈다”는 가치가 줄고, 승자 하드웨어 회사가 소프트웨어를 수직 통합할 수 있다', '도구가 필요 없어진다', '정부 규제가 생긴다']}
+  answer={1}
+  why="중립 계층의 협상력은 하드웨어가 여럿일 때 커진다. 승자가 정해지면 그 회사가 자기 SDK와 도구를 묶어 제공하기 쉽다."
+/>
+
+[^unitary]: Quantum Computing Report, "Unitary Foundation Releases 2026 Quantum Open Source Survey" (2026). 2025년 설문: https://unitaryfoundation.github.io/survey-2025 · https://quantumcomputingreport.com/unitary-foundation-releases-2026-quantum-open-source-survey-covering-sdk-adoption-hybrid-hpc-workflows-and-ai-tooling/amp/
+[^azure]: Microsoft Learn, "Quantum computing providers on Azure Quantum" 및 "Pricing in Azure Quantum". https://learn.microsoft.com/azure/quantum/qc-target-list · https://learn.microsoft.com/azure/quantum/pricing
+[^ionq]: IonQ, "IonQ Announces Fourth Quarter and Full Year 2025 Financial Results" (2026-02-25) 및 2025 사업보고서(10-K) 매출 분해 주석. https://investors.ionq.com/news/news-details/2026/IonQ-Announces-Fourth-Quarter-and-Full-Year-2025-Financial-Results/default.aspx · https://s28.q4cdn.com/828571518/files/doc_financials/2025/ar/IONQ-2025-Annual-Report.pdf
+[^ibm1b]: DatacenterDynamics, "IBM claims to have booked 1bn of cumulative quantum business" (2025). IBM의 "approaching 1 billion" 정정 포함. https://www.datacenterdynamics.com/en/news/ibm-claims-to-have-booked-1bn-of-cumulative-quantum-business
+[^abciq]: NVIDIA, "NVIDIA Powers Japan's ABCI-Q Supercomputer for Quantum Research". https://nvidianews.nvidia.com/news/nvidia-powers-japans-abci-q-supercomputer-for-quantum-research
+[^riken]: IBM · 리켄 공동 발표(2025-06). 원문 링크 확인 필요(부록 D).
+[^g2019]: C. Gidney, M. Ekerå, "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits", Quantum 5, 433 (2021). arXiv:1905.09749
+[^g2025]: C. Gidney, "How to factor 2048 bit RSA integers with less than a million noisy qubits", arXiv:2505.15917 (2025).
+[^zapata]: The Quantum Insider, "Zapata Computing Holdings Inc. Ceases Operations" (2024-10-12). https://thequantuminsider.com/2024/10/12/zapata-computing-holdings-inc-ceases-operations/
+[^zapata2]: The Quantum Insider, "Viva Zapata — Zapata Quantum Reemerges After Bankruptcy Filing" (2025-09-03). https://thequantuminsider.com/2025/09/03/viva-zapata-zapata-quantum-reemerges-after-bankruptcy-filing-with-restructuring-and-new-financing/
