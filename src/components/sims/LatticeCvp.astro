@@ -1,0 +1,98 @@
+---
+// 20장: 격자에서 가장 가까운 점 찾기(CVP). 같은 격자를 "좋은 기저"(비밀키)와 "나쁜 기저"(공개키)로 표현하고,
+// 바바이의 반올림(목표를 기저 좌표로 나타내 반올림)으로 가장 가까운 점을 찾아본다.
+---
+<div class="sim" id="lc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>격자에서 가장 가까운 점 찾기: 좋은 기저와 나쁜 기저</h4>
+  </div>
+  <div class="sim-body">
+    <div class="lc-btns">
+      <button type="button" data-b="good" class="on">좋은 기저(비밀키)로 풀기</button>
+      <button type="button" data-b="bad">나쁜 기저(공개키)로 풀기</button>
+      <button type="button" id="lc-new">새 문제</button>
+    </div>
+    <svg id="lc-svg" viewBox="0 0 420 420" class="lc-svg" role="img" aria-label="2차원 격자와 가장 가까운 점 찾기"></svg>
+    <div class="sim-out">
+      <div><span>반올림으로 찾은 점까지 거리</span><strong id="lc-d1"></strong></div>
+      <div><span>진짜 가장 가까운 점까지 거리</span><strong id="lc-d0"></strong></div>
+      <div><span>판정</span><strong id="lc-ok"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>회색 점들이 격자다. ✕ 표시가 "격자 점에 작은 잡음을 더한" 목표다. 목표에서 가장 가까운 격자 점(동그라미)을 찾는 것이 문제다.</li>
+      <li>좋은 기저(거의 직각인 짧은 두 화살표)로는 목표를 두 화살표 몇 개분으로 나타내 반올림하기만 하면 정답이 나온다. "새 문제"를 여러 번 눌러도 거의 늘 맞힌다.</li>
+      <li>나쁜 기저(길고 거의 나란한 두 화살표)로 바꿔 보자. 같은 격자인데도 반올림한 점이 엉뚱한 곳으로 간다. 2차원에서는 주변을 다 뒤져 보면 되지만, 실제 암호는 수백 차원이라 그럴 수 없다. 좋은 기저를 가진 사람만 쉽게 푸는 것, 이것이 격자 암호의 덫문이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 좋은 기저 (5, 1) · (1, 4), 나쁜 기저는 같은 격자를 만드는 (38, 19) · (49, 25)다(행렬식 1인 정수 변환). 실제 ML-KEM은 이 그림과 다른 방식(LWE, 모듈 격자)을 쓰지만, "구조를 아는 쪽만 잡음을 걷어낼 수 있다"는 원리는 같다.</p>
+</div>
+<style is:global>
+  #lc-sim .lc-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  #lc-sim .lc-btns button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #lc-sim .lc-btns button.on { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  #lc-sim .lc-svg { width: 100%; max-width: 420px; margin: 0 auto; display: block; background: var(--bg); border-radius: 8px; }
+  #lc-sim .lc-svg .pt { fill: var(--line); }
+  #lc-sim .lc-svg .vec { stroke: var(--accent); stroke-width: 2.2; }
+  #lc-sim .lc-svg .tgt { stroke: var(--qday); stroke-width: 2.5; }
+  #lc-sim .lc-svg .true { fill: none; stroke: #6b8f5e; stroke-width: 2.5; }
+  #lc-sim .lc-svg .found { fill: var(--accent); }
+  #lc-sim .lc-svg .link { stroke: var(--ink-3); stroke-dasharray: 3 3; }
+</style>
+<script>
+  const root = document.getElementById('lc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (t: string, a: Record<string, string | number>) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, String(a[k])); return e; };
+    type V = [number, number];
+    const G: [V, V] = [[5, 1], [1, 4]];
+    const Bd: [V, V] = [[38, 19], [49, 25]];
+    let basis: 'good' | 'bad' = 'good';
+    let target: V = [0, 0];
+    const R = 30, S = 420, sc = S / (2 * R);
+    const px = (p: V): V => [S / 2 + p[0] * sc, S / 2 - p[1] * sc];
+    const pts: V[] = [];
+    for (let i = -14; i <= 14; i++) for (let j = -14; j <= 14; j++) { const p: V = [i * G[0][0] + j * G[1][0], i * G[0][1] + j * G[1][1]]; if (Math.abs(p[0]) <= R && Math.abs(p[1]) <= R) pts.push(p); }
+    const dist = (a: V, b: V) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const babai = (t: V, B: [V, V]): V => {
+      const det = B[0][0] * B[1][1] - B[1][0] * B[0][1];
+      const c1 = (t[0] * B[1][1] - t[1] * B[1][0]) / det, c2 = (B[0][0] * t[1] - B[0][1] * t[0]) / det;
+      const r1 = Math.round(c1), r2 = Math.round(c2);
+      return [r1 * B[0][0] + r2 * B[1][0], r1 * B[0][1] + r2 * B[1][1]];
+    };
+    function newProblem() {
+      const inner = pts.filter((p) => Math.abs(p[0]) < R - 6 && Math.abs(p[1]) < R - 6);
+      const base = inner[Math.floor(Math.random() * inner.length)];
+      const ang = Math.random() * 2 * Math.PI, r = 0.6 + Math.random() * 1.0;
+      target = [base[0] + r * Math.cos(ang), base[1] + r * Math.sin(ang)];
+      draw();
+    }
+    function draw() {
+      const svg = $('lc-svg') as unknown as SVGSVGElement;
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      pts.forEach((p) => { const [x, y] = px(p); svg.appendChild(el('circle', { cx: x, cy: y, r: 2.6, class: 'pt' })); });
+      const B = basis === 'good' ? G : Bd;
+      const o = px([0, 0]);
+      B.forEach((v) => { const e = px(v); svg.appendChild(el('line', { x1: o[0], y1: o[1], x2: e[0], y2: e[1], class: 'vec' })); });
+      const truePt = pts.reduce((a, b) => (dist(b, target) < dist(a, target) ? b : a));
+      const found = babai(target, B);
+      const [tx, ty] = px(target), [fx, fy] = px(found), [cx, cy] = px(truePt);
+      svg.appendChild(el('line', { x1: tx, y1: ty, x2: fx, y2: fy, class: 'link' }));
+      svg.appendChild(el('circle', { cx, cy, r: 8, class: 'true' }));
+      if (Math.abs(found[0]) <= R + 5 && Math.abs(found[1]) <= R + 5) svg.appendChild(el('circle', { cx: fx, cy: fy, r: 5, class: 'found' }));
+      svg.appendChild(el('path', { d: `M ${tx - 6} ${ty - 6} L ${tx + 6} ${ty + 6} M ${tx + 6} ${ty - 6} L ${tx - 6} ${ty + 6}`, class: 'tgt' }));
+      const d1 = dist(found, target), d0 = dist(truePt, target);
+      $('lc-d1').textContent = d1.toFixed(1);
+      $('lc-d0').textContent = d0.toFixed(1);
+      $('lc-ok').textContent = Math.abs(d1 - d0) < 1e-9 ? '정답' : '틀림(먼 점)';
+    }
+    root.querySelectorAll<HTMLButtonElement>('[data-b]').forEach((b) => b.addEventListener('click', () => {
+      basis = b.dataset.b as 'good' | 'bad';
+      root.querySelectorAll('[data-b]').forEach((x) => x.classList.toggle('on', x === b));
+      draw();
+    }));
+    $('lc-new').addEventListener('click', newProblem);
+    newProblem();
+  }
+</script>
