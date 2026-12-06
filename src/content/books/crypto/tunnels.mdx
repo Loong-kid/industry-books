@@ -1,0 +1,61 @@
+---
+title: "터널과 무선: VPN · Wi-Fi · SSH · DNS"
+part: p3
+order: 16
+question: "웹 말고 네트워크의 다른 길들은 어떤 암호로 지켜지나?"
+goals:
+  - "IPsec · WireGuard · TLS VPN을 비교한다"
+  - "Wi-Fi 보안의 실패사(WEP → WPA3)를 따라간다"
+  - "SSH의 \"처음 본 키를 믿기\" 모델을 이해한다"
+  - "DNS — 가장 오래 평문으로 남은 구멍이 어떻게 메워지는지 안다"
+status: outline
+updated: 2026-12-06
+---
+
+## VPN
+
+다룰 것:
+
+- IPsec(복잡한 키 교환 IKE), OpenVPN, WireGuard(2020년 리눅스 커널 편입, 짧은 코드)
+- 기업 VPN 장비가 해킹 통로가 된 사례(2023~2025) — 암호가 아니라 장비 구현 문제
+
+## Wi-Fi
+
+다룰 것:
+
+- WEP(2001 키 복구 공격), WPA2(2004), KRACK(2017), WPA3(2018)와 Dragonblood(2019)
+
+## SSH
+
+다룰 것:
+
+- 1995년 일뢰넨, 처음 본 서버 키를 믿는 방식, 호스트 키 지문
+- Terrapin(2023)
+- OpenSSH의 양자 대비 기본값: sntrup761 하이브리드(2022) → ML-KEM 하이브리드
+
+## DNS
+
+다룰 것:
+
+- DNSSEC(서명, 2010년 루트 서명, 보급 저조), DNS over HTTPS · TLS(2018~)
+- ECH와 함께 "어느 사이트에 가는지"까지 숨기기
+
+## 이동통신
+
+다룰 것:
+
+- 휴대폰 망의 암호는 17장
+
+<Box kind="check">
+
+OpenSSH가 ML-KEM 하이브리드를 기본 키 교환으로 바꾼 버전과 날짜(릴리스 노트)
+
+</Box>
+
+## 조사할 원자료
+
+- J. Donenfeld, "WireGuard: Next Generation Kernel Network Tunnel", NDSS (2017)
+- S. Fluhrer · I. Mantin · A. Shamir, "Weaknesses in the Key Scheduling Algorithm of RC4", SAC (2001)
+- M. Vanhoef · F. Piessens, "Key Reinstallation Attacks", ACM CCS (2017)
+- M. Vanhoef · E. Ronen, "Dragonblood", IEEE S&P (2020)
+- RFC 4251~4254 (SSH), RFC 8484 (DoH), OpenSSH 릴리스 노트

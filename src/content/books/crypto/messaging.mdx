@@ -1,0 +1,84 @@
+---
+title: "종단간 암호 메신저: 서버도 못 읽는 대화"
+part: p3
+order: 15
+question: "메신저 회사도 내 대화를 못 읽는다는 말은 어떤 기술로 가능한가?"
+goals:
+  - "전송 암호화와 종단간 암호화의 차이를 안다"
+  - "시그널 프로토콜(X3DH · 더블 래칫)이 주는 성질을 이해한다"
+  - "메신저별 실제 상태(시그널 · 왓츠앱 · 아이메시지 · 텔레그램 · 카카오톡)를 비교한다"
+  - "양자 대비 업그레이드(PQXDH, PQ3)를 안다"
+status: outline
+updated: 2026-12-06
+---
+
+## 서버에서 풀리는가
+
+다룰 것:
+
+- 전송 암호화(HTTPS)는 서버에서 풀린다, 종단간은 양 끝에서만 풀린다
+
+## PGP의 교훈
+
+다룰 것:
+
+- 1991년 PGP, 1999년 "Why Johnny Can't Encrypt" — 사용성이 보안이다
+
+## 시그널 프로토콜
+
+다룰 것:
+
+- OTR(2004) → 시그널(2013~): X3DH 키 합의, 더블 래칫
+- 메시지마다 키가 바뀐다 — 순방향 비밀성과 침해 후 복구
+- 계산기 예정: 래칫을 한 칸씩 돌리며 키가 바뀌는 모습
+
+## 보급
+
+다룰 것:
+
+- 왓츠앱 2016년 전면 적용, 페이스북 메신저 2023년 기본값
+
+## 메신저별 상태
+
+다룰 것:
+
+- 텔레그램: 기본 대화는 종단간이 아님, 자체 프로토콜 논쟁
+- 카카오톡 비밀채팅: 2014년 감청 논란 뒤 도입, 기본값 아님
+
+## 메타데이터
+
+다룰 것:
+
+- 내용은 숨겨도 누가 · 언제 · 누구와는 남는다
+
+## 양자 대비
+
+다룰 것:
+
+- 시그널 PQXDH(2023-09), 애플 아이메시지 PQ3(2024-02), 시그널의 후속 래칫 개선
+
+## 키 확인 문제
+
+다룰 것:
+
+- 안전 번호, 키 투명성(왓츠앱, 애플 연락처 키 확인)
+
+## 정책 충돌
+
+다룰 것:
+
+- 영국 온라인 안전법, EU 채팅 통제 규정 논쟁 — 25장
+
+<Box kind="check">
+
+시그널의 2025년 양자 대비 래칫 업그레이드(이름 · 발표일 · 배포 범위) 원문 확인
+
+</Box>
+
+## 조사할 원자료
+
+- M. Marlinspike · T. Perrin, The X3DH Key Agreement Protocol · The Double Ratchet Algorithm (Signal, 2016)
+- K. Cohn-Gordon 외, "A Formal Security Analysis of the Signal Messaging Protocol", IEEE EuroS&P (2017)
+- Signal, PQXDH 명세 (2023)
+- Apple Security Research, "iMessage with PQ3" (2024-02-21)
+- A. Whitten · J. D. Tygar, "Why Johnny Can't Encrypt", USENIX Security (1999)

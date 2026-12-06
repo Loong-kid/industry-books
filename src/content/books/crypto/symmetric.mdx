@@ -1,0 +1,74 @@
+---
+title: "컴퓨터 시대의 대칭키: DES에서 AES까지"
+part: p1
+order: 5
+question: "오늘 모든 데이터를 실제로 감싸는 암호는 무엇이고, 어떻게 표준이 됐나?"
+goals:
+  - "블록 암호 · 스트림 암호 · 운용 모드를 구분한다"
+  - "DES 표준화와 NSA 논란(56비트 키, S-box)을 안다"
+  - "AES 공개 공모가 왜 \"신뢰받는 표준 만들기\"의 모범이 됐나 이해한다"
+  - "인증 암호(AEAD) — 숨기기와 위조 방지를 한 번에 하는 방식을 안다"
+status: outline
+updated: 2026-12-06
+---
+
+## DES와 첫 논쟁
+
+다룰 것:
+
+- IBM 루시퍼 → DES(1977, FIPS 46). 키를 56비트로 줄인 NSA의 개입 논란
+- S-box 설계 이유는 1994년에야 공개: IBM과 NSA는 차분 분석을 1970년대에 이미 알고 있었다
+
+## 키 길이는 돈 문제
+
+다룰 것:
+
+- 1998년 EFF의 DES 해독기 — 약 25만 달러, 56시간
+- 계산기 예정: 키 길이별 무차별 대입 시간과 비용(연도별 연산 가격)
+
+## AES 공모
+
+다룰 것:
+
+- 1997년 공고, 15개 후보, 2000년 벨기에의 레인달 선정, 2001년 FIPS 197
+- 전 과정 공개 — 2016년 양자내성암호 공모(20장)의 원형
+
+## 운용 모드
+
+다룰 것:
+
+- ECB로 암호화한 펭귄 그림 — 같은 블록이 같은 암호문이 된다
+- CBC, CTR, GCM. 패딩 오라클 공격은 14장
+
+## 스트림 암호
+
+다룰 것:
+
+- RC4의 전성기와 몰락(2015년 RFC 7465로 TLS에서 금지)
+- ChaCha20-Poly1305 — AES 가속이 없는 휴대폰을 위한 선택(구글, 2014)
+
+## 암호 비용이 0이 된 순간
+
+다룰 것:
+
+- 인텔 AES-NI(2008년 발표, 2010년 출시) 이후 AES는 사실상 공짜 — HTTPS 전면화의 배경
+
+## 국가 표준
+
+다룰 것:
+
+- 한국 SEED(1999) · ARIA(2004) · LEA, 중국 SM4 — 25장
+
+<Box kind="lock">
+
+**데이터 암호 칸:** AES-128-GCM 또는 ChaCha20-Poly1305. 연결 중 실제 내용은 전부 이 대칭키로 감싼다. 양자컴퓨터에는 버틴다(19장).
+
+</Box>
+
+## 조사할 원자료
+
+- NIST FIPS 46 (1977), FIPS 197 (2001)
+- D. Coppersmith, "The Data Encryption Standard (DES) and its strength against attacks", IBM J. Res. Dev. 38(3) (1994)
+- EFF, Cracking DES (O'Reilly, 1998)
+- J. Daemen · V. Rijmen, The Design of Rijndael (Springer, 2002)
+- RFC 8439 (ChaCha20-Poly1305), RFC 7465 (RC4 금지)

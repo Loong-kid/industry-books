@@ -1,0 +1,84 @@
+---
+title: "RSA: 공개키의 표준이 되기까지"
+part: p2
+order: 8
+question: "RSA는 어떻게 동작하고, 실제로는 어떤 함정 때문에 깨져 왔나?"
+goals:
+  - "키 생성 · 암호화 · 서명을 작은 수로 직접 해본다"
+  - "교과서 RSA와 실제 RSA(패딩)의 차이를 안다"
+  - "특허와 수출 통제가 보급에 준 영향을 안다"
+  - "실제 사고(블라이헨바허, 공유 소인수, ROCA)에서 공통 원인을 찾는다"
+status: outline
+updated: 2026-12-06
+---
+
+## 1977년
+
+다룰 것:
+
+- 리베스트 · 샤미르 · 애들먼, MIT
+- 마틴 가드너의 Scientific American 칼럼과 RSA-129 상금 문제 — 1994년 자원자 600여 명이 풀었다
+
+## 동작
+
+다룰 것:
+
+- 소수 p, q → n = pq, 공개 지수 e, 비밀 지수 d
+- 계산기 예정: 작은 소수로 RSA 키를 만들고 암호화 · 복호화 · 서명까지
+
+## 서명
+
+다룰 것:
+
+- 비밀 키로 만들고 공개 키로 누구나 확인 — 인증서 · 소프트웨어 업데이트 · 전자서명의 기반
+
+## 교과서 RSA의 위험
+
+다룰 것:
+
+- 같은 평문 → 같은 암호문, 작은 지수 공격
+- 그래서 패딩: PKCS#1 v1.5, OAEP(암호화), PSS(서명)
+
+## 실제 사고
+
+다룰 것:
+
+- 블라이헨바허 "백만 메시지 공격"(1998) → 2017년 ROBOT으로 부활
+- 2012년 두 연구팀: 인터넷의 RSA 공개키 일부가 소인수를 공유 — 난수 실패(11장)
+- ROCA(2017): 인피니언 칩의 키 생성 결함, 에스토니아 전자신분증 대량 교체
+
+## 특허와 보급
+
+다룰 것:
+
+- 미국 특허 4,405,829 — 2000년 9월 만료
+- PGP와 필 짐머만 수사(25장)
+
+## 오늘의 위치
+
+다룰 것:
+
+- TLS 1.3은 RSA 키 교환을 삭제했다 — 서명에만 남음
+- 인증서 · 코드 서명 · 전자서명에서는 여전히 다수 — 양자 대비 교체 대상 1순위
+
+<Box kind="lock">
+
+**서버 인증 칸(1차):** RSA-2048 서명(인증서에 따라 10장의 ECDSA). 키 교환에는 더 이상 쓰지 않는다.
+
+</Box>
+
+<Box kind="check">
+
+2012년 공유 소인수 연구 두 편의 정확한 비율(공개키 중 몇 %가 깨졌나)을 원문으로 확인
+
+</Box>
+
+## 조사할 원자료
+
+- R. Rivest · A. Shamir · L. Adleman, "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems", CACM 21(2) (1978)
+- M. Gardner, "Mathematical Games", Scientific American (1977-08)
+- D. Bleichenbacher, CRYPTO 1998
+- H. Böck 외, "Return Of Bleichenbacher's Oracle Threat (ROBOT)", USENIX Security (2018)
+- A. Lenstra 외, "Ron was wrong, Whit is right", IACR ePrint 2012/064
+- N. Heninger 외, "Mining Your Ps and Qs", USENIX Security (2012)
+- M. Nemec 외, "The Return of Coppersmith's Attack (ROCA)", ACM CCS (2017)

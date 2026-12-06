@@ -1,0 +1,76 @@
+---
+title: "양자내성암호의 수학"
+part: p4
+order: 20
+question: "양자컴퓨터로도 못 푸는 문제는 무엇이고, 새 표준은 그 위에 어떻게 지어졌나?"
+goals:
+  - "격자 문제(LWE)를 그림으로 이해한다 — ML-KEM · ML-DSA의 기반"
+  - "해시 기반 서명이 가장 보수적인 선택인 이유를 안다"
+  - "코드 기반(HQC, 맥엘리스)의 위치를 안다"
+  - "공모 중 깨진 후보들(레인보우 · SIKE)이 주는 교훈을 안다"
+status: outline
+updated: 2026-12-06
+---
+
+## NIST 공모
+
+다룰 것:
+
+- 2016년 시작, 82개 제출 → 2022년 선정 → 2024-08-13 FIPS 203 · 204 · 205
+- 5장 AES 공모와 같은 공개 경쟁 방식
+
+## 격자
+
+다룰 것:
+
+- 노이즈를 섞은 연립방정식(LWE) — 노이즈가 없으면 쉽고, 있으면 어렵다
+- 계산기 예정: 2차원 격자에서 가장 가까운 점 찾기 — 차원이 커지면 불가능해지는 감각
+- ML-KEM(카이버) 키 크기와 속도
+
+## 서명
+
+다룰 것:
+
+- ML-DSA(다이리튬), FN-DSA(팔콘, FIPS 206)
+- 크기 비교: Ed25519 서명 64바이트 vs ML-DSA-44 서명 2,420바이트
+
+## 해시 기반
+
+다룰 것:
+
+- SLH-DSA(스핑크스+) — 해시만 안전하면 안전, 대신 크고 느리다
+- 상태 있는 XMSS · LMS — 펌웨어 서명용
+
+## 코드 기반
+
+다룰 것:
+
+- 맥엘리스(1978, 공개키가 수백 KB~1MB), HQC(2025-03 추가 선정)
+
+## 깨진 후보
+
+다룰 것:
+
+- 레인보우(2022, 노트북으로 주말), SIKE(2022-07, 노트북으로 약 한 시간) — 오래된 수학 정리가 열쇠였다
+- 교훈: 여러 수학 계열에 분산해 둔다
+
+## 한국 KpqC
+
+다룰 것:
+
+- 국내 공모의 최종 선정 알고리즘과 국제 표준과의 관계
+
+<Box kind="check">
+
+KpqC 최종 선정 알고리즘 목록 · 발표일, FN-DSA(FIPS 206) 최종 확정 여부를 원문으로 확인
+
+</Box>
+
+## 조사할 원자료
+
+- NIST FIPS 203 · 204 · 205 (2024-08-13)
+- O. Regev, "On Lattices, Learning with Errors, Random Linear Codes, and Cryptography", STOC 2005
+- W. Beullens, "Breaking Rainbow Takes a Weekend on a Laptop", CRYPTO 2022
+- W. Castryck · T. Decru, "An Efficient Key Recovery Attack on SIDH", EUROCRYPT 2023
+- NIST IR 8545 (4라운드 보고서, HQC 선정, 2025-03)
+- D. J. Bernstein 외, "KyberSlash" (2024)

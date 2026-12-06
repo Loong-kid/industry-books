@@ -1,0 +1,88 @@
+---
+title: "TLS 1.3 해부: 자물쇠가 켜지는 0.1초"
+part: p3
+order: 12
+question: "브라우저와 서버는 첫 패킷부터 암호화된 데이터까지 무엇을 주고받나?"
+goals:
+  - "ClientHello부터 Finished까지 메시지 하나하나의 역할을 안다"
+  - "왕복 횟수(1-RTT, 0-RTT)와 그 대가를 안다"
+  - "키 스케줄 — 공유 비밀 하나에서 여러 키가 나오는 과정을 따라간다"
+  - "실제 연결을 직접 들여다보는 법(개발자 도구, Wireshark)을 익힌다"
+status: outline
+updated: 2026-12-06
+---
+
+## SSL에서 TLS 1.3까지 한 줄
+
+다룰 것:
+
+- 넷스케이프 SSL 2.0(1995) → TLS 1.3(RFC 8446, 2018-08). 사고의 역사는 14장
+
+## ClientHello
+
+다룰 것:
+
+- 지원 암호군, 키 교환 값(key_share, 지금은 X25519MLKEM768 포함), 접속할 도메인 이름(SNI)
+- 여기까지는 평문 — 무엇이 보이나
+
+## ServerHello 이후는 전부 암호문
+
+다룰 것:
+
+- EncryptedExtensions → Certificate → CertificateVerify → Finished
+- 각 메시지가 해부도의 어느 칸을 채우는지 연결
+
+## 왕복 횟수
+
+다룰 것:
+
+- TLS 1.2는 2번, 1.3은 1번. 0-RTT 재개는 빠르지만 재전송 공격에 약하다
+
+## 키 스케줄
+
+다룰 것:
+
+- HKDF로 핸드셰이크 키 · 애플리케이션 키 · 재개용 키를 나눠 만든다, 키 갱신
+
+## QUIC과 HTTP/3
+
+다룰 것:
+
+- TLS가 전송 계층 안으로 들어갔다(RFC 9001)
+
+## 마지막 평문: SNI와 ECH
+
+다룰 것:
+
+- Encrypted Client Hello 표준화와 보급 현황
+
+## 계산기 예정: 핸드셰이크 타임라인
+
+다룰 것:
+
+- 왕복 지연과 키 · 인증서 크기를 바꾸면 첫 바이트까지 시간이 어떻게 변하나(21장과 공유)
+
+## 직접 보기
+
+다룰 것:
+
+- 크롬 개발자 도구 "보안" 탭으로 이 사이트 연결의 암호군 확인하기
+
+<Box kind="lock">
+
+**해부도 완성판.** 패킷 순서대로 각 칸이 어디서 쓰이는지 한 장 그림으로 그린다: ClientHello(키 교환 제안) → ServerHello(키 교환 완료, 이후 데이터 암호) → Certificate(인증서 체인) → CertificateVerify(서버 인증 서명) → Finished(무결성).
+
+</Box>
+
+<Box kind="check">
+
+ECH 표준 RFC 번호와 주요 브라우저 · CDN 기본 적용 현황(2026-12 기준)
+
+</Box>
+
+## 조사할 원자료
+
+- RFC 8446 (TLS 1.3, 2018-08)
+- RFC 9001 (QUIC에서의 TLS)
+- M. Driscoll, "The Illustrated TLS 1.3 Connection" (tls13.xargs.org)
+- E. Rescorla, SSL and TLS: Designing and Building Secure Systems (2001)

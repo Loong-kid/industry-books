@@ -1,0 +1,83 @@
+---
+title: "TLS가 깨졌던 역사"
+part: p3
+order: 14
+question: "수학은 멀쩡했는데 HTTPS는 왜 여러 번 뚫렸나?"
+goals:
+  - "공격 유형 — 다운그레이드, 패딩 오라클, 구현 버그, 압축 부채널을 구분한다"
+  - "사건별 원인과 교훈을 표로 정리한다"
+  - "TLS 1.3이 기능을 \"지워서\" 고친 방식을 이해한다"
+  - "서버 설정을 직접 점검하는 법을 익힌다"
+status: outline
+updated: 2026-12-06
+---
+
+## 수출 등급 암호의 청구서
+
+다룰 것:
+
+- 1990년대 미국 수출 규제의 40비트 · 512비트 암호 → FREAK(2015), Logjam(2015)
+- 25장 크립토 전쟁이 20년 뒤 남긴 구멍
+
+## 패딩 오라클
+
+다룰 것:
+
+- 보드네(2002), Lucky13(2013), POODLE(2014) — SSL 3.0 퇴출
+
+## CBC와 RC4
+
+다룰 것:
+
+- BEAST(2011), RC4 편향 공격(2013~2015)
+
+## 압축
+
+다룰 것:
+
+- CRIME(2012), BREACH(2013) — 압축률이 비밀을 흘린다
+
+## 구현 버그
+
+다룰 것:
+
+- 하트블리드(2014, OpenSSL 서버 메모리 유출), 애플 goto fail(2014), 상태 기계 오류(2015)
+
+## 국가 수준
+
+다룰 것:
+
+- 스노든 문서와 BULLRUN(2013) → 순방향 비밀성 · HTTPS 전면화 가속
+
+## 정리 표
+
+다룰 것:
+
+- 사건 · 연도 · 원인 유형 · 고친 방법 · 해부도의 어느 칸
+
+## TLS 1.3의 교훈
+
+다룰 것:
+
+- 선택지를 지우는 것이 보안 — RSA 키 교환, CBC, 압축, 재협상 삭제
+
+## 직접 해보기
+
+다룰 것:
+
+- Qualys SSL Labs 서버 테스트로 이 사이트 점검
+
+<Box kind="check">
+
+하트블리드 공개 시점에 취약했던 HTTPS 서버 비율(Durumeric 외 측정값) 원문 확인
+
+</Box>
+
+## 조사할 원자료
+
+- RFC 7457 (TLS 공격 요약, 2015)
+- B. Beurdouche 외, "A Messy State of the Union: Taming the Composite State Machines of TLS", IEEE S&P (2015)
+- D. Adrian 외, ACM CCS (2015)
+- Z. Durumeric 외, "The Matter of Heartbleed", IMC (2014)
+- N. AlFardan · K. Paterson, "Lucky Thirteen", IEEE S&P (2013)
+- B. Möller 외, "This POODLE Bites" (2014)

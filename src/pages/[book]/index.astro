@@ -17,14 +17,8 @@ const first = chapters[0];
 const href = (c: (typeof chapters)[number]) => `${base}${bookId}/${chapterSlug(c.id)}/`;
 const bySlug = (s: string) => `${base}${bookId}/${s}/`;
 
-// 산업 지도: 위에서 아래로 쌓이는 스택. 각 층에서 관련 장으로 연결.
-const stack = [
-  { layer: '응용', who: '화학·소재 시뮬레이션, 최적화, 금융, 암호 해독과 그 대비', to: 'applications' },
-  { layer: '소프트웨어 · 클라우드', who: 'Qiskit, Cirq, CUDA-Q, AWS Braket, Azure Quantum', to: 'software' },
-  { layer: '오류 정정 · 제어', who: '디코더, 마이크로파·레이저 제어 장비, 극저온 CMOS', to: 'control' },
-  { layer: '큐비트 하드웨어', who: '초전도 · 이온트랩 · 중성원자 · 광자 · 스핀 · 위상', to: 'comparison' },
-  { layer: '극저온 · 부품 · 소재', who: '희석냉동기, 헬륨-3, 레이저, 광학, 진공, 동위원소 실리콘', to: 'cryogenics' },
-];
+// 산업 지도(위에서 아래로 쌓이는 스택)와 관통 사례는 책마다 books.ts 에 둔다.
+const stack = book.stack;
 ---
 <Base title={`${book.title} — 리서치 서가`} description={book.lede} crumbs={[{ href: `${base}${bookId}/`, text: book.title }]}>
   <main class="cover">
@@ -49,19 +43,15 @@ const stack = [
       ))}
     </div>
 
-    <h2 class="section-title">산업 지도</h2>
+    <h2 class="section-title">{book.stackTitle}</h2>
     <div class="stack">
       {stack.map((s) => (
         <a href={bySlug(s.to)}><span class="layer">{s.layer}</span><span class="who">{s.who}</span></a>
       ))}
     </div>
 
-    <h2 class="section-title">이 책을 꿰는 사례: Q-Day 계산서</h2>
-    <p class="lede">
-      "RSA-2048 암호를 깨는 양자컴퓨터는 언제, 얼마에 만들어지나?" 이 질문 하나를 장마다 들고 다닌다.
-      큐비트의 원리에서 필요한 연산 수를, 오류 정정에서 물리 큐비트 수를, 하드웨어에서 칩과 냉동기 수를,
-      공급망에서 비용을, 정책에서 시점을 한 줄씩 채운다. 20장(암호)에서 계산서를 합산하고, 27장에서 투자 판단으로 옮긴다.
-    </p>
+    <h2 class="section-title">이 책을 꿰는 사례: {book.thread.title}</h2>
+    <p class="lede">{book.thread.text}</p>
 
     <h2 class="section-title">차례</h2>
     <div class="parts">

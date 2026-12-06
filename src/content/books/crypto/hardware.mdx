@@ -1,0 +1,61 @@
+---
+title: "하드웨어 속의 암호와 부채널 공격"
+part: p3
+order: 18
+question: "키를 칩 안에 넣으면 안전한가, 그리고 전력과 시간만 재서 키를 훔칠 수 있나?"
+goals:
+  - "보안 칩 계열(스마트카드 · TPM · 보안 엔클레이브 · HSM)을 구분한다"
+  - "부채널 공격(타이밍 · 전력 · 캐시)의 원리를 안다"
+  - "상수 시간 구현이라는 방어를 이해한다"
+  - "보안 인증 제도(FIPS 140-3 · CC · KCMVP)가 시장을 어떻게 나누는지 안다"
+status: outline
+updated: 2026-12-06
+---
+
+## 왜 칩에 넣나
+
+다룰 것:
+
+- 키가 일반 메모리에 있으면 하트블리드처럼 새어 나간다
+
+## 칩 계열
+
+다룰 것:
+
+- 스마트카드(SIM · 카드 · 여권), TPM 2.0(윈도 11 요구), 애플 Secure Enclave · 구글 Titan, 클라우드 HSM · KMS
+
+## 부채널 공격
+
+다룰 것:
+
+- 코커의 타이밍 공격(1996), 차분 전력 분석(1999)
+- 스펙터 · 멜트다운(2018), 헤르츠블리드(2022), 애플 M 시리즈 GoFetch(2024)
+- 전압 글리치 · 로우해머 같은 오류 주입
+
+## 방어
+
+다룰 것:
+
+- 비밀 값에 따라 시간이 달라지지 않는 코드(상수 시간), 마스킹
+- 양자내성암호 구현에서 같은 문제가 재발(KyberSlash, 2024 — 20장)
+
+## 인증 제도
+
+다룰 것:
+
+- FIPS 140-3, 공통평가기준(CC), 한국 KCMVP — 25장
+
+<Box kind="money">
+
+HSM(탈레스 · 엔트러스트 · 유티마코 · IBM)과 보안 칩(인피니언 · NXP · 삼성) 시장은 24장에서
+
+</Box>
+
+## 조사할 원자료
+
+- P. Kocher, "Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems", CRYPTO 1996
+- P. Kocher · J. Jaffe · B. Jun, "Differential Power Analysis", CRYPTO 1999
+- P. Kocher 외, "Spectre Attacks", IEEE S&P (2019)
+- Y. Wang 외, "Hertzbleed", USENIX Security (2022)
+- B. Chen 외, "GoFetch", USENIX Security (2024)
+- NIST FIPS 140-3 (2019)

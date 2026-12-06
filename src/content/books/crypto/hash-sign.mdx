@@ -1,0 +1,74 @@
+---
+title: "해시 · 서명 · 난수: 보이지 않는 부품들"
+part: p2
+order: 11
+question: "자물쇠를 받치는 해시, 전자서명, 난수는 어떻게 고장 나나?"
+goals:
+  - "해시 함수의 세 가지 성질과 충돌 공격의 실제 비용을 안다"
+  - "MAC · HMAC · 키 유도(HKDF)가 하는 일을 안다"
+  - "서명 방식(RSA-PSS, ECDSA, EdDSA)의 차이와 사고 사례를 안다"
+  - "난수가 망가지면 모든 것이 망가진다는 것을 사례로 본다"
+status: outline
+updated: 2026-12-06
+---
+
+## 해시: 데이터의 지문
+
+다룰 것:
+
+- 역상 · 제2역상 · 충돌 저항, 생일 역설(충돌은 절반 비트면 찾는다)
+- 계산기 예정: 한 글자만 바꿔도 SHA-256 출력 비트의 절반이 바뀌는 눈사태 효과
+
+## MD5의 몰락
+
+다룰 것:
+
+- 2004년 왕샤오윈 팀의 충돌, 2008년 가짜 인증기관 인증서, 2012년 Flame 악성코드의 마이크로소프트 서명 위조
+
+## SHA-1의 몰락
+
+다룰 것:
+
+- 2017년 SHAttered(구글 · CWI) 첫 실제 충돌, 2020년 선택 접두 충돌 — 인증서 · Git에 미친 영향
+- SHA-2와 SHA-3(케착, 2015년 FIPS 202)
+
+## MAC과 키 유도
+
+다룰 것:
+
+- HMAC, HKDF — TLS 1.3 키 스케줄의 재료(12장)
+
+## 서명 사고
+
+다룰 것:
+
+- ECDSA는 서명마다 일회용 난수가 필요 — 소니 PS3(2010), 안드로이드 비트코인 지갑(2013)이 그 난수를 재사용해 비밀 키 유출
+- EdDSA(Ed25519)는 난수를 메시지에서 결정적으로 만들어 이 문제를 없앴다
+
+## 난수
+
+다룰 것:
+
+- 데비안 OpenSSL 사고(2006~2008): 가능한 키가 약 3만 2천 개로 줄었다
+- Dual_EC(10장), 하드웨어 난수 생성기, 양자 난수(23장)
+
+<Box kind="lock">
+
+**무결성 · 키 유도 칸:** SHA-256 기반 HKDF, 핸드셰이크 전체 기록의 해시. **난수 칸:** 운영체제의 암호용 난수 생성기.
+
+</Box>
+
+<Box kind="check">
+
+SHAttered 계산량(SHA-1 연산 횟수 · GPU-년)과 2020년 선택 접두 충돌 비용을 원문으로 확인
+
+</Box>
+
+## 조사할 원자료
+
+- X. Wang · H. Yu, "How to Break MD5 and Other Hash Functions", EUROCRYPT 2005
+- M. Stevens 외, "The First Collision for Full SHA-1", CRYPTO 2017
+- G. Leurent · T. Peyrin, "SHA-1 is a Shambles", USENIX Security (2020)
+- NIST FIPS 180-4, FIPS 202, FIPS 186-5
+- fail0verflow, "Console Hacking 2010", 27C3
+- Debian DSA-1571-1 (2008-05)

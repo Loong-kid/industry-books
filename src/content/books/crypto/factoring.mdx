@@ -1,0 +1,61 @@
+---
+title: "인수분해와의 경주: 키 길이는 어떻게 정하나"
+part: p2
+order: 9
+question: "RSA 키는 왜 512비트에서 2048비트가 됐고, 언제 또 늘려야 하나?"
+goals:
+  - "인수분해 알고리즘의 발전(이차 체 → 수체 체)을 안다"
+  - "공개 기록과 비용 곡선으로 \"고전 컴퓨터의 위협\"을 숫자로 본다"
+  - "보안 비트와 키 길이 환산표(NIST SP 800-57)를 읽는다"
+  - "고전 위협(키를 늘리면 됨)과 양자 위협(늘려도 안 됨)의 차이를 안다"
+status: outline
+updated: 2026-12-06
+---
+
+## 알고리즘의 진화
+
+다룰 것:
+
+- 시행 나눗셈 → 폴라드 → 이차 체(RSA-129) → 일반 수체 체(GNFS): 지수보다 느리게 커지는 준지수 시간
+
+## 공개 기록
+
+다룰 것:
+
+- RSA-129(1994), RSA-155 = 512비트(1999), RSA-768(2009), RSA-250 = 829비트(2020-02, 약 2,700 코어-년)
+- 512비트의 몰락: 클라우드로 몇 시간 · 수십~수백 달러(2016 "Factoring as a Service") — 14장 FREAK와 연결
+
+## 키 길이 환산표
+
+다룰 것:
+
+- 보안 80비트 = RSA 1024, 112 = 2048, 128 = 3072, 256 = 15360
+- 타원곡선은 256비트로 128비트 보안 — 10장 예고
+
+## 계산기 예정: 고전 인수분해 기록 외삽
+
+다룰 것:
+
+- 연도별 기록 비트 수를 이어 그려 RSA-2048이 고전 컴퓨터로 깨질 시점을 외삽
+- 같은 화면에 양자 시점([양자컴퓨터 책 20장의 Q-Day 시계](../../quantum/cryptography/))을 겹쳐 보기
+
+## 쇼어: 판이 바뀌는 이유
+
+다룰 것:
+
+- 준지수 → 다항 시간. 키를 늘리는 방식으로는 버틸 수 없다
+- "양자컴퓨터로 22비트 인수분해" 같은 보도 읽는 법 — 작은 수 실험은 진전의 지표가 아니다
+
+<Box kind="check">
+
+RSA-768 계산량(코어-년 환산)과 "Factoring as a Service" 비용 · 시간 수치를 원문으로 확인
+
+</Box>
+
+## 조사할 원자료
+
+- A. Lenstra · E. Verheul, "Selecting Cryptographic Key Sizes", J. Cryptology 14 (2001)
+- NIST SP 800-57 Part 1 Rev. 5 (2020)
+- T. Kleinjung 외, "Factorization of a 768-bit RSA modulus", CRYPTO 2010
+- F. Boudot 외, "Comparing the Difficulty of Factorization and Discrete Logarithm: a 240-digit Experiment", CRYPTO 2020 · RSA-250 발표문(2020-02-28)
+- L. Valenta 외, "Factoring as a Service", Financial Cryptography (2016)
