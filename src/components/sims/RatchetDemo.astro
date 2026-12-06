@@ -61,15 +61,17 @@
       chain = crypto.getRandomValues(new Uint8Array(32));
       rows.push({ kind: 'dh', label: '대화 시작', key: undefined });
       render();
+      for (let i = 0; i < 3; i++) await send();
     }
-    $('rt-send').addEventListener('click', async () => {
+    async function send() {
       if (!crypto?.subtle) return;
       const mk = await hmac(chain, '\x01');
       chain = await hmac(chain, '\x02');
       n++;
       rows.push({ kind: 'msg', label: `메시지 ${n}`, key: hex(mk), leak: stolen });
       render();
-    });
+    }
+    $('rt-send').addEventListener('click', send);
     $('rt-reply').addEventListener('click', async () => {
       const fresh = crypto.getRandomValues(new Uint8Array(32));
       chain = await hmac(fresh, hex(chain));
