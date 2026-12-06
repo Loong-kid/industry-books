@@ -1,0 +1,73 @@
+---
+// 로드맵 지연 보정: 실제 달성 연도 = 발표 연도 + (목표 연도 − 발표 연도) × 지연 배수.
+// 먼 목표일수록 같은 배수에서 더 많이 밀린다.
+const targets = [
+  { id: 'quera', name: 'QuEra Libra (논리 256개 이상)', ann: 2026.5, tgt: 2028 },
+  { id: 'psi', name: 'PsiQuantum 브리즈번 가동', ann: 2024.3, tgt: 2027.9 },
+  { id: 'starling', name: 'IBM Starling (논리 200개)', ann: 2025.4, tgt: 2029 },
+  { id: 'apollo', name: 'Quantinuum Apollo (오류 내성)', ann: 2024.7, tgt: 2029 },
+  { id: 'ionq', name: 'IonQ 물리 200만 개', ann: 2025.5, tgt: 2030 },
+  { id: 'bluejay', name: 'IBM Blue Jay (논리 2,000개)', ann: 2025.4, tgt: 2033 },
+];
+---
+<div class="sim" id="rs2-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>로드맵 목표를 지연 실적으로 보정하면</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>약속이 실제로 걸리는 기간의 배수<output id="rs2-k-out"></output>
+        <input id="rs2-k" type="range" min="1" max="2.5" step="0.05" value="1.5" />
+      </label>
+      <div class="sim-presets">
+        <button type="button" data-k="1">제때 (IBM 2020~2023 큐비트 수)</button>
+        <button type="button" data-k="1.5">흔한 지연 (1.5배)</button>
+        <button type="button" data-k="2">기능 약속의 지연 (2배)</button>
+      </div>
+    </div>
+    <table class="rs2-table">
+      <thead><tr><th>목표</th><th>회사 목표</th><th>보정</th></tr></thead>
+      <tbody>
+        {targets.map((t) => (
+          <tr><td>{t.name}</td><td>{Math.floor(t.tgt)}년</td><td class="rs2-adj" data-ann={t.ann} data-tgt={t.tgt}></td></tr>
+        ))}
+      </tbody>
+    </table>
+    <ol class="sim-try">
+      <li>배수 1.5에서 IBM Blue Jay(2033년)는 2036년 무렵이 된다. 20장 기준 시나리오(2033~2037년)의 뒤쪽이다.</li>
+      <li>먼 목표일수록 같은 배수에서 더 많이 밀린다. 2년 뒤 목표는 1년 밀리지만, 8년 뒤 목표는 4년 밀린다.</li>
+      <li>배수 2를 넣으면 2029년 목표들이 2032~2033년이 된다. 큐비트 수 같은 "숫자 약속"보다 오류 내성 같은 "기능 약속"이 더 밀려 온 것이 지난 6년의 기록이다(위 이행 추적표).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">단순 모델: 실제 연도 = 발표 연도 + (목표 − 발표) × 배수. 발표 시점은 각 로드맵 공개 시기의 대략값이다. 배수는 회사별 실적이 아니라 독자가 정하는 가정이다.</p>
+</div>
+<style is:global>
+  #rs2-sim .sim-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #rs2-sim .sim-presets button {
+    font: inherit; font-size: .85rem; padding: .3rem .7rem; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer;
+  }
+  #rs2-sim .sim-presets button:hover { border-color: var(--accent); }
+  #rs2-sim .rs2-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: .9rem; display: table; }
+  #rs2-sim .rs2-table th, #rs2-sim .rs2-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; word-break: keep-all; }
+  #rs2-sim .rs2-table td:nth-child(2), #rs2-sim .rs2-table td:nth-child(3), #rs2-sim .rs2-table th:nth-child(2), #rs2-sim .rs2-table th:nth-child(3) { text-align: right; white-space: nowrap; }
+  #rs2-sim .rs2-adj { font-weight: 700; color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('rs2-sim');
+  if (root) {
+    const kEl = document.getElementById('rs2-k') as HTMLInputElement;
+    function update() {
+      const k = Number(kEl.value);
+      document.getElementById('rs2-k-out')!.textContent = `${k.toFixed(2)}배`;
+      root!.querySelectorAll<HTMLElement>('.rs2-adj').forEach((td) => {
+        const ann = Number(td.dataset.ann), tgt = Number(td.dataset.tgt);
+        td.textContent = `${Math.floor(ann + (tgt - ann) * k)}년`;
+      });
+    }
+    kEl.addEventListener('input', update);
+    root.querySelectorAll<HTMLButtonElement>('.sim-presets button').forEach((b) => b.addEventListener('click', () => { kEl.value = b.dataset.k!; update(); }));
+    update();
+  }
+</script>
