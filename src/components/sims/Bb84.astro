@@ -1,0 +1,94 @@
+---
+// 22장: BB84 시뮬레이터. 앨리스가 무작위 비트 · 기저로 광자를 보내고, 밥이 무작위 기저로 측정.
+// 이브(가로채 다시 보내기)를 켜면 기저가 맞은 자리에서도 약 25%가 틀린다. 오류율 11% 넘으면 키를 버린다.
+---
+<div class="sim" id="bb-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>BB84: 엿보면 흔적이 남는다</h4>
+  </div>
+  <div class="sim-body">
+    <div class="bb-row">
+      <label><input type="checkbox" id="bb-eve" /> 도청자 이브 켜기(가로채 측정한 뒤 다시 보냄)</label>
+      <label>이브가 가로채는 비율<select id="bb-frac"><option value="1">100%</option><option value="0.5">50%</option><option value="0.2">20%</option></select></label>
+      <label>장비 · 선로 잡음<select id="bb-noise"><option value="0">없음</option><option value="0.02" selected>2%</option><option value="0.05">5%</option></select></label>
+      <button type="button" id="bb-run">광자 다시 보내기</button>
+    </div>
+    <div class="bb-table-wrap"><table class="bb-table"><tbody id="bb-rows"></tbody></table></div>
+    <div class="sim-out">
+      <div><span>보낸 광자</span><strong id="bb-n"></strong></div>
+      <div><span>기저가 맞아 남긴 비트(체로 거름)</span><strong id="bb-sift"></strong></div>
+      <div><span>남긴 비트의 오류율</span><strong id="bb-qber"></strong></div>
+      <div><span>판정(문턱 약 11%)</span><strong id="bb-verdict"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>이브를 끈 채로 보자. 밥과 앨리스의 기저가 같은 자리(약 절반)만 남기면, 오류는 장비 잡음 수준(2%)뿐이다. 이 비트들이 키가 된다.</li>
+      <li>이브를 켜자. 이브는 기저를 모르니 절반은 틀린 기저로 재고, 그 광자를 자기가 잰 대로 다시 보낸다. 그러면 기저가 맞은 자리에서도 약 25%가 틀린다. 앨리스와 밥은 일부를 공개 비교해 이것을 알아채고 키를 버린다.</li>
+      <li>이브가 20%만 가로채면 오류율이 약 7%로, 잡음과 구별하기 어려워진다. 실제 QKD는 오류율에서 이브가 알았을 수 있는 정보량을 계산해, 그만큼을 "프라이버시 증폭"으로 깎아 낸 짧은 키를 쓴다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 광자 2,000개를 보내 통계를 내고, 표에는 처음 16개만 보인다. ↔ ↕는 + 기저(수평 · 수직), ⤢ ⤡는 × 기저(대각선)의 0 · 1이다. 이브는 가장 단순한 "가로채 다시 보내기" 공격만 한다. 실제 장비의 손실 · 검출 효율 · 다광자 문제는 넣지 않았다.</p>
+</div>
+<style is:global>
+  #bb-sim .bb-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: .85rem; }
+  #bb-sim .bb-row select { font: inherit; font-size: .82rem; margin-left: 4px; padding: .15rem .3rem; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: var(--ink); }
+  #bb-sim .bb-row button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #bb-sim .bb-table-wrap { overflow-x: auto; }
+  #bb-sim .bb-table { display: table; width: 100%; border-collapse: collapse; font-size: .8rem; margin: 0; }
+  #bb-sim .bb-table th, #bb-sim .bb-table td { padding: .25rem .3rem; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  #bb-sim .bb-table th { text-align: left; font-weight: 600; color: var(--ink-3); background: transparent; }
+  #bb-sim .bb-table td.k { color: var(--accent); font-weight: 700; }
+  #bb-sim .bb-table td.x { color: var(--ink-3); opacity: .5; }
+  #bb-sim .bb-table td.e { color: var(--qday); font-weight: 700; }
+  #bb-sim .bb-table td.ph { font-size: 1rem; }
+</style>
+<script>
+  const root = document.getElementById('bb-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const N = 2000, SHOW = 16;
+    const sym = (basis: number, bit: number) => (basis === 0 ? (bit ? '↕' : '↔') : bit ? '⤡' : '⤢') + '︎';
+    const bname = (b: number) => (b === 0 ? '+' : '×');
+    const r = () => (Math.random() < 0.5 ? 0 : 1);
+    function run() {
+      const eveOn = ($('bb-eve') as HTMLInputElement).checked;
+      const frac = Number(($('bb-frac') as HTMLSelectElement).value);
+      const noise = Number(($('bb-noise') as HTMLSelectElement).value);
+      const rows: { ab: number; abit: number; eb: number | null; bb: number; bbit: number }[] = [];
+      for (let i = 0; i < N; i++) {
+        const abit = r(), ab = r();
+        let pb = ab, pbit = abit, eb: number | null = null;
+        if (eveOn && Math.random() < frac) {
+          eb = r();
+          const ebit = eb === pb ? pbit : r();
+          pb = eb; pbit = ebit;
+        }
+        const bb = r();
+        let bbit = bb === pb ? pbit : r();
+        if (Math.random() < noise) bbit ^= 1;
+        rows.push({ ab, abit, eb, bb, bbit });
+      }
+      const kept = rows.filter((x) => x.ab === x.bb);
+      const err = kept.filter((x) => x.abit !== x.bbit).length;
+      const q = err / kept.length;
+      const show = rows.slice(0, SHOW);
+      const line = (label: string, cells: string[]) => `<tr><th>${label}</th>${cells.join('')}</tr>`;
+      $('bb-rows').innerHTML = [
+        line('앨리스 비트', show.map((x) => `<td>${x.abit}</td>`)),
+        line('앨리스 기저', show.map((x) => `<td>${bname(x.ab)}</td>`)),
+        line('보낸 광자', show.map((x) => `<td class="ph">${sym(x.ab, x.abit)}</td>`)),
+        ...(eveOn ? [line('이브 기저', show.map((x) => `<td>${x.eb === null ? '-' : bname(x.eb)}</td>`))] : []),
+        line('밥 기저', show.map((x) => `<td>${bname(x.bb)}</td>`)),
+        line('밥이 잰 비트', show.map((x) => `<td>${x.bbit}</td>`)),
+        line('기저 같음 → 남김', show.map((x) => (x.ab === x.bb ? (x.abit === x.bbit ? `<td class="k">${x.bbit}</td>` : `<td class="e">${x.bbit}✗</td>`) : '<td class="x">버림</td>'))),
+      ].join('');
+      $('bb-n').textContent = `${N.toLocaleString('ko-KR')}개`;
+      $('bb-sift').textContent = `${kept.length.toLocaleString('ko-KR')}개 (${Math.round((kept.length / N) * 100)}%)`;
+      $('bb-qber').textContent = `${(q * 100).toFixed(1)}%`;
+      $('bb-verdict').textContent = q > 0.11 ? '도청 의심 · 키 폐기' : q > 0.05 ? '쓸 수는 있으나 많이 깎아야 함' : '안전 · 키로 사용';
+    }
+    ['bb-eve', 'bb-frac', 'bb-noise'].forEach((id) => $(id).addEventListener('change', run));
+    $('bb-run').addEventListener('click', run);
+    run();
+  }
+</script>
