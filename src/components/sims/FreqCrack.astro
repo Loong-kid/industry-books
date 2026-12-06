@@ -1,0 +1,144 @@
+---
+// 2장: 카이사르 암호 전수 조사 + 단순 치환 암호 빈도 분석 실습.
+// 평문은 이 책이 쓴 영어 문단, 치환 키는 키보드 첫 줄부터 친 순서(QWERTYUIOP…).
+---
+<div class="sim" id="fc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>빈도 분석으로 옛 암호 풀기</h4>
+  </div>
+  <div class="sim-body">
+    <p class="fc-h">① 카이사르 암호: 글자를 몇 칸 밀었을까</p>
+    <p class="fc-text" id="fc-c-cipher"></p>
+    <div class="sim-controls">
+      <label>되돌릴 칸 수<output id="fc-k-out"></output>
+        <input id="fc-k" type="range" min="0" max="25" step="1" value="0" />
+      </label>
+    </div>
+    <p class="fc-text fc-plain" id="fc-c-plain"></p>
+    <div class="fc-bars" id="fc-c-bars" aria-label="칸 수별 영어다움 점수"></div>
+    <p class="fc-cap">막대 = 그 칸 수로 되돌렸을 때 글자 빈도가 보통 영어와 얼마나 닮았나. 가장 높은 막대가 답이다.</p>
+
+    <p class="fc-h">② 단순 치환 암호: 글자 대응표 맞히기</p>
+    <p class="fc-text" id="fc-s-cipher"></p>
+    <div class="fc-freq" id="fc-s-freq"></div>
+    <div class="fc-btns">
+      <button type="button" id="fc-auto">빈도 순서대로 자동 배정</button>
+      <button type="button" id="fc-clear">지우기</button>
+      <button type="button" id="fc-answer">정답 보기</button>
+    </div>
+    <p class="fc-text fc-plain" id="fc-s-plain"></p>
+    <div class="sim-out">
+      <div><span>대응표에서 맞힌 글자</span><strong id="fc-s-keyok"></strong></div>
+      <div><span>본문 글자 중 제대로 풀린 비율</span><strong id="fc-s-textok"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>①에서 슬라이더를 끝까지 움직일 필요가 없다. 막대 그래프가 이미 답을 가리킨다. 경우의 수가 25개뿐인 암호는 컴퓨터는커녕 손으로도 금방 다 해 본다.</li>
+      <li>②의 대응표는 26! ≈ 4 × 10²⁶가지라 다 해 볼 수 없다. "빈도 순서대로 자동 배정"을 눌러 보자. 가장 흔한 글자 몇 개만으로도 본문의 상당 부분이 풀린다.</li>
+      <li>자동 배정은 덜 흔한 글자에서 틀린다. 반쯤 풀린 단어(THE, AND, OF 같은 짧은 단어)를 보고 틀린 칸을 고쳐 보자. 알킨디가 9세기에 쓴 방법이 그대로 이것이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">영어 글자 빈도 기준값은 Lewand(2000)의 표. 점수는 암호문 글자를 되돌렸을 때의 로그 가능도(각 글자의 영어 빈도 로그값의 합)다. ②의 평문은 이 책이 쓴 영어 문단(알파벳 353글자)이고 띄어쓰기를 남겨 두었다. 실제 옛 암호는 띄어쓰기를 지우거나 가짜 글자를 섞어 더 어렵게 했다. 치환 키는 키보드 첫 줄부터 친 순서(A→Q, B→W, C→E …)다.</p>
+</div>
+<style is:global>
+  #fc-sim .fc-h { margin: .4rem 0 -.3rem; font-weight: 700; font-size: .95rem; }
+  #fc-sim .fc-text { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .85rem; line-height: 1.6; background: var(--bg); border-radius: 8px; padding: .6rem .8rem; margin: 0; word-break: break-all; letter-spacing: .04em; }
+  #fc-sim .fc-plain { color: var(--ink-2); }
+  #fc-sim .fc-plain b { color: var(--accent); font-weight: 700; }
+  #fc-sim .fc-plain i { color: var(--ink-3); font-style: normal; opacity: .55; }
+  #fc-sim .fc-bars { display: grid; grid-template-columns: repeat(26, 1fr); gap: 2px; align-items: end; height: 70px; }
+  #fc-sim .fc-bars span { display: block; background: var(--line); border-radius: 2px 2px 0 0; position: relative; }
+  #fc-sim .fc-bars span.cur { background: var(--accent); }
+  #fc-sim .fc-bars span.best::after { content: '▲'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); font-size: 9px; color: var(--qday); }
+  #fc-sim .fc-cap { font-size: .78rem; color: var(--ink-3); margin: -.6rem 0 0; }
+  #fc-sim .fc-freq { display: grid; grid-template-columns: repeat(13, 1fr); gap: 6px 4px; }
+  #fc-sim .fc-cell { display: grid; justify-items: center; gap: 2px; font-size: .72rem; color: var(--ink-3); }
+  #fc-sim .fc-cell .bar { width: 70%; height: 46px; display: flex; align-items: flex-end; background: var(--bg); border-radius: 3px; overflow: hidden; }
+  #fc-sim .fc-cell .bar i { display: block; width: 100%; background: var(--accent); opacity: .75; }
+  #fc-sim .fc-cell b { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; color: var(--ink); }
+  #fc-sim .fc-cell input { width: 1.9rem; text-align: center; font: inherit; font-family: ui-monospace, Consolas, monospace; font-size: .85rem; text-transform: uppercase; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); padding: 1px 0; }
+  #fc-sim .fc-cell input.ok { border-color: var(--accent); }
+  #fc-sim .fc-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  #fc-sim .fc-btns button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #fc-sim .fc-btns button:hover { border-color: var(--accent); }
+  @media (max-width: 560px) { #fc-sim .fc-freq { grid-template-columns: repeat(7, 1fr); } }
+</style>
+<script>
+  const root = document.getElementById('fc-sim');
+  if (root) {
+    const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    // Lewand (2000) 영어 글자 빈도(%)
+    const EN = [8.167, 1.492, 2.782, 4.253, 12.702, 2.228, 2.015, 6.094, 6.966, 0.153, 0.772, 4.025, 2.406, 6.749, 7.507, 1.929, 0.095, 5.987, 6.327, 9.056, 2.758, 0.978, 2.360, 0.150, 1.974, 0.074];
+    const LOG = EN.map((p) => Math.log(p / 100));
+    const EN_ORDER = A.split('').map((c, i) => [c, EN[i]] as [string, number]).sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+    const $ = (id: string) => document.getElementById(id)!;
+    const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+    // ① 카이사르
+    const cPlain = 'THE ART OF SECRET WRITING IS AS OLD AS WRITING ITSELF, AND SO IS THE ART OF BREAKING IT.';
+    const SHIFT = 11;
+    const shift = (s: string, k: number) => s.replace(/[A-Z]/g, (c) => A[(A.indexOf(c) + k + 26) % 26]);
+    const cCipher = shift(cPlain, SHIFT);
+    $('fc-c-cipher').textContent = cCipher;
+    const score = (s: string) => { let t = 0; for (const c of s) { const i = A.indexOf(c); if (i >= 0) t += LOG[i]; } return t; };
+    const scores = Array.from({ length: 26 }, (_, k) => score(shift(cCipher, -k)));
+    const best = scores.indexOf(Math.max(...scores));
+    const lo = Math.min(...scores), hi = Math.max(...scores);
+    const bars = $('fc-c-bars');
+    bars.innerHTML = scores.map((s, k) => `<span data-k="${k}" title="${k}칸" style="height:${8 + ((s - lo) / (hi - lo)) * 92}%" class="${k === best ? 'best' : ''}"></span>`).join('');
+    const kEl = $('fc-k') as HTMLInputElement;
+    function updC() {
+      const k = Number(kEl.value);
+      $('fc-k-out').textContent = `${k}칸`;
+      $('fc-c-plain').textContent = shift(cCipher, -k);
+      bars.querySelectorAll('span').forEach((b) => b.classList.toggle('cur', Number((b as HTMLElement).dataset.k) === k));
+    }
+    kEl.addEventListener('input', updC);
+    bars.querySelectorAll('span').forEach((b) => b.addEventListener('click', () => { kEl.value = (b as HTMLElement).dataset.k!; updC(); }));
+    updC();
+
+    // ② 단순 치환
+    const sPlain = 'FOR CENTURIES A CLERK WHO WANTED TO HIDE A LETTER SIMPLY REPLACED EVERY LETTER OF THE ALPHABET WITH ANOTHER ONE. THE KEY WAS THE TABLE OF REPLACEMENTS, AND THERE ARE MORE SUCH TABLES THAN GRAINS OF SAND ON ALL THE BEACHES OF THE WORLD. YET A PATIENT READER CAN BREAK THE MESSAGE IN AN AFTERNOON. THE REASON IS THAT LANGUAGE IS NOT RANDOM. SOME LETTERS APPEAR FAR MORE OFTEN THAN OTHERS, AND THE SHAPE OF THOSE COUNTS SURVIVES THE DISGUISE.';
+    const KEY = 'QWERTYUIOPASDFGHJKLZXCVBNM'; // 평문 A..Z → 암호 글자
+    const sCipher = sPlain.replace(/[A-Z]/g, (c) => KEY[A.indexOf(c)]);
+    const truth: Record<string, string> = {}; // 암호 글자 → 평문 글자
+    for (let i = 0; i < 26; i++) truth[KEY[i]] = A[i];
+    $('fc-s-cipher').textContent = sCipher;
+    const counts: Record<string, number> = {};
+    for (const c of A) counts[c] = 0;
+    for (const c of sCipher) if (c in counts) counts[c]++;
+    const order = A.split('').sort((a, b) => counts[b] - counts[a]);
+    const maxC = counts[order[0]];
+    const guess: Record<string, string> = {};
+    const present = order.filter((c) => counts[c] > 0).length;
+    $('fc-s-freq').innerHTML = order.map((c) => `<div class="fc-cell"><span class="bar"><i style="height:${(counts[c] / maxC) * 100}%"></i></span><b>${c}</b>${counts[c]}<input maxlength="1" data-c="${c}" aria-label="${c}에 대응하는 평문 글자"></div>`).join('');
+    const inputs = Array.from(root.querySelectorAll<HTMLInputElement>('.fc-cell input'));
+    function updS() {
+      let keyOk = 0;
+      inputs.forEach((inp) => {
+        const c = inp.dataset.c!;
+        const g = (inp.value || '').toUpperCase();
+        if (g && A.includes(g)) guess[c] = g; else delete guess[c];
+        const ok = guess[c] === truth[c];
+        inp.classList.toggle('ok', ok);
+        if (ok && counts[c]) keyOk++;
+      });
+      let html = '', tot = 0, good = 0;
+      for (const c of sCipher) {
+        if (c in truth) {
+          tot++;
+          if (guess[c]) { html += `<b>${guess[c]}</b>`; if (guess[c] === truth[c]) good++; }
+          else html += '<i>·</i>';
+        } else html += esc(c);
+      }
+      $('fc-s-plain').innerHTML = html;
+      $('fc-s-keyok').textContent = `${keyOk} / ${present}`;
+      $('fc-s-textok').textContent = `${Math.round((good / tot) * 100)}%`;
+    }
+    inputs.forEach((inp) => inp.addEventListener('input', updS));
+    $('fc-auto').addEventListener('click', () => { inputs.forEach((inp) => { const r = order.indexOf(inp.dataset.c!); inp.value = counts[inp.dataset.c!] ? EN_ORDER[r] : ''; }); updS(); });
+    $('fc-clear').addEventListener('click', () => { inputs.forEach((inp) => (inp.value = '')); updS(); });
+    $('fc-answer').addEventListener('click', () => { inputs.forEach((inp) => (inp.value = counts[inp.dataset.c!] ? truth[inp.dataset.c!] : '')); updS(); });
+    updS();
+  }
+</script>
