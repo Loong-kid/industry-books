@@ -1,0 +1,92 @@
+---
+// 현금 런웨이와 희석: 현금 C, 분기 지출 B(해마다 g% 증가)로 몇 분기 버티나.
+// 추가 조달 X를 시가총액 M에서 하면 기존 주주 지분이 X/(M+X)만큼 희석된다.
+---
+<div class="sim" id="rw-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>현금은 몇 년 버티고, 더 모으면 얼마나 희석되나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-presets">
+      <button type="button" data-c="3700" data-b="134">IonQ (현금 37억, 분기 손실 1.3억)</button>
+      <button type="button" data-c="503" data-b="36">D-Wave (5.0억, 0.36억)</button>
+      <button type="button" data-c="497" data-b="16">Rigetti (5.0억, 0.16억)</button>
+      <button type="button" data-c="1300" data-b="12">QCi (13억, 0.12억)</button>
+    </div>
+    <div class="sim-controls">
+      <label>현금 · 투자자산<output id="rw-c-out"></output>
+        <input id="rw-c" type="range" min="50" max="5000" step="10" value="503" />
+      </label>
+      <label>지금 분기당 현금 소진<output id="rw-b-out"></output>
+        <input id="rw-b" type="range" min="5" max="300" step="1" value="36" />
+      </label>
+      <label>지출이 해마다 늘어나는 비율<output id="rw-g-out"></output>
+        <input id="rw-g" type="range" min="0" max="60" step="5" value="25" />
+      </label>
+      <label>추가로 모을 돈<output id="rw-x-out"></output>
+        <input id="rw-x" type="range" min="0" max="3000" step="50" value="500" />
+      </label>
+      <label>모을 때의 시가총액<output id="rw-m-out"></output>
+        <input id="rw-m" type="range" min="500" max="30000" step="500" value="5000" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>지금 현금으로 버티는 기간</span><strong id="rw-run"></strong></div>
+      <div><span>현금이 떨어지는 시점 (2026년 4분기 기준)</span><strong id="rw-end"></strong></div>
+      <div><span>추가 조달 시 기존 주주 희석</span><strong id="rw-dil"></strong></div>
+      <div><span>추가 조달 후 버티는 기간</span><strong id="rw-run2"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>회사 버튼을 눌러 보자. 지출 증가율 25%를 넣으면 같은 현금이라도 버티는 기간이 크게 줄어든다. 양자 회사들은 기계를 키울수록 지출이 는다.</li>
+      <li>시가총액을 반으로 줄여 보자. 같은 돈을 모아도 희석이 거의 두 배가 된다. 주가가 높을 때 대규모로 조달하는 이유다(2025~2026년의 ATM · 대형 공모).</li>
+      <li>QCi처럼 현금이 지출의 100배 가까운 회사도 있다. 현금이 많다는 것은 사업이 돈을 번다는 뜻이 아니라, 주식시장에서 많이 모았다는 뜻이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">프리셋은 2026년 3분기(9월 말) 공시 기준 대략값이다. IonQ 현금은 10월 20억 달러 공모를 더한 회사 발표의 형식상 금액, 분기 소진은 조정 EBITDA 손실로 대신했다. D-Wave · Rigetti · QCi의 분기 소진은 1~9월 영업현금 사용액을 3으로 나눴다. 인수 대금 · 설비 투자 · 이자 수입은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #rw-sim .sim-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  #rw-sim .sim-presets button {
+    font: inherit; font-size: .85rem; padding: .3rem .7rem; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer;
+  }
+  #rw-sim .sim-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('rw-sim');
+  if (root) {
+    const g = (id: string) => document.getElementById(id) as HTMLInputElement;
+    const cEl = g('rw-c'), bEl = g('rw-b'), gEl = g('rw-g'), xEl = g('rw-x'), mEl = g('rw-m');
+    const set = (id: string, v: string) => { document.getElementById(id)!.textContent = v; };
+    const money = (m: number) => m >= 100 ? `${(m / 100).toFixed(m >= 1000 ? 0 : 1)}억 달러` : `${Math.round(m * 100)}만 달러`;
+    const quarters = (cash: number, burn: number, growth: number) => {
+      let q = 0, left = cash, b = burn;
+      const qg = Math.pow(1 + growth, 0.25);
+      while (left > 0 && q < 400) { if (left < b) return q + left / b; left -= b; b *= qg; q += 1; }
+      return q;
+    };
+    const fmtQ = (q: number) => q >= 400 ? '100년 이상' : `${q.toFixed(1)}분기 (약 ${(q / 4).toFixed(1)}년)`;
+    const endDate = (q: number) => {
+      if (q >= 400) return '먼 미래';
+      const t = 2026.75 + q / 4;
+      const y = Math.floor(t), qq = Math.floor((t - y) * 4) + 1;
+      return `${y}년 ${qq}분기`;
+    };
+    function update() {
+      const C = Number(cEl.value), B = Number(bEl.value), G = Number(gEl.value) / 100, X = Number(xEl.value), M = Number(mEl.value);
+      set('rw-c-out', money(C)); set('rw-b-out', money(B)); set('rw-g-out', `${Math.round(G * 100)}%`);
+      set('rw-x-out', money(X)); set('rw-m-out', money(M));
+      const q1 = quarters(C, B, G), q2 = quarters(C + X, B, G);
+      set('rw-run', fmtQ(q1));
+      set('rw-end', endDate(q1));
+      set('rw-dil', X === 0 ? '없음' : `${(X / (M + X) * 100).toFixed(1)}%`);
+      set('rw-run2', fmtQ(q2));
+    }
+    [cEl, bEl, gEl, xEl, mEl].forEach((el) => el.addEventListener('input', update));
+    root.querySelectorAll<HTMLButtonElement>('.sim-presets button').forEach((b) => b.addEventListener('click', () => {
+      cEl.value = b.dataset.c!; bEl.value = b.dataset.b!; update();
+    }));
+    update();
+  }
+</script>
