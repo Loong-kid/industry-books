@@ -1,0 +1,100 @@
+---
+// 4장: 일회용 패드. ① 같은 암호문이 키에 따라 어떤 평문으로도 풀린다(완전 비밀성)
+// ② 같은 키를 두 번 쓰면 C1 ⊕ C2 = P1 ⊕ P2 가 되어 크립 끌기로 두 평문이 드러난다.
+---
+<div class="sim" id="xp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>일회용 패드: 완벽한 암호와 한 번의 재사용</h4>
+  </div>
+  <div class="sim-body">
+    <p class="xp-h">① 이 암호문은 무엇이었을까</p>
+    <p class="xp-mono" id="xp-c"></p>
+    <label class="xp-in">아무 평문이나 넣어 보자(영문 대문자, 암호문과 같은 길이까지)
+      <input id="xp-guess" type="text" maxlength="31" spellcheck="false" value="RETREAT TO THE RIVER AT ONCE" />
+    </label>
+    <p class="xp-cap">이 평문이 나오게 하는 키:</p>
+    <p class="xp-mono" id="xp-k"></p>
+    <p class="xp-cap">진짜 평문과 진짜 키도 똑같이 그럴듯한 한 쌍일 뿐이다. 키가 완전히 무작위라면 공격자는 어느 쪽인지 가릴 방법이 없다.</p>
+
+    <p class="xp-h">② 같은 키로 두 통을 보내면</p>
+    <p class="xp-cap">두 암호문을 비트마다 섞으면(XOR) 키가 사라지고 두 평문을 섞은 값만 남는다.</p>
+    <p class="xp-mono" id="xp-x"></p>
+    <div class="sim-controls">
+      <label>짐작한 단어(크립)<output id="xp-crib-out"></output>
+        <input id="xp-crib" type="text" maxlength="12" spellcheck="false" value=" THE " />
+      </label>
+      <label>겹쳐 볼 위치<output id="xp-pos-out"></output>
+        <input id="xp-pos" type="range" min="0" max="26" step="1" value="0" />
+      </label>
+    </div>
+    <div class="xp-rows" id="xp-rows"></div>
+    <ol class="sim-try">
+      <li>①에 어떤 문장을 넣어도 그 문장이 나오는 키가 하나 있다. 암호문만 봐서는 평문에 대해 아무것도 알 수 없다는 것, 이것이 섀넌의 "완전 비밀성"이다.</li>
+      <li>②에서 크립 " THE "를 한 칸씩 밀어 보자. 크립이 한쪽 평문의 진짜 위치에 걸리면 다른 쪽 평문 자리에 읽을 수 있는 영어 조각이 나타난다. 걸리지 않은 위치에서는 깨진 기호가 나온다.</li>
+      <li>찾은 조각을 실마리로 크립을 넓혀 가면 두 평문이 다 풀린다. 키는 처음부터 필요 없었다. 베노나 해독과 로렌츠 해독(3장)이 이 원리였다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 글자는 ASCII 코드(8비트)로 다루고 키는 고정된 무작위 바이트열이다. 실제 해독에서는 크립 후보를 사전과 언어 통계로 자동 탐색한다.</p>
+</div>
+<style is:global>
+  #xp-sim .xp-h { margin: .4rem 0 -.3rem; font-weight: 700; font-size: .95rem; }
+  #xp-sim .xp-cap { margin: -.4rem 0 0; font-size: .82rem; color: var(--ink-3); }
+  #xp-sim .xp-mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .8rem; background: var(--bg); border-radius: 8px; padding: .55rem .8rem; margin: 0; word-break: break-all; letter-spacing: .03em; }
+  #xp-sim .xp-in { display: grid; gap: 4px; font-size: .85rem; }
+  #xp-sim .xp-in input, #xp-sim #xp-crib { font: inherit; font-family: ui-monospace, Consolas, monospace; font-size: .9rem; padding: .35rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); text-transform: uppercase; }
+  #xp-sim #xp-crib { grid-column: 1 / -1; }
+  #xp-sim .xp-rows { display: grid; gap: 4px; font-family: ui-monospace, Consolas, monospace; font-size: .9rem; }
+  #xp-sim .xp-rows div { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; background: var(--bg); border-radius: 6px; padding: .35rem .7rem; }
+  #xp-sim .xp-rows span:first-child { font-family: var(--sans, inherit); font-size: .78rem; color: var(--ink-3); }
+  #xp-sim .xp-rows pre { margin: 0; font: inherit; white-space: pre; overflow-x: auto; }
+  #xp-sim .xp-rows b { color: var(--accent); }
+  #xp-sim .xp-rows .bad { color: var(--ink-3); opacity: .6; }
+</style>
+<script>
+  const root = document.getElementById('xp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const enc = (s: string) => Array.from(s).map((c) => c.charCodeAt(0) & 0xff);
+    const hex = (a: number[]) => a.map((b) => b.toString(16).padStart(2, '0')).join(' ');
+    // 고정된 무작위 키(31바이트)
+    const KEY = [0x3a, 0xc1, 0x5f, 0x92, 0x07, 0xe4, 0x6b, 0x28, 0xd3, 0x91, 0x4e, 0xb7, 0x10, 0x8c, 0xf5, 0x63, 0x2d, 0xa8, 0x7e, 0xc9, 0x34, 0x5b, 0xe0, 0x96, 0x1f, 0x48, 0xbd, 0x72, 0x0a, 0xe7, 0x59];
+    const P1 = 'ATTACK AT DAWN ON THE EAST GATE';
+    const P2 = 'HOLD THE BRIDGE UNTIL THE NIGHT';
+    const C1 = enc(P1).map((b, i) => b ^ KEY[i]);
+    const C2 = enc(P2).map((b, i) => b ^ KEY[i]);
+    const X = C1.map((b, i) => b ^ C2[i]);
+    $('xp-c').textContent = hex(C1);
+    $('xp-x').textContent = hex(X);
+    const printable = (b: number) => b >= 32 && b < 127;
+
+    const guess = $('xp-guess') as HTMLInputElement;
+    function upd1() {
+      const g = enc(guess.value.toUpperCase().padEnd(C1.length, ' ').slice(0, C1.length));
+      $('xp-k').textContent = hex(g.map((b, i) => b ^ C1[i]));
+    }
+    guess.addEventListener('input', upd1);
+    upd1();
+
+    const crib = $('xp-crib') as HTMLInputElement;
+    const pos = $('xp-pos') as HTMLInputElement;
+    function upd2() {
+      const cr = enc(crib.value.toUpperCase());
+      const maxPos = Math.max(0, X.length - cr.length);
+      pos.max = String(maxPos);
+      const p = Math.min(Number(pos.value), maxPos);
+      $('xp-crib-out').textContent = `"${crib.value.toUpperCase()}"`;
+      $('xp-pos-out').textContent = `${p}번째 글자부터`;
+      const other = cr.map((b, i) => b ^ X[p + i]);
+      const ok = other.every(printable) && other.every((b) => (b >= 65 && b <= 90) || b === 32);
+      const pad = ' '.repeat(p);
+      const show = (arr: number[]) => arr.map((b) => (printable(b) ? String.fromCharCode(b) : '?')).join('');
+      $('xp-rows').innerHTML =
+        `<div><span>한쪽 평문 짐작</span><pre>${pad}<b>${show(cr)}</b></pre></div>` +
+        `<div><span>다른 쪽 평문</span><pre>${pad}<b class="${ok ? '' : 'bad'}">${show(other).replace(/</g, '&lt;')}</b></pre></div>`;
+    }
+    crib.addEventListener('input', upd2);
+    pos.addEventListener('input', upd2);
+    upd2();
+  }
+</script>
