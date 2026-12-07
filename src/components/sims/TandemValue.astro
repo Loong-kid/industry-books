@@ -1,0 +1,92 @@
+---
+// 태양광 25장: 100MW 단지 계산서. 실리콘 TOPCon판과 페로브스카이트 탠덤판의 균등화 원가를 시장별로 비교.
+---
+<div class="sim" id="tv-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>100MW 계산서: 실리콘판 대 탠덤판</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="tv-svg" viewBox="0 0 620 120" role="img" aria-label="실리콘판과 탠덤판의 균등화 원가 막대">
+      <g id="tv-draw"></g>
+    </svg>
+    <div class="tv-row"><span class="tv-lab">시장</span><div class="tv-presets" id="tv-mk"></div></div>
+    <div class="tv-row"><span class="tv-lab">탠덤 시나리오</span><div class="tv-presets" id="tv-sc"></div></div>
+    <div class="sim-controls">
+      <label>탠덤 모듈 효율(실리콘 23%)<output id="tv-e-out"></output>
+        <input id="tv-e" type="range" min="23" max="32" step="0.5" value="27" />
+      </label>
+      <label>탠덤 모듈 값 프리미엄<output id="tv-p-out"></output>
+        <input id="tv-p" type="range" min="-10" max="80" step="5" value="25" />
+      </label>
+      <label>탠덤 열화율<output id="tv-d-out"></output>
+        <input id="tv-d" type="range" min="0.3" max="3" step="0.1" value="0.8" />
+      </label>
+      <label>탠덤 수명(실리콘 수명이 상한)<output id="tv-l-out"></output>
+        <input id="tv-l" type="range" min="10" max="30" step="1" value="25" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>실리콘판 · 탠덤판(MWh당)</span><strong id="tv-lc"></strong></div>
+      <div><span>탠덤판 차이</span><strong id="tv-diff"></strong></div>
+      <div><span>모듈 면적(실리콘 · 탠덤)</span><strong id="tv-area"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"한국" + "중간"(효율 27%, 프리미엄 25%, 연 0.8%, 25년)이면 실리콘판 약 80달러, 탠덤판 약 83달러로 탠덤이 4% 남짓 비싸다.</li>
+      <li>"낙관"(28%, 15%, 연 0.5%, 30년)으로 바꾸면 한국에서는 탠덤이 약 2% 싸진다. 면적 비례 비용이 큰 한국은 효율의 값이 크다. 같은 낙관이라도 "중국"에서는 거의 같다.</li>
+      <li>"비관"(26%, 40%, 연 1.5%, 20년)이면 어느 시장에서든 탠덤이 20~35% 비싸다. 수명과 프리미엄이 효율 이득을 압도한다(12장).</li>
+      <li>"미국"에서 효율을 30%로 올려도 수명이 20년이면 실리콘을 이기기 어렵다. 탠덤의 첫 조건은 효율이 아니라 <b>실리콘과 같은 수명</b>이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형(2029~2030년 착공 가정). 실리콘판: TOPCon 23%, 첫해 열화 1% · 이후 연 0.4%. 시장별 와트당 설비비 = 모듈 + 면적 비례비(구조물 · 땅 · 시공) + 나머지 — 한국 0.20 + 0.35 + 0.45(이용률 14%, 할인율 6%, 운영비 kW당 15달러, 25년), 미국 0.32 + 0.35 + 0.48(24%, 7%, 20달러, 30년), 중국 0.10 + 0.12 + 0.18(15%, 5%, 8달러, 30년). 탠덤판: 모듈 = 실리콘 모듈 × (1 + 프리미엄), 면적 비례비 × 23 ÷ 탠덤 효율, 첫해 열화 1%. 받는 값 · 출력 제어 · 세금은 두 판에 같다고 보아 뺐다.</p>
+</div>
+<style is:global>
+  #tv-sim .tv-svg { width: 100%; height: auto; }
+  #tv-sim .tv-svg text { font-size: 12px; fill: var(--ink-2); font-family: var(--sans); }
+  #tv-sim .tv-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+  #tv-sim .tv-lab { font-size: .82rem; color: var(--ink-3); min-width: 6.5em; }
+  #tv-sim .tv-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #tv-sim .tv-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #tv-sim .tv-presets button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<script>
+  const root = document.getElementById('tv-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const MK: [string, number, number, number, number, number, number, number][] = [
+      ['한국', 0.2, 0.35, 0.45, 0.14, 0.06, 15, 25], ['미국', 0.32, 0.35, 0.48, 0.24, 0.07, 20, 30], ['중국', 0.1, 0.12, 0.18, 0.15, 0.05, 8, 30],
+    ];
+    const SC: [string, number, number, number, number][] = [['낙관', 28, 15, 0.5, 30], ['중간', 27, 25, 0.8, 25], ['비관', 26, 40, 1.5, 20]];
+    let mk = 0;
+    const eE = $('tv-e') as HTMLInputElement, pE = $('tv-p') as HTMLInputElement, dE = $('tv-d') as HTMLInputElement, lE = $('tv-l') as HTMLInputElement;
+    const mb: HTMLButtonElement[] = [];
+    MK.forEach(([n], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { mk = i; upd(); }); mb.push(b); $('tv-mk').appendChild(b); });
+    SC.forEach(([n, e, p, d, l]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { eE.value = String(e); pE.value = String(p); dE.value = String(d); lE.value = String(l); upd(); }); $('tv-sc').appendChild(b); });
+    const lcoe = (cap: number, cf: number, r: number, life: number, om: number, deg: number) => { let E = 0, C = cap * 1e6; for (let t = 1; t <= life; t++) { E += (8760 * cf * Math.max(0, 1 - 0.01 - deg * (t - 1))) / (1 + r) ** t; C += (om * 1000) / (1 + r) ** t; } return C / E; };
+    function upd() {
+      mb.forEach((b, i) => b.setAttribute('aria-pressed', String(i === mk)));
+      const [, mod, area, oth, cf, r, om, L] = MK[mk];
+      const eff = +eE.value, prem = +pE.value / 100, deg = +dE.value / 100, life = Math.min(+lE.value, L);
+      $('tv-e-out').textContent = `${eff}%`;
+      $('tv-p-out').textContent = `${prem >= 0 ? '+' : ''}${Math.round(prem * 100)}%`;
+      $('tv-d-out').textContent = `연 ${(deg * 100).toFixed(1)}%`;
+      $('tv-l-out').textContent = +lE.value > L ? `${L}년(실리콘 ${L}년 상한)` : `${life}년`;
+      const si = lcoe(mod + area + oth, cf, r, L, om, 0.004);
+      const ta = lcoe(mod * (1 + prem) + area * (23 / eff) + oth, cf, r, life, om, deg);
+      $('tv-lc').textContent = `$${si.toFixed(1)} · $${ta.toFixed(1)}`;
+      const d = ta / si - 1;
+      $('tv-diff').textContent = `${d >= 0 ? '+' : ''}${(d * 100).toFixed(1)}%`;
+      $('tv-diff').style.color = d > 0.02 ? 'var(--qday)' : d < -0.005 ? 'var(--check)' : '';
+      $('tv-area').textContent = `${(100 / 0.23 / 1e3).toFixed(2)} · ${(100 / (eff / 100) / 1e3).toFixed(2)}km²`;
+      const dr = $('tv-draw'); dr.innerHTML = '';
+      const X0 = 110, W = 420, MAX = Math.max(si, ta) * 1.15;
+      const bar = (y: number, label: string, v: number, col: string) => { dr.appendChild(el('text', { x: X0 - 8, y: y + 17, 'text-anchor': 'end' }, label)); dr.appendChild(el('rect', { x: X0, y, width: (v / MAX) * W, height: 26, rx: 3, fill: col, 'fill-opacity': 0.8 })); dr.appendChild(el('text', { x: X0 + (v / MAX) * W + 6, y: y + 17 }, `$${v.toFixed(1)}/MWh`)); };
+      bar(18, '실리콘판', si, 'var(--ink-3)');
+      bar(62, '탠덤판', ta, d > 0 ? 'var(--qday)' : 'var(--check)');
+    }
+    [eE, pE, dE, lE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
