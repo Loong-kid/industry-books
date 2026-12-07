@@ -1,0 +1,90 @@
+---
+// 핵융합 27장: 보급 속도. 첫 상업 발전소 이후 발전소 수가 배가 시간마다 두 배(삼중수소 · 산업 제약), 연간 착공 상한을 둔다.
+---
+<div class="sim" id="fr-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>2050년 핵융합은 세계 전기의 몇 %를 만들까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="fr-presets" id="fr-presets"></div>
+    <div class="sim-controls">
+      <label>첫 상업 발전소(순전력 500MW급) 가동 연도<output id="fr-y-out"></output>
+        <input id="fr-y" type="range" min="2030" max="2055" step="1" value="2038" />
+      </label>
+      <label>발전소 수가 두 배가 되는 기간(배가 시간)<output id="fr-d-out"></output>
+        <input id="fr-d" type="range" min="2" max="10" step="0.5" value="5" />
+      </label>
+      <label>1년에 새로 가동할 수 있는 최대 기수<output id="fr-m-out"></output>
+        <input id="fr-m" type="range" min="5" max="100" step="5" value="30" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>2040년 발전소 수</span><strong id="fr-n40"></strong></div>
+      <div><span>2050년 발전소 수 · 발전량</span><strong id="fr-n50"></strong></div>
+      <div><span>2050년 세계 전기 대비</span><strong id="fr-s50"></strong></div>
+      <div><span>2060년 발전소 수 · 발전량</span><strong id="fr-n60"></strong></div>
+      <div><span>2060년 세계 전기 대비</span><strong id="fr-s60"></strong></div>
+      <div><span>2025년 원전 발전량(2,702TWh)과 같아지는 해</span><strong id="fr-eq"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(첫 상업 발전소 2038년, 배가 시간 5년)이면 2050년 발전소는 다섯 기 남짓, 발전량은 세계 전기의 0.1%에도 못 미친다. 2060년에도 1% 아래다.</li>
+      <li>"낙관"(2032년, 배가 3년)을 누르면 2050년 수십 기, 세계 전기의 0.5% 안팎이다. 가장 빠른 경우에도 2050년 탄소 중립 목표에 의미 있게 보태기는 어렵다.</li>
+      <li>배가 시간을 2년으로 줄여도 "1년 최대 가동 기수"에 막힌다. 원자력 책 27장에서 세계 원전 세 배를 위해 1년 약 45기 착공이 필요하다고 했다. 핵융합이 그 속도에 이르려면 공급망 · 인력 · 삼중수소가 모두 따라와야 한다.</li>
+      <li>마지막 칸은 핵융합이 지금의 원자력만큼 전기를 만들게 되는 해다. 대부분의 설정에서 2060년대 이후다. 2050년까지의 탈탄소는 재생에너지와 핵분열(원전 · SMR)이 맡고, 핵융합은 그 뒤를 맡는 그림이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 첫 발전소 1기에서 시작해 배가 시간마다 두 배로 늘되, 1년에 새로 가동하는 기수가 상한을 넘지 않게 했다. 발전소 하나는 순전력 500MW · 가동률 70%(1년 약 3.1TWh). 세계 전기는 2025년 약 3만 1천TWh로 고정해 비교했다(실제로는 2050년까지 크게 늘어 비중은 더 작아진다). 2025년 원전 발전량은 WNA 집계.</p>
+</div>
+<style is:global>
+  #fr-sim .fr-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #fr-sim .fr-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #fr-sim .fr-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('fr-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const E = { y: $('fr-y') as HTMLInputElement, d: $('fr-d') as HTMLInputElement, m: $('fr-m') as HTMLInputElement };
+    const P: [string, number, number, number][] = [
+      ['낙관', 2032, 3, 50],
+      ['기준', 2038, 5, 30],
+      ['보수', 2045, 7, 20],
+    ];
+    P.forEach(([n, y, d, m]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+      b.addEventListener('click', () => { E.y.value = String(y); E.d.value = String(d); E.m.value = String(m); upd(); });
+      $('fr-presets').appendChild(b);
+    });
+    const TWH = 0.5 * 8.76 * 0.7; // 기당 TWh
+    const WORLD = 31000;
+    function fleet(y0: number, d: number, m: number, year: number) {
+      if (year < y0) return 0;
+      let n = 1;
+      for (let y = y0 + 1; y <= year; y++) {
+        const target = n * 2 ** (1 / d);
+        n = Math.min(target, n + m);
+      }
+      return n;
+    }
+    const pct = (x: number) => (x >= 1 ? `${x.toFixed(1)}%` : x >= 0.1 ? `${x.toFixed(2)}%` : x > 0 ? `${x.toFixed(3)}%` : '0%');
+    function upd() {
+      const y0 = +E.y.value, d = +E.d.value, m = +E.m.value;
+      $('fr-y-out').textContent = `${y0}년`;
+      $('fr-d-out').textContent = `${d}년`;
+      $('fr-m-out').textContent = `${m}기`;
+      const n40 = fleet(y0, d, m, 2040), n50 = fleet(y0, d, m, 2050), n60 = fleet(y0, d, m, 2060);
+      const k = (n: number) => (n >= 10 ? Math.round(n).toLocaleString('ko-KR') : n.toFixed(1));
+      $('fr-n40').textContent = `${k(n40)}기`;
+      $('fr-n50').textContent = `${k(n50)}기 · ${Math.round(n50 * TWH).toLocaleString('ko-KR')}TWh`;
+      $('fr-s50').textContent = pct((n50 * TWH * 100) / WORLD);
+      $('fr-n60').textContent = `${k(n60)}기 · ${Math.round(n60 * TWH).toLocaleString('ko-KR')}TWh`;
+      $('fr-s60').textContent = pct((n60 * TWH * 100) / WORLD);
+      let eq = '2100년 이후';
+      for (let y = y0; y <= 2100; y++) if (fleet(y0, d, m, y) * TWH >= 2702) { eq = `${y}년`; break; }
+      $('fr-eq').textContent = eq;
+    }
+    Object.values(E).forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>
