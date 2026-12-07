@@ -1,0 +1,99 @@
+---
+// 전력망 19장: 한계비용 순서(메리트 오더)와 시장 가격. 가상 계통의 공급 계단과 수요가 만나는 곳에서 가격이 정해진다.
+---
+<div class="sim" id="mo-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>마지막 한 대가 값을 정한다: 한계비용 순서</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="mo-svg" viewBox="0 0 620 270" role="img" aria-label="발전원별 한계비용 계단과 수요선">
+      <g id="mo-grid"></g><g id="mo-draw"></g>
+    </svg>
+    <div class="mo-presets" id="mo-presets"></div>
+    <div class="sim-controls">
+      <label>그 시간의 수요<output id="mo-d-out"></output>
+        <input id="mo-d" type="range" min="30" max="100" step="1" value="70" />
+      </label>
+      <label>그 시간의 태양광 출력<output id="mo-s-out"></output>
+        <input id="mo-s" type="range" min="0" max="40" step="1" value="0" />
+      </label>
+      <label>가스값(기본값 대비)<output id="mo-g-out"></output>
+        <input id="mo-g" type="range" min="50" max="300" step="5" value="100" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>시장 가격(MWh당)</span><strong id="mo-p"></strong></div>
+      <div><span>값을 정한 발전원</span><strong id="mo-m"></strong></div>
+      <div><span>원전이 MWh당 남기는 몫</span><strong id="mo-r"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(저녁, 태양광 0, 수요 70GW)에서는 가스 복합화력이 마지막으로 켜진 발전소라 가격을 정한다. 원전 · 석탄은 자기 연료비보다 높은 그 가격을 똑같이 받는다. 이 차이가 기저 발전소가 건설비를 회수하는 몫이다.</li>
+      <li>"한낮"을 누르면 태양광 30GW가 계단 맨 앞(연료비 0)에 들어가 다른 발전소를 오른쪽으로 민다. 가격이 석탄 · 원전 수준으로 떨어진다. 태양광이 많아질수록 한낮 가격이 무너지는 이유다(14장).</li>
+      <li>"한여름 첨두"(수요 95GW)에서는 비싼 가스터빈이 마지막이 되어 가격이 치솟는다. 수요가 공급을 넘으면 가격은 상한까지 간다. 이 몇 시간이 발전소들의 큰 수입원이다.</li>
+      <li>가스값을 두 배로 올려 보자. 가스가 가격을 정하는 시간에는 모든 전기값이 함께 뛴다. 2022년 유럽 전기값 폭등이 이것이었다. 원전 · 재생에너지는 연료비가 그대로인데 같은 높은 값을 받는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 가상 계통. 발전원별 용량과 한계비용(MWh당): 태양광 0달러(출력은 입력값), 원전 25GW · 10달러, 석탄 15GW · 35달러, 가스 복합 35GW · 가스값 기본 시 55달러, 가스터빈 10GW · 110달러, 수요 반응 5GW · 400달러. 수요가 모든 공급을 넘으면 가격 상한 1,000달러. 송전 혼잡 · 기동 비용 · 입찰 전략은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #mo-sim .mo-svg { width: 100%; height: auto; color: var(--ink-3); }
+  #mo-sim .mo-svg text { font-size: 11.5px; fill: var(--ink-3); font-family: var(--sans); }
+  #mo-sim .mo-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #mo-sim .mo-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #mo-sim .mo-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('mo-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const dEl = $('mo-d') as HTMLInputElement, sEl = $('mo-s') as HTMLInputElement, gEl = $('mo-g') as HTMLInputElement;
+    const P: [string, number, number, number][] = [
+      ['저녁', 70, 0, 100],
+      ['한낮', 62, 30, 100],
+      ['한여름 첨두', 95, 10, 100],
+      ['가스값 폭등 저녁', 70, 0, 250],
+    ];
+    P.forEach(([n, d, s, g]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { dEl.value = String(d); sEl.value = String(s); gEl.value = String(g); upd(); }); $('mo-presets').appendChild(b); });
+    const X0 = 50, X1 = 604, Y0 = 14, Y1 = 236, XMAX = 120, YMAX = 300;
+    const sx = (x: number) => X0 + (x / XMAX) * (X1 - X0);
+    const sy = (y: number) => Y1 - (Math.min(y, YMAX) / YMAX) * (Y1 - Y0);
+    function upd() {
+      const D = +dEl.value, S = +sEl.value, gf = +gEl.value / 100;
+      $('mo-d-out').textContent = `${D}GW`;
+      $('mo-s-out').textContent = `${S}GW`;
+      $('mo-g-out').textContent = `${(gf).toFixed(2)}배`;
+      const stack: [string, number, number, string][] = [
+        ['태양광', S, 0, 'var(--check)'],
+        ['원전', 25, 10, 'var(--note)'],
+        ['석탄', 15, 35, 'var(--ink-3)'],
+        ['가스 복합', 35, 55 * gf, 'var(--accent)'],
+        ['가스터빈', 10, 110 * gf, 'var(--qday)'],
+        ['수요 반응', 5, 400, 'var(--money)'],
+      ];
+      const g = $('mo-grid'); g.innerHTML = '';
+      [0, 100, 200, 300].forEach((v) => { g.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'currentColor', 'stroke-opacity': 0.15 })); g.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, `${v}`)); });
+      [0, 30, 60, 90, 120].forEach((v) => g.appendChild(el('text', { x: sx(v), y: Y1 + 16, 'text-anchor': 'middle' }, `${v}GW`)));
+      g.appendChild(el('text', { x: X0, y: Y0 + 2 }, '달러/MWh'));
+      const dr = $('mo-draw'); dr.innerHTML = '';
+      let x = 0, price = 1000, marg = '공급 부족(가격 상한)';
+      stack.forEach(([n, cap, c, col]) => {
+        if (cap <= 0) return;
+        dr.appendChild(el('rect', { x: sx(x), y: sy(c), width: sx(x + cap) - sx(x), height: Math.max(Y1 - sy(c), 1.5), fill: col, 'fill-opacity': 0.55, stroke: 'var(--surface)' }));
+        if (cap >= 6) dr.appendChild(el('text', { x: (sx(x) + sx(x + cap)) / 2, y: sy(c) - 4, 'text-anchor': 'middle' }, n));
+        if (price === 1000 && D <= x + cap) { price = c; marg = n; }
+        x += cap;
+      });
+      dr.appendChild(el('line', { x1: sx(D), x2: sx(D), y1: Y0, y2: Y1, stroke: 'var(--ink)', 'stroke-width': 2, 'stroke-dasharray': '5 3' }));
+      dr.appendChild(el('text', { x: sx(D) + 4, y: Y0 + 12 }, '수요'));
+      if (price < 1000) dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(price), y2: sy(price), stroke: 'var(--ink)', 'stroke-width': 1 }));
+      $('mo-p').textContent = `${Math.round(price)}달러`;
+      $('mo-m').textContent = marg;
+      $('mo-r').textContent = `${Math.max(0, Math.round(price - 10))}달러`;
+    }
+    [dEl, sEl, gEl].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
