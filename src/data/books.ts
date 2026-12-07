@@ -290,6 +290,70 @@ export const books: Book[] = [
       },
     ],
   },
+  {
+    id: 'grid',
+    shelf: '전력',
+    title: '전력망',
+    subtitle: '220볼트 콘센트에서 AI 데이터센터 접속 계산서까지',
+    lede:
+      '세상에서 가장 크고 복잡한 기계, 전력망은 왜 2020년대에 산업의 병목이 되었나. 전기가 저장되지 않는다는 원리에서 출발해 주파수와 송배전, 변압기와 HVDC, 재생에너지와 저장, 전력시장과 규제, 한국 · 미국 · 유럽 · 중국의 전력망, AI 데이터센터와 전력기기 슈퍼사이클까지 한 줄로 이어 읽는다. 원자력 · 핵융합 책이 "전력망에 전기를 보낸다"에서 끝난 자리에서 시작한다.',
+    status: '골격 · 집필 중',
+    started: '2026-12-07',
+    parts: [
+      { id: 'p1', label: 'I', title: '원리', blurb: '전기가 저장되지 않는 기계를 매초 맞추는 법' },
+      { id: 'p2', label: 'II', title: '송배전 하드웨어', blurb: '철탑 · 변압기 · HVDC · 케이블 · 계량기, 그리고 정전' },
+      { id: 'p3', label: 'III', title: '발전원과 유연성', blurb: '무엇으로 만들고, 어떻게 맞추나' },
+      { id: 'p4', label: 'IV', title: '시장과 제도', blurb: '가격 · 규제 · 접속 대기열, 나라별 전력망' },
+      { id: 'p5', label: 'V', title: '돈 · 산업 · 전망', blurb: '데이터센터, 기기 슈퍼사이클, 계산서 합산' },
+      { id: 'ap', label: '부록', title: '연구 장부', blurb: '물리와 단위, 연표, 용어, 확인할 것들' },
+    ],
+    stackTitle: '산업 지도',
+    stack: [
+      { layer: '수요처', who: 'AI 데이터센터, 전기차 · 히트펌프 · 산업 전기화', to: 'data-centers' },
+      { layer: '시장 · 운영', who: '계통 운영자(PJM · ERCOT · 전력거래소), 전력시장', to: 'markets' },
+      { layer: '송전 · 배전', who: '한전, 미국 유틸리티 · 송전 사업자, 유럽 TSO, 중국 국가전망', to: 'transmission' },
+      { layer: '전력기기', who: '변압기 · 케이블 · 개폐기 · HVDC: HD현대일렉트릭 · 효성중공업 · LS · 지멘스 에너지 · 히타치 에너지', to: 'equipment' },
+      { layer: '발전 · 저장', who: '가스 · 원전 · 재생에너지 · 배터리 저장', to: 'generation-mix' },
+    ],
+    thread: {
+      title: 'AI 데이터센터 접속 계산서',
+      text:
+        '"1GW AI 데이터센터를 전력망에 붙이려면 무엇이 얼마나 필요하고, 몇 년이 걸리고, 전기 1kWh는 얼마에 들어오나?" 이 질문 하나를 장마다 들고 다닌다. 수요 곡선에서 부하의 모양을, 주파수에서 1GW가 갑자기 빠질 때의 위험을, 송전 · 변압기에서 선로와 기기와 납기를, 발전원과 저장에서 24시간 전기를 대는 방법을, 시장과 접속 대기열에서 값과 기간을 한 줄씩 채운다. 26장에서 합산하고, 원자력 · 핵융합 책의 계산서와 연결한다.',
+    },
+    keyNumbers: [
+      {
+        value: '3.5% 이상',
+        label: '2030년까지 세계 전력 수요의 연평균 증가율 전망. 전체 에너지 수요보다 훨씬 빠르다. IEA는 "전기의 시대"라고 불렀다(1장).',
+        source: 'IEA, Electricity 2026',
+        asOf: '2026-02',
+        level: 'official',
+      },
+      {
+        value: '950',
+        unit: 'TWh',
+        label: '2030년 세계 데이터센터 전력 소비 전망. 2025년 485TWh에서 두 배 가까이 늘어난다(24장).',
+        source: 'IEA, Key Questions on Energy and AI',
+        asOf: '2026-11',
+        level: 'official',
+      },
+      {
+        value: '128',
+        unit: '주',
+        label: '대형 전력용 변압기의 평균 납기(약 2.5년). 2019년 이후 값은 70~80% 올랐다(8 · 25장).',
+        source: 'Wood Mackenzie 조사(2차 출처)',
+        asOf: '2025 2분기',
+        level: 'press',
+      },
+      {
+        value: '325',
+        unit: '달러/MW · 일',
+        label: '미국 최대 전력시장 PJM의 2028/29년 용량 경매 가격. 세 번 연속 상한에 걸렸고, 상한이 없었다면 약 555달러였다(19장).',
+        source: 'PJM, 2028/2029 BRA 결과',
+        asOf: '2026-07-14',
+        level: 'official',
+      },
+    ],
+  },
 ];
 
 export const levelText: Record<KeyNumber['level'], string> = {
