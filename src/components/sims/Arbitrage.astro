@@ -1,0 +1,87 @@
+---
+// ESS 14장: 250MW × 4h 배터리의 하루 1회 차익 거래. 낮에 사고 저녁에 팔 때 1년 수익.
+---
+<div class="sim" id="ab-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>1GWh 배터리는 차익으로 1년에 얼마를 버나</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="ab-svg" viewBox="0 0 620 200" role="img" aria-label="한 번 충방전할 때의 매입 비용, 열화 비용, 판매 수입">
+      <g id="ab-draw"></g>
+    </svg>
+    <div class="ab-presets" id="ab-presets"></div>
+    <div class="sim-controls">
+      <label>낮(충전) 시간 평균 가격<output id="ab-lo-out"></output>
+        <input id="ab-lo" type="range" min="-30" max="100" step="5" value="20" />
+      </label>
+      <label>저녁(방전) 시간 평균 가격<output id="ab-hi-out"></output>
+        <input id="ab-hi" type="range" min="20" max="250" step="5" value="90" />
+      </label>
+      <label>왕복 효율<output id="ab-e-out"></output>
+        <input id="ab-e" type="range" min="70" max="95" step="1" value="86" />
+      </label>
+      <label>1년 중 차익이 나는 날<output id="ab-d-out"></output>
+        <input id="ab-d" type="range" min="100" max="365" step="5" value="330" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>한 번 충방전할 때 순이익</span><strong id="ab-cyc"></strong></div>
+      <div><span>1년 차익 수익</span><strong id="ab-yr"></strong></div>
+      <div><span>kW당 1년 수익</span><strong id="ab-kw"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(낮 20달러, 저녁 90달러, 효율 86%, 330일)이면 1년 약 2천만 달러, kW당 약 80달러다. 태양광이 많은 계통의 봄 · 가을 모습이다.</li>
+      <li>"가격 차 작음"을 누르면 1년 수익이 수백만 달러로 줄어든다. 낮과 저녁 가격이 비슷한 계통에서는 차익만으로 배터리를 짓기 어렵다. 한국 육지 계통이 오랫동안 이랬다(16장).</li>
+      <li>"마이너스 낮 가격"에서는 충전하면서 돈을 받는다. 그래도 저녁 가격이 50달러로 낮으면 1년 수익은 봄 기본값과 비슷하다. 차익은 가격의 높이가 아니라 <b>가격 차이</b>에서 나온다.</li>
+      <li>"급등이 잦은 여름"은 몇십 일의 급등이 1년 수익의 큰 몫을 만든다. 그런 해와 그렇지 않은 해의 차이가 크다. 그래서 개발사는 변동하는 차익만 믿지 않고 고정 계약을 찾는다(17장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 250MW × 4시간(1GWh)을 하루 한 번 완전히 충방전한다고 보고, 방전량 1,000MWh, 충전량 = 1,000 ÷ 왕복 효율. 열화 비용은 방전 MWh당 5달러로 고정. 가격은 달러/MWh(대략 원/kWh × 0.7). 차익이 나는 날의 평균 가격이고, 용량 · 보조 서비스 수익은 넣지 않았다. 실제로는 가격 예측 오차 · 입찰 전략 · 송전 손실로 이 값보다 낮게 번다.</p>
+</div>
+<style is:global>
+  #ab-sim .ab-svg { width: 100%; height: auto; }
+  #ab-sim .ab-svg text { font-size: 12px; fill: var(--ink-2); font-family: var(--sans); }
+  #ab-sim .ab-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #ab-sim .ab-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('ab-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const lo = $('ab-lo') as HTMLInputElement, hi = $('ab-hi') as HTMLInputElement, ef = $('ab-e') as HTMLInputElement, dd = $('ab-d') as HTMLInputElement;
+    const PRE: [string, number, number, number][] = [['태양광 많은 봄', 20, 90, 330], ['가격 차 작음', 70, 95, 300], ['마이너스 낮 가격', -20, 50, 300], ['급등이 잦은 여름', 30, 180, 250]];
+    PRE.forEach(([n, a, b, d]) => { const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = n; bt.addEventListener('click', () => { lo.value = String(a); hi.value = String(b); dd.value = String(d); upd(); }); $('ab-presets').appendChild(bt); });
+    const DEG = 5, E = 1000, P = 250000;
+    const M = (v: number) => `${(v / 1e6).toFixed(1)}백만 달러`;
+    function upd() {
+      const pl = +lo.value, ph = +hi.value, eta = +ef.value / 100, days = +dd.value;
+      $('ab-lo-out').textContent = `$${pl}/MWh`;
+      $('ab-hi-out').textContent = `$${ph}/MWh`;
+      $('ab-e-out').textContent = `${Math.round(eta * 100)}%`;
+      $('ab-d-out').textContent = `${days}일`;
+      const buy = (E / eta) * pl, sell = E * ph, deg = E * DEG;
+      const cyc = sell - buy - deg, yr = cyc * days;
+      $('ab-cyc').textContent = `${(cyc / 1000).toFixed(0)}천 달러`;
+      $('ab-yr').textContent = M(yr);
+      $('ab-kw').textContent = `$${(yr / P).toFixed(0)}/kW`;
+      [$('ab-cyc'), $('ab-yr'), $('ab-kw')].forEach((x) => (x.style.color = yr < 0 ? 'var(--qday)' : ''));
+      const dr = $('ab-draw'); dr.innerHTML = '';
+      const MAX = 260000, X0 = 140, X1 = 600;
+      const w = (v: number) => (Math.abs(v) / MAX) * (X1 - X0);
+      const row = (y: number, label: string, v: number, color: string) => {
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 15, 'text-anchor': 'end' }, label));
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(w(v), 1), height: 22, rx: 3, fill: color, 'fill-opacity': 0.8 }));
+        dr.appendChild(el('text', { x: X0 + Math.max(w(v), 1) + 6, y: y + 15 }, `${v < 0 ? '−' : ''}${(Math.abs(v) / 1000).toFixed(0)}천 달러`));
+      };
+      row(14, '저녁 판매 수입', sell, 'var(--check)');
+      row(52, buy >= 0 ? '낮 충전 비용' : '낮 충전 때 받은 돈', buy, buy >= 0 ? 'var(--qday)' : 'var(--check)');
+      row(90, '열화 비용', deg, 'var(--ink-3)');
+      row(138, '한 번의 순이익', cyc, cyc >= 0 ? 'var(--accent)' : 'var(--qday)');
+    }
+    [lo, hi, ef, dd].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
