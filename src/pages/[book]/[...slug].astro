@@ -34,6 +34,7 @@ import FusionQ from '../../components/sims/FusionQ.astro';
 import FleetRisk from '../../components/sims/FleetRisk.astro';
 import FuelCost from '../../components/sims/FuelCost.astro';
 import EnrichWork from '../../components/sims/EnrichWork.astro';
+import PlantLcoe from '../../components/sims/PlantLcoe.astro';
 import QkdDistance from '../../components/sims/QkdDistance.astro';
 import ForecastDecomposer from '../../components/sims/ForecastDecomposer.astro';
 import RunwayCalc from '../../components/sims/RunwayCalc.astro';
@@ -86,7 +87,7 @@ const next = chapters[idx + 1];
 const href = (c: (typeof chapters)[number]) => `${base}${bookId}/${chapterSlug(c.id)}/`;
 const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
 const isAppendix = d.order >= 100;
-const components = { Box, Claim, Term, Quiz, Timeline, QecOverhead, BlochSphere, TwoQubit, Grover, NoiseBudget, QvEstimator, ThermalPop, RuntimeScale, LossBudget, GapChart, FridgeFleet, ControlBudget, SpeedupBreakEven, QDayClock, QkdDistance, ForecastDecomposer, AmplitudeArrows, RunwayCalc, RoadmapSlip, LayerTimeline, FreqCrack, RotorMachine, XorPad, EcbPattern, KeySearchCost, DhExchange, PaintMix, ModPow, RsaToy, FactorCost, EcAdd, HashLab, HandshakeTime, CertRenewal, RatchetDemo, TimingLeak, GroverKey, LatticeCvp, Bb84, Circuit, CapacityNeed, FissionSplit, ReactorPeriod, DecayHeat, HeatBudget, PwrLoop, IsotopeDecay, UraniumYears, SmrLearning, FusionQ, FleetRisk, FuelCost, EnrichWork };
+const components = { Box, Claim, Term, Quiz, Timeline, QecOverhead, BlochSphere, TwoQubit, Grover, NoiseBudget, QvEstimator, ThermalPop, RuntimeScale, LossBudget, GapChart, FridgeFleet, ControlBudget, SpeedupBreakEven, QDayClock, QkdDistance, ForecastDecomposer, AmplitudeArrows, RunwayCalc, RoadmapSlip, LayerTimeline, FreqCrack, RotorMachine, XorPad, EcbPattern, KeySearchCost, DhExchange, PaintMix, ModPow, RsaToy, FactorCost, EcAdd, HashLab, HandshakeTime, CertRenewal, RatchetDemo, TimingLeak, GroverKey, LatticeCvp, Bb84, Circuit, CapacityNeed, FissionSplit, ReactorPeriod, DecayHeat, HeatBudget, PwrLoop, IsotopeDecay, UraniumYears, SmrLearning, FusionQ, FleetRisk, FuelCost, EnrichWork, PlantLcoe };
 ---
 <Base
   title={`${d.title} — ${book.title}`}
