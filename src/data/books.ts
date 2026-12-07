@@ -16,6 +16,7 @@ export interface KeyNumber {
 
 export interface Book {
   id: string;
+  shelf: string;     // 서가 첫 화면에서 묶는 칸 (예: '핵공학')
   title: string;
   subtitle: string;
   lede: string;
@@ -31,6 +32,7 @@ export interface Book {
 export const books: Book[] = [
   {
     id: 'quantum',
+    shelf: '양자와 암호',
     title: '양자컴퓨터',
     subtitle: '큐비트 하나에서 Q-Day 계산서까지',
     lede:
@@ -95,6 +97,7 @@ export const books: Book[] = [
   },
   {
     id: 'crypto',
+    shelf: '양자와 암호',
     title: '암호',
     subtitle: '카이사르의 치환표에서 양자 키 분배까지',
     lede:
@@ -158,6 +161,7 @@ export const books: Book[] = [
   },
   {
     id: 'nuclear',
+    shelf: '핵공학',
     title: '원자력',
     subtitle: '원자핵 하나에서 원전 한 기 계산서까지',
     lede:
@@ -218,6 +222,71 @@ export const books: Book[] = [
         source: 'Constellation · DOE LPO',
         asOf: '2026-06',
         level: 'press',
+      },
+    ],
+  },
+  {
+    id: 'fusion',
+    shelf: '핵공학',
+    title: '핵융합',
+    subtitle: '쿨롱 장벽에서 핵융합 발전소 계산서까지',
+    lede:
+      '"30년 뒤에 온다"던 핵융합은 지금 어디까지 왔나. 원자핵을 합치는 물리에서 출발해 플라스마를 가두는 방법들, 자석 · 벽 · 삼중수소 같은 발전소 공학, ITER와 국가 프로그램, 50여 개 민간 회사, 공급망과 전력 계약까지 한 줄로 이어 읽는다. 회사 발표와 검증된 결과를 구분하고, 원자력 책과 서로 링크로 오간다.',
+    status: '골격 · 집필 중',
+    started: '2026-12-07',
+    parts: [
+      { id: 'p1', label: 'I', title: '원리', blurb: '왜 1억 도인가, 그리고 무엇이 점화인가' },
+      { id: 'p2', label: 'II', title: '가두는 방법', blurb: '자기장 도넛, 비틀린 도넛, 레이저, 그 밖의 길' },
+      { id: 'p3', label: 'III', title: '발전소 공학', blurb: '플라스마 바깥에서 기다리는 진짜 난제들' },
+      { id: 'p4', label: 'IV', title: '누가 만드나', blurb: 'ITER, 국가 프로그램, 민간 회사, 규제' },
+      { id: 'p5', label: 'V', title: '돈 · 산업 · 전망', blurb: '공급망, 계산서 합산, 계약과 투자, 다음 20년' },
+      { id: 'ap', label: '부록', title: '연구 장부', blurb: '물리와 단위, 연표, 용어, 확인할 것들' },
+    ],
+    stackTitle: '산업 지도',
+    stack: [
+      { layer: '구매자', who: '빅테크(구글 · 마이크로소프트) · 에너지 회사(에니)의 장기 전력 계약', to: 'deals-investment' },
+      { layer: '민간 회사', who: 'CFS · 헬리온 · TAE · 제너럴 퓨전 · 퍼시픽 퓨전 등 50여 곳', to: 'private-companies' },
+      { layer: '국가 · 국제 프로그램', who: 'ITER, 중국 BEST, 한국 KSTAR · 혁신 핵융합로, 영국 STEP, EU DEMO', to: 'national-programs' },
+      { layer: '핵심 장치', who: '초전도 자석, 가열(자이로트론 · 중성입자빔), 디버터, 블랭킷', to: 'magnets' },
+      { layer: '부품 · 소재', who: '고온 초전도 테이프, 텅스텐, 리튬-6, 베릴륨, 진공 · 극저온', to: 'supply-chain' },
+    ],
+    thread: {
+      title: '핵융합 발전소 계산서',
+      text:
+        '"전력망에 순전력 500MW를 보내는 핵융합 발전소 한 기를 지으려면 무엇이 얼마나 필요하고, 전기 1kWh는 얼마에, 언제 나오나?" 이 질문 하나를 장마다 들고 다닌다. 반응에서 연료량을, 로슨 기준에서 플라스마 Q를, 자석에서 장치 크기를, 재료와 삼중수소에서 벽 수명과 연료 재고를, 재순환 전력에서 공학 Q를 한 줄씩 채운다. 25장에서 kWh당 원가로 합산하고 원자력 책의 원전 한 기 계산서와 나란히 놓는다.',
+    },
+    keyNumbers: [
+      {
+        value: '8.6',
+        unit: 'MJ',
+        label: 'NIF가 레이저 2.08MJ로 얻은 핵융합 에너지(표적 이득 4.13). 그러나 레이저를 쏘는 데 전력망에서 약 300MJ를 쓴다(11장).',
+        source: 'Lawrence Livermore National Laboratory',
+        asOf: '2025-04-07',
+        level: 'official',
+      },
+      {
+        value: '20',
+        unit: '테슬라',
+        label: '고온 초전도 테이프로 만든 대형 자석이 낸 자기장. 같은 출력의 토카막을 훨씬 작게 만들 수 있게 해 민간 핵융합 붐의 출발점이 되었다(13장).',
+        source: 'Z. Hartwig 외, IEEE Trans. Appl. Supercond.',
+        asOf: '2021-09-05',
+        level: 'peer',
+      },
+      {
+        value: '44.8억',
+        unit: '달러',
+        label: '2026년 7월까지 1년 동안 민간 핵융합 회사에 들어온 돈. 1년 전보다 69% 늘었고, 2021년 이후 누적은 142억 달러다(26장).',
+        source: 'Fusion Industry Association, The Global Fusion Industry in 2026',
+        asOf: '2026-07',
+        level: 'press',
+      },
+      {
+        value: '2039',
+        unit: '년',
+        label: 'ITER가 중수소-삼중수소 운전을 시작하는 새 목표 연도. 2016년 계획보다 10년 가까이 밀렸다(20장).',
+        source: 'ITER Organization, 2024 기준 계획',
+        asOf: '2024-07',
+        level: 'official',
       },
     ],
   },

@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import { books } from '../data/books';
 const base = import.meta.env.BASE_URL;
 const all = await getCollection('chapters');
+const shelves = [...new Set(books.map((b) => b.shelf))];
 const stats = Object.fromEntries(books.map((b) => {
   const chs = all.filter((c) => c.id.startsWith(b.id + '/') && c.data.order < 100);
   return [b.id, { total: chs.length, written: chs.filter((c) => c.data.status !== 'outline').length }];
@@ -16,14 +17,19 @@ const stats = Object.fromEntries(books.map((b) => {
       산업 하나를 책 한 권으로 정리한다. 원리부터 가치사슬, 기업, 숫자까지 순서대로 쌓고,
       모든 숫자에는 출처와 기준일을 단다. 공부하면서 계속 고쳐 쓰는 책이다.
     </p>
-    <div class="book-grid">
-      {books.map((b) => (
-        <a class="book-card" href={`${base}${b.id}/`}>
-          <h2>{b.title}</h2>
-          <p class="sub">{b.subtitle}</p>
-          <p class="meta">{stats[b.id].total}장 중 {stats[b.id].written}장 집필 · {b.status}</p>
-        </a>
-      ))}
-    </div>
+    {shelves.map((sh) => (
+      <section class="shelf-group">
+        <h2>{sh}</h2>
+        <div class="book-grid">
+          {books.filter((b) => b.shelf === sh).map((b) => (
+            <a class="book-card" href={`${base}${b.id}/`}>
+              <h3>{b.title}</h3>
+              <p class="sub">{b.subtitle}</p>
+              <p class="meta">{stats[b.id].total}장 중 {stats[b.id].written}장 집필 · {b.status}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
   </main>
 </Base>

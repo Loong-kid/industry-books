@@ -118,9 +118,12 @@ img, svg { max-width: 100%; }
   color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s;
 }
 .book-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-.book-card h2 { margin: 0 0 .25rem; font-size: 1.5rem; }
+.book-card h2, .book-card h3 { margin: 0 0 .25rem; font-size: 1.5rem; }
 .book-card .sub { color: var(--ink-2); margin: 0 0 1rem; }
 .book-card .meta { font-size: .85rem; color: var(--ink-3); }
+.shelf-group { margin-top: 3rem; }
+.shelf-group > h2 { font-size: 1rem; color: var(--ink-3); letter-spacing: .02em; margin: 0; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
+.shelf-group .book-grid { margin-top: 1.25rem; }
 .book-card.soon { opacity: .55; pointer-events: none; }
 
 /* ---------- 책 표지 ---------- */
@@ -234,8 +237,8 @@ article.chapter { max-width: var(--measure); padding: 2.5rem 0 6rem; min-width: 
 .box > .box-title svg { flex: none; }
 .box > :last-child { margin-bottom: 0; }
 .box p { margin: 0 0 .7rem; }
-.box.qday, .box.lock, .box.plant { background: var(--qday-soft); border-color: color-mix(in srgb, var(--qday) 35%, transparent); }
-.box.qday > .box-title, .box.lock > .box-title, .box.plant > .box-title { color: var(--qday); }
+.box.qday, .box.lock, .box.plant, .box.reactor { background: var(--qday-soft); border-color: color-mix(in srgb, var(--qday) 35%, transparent); }
+.box.qday > .box-title, .box.lock > .box-title, .box.plant > .box-title, .box.reactor > .box-title { color: var(--qday); }
 .box.money { background: var(--money-soft); border-color: color-mix(in srgb, var(--money) 35%, transparent); }
 .box.money > .box-title { color: var(--money); }
 .box.check { background: var(--check-soft); border-color: color-mix(in srgb, var(--check) 35%, transparent); }
