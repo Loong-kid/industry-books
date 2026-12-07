@@ -1,0 +1,59 @@
+---
+// 원자력 9장: 우라늄은 몇 년 쓸 수 있나 — 경수로 1회 통과 vs 재활용 vs 고속 증식로.
+// 확인 자원 약 810만 tU(레드북 2026, kg당 260달러 이하), 경수로 GWe·년당 천연 우라늄 약 170t.
+---
+<div class="sim" id="uy-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>지금 찾아 둔 우라늄으로 몇 년을 쓸 수 있나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="uy-presets" id="uy-presets"></div>
+    <div class="sim-controls">
+      <label>세계 원전 설비<output id="uy-gw-out"></output>
+        <input id="uy-gw" type="range" min="100" max="1600" step="20" value="400" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>1년에 캐야 하는 천연 우라늄</span><strong id="uy-need"></strong></div>
+      <div><span>확인 자원(약 810만 톤)으로 버티는 기간</span><strong id="uy-years"></strong></div>
+      <div><span>이미 캐서 쌓아 둔 감손 우라늄(약 160만 톤)만으로</span><strong id="uy-du"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(지금의 약 400GW, 경수로 1회 통과)에서 1년에 약 6만 8천 톤, 확인 자원으로 약 120년이다. 원전 연료가 "곧 바닥난다"고 할 정도는 아니지만, 무한하지도 않다.</li>
+      <li>설비를 1,200GW(2023년 COP28 선언의 "세 배")로 올리면 약 40년으로 줄어든다. 실제로는 가격이 오르면 지금은 채산이 안 맞는 광산이 개발되고 새 광산이 발견되므로 자원도 함께 늘어난다. 지난 수십 년 동안 확인 자원은 줄지 않고 늘어 왔다.</li>
+      <li>"고속 증식로"를 누르자. 같은 우라늄에서 약 60배의 에너지를 뽑으므로 수천 년 단위가 된다. 게다가 고속로는 농축하고 남은 감손 우라늄(이미 캐서 쌓아 둔 것)을 연료로 쓸 수 있어서, 지금 설비 규모라면 새로 캐지 않아도 천 년 넘게 돌린다. 이것이 고속로가 70년 동안 포기되지 않은 이유다.</li>
+      <li>"경수로 + 재활용(MOX)"은 1회 통과보다 20% 남짓 늘릴 뿐이다. 경수로에서 재처리한 플루토늄을 한 번 더 태우는 정도로는 우라늄의 대부분을 차지하는 U-238을 쓰지 못한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 확인 자원은 OECD NEA · IAEA 레드북 2026의 kg당 260달러 이하 회수 가능 자원(약 810만 tU), 경수로 1회 통과는 1GWe를 이용률 90%로 1년 돌리는 데 천연 우라늄 약 170톤(농축 4.5%, 꼬리 0.25%, 연소도 약 50GWd/t 가정)으로 계산했다. 재활용은 1.2배, 고속 증식로는 세계원자력협회가 제시하는 약 60배를 썼다. 고속로가 실제로 이만큼 쓰려면 사용후핵연료를 여러 번 재처리해야 한다(21장). 감손 우라늄 재고 약 160만 톤은 대략값이다.</p>
+</div>
+<style is:global>
+  #uy-sim .uy-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #uy-sim .uy-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #uy-sim .uy-presets button.on { border-color: var(--accent); background: var(--surface-2); font-weight: 700; }
+</style>
+<script>
+  const root = document.getElementById('uy-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const MODES: [string, number][] = [['경수로 1회 통과', 1], ['경수로 + 재활용(MOX)', 1.2], ['고속 증식로', 60]];
+    let mode = 0;
+    const box = $('uy-presets');
+    MODES.forEach(([n], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { mode = i; upd(); }); box.appendChild(b); });
+    const gwEl = $('uy-gw') as HTMLInputElement;
+    const RES = 8.1e6, DU = 1.6e6, PER_GW = 170;
+    const yrs = (y: number) => y >= 10000 ? `약 ${Math.round(y / 10000).toLocaleString('ko-KR')}만 년` : y >= 1000 ? `약 ${(Math.round(y / 100) * 100).toLocaleString('ko-KR')}년` : `약 ${Math.round(y).toLocaleString('ko-KR')}년`;
+    function upd() {
+      box.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === mode));
+      const gw = Number(gwEl.value), mult = MODES[mode][1];
+      $('uy-gw-out').textContent = `${gw.toLocaleString('ko-KR')}GW`;
+      const need = gw * PER_GW / mult;
+      $('uy-need').textContent = need >= 10000 ? `약 ${(need / 10000).toFixed(1)}만 톤` : `약 ${Math.round(need).toLocaleString('ko-KR')}톤`;
+      $('uy-years').textContent = yrs(RES / need);
+      $('uy-du').textContent = mode === 2 ? yrs(DU / need) : '쓸 수 없음(경수로는 U-235가 필요)';
+    }
+    gwEl.addEventListener('input', upd);
+    upd();
+  }
+</script>
