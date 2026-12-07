@@ -1,0 +1,99 @@
+---
+// ESS 5장: 사이클 열화 + 달력 열화로 남은 용량을 연도별로 계산. 교육용 선형 모형.
+---
+<div class="sim" id="dg-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>배터리는 몇 년 만에 80%가 되나</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="dg-svg" viewBox="0 0 620 240" role="img" aria-label="연도별 남은 용량">
+      <g id="dg-grid"></g><g id="dg-draw"></g>
+    </svg>
+    <div class="dg-legend">
+      <span><i style="background:var(--accent)"></i>고른 화학</span>
+      <span><i style="background:var(--ink-3)"></i>다른 화학(같은 조건)</span>
+      <span><i style="background:var(--qday)"></i>80% 선</span>
+    </div>
+    <div class="dg-presets" id="dg-presets"></div>
+    <div class="sim-controls">
+      <label>하루 충방전 횟수<output id="dg-c-out"></output>
+        <input id="dg-c" type="range" min="0.25" max="2" step="0.25" value="1" />
+      </label>
+      <label>충전 깊이(한 번에 쓰는 용량 몫)<output id="dg-d-out"></output>
+        <input id="dg-d" type="range" min="50" max="100" step="5" value="90" />
+      </label>
+      <label>셀 평균 온도<output id="dg-t-out"></output>
+        <input id="dg-t" type="range" min="15" max="45" step="1" value="25" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>80%가 되는 해</span><strong id="dg-y80"></strong></div>
+      <div><span>10년 뒤 · 20년 뒤 남은 용량</span><strong id="dg-cap"></strong></div>
+      <div><span>1년 열화(사이클 + 달력)</span><strong id="dg-rate"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(LFP, 하루 1회, 깊이 90%, 25도)이면 1년에 약 1.8%씩 줄어 11년 남짓에 80%가 된다. 20년 계약을 채우려면 중간에 배터리를 보강해야 한다(17장).</li>
+      <li>"NCM"으로 바꾸면 같은 조건에서 5~6년 만에 80%가 된다. 사이클 열화가 LFP의 2.7배로 잡혀 있어서다. ESS가 LFP를 고르는 이유가 숫자로 보인다(4장).</li>
+      <li>온도를 35도로 올리면 LFP도 6년대로 줄어든다. 달력 열화는 10도마다 2배, 사이클 열화는 1.5배로 잡았다. 냉각 설비가 수명을 지키는 장치인 이유다(7장).</li>
+      <li>하루 2회로 늘리면 수익은 늘지만 수명이 줄어든다. 배터리를 "더 돌릴지"는 추가 수익과 열화 비용을 견주는 결정이다(14장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 선형 모형. 달력 열화는 25도에서 LFP 연 1.0%, NCM 연 1.5%, 10도 오를 때마다 2배(25도 아래는 25도와 같게 둠). 사이클 열화는 등가 완전 사이클(하루 횟수 × 깊이 × 365) 1회당 LFP 0.0025%(8,000회에 20%), NCM 0.0067%(3,000회에 20%), 깊이 계수 0.6 + 0.4 × 깊이, 25도 위로 10도마다 1.5배. 실제 열화는 초기에 빠르고(제곱근 꼴) 충전 상태 · 충방전 속도 · 셀 품질에 따라 크게 다르다.</p>
+</div>
+<style is:global>
+  #dg-sim .dg-svg { width: 100%; height: auto; color: var(--ink-3); }
+  #dg-sim .dg-svg text { font-size: 12px; fill: var(--ink-3); font-family: var(--sans); }
+  #dg-sim .dg-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .82rem; color: var(--ink-2); }
+  #dg-sim .dg-legend i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
+  #dg-sim .dg-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #dg-sim .dg-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #dg-sim .dg-presets button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<script>
+  const root = document.getElementById('dg-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const CHEM: [string, number, number][] = [['LFP', 1.0, 0.0025], ['NCM', 1.5, 0.0067]];
+    let chem = 0;
+    const cEl = $('dg-c') as HTMLInputElement, dEl = $('dg-d') as HTMLInputElement, tEl = $('dg-t') as HTMLInputElement;
+    const btns: HTMLButtonElement[] = [];
+    CHEM.forEach(([n], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { chem = i; upd(); }); btns.push(b); $('dg-presets').appendChild(b); });
+    const X0 = 44, X1 = 604, Y0 = 14, Y1 = 210, YMIN = 40;
+    const sx = (y: number) => X0 + (y / 20) * (X1 - X0);
+    const sy = (v: number) => Y1 - ((Math.max(v, YMIN) - YMIN) / (100 - YMIN)) * (Y1 - Y0);
+    const g = $('dg-grid');
+    for (let v = YMIN; v <= 100; v += 20) { g.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'currentColor', 'stroke-opacity': 0.15 })); g.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, `${v}%`)); }
+    for (let y = 0; y <= 20; y += 5) g.appendChild(el('text', { x: sx(y), y: Y1 + 18, 'text-anchor': 'middle' }, `${y}년`));
+    const rate = (i: number, c: number, d: number, T: number) => {
+      const [, cal, cyc] = CHEM[i];
+      const fCal = 2 ** (Math.max(T - 25, 0) / 10), fCyc = 1.5 ** (Math.max(T - 25, 0) / 10);
+      const efc = c * d * 365;
+      return cal * fCal + efc * cyc * (0.6 + 0.4 * d) * fCyc;
+    };
+    function upd() {
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === chem)));
+      const c = +cEl.value, d = +dEl.value / 100, T = +tEl.value;
+      $('dg-c-out').textContent = `${c}회`;
+      $('dg-d-out').textContent = `${Math.round(d * 100)}%`;
+      $('dg-t-out').textContent = `${T}도`;
+      const r = rate(chem, c, d, T), r2 = rate(1 - chem, c, d, T);
+      const y80 = 20 / r;
+      $('dg-y80').textContent = y80 > 30 ? '30년 넘음' : `${y80.toFixed(1)}년`;
+      $('dg-y80').style.color = y80 < 10 ? 'var(--qday)' : '';
+      const cap = (y: number) => Math.max(0, 100 - r * y);
+      $('dg-cap').textContent = `${cap(10).toFixed(0)}% · ${cap(20).toFixed(0)}%`;
+      $('dg-rate').textContent = `연 ${r.toFixed(1)}%`;
+      const dr = $('dg-draw'); dr.innerHTML = '';
+      dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(80), y2: sy(80), stroke: 'var(--qday)', 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }));
+      const line = (rr: number, color: string, w: number, dash?: string) => { const a: Record<string, string | number> = { x1: sx(0), y1: sy(100), x2: sx(Math.min(20, (100 - YMIN) / rr)), y2: sy(100 - rr * Math.min(20, (100 - YMIN) / rr)), stroke: color, 'stroke-width': w }; if (dash) a['stroke-dasharray'] = dash; dr.appendChild(el('line', a)); };
+      line(r2, 'var(--ink-3)', 1.6, '4 3');
+      line(r, 'var(--accent)', 2.6);
+      if (y80 <= 20) dr.appendChild(el('circle', { cx: sx(y80), cy: sy(80), r: 4.5, fill: 'var(--accent)' }));
+    }
+    [cEl, dEl, tEl].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
