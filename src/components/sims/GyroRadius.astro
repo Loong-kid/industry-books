@@ -1,0 +1,97 @@
+---
+// 핵융합 7장: 자기장 속 나선 운동(라머 반지름 · 자이로 주파수).
+// r = m v⊥ / (|q| B), f = |q| B / (2π m γ). 전자는 상대론 보정을 넣었다.
+---
+<div class="sim" id="gr-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>자기장에 붙잡힌 입자는 얼마나 작은 원을 그리나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gr-presets" id="gr-presets"></div>
+    <div class="sim-controls">
+      <label>자기장<output id="gr-b-out"></output>
+        <input id="gr-b" type="range" min="0.5" max="20" step="0.1" value="5.3" />
+      </label>
+      <label>입자의 에너지<output id="gr-e-out"></output>
+        <input id="gr-e" type="range" min="0" max="3.6" step="0.01" value="1.176" />
+      </label>
+    </div>
+    <svg class="gr-svg" viewBox="0 0 620 130" role="img" aria-label="플라스마 반지름과 비교한 나선 반지름">
+      <g id="gr-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>나선 반지름(라머 반지름)</span><strong id="gr-r"></strong></div>
+      <div><span>1초에 도는 횟수(자이로 주파수)</span><strong id="gr-f"></strong></div>
+      <div><span>ITER 플라스마 반지름(2m)의</span><strong id="gr-ratio"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 ITER 자기장(5.3T)에서 15keV짜리 중수소다. 반지름 약 5mm의 원을 1초에 약 4,000만 번 돈다. 플라스마 반지름(2m)의 400분의 1이다. 자기장선에 꿰인 구슬처럼, 옆으로는 거의 못 가고 선을 따라서만 움직인다.</li>
+      <li>"전자"를 누르면 반지름이 0.1mm 아래로 작아지고 1초에 1,500억 번 가까이 돈다. 이 주파수(약 150GHz)의 전자파를 쏘면 전자가 공명해 에너지를 받는다. ITER의 전자파 가열 장치가 170GHz인 이유다(14장).</li>
+      <li>"알파 입자(3.5MeV)"를 누르면 반지름이 약 5cm로 커진다. 핵융합으로 막 태어난 헬륨은 빠르다. 이 입자들이 벽까지 가지 않고 플라스마 안에서 에너지를 내려놓아야 알파 가열이 된다(5장). 자기장이 약하면 반지름이 커져 빠져나간다.</li>
+      <li>자기장을 두 배로 올리면 반지름은 절반이 된다. 13장의 강한 자석이 장치를 작게 만드는 이유 중 하나다. 같은 개수의 "원"을 더 작은 플라스마에 담을 수 있다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 계산. 에너지가 모두 자기장에 수직인 방향의 운동이라고 둔 최대 반지름. 반지름 = 질량 × 속도 ÷ (전하 × 자기장), 주파수 = 전하 × 자기장 ÷ (2π × 질량). 전자는 상대론 효과(질량 증가)를 넣었다. 그림의 원 크기는 보기 쉽게 확대했다.</p>
+</div>
+<style is:global>
+  #gr-sim .gr-svg { width: 100%; height: auto; color: var(--ink-3); }
+  #gr-sim .gr-svg text { font-size: 12px; fill: var(--ink-3); font-family: var(--sans); }
+  #gr-sim .gr-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #gr-sim .gr-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #gr-sim .gr-presets button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<script>
+  const root = document.getElementById('gr-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const e0 = 1.602e-19, amu = 1.6605e-27, me = 9.109e-31, c = 2.998e8;
+    // [이름, 질량(kg), 전하수, 기본 에너지 keV]
+    const S: [string, number, number, number][] = [
+      ['중수소 이온', 2.014 * amu, 1, 15],
+      ['삼중수소 이온', 3.016 * amu, 1, 15],
+      ['전자', me, 1, 15],
+      ['알파 입자(3.5MeV)', 4.0026 * amu, 2, 3520],
+    ];
+    let cur = 0;
+    const bEl = $('gr-b') as HTMLInputElement, eEl = $('gr-e') as HTMLInputElement;
+    const btns: HTMLButtonElement[] = [];
+    S.forEach(([n, , , E], i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+      b.addEventListener('click', () => { cur = i; eEl.value = String(Math.log10(E)); upd(); });
+      btns.push(b); $('gr-presets').appendChild(b);
+    });
+    const len = (m: number) => m >= 1 ? `${m.toFixed(2)}m` : m >= 0.01 ? `${(m * 100).toFixed(1)}cm` : m >= 1e-3 ? `${(m * 1000).toFixed(1)}mm` : `${(m * 1e6).toFixed(0)}μm`;
+    const freq = (f: number) => f >= 1e9 ? `${Math.round(f / 1e8).toLocaleString('ko-KR')}억 번(${(f / 1e9).toFixed(0)}GHz)` : `${Math.round(f / 1e4).toLocaleString('ko-KR')}만 번(${(f / 1e6).toFixed(0)}MHz)`;
+    function upd() {
+      const [, m, z, ] = S[cur];
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === cur)));
+      const B = +bEl.value, EkeV = 10 ** +eEl.value;
+      $('gr-b-out').textContent = `${B.toFixed(1)}테슬라`;
+      $('gr-e-out').textContent = EkeV >= 1000 ? `${(EkeV / 1000).toFixed(2)}MeV` : `${EkeV >= 10 ? EkeV.toFixed(0) : EkeV.toFixed(1)}keV`;
+      const Ek = EkeV * 1e3 * e0;
+      const gamma = 1 + Ek / (m * c * c);
+      const v = c * Math.sqrt(1 - 1 / (gamma * gamma));
+      const r = (gamma * m * v) / (z * e0 * B);
+      const f = (z * e0 * B) / (2 * Math.PI * gamma * m);
+      $('gr-r').textContent = len(r);
+      $('gr-f').textContent = freq(f);
+      const ratio = 2 / r;
+      $('gr-ratio').textContent = ratio >= 1 ? `${Math.round(ratio).toLocaleString('ko-KR')}분의 1` : `${(1 / ratio).toFixed(1)}배`;
+      const g = $('gr-draw'); g.innerHTML = '';
+      const mk = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+      // 플라스마 반지름 2m 막대(왼쪽부터 560px) 위에 같은 비율의 원
+      const X0 = 30, W = 560, Y = 70;
+      mk('line', { x1: X0, x2: X0 + W, y1: Y, y2: Y, stroke: 'currentColor', 'stroke-width': 2 });
+      mk('text', { x: X0, y: Y + 22 }, '플라스마 중심');
+      mk('text', { x: X0 + W, y: Y + 22, 'text-anchor': 'end' }, '가장자리(2m)');
+      const pr = Math.max((r / 2) * W, 0.8);
+      const shown = Math.min(pr, 55);
+      mk('circle', { cx: X0 + W * 0.5, cy: Y, r: shown, fill: 'var(--accent)', 'fill-opacity': 0.18, stroke: 'var(--accent)', 'stroke-width': 1.5 });
+      mk('text', { x: X0 + W * 0.5, y: Y - Math.max(shown, 4) - 8, 'text-anchor': 'middle' }, pr > 55 ? '실제 크기는 그림보다 큼' : pr < 1.5 ? '실제 비율(점 크기도 안 됨)' : '실제 비율');
+    }
+    [bEl, eEl].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>

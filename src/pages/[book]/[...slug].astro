@@ -27,6 +27,7 @@ import ReactorPeriod from '../../components/sims/ReactorPeriod.astro';
 import DecayHeat from '../../components/sims/DecayHeat.astro';
 import HeatBudget from '../../components/sims/HeatBudget.astro';
 import PwrLoop from '../../components/PwrLoop.astro';
+import TokamakCut from '../../components/TokamakCut.astro';
 import IsotopeDecay from '../../components/sims/IsotopeDecay.astro';
 import UraniumYears from '../../components/sims/UraniumYears.astro';
 import SmrLearning from '../../components/sims/SmrLearning.astro';
@@ -36,6 +37,7 @@ import FuelCost from '../../components/sims/FuelCost.astro';
 import EnrichWork from '../../components/sims/EnrichWork.astro';
 import PlantLcoe from '../../components/sims/PlantLcoe.astro';
 import BuildPace from '../../components/sims/BuildPace.astro';
+import GyroRadius from '../../components/sims/GyroRadius.astro';
 import ReactionRate from '../../components/sims/ReactionRate.astro';
 import GamowPeak from '../../components/sims/GamowPeak.astro';
 import PlasmaScale from '../../components/sims/PlasmaScale.astro';
@@ -93,7 +95,7 @@ const next = chapters[idx + 1];
 const href = (c: (typeof chapters)[number]) => `${base}${bookId}/${chapterSlug(c.id)}/`;
 const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
 const isAppendix = d.order >= 100;
-const components = { Box, Claim, Term, Quiz, Timeline, QecOverhead, BlochSphere, TwoQubit, Grover, NoiseBudget, QvEstimator, ThermalPop, RuntimeScale, LossBudget, GapChart, FridgeFleet, ControlBudget, SpeedupBreakEven, QDayClock, QkdDistance, ForecastDecomposer, AmplitudeArrows, RunwayCalc, RoadmapSlip, LayerTimeline, FreqCrack, RotorMachine, XorPad, EcbPattern, KeySearchCost, DhExchange, PaintMix, ModPow, RsaToy, FactorCost, EcAdd, HashLab, HandshakeTime, CertRenewal, RatchetDemo, TimingLeak, GroverKey, LatticeCvp, Bb84, Circuit, CapacityNeed, FissionSplit, ReactorPeriod, DecayHeat, HeatBudget, PwrLoop, IsotopeDecay, UraniumYears, SmrLearning, FusionQ, FleetRisk, FuelCost, EnrichWork, PlantLcoe, BuildPace, ReactionRate, GamowPeak, PlasmaScale, TripleProduct, ConfinementScaling };
+const components = { Box, Claim, Term, Quiz, Timeline, QecOverhead, BlochSphere, TwoQubit, Grover, NoiseBudget, QvEstimator, ThermalPop, RuntimeScale, LossBudget, GapChart, FridgeFleet, ControlBudget, SpeedupBreakEven, QDayClock, QkdDistance, ForecastDecomposer, AmplitudeArrows, RunwayCalc, RoadmapSlip, LayerTimeline, FreqCrack, RotorMachine, XorPad, EcbPattern, KeySearchCost, DhExchange, PaintMix, ModPow, RsaToy, FactorCost, EcAdd, HashLab, HandshakeTime, CertRenewal, RatchetDemo, TimingLeak, GroverKey, LatticeCvp, Bb84, Circuit, CapacityNeed, FissionSplit, ReactorPeriod, DecayHeat, HeatBudget, PwrLoop, IsotopeDecay, UraniumYears, SmrLearning, FusionQ, FleetRisk, FuelCost, EnrichWork, PlantLcoe, BuildPace, ReactionRate, GamowPeak, PlasmaScale, TripleProduct, ConfinementScaling, GyroRadius, TokamakCut };
 ---
 <Base
   title={`${d.title} — ${book.title}`}

@@ -1,0 +1,65 @@
+---
+// 핵융합 8장: 토카막 단면(한쪽 절반, R-Z 평면) 개념도. 비율은 ITER를 대략 따랐으나 정확한 도면이 아니다.
+---
+<figure class="tkc">
+  <svg viewBox="-80 0 800 470" role="img" aria-label="토카막 단면 개념도: 중앙 솔레노이드, 토로이달 자기장 코일, 폴로이달 코일, 진공용기, 블랭킷, 플라스마, 디버터, 저온용기">
+    <defs>
+      <clipPath id="tkc-clip"><rect x="0" y="0" width="640" height="470" /></clipPath>
+    </defs>
+    <!-- 저온용기 -->
+    <rect x="70" y="18" width="520" height="424" rx="14" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="6 4" />
+    <!-- 중심축 -->
+    <line x1="80" y1="10" x2="80" y2="455" stroke="var(--ink-3)" stroke-width="1" stroke-dasharray="2 4" />
+    <!-- 중앙 솔레노이드 -->
+    <rect x="96" y="92" width="34" height="276" rx="3" fill="var(--note)" fill-opacity=".22" stroke="var(--note)" stroke-width="1.5" />
+    <!-- TF 코일(D자) -->
+    <path d="M150 60 L150 400 Q150 420 175 420 L330 420 Q520 420 520 230 Q520 40 330 40 L175 40 Q150 40 150 60 Z" fill="none" stroke="var(--accent)" stroke-width="13" stroke-opacity=".55" />
+    <!-- PF 코일 -->
+    <g fill="var(--note)" fill-opacity=".35" stroke="var(--note)" stroke-width="1.2">
+      <rect x="250" y="20" width="34" height="14" /><rect x="400" y="26" width="34" height="14" />
+      <rect x="538" y="140" width="16" height="34" /><rect x="538" y="286" width="16" height="34" />
+      <rect x="400" y="426" width="34" height="14" /><rect x="250" y="430" width="34" height="14" />
+    </g>
+    <!-- 진공용기(이중 벽) -->
+    <path d="M178 82 L178 372 Q178 392 205 392 L320 392 Q488 392 488 230 Q488 68 320 68 L205 68 Q178 68 178 82 Z" fill="none" stroke="var(--ink-2)" stroke-width="7" stroke-opacity=".35" />
+    <!-- 블랭킷 -->
+    <path d="M196 98 L196 356 Q196 370 214 370 L318 370 Q468 370 468 230 Q468 90 318 90 L214 90 Q196 90 196 98 Z" fill="var(--money)" fill-opacity=".14" stroke="var(--money)" stroke-width="10" stroke-opacity=".45" />
+    <!-- 플라스마 자기 면 -->
+    <g fill="none" stroke="var(--qday)">
+      <path d="M215 230 C215 150 260 112 315 112 C390 112 445 160 445 230 C445 285 400 318 330 330 L300 338 L292 330 C245 318 215 290 215 230 Z" fill="var(--qday)" fill-opacity=".1" stroke-width="2" />
+      <path d="M240 228 C240 165 275 136 318 136 C380 136 420 175 420 228 C420 278 382 304 322 306 C270 304 240 280 240 228 Z" stroke-width="1" stroke-opacity=".7" />
+      <path d="M268 226 C268 182 290 160 320 160 C365 160 393 188 393 226 C393 262 368 282 323 284 C292 282 268 262 268 226 Z" stroke-width="1" stroke-opacity=".6" />
+      <path d="M296 224 C296 200 307 186 324 186 C350 186 366 202 366 224 C366 244 350 258 325 258 C308 258 296 244 296 224 Z" stroke-width="1" stroke-opacity=".5" />
+      <!-- X점에서 디버터로 가는 다리 -->
+      <path d="M300 338 L268 366" stroke-width="1.6" /><path d="M300 338 L338 366" stroke-width="1.6" />
+    </g>
+    <!-- 디버터 -->
+    <path d="M250 372 L272 360 L300 378 L328 360 L352 372" fill="none" stroke="var(--check)" stroke-width="7" stroke-linejoin="round" />
+    <!-- 라벨 -->
+    <g font-size="12.5" fill="var(--ink)" font-family="var(--sans)">
+      <g stroke="var(--ink-3)" stroke-width="1">
+        <line x1="113" y1="230" x2="40" y2="230" /><line x1="150" y1="120" x2="40" y2="120" />
+        <line x1="267" y1="27" x2="267" y2="8" /><line x1="182" y1="300" x2="40" y2="330" />
+        <line x1="462" y1="300" x2="600" y2="330" /><line x1="430" y1="230" x2="600" y2="230" />
+        <line x1="300" y1="375" x2="300" y2="458" /><line x1="300" y1="338" x2="214" y2="440" />
+        <line x1="560" y1="40" x2="600" y2="60" />
+      </g>
+      <text x="36" y="226" text-anchor="end">중앙</text><text x="36" y="241" text-anchor="end">솔레노이드</text>
+      <text x="36" y="116" text-anchor="end">토로이달</text><text x="36" y="131" text-anchor="end">자기장 코일</text>
+      <text x="275" y="10">폴로이달 코일</text>
+      <text x="36" y="334" text-anchor="end">진공용기</text>
+      <text x="604" y="334">블랭킷</text><text x="604" y="349">(벽 · 차폐)</text>
+      <text x="604" y="226">플라스마</text><text x="604" y="241">(자기 면)</text>
+      <text x="306" y="462">디버터</text>
+      <text x="210" y="454" text-anchor="end">X점</text>
+      <text x="604" y="64">저온용기</text>
+      <text x="88" y="18" fill="var(--ink-3)" font-size="11">중심축</text>
+    </g>
+  </svg>
+  <figcaption>토카막 단면의 한쪽 절반(왼쪽 점선이 도넛의 중심축). 바깥부터 저온용기 → 토로이달 자기장 코일(D자) → 진공용기 → 블랭킷 → 플라스마 순으로 겹친다. 플라스마 아래 X점에서 자기장선이 갈라져 디버터로 이어진다. 비율은 ITER를 대략 따른 개념도다.</figcaption>
+</figure>
+<style>
+  .tkc { margin: 2rem 0; }
+  .tkc svg { width: 100%; height: auto; display: block; }
+  .tkc figcaption { font-size: .82rem; color: var(--ink-3); margin-top: .5rem; }
+</style>
