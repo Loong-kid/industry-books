@@ -156,6 +156,71 @@ export const books: Book[] = [
       },
     ],
   },
+  {
+    id: 'nuclear',
+    title: '원자력',
+    subtitle: '원자핵 하나에서 원전 한 기 계산서까지',
+    lede:
+      '원자력은 왜 지는 산업에서 다시 가장 뜨거운 전력원이 되었나. 핵분열의 물리에서 출발해 가압경수로 한 바퀴, 노형과 SMR, 세 번의 사고와 규제, 우라늄에서 사용후핵연료까지의 연료 사슬, 건설비와 데이터센터 전력 계약, 수출 경쟁과 국가 전략까지 한 줄로 이어 읽는다.',
+    status: '골격 완성 · 1장부터 집필 예정',
+    started: '2026-12-07',
+    parts: [
+      { id: 'p1', label: 'I', title: '원리', blurb: '원자핵 하나에서 전기 1kWh까지' },
+      { id: 'p2', label: 'II', title: '노형', blurb: '물로 식히는 경수로부터 SMR과 핵융합까지' },
+      { id: 'p3', label: 'III', title: '사고와 안전', blurb: '세 번의 사고가 바꾼 설계와 규제' },
+      { id: 'p4', label: 'IV', title: '연료와 폐기물', blurb: '광산에서 지하 수백 미터까지' },
+      { id: 'p5', label: 'V', title: '돈 · 산업 · 국가', blurb: '누가 짓고, 누가 사고, 무엇을 보면 되나' },
+      { id: 'ap', label: '부록', title: '연구 장부', blurb: '물리와 단위, 연표, 용어, 확인할 것들' },
+    ],
+    stackTitle: '산업 지도',
+    stack: [
+      { layer: '수요처', who: '전력회사, 빅테크 데이터센터 장기 전력 계약', to: 'data-centers' },
+      { layer: '운영 · 정비', who: '한수원, 컨스텔레이션, 수명 연장 · 재가동', to: 'life-extension' },
+      { layer: '설계 · 건설', who: '웨스팅하우스, 한수원 · 한전기술, 로사톰, 중국핵공업', to: 'construction-cost' },
+      { layer: '기기 · 부품', who: '압력용기 · 증기발생기 · 터빈, 두산에너빌리티, BWXT', to: 'supply-chain' },
+      { layer: '연료', who: '채굴(카자톰프롬 · 카메코) → 변환 · 농축(유렌코 · 센트러스) → 성형', to: 'uranium-mining' },
+      { layer: '후행', who: '사용후핵연료 저장 · 처분, 재처리, 해체', to: 'spent-fuel' },
+    ],
+    thread: {
+      title: '원전 한 기 계산서',
+      text:
+        '"1.4GW급 원전 한 기를 지으면 몇 년, 얼마가 들고, 전기 1kWh는 얼마에 나오나?" 이 질문 하나를 장마다 들고 다닌다. 핵분열에서 연료량을, 가압경수로에서 열효율을, 규제에서 인허가 기간을, 연료 사슬에서 연료비와 후행 비용을 한 줄씩 채운다. 22장에서 kWh당 원가로 합산하고, 11장에서 SMR판을, 24장에서 데이터센터 계약과 비교한다.',
+    },
+    keyNumbers: [
+      {
+        value: '2,702',
+        unit: 'TWh',
+        label: '2025년 세계 원전 발전량. 2024년(2,667TWh)에 이어 2년 연속 최고 기록이고, 세계 전기의 약 9%다(1장).',
+        source: 'World Nuclear Association, World Nuclear Outlook Report 2026',
+        asOf: '2025',
+        level: 'press',
+      },
+      {
+        value: '400',
+        unit: 'GW',
+        label: '미국이 2050년까지 목표로 내건 원전 설비. 지금(약 100GW)의 네 배이고, 2030년까지 대형 원전 10기 착공도 목표로 했다(16 · 26장).',
+        source: 'Executive Orders 14300 · 14302',
+        asOf: '2025-05-23',
+        level: 'official',
+      },
+      {
+        value: '4,070억',
+        unit: '코루나',
+        label: '체코 두코바니 APR1000 2기 계약 규모(약 186억 달러). 바라카 이후 16년 만의 한국 원전 수출이다(26장).',
+        source: 'World Nuclear News',
+        asOf: '2025-06',
+        level: 'press',
+      },
+      {
+        value: '20',
+        unit: '년',
+        label: '마이크로소프트가 폐쇄된 스리마일 섬 1호기를 되살려 전기를 사기로 한 계약 기간. 재가동 목표는 2027년이다(23 · 24장).',
+        source: 'Constellation · DOE LPO',
+        asOf: '2026-06',
+        level: 'press',
+      },
+    ],
+  },
 ];
 
 export const levelText: Record<KeyNumber['level'], string> = {

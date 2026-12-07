@@ -6,11 +6,13 @@
 //  note    — 보충 설명, 흔한 오해 바로잡기
 //  summary — 핵심 정리
 //  lock    — 책 전체를 관통하는 사례 "자물쇠 해부도" 에 이 장이 보태는 칸 (암호 책)
-interface Props { kind: 'qday' | 'lock' | 'money' | 'check' | 'note' | 'summary'; title?: string }
+//  plant   — 책 전체를 관통하는 사례 "원전 한 기 계산서" 에 이 장이 보태는 칸 (원자력 책)
+interface Props { kind: 'qday' | 'lock' | 'plant' | 'money' | 'check' | 'note' | 'summary'; title?: string }
 const { kind, title } = Astro.props;
 const defaults = {
   qday: 'Q-Day 계산서',
   lock: '자물쇠 해부도',
+  plant: '원전 한 기 계산서',
   money: '돈의 흐름',
   check: '확인 필요',
   note: '짚고 가기',
@@ -19,12 +21,13 @@ const defaults = {
 const icons = {
   qday: 'M12 2a5 5 0 0 0-5 5v3H5v12h14V10h-2V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z',
   lock: 'M14.5 2a7.5 7.5 0 0 0-7.1 9.9L2 17.3V22h4.7v-2.6h2.6v-2.6h2.6l1.2-1.2A7.5 7.5 0 1 0 14.5 2zm2 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z',
+  plant: 'M5 22c1.6-4 1.6-8.5 0-12.5h9c-1.6 4-1.6 8.5 0 12.5zM15.5 22V13H20v9zM7 7.5a2.5 2.5 0 0 1 4.6-1.4A2 2 0 0 1 15 7.5z',
   money: 'M3 17l6-6 4 4 8-8M15 7h6v6',
   check: 'M12 8v5m0 3.5v.5M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
   note: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 6v.5M12 11v6',
   summary: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
 };
-const filled = kind === 'qday' || kind === 'lock';
+const filled = kind === 'qday' || kind === 'lock' || kind === 'plant';
 ---
 <aside class={`box ${kind}`} data-box={kind}>
   <p class="box-title">
