@@ -1,0 +1,117 @@
+---
+// 전력망 3장: 덕 커브. 가상의 70GW급 계통(봄철 평일)에서 태양광이 늘 때 순부하(수요 − 태양광)의 모양.
+---
+<div class="sim" id="dk-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>태양광이 늘면 하루의 모양이 어떻게 바뀌나: 덕 커브</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="dk-svg" viewBox="0 0 620 280" role="img" aria-label="시간대별 수요, 순부하, 끄기 어려운 발전">
+      <g id="dk-grid"></g><g id="dk-draw"></g>
+    </svg>
+    <div class="dk-legend">
+      <span><i style="background:var(--ink-3)"></i>전력 수요</span>
+      <span><i style="background:var(--accent)"></i>순부하(수요 − 태양광) = 다른 발전소가 채울 몫</span>
+      <span><i style="background:var(--qday)"></i>끄기 어려운 발전</span>
+      <span><i style="background:var(--check)"></i>버려야 하는 태양광</span>
+    </div>
+    <div class="dk-presets" id="dk-presets"></div>
+    <div class="sim-controls">
+      <label>태양광 설비<output id="dk-s-out"></output>
+        <input id="dk-s" type="range" min="0" max="70" step="1" value="30" />
+      </label>
+      <label>끄기 어려운 발전(원전 · 열병합 · 최소 운전)<output id="dk-m-out"></output>
+        <input id="dk-m" type="range" min="5" max="40" step="1" value="30" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>한낮 순부하 최저</span><strong id="dk-min"></strong></div>
+      <div><span>저녁 3시간 동안 늘려야 할 출력</span><strong id="dk-ramp"></strong></div>
+      <div><span>하루 버려지는 태양광</span><strong id="dk-cur"></strong></div>
+      <div><span>태양광이 하루 수요에서 차지한 몫</span><strong id="dk-share"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>태양광을 0으로 놓으면 수요와 순부하가 같다. 새벽에 낮고 낮 · 저녁에 높은 완만한 모양이다. 20세기 전력망은 이 모양에 맞춰 발전소를 배치했다.</li>
+      <li>기본값 30GW에서 한낮 순부하가 푹 꺼진다. 오리의 배처럼 낮이 꺼지고, 해가 지는 저녁에 목처럼 가파르게 솟는다. 이 모양 때문에 덕 커브라 부른다.</li>
+      <li>태양광을 60GW 이상으로 올리면 한낮 순부하가 "끄기 어려운 발전" 선 아래로 내려간다. 원전 같은 발전소를 더 줄일 수 없으니 태양광을 버려야 한다(출력 제어). 한국의 봄 · 가을 주말과 미국 캘리포니아에서 실제로 일어나는 일이다(14장).</li>
+      <li>저녁 3시간에 늘려야 하는 출력도 커진다. 빠르게 출력을 올릴 수 있는 가스 발전(16장)이나, 낮의 태양광을 저장했다가 저녁에 쓰는 배터리(15장)가 필요한 이유다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 가상 계통. 수요는 봄철 평일 모양(최저 약 55GW, 최고 약 72GW)으로 고정했고, 태양광은 맑은 날 시간대별 이용률(정오 약 65%)을 썼다. 실제 계통은 날씨 · 요일 · 지붕 태양광(계량기 뒤)에 따라 다르다. 버려지는 태양광 = 순부하가 끄기 어려운 발전보다 낮은 만큼.</p>
+</div>
+<style is:global>
+  #dk-sim .dk-svg { width: 100%; height: auto; color: var(--ink-3); }
+  #dk-sim .dk-svg text { font-size: 12px; fill: var(--ink-3); font-family: var(--sans); }
+  #dk-sim .dk-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .82rem; color: var(--ink-2); }
+  #dk-sim .dk-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
+  #dk-sim .dk-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #dk-sim .dk-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #dk-sim .dk-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('dk-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const LOAD = [58, 56, 55, 55, 56, 58, 62, 66, 69, 70, 70, 69, 68, 69, 70, 70, 70, 71, 72, 72, 70, 67, 63, 60, 58];
+    const SUN = [0, 0, 0, 0, 0, 0, 0.02, 0.1, 0.25, 0.42, 0.55, 0.63, 0.65, 0.62, 0.53, 0.4, 0.24, 0.09, 0.01, 0, 0, 0, 0, 0, 0];
+    const at = (arr: number[], h: number) => { const i = Math.floor(h), f = h - i; return arr[i] + (arr[Math.min(i + 1, 24)] - arr[i]) * f; };
+    const sEl = $('dk-s') as HTMLInputElement, mEl = $('dk-m') as HTMLInputElement;
+    [0, 15, 30, 50, 70].forEach((v) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = `태양광 ${v}GW`;
+      b.addEventListener('click', () => { sEl.value = String(v); upd(); });
+      $('dk-presets').appendChild(b);
+    });
+    const X0 = 44, X1 = 604, Y0 = 14, Y1 = 250, V0 = -20, V1 = 80;
+    const sx = (h: number) => X0 + (h / 24) * (X1 - X0);
+    const sy = (v: number) => Y1 - ((v - V0) / (V1 - V0)) * (Y1 - Y0);
+    const g = $('dk-grid');
+    for (let v = -20; v <= 80; v += 20) {
+      g.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'currentColor', 'stroke-opacity': v === 0 ? 0.5 : 0.15 }));
+      g.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, `${v}`));
+    }
+    for (let h = 0; h <= 24; h += 6) g.appendChild(el('text', { x: sx(h), y: Y1 + 18, 'text-anchor': 'middle' }, `${h}시`));
+    g.appendChild(el('text', { x: X0, y: Y0 + 2, 'text-anchor': 'start' }, 'GW'));
+    function upd() {
+      const S = +sEl.value, M = +mEl.value;
+      $('dk-s-out').textContent = `${S}GW`;
+      $('dk-m-out').textContent = `${M}GW`;
+      const N = 96;
+      let dL = '', dN = '', curArea = '', minNet = Infinity, cur = 0, used = 0, tot = 0;
+      const net: number[] = [];
+      for (let i = 0; i <= N; i++) {
+        const h = (24 * i) / N;
+        const L = at(LOAD, h), P = S * at(SUN, h), n = L - P;
+        net.push(n);
+        dL += `${i ? 'L' : 'M'}${sx(h).toFixed(1)},${sy(L).toFixed(1)}`;
+        dN += `${i ? 'L' : 'M'}${sx(h).toFixed(1)},${sy(n).toFixed(1)}`;
+        minNet = Math.min(minNet, n);
+        if (i < N) {
+          const c = Math.max(0, M - n);
+          cur += c * 0.25; used += (P - c) * 0.25; tot += L * 0.25;
+        }
+      }
+      // 버려지는 영역(순부하 < 끄기 어려운 발전)
+      for (let i = 0; i <= N; i++) {
+        const h = (24 * i) / N; const n = net[i];
+        if (n < M) curArea += `M${sx(h).toFixed(1)},${sy(M).toFixed(1)}L${sx(h).toFixed(1)},${sy(n).toFixed(1)}`;
+      }
+      let ramp = 0;
+      for (let i = 0; i + 12 <= N; i++) ramp = Math.max(ramp, net[i + 12] - net[i]);
+      const d = $('dk-draw'); d.innerHTML = '';
+      d.appendChild(el('path', { d: curArea, stroke: 'var(--check)', 'stroke-width': 6, 'stroke-opacity': 0.35 }));
+      d.appendChild(el('line', { x1: X0, x2: X1, y1: sy(M), y2: sy(M), stroke: 'var(--qday)', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }));
+      d.appendChild(el('path', { d: dL, fill: 'none', stroke: 'var(--ink-3)', 'stroke-width': 2 }));
+      d.appendChild(el('path', { d: dN, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.6 }));
+      $('dk-min').textContent = `${minNet.toFixed(0)}GW`;
+      $('dk-ramp').textContent = `${ramp.toFixed(0)}GW`;
+      $('dk-cur').textContent = `${cur.toFixed(0)}GWh`;
+      $('dk-cur').style.color = cur > 0.5 ? 'var(--qday)' : '';
+      $('dk-share').textContent = `${((used / tot) * 100).toFixed(0)}%`;
+    }
+    [sEl, mEl].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>

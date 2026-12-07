@@ -1,0 +1,75 @@
+---
+// 전력망 2장: 교류의 위상차 · 역률 · 무효전력. 같은 유효전력을 보낼 때 필요한 전류와 손실.
+---
+<div class="sim" id="ac-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>전압과 전류가 어긋나면 무엇이 낭비되나</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="ac-svg" viewBox="0 0 620 220" role="img" aria-label="전압, 전류, 순간 전력의 파형">
+      <g id="ac-draw"></g>
+    </svg>
+    <div class="ac-legend">
+      <span><i style="background:var(--accent)"></i>전압</span>
+      <span><i style="background:var(--qday)"></i>전류</span>
+      <span><i style="background:var(--money)"></i>순간 전력(전압 × 전류)</span>
+    </div>
+    <div class="sim-controls">
+      <label>전류가 전압보다 늦는 정도(위상차)<output id="ac-phi-out"></output>
+        <input id="ac-phi" type="range" min="0" max="85" step="1" value="30" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>역률(유효전력 ÷ 겉보기 전력)</span><strong id="ac-pf"></strong></div>
+      <div><span>1MW를 보내는 데 필요한 겉보기 전력</span><strong id="ac-s"></strong></div>
+      <div><span>무효전력</span><strong id="ac-q"></strong></div>
+      <div><span>역률 1일 때보다 전류는 / 손실은</span><strong id="ac-loss"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>위상차를 0으로 놓으면 전압과 전류가 함께 오르내리고, 순간 전력(초록)이 늘 0 이상이다. 보낸 에너지가 모두 일을 한다(역률 1).</li>
+      <li>기본값 30도에서는 순간 전력이 잠깐씩 0 아래로 내려간다. 에너지가 부하로 갔다가 일부가 발전소 쪽으로 되돌아오는 구간이다. 이렇게 오가기만 하고 일을 하지 않는 몫이 무효전력이다.</li>
+      <li>위상차를 60도로 올리면 역률이 0.5가 된다. 같은 1MW를 보내는데 전류가 두 배, 선로 손실은 네 배다. 전동기가 많은 공장에 역률 요금을 물리고 콘덴서를 달게 하는 이유다.</li>
+      <li>무효전력은 낭비이기만 한 것은 아니다. 전압을 유지하는 데 꼭 필요하다. 무효전력이 모자라거나 남으면 전압이 무너지거나 치솟는다. 2025년 이베리아 대정전의 핵심이 이것이었다(12장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 계산. 단상 정현파, 전류가 전압보다 늦는(유도성) 경우. 유효전력 P = V × I × cos φ, 무효전력 Q = V × I × sin φ, 겉보기 전력 S = V × I. 같은 전압 · 같은 유효전력에서 전류는 1/cos φ배, 선로 손실(전류²)은 1/cos²φ배.</p>
+</div>
+<style is:global>
+  #ac-sim .ac-svg { width: 100%; height: auto; color: var(--ink-3); }
+  #ac-sim .ac-svg text { font-size: 12px; fill: var(--ink-3); font-family: var(--sans); }
+  #ac-sim .ac-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .82rem; color: var(--ink-2); }
+  #ac-sim .ac-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
+</style>
+<script>
+  const root = document.getElementById('ac-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const pEl = $('ac-phi') as HTMLInputElement;
+    function upd() {
+      const deg = +pEl.value, phi = (deg * Math.PI) / 180, pf = Math.cos(phi);
+      $('ac-phi-out').textContent = `${deg}도`;
+      $('ac-pf').textContent = pf.toFixed(2);
+      $('ac-s').textContent = `${(1 / pf).toFixed(2)}MVA`;
+      $('ac-q').textContent = `${Math.tan(phi).toFixed(2)}Mvar`;
+      $('ac-loss').textContent = `${(1 / pf).toFixed(2)}배 / ${(1 / (pf * pf)).toFixed(2)}배`;
+      const g = $('ac-draw'); g.innerHTML = '';
+      const X0 = 30, X1 = 600, Y = 110, A = 80;
+      g.appendChild(el('line', { x1: X0, x2: X1, y1: Y, y2: Y, stroke: 'currentColor', 'stroke-opacity': 0.4 }));
+      const N = 240, cyc = 2;
+      const path = (f: (t: number) => number, color: string, w: number) => {
+        let d = '';
+        for (let i = 0; i <= N; i++) { const t = (i / N) * cyc * 2 * Math.PI; d += `${i ? 'L' : 'M'}${(X0 + ((X1 - X0) * i) / N).toFixed(1)},${(Y - f(t) * A).toFixed(1)}`; }
+        g.appendChild(el('path', { d, fill: 'none', stroke: color, 'stroke-width': w }));
+      };
+      path((t) => Math.sin(t) * Math.sin(t - phi), 'var(--money)', 2.4);
+      path((t) => Math.sin(t), 'var(--accent)', 2);
+      path((t) => 0.85 * Math.sin(t - phi), 'var(--qday)', 2);
+      g.appendChild(el('text', { x: X1, y: Y + 100 - 4, 'text-anchor': 'end' }, '시간 → (60Hz면 한 주기가 약 16.7밀리초)'));
+    }
+    pEl.addEventListener('input', upd);
+    upd();
+  }
+</script>

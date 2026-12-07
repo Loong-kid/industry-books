@@ -1,0 +1,57 @@
+---
+// 전력망 1장: 발전소에서 콘센트까지 전압의 사다리. 한국 기준 전압(미국 값은 괄호).
+---
+<figure class="gch">
+  <svg viewBox="0 0 760 250" role="img" aria-label="발전소에서 콘센트까지: 승압 변압기, 송전선, 변전소, 배전선, 주상변압기, 가정">
+    <defs>
+      <marker id="gch-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink-3)" /></marker>
+    </defs>
+    <g font-family="var(--sans)" font-size="12" fill="var(--ink)">
+      <!-- 전압 막대 -->
+      <g>
+        <rect x="18" y="150" width="70" height="40" rx="4" fill="var(--note)" fill-opacity=".25" />
+        <rect x="128" y="70" width="70" height="120" rx="4" fill="var(--note)" fill-opacity=".25" />
+        <rect x="238" y="30" width="110" height="160" rx="4" fill="var(--qday)" fill-opacity=".25" />
+        <rect x="388" y="100" width="70" height="90" rx="4" fill="var(--note)" fill-opacity=".25" />
+        <rect x="498" y="150" width="70" height="40" rx="4" fill="var(--money)" fill-opacity=".25" />
+        <rect x="608" y="180" width="70" height="10" rx="3" fill="var(--money)" fill-opacity=".45" />
+      </g>
+      <g text-anchor="middle" font-weight="700">
+        <text x="53" y="210">발전기</text>
+        <text x="163" y="210">승압 변압기</text>
+        <text x="293" y="210">송전선</text>
+        <text x="423" y="210">변전소</text>
+        <text x="533" y="210">배전선</text>
+        <text x="643" y="210">주상변압기 → 집</text>
+      </g>
+      <g text-anchor="middle" fill="var(--ink-2)" font-size="11.5">
+        <text x="53" y="142">약 20kV</text>
+        <text x="163" y="62">20kV → 345kV</text>
+        <text x="293" y="22">154 · 345 · 765kV</text>
+        <text x="423" y="92">345kV → 22.9kV</text>
+        <text x="533" y="142">22.9kV</text>
+        <text x="643" y="172">220V</text>
+      </g>
+      <g text-anchor="middle" fill="var(--ink-3)" font-size="11">
+        <text x="53" y="228">2 · 13 · 16장</text>
+        <text x="163" y="228">8장</text>
+        <text x="293" y="228">5 · 7 · 9 · 10장</text>
+        <text x="423" y="228">8 · 12장</text>
+        <text x="533" y="228">11장</text>
+        <text x="643" y="228">11 · 17 · 18장</text>
+      </g>
+      <g stroke="var(--ink-3)" stroke-width="1.4" fill="none" marker-end="url(#gch-arr)">
+        <line x1="92" y1="120" x2="122" y2="120" /><line x1="202" y1="120" x2="232" y2="120" />
+        <line x1="352" y1="120" x2="382" y2="120" /><line x1="462" y1="120" x2="492" y2="120" />
+        <line x1="572" y1="120" x2="602" y2="120" />
+      </g>
+      <text x="740" y="46" text-anchor="end" fill="var(--ink-3)" font-size="11">막대 높이 = 전압(로그 눈금 느낌으로 과장)</text>
+    </g>
+  </svg>
+  <figcaption>발전소에서 콘센트까지 전압의 사다리(한국 기준). 멀리 보낼 때는 전압을 올려 전류를 줄이고(손실이 전류의 제곱에 비례, 5장), 쓰는 곳 가까이에서 다시 내린다. 미국은 송전 138~765kV, 배전 4~34.5kV, 가정 120 · 240V다.</figcaption>
+</figure>
+<style>
+  .gch { margin: 2rem 0; }
+  .gch svg { width: 100%; height: auto; display: block; }
+  .gch figcaption { font-size: .82rem; color: var(--ink-3); margin-top: .5rem; }
+</style>
