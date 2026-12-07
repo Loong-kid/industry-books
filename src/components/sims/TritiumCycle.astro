@@ -1,0 +1,91 @@
+---
+// 핵융합 17장: 삼중수소 연료 순환 — 연소량, 순환 재고, 시동 재고, 증식 여유, 배가 시간.
+// 단순 모형: 처리 계통 재고 = (연소량 ÷ (연소율 × 주입 효율)) × 처리 시간, 예비 재고 = 연소량 × 예비 일수.
+---
+<div class="sim" id="tc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>삼중수소: 시동에 얼마가 필요하고, 언제 두 배로 불어나나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="tc-presets" id="tc-presets"></div>
+    <div class="sim-controls">
+      <label>핵융합 출력<output id="tc-p-out"></output>
+        <input id="tc-p" type="range" min="100" max="3000" step="50" value="1500" />
+      </label>
+      <label>넣은 연료 중 타는 비율(연소율 × 주입 효율)<output id="tc-f-out"></output>
+        <input id="tc-f" type="range" min="0.1" max="5" step="0.1" value="0.5" />
+      </label>
+      <label>배기 연료를 정제해 다시 넣기까지 걸리는 시간<output id="tc-t-out"></output>
+        <input id="tc-t" type="range" min="0.5" max="24" step="0.5" value="4" />
+      </label>
+      <label>예비로 쌓아 두는 양(며칠 치 연소량)<output id="tc-r-out"></output>
+        <input id="tc-r" type="range" min="0" max="10" step="0.5" value="1" />
+      </label>
+      <label>증식비(만든 삼중수소 ÷ 태운 삼중수소)<output id="tc-b-out"></output>
+        <input id="tc-b" type="range" min="0.95" max="1.3" step="0.01" value="1.05" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>1년에 태우는 삼중수소(가동률 100%)</span><strong id="tc-burn"></strong></div>
+      <div><span>하루에 발전소 안을 도는 양</span><strong id="tc-flow"></strong></div>
+      <div><span>시동에 필요한 재고</span><strong id="tc-start"></strong></div>
+      <div><span>1년에 남는 삼중수소(붕괴 뺀 값)</span><strong id="tc-net"></strong></div>
+      <div><span>재고가 두 배가 되는 데(배가 시간)</span><strong id="tc-dbl"></strong></div>
+      <div><span>세계 민수용 재고(약 25kg)로 시동할 수 있는 발전소</span><strong id="tc-n"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 우리 발전소(핵융합 1,500MW)다. 1년에 약 84kg을 태우는데, 넣은 연료의 0.5%만 타니 하루 약 46kg이 발전소 안을 돈다. 처리에 4시간이 걸리면 그 사이 약 8kg이 배관 · 펌프 · 정제 설비 안에 묶여 있다. 이것이 시동 재고의 대부분이다.</li>
+      <li>타는 비율을 2%로 올리면 시동 재고가 약 2kg으로 준다. 처리 시간을 1시간으로 줄여도 비슷한 효과다. 2021년 미국 연구진의 분석이 "자급의 열쇠는 증식비보다 이 두 숫자"라고 결론 낸 이유다.</li>
+      <li>증식비를 1.00으로 내리면 1년에 남는 양이 마이너스가 된다. 삼중수소는 1년에 약 5.5%씩 저절로 붕괴하니, 정확히 1만큼 만들면 재고가 줄어든다. 새 발전소를 시동할 재고까지 만들려면 1보다 넉넉히 커야 한다.</li>
+      <li>마지막 칸을 보자. 세계 민수용 재고 약 25kg으로는 우리 발전소를 몇 기밖에 시동할 수 없다. 핵융합 발전소가 늘어나려면 앞선 발전소가 남긴 삼중수소로 다음 발전소를 시동해야 한다. 배가 시간이 곧 보급 속도의 상한이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모형. 핵융합 1GW · 년에 삼중수소 약 56kg. 시동 재고 = 처리 계통 재고(하루 순환량 × 처리 시간) + 예비 재고. 블랭킷 · 벽에 갇히는 양, 저장 설비의 최소 재고, 가동률은 넣지 않아 실제보다 작게 나온다. 1년에 남는 양 = 연소량 × (증식비 − 1) − 시동 재고 × 5.5%(붕괴). 세계 재고 약 25kg은 2020년대 캔두 중수로 부산물 기준 추정(2차 출처).</p>
+</div>
+<style is:global>
+  #tc-sim .tc-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #tc-sim .tc-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #tc-sim .tc-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('tc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const E = { p: $('tc-p') as HTMLInputElement, f: $('tc-f') as HTMLInputElement, t: $('tc-t') as HTMLInputElement, r: $('tc-r') as HTMLInputElement, b: $('tc-b') as HTMLInputElement };
+    const P: [string, number, number, number, number, number][] = [
+      ['우리 발전소, 지금 기술', 1500, 0.5, 4, 1, 1.05],
+      ['우리 발전소, 개선 목표', 1500, 2, 1, 1, 1.05],
+      ['ITER급 출력(500MW)', 500, 0.5, 4, 1, 1.0],
+    ];
+    P.forEach(([n, p, f, t, r, b]) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = n;
+      bt.addEventListener('click', () => { E.p.value = String(p); E.f.value = String(f); E.t.value = String(t); E.r.value = String(r); E.b.value = String(b); upd(); });
+      $('tc-presets').appendChild(bt);
+    });
+    const kg = (x: number) => (Math.abs(x) >= 10 ? x.toFixed(0) : Math.abs(x) >= 1 ? x.toFixed(1) : x.toFixed(2)) + 'kg';
+    function upd() {
+      const p = +E.p.value, f = +E.f.value / 100, t = +E.t.value, r = +E.r.value, b = +E.b.value;
+      $('tc-p-out').textContent = `${p.toLocaleString('ko-KR')}MW`;
+      $('tc-f-out').textContent = `${(+E.f.value).toFixed(1)}%`;
+      $('tc-t-out').textContent = `${t}시간`;
+      $('tc-r-out').textContent = `${r}일 치`;
+      $('tc-b-out').textContent = b.toFixed(2);
+      const burnY = 56 * (p / 1000);
+      const burnD = burnY / 365;
+      const flow = burnD / f;
+      const proc = flow * (t / 24);
+      const start = proc + burnD * r;
+      const net = burnY * (b - 1) - start * 0.0564;
+      $('tc-burn').textContent = kg(burnY);
+      $('tc-flow').textContent = kg(flow);
+      $('tc-start').textContent = kg(start);
+      $('tc-net').textContent = (net >= 0 ? '+' : '−') + kg(Math.abs(net));
+      $('tc-net').style.color = net < 0 ? 'var(--qday)' : '';
+      $('tc-dbl').textContent = net > 0 ? `${(start / net).toFixed(1)}년` : '두 배가 되지 않음';
+      $('tc-n').textContent = `약 ${Math.floor(25 / start)}기`;
+    }
+    Object.values(E).forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

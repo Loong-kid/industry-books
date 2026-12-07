@@ -1,0 +1,95 @@
+---
+// 핵융합 18장: 발전소 전력 수지 — 플라스마 Q → 열 → 총전력 → 재순환 전력 → 순전력, 공학 Q.
+---
+<div class="sim" id="pb-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>핵융합 발전소는 전기를 얼마나 남기나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="pb-presets" id="pb-presets"></div>
+    <div class="sim-controls">
+      <label>핵융합 출력<output id="pb-pf-out"></output>
+        <input id="pb-pf" type="range" min="100" max="3000" step="50" value="1500" />
+      </label>
+      <label>플라스마에 넣는 가열(외부)<output id="pb-pa-out"></output>
+        <input id="pb-pa" type="range" min="0" max="300" step="5" value="50" />
+      </label>
+      <label>가열 장치 벽플러그 효율<output id="pb-eh-out"></output>
+        <input id="pb-eh" type="range" min="1" max="70" step="1" value="40" />
+      </label>
+      <label>블랭킷 에너지 증배(리튬 반응 덤)<output id="pb-m-out"></output>
+        <input id="pb-m" type="range" min="1" max="1.35" step="0.01" value="1.15" />
+      </label>
+      <label>열 → 전기 효율<output id="pb-et-out"></output>
+        <input id="pb-et" type="range" min="25" max="55" step="1" value="40" />
+      </label>
+      <label>그 밖의 소내 전력(냉동 · 펌프 · 삼중수소 처리 · 건물)<output id="pb-o-out"></output>
+        <input id="pb-o" type="range" min="0" max="250" step="5" value="75" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>플라스마 Q</span><strong id="pb-qp"></strong></div>
+      <div><span>블랭킷 · 벽이 받는 열</span><strong id="pb-th"></strong></div>
+      <div><span>총 발전(터빈 출력)</span><strong id="pb-g"></strong></div>
+      <div><span>재순환 전력(가열 + 소내)</span><strong id="pb-r"></strong></div>
+      <div><span>전력망에 보내는 순전력</span><strong id="pb-net"></strong></div>
+      <div><span>공학 Q(총 발전 ÷ 재순환)</span><strong id="pb-qe"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 우리 발전소다. 핵융합 1,500MW에 가열 50MW(플라스마 Q 30). 블랭킷 열 약 1,730MW로 터빈이 약 690MW를 만들고, 가열 125MW와 소내 75MW를 빼면 순전력 약 490MW가 남는다. 공학 Q는 약 3.5다.</li>
+      <li>"ITER에 터빈을 단다면"을 누르자. 플라스마 Q 10이지만 순전력은 마이너스다. ITER가 발전 설비 없이 지어진 실험 장치인 이유이고, 동시에 "Q 10"이 발전소에 부족한 이유다.</li>
+      <li>"플라스마 Q 10 발전소"는 같은 핵융합 1,500MW를 가열 150MW로 낸다. 가열 장치가 375MW를 먹어 순전력이 약 280MW로 거의 반 토막 난다. 플라스마 Q를 높이는 일이 곧 순전력이다.</li>
+      <li>벽플러그 효율을 20%로 내리면 순전력이 다시 크게 준다. 소내 전력(냉동기 · 펌프)도 수십~수백 MW다. 고온 초전도(20K 냉각)가 저온 초전도(4K 냉각)보다 냉동 전력을 크게 줄이는 것이 여기서 효과를 낸다(13장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사. 블랭킷 · 벽이 받는 열 = 중성자 몫(핵융합 출력의 80%) × 블랭킷 증배 + 알파 몫(20%) + 외부 가열. 총 발전 = 열 × 열 → 전기 효율. 재순환 = 외부 가열 ÷ 벽플러그 효율 + 그 밖의 소내 전력. 정상 운전 기준이며, 펄스 운전의 에너지 저장 손실과 가동률은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #pb-sim .pb-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #pb-sim .pb-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #pb-sim .pb-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('pb-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const K = ['pf', 'pa', 'eh', 'm', 'et', 'o'] as const;
+    const E = Object.fromEntries(K.map((k) => [k, $('pb-' + k) as HTMLInputElement])) as Record<(typeof K)[number], HTMLInputElement>;
+    const P: [string, number, number, number, number, number, number][] = [
+      ['우리 발전소', 1500, 50, 40, 1.15, 40, 75],
+      ['ITER에 터빈을 단다면', 500, 50, 33, 1.0, 35, 110],
+      ['플라스마 Q 10 발전소', 1500, 150, 40, 1.15, 40, 75],
+    ];
+    P.forEach(([n, ...v]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+      b.addEventListener('click', () => { K.forEach((k, i) => (E[k].value = String(v[i]))); upd(); });
+      $('pb-presets').appendChild(b);
+    });
+    const mw = (x: number) => `${x < 0 ? '−' : ''}${Math.round(Math.abs(x)).toLocaleString('ko-KR')}MW`;
+    function upd() {
+      const pf = +E.pf.value, pa = +E.pa.value, eh = +E.eh.value / 100, m = +E.m.value, et = +E.et.value / 100, o = +E.o.value;
+      $('pb-pf-out').textContent = mw(pf);
+      $('pb-pa-out').textContent = mw(pa);
+      $('pb-eh-out').textContent = `${Math.round(eh * 100)}%`;
+      $('pb-m-out').textContent = `${m.toFixed(2)}배`;
+      $('pb-et-out').textContent = `${Math.round(et * 100)}%`;
+      $('pb-o-out').textContent = mw(o);
+      const qp = pa > 0 ? pf / pa : Infinity;
+      $('pb-qp').textContent = isFinite(qp) ? (qp >= 10 ? qp.toFixed(0) : qp.toFixed(1)) : '점화(무한대)';
+      const th = 0.8 * pf * m + 0.2 * pf + pa;
+      const g = th * et;
+      const r = pa / eh + o;
+      const net = g - r;
+      $('pb-th').textContent = mw(th);
+      $('pb-g').textContent = mw(g);
+      $('pb-r').textContent = mw(r);
+      $('pb-net').textContent = mw(net);
+      $('pb-net').style.color = net < 0 ? 'var(--qday)' : '';
+      const qe = g / r;
+      $('pb-qe').textContent = qe >= 10 ? qe.toFixed(0) : qe.toFixed(2);
+    }
+    K.forEach((k) => E[k].addEventListener('input', upd));
+    upd();
+  }
+</script>

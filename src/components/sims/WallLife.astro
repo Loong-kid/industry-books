@@ -1,0 +1,79 @@
+---
+// 핵융합 16장: 중성자 벽 부하 → 원자 변위(dpa) → 첫 벽 · 블랭킷 교체 주기.
+// 어림: 강철에서 1MW·년/m² ≈ 10dpa, 헬륨 약 110appm.
+---
+<div class="sim" id="wl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>벽은 몇 년마다 갈아야 하나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="wl-presets" id="wl-presets"></div>
+    <div class="sim-controls">
+      <label>벽 1m²당 평균 중성자 출력<output id="wl-w-out"></output>
+        <input id="wl-w" type="range" min="0.2" max="6" step="0.1" value="3.3" />
+      </label>
+      <label>가장 세게 맞는 곳은 평균의 몇 배<output id="wl-pk-out"></output>
+        <input id="wl-pk" type="range" min="1" max="1.6" step="0.05" value="1.3" />
+      </label>
+      <label>재료가 견디는 손상 한도<output id="wl-lim-out"></output>
+        <input id="wl-lim" type="range" min="10" max="150" step="5" value="50" />
+      </label>
+      <label>가동률(1년 중 전출력으로 도는 비율)<output id="wl-av-out"></output>
+        <input id="wl-av" type="range" min="30" max="95" step="1" value="75" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>1년(전출력)에 쌓이는 손상</span><strong id="wl-dpa"></strong></div>
+      <div><span>1년(전출력)에 생기는 헬륨</span><strong id="wl-he"></strong></div>
+      <div><span>교체 주기(달력 기준)</span><strong id="wl-life"></strong></div>
+      <div><span>40년 운전 중 교체 횟수</span><strong id="wl-n"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 13장의 우리 발전소(평균 3.3MW/m²)에 강철 손상 한도 50dpa를 놓은 것이다. 가장 세게 맞는 곳은 1년에 40dpa 넘게 쌓여, 블랭킷을 약 1.5년마다 갈아야 한다. 40년 동안 20번 넘게 간다.</li>
+      <li>"EU DEMO급"(약 1MW/m²)을 누르면 교체 주기가 몇 년으로 늘어난다. 장치를 크게 만들면 벽이 오래 가지만 건설비가 오른다(13장). 이 맞바꿈이 25장 원가 계산의 핵심이다.</li>
+      <li>손상 한도를 20dpa로 내려 보자. 지금 실제 핵융합 중성자로 검증된 재료 자료는 거의 없어서, 보수적인 설계는 이 정도 값을 쓴다. 교체가 1년에 한 번 이상으로 잦아진다. 시험 시설(IFMIF-DONES)이 필요한 이유다.</li>
+      <li>원자력 책의 가압경수로 압력용기는 60년 동안 약 0.1dpa 이하를 맞는다. 핵융합로 첫 벽은 1년에 그 수백 배를 맞는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 어림. 철 계열 강철에서 14MeV 중성자 벽 부하 1MW · 년/m²당 약 10dpa, 헬륨 약 110appm(원자 100만 개당 개수)으로 놓았다. 실제 값은 블랭킷 설계 · 재료 · 위치에 따라 다르다. 교체 주기 = 손상 한도 ÷ (연간 손상 × 가동률). 디버터 교체(15장)는 따로다.</p>
+</div>
+<style is:global>
+  #wl-sim .wl-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #wl-sim .wl-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #wl-sim .wl-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('wl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const E = { w: $('wl-w') as HTMLInputElement, pk: $('wl-pk') as HTMLInputElement, lim: $('wl-lim') as HTMLInputElement, av: $('wl-av') as HTMLInputElement };
+    const P: [string, number, number, number, number][] = [
+      ['우리 발전소(13장)', 3.3, 1.3, 50, 75],
+      ['EU DEMO급', 1.0, 1.3, 50, 75],
+      ['보수적 재료(20dpa)', 3.3, 1.3, 20, 75],
+      ['개량 재료(150dpa)', 3.3, 1.3, 150, 75],
+    ];
+    P.forEach(([n, w, pk, lim, av]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+      b.addEventListener('click', () => { E.w.value = String(w); E.pk.value = String(pk); E.lim.value = String(lim); E.av.value = String(av); upd(); });
+      $('wl-presets').appendChild(b);
+    });
+    function upd() {
+      const w = +E.w.value, pk = +E.pk.value, lim = +E.lim.value, av = +E.av.value / 100;
+      $('wl-w-out').textContent = `${w.toFixed(1)}MW`;
+      $('wl-pk-out').textContent = `${pk.toFixed(2)}배`;
+      $('wl-lim-out').textContent = `${lim}dpa`;
+      $('wl-av-out').textContent = `${Math.round(av * 100)}%`;
+      const dpa = 10 * w * pk;
+      $('wl-dpa').textContent = `${dpa.toFixed(0)}dpa`;
+      $('wl-he').textContent = `${Math.round(110 * w * pk).toLocaleString('ko-KR')}appm`;
+      const life = lim / (dpa * av);
+      $('wl-life').textContent = life >= 1 ? `${life.toFixed(1)}년` : `${Math.round(life * 12)}개월`;
+      $('wl-life').style.color = life < 2 ? 'var(--qday)' : '';
+      $('wl-n').textContent = `${Math.max(0, Math.ceil(40 / life) - 1)}번`;
+    }
+    Object.values(E).forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>
