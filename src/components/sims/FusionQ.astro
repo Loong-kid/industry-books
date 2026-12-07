@@ -1,0 +1,82 @@
+---
+// 원자력 12장: 핵융합의 Q — 플라스마 Q, 공학 Q, 그리고 실제로 남는 전기.
+---
+<div class="sim" id="fq-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>"Q가 1을 넘었다"는 어떤 Q인가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="fq-presets" id="fq-presets"></div>
+    <div class="sim-controls">
+      <label>나온 핵융합 에너지(또는 출력)<output id="fq-out-out"></output>
+        <input id="fq-out" type="range" min="0" max="3" step="0.01" value="0.934" />
+      </label>
+      <label>플라스마(표적)에 넣은 에너지<output id="fq-in-out"></output>
+        <input id="fq-in" type="range" min="-1" max="3" step="0.01" value="0.318" />
+      </label>
+      <label>가열 장치(레이저 · 빔 · 전파)의 전기→가열 효율<output id="fq-eh-out"></output>
+        <input id="fq-eh" type="range" min="0.5" max="60" step="0.5" value="0.7" />
+      </label>
+      <label>열 → 전기 변환 효율<output id="fq-et-out"></output>
+        <input id="fq-et" type="range" min="20" max="50" step="1" value="40" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>플라스마 Q(나온 것 ÷ 넣은 것)</span><strong id="fq-qp"></strong></div>
+      <div><span>공학 Q(만든 전기 ÷ 가열에 쓴 전기)</span><strong id="fq-qe"></strong></div>
+      <div><span>남는 전기(가열만 뺀 값)</span><strong id="fq-net"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 2025년 4월 NIF의 기록이다. 레이저가 표적에 2.08MJ를 넣고 8.6MJ가 나와 플라스마 Q(표적 이득)는 4.1이다. 그런데 그 레이저를 쏘려고 전력망에서 끌어 쓴 전기는 약 300MJ다. 공학 Q는 약 0.01, 곧 100분의 1이다.</li>
+      <li>"JET 1997"을 누르자. 24MW를 넣어 16MW가 나왔다. 플라스마 Q 0.67로 오랫동안 세계 기록이었다.</li>
+      <li>"ITER 목표"는 50MW를 넣어 500MW를 내는 Q = 10이다. 가열 장치 효율을 30%대로 잡아도 공학 Q는 1을 조금 넘는 정도다. 냉동기 · 자석 · 펌프 같은 나머지 설비 전기까지 빼면 남는 것이 거의 없다. 실제로 ITER는 발전 설비가 없는 실험 장치다.</li>
+      <li>상업 발전소가 되려면 공학 Q가 적어도 5~10은 되어야 한다는 것이 업계의 어림이다. 가열 효율을 높이는 것(NIF 레이저 0.7%)과 플라스마 Q를 높이는 것이 둘 다 필요하다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 공학 Q = (핵융합 에너지 × 열→전기 효율) ÷ (넣은 에너지 ÷ 가열 효율). 블랭킷에서 중성자가 내는 추가 열, 냉동 · 자석 · 진공 · 삼중수소 처리 같은 발전소 자체 소비 전력은 넣지 않았다. NIF 전력망 소비 약 300MJ는 연구소가 2022년 점화 발표 때 밝힌 규모다.</p>
+</div>
+<style is:global>
+  #fq-sim .fq-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #fq-sim .fq-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #fq-sim .fq-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('fq-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const oEl = $('fq-out') as HTMLInputElement, iEl = $('fq-in') as HTMLInputElement, hEl = $('fq-eh') as HTMLInputElement, tEl = $('fq-et') as HTMLInputElement;
+    // [이름, 출력, 입력, 가열효율%, 단위]
+    const P: [string, number, number, number, string][] = [
+      ['NIF 2025-04', 8.6, 2.08, 0.7, 'MJ'],
+      ['JET 1997', 16, 24, 30, 'MW'],
+      ['ITER 목표', 500, 50, 33, 'MW'],
+      ['상업로 어림', 2000, 50, 50, 'MW'],
+    ];
+    let unit = 'MJ';
+    const box = $('fq-presets');
+    P.forEach(([n, o, i, h, u]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+      b.addEventListener('click', () => { oEl.value = String(Math.log10(o)); iEl.value = String(Math.log10(i)); hEl.value = String(h); unit = u; upd(); });
+      box.appendChild(b);
+    });
+    const f = (v: number) => v >= 100 ? Math.round(v).toLocaleString('ko-KR') : v >= 10 ? v.toFixed(1) : v.toFixed(2);
+    function upd() {
+      const out = 10 ** Number(oEl.value), inn = 10 ** Number(iEl.value), eh = Number(hEl.value) / 100, et = Number(tEl.value) / 100;
+      $('fq-out-out').textContent = `${f(out)}${unit}`;
+      $('fq-in-out').textContent = `${f(inn)}${unit}`;
+      $('fq-eh-out').textContent = `${Number(hEl.value)}%`;
+      $('fq-et-out').textContent = `${Number(tEl.value)}%`;
+      const qp = out / inn;
+      const wall = inn / eh;
+      const elec = out * et;
+      const qe = elec / wall;
+      $('fq-qp').textContent = qp >= 10 ? qp.toFixed(0) : qp.toFixed(2);
+      $('fq-qe').textContent = qe >= 10 ? qe.toFixed(0) : qe >= 0.1 ? qe.toFixed(2) : qe.toFixed(3);
+      const net = elec - wall;
+      $('fq-net').textContent = `${net >= 0 ? '+' : '−'}${f(Math.abs(net))}${unit}${net < 0 ? ' (손해)' : ''}`;
+    }
+    [oEl, iEl, hEl, tEl].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
