@@ -1,0 +1,85 @@
+---
+// 태양광 17장: 균등화 원가(LCOE). 설비비 · 이용률 · 할인율 · 수명 · 운영비.
+---
+<div class="sim" id="slc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>태양광 전기 1MWh는 얼마인가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="slc-bar" id="slc-bar"></div>
+    <div class="slc-legend">
+      <span><i style="background:var(--accent)"></i>설비비 회수(자본)</span>
+      <span><i style="background:var(--money)"></i>운영비</span>
+    </div>
+    <div class="slc-presets" id="slc-presets"></div>
+    <div class="sim-controls">
+      <label>설비비(와트당, 직류)<output id="slc-c-out"></output>
+        <input id="slc-c" type="range" min="0.3" max="1.6" step="0.05" value="0.4" />
+      </label>
+      <label>이용률(1년 평균 출력 ÷ 설비)<output id="slc-f-out"></output>
+        <input id="slc-f" type="range" min="0.08" max="0.3" step="0.005" value="0.15" />
+      </label>
+      <label>할인율(자본 비용)<output id="slc-r-out"></output>
+        <input id="slc-r" type="range" min="0.02" max="0.12" step="0.005" value="0.05" />
+      </label>
+      <label>수명<output id="slc-n-out"></output>
+        <input id="slc-n" type="range" min="15" max="40" step="1" value="30" />
+      </label>
+      <label>운영비(kW당 연)<output id="slc-o-out"></output>
+        <input id="slc-o" type="range" min="3" max="30" step="1" value="8" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>균등화 원가</span><strong id="slc-l"></strong></div>
+      <div><span>원화 환산(1,400원/달러)</span><strong id="slc-k"></strong></div>
+      <div><span>1MW 1년 발전량</span><strong id="slc-e"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"중국"(와트당 0.40달러, 이용률 15%, 할인율 5%)이면 MWh당 약 27달러다. 세계에서 가장 싼 축이다.</li>
+      <li>"중동"은 일사가 강하고(이용률 25%) 자본이 싸서 18달러 안팎까지 내려간다. 2020년대 사우디 · 아랍에미리트의 MWh당 10달러대 낙찰가가 이 조합이다.</li>
+      <li>"미국"은 설비비가 와트당 1.15달러로 세 배 가까이 비싸 일사가 좋아도 57달러대다. "한국"은 설비비 · 이용률 둘 다 불리해 80달러 안팎이다.</li>
+      <li>할인율을 5%에서 9%로 올려 보자. 태양광은 연료비가 없고 처음에 돈을 다 쓰는 설비라 <b>금리가 원가를 크게 흔든다.</b> 개발도상국 태양광이 일사가 좋아도 비싼 이유다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 균등화 원가 = (설비비 × 자본 회수 계수 + 연 운영비) ÷ 연 발전량. 자본 회수 계수 = r(1+r)ⁿ ÷ ((1+r)ⁿ − 1). 연 발전량 = 8,760시간 × 이용률 × 평균 열화 보정(연 0.4% 선형). 세금 · 보조금 · 출력 제어 · 계통 연결비는 넣지 않았다. 설비비는 직류 기준이고 이용률도 직류 설비 대비다.</p>
+</div>
+<style is:global>
+  #slc-sim .slc-bar { display: flex; height: 26px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+  #slc-sim .slc-bar span { display: block; height: 100%; color: #fff; font-size: .78rem; line-height: 26px; padding-left: 6px; white-space: nowrap; overflow: hidden; }
+  #slc-sim .slc-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .82rem; color: var(--ink-2); }
+  #slc-sim .slc-legend i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
+  #slc-sim .slc-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #slc-sim .slc-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('slc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const cE = $('slc-c') as HTMLInputElement, fE = $('slc-f') as HTMLInputElement, rE = $('slc-r') as HTMLInputElement, nE = $('slc-n') as HTMLInputElement, oE = $('slc-o') as HTMLInputElement;
+    const PRE: [string, number, number, number, number, number][] = [
+      ['중국', 0.4, 0.15, 0.05, 30, 8], ['중동', 0.45, 0.25, 0.05, 30, 7], ['인도', 0.5, 0.2, 0.09, 25, 7],
+      ['미국', 1.15, 0.24, 0.07, 30, 20], ['독일', 0.6, 0.11, 0.05, 30, 12], ['한국', 1.0, 0.14, 0.06, 25, 15],
+    ];
+    PRE.forEach(([n, c, f, r, y, o]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { cE.value = String(c); fE.value = String(f); rE.value = String(r); nE.value = String(y); oE.value = String(o); upd(); }); $('slc-presets').appendChild(b); });
+    function upd() {
+      const c = +cE.value, f = +fE.value, r = +rE.value, n = +nE.value, o = +oE.value;
+      $('slc-c-out').textContent = `$${c.toFixed(2)}/W`;
+      $('slc-f-out').textContent = `${(f * 100).toFixed(1)}%`;
+      $('slc-r-out').textContent = `${(r * 100).toFixed(1)}%`;
+      $('slc-n-out').textContent = `${n}년`;
+      $('slc-o-out').textContent = `$${o}/kW`;
+      const crf = (r * (1 + r) ** n) / ((1 + r) ** n - 1);
+      const E = 8760 * f * (1 - (0.004 * (n - 1)) / 2);
+      const cap = (c * 1e6 * crf) / E, om = (o * 1000) / E, L = cap + om;
+      $('slc-l').textContent = `$${L.toFixed(0)}/MWh`;
+      $('slc-k').textContent = `${Math.round(L * 1.4)}원/kWh`;
+      $('slc-e').textContent = `${Math.round(E).toLocaleString()}MWh`;
+      const bar = $('slc-bar'); bar.innerHTML = '';
+      const MAX = 120;
+      ([[cap, 'var(--accent)', '자본'], [om, 'var(--money)', '운영']] as [number, string, string][]).forEach(([v, col, t]) => { const s = document.createElement('span'); s.style.width = `${Math.min(v / MAX, 1) * 100}%`; s.style.background = col; s.textContent = `${t} $${v.toFixed(0)}`; bar.appendChild(s); });
+    }
+    [cE, fE, rE, nE, oE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>

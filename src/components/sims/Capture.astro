@@ -1,0 +1,92 @@
+---
+// 태양광 19장: 가격 잠식. 태양광 비중이 오를수록 태양광이 실제로 받는 값(가치 계수)이 떨어지고, 유연성(저장 · 수요 반응 · 연계선)이 그 하락을 늦춘다.
+---
+<div class="sim" id="cap-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>태양광이 많아질수록 태양광 전기는 싸게 팔린다</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="cap-svg" viewBox="0 0 620 230" role="img" aria-label="태양광 비중에 따른 가치 계수">
+      <g id="cap-grid"></g><g id="cap-draw"></g>
+    </svg>
+    <div class="cap-legend">
+      <span><i style="background:var(--accent)"></i>지금 유연성</span>
+      <span><i style="background:var(--ink-3)"></i>유연성 없음</span>
+      <span><i style="background:var(--qday)"></i>태양광 원가선</span>
+    </div>
+    <div class="cap-presets" id="cap-presets"></div>
+    <div class="sim-controls">
+      <label>연간 발전량 중 태양광 비중<output id="cap-s-out"></output>
+        <input id="cap-s" type="range" min="0" max="0.5" step="0.01" value="0.18" />
+      </label>
+      <label>계통 유연성(저장 · 수요 반응 · 연계선)<output id="cap-x-out"></output>
+        <input id="cap-x" type="range" min="0" max="1" step="0.05" value="0.1" />
+      </label>
+      <label>도매 평균 가격<output id="cap-p-out"></output>
+        <input id="cap-p" type="range" min="40" max="150" step="5" value="90" />
+      </label>
+      <label>태양광 균등화 원가<output id="cap-l-out"></output>
+        <input id="cap-l" type="range" min="20" max="120" step="1" value="56" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>가치 계수(태양광 받는 값 ÷ 평균 값)</span><strong id="cap-v"></strong></div>
+      <div><span>태양광이 받는 값</span><strong id="cap-c"></strong></div>
+      <div><span>원가 대비</span><strong id="cap-m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"독일 2025"(비중 18%, 유연성 낮음)이면 가치 계수가 약 0.55다. 평균 가격의 절반 남짓만 받는다. 실제로 2025년 독일 태양광의 가치 계수는 0.5~0.54로 집계되었고, 마이너스 가격 시간이 573시간이었다.</li>
+      <li>같은 비중에서 유연성을 0.6으로 올리면 가치 계수가 0.7 넘게 회복된다. 배터리가 한낮의 남는 전기를 저녁으로 옮기기 때문이다(ESS 책 2 · 14장).</li>
+      <li>"캘리포니아"는 비중이 30% 가까이 높지만 배터리가 많아 독일과 비슷한 수준에서 버틴다. 저장이 태양광의 가치를 지키는 장치다.</li>
+      <li>"한국"은 비중이 아직 낮아 가치 계수가 높게 나온다. 다만 한국은 지역(호남 · 제주)에 몰려 있어 전국 평균보다 훨씬 이른 단계에서 출력 제어가 생겼다. 이 모형은 지역 송전 제약을 넣지 않았다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사. 가치 계수 = max(0.15, 1.05 − a × 비중), a = 3.0 × (1 − 0.65 × 유연성). 여러 시장의 관측(독일 · 스페인 · 캘리포니아)과 연구(Hirth 2013 등)의 추세를 단순한 직선으로 맞춘 것이다. 실제로는 연료 가격 · 수요 · 기상 · 송전 제약에 따라 해마다 크게 달라진다.</p>
+</div>
+<style is:global>
+  #cap-sim .cap-svg { width: 100%; height: auto; color: var(--ink-3); }
+  #cap-sim .cap-svg text { font-size: 12px; fill: var(--ink-3); font-family: var(--sans); }
+  #cap-sim .cap-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .82rem; color: var(--ink-2); }
+  #cap-sim .cap-legend i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
+  #cap-sim .cap-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #cap-sim .cap-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('cap-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const sE = $('cap-s') as HTMLInputElement, xE = $('cap-x') as HTMLInputElement, pE = $('cap-p') as HTMLInputElement, lE = $('cap-l') as HTMLInputElement;
+    const PRE: [string, number, number, number, number][] = [['독일 2025', 0.18, 0.1, 90, 56], ['캘리포니아', 0.28, 0.6, 60, 57], ['스페인', 0.22, 0.15, 65, 35], ['한국', 0.06, 0.1, 85, 80]];
+    PRE.forEach(([n, s, x, p, l]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { sE.value = String(s); xE.value = String(x); pE.value = String(p); lE.value = String(l); upd(); }); $('cap-presets').appendChild(b); });
+    const vf = (s: number, x: number) => Math.max(0.15, 1.05 - 3.0 * (1 - 0.65 * x) * s);
+    const X0 = 44, X1 = 604, Y0 = 14, Y1 = 200;
+    const sx = (s: number) => X0 + (s / 0.5) * (X1 - X0);
+    const sy = (v: number) => Y1 - (Math.min(v, 1.1) / 1.1) * (Y1 - Y0);
+    const g = $('cap-grid');
+    for (let v = 0; v <= 1.01; v += 0.25) { g.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'currentColor', 'stroke-opacity': 0.15 })); g.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, v.toFixed(2))); }
+    for (let s = 0; s <= 0.501; s += 0.1) g.appendChild(el('text', { x: sx(s), y: Y1 + 18, 'text-anchor': 'middle' }, `${Math.round(s * 100)}%`));
+    function upd() {
+      const s = +sE.value, x = +xE.value, P = +pE.value, L = +lE.value;
+      $('cap-s-out').textContent = `${Math.round(s * 100)}%`;
+      $('cap-x-out').textContent = x.toFixed(2);
+      $('cap-p-out').textContent = `$${P}/MWh`;
+      $('cap-l-out').textContent = `$${L}/MWh`;
+      const v = vf(s, x), c = v * P;
+      $('cap-v').textContent = v.toFixed(2);
+      $('cap-c').textContent = `$${c.toFixed(0)}/MWh`;
+      $('cap-m').textContent = c >= L ? `남음 +$${(c - L).toFixed(0)}` : `모자람 −$${(L - c).toFixed(0)}`;
+      $('cap-m').style.color = c >= L ? 'var(--check)' : 'var(--qday)';
+      const dr = $('cap-draw'); dr.innerHTML = '';
+      const path = (xx: number) => { let d = ''; for (let t = 0; t <= 0.5001; t += 0.01) d += `${t ? 'L' : 'M'}${sx(t).toFixed(1)},${sy(vf(t, xx)).toFixed(1)}`; return d; };
+      dr.appendChild(el('path', { d: path(0), fill: 'none', stroke: 'var(--ink-3)', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }));
+      dr.appendChild(el('path', { d: path(x), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.6 }));
+      dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(L / P), y2: sy(L / P), stroke: 'var(--qday)', 'stroke-width': 1.4 }));
+      dr.appendChild(el('circle', { cx: sx(s), cy: sy(v), r: 5, fill: 'var(--accent)' }));
+    }
+    [sE, xE, pE, lE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
