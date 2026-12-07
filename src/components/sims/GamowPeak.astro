@@ -1,0 +1,142 @@
+---
+// 핵융합 3장: 가모프 봉우리 — 맥스웰 분포의 꼬리 × 터널링 확률.
+// 터널링 확률 ≈ exp(-√(E_G/E)), 가모프 에너지 E_G = 2 m_r c² (π α Z₁ Z₂)².
+---
+<div class="sim" id="gp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>반응을 일으키는 것은 평균 입자가 아니라 꼬리의 소수다</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="gp-svg" viewBox="0 0 620 300" role="img" aria-label="입자 에너지 분포, 터널링 확률, 그 곱인 가모프 봉우리">
+      <g id="gp-grid"></g>
+      <g id="gp-curves"></g>
+    </svg>
+    <div class="gp-legend">
+      <span><i style="background:var(--ink-3)"></i>그 에너지를 가진 입자의 수(맥스웰 분포)</span>
+      <span><i style="background:var(--note)"></i>장벽을 뚫을 확률(터널링)</span>
+      <span><i style="background:var(--accent)"></i>둘의 곱 = 실제로 반응하는 몫(가모프 봉우리)</span>
+    </div>
+    <div class="gp-presets" id="gp-presets"></div>
+    <div class="sim-controls">
+      <label>온도<output id="gp-t-out"></output>
+        <input id="gp-t" type="range" min="0" max="2.48" step="0.01" value="1" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>입자의 평균 에너지</span><strong id="gp-avg"></strong></div>
+      <div><span>반응이 가장 많이 일어나는 에너지</span><strong id="gp-e0"></strong></div>
+      <div><span>그 에너지는 평균의</span><strong id="gp-ratio"></strong></div>
+      <div><span>그 에너지에서 장벽을 뚫을 확률</span><strong id="gp-p"></strong></div>
+      <div><span>고전적 장벽 높이</span><strong id="gp-v"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 D-T, 10keV(약 1.2억 도)다. 입자의 평균 에너지는 15keV인데 반응은 약 31keV 근처에서 가장 많이 일어난다. 평균의 두 배 넘게 빠른 소수의 입자가 반응을 만든다.</li>
+      <li>장벽 높이는 약 440keV인데 31keV짜리 입자가 장벽을 뚫을 확률은 약 500분의 1이다. 양자역학의 터널링이 없으면 0이다.</li>
+      <li>온도를 태양 중심(1.35keV)으로 내려 보자. 반응은 평균의 약 4배 에너지에서 일어나고, 뚫을 확률은 100만분의 6 정도다. 태양이 이 온도로 버티는 것은 연료가 엄청나게 많고 중력이 그것을 눌러 주기 때문이다.</li>
+      <li>반응을 p-B11로 바꾸자. 붕소는 양성자가 5개라 장벽이 5배 높다. 같은 10keV에서 뚫을 확률이 1,000만분의 1 아래로 떨어진다. 무중성자 연료에 수십억 도가 필요한 이유다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사. 맥스웰 분포 ∝ √E · e^(−E/kT), 터널링 확률 ≈ e^(−√(E_G/E)). 반응하는 몫은 입자 수 × 속도 × 반응 단면적(터널링 확률 ÷ E에 비례)이라 e^(−E/kT) × 터널링 확률로 그렸다. 가모프 에너지 E_G: D-T 1,182keV, D-D 986keV, D-He3 4,727keV, p-B11 22,589keV. 원자핵 내부 구조(공명)는 무시했다. 세 곡선은 보기 좋게 각자의 최댓값으로 맞춰 그렸다.</p>
+</div>
+<style is:global>
+  #gp-sim .gp-svg { width: 100%; height: auto; color: var(--ink-3); }
+  #gp-sim .gp-svg text { font-size: 12px; fill: var(--ink-3); font-family: var(--sans); }
+  #gp-sim .gp-legend { display: grid; gap: .25rem; font-size: .82rem; color: var(--ink-2); }
+  #gp-sim .gp-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: .4rem; }
+  #gp-sim .gp-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #gp-sim .gp-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #gp-sim .gp-presets button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<script>
+  const root = document.getElementById('gp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    // [이름, 가모프 에너지 keV, 장벽 높이 keV]
+    const R: [string, number, number][] = [
+      ['D-T', 1182, 444],
+      ['D-D', 986, 480],
+      ['D-He3', 4727, 900],
+      ['p-B11', 22589, 1860],
+    ];
+    let cur = 0;
+    const tEl = $('gp-t') as HTMLInputElement;
+    const btns: HTMLButtonElement[] = [];
+    R.forEach(([n], i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+      b.addEventListener('click', () => { cur = i; upd(); });
+      btns.push(b); $('gp-presets').appendChild(b);
+    });
+    const sun = document.createElement('button'); sun.type = 'button'; sun.textContent = '태양 중심 온도';
+    sun.addEventListener('click', () => { tEl.value = String(Math.log10(1.35)); upd(); });
+    $('gp-presets').appendChild(sun);
+    const X0 = 40, X1 = 600, Y0 = 20, Y1 = 260;
+    const el = (tag: string, a: Record<string, string | number>, txt?: string) => {
+      const e = document.createElementNS(NS, tag);
+      for (const k in a) e.setAttribute(k, String(a[k]));
+      if (txt) e.textContent = txt;
+      return e;
+    };
+    const fmtP = (p: number) => {
+      if (p >= 0.01) return `${(p * 100).toFixed(1)}%`;
+      const inv = 1 / p;
+      if (inv < 1e4) return `${Math.round(inv).toLocaleString('ko-KR')}분의 1`;
+      const e = Math.floor(Math.log10(inv));
+      const units: [number, string][] = [[1e12, '조'], [1e8, '억'], [1e4, '만']];
+      for (const [u, n] of units) if (inv >= u) return `${(inv / u).toFixed(inv / u >= 10 ? 0 : 1)}${n}분의 1`;
+      return `10^${e}분의 1`;
+    };
+    const fmtE = (e: number) => (e >= 100 ? Math.round(e).toLocaleString('ko-KR') : e >= 10 ? e.toFixed(0) : e.toFixed(1)) + 'keV';
+    function upd() {
+      const kT = 10 ** Number(tEl.value);
+      const [name, EG, V] = R[cur];
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === cur)));
+      const deg = kT * 1.1605e7;
+      $('gp-t-out').textContent = `${kT >= 10 ? kT.toFixed(0) : kT.toFixed(2)}keV (약 ${deg < 1e8 ? Math.round(deg / 1e4).toLocaleString('ko-KR') + '만' : deg < 1e9 ? (deg / 1e8).toFixed(1) + '억' : Math.round(deg / 1e8) + '억'} 도) · ${name}`;
+      const E0 = Math.cbrt((EG * kT * kT) / 4);
+      const P = Math.exp(-Math.sqrt(EG / E0));
+      $('gp-avg').textContent = fmtE(1.5 * kT);
+      $('gp-e0').textContent = fmtE(E0);
+      $('gp-ratio').textContent = `${(E0 / (1.5 * kT)).toFixed(1)}배`;
+      $('gp-p').textContent = fmtP(P);
+      $('gp-v').textContent = fmtE(V);
+      const Emax = Math.max(E0 * 2.6, kT * 6);
+      const sx = (E: number) => X0 + (E / Emax) * (X1 - X0);
+      const N = 300;
+      const mw = (E: number) => Math.sqrt(E) * Math.exp(-E / kT);
+      const tn = (E: number) => Math.exp(-Math.sqrt(EG / E));
+      // 반응률의 피적분 함수: 속도 분포 × 속도 × 단면적(∝ 터널링 ÷ E) ∝ e^(−E/kT) × 터널링
+      const pr = (E: number) => Math.exp(-E / kT) * tn(E);
+      const series = [mw, tn, pr].map((f) => {
+        const ys: number[] = [];
+        for (let i = 1; i <= N; i++) ys.push(f((Emax * i) / N));
+        const m = Math.max(...ys);
+        return ys.map((y) => y / m);
+      });
+      const g = $('gp-grid'); g.innerHTML = '';
+      g.appendChild(el('line', { x1: X0, x2: X1, y1: Y1, y2: Y1, stroke: 'currentColor', 'stroke-opacity': 0.5 }));
+      const step = 10 ** Math.floor(Math.log10(Emax / 4));
+      const tick = Emax / step > 8 ? step * (Emax / step > 20 ? 5 : 2) : step;
+      for (let e = tick; e < Emax; e += tick) {
+        g.appendChild(el('line', { x1: sx(e), x2: sx(e), y1: Y0, y2: Y1, stroke: 'currentColor', 'stroke-opacity': 0.15 }));
+        g.appendChild(el('text', { x: sx(e), y: Y1 + 16, 'text-anchor': 'middle' }, `${+e.toPrecision(3)}`));
+      }
+      g.appendChild(el('text', { x: X1, y: Y1 + 32, 'text-anchor': 'end' }, '입자의 에너지(keV)'));
+      const c = $('gp-curves'); c.innerHTML = '';
+      const colors = ['var(--ink-3)', 'var(--note)', 'var(--accent)'];
+      series.forEach((ys, k) => {
+        let d = '';
+        ys.forEach((y, i) => { d += `${i ? 'L' : 'M'}${sx((Emax * (i + 1)) / N).toFixed(1)},${(Y1 - y * (Y1 - Y0)).toFixed(1)}`; });
+        if (k === 2) c.appendChild(el('path', { d: d + `L${sx(Emax)},${Y1}L${sx(Emax / N)},${Y1}Z`, fill: 'var(--accent)', 'fill-opacity': 0.15, stroke: 'none' }));
+        c.appendChild(el('path', { d, fill: 'none', stroke: colors[k], 'stroke-width': k === 2 ? 2.6 : 2, 'stroke-dasharray': k === 1 ? '6 4' : '' }));
+      });
+      c.appendChild(el('line', { x1: sx(E0), x2: sx(E0), y1: Y0, y2: Y1, stroke: 'var(--accent)', 'stroke-width': 1, 'stroke-dasharray': '3 3' }));
+      c.appendChild(el('text', { x: sx(E0) + 4, y: Y0 + 12 }, `봉우리 ${fmtE(E0)}`));
+      c.appendChild(el('line', { x1: sx(1.5 * kT), x2: sx(1.5 * kT), y1: Y0 + 20, y2: Y1, stroke: 'var(--ink-3)', 'stroke-width': 1, 'stroke-dasharray': '2 3' }));
+      c.appendChild(el('text', { x: sx(1.5 * kT) + 4, y: Y0 + 34 }, '평균'));
+    }
+    tEl.addEventListener('input', upd);
+    upd();
+  }
+</script>

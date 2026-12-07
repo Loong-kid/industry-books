@@ -1,0 +1,149 @@
+---
+// 핵융합 2장: 온도에 따른 반응률 <σv>.
+// D-T · D-D · D-He3 는 Bosch & Hale(1992) 근사식, p-B11 은 Nevins & Swain(2000) 근사식(공명 항 제외, 50~500keV).
+---
+<div class="sim" id="rr-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>몇 도에서 어떤 반응이 잘 일어나나</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="rr-svg" viewBox="0 0 620 320" role="img" aria-label="온도에 따른 네 가지 핵융합 반응의 반응률 곡선">
+      <g id="rr-grid"></g>
+      <g id="rr-curves"></g>
+      <g id="rr-mark"></g>
+    </svg>
+    <div class="rr-legend">
+      <span><i style="background:var(--accent)"></i>D-T</span>
+      <span><i style="background:var(--note)"></i>D-He3</span>
+      <span><i style="background:var(--money)"></i>D-D(두 갈래 합)</span>
+      <span><i style="background:var(--qday)"></i>p-B11</span>
+    </div>
+    <div class="rr-presets" id="rr-presets"></div>
+    <div class="sim-controls">
+      <label>이온 온도<output id="rr-t-out"></output>
+        <input id="rr-t" type="range" min="0" max="2.699" step="0.001" value="1.176" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>D-T 반응률(cm³/s)</span><strong id="rr-dt"></strong></div>
+      <div><span>D-He3는 D-T의</span><strong id="rr-dhe"></strong></div>
+      <div><span>D-D는 D-T의</span><strong id="rr-dd"></strong></div>
+      <div><span>p-B11은 D-T의</span><strong id="rr-pb"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값 15keV(약 1.7억 도)는 ITER 같은 토카막이 노리는 운전 온도다. 여기서 D-He3는 D-T의 약 200분의 1, D-D는 약 100분의 1이다. D-T가 압도적으로 쉽다.</li>
+      <li>"D-T 최고점"을 누르면 64keV(약 7.4억 도)에서 D-T 반응률이 가장 크다. 그런데 발전소는 이보다 훨씬 낮은 10~20keV를 노린다. 플라스마 압력은 온도에 비례하는데 자기장이 버틸 수 있는 압력에는 한계가 있어서, 같은 압력에서 출력이 가장 큰 온도는 13~15keV이기 때문이다(5장).</li>
+      <li>"p-B11 영역"(300keV, 약 35억 도)으로 가면 붕소 반응도 D-T의 3분의 2쯤까지 따라온다. 중성자가 거의 없는 반응이라 매력적이지만, 그 온도의 플라스마는 전자의 제동복사로 핵융합보다 빨리 식는다(6장).</li>
+      <li>곡선이 세로축(로그)으로 1,000배씩 벌어져 있다는 점을 보자. 온도를 5keV에서 10keV로 두 배 올리면 D-T 반응률은 약 8배가 된다. 저온 쪽에서 반응률이 온도에 아주 민감한 이유는 3장(쿨롱 장벽과 터널링)에서 본다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 계산. 맥스웰 분포를 가정한 열평균 반응률 ⟨σv⟩. D-T · D-D · D-He3는 Bosch · Hale(1992) 근사식(오차 약 0.25% 이내), p-B11은 Nevins · Swain(2000) 근사식에서 고온 공명 항을 뺀 값으로 50~500keV에서만 그렸다. 1keV ≈ 1,160만 도.</p>
+</div>
+<style is:global>
+  #rr-sim .rr-svg { width: 100%; height: auto; color: var(--ink-3); }
+  #rr-sim .rr-svg text { font-size: 12px; fill: var(--ink-3); font-family: var(--sans); }
+  #rr-sim .rr-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .82rem; color: var(--ink-2); }
+  #rr-sim .rr-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
+  #rr-sim .rr-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #rr-sim .rr-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #rr-sim .rr-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('rr-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    type P = [number, number, number[]];
+    // Bosch-Hale 형식: [BG(√keV), mrc²(keV), C1..C7]
+    const DT: P = [34.3827, 1124656, [1.17302e-9, 1.51361e-2, 7.51886e-2, 4.60643e-3, 1.35e-2, -1.0675e-4, 1.366e-5]];
+    const DHE: P = [68.7508, 1124572, [5.51036e-10, 6.41918e-3, -2.02896e-3, -1.9108e-5, 1.35776e-4, 0, 0]];
+    const DDP: P = [31.397, 937814, [5.65718e-12, 3.41267e-3, 1.99167e-3, 0, 1.0506e-5, 0, 0]];
+    const DDN: P = [31.397, 937814, [5.4336e-12, 5.85778e-3, 7.68222e-3, 0, -2.964e-6, 0, 0]];
+    const PB: P = [Math.sqrt(22589), 859526, [4.4467e-14, -5.9357e-2, 2.0165e-1, 1.0404e-3, 2.7621e-3, -9.1653e-6, 9.8305e-7]];
+    function bh(T: number, [BG, mrc2, C]: P) {
+      const [c1, c2, c3, c4, c5, c6, c7] = C;
+      const th = T / (1 - (T * (c2 + T * (c4 + T * c6))) / (1 + T * (c3 + T * (c5 + T * c7))));
+      const xi = Math.cbrt((BG * BG) / (4 * th));
+      return c1 * th * Math.sqrt(xi / (mrc2 * T ** 3)) * Math.exp(-3 * xi);
+    }
+    const rate = {
+      dt: (T: number) => bh(T, DT),
+      dhe: (T: number) => bh(T, DHE),
+      dd: (T: number) => bh(T, DDP) + bh(T, DDN),
+      // Nevins-Swain 식은 m³/s 단위로 나오므로 cm³/s 로 바꾼다.
+      pb: (T: number) => (T >= 50 && T <= 500 ? bh(T, PB) * 1e6 : NaN),
+    };
+    const X0 = 60, X1 = 600, Y0 = 20, Y1 = 280;
+    const lx0 = 0, lx1 = Math.log10(500), ly0 = -22, ly1 = -15;
+    const sx = (T: number) => X0 + ((Math.log10(T) - lx0) / (lx1 - lx0)) * (X1 - X0);
+    const sy = (v: number) => Y1 - ((Math.log10(v) - ly0) / (ly1 - ly0)) * (Y1 - Y0);
+    const el = (tag: string, a: Record<string, string | number>, txt?: string) => {
+      const e = document.createElementNS(NS, tag);
+      for (const k in a) e.setAttribute(k, String(a[k]));
+      if (txt) e.textContent = txt;
+      return e;
+    };
+    const grid = $('rr-grid');
+    [1, 10, 100].forEach((T) => {
+      grid.appendChild(el('line', { x1: sx(T), x2: sx(T), y1: Y0, y2: Y1, stroke: 'currentColor', 'stroke-opacity': 0.25 }));
+      grid.appendChild(el('text', { x: sx(T), y: Y1 + 16, 'text-anchor': 'middle' }, `${T}keV`));
+    });
+    grid.appendChild(el('text', { x: sx(500), y: Y1 + 16, 'text-anchor': 'end' }, '500'));
+    for (let p = ly0; p <= ly1; p++) {
+      grid.appendChild(el('line', { x1: X0, x2: X1, y1: sy(10 ** p), y2: sy(10 ** p), stroke: 'currentColor', 'stroke-opacity': p % 2 ? 0.08 : 0.2 }));
+      if (p % 2 === 0) grid.appendChild(el('text', { x: X0 - 6, y: sy(10 ** p) + 4, 'text-anchor': 'end' }, `1e${p}`));
+    }
+    grid.appendChild(el('text', { x: X1, y: Y1 + 32, 'text-anchor': 'end' }, '이온 온도(로그)'));
+    const curves = $('rr-curves');
+    const draw = (f: (T: number) => number, color: string) => {
+      let d = '';
+      let pen = false;
+      for (let i = 0; i <= 300; i++) {
+        const T = 10 ** (lx0 + ((lx1 - lx0) * i) / 300);
+        const v = f(T);
+        if (!(v > 10 ** ly0)) { pen = false; continue; }
+        d += `${pen ? 'L' : 'M'}${sx(T).toFixed(1)},${sy(Math.min(v, 10 ** ly1)).toFixed(1)}`;
+        pen = true;
+      }
+      curves.appendChild(el('path', { d, fill: 'none', stroke: `var(${color})`, 'stroke-width': 2.4 }));
+    };
+    draw(rate.dd, '--money');
+    draw(rate.pb, '--qday');
+    draw(rate.dhe, '--note');
+    draw(rate.dt, '--accent');
+    const tEl = $('rr-t') as HTMLInputElement;
+    const presets: [string, number][] = [['토카막 운전 15keV', 15], ['D-T 최고점 64keV', 64], ['D-He3 영역 200keV', 200], ['p-B11 영역 300keV', 300]];
+    presets.forEach(([n, T]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+      b.addEventListener('click', () => { tEl.value = String(Math.log10(T)); upd(); });
+      $('rr-presets').appendChild(b);
+    });
+    const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+    const sup = (n: number) => (n < 0 ? '⁻' : '') + String(Math.abs(n)).split('').map((d) => SUP[Number(d)]).join('');
+    const sci = (v: number) => { const p = Math.floor(Math.log10(v)); return `${(v / 10 ** p).toFixed(2)}×10${sup(p)}`; };
+    const ratio = (r: number) => {
+      if (!isFinite(r)) return '범위 밖';
+      if (r >= 1) return `${r.toFixed(r >= 10 ? 0 : 1)}배`;
+      const inv = 1 / r;
+      if (inv >= 1e4) { const p = Math.floor(Math.log10(inv)); return `${(inv / 10 ** p).toFixed(0)}×10${sup(p)}분의 1`; }
+      return inv < 1.5 ? `${(r * 100).toFixed(0)}%` : `${Math.round(inv).toLocaleString('ko-KR')}분의 1`;
+    };
+    const degText = (d: number) => d < 1e8 ? `${Math.round(d / 1e4).toLocaleString('ko-KR')}만 도` : d < 1e9 ? `${(d / 1e8).toFixed(1)}억 도` : `${Math.round(d / 1e8)}억 도`;
+    function upd() {
+      const T = 10 ** Number(tEl.value);
+      const deg = T * 1.1605e7;
+      $('rr-t-out').textContent = `${T >= 10 ? T.toFixed(0) : T.toFixed(1)}keV (약 ${degText(deg)})`;
+      const dt = rate.dt(T);
+      $('rr-dt').textContent = sci(dt);
+      $('rr-dhe').textContent = ratio(rate.dhe(T) / dt);
+      $('rr-dd').textContent = ratio(rate.dd(T) / dt);
+      $('rr-pb').textContent = ratio(rate.pb(T) / dt);
+      const m = $('rr-mark');
+      m.innerHTML = '';
+      m.appendChild(el('line', { x1: sx(T), x2: sx(T), y1: Y0, y2: Y1, stroke: 'var(--ink)', 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
+    }
+    tEl.addEventListener('input', upd);
+    upd();
+  }
+</script>

@@ -1,0 +1,88 @@
+---
+// 핵융합 4장: 밀도와 온도로 보는 플라스마의 크기 감각.
+// 압력 = (n_e + n_i) kT, 열 = 3 n kT, 디바이 길이, 전자 평균 자유 행로(쿨롱 로그 17 고정), 베타 5%에 필요한 자기장.
+---
+<div class="sim" id="ps-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>1억 도의 기체는 얼마나 묽고, 얼마나 세게 미나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="ps-presets" id="ps-presets"></div>
+    <div class="sim-controls">
+      <label>이온 밀도(1m³당 개수)<output id="ps-n-out"></output>
+        <input id="ps-n" type="range" min="16" max="32" step="0.05" value="20" />
+      </label>
+      <label>온도(이온 · 전자 같다고 둠)<output id="ps-t-out"></output>
+        <input id="ps-t" type="range" min="-1" max="2" step="0.01" value="0.949" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>공기(1기압)에 비한 밀도</span><strong id="ps-air"></strong></div>
+      <div><span>압력</span><strong id="ps-p"></strong></div>
+      <div><span>1m³에 담긴 열</span><strong id="ps-e"></strong></div>
+      <div><span>전자가 한 번 부딪히기까지 달리는 거리</span><strong id="ps-mfp"></strong></div>
+      <div><span>디바이 길이(전기가 가려지는 거리)</span><strong id="ps-ld"></strong></div>
+      <div><span>이 압력을 자기장으로 가두려면(베타 5%)</span><strong id="ps-b"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 ITER 목표에 가까운 밀도 10²⁰개/m³, 온도 8.9keV(약 1억 도)다. 공기보다 약 25만 배 묽고, 압력은 약 3기압(자동차 타이어 정도)이다. 1m³에 담긴 열은 약 0.4MJ로, 휘발유 10g이 타는 열과 비슷하다.</li>
+      <li>전자는 다른 입자와 한 번 부딪히기 전에 수 km를 달린다. ITER 도넛 한 바퀴가 약 40m이니 수백 바퀴를 돈다. 그래서 플라스마는 보통 기체처럼 "부딪히며 섞이는" 물질이 아니라 자기장을 따라 흐르는 물질이다(7장).</li>
+      <li>"태양 중심"과 "NIF 압축 순간"을 눌러 보자. 압력이 수천억 기압으로 뛴다. 이 압력을 자기장으로 가둔다면 100만 테슬라가 넘게 필요하다. 그런 자석은 없으니 태양은 중력으로, NIF는 연료가 흩어지기 전의 찰나(관성)로 버틴다.</li>
+      <li>마지막 칸은 7장의 "베타"를 미리 보여 준다. 토카막은 자기장이 버티는 압력의 몇 %만 플라스마 압력으로 쓸 수 있다. 밀도나 온도를 올리면 필요한 자기장이 빠르게 커진다. 13장의 초전도 자석이 중요한 이유다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사. 수소 동위원소 플라스마(전자 수 = 이온 수), 이온과 전자 온도가 같다고 둠. 압력 = 2nkT, 열 = 3nkT. 평균 자유 행로는 전자 열속도 × 전자-이온 충돌 시간(쿨롱 로그 17로 고정)이라 아주 높은 밀도에서는 정확하지 않다. 베타 = 플라스마 압력 ÷ 자기 압력(B²/2μ₀).</p>
+</div>
+<style is:global>
+  #ps-sim .ps-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #ps-sim .ps-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #ps-sim .ps-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('ps-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const nEl = $('ps-n') as HTMLInputElement, tEl = $('ps-t') as HTMLInputElement;
+    const P: [string, number, number][] = [
+      ['KSTAR급', 5e19, 5],
+      ['ITER 목표', 1e20, 8.9],
+      ['태양 중심', 6e31, 1.35],
+      ['NIF 압축 순간', 2.4e31, 5],
+    ];
+    P.forEach(([name, n, T]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = name;
+      b.addEventListener('click', () => { nEl.value = String(Math.log10(n)); tEl.value = String(Math.log10(T)); upd(); });
+      $('ps-presets').appendChild(b);
+    });
+    const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+    const sup = (k: number) => (k < 0 ? '⁻' : '') + String(Math.abs(k)).split('').map((d) => SUP[Number(d)]).join('');
+    const sci = (v: number) => { const k = Math.floor(Math.log10(v)); const m = v / 10 ** k; return `${m.toFixed(1)}×10${sup(k)}`; };
+    const kor = (v: number, unit: string) => {
+      const u: [number, string][] = [[1e12, '조'], [1e8, '억'], [1e4, '만']];
+      for (const [x, n] of u) if (v >= x) return `${(v / x).toFixed(v / x >= 10 ? 0 : 1)}${n} ${unit}`;
+      return `${v >= 10 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v.toPrecision(2)}${unit === '배' ? '' : ' '}${unit}`;
+    };
+    const len = (m: number) => m >= 1000 ? `${(m / 1000).toFixed(m >= 1e4 ? 0 : 1)}km` : m >= 1 ? `${m.toFixed(0)}m` : m >= 1e-3 ? `${(m * 1000).toFixed(1)}mm` : m >= 1e-6 ? `${(m * 1e6).toFixed(0)}μm` : m >= 1e-9 ? `${(m * 1e9).toFixed(1)}nm` : `${(m * 1e12).toFixed(1)}pm`;
+    const energy = (j: number) => j >= 1e9 ? `${kor(j / 1e6, 'MJ')}` : j >= 1e6 ? `${(j / 1e6).toFixed(1)}MJ` : j >= 1e3 ? `${(j / 1e3).toFixed(0)}kJ` : `${j.toPrecision(2)}J`;
+    function upd() {
+      const n = 10 ** Number(nEl.value), T = 10 ** Number(tEl.value);
+      const deg = T * 1.1605e7;
+      $('ps-n-out').textContent = sci(n);
+      $('ps-t-out').textContent = `${T >= 10 ? T.toFixed(0) : T >= 1 ? T.toFixed(1) : T.toFixed(2)}keV (약 ${deg < 1e8 ? Math.round(deg / 1e4).toLocaleString('ko-KR') + '만' : deg < 1e9 ? (deg / 1e8).toFixed(1) + '억' : Math.round(deg / 1e8) + '억'} 도)`;
+      const air = n / 2.5e25;
+      $('ps-air').textContent = air >= 1 ? `${kor(air, '배')} 빽빽` : `${kor(1 / air, '분의 1')}`.replace(' 분의 1', '분의 1');
+      const p = 2 * n * T * 1.602e-16;
+      $('ps-p').textContent = kor(p / 1.013e5, '기압');
+      $('ps-e').textContent = energy(3 * n * T * 1.602e-16);
+      const tau = (3.44e5 * (T * 1e3) ** 1.5) / (n * 1e-6 * 17);
+      const v = 4.19e5 * Math.sqrt(T * 1e3);
+      $('ps-mfp').textContent = len(v * tau);
+      $('ps-ld').textContent = len(7430 * Math.sqrt((T * 1e3) / n));
+      const B = Math.sqrt((2 * 4e-7 * Math.PI * p) / 0.05);
+      $('ps-b').textContent = B >= 1e4 ? `${kor(B, '테슬라')}` : `${B >= 10 ? B.toFixed(0) : B.toFixed(1)}테슬라`;
+    }
+    [nEl, tEl].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
