@@ -1,0 +1,80 @@
+---
+// 원자력 5장: 열 출력 → 전기 출력, 버리는 열과 냉각용 바닷물.
+// 효율은 발전 방식별 대표값, 카르노 한계는 증기(또는 가스) 최고 온도와 냉각수 온도로 계산.
+---
+<div class="sim" id="hb-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>전기 1.4GW를 내려면 열을 얼마나 버려야 하나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="hb-presets" id="hb-presets"></div>
+    <div class="sim-controls">
+      <label>전기 출력<output id="hb-e-out"></output>
+        <input id="hb-e" type="range" min="50" max="1600" step="10" value="1400" />
+      </label>
+      <label>바닷물 온도<output id="hb-sea-out"></output>
+        <input id="hb-sea" type="range" min="5" max="30" step="1" value="15" />
+      </label>
+      <label>배수구에서 허용하는 온도 상승<output id="hb-dt-out"></output>
+        <input id="hb-dt" type="range" min="4" max="12" step="0.5" value="7" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>필요한 열 출력</span><strong id="hb-th"></strong></div>
+      <div><span>바다로 버리는 열</span><strong id="hb-waste"></strong></div>
+      <div><span>필요한 냉각 바닷물</span><strong id="hb-flow"></strong></div>
+      <div><span>이론 한계(카르노) 대비</span><strong id="hb-carnot"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 APR1400이다. 열 약 4GW로 전기 1.4GW를 내고, 나머지 약 2.6GW를 바다에 버린다. 이 열을 7℃ 상승 안에서 버리려면 바닷물이 초당 약 90톤, 올림픽 수영장 하나를 30초마다 채울 만큼 지나가야 한다.</li>
+      <li>"석탄(초초임계)"를 눌러 보자. 증기가 600℃ 안팎으로 훨씬 뜨거워 효율이 높고, 같은 전기에 버리는 열이 약 30% 적다. 원전의 증기는 약 285℃로, 1차 냉각수가 끓지 않게 붙잡아 둘 수 있는 온도의 한계에 묶여 있다.</li>
+      <li>"고온가스로"는 원자로이면서도 효율이 높다. 냉각재로 물 대신 헬륨을 써서 700℃ 이상의 열을 내기 때문이다(10장). 같은 원자력이라도 열의 온도가 효율을 정한다.</li>
+      <li>바닷물 온도를 30℃로 올려 보자. 카르노 한계가 낮아진다. 실제로 여름철 바닷물이 뜨거우면 원전 출력이 조금 떨어지고, 강물을 쓰는 유럽 원전은 폭염 때 배수 온도 규제 때문에 출력을 줄이기도 한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 효율은 대표값(가압경수로 35%, 석탄 초초임계 44%, 고온가스로 40%, 가스 복합화력 60%)으로 고정했고, 바닷물 온도는 카르노 한계 계산에만 쓴다. 카르노 한계 = 1 − (냉각수 절대온도 ÷ 최고 온도의 절대온도), 최고 온도는 가압경수로 증기 285℃, 석탄 600℃, 고온가스로 증기 565℃, 가스터빈 입구 1,400℃로 두었고, 복수기 온도는 바닷물보다 10℃ 높다고 보았다. 버리는 열은 모두 복수기로 간다고 보았고(실제로는 일부가 굴뚝 · 대기로 나간다), 바닷물 열용량은 m³당 약 4.0MJ/℃로 계산했다.</p>
+</div>
+<style is:global>
+  #hb-sim .hb-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #hb-sim .hb-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #hb-sim .hb-presets button.on { border-color: var(--accent); background: var(--surface-2); font-weight: 700; }
+</style>
+<script>
+  const root = document.getElementById('hb-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const TYPES: { name: string; eff: number; tmax: number }[] = [
+      { name: '가압경수로(APR1400)', eff: 0.35, tmax: 285 },
+      { name: '석탄(초초임계)', eff: 0.44, tmax: 600 },
+      { name: '고온가스로', eff: 0.40, tmax: 565 },
+      { name: '가스 복합화력', eff: 0.60, tmax: 1400 },
+    ];
+    let cur = 0;
+    const box = $('hb-presets');
+    TYPES.forEach((t, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = t.name;
+      b.addEventListener('click', () => { cur = i; upd(); });
+      box.appendChild(b);
+    });
+    const eEl = $('hb-e') as HTMLInputElement, sEl = $('hb-sea') as HTMLInputElement, dEl = $('hb-dt') as HTMLInputElement;
+    const gw = (mw: number) => mw >= 1000 ? `약 ${(mw / 1000).toFixed(1)}GW` : `약 ${Math.round(mw).toLocaleString('ko-KR')}MW`;
+    function upd() {
+      const t = TYPES[cur], e = Number(eEl.value), sea = Number(sEl.value), dt = Number(dEl.value);
+      box.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === cur));
+      $('hb-e-out').textContent = `${e.toLocaleString('ko-KR')}MW`;
+      $('hb-sea-out').textContent = `${sea}℃`;
+      $('hb-dt-out').textContent = `${dt}℃`;
+      const th = e / t.eff, waste = th - e;
+      $('hb-th').textContent = `${gw(th)}(효율 ${(t.eff * 100).toFixed(0)}%)`;
+      $('hb-waste').textContent = gw(waste);
+      const flow = waste * 1e6 / (4.0e6 * dt);
+      $('hb-flow').textContent = `초당 약 ${Math.round(flow).toLocaleString('ko-KR')}톤`;
+      const carnot = 1 - (sea + 273.15 + 10) / (t.tmax + 273.15);
+      $('hb-carnot').textContent = `한계 ${(carnot * 100).toFixed(0)}% 중 ${(t.eff / carnot * 100).toFixed(0)}%`;
+    }
+    [eEl, sEl, dEl].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

@@ -1,0 +1,108 @@
+---
+// 원자력 5장: 가압경수로 계통도. 1차(방사성 물) · 2차(증기와 급수) · 3차(바닷물) 세 고리.
+---
+<figure class="pwr-fig">
+  <svg viewBox="0 0 700 368" role="img" aria-label="가압경수로 계통도: 원자로와 증기발생기 사이를 도는 1차 계통, 증기발생기에서 터빈과 복수기를 도는 2차 계통, 복수기를 식히는 바닷물">
+    <!-- 격납건물 -->
+    <path class="ctm" d="M18 340 V120 A140 95 0 0 1 298 120 V340 Z" />
+    <text class="t3" x="30" y="334">격납건물</text>
+
+    <!-- 1차 계통 배관 -->
+    <path class="p1" d="M112 190 H176 V286 H198" />
+    <path class="p1" d="M232 300 V318 H126 V282 H112" />
+    <path class="p1 thin" d="M150 190 V146" />
+
+    <!-- 원자로 -->
+    <rect class="vessel" x="52" y="150" width="60" height="160" rx="26" />
+    <g class="fuel"><line x1="66" y1="222" x2="66" y2="288" /><line x1="76" y1="222" x2="76" y2="288" /><line x1="86" y1="222" x2="86" y2="288" /><line x1="96" y1="222" x2="96" y2="288" /></g>
+    <g class="rod"><line x1="71" y1="160" x2="71" y2="214" /><line x1="91" y1="160" x2="91" y2="214" /></g>
+    <text class="lbl" x="82" y="140" text-anchor="middle">원자로</text>
+    <text class="t3" x="82" y="326" text-anchor="middle">연료 · 제어봉</text>
+
+    <!-- 가압기 -->
+    <rect class="pzr" x="138" y="80" width="24" height="66" rx="12" />
+    <text class="lbl" x="150" y="72" text-anchor="middle">가압기</text>
+
+    <!-- 냉각재 펌프 -->
+    <circle class="pump" cx="160" cy="318" r="11" />
+    <text class="t3" x="160" y="346" text-anchor="middle">냉각재 펌프</text>
+
+    <!-- 증기발생기 -->
+    <rect class="sg" x="198" y="58" width="60" height="250" rx="28" />
+    <path class="p1 thin" d="M212 300 V176 A16 16 0 0 1 244 176 V300" />
+    <path class="p1 thin" d="M220 300 V180 A8 8 0 0 1 236 180 V300" />
+    <line class="sep" x1="208" y1="98" x2="248" y2="98" /><line class="sep" x1="208" y1="108" x2="248" y2="108" />
+    <text class="lbl" x="214" y="48" text-anchor="middle">증기발생기</text>
+    <text class="t3" x="266" y="104">습분분리기</text>
+    <text class="t3" x="266" y="168">U자관</text>
+    <text class="t3" x="266" y="182">약 1만 3천 개</text>
+
+    <!-- 2차 계통: 증기 -->
+    <path class="p2" d="M246 64 V28 H328 V97 H340" />
+    <path class="p2" d="M380 120 V168 H404" />
+    <path class="p2" d="M452 168 H476 V72 H486" />
+
+    <!-- 고압 터빈 -->
+    <path class="tb" d="M340 72 L390 82 L390 112 L340 122 Z" />
+    <text class="lbl" x="365" y="64" text-anchor="middle">고압 터빈</text>
+    <!-- 습분분리재열기 -->
+    <rect class="msr" x="404" y="152" width="48" height="32" rx="6" />
+    <text class="t3" x="428" y="200" text-anchor="middle">습분분리재열기</text>
+    <!-- 저압 터빈 -->
+    <path class="tb" d="M486 82 L560 64 L560 130 L486 112 Z" />
+    <text class="lbl" x="523" y="56" text-anchor="middle">저압 터빈</text>
+    <!-- 축과 발전기 -->
+    <line class="shaft" x1="390" y1="97" x2="486" y2="97" />
+    <line class="shaft" x1="560" y1="97" x2="590" y2="97" />
+    <rect class="gen" x="590" y="78" width="70" height="38" rx="6" />
+    <text class="lbl" x="625" y="102" text-anchor="middle">발전기</text>
+    <path class="elec" d="M660 97 H692" />
+    <text class="t3" x="676" y="88" text-anchor="middle">전기</text>
+
+    <!-- 복수기 -->
+    <rect class="cond" x="490" y="150" width="70" height="64" rx="6" />
+    <path class="p2 thin" d="M523 130 V150" />
+    <text class="lbl" x="484" y="210" text-anchor="end">복수기</text>
+    <!-- 바닷물 -->
+    <path class="p3" d="M692 170 H600 V196 H500" />
+    <path class="p3" d="M500 178 H584 V250 H692" />
+    <text class="t3" x="690" y="162" text-anchor="end">바닷물 들어옴</text>
+    <text class="t3" x="690" y="266" text-anchor="end">7℃쯤 데워져 나감</text>
+
+    <!-- 급수 -->
+    <path class="p2 dash" d="M525 214 V300 H310 V230 H258" />
+    <circle class="pump" cx="420" cy="300" r="11" />
+    <text class="t3" x="420" y="326" text-anchor="middle">급수 펌프 · 급수 가열기</text>
+
+    <!-- 범례 -->
+    <g transform="translate(330 340)">
+      <line class="p1" x1="0" y1="0" x2="22" y2="0" /><text class="t3" x="28" y="4">1차: 방사성 물(약 155기압 · 290~324℃)</text>
+    </g>
+    <g transform="translate(330 356)">
+      <line class="p2" x1="0" y1="0" x2="22" y2="0" /><text class="t3" x="28" y="4">2차: 증기(약 69기압 · 285℃)와 급수</text>
+    </g>
+  </svg>
+  <figcaption>가압경수로 계통도(단순화). 1차 계통은 실제로 두 고리이고 고리마다 증기발생기 1대 · 냉각재 펌프 2대가 있다(APR1400). 저압 터빈은 실제로 여러 대다.</figcaption>
+</figure>
+<style>
+  .pwr-fig { margin: 2rem 0; }
+  .pwr-fig svg { width: 100%; height: auto; display: block; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .pwr-fig figcaption { font-size: .82rem; color: var(--ink-3); margin-top: .5rem; }
+  .pwr-fig text { font-family: inherit; }
+  .pwr-fig .lbl { font-size: 12px; font-weight: 700; fill: var(--ink); }
+  .pwr-fig .t3 { font-size: 10.5px; fill: var(--ink-3); }
+  .pwr-fig .ctm { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 6 4; }
+  .pwr-fig .p1 { fill: none; stroke: var(--qday); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .pwr-fig .p2 { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .pwr-fig .p3 { fill: none; stroke: #3d8b74; stroke-width: 4; stroke-linejoin: round; }
+  .pwr-fig .thin { stroke-width: 2.5; }
+  .pwr-fig .dash { stroke-dasharray: 9 6; stroke-width: 3.5; }
+  .pwr-fig .vessel, .pwr-fig .sg, .pwr-fig .pzr { fill: var(--bg); stroke: var(--ink-2); stroke-width: 2; }
+  .pwr-fig .fuel line { stroke: var(--qday); stroke-width: 5; }
+  .pwr-fig .rod line { stroke: var(--ink-2); stroke-width: 3; }
+  .pwr-fig .pump { fill: var(--bg); stroke: var(--ink-2); stroke-width: 2; }
+  .pwr-fig .sep { stroke: var(--ink-3); stroke-width: 2; }
+  .pwr-fig .tb, .pwr-fig .msr, .pwr-fig .gen, .pwr-fig .cond { fill: var(--bg); stroke: var(--ink-2); stroke-width: 2; }
+  .pwr-fig .shaft { stroke: var(--ink-2); stroke-width: 3; }
+  .pwr-fig .elec { stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 3 3; }
+</style>
