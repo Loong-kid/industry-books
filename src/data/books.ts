@@ -354,6 +354,70 @@ export const books: Book[] = [
       },
     ],
   },
+  {
+    id: 'ess',
+    shelf: '전력',
+    title: 'ESS',
+    subtitle: '배터리 셀 하나에서 1GWh 저장소 계산서까지',
+    lede:
+      '전기를 담는 상자는 왜 2020년대 가장 빨리 크는 전력 산업이 되었나. 리튬 이온이 오가는 원리에서 출발해 양극재 전쟁과 수명 · 화재, 셀에서 컨테이너까지의 시스템, 차익 · 용량 · 보조 서비스로 돈을 버는 법, 미국 세제와 중국 견제, 중국 · 한국 배터리 회사와 시스템 통합 기업, 1GWh 저장소의 계산서까지 한 줄로 이어 읽는다. 전력망 책 15장(저장)에서 시작한 이야기를 산업으로 펼친다.',
+    status: '골격 · 집필 중',
+    started: '2026-12-07',
+    parts: [
+      { id: 'p1', label: 'I', title: '원리', blurb: '왜 저장인가, 그리고 배터리는 어떻게 전기를 담나' },
+      { id: 'p2', label: 'II', title: '기술과 시스템', blurb: '셀에서 저장소까지, 4시간에서 계절까지' },
+      { id: 'p3', label: 'III', title: '경제성', blurb: '얼마에 짓고 무엇으로 버나' },
+      { id: 'p4', label: 'IV', title: '정책과 공급망', blurb: '미국 세제, 중국 견제, 누가 셀을 만드나' },
+      { id: 'p5', label: 'V', title: '돈 · 산업 · 전망', blurb: '통합 기업, 계산서 합산, 투자, 다음 10년' },
+      { id: 'ap', label: '부록', title: '연구 장부', blurb: '물리와 단위, 연표, 용어, 확인할 것들' },
+    ],
+    stackTitle: '산업 지도',
+    stack: [
+      { layer: '수요처', who: '전력망 운영자 · 발전사 · 유틸리티, 데이터센터, 가정 · 상업', to: 'why-storage' },
+      { layer: '개발 · 운영', who: '프로젝트 개발사, 전력 거래 · 운영 소프트웨어', to: 'project-finance' },
+      { layer: '시스템 통합', who: '테슬라 메가팩 · 플루언스 · 중국 통합 기업 · 한국 3사 시스템', to: 'integrators' },
+      { layer: '셀', who: 'CATL · BYD · EVE · 하이시엄, LG에너지솔루션 · 삼성SDI · SK온', to: 'china-makers' },
+      { layer: '소재 · 광물', who: '리튬 · 흑연 · 양극재(에코프로 · 엘앤에프) · 전해질 · 분리막', to: 'supply-chain' },
+    ],
+    thread: {
+      title: '1GWh ESS 계산서',
+      text:
+        '"250MW × 4시간, 곧 1GWh짜리 배터리 저장소를 지으면 얼마가 들고, 무엇으로 돈을 벌고, 세액공제는 받을 수 있으며, 몇 %를 남기나?" 이 질문 하나를 장마다 들고 다닌다. 화학에서 셀 선택을, 수명에서 보강 비용을, 시스템에서 kWh당 원가를, 시장에서 수익을, 미국 세제와 중국 견제에서 공제 여부를 한 줄씩 채운다. 25장에서 미국판과 한국판으로 합산한다.',
+    },
+    keyNumbers: [
+      {
+        value: '112',
+        unit: 'GW',
+        label: '2025년 한 해 세계에 새로 깔린 배터리 저장 설비(307GWh). 1년 전보다 48% 늘었다(1장).',
+        source: 'BloombergNEF',
+        asOf: '2026-05',
+        level: 'press',
+      },
+      {
+        value: '70',
+        unit: '달러/kWh',
+        label: '2025년 정치형 저장용 배터리 팩의 평균 가격. 1년 새 45% 떨어져 처음으로 전기차용보다 싸졌다(13장).',
+        source: 'BloombergNEF 배터리 가격 조사',
+        asOf: '2025-12',
+        level: 'press',
+      },
+      {
+        value: '55%',
+        label: '2026년 착공하는 미국 저장 설비가 세액공제를 받으려면 넘어야 하는 비(非)중국 공급망 비율. 2030년 75%로 오른다(20장).',
+        source: '미국 OBBBA · IRS Notice 2026-15',
+        asOf: '2026-02',
+        level: 'official',
+      },
+      {
+        value: '1,194',
+        unit: 'MW',
+        label: '한국 ESS 중앙계약시장 3차 입찰 규모(역대 최대). 삼성SDI 63%, SK온 37%(16 · 23장).',
+        source: '보도(머니투데이 · 헤럴드경제)',
+        asOf: '2026-11',
+        level: 'press',
+      },
+    ],
+  },
 ];
 
 export const levelText: Record<KeyNumber['level'], string> = {
