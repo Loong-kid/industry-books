@@ -1,0 +1,93 @@
+---
+// 원자력 11장: SMR 학습 곡선 — 몇 기를 지어야 대형 원전 단가에 닿나.
+// N번째 호기 단가 = 첫 호기 단가 × N^(log2(1 − 학습률)) (라이트의 법칙).
+---
+<div class="sim" id="sl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>SMR은 몇 기를 지어야 싸지나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>첫 호기 단가(kW당, 미국 달러)<output id="sl-foak-out"></output>
+        <input id="sl-foak" type="range" min="6000" max="25000" step="500" value="12500" />
+      </label>
+      <label>생산량이 두 배가 될 때마다 단가가 줄어드는 비율(학습률)<output id="sl-lr-out"></output>
+        <input id="sl-lr" type="range" min="-5" max="20" step="1" value="10" />
+      </label>
+      <label>목표 단가(대형 원전과 비교할 값)<output id="sl-tgt-out"></output>
+        <input id="sl-tgt" type="range" min="3000" max="12000" step="250" value="6000" />
+      </label>
+    </div>
+    <svg class="sl-svg" viewBox="0 0 600 220" role="img" aria-label="호기 수에 따른 SMR 단가(가로축 로그)">
+      <g id="sl-grid"></g>
+      <line id="sl-tline" x1="60" x2="590" stroke="var(--qday)" stroke-dasharray="5 4" />
+      <path id="sl-curve" fill="none" stroke="var(--accent)" stroke-width="2.4" />
+      <circle id="sl-dot" r="5" fill="var(--accent)" />
+    </svg>
+    <div class="sim-out">
+      <div><span>10번째 호기 단가</span><strong id="sl-10"></strong></div>
+      <div><span>100번째 호기 단가</span><strong id="sl-100"></strong></div>
+      <div><span>목표 단가에 닿는 호기</span><strong id="sl-n"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값의 첫 호기 단가 1만 2,500달러는 캐나다 달링턴 BWRX-300 4기 사업비(이자 · 예비비 포함 209억 캐나다달러, 1.2GW)를 kW당으로 바꾼 값과 비슷하다. 학습률 10%로 목표 6,000달러에 닿으려면 약 126번째 호기를 지어야 한다. 300MW짜리 126기면 약 38GW, 1.4GW 대형 원전 27기 분량이다.</li>
+      <li>학습률을 20%로 올리면 10번째 호기에 닿는다. 태양광 · 배터리가 보인 학습률이 20% 안팎이다. SMR 지지자들이 기대하는 것은 원전이 이런 공산품처럼 되는 것이다.</li>
+      <li>학습률을 음수(−5%)로 내려 보자. 지을수록 비싸진다. 1970~80년대 미국 · 프랑스 원전이 실제로 이랬다. 규제가 바뀌고 설계가 매번 달라지면 학습 대신 역학습이 일어난다(22장).</li>
+      <li>학습은 같은 설계를 같은 공장에서 끊김 없이 찍어 낼 때만 쌓인다. 전 세계에 80종이 넘는 SMR 설계가 경쟁하는 지금은 어느 한 설계가 수십 기 주문을 받기 어렵다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 라이트의 법칙(누적 생산이 두 배가 될 때마다 단가가 일정 비율 줄어든다)을 썼다. 첫 호기 단가는 부지 공용 설비 · 이자 · 예비비 포함 여부에 따라 크게 달라지고, 실제 학습은 공장 제작 부분에만 일어나며 현장 공사 · 인허가 비용은 덜 줄어든다. 환율은 1캐나다달러 ≈ 0.73미국달러로 어림했다.</p>
+</div>
+<style is:global>
+  #sl-sim .sl-svg { width: 100%; height: auto; display: block; background: var(--bg); border-radius: 8px; color: var(--ink-3); }
+  #sl-sim .sl-svg text { font-size: 11px; fill: var(--ink-3); font-family: inherit; }
+</style>
+<script>
+  const root = document.getElementById('sl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const fEl = $('sl-foak') as HTMLInputElement, lEl = $('sl-lr') as HTMLInputElement, tEl = $('sl-tgt') as HTMLInputElement;
+    const N_MAX = 200, C_MAX = 26000;
+    const X = (n: number) => 60 + Math.log10(n) / Math.log10(N_MAX) * 530;
+    const Y = (c: number) => 195 - c / C_MAX * 180;
+    const mk = (tag: string, a: Record<string, string | number>, txt?: string) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, String(v)); if (txt) e.textContent = txt; return e; };
+    const grid = $('sl-grid');
+    for (let c = 0; c <= 25000; c += 5000) {
+      grid.appendChild(mk('line', { x1: 60, x2: 590, y1: Y(c), y2: Y(c), stroke: 'currentColor', opacity: 0.12 }));
+      grid.appendChild(mk('text', { x: 54, y: Y(c) + 4, 'text-anchor': 'end' }, c === 0 ? '0' : `${c / 1000}천`));
+    }
+    for (const n of [1, 2, 5, 10, 20, 50, 100, 200]) grid.appendChild(mk('text', { x: X(n), y: 212, 'text-anchor': 'middle' }, `${n}기`));
+    grid.appendChild(mk('text', { x: 66, y: 14 }, 'kW당 단가(달러) — 가로축은 누적 호기 수(로그)'));
+    const usd = (v: number) => `약 ${(Math.round(v / 100) * 100).toLocaleString('ko-KR')}달러`;
+    function upd() {
+      const foak = Number(fEl.value), lr = Number(lEl.value) / 100, tgt = Number(tEl.value);
+      const b = Math.log2(1 - lr);
+      const cost = (n: number) => foak * n ** b;
+      $('sl-foak-out').textContent = `${foak.toLocaleString('ko-KR')}달러`;
+      $('sl-lr-out').textContent = `${(lr * 100).toFixed(0)}%`;
+      $('sl-tgt-out').textContent = `${tgt.toLocaleString('ko-KR')}달러`;
+      $('sl-10').textContent = usd(cost(10));
+      $('sl-100').textContent = usd(cost(100));
+      let reach = '';
+      if (foak <= tgt) reach = '첫 호기부터';
+      else if (b >= 0) reach = '닿지 않음';
+      else {
+        const n = Math.ceil((tgt / foak) ** (1 / b));
+        reach = n > 10000 ? '1만 기 넘게' : `${n.toLocaleString('ko-KR')}번째`;
+      }
+      $('sl-n').textContent = reach;
+      const pts: string[] = [];
+      for (let i = 0; i <= 200; i++) {
+        const n = 10 ** (i / 200 * Math.log10(N_MAX));
+        pts.push(`${i ? 'L' : 'M'}${X(n).toFixed(1)},${Y(Math.min(C_MAX, cost(n))).toFixed(1)}`);
+      }
+      $('sl-curve').setAttribute('d', pts.join(''));
+      const tl = $('sl-tline'); tl.setAttribute('y1', Y(tgt).toFixed(1)); tl.setAttribute('y2', Y(tgt).toFixed(1));
+      const dot = $('sl-dot'); dot.setAttribute('cx', X(1).toFixed(1)); dot.setAttribute('cy', Y(foak).toFixed(1));
+    }
+    [fEl, lEl, tEl].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
