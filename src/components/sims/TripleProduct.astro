@@ -1,0 +1,158 @@
+---
+// 핵융합 5장: 삼중곱 지도. 점화 · Q 문턱선은 0차원 에너지 수지(평평한 분포, 제동복사 포함)로 계산.
+// 실험 점은 Wurzel & Hsu, arXiv:2505.03834v6(2025) 표 1 · 2의 중심값(n_i0 · T_i0 · τ_E*).
+---
+<div class="sim" id="tp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>삼중곱 지도: 어디까지 왔고 어디로 가야 하나</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="tp-svg" viewBox="0 0 620 340" role="img" aria-label="이온 온도와 삼중곱 평면 위의 문턱선과 역대 장치 기록">
+      <g id="tp-grid"></g>
+      <g id="tp-lines"></g>
+      <g id="tp-pts"></g>
+      <g id="tp-me"></g>
+    </svg>
+    <div class="tp-legend">
+      <span><i style="background:var(--money)"></i>Q = 1(손익분기)</span>
+      <span><i style="background:var(--note)"></i>Q = 10</span>
+      <span><i style="background:var(--qday)"></i>점화</span>
+      <span><i class="dot"></i>실제 기록</span>
+      <span><i class="ring"></i>목표</span>
+      <span><i class="me"></i>슬라이더 값</span>
+    </div>
+    <div class="sim-controls">
+      <label>이온 밀도(10²⁰개/m³)<output id="tp-n-out"></output>
+        <input id="tp-n" type="range" min="0.05" max="5" step="0.05" value="1" />
+      </label>
+      <label>이온 온도<output id="tp-t-out"></output>
+        <input id="tp-t" type="range" min="1" max="60" step="0.5" value="15" />
+      </label>
+      <label>에너지 가둠 시간<output id="tp-tau-out"></output>
+        <input id="tp-tau" type="range" min="-2" max="1" step="0.01" value="-0.523" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>삼중곱(keV · s/m³)</span><strong id="tp-ntt"></strong></div>
+      <div><span>이 온도에서 Q = 1 문턱</span><strong id="tp-q1"></strong></div>
+      <div><span>예상 플라스마 Q</span><strong id="tp-q"></strong></div>
+      <div><span>가열 중 알파 가열의 몫</span><strong id="tp-fa"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>회색 점이 실제 기록이다. 가장 높은 자기장 가둠 기록(JT-60U, TFTR, JET 1997)은 모두 1990년대에 나왔고, Q = 1 선 바로 아래에서 멈춰 있다. 30년 동안 이 선을 넘은 토카막은 없다.</li>
+      <li>기본값(밀도 10²⁰, 15keV, 0.3초)은 Q = 1 문턱 근처다. 가둠 시간을 1.3초로 늘리면 Q가 10에 이르고, 2초쯤에서 점화(Q 무한대)에 이른다. 손익분기에서 점화까지 같은 온도에서 삼중곱이 약 6배 더 필요하다.</li>
+      <li>온도를 60keV로 올려 보자. 삼중곱 문턱이 오히려 올라간다. 압력이 같다면 너무 뜨거운 것도 손해다. 문턱이 가장 낮은 곳은 13~15keV다.</li>
+      <li>"알파 가열의 몫"이 50%를 넘는 Q = 5 이상을 <strong>연소 플라스마</strong>라 부른다. 플라스마가 외부 가열보다 자기 반응으로 더 데워지는 상태다. ITER(Q = 10)는 3분의 2를 알파 가열로 채운다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 0차원 모형. D-T 50:50, 이온 · 전자 온도 같음, 밀도 · 온도가 장치 전체에서 고르다고 가정, 손실은 가둠 시간과 제동복사만. 실험 점은 플라스마 중심값이라, 가장자리로 갈수록 식고 묽어지는 실제 장치에서는 문턱이 이 선보다 높다. ITER · SPARC 목표점이 점화선 위에 있어도 실제 목표는 각각 Q = 10, Q 약 11이다. 레이저 방식(NIF)은 가둠 시간의 정의가 달라 이 그림에 함께 찍지 않았다.</p>
+</div>
+<style is:global>
+  #tp-sim .tp-svg { width: 100%; height: auto; color: var(--ink-3); }
+  #tp-sim .tp-svg text { font-size: 11.5px; fill: var(--ink-3); font-family: var(--sans); }
+  #tp-sim .tp-legend { display: flex; flex-wrap: wrap; gap: .35rem 1rem; font-size: .82rem; color: var(--ink-2); }
+  #tp-sim .tp-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
+  #tp-sim .tp-legend i.dot, #tp-sim .tp-legend i.ring, #tp-sim .tp-legend i.me { width: 9px; height: 9px; border-radius: 50%; }
+  #tp-sim .tp-legend i.dot { background: var(--ink-3); }
+  #tp-sim .tp-legend i.ring { border: 1.5px dashed var(--ink-2); }
+  #tp-sim .tp-legend i.me { background: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('tp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const C = [1.17302e-9, 1.51361e-2, 7.51886e-2, 4.60643e-3, 1.35e-2, -1.0675e-4, 1.366e-5];
+    function sv(T: number) {
+      const [c1, c2, c3, c4, c5, c6, c7] = C;
+      const th = T / (1 - (T * (c2 + T * (c4 + T * c6))) / (1 + T * (c3 + T * (c5 + T * c7))));
+      const xi = Math.cbrt((34.3827 ** 2) / (4 * th));
+      return c1 * th * Math.sqrt(xi / (1124656 * T ** 3)) * Math.exp(-3 * xi) * 1e-6; // m³/s
+    }
+    const EA = 3520, EF = 17590; // keV
+    const CB = 5.34e-37 / 1.602e-16; // 제동복사 계수, keV · m³/s · keV^-1/2
+    // Q(0 = 점화)에 필요한 삼중곱
+    const thr = (T: number, Q: number) => {
+      const d = (sv(T) / 4) * (EA + (Q ? EF / Q : 0)) - CB * Math.sqrt(T);
+      return d > 0 ? (3 * T * T) / d : Infinity;
+    };
+    const qOf = (T: number, ntt: number) => {
+      const A = (3 * T * T) / ntt + CB * Math.sqrt(T);
+      const den = (4 * A) / sv(T) - EA;
+      return den > 0 ? EF / den : Infinity;
+    };
+    const X0 = 64, X1 = 600, Y0 = 16, Y1 = 290;
+    const lx0 = 0, lx1 = 2, ly0 = 17, ly1 = 23;
+    const sx = (T: number) => X0 + ((Math.log10(T) - lx0) / (lx1 - lx0)) * (X1 - X0);
+    const sy = (v: number) => Y1 - ((Math.log10(v) - ly0) / (ly1 - ly0)) * (Y1 - Y0);
+    const el = (tag: string, a: Record<string, string | number>, txt?: string) => {
+      const e = document.createElementNS(NS, tag);
+      for (const k in a) e.setAttribute(k, String(a[k]));
+      if (txt) e.textContent = txt;
+      return e;
+    };
+    const g = $('tp-grid');
+    [1, 2, 5, 10, 20, 50, 100].forEach((T) => {
+      g.appendChild(el('line', { x1: sx(T), x2: sx(T), y1: Y0, y2: Y1, stroke: 'currentColor', 'stroke-opacity': 0.15 }));
+      g.appendChild(el('text', { x: sx(T), y: Y1 + 15, 'text-anchor': 'middle' }, String(T)));
+    });
+    g.appendChild(el('text', { x: X1, y: Y1 + 31, 'text-anchor': 'end' }, '이온 온도(keV, 로그)'));
+    for (let p = ly0; p <= ly1; p++) {
+      g.appendChild(el('line', { x1: X0, x2: X1, y1: sy(10 ** p), y2: sy(10 ** p), stroke: 'currentColor', 'stroke-opacity': 0.15 }));
+      g.appendChild(el('text', { x: X0 - 6, y: sy(10 ** p) + 4, 'text-anchor': 'end' }, `1e${p}`));
+    }
+    const lines = $('tp-lines');
+    const L: [number, string, string][] = [[1, 'Q = 1', 'var(--money)'], [10, 'Q = 10', 'var(--note)'], [0, '점화', 'var(--qday)']];
+    L.forEach(([Q, name, color]) => {
+      let d = '', pen = false;
+      for (let i = 0; i <= 200; i++) {
+        const T = 10 ** (lx0 + ((lx1 - lx0) * i) / 200);
+        const v = thr(T, Q);
+        if (!isFinite(v) || v > 10 ** ly1) { pen = false; continue; }
+        d += `${pen ? 'L' : 'M'}${sx(T).toFixed(1)},${sy(v).toFixed(1)}`;
+        pen = true;
+      }
+      lines.appendChild(el('path', { d, fill: 'none', stroke: color, 'stroke-width': 2 }));
+    });
+    // [이름, 연도, T, 삼중곱, 목표?, 글자 위치 보정 dx, dy]
+    const pts: [string, string, number, number, boolean, number, number][] = [
+      ['TFTR', '1995', 43, 7.9e20, false, 6, 14],
+      ['JET', '1997', 28, 4.7e20, false, -4, 16],
+      ['JT-60U', '1998', 16.8, 5.6e20, false, -52, -6],
+      ['JET', '2023', 7, 1.4e20, false, -62, 4],
+      ['KSTAR', '2014', 22, 9.6e18, false, 6, 4],
+      ['EAST', '2015', 2.1, 9.6e18, false, 6, 4],
+      ['W7-X', '2017', 3.5, 6.2e19, false, 6, 4],
+      ['ITER 목표', '2039', 20, 7.4e21, true, -88, -6],
+      ['SPARC 목표', '2027', 20, 6.2e21, true, 8, 16],
+    ];
+    const pg = $('tp-pts');
+    pts.forEach(([n, y, T, v, target, dx, dy]) => {
+      if (target) pg.appendChild(el('circle', { cx: sx(T), cy: sy(v), r: 5, fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 1.5, 'stroke-dasharray': '2 2' }));
+      else pg.appendChild(el('circle', { cx: sx(T), cy: sy(v), r: 4.5, fill: 'var(--ink-3)' }));
+      pg.appendChild(el('text', { x: sx(T) + dx, y: sy(v) + dy }, `${n} ${y}`));
+    });
+    const nEl = $('tp-n') as HTMLInputElement, tEl = $('tp-t') as HTMLInputElement, uEl = $('tp-tau') as HTMLInputElement;
+    const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+    const sci = (v: number) => { const k = Math.floor(Math.log10(v)); return `${(v / 10 ** k).toFixed(1)}×10${String(k).split('').map((d) => SUP[Number(d)]).join('')}`; };
+    function upd() {
+      const n = Number(nEl.value) * 1e20, T = Number(tEl.value), tau = 10 ** Number(uEl.value);
+      $('tp-n-out').textContent = Number(nEl.value).toFixed(2);
+      $('tp-t-out').textContent = `${T}keV (약 ${(T * 0.116).toFixed(1)}억 도)`;
+      $('tp-tau-out').textContent = tau >= 1 ? `${tau.toFixed(1)}초` : `${(tau * 1000).toFixed(0)}밀리초`;
+      const ntt = n * T * tau;
+      $('tp-ntt').textContent = sci(ntt);
+      $('tp-q1').textContent = sci(thr(T, 1));
+      const Q = qOf(T, ntt);
+      $('tp-q').textContent = !isFinite(Q) ? '점화(무한대)' : Q >= 10 ? Q.toFixed(0) : Q >= 0.01 ? Q.toFixed(2) : '0.01 미만';
+      const fa = !isFinite(Q) ? 1 : (0.2 * Q) / (0.2 * Q + 1);
+      $('tp-fa').textContent = `${(fa * 100).toFixed(0)}%`;
+      const me = $('tp-me'); me.innerHTML = '';
+      const y = Math.min(Math.max(ntt, 10 ** ly0), 10 ** ly1);
+      me.appendChild(el('circle', { cx: sx(T), cy: sy(y), r: 7, fill: 'var(--accent)', 'fill-opacity': 0.85, stroke: 'var(--surface)', 'stroke-width': 2 }));
+    }
+    [nEl, tEl, uEl].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>

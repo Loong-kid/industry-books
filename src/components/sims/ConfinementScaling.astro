@@ -1,0 +1,96 @@
+---
+// 핵융합 6장: ITER가 설계에 쓰는 가둠 시간 경험식 IPB98(y,2).
+// τE = 0.0562 I^0.93 B^0.15 P^-0.69 n19^0.41 M^0.19 R^1.97 ε^0.58 κ^0.78
+// 단면 모양은 종횡비 R/a = 3.1, 길쭉함 κ = 1.7, 연료 평균 질량 2.5로 고정.
+---
+<div class="sim" id="cs-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>토카막을 키우면 가둠 시간이 얼마나 늘어나나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="cs-presets" id="cs-presets"></div>
+    <div class="sim-controls">
+      <label>도넛 반지름(대반지름 R)<output id="cs-r-out"></output>
+        <input id="cs-r" type="range" min="1" max="9" step="0.05" value="6.2" />
+      </label>
+      <label>자기장(중심)<output id="cs-b-out"></output>
+        <input id="cs-b" type="range" min="1" max="20" step="0.1" value="5.3" />
+      </label>
+      <label>플라스마 전류<output id="cs-i-out"></output>
+        <input id="cs-i" type="range" min="0.3" max="20" step="0.1" value="15" />
+      </label>
+      <label>평균 밀도(10²⁰개/m³)<output id="cs-n-out"></output>
+        <input id="cs-n" type="range" min="0.2" max="5" step="0.05" value="1" />
+      </label>
+      <label>플라스마를 데우는 출력(외부 + 알파)<output id="cs-p-out"></output>
+        <input id="cs-p" type="range" min="1" max="400" step="1" value="87" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>에너지 가둠 시간</span><strong id="cs-tau"></strong></div>
+      <div><span>플라스마 부피</span><strong id="cs-v"></strong></div>
+      <div><span>ITER 기준값 대비</span><strong id="cs-rel"></strong></div>
+      <div><span>안정성 점검(9장)</span><strong id="cs-ok"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 ITER다. 이 식은 가둠 시간 약 3.6초를 준다(설계값 3.7초). 반지름을 JET 크기(약 3m)로 줄이면, 다른 값이 같아도 가둠 시간이 4분의 1 가까이로 준다. 가둠 시간은 반지름의 거의 제곱(1.97제곱)에 비례한다.</li>
+      <li>출력을 87MW에서 두 배로 올리면 가둠 시간이 약 40% 준다(출력의 −0.69제곱). 세게 데울수록 난류가 세져 열이 더 빨리 샌다. 데우기만 해서는 점화에 이르기 어렵다는 뜻이다.</li>
+      <li>자기장 자체의 지수는 0.15로 작다. 그런데 "SPARC"를 눌러 보면 반지름 1.85m의 작은 장치가 가둠 시간 0.6초를 낸다. 강한 자기장(12.2T) 덕분에 전류(8.7MA)와 밀도를 크게 올릴 수 있기 때문이다. 전류를 얼마나 흘릴 수 있는지가 자기장에 비례한다. 안정성 점검 칸이 그것을 보여 준다(13장).</li>
+      <li>작은 반지름에서 전류를 무작정 올리면 안정성 점검이 "전류 한계 초과"로 바뀐다. 밀도를 올리면 "밀도 한계 초과"가 된다. 이 두 한계가 9장의 붕괴와 이어진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">ITER Physics Basis(1999)의 H-모드 경험식 IPB98(y,2). 여러 장치의 측정 자료에 맞춘 식이라 범위 밖(아주 작거나 아주 센 장치)에서는 오차가 커진다. 실제 장치는 이 식보다 10~30% 좋거나 나쁠 수 있다(H 계수). 전류 한계는 가장자리 안전 계수 q95(우칸의 근사식)가 2.5 아래로 떨어질 때(실제 운전은 3 안팎을 지킨다), 밀도 한계는 그린월드 한계 I ÷ (πa²)를 넘을 때로 표시했다.</p>
+</div>
+<style is:global>
+  #cs-sim .cs-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #cs-sim .cs-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #cs-sim .cs-presets button:hover { border-color: var(--accent); }
+  #cs-sim #cs-ok { font-size: 1.05rem; }
+</style>
+<script>
+  const root = document.getElementById('cs-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const ids = ['r', 'b', 'i', 'n', 'p'];
+    const E = Object.fromEntries(ids.map((k) => [k, $('cs-' + k) as HTMLInputElement]));
+    // [이름, R, B, I, n(10^20), P]
+    const P: [string, number, number, number, number, number][] = [
+      ['KSTAR', 1.8, 3.5, 0.8, 0.4, 6],
+      ['JET', 2.96, 3.45, 3.5, 0.6, 25],
+      ['ITER', 6.2, 5.3, 15, 1.01, 87],
+      ['SPARC', 1.85, 12.2, 8.7, 3, 40],
+    ];
+    P.forEach(([name, r, b, i, n, p]) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = name;
+      bt.addEventListener('click', () => { E.r.value = String(r); E.b.value = String(b); E.i.value = String(i); E.n.value = String(n); E.p.value = String(p); upd(); });
+      $('cs-presets').appendChild(bt);
+    });
+    const K = 1.7, A = 3.1, M = 2.5;
+    const tau = (R: number, B: number, I: number, n: number, Pw: number) => 0.0562 * I ** 0.93 * B ** 0.15 * Pw ** -0.69 * (n * 10) ** 0.41 * M ** 0.19 * R ** 1.97 * (1 / A) ** 0.58 * K ** 0.78;
+    const ITER = tau(6.2, 5.3, 15, 1.01, 87);
+    function upd() {
+      const R = +E.r.value, B = +E.b.value, I = +E.i.value, n = +E.n.value, Pw = +E.p.value;
+      $('cs-r-out').textContent = `${R.toFixed(2)}m`;
+      $('cs-b-out').textContent = `${B.toFixed(1)}테슬라`;
+      $('cs-i-out').textContent = `${I.toFixed(1)}MA(메가암페어)`;
+      $('cs-n-out').textContent = n.toFixed(2);
+      $('cs-p-out').textContent = `${Pw}MW`;
+      const t = tau(R, B, I, n, Pw);
+      $('cs-tau').textContent = t >= 1 ? `${t.toFixed(2)}초` : `${(t * 1000).toFixed(0)}밀리초`;
+      const a = R / A;
+      const V = 2 * Math.PI ** 2 * R * a * a * K;
+      $('cs-v').textContent = `${V >= 100 ? Math.round(V).toLocaleString('ko-KR') : V.toFixed(1)}m³`;
+      $('cs-rel').textContent = `${(t / ITER).toFixed(2)}배`;
+      const eps = a / R;
+      const q95 = ((5 * a * a * B * (1 + K * K)) / (2 * R * I)) * ((1.17 - 0.65 * eps) / (1 - eps * eps) ** 2);
+      const nG = I / (Math.PI * a * a);
+      const ok = $('cs-ok');
+      if (q95 < 2.5) { ok.textContent = `전류 한계 초과(q95 ${q95.toFixed(1)})`; ok.style.color = 'var(--qday)'; }
+      else if (n > nG) { ok.textContent = `밀도 한계 초과(한계 ${nG.toFixed(2)})`; ok.style.color = 'var(--qday)'; }
+      else { ok.textContent = `통과(q95 ${q95.toFixed(1)}, 밀도 한계의 ${Math.round((n / nG) * 100)}%)`; ok.style.color = ''; }
+    }
+    ids.forEach((k) => E[k].addEventListener('input', upd));
+    upd();
+  }
+</script>
