@@ -1,0 +1,118 @@
+---
+// 원자력 2장: 결합에너지 곡선과 U-236 분열의 에너지.
+// 곡선 점은 실제 핵종의 핵자당 결합에너지(AME 표의 근사값),
+// 분열 에너지는 반경험적 질량 공식(Bethe–Weizsäcker)으로 계산한 교육용 근사.
+---
+<div class="sim" id="fs-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>우라늄을 두 조각으로 쪼개면 에너지가 얼마나 나오나</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="fs-svg" viewBox="0 0 620 300" role="img" aria-label="핵자당 결합에너지 곡선과 분열 조각의 위치">
+      <g id="fs-grid"></g>
+      <path id="fs-curve" fill="none" stroke="currentColor" stroke-width="2" opacity=".55" />
+      <g id="fs-dots"></g>
+      <g id="fs-split"></g>
+    </svg>
+    <div class="sim-controls">
+      <label>가벼운 조각의 질량수<output id="fs-a-out"></output>
+        <input id="fs-a" type="range" min="72" max="117" step="1" value="95" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>쪼개지는 순간 나오는 에너지</span><strong id="fs-q1"></strong></div>
+      <div><span>조각이 붕괴를 마친 뒤까지 합친 에너지</span><strong id="fs-q2"></strong></div>
+      <div><span>탄소 원자 하나가 탈 때의 몇 배</span><strong id="fs-ratio"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값 95 + 139는 실제 우라늄 분열에서 가장 흔한 조합이다. 쪼개지는 순간 약 165MeV, 조각들이 베타 붕괴로 안정해질 때까지 합치면 약 190MeV가 나온다. 실측값(중성미자 제외 약 200MeV)과 10% 안쪽으로 맞는다.</li>
+      <li>슬라이더를 117(정확히 반으로)로 옮기면 이 공식으로는 에너지가 가장 크다. 그런데 실제로는 반반 분열이 드물고 95 + 139 근처가 가장 흔하다. 원자핵 안의 껍질 구조 때문인데, 이 단순한 공식에는 그 효과가 들어 있지 않다.</li>
+      <li>어느 조합이든 결과는 수억 eV(전자볼트)다. 석탄이 탈 때 탄소 원자 하나가 내는 약 4eV의 약 5천만 배다. 원전 연료가 석탄보다 수백만 배 적게 드는 이유가 이 비율이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 곡선의 점은 실제 핵종의 핵자당 결합에너지(원자질량 평가표의 근사값)이고, 차이가 잘 보이도록 세로축을 6.8~9.1MeV로 잘랐다. 분열 에너지는 U-235가 중성자를 흡수한 U-236이 두 조각과 중성자 2개로 갈라진다고 보고, 반경험적 질량 공식(부피 15.75 · 표면 17.8 · 쿨롱 0.711 · 비대칭 23.7 · 짝짓기 11.18MeV)으로 결합에너지 차이를 계산했다. "쪼개지는 순간"은 조각이 모핵과 같은 양성자 비율을 가진다고 본 값, "붕괴를 마친 뒤"는 각 조각이 가장 안정한 원소까지 베타 붕괴한 뒤의 값이다. 껍질 효과는 없다.</p>
+</div>
+<style is:global>
+  #fs-sim .fs-svg { width: 100%; height: auto; display: block; color: var(--ink-2); background: var(--bg); border-radius: 8px; }
+  #fs-sim .fs-svg text { font-size: 11px; fill: var(--ink-3); font-family: inherit; }
+  #fs-sim .fs-svg .lbl { fill: var(--ink); font-weight: 700; }
+</style>
+<script>
+  const root = document.getElementById('fs-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    // [질량수, 핵자당 결합에너지 MeV, 이름]
+    const PTS: [number, number, string][] = [
+      [2, 1.112, 'H-2'], [3, 2.827, ''], [4, 7.074, 'He-4'], [6, 5.332, ''], [7, 5.606, ''], [9, 6.463, ''], [12, 7.680, 'C-12'], [14, 7.476, ''], [16, 7.976, 'O-16'],
+      [20, 8.032, ''], [24, 8.261, ''], [28, 8.448, ''], [32, 8.493, ''], [40, 8.551, ''], [48, 8.723, ''], [52, 8.776, ''], [56, 8.790, 'Fe-56'], [62, 8.795, ''],
+      [64, 8.736, ''], [84, 8.717, ''], [90, 8.710, ''], [98, 8.635, ''], [120, 8.505, ''], [138, 8.393, ''], [142, 8.346, ''], [158, 8.202, ''], [166, 8.142, ''],
+      [184, 8.005, ''], [195, 7.927, ''], [208, 7.868, 'Pb-208'], [232, 7.615, ''], [235, 7.591, 'U-235'], [238, 7.570, ''],
+    ];
+    const X = (a: number) => 50 + a / 240 * 550;
+    const Y = (b: number) => 270 - (b - 6.8) / 2.3 * 245;
+    const SHOWN = PTS.filter(([, b]) => b >= 6.8);
+    const el = (tag: string, attrs: Record<string, string | number>, text?: string) => {
+      const e = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+      if (text) e.textContent = text;
+      return e;
+    };
+    const grid = $('fs-grid');
+    for (let b = 7; b <= 9.01; b += 0.5) {
+      grid.appendChild(el('line', { x1: 50, x2: 600, y1: Y(b), y2: Y(b), stroke: 'currentColor', opacity: 0.12 }));
+      grid.appendChild(el('text', { x: 44, y: Y(b) + 4, 'text-anchor': 'end' }, b.toFixed(1)));
+    }
+    for (let a = 0; a <= 240; a += 40) grid.appendChild(el('text', { x: X(a), y: 288, 'text-anchor': 'middle' }, String(a)));
+    grid.appendChild(el('text', { x: 600, y: 262, 'text-anchor': 'end' }, '질량수(핵자 수) →'));
+    grid.appendChild(el('text', { x: 54, y: 14 }, '핵자 하나당 결합에너지(MeV) ↑ 클수록 단단하다 · 6.8 아래(수소 · 리튬 등)는 생략'));
+    $('fs-curve').setAttribute('d', SHOWN.map(([a, b], i) => `${i ? 'L' : 'M'}${X(a).toFixed(1)},${Y(b).toFixed(1)}`).join(''));
+    const dots = $('fs-dots');
+    for (const [a, b, n] of SHOWN) {
+      dots.appendChild(el('circle', { cx: X(a), cy: Y(b), r: n ? 3.2 : 2, fill: 'currentColor', opacity: n ? 0.9 : 0.5 }));
+      if (n) dots.appendChild(el('text', { x: X(a) + (a > 200 ? -6 : 6), y: Y(b) + (a === 56 ? -9 : a > 200 ? 18 : 14), 'text-anchor': a > 200 ? 'end' : 'start' }, n));
+    }
+    // 반경험적 질량 공식
+    const B = (A: number, Z: number) => {
+      const N = A - Z;
+      let d = 0;
+      if (Z % 2 === 0 && N % 2 === 0) d = 11.18 / Math.sqrt(A);
+      else if (Z % 2 === 1 && N % 2 === 1) d = -11.18 / Math.sqrt(A);
+      return 15.75 * A - 17.8 * A ** (2 / 3) - 0.711 * Z * (Z - 1) / A ** (1 / 3) - 23.7 * (N - Z) ** 2 / A + d;
+    };
+    const Zbest = (A: number) => { let bz = 1, bb = -1e9; for (let z = 1; z < A; z++) { const v = B(A, z); if (v > bb) { bb = v; bz = z; } } return bz; };
+    const interp = (a: number) => {
+      for (let i = 1; i < PTS.length; i++) if (PTS[i][0] >= a) {
+        const [a0, b0] = PTS[i - 1], [a1, b1] = PTS[i];
+        return b0 + (b1 - b0) * (a - a0) / (a1 - a0);
+      }
+      return PTS[PTS.length - 1][1];
+    };
+    const aEl = $('fs-a') as HTMLInputElement;
+    const split = $('fs-split');
+    function upd() {
+      const a1 = Number(aEl.value), a2 = 234 - a1;
+      const z1 = Math.round(92 * a1 / 234), z2 = 92 - z1;
+      const q1 = B(a1, z1) + B(a2, z2) - B(236, 92);
+      const q2 = B(a1, Zbest(a1)) + B(a2, Zbest(a2)) - B(236, 92);
+      $('fs-a-out').textContent = `${a1} + ${a2} (+ 중성자 2개)`;
+      $('fs-q1').textContent = `약 ${Math.round(q1)}MeV`;
+      $('fs-q2').textContent = `약 ${Math.round(q2)}MeV`;
+      $('fs-ratio').textContent = `약 ${(Math.round(q2 * 1e6 / 4.08 / 1e6) * 100).toLocaleString('ko-KR')}만 배`;
+      split.replaceChildren();
+      const ux = X(236), uy = Y(7.64);
+      split.appendChild(el('line', { x1: 50, x2: 600, y1: uy, y2: uy, stroke: 'var(--accent)', 'stroke-width': 1, opacity: 0.5 }));
+      split.appendChild(el('text', { x: 300, y: uy + 14, 'text-anchor': 'middle' }, '우라늄의 높이 — 조각이 이 선보다 위에 있는 만큼 에너지가 나온다'));
+      for (const a of [a1, a2]) {
+        const x = X(a), y = Y(interp(a));
+        split.appendChild(el('line', { x1: ux, y1: uy, x2: x, y2: y, stroke: 'var(--accent)', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }));
+        split.appendChild(el('circle', { cx: x, cy: y, r: 6, fill: 'var(--accent)' }));
+        split.appendChild(el('text', { x, y: y - 11, 'text-anchor': 'middle', class: 'lbl' }, String(a)));
+      }
+      split.appendChild(el('circle', { cx: ux, cy: uy, r: 6, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2 }));
+    }
+    aEl.addEventListener('input', upd);
+    upd();
+  }
+</script>
