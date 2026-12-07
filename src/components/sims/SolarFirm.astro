@@ -1,0 +1,112 @@
+---
+// 전력망 15장: 1GW 평평한 부하를 태양광 + 배터리로 하루 동안 대기. 시간 단위 시뮬레이션(이틀 돌려 둘째 날 결과).
+---
+<div class="sim" id="sf-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>태양광 + 배터리로 1GW를 24시간 댈 수 있나</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="sf-svg" viewBox="0 0 620 240" role="img" aria-label="시간대별 태양광 발전, 배터리 충방전, 부족분">
+      <g id="sf-grid"></g><g id="sf-draw"></g>
+    </svg>
+    <div class="sf-legend">
+      <span><i style="background:var(--check)"></i>태양광 발전</span>
+      <span><i style="background:var(--money)"></i>배터리 방전</span>
+      <span><i style="background:var(--qday)"></i>부족(다른 전원 필요)</span>
+      <span><i style="background:var(--ink-3)"></i>부하 1GW</span>
+    </div>
+    <div class="sf-presets" id="sf-presets"></div>
+    <div class="sim-controls">
+      <label>태양광 설비<output id="sf-s-out"></output>
+        <input id="sf-s" type="range" min="0" max="12" step="0.5" value="5" />
+      </label>
+      <label>배터리 용량(출력은 용량의 4분의 1)<output id="sf-e-out"></output>
+        <input id="sf-e" type="range" min="0" max="40" step="1" value="16" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>태양광 + 배터리로 채운 몫</span><strong id="sf-share"></strong></div>
+      <div><span>다른 전원이 채울 부족분</span><strong id="sf-short"></strong></div>
+      <div><span>버린 태양광</span><strong id="sf-cur"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(맑은 여름날, 태양광 5GW, 배터리 16GWh)이면 하루를 거의 다 채운다. 낮에는 태양광이 부하를 대고 남는 전기로 배터리를 채워, 밤 동안 배터리가 1GW를 낸다.</li>
+      <li>"맑은 겨울날"로 바꾸면 해가 짧고 낮아 같은 설비로 새벽에 모자란다. 1년 내내 채우려면 겨울 기준으로 설비를 늘려야 하고, 그러면 여름에는 많이 버린다.</li>
+      <li>"흐린 날"에는 태양광이 거의 없어 배터리도 채우지 못한다. 흐린 날이 사흘 이어지면 배터리를 아무리 늘려도 소용없다. 그래서 태양광 + 배터리 전원에도 가스 · 계통 같은 백업이 필요하다.</li>
+      <li>4시간짜리 배터리는 하루 안의 시간 이동에는 강하지만, 며칠 · 계절 단위 부족에는 약하다. 그 영역은 양수 · 장주기 저장 · 수소, 또는 다른 전원의 몫이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 시간 단위 모형. 부하 1GW 고정, 배터리 충방전 효율(왕복) 88%, 출력은 용량 ÷ 4, 시작 충전량 50%로 이틀을 돌려 둘째 날만 집계. 태양광 시간별 이용률은 맑은 여름날 정오 약 75%, 맑은 겨울날 약 50%(일조 시간 짧음), 흐린 날 약 15%로 가정했다.</p>
+</div>
+<style is:global>
+  #sf-sim .sf-svg { width: 100%; height: auto; color: var(--ink-3); }
+  #sf-sim .sf-svg text { font-size: 12px; fill: var(--ink-3); font-family: var(--sans); }
+  #sf-sim .sf-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .82rem; color: var(--ink-2); }
+  #sf-sim .sf-legend i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
+  #sf-sim .sf-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #sf-sim .sf-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #sf-sim .sf-presets button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<script>
+  const root = document.getElementById('sf-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const bell = (rise: number, set: number, peak: number) => Array.from({ length: 24 }, (_, h) => { const t = h + 0.5; if (t <= rise || t >= set) return 0; return peak * Math.sin((Math.PI * (t - rise)) / (set - rise)) ** 1.3; });
+    const DAYS: [string, number[]][] = [
+      ['맑은 여름날', bell(5.5, 19.5, 0.75)],
+      ['맑은 겨울날', bell(7.5, 17.5, 0.5)],
+      ['흐린 날', bell(6, 19, 0.15)],
+    ];
+    let day = 0;
+    const sEl = $('sf-s') as HTMLInputElement, eEl = $('sf-e') as HTMLInputElement;
+    const btns: HTMLButtonElement[] = [];
+    DAYS.forEach(([n], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { day = i; upd(); }); btns.push(b); $('sf-presets').appendChild(b); });
+    const X0 = 44, X1 = 604, Y0 = 14, Y1 = 210, VMAX = 4;
+    const sx = (h: number) => X0 + (h / 24) * (X1 - X0);
+    const sy = (v: number) => Y1 - (Math.min(v, VMAX) / VMAX) * (Y1 - Y0);
+    const g = $('sf-grid');
+    for (let v = 0; v <= VMAX; v++) { g.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'currentColor', 'stroke-opacity': 0.15 })); g.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, `${v}GW`)); }
+    for (let h = 0; h <= 24; h += 6) g.appendChild(el('text', { x: sx(h), y: Y1 + 18, 'text-anchor': 'middle' }, `${h}시`));
+    function upd() {
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === day)));
+      const S = +sEl.value, E = +eEl.value, P = E / 4, eta = Math.sqrt(0.88);
+      $('sf-s-out').textContent = `${S}GW`;
+      $('sf-e-out').textContent = `${E}GWh(출력 ${P.toFixed(1)}GW)`;
+      const cf = DAYS[day][1];
+      let soc = E * 0.5;
+      const rec: { pv: number; dis: number; short: number }[] = [];
+      let served = 0, short = 0, cur = 0;
+      for (let d = 0; d < 2; d++) {
+        for (let h = 0; h < 24; h++) {
+          const pv = S * cf[h];
+          let toLoad = Math.min(pv, 1), surplus = pv - toLoad, need = 1 - toLoad, dis = 0, c = 0;
+          if (surplus > 0) { const ch = Math.min(surplus, P, (E - soc) / eta); soc += ch * eta; c = surplus - ch; }
+          if (need > 0) { dis = Math.min(need, P, soc * eta); soc -= dis / eta; need -= dis; }
+          if (d === 1) { rec.push({ pv: Math.min(pv, 1), dis, short: need }); served += toLoad + dis; short += need; cur += c; }
+        }
+      }
+      $('sf-share').textContent = `${Math.round((served / 24) * 100)}%`;
+      $('sf-short').textContent = `${short.toFixed(1)}GWh`;
+      $('sf-short').style.color = short > 0.5 ? 'var(--qday)' : '';
+      $('sf-cur').textContent = `${cur.toFixed(1)}GWh`;
+      const dr = $('sf-draw'); dr.innerHTML = '';
+      const w = (X1 - X0) / 24 - 2;
+      rec.forEach((r, h) => {
+        const x = sx(h) + 1;
+        let y = Y1;
+        const stack = (v: number, color: string) => { if (v <= 0.001) return; const hgt = (v / VMAX) * (Y1 - Y0); y -= hgt; dr.appendChild(el('rect', { x, y, width: w, height: hgt, fill: color, 'fill-opacity': 0.75 })); };
+        stack(r.pv, 'var(--check)'); stack(r.dis, 'var(--money)'); stack(r.short, 'var(--qday)');
+      });
+      // 태양광 전체 발전 곡선
+      let d2 = '';
+      cf.forEach((c, h) => { d2 += `${h ? 'L' : 'M'}${(sx(h) + (X1 - X0) / 48).toFixed(1)},${sy(S * c).toFixed(1)}`; });
+      dr.appendChild(el('path', { d: d2, fill: 'none', stroke: 'var(--check)', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }));
+      dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(1), y2: sy(1), stroke: 'var(--ink-3)', 'stroke-width': 1.4 }));
+    }
+    [sEl, eEl].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
