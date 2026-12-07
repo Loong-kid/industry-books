@@ -1,0 +1,80 @@
+---
+// 원자력 17장: 원전 연료비 — 우라늄 값이 두 배가 되면 kWh당 원가는 얼마나 오르나.
+// 농축 질량수지와 분리 작업(SWU) 공식 V(x) = (2x − 1) ln(x / (1 − x)).
+---
+<div class="sim" id="fc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>우라늄 값이 두 배가 되면 전기 원가는 얼마나 오르나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>우라늄 정광 가격(U₃O₈, 파운드당)<output id="fc-u-out"></output>
+        <input id="fc-u" type="range" min="20" max="250" step="1" value="90" />
+      </label>
+      <label>농축 가격(SWU당)<output id="fc-s-out"></output>
+        <input id="fc-s" type="range" min="50" max="400" step="5" value="200" />
+      </label>
+      <label>연료 농축도(U-235)<output id="fc-p-out"></output>
+        <input id="fc-p" type="range" min="3" max="5" step="0.1" value="4.5" />
+      </label>
+      <label>꼬리 농도(농축하고 버리는 우라늄의 U-235)<output id="fc-t-out"></output>
+        <input id="fc-t" type="range" min="0.15" max="0.35" step="0.01" value="0.25" />
+      </label>
+      <label>연소도(연료 1톤이 내는 열, GWd/t)<output id="fc-b-out"></output>
+        <input id="fc-b" type="range" min="30" max="65" step="1" value="50" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>연료비(전기 1MWh당)</span><strong id="fc-mwh"></strong></div>
+      <div><span>그중 우라늄 몫</span><strong id="fc-share"></strong></div>
+      <div><span>1.4GW 한 기가 1년에 넣는 농축 연료</span><strong id="fc-fuel"></strong></div>
+      <div><span>그 연료를 위해 캐는 천연 우라늄</span><strong id="fc-nat"></strong></div>
+    </div>
+    <table class="fc-table"><tbody id="fc-rows"></tbody></table>
+    <ol class="sim-try">
+      <li>기본값(2026년 말 시세 수준)에서 원전 연료비는 전기 1MWh당 약 10달러, kWh당 1센트 남짓이다. 그중 우라늄 값은 절반이 안 된다.</li>
+      <li>우라늄 값을 90달러에서 180달러로 두 배 올려 보자. 연료비는 약 50% 오르지만 MWh당 약 5달러, kWh당 0.5센트다. 원전 원가(MWh당 수십~100달러대, 22장)에서 보면 몇 % 수준이다. 가스 발전은 원가의 대부분이 연료비라, 가스 값이 두 배가 되면 원가가 거의 두 배 가까이 오른다.</li>
+      <li>꼬리 농도를 0.25%에서 0.15%로 낮춰 보자. 같은 연료를 만드는 데 캐는 우라늄은 줄고 농축 작업(SWU)은 는다. 우라늄이 비싸고 농축이 싸면 꼬리를 낮추는 것이 이득이고, 반대면 높인다. 농축 회사와 전력회사는 이 계산으로 우라늄과 SWU를 서로 바꿔 쓴다(18장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 우라늄 정광은 U 1kg = U₃O₈ 약 2.6파운드로 환산했다. 변환(파운드당 정광 → UF₆)은 kgU당 60달러, 연료 성형은 kgU당 400달러로 고정한 가정값이다. 열효율 35%, 이용률 90%. 2026년 말 시세는 정광 현물 파운드당 약 90달러(장기 계약 약 98~99달러), 농축 현물 SWU당 약 200달러 안팎이었다. 사용후핵연료 관리 비용은 20장에서 따로 더한다.</p>
+</div>
+<style is:global>
+  #fc-sim .fc-table { display: table; width: 100%; border-collapse: collapse; font-size: .88rem; margin: 0; }
+  #fc-sim .fc-table td { padding: .35rem .5rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  #fc-sim .fc-bar { display: inline-block; height: 9px; border-radius: 3px; background: var(--accent); opacity: .7; vertical-align: 0; margin-right: .4rem; }
+</style>
+<script>
+  const root = document.getElementById('fc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const uEl = $('fc-u') as HTMLInputElement, sEl = $('fc-s') as HTMLInputElement, pEl = $('fc-p') as HTMLInputElement, tEl = $('fc-t') as HTMLInputElement, bEl = $('fc-b') as HTMLInputElement;
+    const XF = 0.00711, CONV = 60, FAB = 400, LB_PER_KGU = 2.5998, EFF = 0.35;
+    const V = (x: number) => (2 * x - 1) * Math.log(x / (1 - x));
+    function upd() {
+      const u = Number(uEl.value), swuP = Number(sEl.value), xp = Number(pEl.value) / 100, xt = Number(tEl.value) / 100, bu = Number(bEl.value);
+      $('fc-u-out').textContent = `${u}달러`;
+      $('fc-s-out').textContent = `${swuP}달러`;
+      $('fc-p-out').textContent = `${(xp * 100).toFixed(1)}%`;
+      $('fc-t-out').textContent = `${(xt * 100).toFixed(2)}%`;
+      $('fc-b-out').textContent = `${bu}`;
+      const feed = (xp - xt) / (XF - xt);                 // 연료 1kg당 천연 우라늄 kg
+      const swu = V(xp) + (feed - 1) * V(xt) - feed * V(XF); // 연료 1kg당 SWU
+      const cU = feed * LB_PER_KGU * u, cC = feed * CONV, cS = swu * swuP, cF = FAB;
+      const tot = cU + cC + cS + cF;                      // 연료 1kg당 달러
+      const mwhPerKg = bu * 24 * EFF;                     // 1kg = bu MWd(열) → MWh(전기)
+      const perMwh = tot / mwhPerKg;
+      $('fc-mwh').textContent = `약 ${perMwh.toFixed(1)}달러`;
+      $('fc-share').textContent = `${(cU / tot * 100).toFixed(0)}%`;
+      const mwhYear = 1400 * 8760 * 0.9;
+      const fuelT = mwhYear / mwhPerKg / 1000;
+      $('fc-fuel').textContent = `약 ${fuelT.toFixed(0)}톤`;
+      $('fc-nat').textContent = `약 ${Math.round(fuelT * feed).toLocaleString('ko-KR')}톤`;
+      const rows: [string, number][] = [['우라늄 정광', cU], ['변환', cC], [`농축(연료 1kg당 ${swu.toFixed(1)} SWU)`, cS], ['연료 성형', cF]];
+      $('fc-rows').innerHTML = rows.map(([n, c]) => `<tr><td>${n}</td><td><span class="fc-bar" style="width:${(c / tot * 120).toFixed(0)}px"></span>${(c / tot * 100).toFixed(0)}%</td><td>MWh당 ${(c / mwhPerKg).toFixed(1)}달러</td></tr>`).join('');
+    }
+    [uEl, sEl, pEl, tEl, bEl].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
