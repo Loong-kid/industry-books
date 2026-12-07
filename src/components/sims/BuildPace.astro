@@ -1,0 +1,83 @@
+---
+// 원자력 27장: 목표를 이루려면 1년에 몇 기를 착공해야 하나.
+---
+<div class="sim" id="bp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>"원전 세 배"를 하려면 1년에 몇 기를 지어야 하나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="bp-presets" id="bp-presets"></div>
+    <div class="sim-controls">
+      <label>지금 설비<output id="bp-now-out"></output>
+        <input id="bp-now" type="range" min="10" max="500" step="5" value="400" />
+      </label>
+      <label>목표 설비<output id="bp-tgt-out"></output>
+        <input id="bp-tgt" type="range" min="10" max="1500" step="10" value="1200" />
+      </label>
+      <label>목표 연도<output id="bp-yr-out"></output>
+        <input id="bp-yr" type="range" min="2035" max="2060" step="1" value="2050" />
+      </label>
+      <label>목표 연도까지 문 닫는 기존 설비 비율<output id="bp-ret-out"></output>
+        <input id="bp-ret" type="range" min="0" max="60" step="5" value="30" />
+      </label>
+      <label>원전 1기 크기<output id="bp-unit-out"></output>
+        <input id="bp-unit" type="range" min="0.3" max="1.6" step="0.1" value="1.2" />
+      </label>
+      <label>공기(착공 → 운전)<output id="bp-ct-out"></output>
+        <input id="bp-ct" type="range" min="4" max="12" step="1" value="7" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>새로 지어야 할 설비</span><strong id="bp-new"></strong></div>
+      <div><span>필요한 착공(1년에)</span><strong id="bp-starts"></strong></div>
+      <div><span>2025년 세계 착공(11기) 대비</span><strong id="bp-ratio"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 세계 원전을 2050년까지 세 배(약 1,200GW)로 늘리는 COP28 목표다. 기존 원전의 약 30%가 그사이 문을 닫는다고 보면 약 920GW를 새로 지어야 하고, 공기 7년을 빼면 착공할 수 있는 기간은 2027~2043년 17년이다. 1.2GW급으로 1년에 약 45기를 착공해야 한다. 2025년 세계 착공은 11기였다.</li>
+      <li>"미국 400GW"를 누르자. 1.2GW급으로 1년에 약 16기를 착공해야 한다. 미국의 마지막 착공 붐인 1970년대 초에도 1년 주문이 수십 기였지만, 그때는 공급망 · 인력이 살아 있었다. 지금 미국은 연간 착공이 0~1기다.</li>
+      <li>원전 1기 크기를 0.3GW(SMR)로 줄이면 착공 기수가 네 배가 된다. SMR로 목표를 채우려면 11장의 학습 곡선이 정말로 작동할 만큼 같은 설계를 수백 기 찍어 내야 한다.</li>
+      <li>"한국 11차 전기본"은 목표 자체가 작아(대형 2기 + SMR 1기) 계산상 착공 속도가 문제가 아니다. 한국의 숙제는 속도보다 정책이 흔들리지 않는 것(26장)과 부지 · 사용후핵연료(20장)다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 새로 지어야 할 설비 = 목표 − 지금 설비 × (1 − 폐쇄 비율). 착공은 올해 다음 해부터 "목표 연도 − 공기"까지 고르게 한다고 보았고, 계속운전 · 출력 증강(23장)으로 기존 설비가 더 오래 남으면 필요한 착공은 줄어든다. 2025년 세계 착공 11기는 WNA 집계 기준이다.</p>
+</div>
+<style is:global>
+  #bp-sim .bp-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #bp-sim .bp-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #bp-sim .bp-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('bp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const el = (id: string) => $(id) as HTMLInputElement;
+    const nowE = el('bp-now'), tgtE = el('bp-tgt'), yrE = el('bp-yr'), retE = el('bp-ret'), unitE = el('bp-unit'), ctE = el('bp-ct');
+    const YEAR_NOW = 2026, STARTS_2025 = 11;
+    const P: [string, number, number, number, number, number][] = [
+      ['세계 세 배(COP28)', 400, 1200, 2050, 30, 1.2],
+      ['미국 400GW', 97, 400, 2050, 25, 1.2],
+      ['한국 11차 전기본(2038)', 26, 30, 2038, 0, 1.4],
+    ];
+    const box = $('bp-presets');
+    P.forEach(([n, a, b, y, r, u]) => { const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = n; bt.addEventListener('click', () => { nowE.value = String(a); tgtE.value = String(b); yrE.value = String(y); retE.value = String(r); unitE.value = String(u); upd(); }); box.appendChild(bt); });
+    function upd() {
+      const now = Number(nowE.value), tgt = Number(tgtE.value), yr = Number(yrE.value), ret = Number(retE.value) / 100, unit = Number(unitE.value), ct = Number(ctE.value);
+      $('bp-now-out').textContent = `${now}GW`;
+      $('bp-tgt-out').textContent = `${tgt}GW`;
+      $('bp-yr-out').textContent = `${yr}년`;
+      $('bp-ret-out').textContent = `${Math.round(ret * 100)}%`;
+      $('bp-unit-out').textContent = `${unit.toFixed(1)}GW`;
+      $('bp-ct-out').textContent = `${ct}년`;
+      const need = Math.max(0, tgt - now * (1 - ret));
+      $('bp-new').textContent = `약 ${Math.round(need).toLocaleString('ko-KR')}GW`;
+      const window = yr - ct - YEAR_NOW;
+      if (window <= 0) { $('bp-starts').textContent = '이미 늦음(공기보다 남은 기간이 짧다)'; $('bp-ratio').textContent = '—'; return; }
+      const units = need / unit / window;
+      $('bp-starts').textContent = `약 ${units.toFixed(units < 10 ? 1 : 0)}기 · ${(need / window).toFixed(1)}GW`;
+      $('bp-ratio').textContent = `${(units / STARTS_2025).toFixed(1)}배`;
+    }
+    [nowE, tgtE, yrE, retE, unitE, ctE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
