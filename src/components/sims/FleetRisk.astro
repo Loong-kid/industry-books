@@ -1,0 +1,65 @@
+---
+// 원자력 16장: 원자로 하나의 노심손상빈도가 원전 함대 전체에서는 얼마가 되나.
+// 사건 수 기댓값 λ = 빈도 × 기수 × 연수, 한 번 이상 일어날 확률 = 1 − e^(−λ) (포아송).
+---
+<div class="sim" id="fr-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>원자로 하나에 "10만 년에 한 번"이면 충분한가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="fr-presets" id="fr-presets"></div>
+    <div class="sim-controls">
+      <label>원자로 1기 · 1년당 노심손상빈도<output id="fr-cdf-out"></output>
+        <input id="fr-cdf" type="range" min="-7" max="-3" step="0.1" value="-5" />
+      </label>
+      <label>원자로 수<output id="fr-n-out"></output>
+        <input id="fr-n" type="range" min="1" max="1300" step="1" value="420" />
+      </label>
+      <label>기간<output id="fr-y-out"></output>
+        <input id="fr-y" type="range" min="1" max="80" step="1" value="50" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>누적 원자로 · 년</span><strong id="fr-ry"></strong></div>
+      <div><span>노심 손상 사고 기댓값</span><strong id="fr-lam"></strong></div>
+      <div><span>한 번 이상 일어날 확률</span><strong id="fr-p"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 세계 원전 약 420기를 50년 돌리는 경우다. 원자로마다 10만 년에 한 번(10⁻⁵)이어도, 함대 전체로는 50년 동안 한 번 이상 일어날 확률이 약 19%다.</li>
+      <li>"1960~70년대 설계"를 누르자(10⁻⁴). 같은 함대에서 50년 동안 약 2번이 기댓값이다. 실제로 세계 원전은 지금까지 약 2만 원자로 · 년 동안 노심이 녹은 사고를 세 번(스리마일 · 체르노빌 · 후쿠시마, 원자로 기준 5기) 겪었다. 경험으로 본 빈도는 대략 10⁻⁴ 수준이다.</li>
+      <li>"3세대+ · SMR 목표"(10⁻⁷)로 내리면 원전을 세 배로 늘려도 50년 동안 한 번 이상 일어날 확률이 1% 아래로 내려간다. 신형 원전이 노심손상빈도를 낮추려는 이유는 원자로 하나가 아니라 **함대 전체**의 확률 때문이다.</li>
+      <li>단, 이 빈도는 확률론적 안전성 평가로 계산한 값이다. 후쿠시마의 해일처럼 계산에 제대로 넣지 못한 사건은 이 숫자에 들어 있지 않다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 원자로마다 사고가 서로 독립적으로, 일정한 빈도로 일어난다고 본 포아송 계산이다. 실제로는 같은 부지의 여러 원자로가 같은 지진 · 해일로 함께 손상될 수 있고(후쿠시마 1~3호기), 설계 · 운영이 개선되며 빈도가 시간에 따라 줄어든다. 세계 누적 운전 경험 약 2만 원자로 · 년은 IAEA PRIS 기준 대략값이다.</p>
+</div>
+<style is:global>
+  #fr-sim .fr-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #fr-sim .fr-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #fr-sim .fr-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('fr-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const cEl = $('fr-cdf') as HTMLInputElement, nEl = $('fr-n') as HTMLInputElement, yEl = $('fr-y') as HTMLInputElement;
+    const P: [string, number][] = [['1960~70년대 설계', -4], ['현행 규제 목표', -5], ['3세대+ · SMR 목표', -7]];
+    const box = $('fr-presets');
+    P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { cEl.value = String(v); upd(); }); box.appendChild(b); });
+    const sup = (e: number) => String(e).replace('-', '⁻').replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]);
+    function upd() {
+      const lc = Number(cEl.value), cdf = 10 ** lc, n = Number(nEl.value), y = Number(yEl.value);
+      const ex = Math.floor(lc), man = 10 ** (lc - ex);
+      $('fr-cdf-out').textContent = `${man.toFixed(1)} × 10${sup(ex)} (약 ${Math.round(1 / cdf).toLocaleString('ko-KR')}년에 한 번)`;
+      $('fr-n-out').textContent = `${n.toLocaleString('ko-KR')}기`;
+      $('fr-y-out').textContent = `${y}년`;
+      const ry = n * y, lam = cdf * ry, p = 1 - Math.exp(-lam);
+      $('fr-ry').textContent = ry.toLocaleString('ko-KR');
+      $('fr-lam').textContent = lam >= 0.1 ? `약 ${lam.toFixed(1)}번` : `약 ${lam.toFixed(3)}번`;
+      $('fr-p').textContent = p >= 0.995 ? '거의 확실' : p >= 0.01 ? `약 ${(p * 100).toFixed(0)}%` : `약 ${(p * 100).toFixed(2)}%`;
+    }
+    [cEl, nEl, yEl].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
