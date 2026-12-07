@@ -1,0 +1,116 @@
+---
+// 원자력 4장: 붕괴열 — 끄고 나서도 얼마나 뜨거운가.
+// Way–Wigner 근사식 P/P0 = 0.0622 [t^-0.2 − (t + T)^-0.2] (t: 정지 후 초, T: 운전 기간 초).
+---
+<div class="sim" id="dh-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>원자로를 끈 뒤에도 얼마나 뜨거운가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="dh-presets">
+      <button type="button" data-t="0">1초</button>
+      <button type="button" data-t="3.556">1시간</button>
+      <button type="button" data-t="4.936">1일</button>
+      <button type="button" data-t="5.782">1주</button>
+      <button type="button" data-t="7.499">1년</button>
+      <button type="button" data-t="8.499">10년</button>
+    </div>
+    <div class="sim-controls">
+      <label>정지 후 지난 시간<output id="dh-t-out"></output>
+        <input id="dh-t" type="range" min="0" max="8.6" step="0.01" value="3.556" />
+      </label>
+      <label>정지 전 열 출력<output id="dh-p-out"></output>
+        <input id="dh-p" type="range" min="100" max="4500" step="1" value="3983" />
+      </label>
+      <label>정지 전에 돌린 기간<output id="dh-op-out"></output>
+        <input id="dh-op" type="range" min="1" max="1460" step="1" value="540" />
+      </label>
+    </div>
+    <svg class="dh-svg" viewBox="0 0 600 200" role="img" aria-label="정지 후 시간에 따른 붕괴열(로그 눈금)">
+      <g id="dh-grid"></g>
+      <path id="dh-line" fill="none" stroke="currentColor" stroke-width="2" opacity=".6" />
+      <circle id="dh-dot" r="5" fill="var(--accent)" />
+    </svg>
+    <div class="sim-out">
+      <div><span>정지 전 출력 대비</span><strong id="dh-frac"></strong></div>
+      <div><span>남은 열</span><strong id="dh-mw"></strong></div>
+      <div><span>이 열을 물을 끓여서만 식히면</span><strong id="dh-water"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 APR1400(열 출력 3,983MW)을 18개월 돌리고 끈 지 1시간 뒤다. 출력의 약 1%, 약 40MW가 남는다. 2kW 전기 주전자 2만 개를 켜 둔 셈이고, 냉각수 공급이 끊기면 물이 시간당 약 58톤씩 끓어 없어진다.</li>
+      <li>"1초"를 누르면 약 6%, 240MW다. 원자로를 끄는 순간 출력은 6%로 뚝 떨어지지만 0이 되지 않는다. 이것이 정지 직후 몇 분 동안 비상 냉각이 가장 바쁜 이유다.</li>
+      <li>"1일", "1주"로 옮겨 보자. 하루 뒤에도 약 18MW, 일주일 뒤에도 약 10MW다. 후쿠시마 1~3호기는 지진 약 50분 뒤 전원을 모두 잃었고, 이 열을 식히지 못해 하루 이틀 사이에 노심이 녹았다(15장).</li>
+      <li>"1년"에서는 약 1.3MW, "10년"에서는 약 130kW로 내려간다(이 근사식은 긴 시간에서 실제보다 조금 크게 나온다). 꺼낸 사용후핵연료를 몇 년은 물속에서 식혀야 하고, 그 뒤에야 공기로 식히는 금속 · 콘크리트 용기로 옮기는 이유다(20장). 실제 사용후핵연료는 원자로 1기분을 한꺼번에 꺼내지 않고 3분의 1씩 나눠 꺼낸다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 1950년대의 Way–Wigner 근사식 P/P₀ = 0.0622 × [t⁻⁰·² − (t + T)⁻⁰·²]를 썼다(t: 정지 후 시간, T: 정지 전 운전 기간, 단위 초). 정지 후 10초~100일 구간에서 실제 표준 곡선(ANS-5.1)과 대체로 수십 % 안에서 맞고, 1초 이전과 수년 이후에는 오차가 커진다. 물 소모량은 30℃ 물을 100℃로 데워 모두 증발시키는 데 kg당 약 2.55MJ이 든다고 보고 계산했다.</p>
+</div>
+<style is:global>
+  #dh-sim .dh-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #dh-sim .dh-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #dh-sim .dh-presets button:hover { border-color: var(--accent); }
+  #dh-sim .dh-svg { width: 100%; height: auto; display: block; background: var(--bg); border-radius: 8px; color: var(--ink-3); }
+  #dh-sim .dh-svg text { font-size: 11px; fill: var(--ink-3); font-family: inherit; }
+</style>
+<script>
+  const root = document.getElementById('dh-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const tEl = $('dh-t') as HTMLInputElement, pEl = $('dh-p') as HTMLInputElement, oEl = $('dh-op') as HTMLInputElement;
+    const frac = (t: number, T: number) => 0.0622 * (t ** -0.2 - (t + T) ** -0.2);
+    const LT_MIN = 0, LT_MAX = 8.6, LF_MIN = -6, LF_MAX = -1;
+    const X = (lt: number) => 60 + (lt - LT_MIN) / (LT_MAX - LT_MIN) * 530;
+    const Y = (lf: number) => 180 - (lf - LF_MIN) / (LF_MAX - LF_MIN) * 165;
+    const mk = (tag: string, a: Record<string, string | number>, txt?: string) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, String(v)); if (txt) e.textContent = txt; return e; };
+    const grid = $('dh-grid');
+    const yl: Record<number, string> = { [-1]: '10%', [-2]: '1%', [-3]: '0.1%', [-4]: '0.01%', [-5]: '0.001%', [-6]: '' };
+    for (let lf = LF_MIN; lf <= LF_MAX; lf++) {
+      grid.appendChild(mk('line', { x1: 60, x2: 590, y1: Y(lf), y2: Y(lf), stroke: 'currentColor', opacity: 0.12 }));
+      grid.appendChild(mk('text', { x: 54, y: Y(lf) + 4, 'text-anchor': 'end' }, yl[lf]));
+    }
+    const xt: [number, string][] = [[0, '1초'], [1.778, '1분'], [3.556, '1시간'], [4.936, '1일'], [6.415, '1달'], [7.499, '1년'], [8.499, '10년']];
+    for (const [lt, s] of xt) {
+      grid.appendChild(mk('line', { x1: X(lt), x2: X(lt), y1: 15, y2: 180, stroke: 'currentColor', opacity: 0.08 }));
+      grid.appendChild(mk('text', { x: X(lt), y: 195, 'text-anchor': 'middle' }, s));
+    }
+    const dur = (s: number) => {
+      if (s < 60) return `${s.toFixed(s < 10 ? 1 : 0)}초`;
+      if (s < 3600) return `${(s / 60).toFixed(0)}분`;
+      if (s < 86400) return `${(s / 3600).toFixed(1)}시간`;
+      if (s < 86400 * 60) return `${(s / 86400).toFixed(1)}일`;
+      if (s < 3.156e7 * 2) return `${(s / 2.63e6).toFixed(1)}개월`;
+      return `${(s / 3.156e7).toFixed(1)}년`;
+    };
+    const power = (mw: number) => mw >= 1 ? `약 ${mw.toLocaleString('ko-KR', { maximumFractionDigits: mw >= 10 ? 0 : 1 })}MW` : `약 ${(mw * 1000).toLocaleString('ko-KR', { maximumFractionDigits: 0 })}kW`;
+    function upd() {
+      const lt = Number(tEl.value), t = 10 ** lt, P = Number(pEl.value), T = Number(oEl.value) * 86400;
+      const f = frac(t, T);
+      $('dh-t-out').textContent = dur(t);
+      $('dh-p-out').textContent = `${P.toLocaleString('ko-KR')}MW(열)`;
+      $('dh-op-out').textContent = Number(oEl.value) >= 60 ? `${(Number(oEl.value) / 30.4).toFixed(0)}개월` : `${oEl.value}일`;
+      $('dh-frac').textContent = f >= 0.001 ? `${(f * 100).toFixed(2)}%` : `${(f * 100).toFixed(4)}%`;
+      const mw = f * P;
+      $('dh-mw').textContent = power(mw);
+      const kgs = mw * 1e6 / 2.55e6;
+      const th = kgs * 3600 / 1000;
+      $('dh-water').textContent = th >= 1 ? `시간당 약 ${th.toLocaleString('ko-KR', { maximumFractionDigits: th >= 10 ? 0 : 1 })}톤` : `하루 약 ${(th * 24).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}톤`;
+      const pts: string[] = [];
+      for (let i = 0; i <= 200; i++) {
+        const l = LT_MIN + i / 200 * (LT_MAX - LT_MIN);
+        const v = frac(10 ** l, T);
+        if (v <= 0) break;
+        const lf = Math.max(LF_MIN, Math.min(LF_MAX, Math.log10(v)));
+        pts.push(`${i ? 'L' : 'M'}${X(l).toFixed(1)},${Y(lf).toFixed(1)}`);
+      }
+      $('dh-line').setAttribute('d', pts.join(''));
+      const dot = $('dh-dot');
+      dot.setAttribute('cx', X(lt).toFixed(1));
+      dot.setAttribute('cy', Y(Math.max(LF_MIN, Math.min(LF_MAX, Math.log10(f)))).toFixed(1));
+    }
+    [tEl, pEl, oEl].forEach((e) => e.addEventListener('input', upd));
+    root.querySelectorAll<HTMLButtonElement>('[data-t]').forEach((b) => b.addEventListener('click', () => { tEl.value = b.dataset.t!; upd(); }));
+    upd();
+  }
+</script>
