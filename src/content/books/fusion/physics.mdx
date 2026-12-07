@@ -5,12 +5,168 @@ order: 101
 label: "A"
 question: "본문에서 미뤄 둔 단위와 식은 무엇인가?"
 goals:
-  - "keV · MeV · 테슬라 · 삼중곱의 단위를 정확히 쓴다"
-  - "반응률 · 가둠 시간 · 출력 밀도 식을 한곳에서 본다"
-status: outline
+  - "keV · 테슬라 · 삼중곱 같은 단위를 정확히 쓴다"
+  - "반응률 · 로슨 기준 · 자기장 · 벽 손상 · 삼중수소 · 원가 식을 한곳에서 본다"
+status: draft
 updated: 2026-12-07
+asOf: 2026-12-07
 ---
 
-## 다룰 것
+본문은 그림과 계산기로 설명하고, 식은 여기에 모은다. 각 절 끝의 괄호는 그 식을 쓴 장이다. 원자력 책 [부록 A](../../nuclear/physics/)의 전력 단위(W · Wh · MWe · MWth)와 균등화 발전원가 식을 함께 본다.
 
-- 에너지와 온도 단위, 반응률 근사식, 출력 밀도와 베타 · 자기장, 로슨 기준 유도, 연료 소비량
+## 에너지와 온도
+
+| 양 | 값 |
+|---|---|
+| 1eV | 1.602 × 10⁻¹⁹J |
+| 1keV를 온도로 | 약 1,160만 K(1.1605 × 10⁷K) |
+| 1억 도 | 약 8.6keV |
+| 입자 하나의 평균 운동에너지 | $\tfrac{3}{2}kT$ |
+| 1MeV | 1.602 × 10⁻¹³J |
+
+플라스마 물리에서는 $kT$를 그대로 "온도"라 부르고 keV로 적는다(4장).
+
+## 반응 에너지와 연료량
+
+D-T 반응 에너지는 결합에너지 차이(또는 질량 차이 × $c^2$)로 17.59MeV다. 운동량 보존으로 헬륨 3.52MeV, 중성자 14.07MeV로 나뉜다(2장).
+
+$$
+E_\mathrm{kin,n} : E_\mathrm{kin,\alpha} = m_\alpha : m_\mathrm{n} \approx 4 : 1
+$$
+
+D-T 연료 1kg이 다 타면 약 3.37 × 10¹⁴J다. 핵융합 출력 1GW를 1년(3.156 × 10⁷초) 내면 반응 수는
+
+$$
+N = \frac{10^9 \times 3.156 \times 10^7}{17.59 \times 1.602 \times 10^{-13}} \approx 1.12 \times 10^{27}
+$$
+
+이고, 삼중수소 약 56kg, 중수소 약 37kg, 리튬-6 약 112kg에 해당한다(2 · 17장).
+
+## 반응률
+
+두 연료의 밀도가 $n_1$, $n_2$일 때 1m³에서 1초에 일어나는 반응 수와 핵융합 출력 밀도는
+
+$$
+R = n_1 n_2 \langle \sigma v \rangle, \qquad p_f = R \, E_f
+$$
+
+다. D와 T를 반반($n_1 = n_2 = n/2$) 섞으면 $R = \tfrac{n^2}{4}\langle\sigma v\rangle$이다(2장).
+
+열평균 반응률은 Bosch · Hale(1992) 근사식으로 계산했다. 온도 $T$(keV)에 대해
+
+$$
+\theta = \frac{T}{1 - \dfrac{T(C_2 + T(C_4 + T C_6))}{1 + T(C_3 + T(C_5 + T C_7))}}, \qquad \xi = \left(\frac{B_G^2}{4\theta}\right)^{1/3}
+$$
+
+$$
+\langle \sigma v \rangle = C_1 \, \theta \sqrt{\frac{\xi}{m_r c^2 \, T^3}} \, e^{-3\xi} \quad [\mathrm{cm^3/s}]
+$$
+
+D-T의 상수는 $B_G$ = 34.3827√keV, $m_r c^2$ = 1,124,656keV, $C_1$ = 1.17302 × 10⁻⁹, $C_2$ = 1.51361 × 10⁻², $C_3$ = 7.51886 × 10⁻², $C_4$ = 4.60643 × 10⁻³, $C_5$ = 1.35 × 10⁻², $C_6$ = −1.0675 × 10⁻⁴, $C_7$ = 1.366 × 10⁻⁵다. 10keV에서 약 1.14 × 10⁻¹⁶cm³/s, 최고점은 약 64keV에서 약 8.9 × 10⁻¹⁶cm³/s다.
+
+## 쿨롱 장벽과 가모프 봉우리
+
+전하 $Z_1$, $Z_2$인 두 원자핵이 거리 $r$(fm)에 있을 때의 전기적 위치에너지(3장):
+
+$$
+V = 1.44\,\mathrm{MeV \cdot fm} \times \frac{Z_1 Z_2}{r}
+$$
+
+터널링 확률과 가모프 에너지($\alpha \approx 1/137$은 미세구조상수):
+
+$$
+P(E) \approx \exp\!\left(-\sqrt{E_G/E}\right), \qquad E_G = 2 m_r c^2 (\pi \alpha Z_1 Z_2)^2
+$$
+
+반응이 가장 많이 일어나는 에너지(가모프 봉우리):
+
+$$
+E_0 = \left(\frac{E_G \, (kT)^2}{4}\right)^{1/3}
+$$
+
+D-T의 $E_G$ ≈ 1,182keV, 10keV에서 $E_0$ ≈ 31keV다.
+
+## 로슨 기준
+
+담긴 열 $W = 3nT$(이온 · 전자 각각 $\tfrac{3}{2}nT$), 알파 가열 $p_\alpha = \tfrac{n^2}{4}\langle\sigma v\rangle E_\alpha$, 제동복사 $p_\mathrm{br} = C_B Z_\mathrm{eff} n^2 \sqrt{T}$($C_B$ ≈ 5.35 × 10⁻³⁷W · m³ · keV^-1/2). 가열 $p_h = p_f/Q$를 넣어 정상 상태 수지를 풀면(5장)
+
+$$
+n T \tau_E = \frac{3T^2}{\tfrac{1}{4}\langle\sigma v\rangle\left(E_\alpha + E_f/Q\right) - C_B \sqrt{T}}
+$$
+
+다. $Q \to \infty$(점화)면 괄호 안이 $E_\alpha$만 남는다. 평평한 분포 가정에서 D-T 점화 최소 삼중곱은 약 2.95 × 10²¹keV · s/m³(14keV), Q = 1은 약 4.7 × 10²⁰(13.5keV)다. 이상 점화 온도(알파 가열 = 제동복사)는 약 4.3keV다(6장).
+
+## Q와 전력 수지
+
+$$
+Q_p = \frac{P_f}{P_h}, \qquad P_\mathrm{th} = 0.8 P_f M + 0.2 P_f + P_h, \qquad Q_\mathrm{eng} = \frac{\eta_\mathrm{th} P_\mathrm{th}}{P_h/\eta_h + P_\mathrm{aux}}, \qquad f_\mathrm{recirc} = \frac{1}{Q_\mathrm{eng}}
+$$
+
+$M$은 블랭킷 에너지 증배, $\eta_\mathrm{th}$는 열 → 전기 효율, $\eta_h$는 가열 장치 벽플러그 효율, $P_\mathrm{aux}$는 그 밖의 소내 전력이다(18장).
+
+## 자기장
+
+라머 반지름과 자이로 주파수(7장):
+
+$$
+r_L = \frac{m v_\perp}{|q| B}, \qquad f = \frac{|q| B}{2\pi m}
+$$
+
+자기 압력과 베타, 출력 밀도(7 · 13장):
+
+$$
+p_B = \frac{B^2}{2\mu_0}, \qquad \beta = \frac{p}{p_B}, \qquad p_f \propto p^2 \propto \beta^2 B^4
+$$
+
+| 자기장 | 자기 압력 |
+|---|---|
+| 5.3T(ITER 중심) | 약 1.1 × 10⁷Pa(약 110기압) |
+| 10T | 약 4.0 × 10⁷Pa(약 390기압) |
+| 12.2T(SPARC 중심) | 약 5.9 × 10⁷Pa(약 590기압) |
+| 20T(고온 초전도 코일) | 약 1.6 × 10⁸Pa(약 1,570기압) |
+
+15keV D-T에서 출력 밀도 ≈ 8.4 × 10⁻⁶ × $p^2$(W/m³, $p$는 Pa). 13장 계산기의 중심 자기장은 $B_0 = B_\mathrm{coil}(R - a - \Delta)/R$로 근사했다($\Delta$는 코일과 플라스마 사이 두께).
+
+## 토카막 경험식과 한계
+
+IPB98(y,2) 가둠 시간(6장). $I$(MA), $B$(T), $P$(MW), $\bar n$(10¹⁹/m³), $M$(평균 질량), $R$(m), $\varepsilon = a/R$, $\kappa$(길쭉함):
+
+$$
+\tau_E = 0.0562\, I^{0.93} B^{0.15} P^{-0.69} \bar{n}^{0.41} M^{0.19} R^{1.97} \varepsilon^{0.58} \kappa^{0.78}
+$$
+
+그린월드 밀도 한계(9장): $n_G = I/(\pi a^2)$, 단위 10²⁰/m³.
+
+## 플라스마의 크기 감각
+
+압력 $p = 2nkT$, 디바이 길이 $\lambda_D \approx 7{,}430\sqrt{T_\mathrm{eV}/n}$m. 전자-이온 충돌 시간 $\tau_e \approx 3.44 \times 10^5\, T_\mathrm{eV}^{3/2} / (n_\mathrm{cm^{-3}} \ln\Lambda)$초(쿨롱 로그 $\ln\Lambda$ ≈ 17)와 전자 열속도로 평균 자유 행로를 어림했다(4장).
+
+## 벽 손상과 교체
+
+강철에서 중성자 벽 부하 1MW · 년/m²당 약 10dpa, 헬륨 약 110appm(약 10appm/dpa). 교체 주기(달력 연수)는
+
+$$
+t_\mathrm{life} = \frac{\mathrm{dpa}_\mathrm{limit}}{10 \times \Gamma_n \times f_\mathrm{peak} \times A}
+$$
+
+다. $\Gamma_n$은 평균 벽 부하(MW/m²), $f_\mathrm{peak}$은 가장 센 곳의 배수, $A$는 가동률이다(16장). 가동률은 $A = (1 - u)/(1 + \sum_i t_{\mathrm{out},i}/L_i)$로 놓았다($u$는 예기치 않은 정지 비율, $t_\mathrm{out}$은 교체 정지 기간, $L$은 전출력 수명, 19장).
+
+## 삼중수소
+
+반감기 12.32년, 붕괴 상수 $\lambda = \ln 2/12.32 \approx 0.0563$/년. 17장의 단순 모형:
+
+$$
+I_\mathrm{start} = \frac{\dot m}{f_b \eta_f} t_p + \dot m \, t_r, \qquad \dot I_\mathrm{net} = \dot m_\mathrm{yr}(\mathrm{TBR} - 1) - \lambda I_\mathrm{start}, \qquad t_d = \frac{I_\mathrm{start}}{\dot I_\mathrm{net}}
+$$
+
+$\dot m$은 하루 연소량, $f_b \eta_f$는 연소율 × 주입 효율, $t_p$는 처리 시간, $t_r$은 예비 일수, $t_d$는 배가 시간이다.
+
+## 원가
+
+균등화 발전원가는 원자력 책 부록 A와 같은 식이다. 건설비 $C$(kW당), 공기 $T$, 자본 비용 $r$, 운전 $n$년, 가동률 $A$일 때
+
+$$
+\mathrm{IDC} = \frac{1}{T}\sum_{t=0}^{T-1}(1+r)^{T-t-0.5}, \qquad \mathrm{CRF} = \frac{r(1+r)^n}{(1+r)^n - 1}
+$$
+
+MWh당 자본비 = $C \times \mathrm{IDC} \times \mathrm{CRF} / (8.76 A)$. 핵융합은 여기에 블랭킷 교체비(1회 비용 ÷ 교체 주기 ÷ 연간 발전량)를 더한다(25장).
