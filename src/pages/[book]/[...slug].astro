@@ -23,6 +23,7 @@ import SpeedupBreakEven from '../../components/sims/SpeedupBreakEven.astro';
 import QDayClock from '../../components/sims/QDayClock.astro';
 import CapacityNeed from '../../components/sims/CapacityNeed.astro';
 import FissionSplit from '../../components/sims/FissionSplit.astro';
+import ReactorPeriod from '../../components/sims/ReactorPeriod.astro';
 import QkdDistance from '../../components/sims/QkdDistance.astro';
 import ForecastDecomposer from '../../components/sims/ForecastDecomposer.astro';
 import RunwayCalc from '../../components/sims/RunwayCalc.astro';
@@ -75,7 +76,7 @@ const next = chapters[idx + 1];
 const href = (c: (typeof chapters)[number]) => `${base}${bookId}/${chapterSlug(c.id)}/`;
 const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
 const isAppendix = d.order >= 100;
-const components = { Box, Claim, Term, Quiz, Timeline, QecOverhead, BlochSphere, TwoQubit, Grover, NoiseBudget, QvEstimator, ThermalPop, RuntimeScale, LossBudget, GapChart, FridgeFleet, ControlBudget, SpeedupBreakEven, QDayClock, QkdDistance, ForecastDecomposer, AmplitudeArrows, RunwayCalc, RoadmapSlip, LayerTimeline, FreqCrack, RotorMachine, XorPad, EcbPattern, KeySearchCost, DhExchange, PaintMix, ModPow, RsaToy, FactorCost, EcAdd, HashLab, HandshakeTime, CertRenewal, RatchetDemo, TimingLeak, GroverKey, LatticeCvp, Bb84, Circuit, CapacityNeed, FissionSplit };
+const components = { Box, Claim, Term, Quiz, Timeline, QecOverhead, BlochSphere, TwoQubit, Grover, NoiseBudget, QvEstimator, ThermalPop, RuntimeScale, LossBudget, GapChart, FridgeFleet, ControlBudget, SpeedupBreakEven, QDayClock, QkdDistance, ForecastDecomposer, AmplitudeArrows, RunwayCalc, RoadmapSlip, LayerTimeline, FreqCrack, RotorMachine, XorPad, EcbPattern, KeySearchCost, DhExchange, PaintMix, ModPow, RsaToy, FactorCost, EcAdd, HashLab, HandshakeTime, CertRenewal, RatchetDemo, TimingLeak, GroverKey, LatticeCvp, Bb84, Circuit, CapacityNeed, FissionSplit, ReactorPeriod };
 ---
 <Base
   title={`${d.title} — ${book.title}`}

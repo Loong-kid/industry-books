@@ -1,0 +1,116 @@
+---
+// 원자력 3장: 증배계수 k와 지발중성자 — 출력이 얼마나 빨리 변하나.
+// 지발중성자 1군 점동특성 방정식의 안정 주기(인아워 방정식의 큰 근)를 쓴다.
+// β = 0.0065(U-235), λ = 0.0767/s(1군 평균, 평균 지연 약 13초), 즉발 중성자 세대 시간 Λ = 1e-4 s.
+---
+<div class="sim" id="rp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>k를 조금 바꾸면 출력은 얼마나 빨리 변하나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="rp-presets">
+      <button type="button" data-k="0.995">k = 0.995 (끄는 중)</button>
+      <button type="button" data-k="1.0005">k = 1.0005</button>
+      <button type="button" data-k="1.003">k = 1.003</button>
+      <button type="button" data-k="1.008">k = 1.008 (즉발 임계 넘음)</button>
+    </div>
+    <div class="sim-controls">
+      <label>중성자 증배계수 k<output id="rp-k-out"></output>
+        <input id="rp-k" type="range" min="0.99" max="1.01" step="0.0001" value="1.001" />
+      </label>
+      <label class="rp-check"><input id="rp-d" type="checkbox" /> 지발중성자가 없다고 가정하기(실제로는 불가능)</label>
+    </div>
+    <svg class="rp-svg" viewBox="0 0 600 220" role="img" aria-label="시간에 따른 출력 변화(로그 눈금)">
+      <g id="rp-grid"></g>
+      <path id="rp-line" fill="none" stroke="var(--accent)" stroke-width="2.4" />
+    </svg>
+    <div class="sim-out">
+      <div><span>반응도</span><strong id="rp-rho"></strong></div>
+      <div><span>출력이 두 배(또는 절반)가 되는 시간</span><strong id="rp-dbl"></strong></div>
+      <div><span>10초 뒤 출력</span><strong id="rp-10"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값 k = 1.001은 분열 1,000번이 다음 세대에 1,001번을 낳는 상태다. 출력이 두 배가 되는 데 약 50초가 걸린다. 운전원과 제어봉이 따라가기에 충분한 시간이다.</li>
+      <li>같은 k에서 "지발중성자가 없다고 가정하기"를 켜 보자. 두 배가 되는 시간이 약 0.07초로 줄고, 10초 뒤 출력은 10⁴³배가 넘는다. 원자로를 사람이 다룰 수 있는 것은 전적으로 분열 중성자의 0.65%가 몇 초 늦게 나오기 때문이다.</li>
+      <li>"즉발 임계 넘음"을 눌러 보자. k − 1이 지발중성자 비율(약 0.0065)을 넘으면 늦게 오는 중성자 없이도 연쇄반응이 커진다. 지발중성자가 있어도 출력이 약 0.05초마다 두 배가 된다. 이 선을 <strong>즉발 임계</strong>라고 하고, 체르노빌 4호기가 이 선을 넘었다(14장).</li>
+      <li>k를 1보다 작게 하면 출력이 순간 뚝 떨어진 뒤 천천히 준다. 남은 부분은 늦게 나오는 중성자가 다 나올 때까지 기다려야 해서, 아무리 k를 낮춰도 이 계산기에서는 절반이 되는 데 약 9초, 실제 원자로에서는 약 55초보다 빨라지지 않는다. 원자로는 빨리 꺼지지만 한순간에 0이 되지는 않는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 지발중성자를 한 묶음(평균 지연 약 13초)으로 본 점동특성 방정식의 안정 주기만 그렸고, 제어봉을 넣은 직후의 순간적인 급변(즉발 도약)은 출력 배수에만 반영했다. U-235 연료의 지발중성자 비율 0.65%, 즉발 중성자의 세대 시간 0.1밀리초를 썼다. 실제 원자로는 지발중성자를 여섯 묶음으로 나누고, 온도가 오르면 k가 저절로 내려가는 되먹임(4장)이 있어 이렇게 계속 커지지 않는다.</p>
+</div>
+<style is:global>
+  #rp-sim .rp-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #rp-sim .rp-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #rp-sim .rp-presets button:hover { border-color: var(--accent); }
+  #rp-sim .rp-check { display: flex; gap: .5rem; align-items: center; font-size: .9rem; }
+  #rp-sim .rp-svg { width: 100%; height: auto; display: block; background: var(--bg); border-radius: 8px; color: var(--ink-3); }
+  #rp-sim .rp-svg text { font-size: 11px; fill: var(--ink-3); font-family: inherit; }
+</style>
+<script>
+  const root = document.getElementById('rp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const kEl = $('rp-k') as HTMLInputElement, dEl = $('rp-d') as HTMLInputElement;
+    const BETA = 0.0065, LAM = 0.0767, GEN = 1e-4;
+    const T_MAX = 30, LOG_MIN = -2, LOG_MAX = 6;
+    const X = (t: number) => 60 + t / T_MAX * 530;
+    const Y = (lg: number) => 195 - (lg - LOG_MIN) / (LOG_MAX - LOG_MIN) * 180;
+    const grid = $('rp-grid');
+    const mk = (tag: string, a: Record<string, string | number>, txt?: string) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, String(v)); if (txt) e.textContent = txt; return e; };
+    for (let lg = LOG_MIN; lg <= LOG_MAX; lg += 2) {
+      grid.appendChild(mk('line', { x1: 60, x2: 590, y1: Y(lg), y2: Y(lg), stroke: 'currentColor', opacity: lg === 0 ? 0.35 : 0.12 }));
+      grid.appendChild(mk('text', { x: 46, y: Y(lg) + 4, 'text-anchor': 'end' }, ({ '-2': '0.01배', '0': '1배', '2': '100배', '4': '1만 배', '6': '100만 배' } as Record<string, string>)[String(lg)]));
+    }
+    for (let t = 0; t <= T_MAX; t += 10) grid.appendChild(mk('text', { x: X(t), y: 212, 'text-anchor': 'middle' }, `${t}초`));
+    grid.appendChild(mk('text', { x: 66, y: 14 }, '처음 출력을 1로 둔 출력 배수(로그 눈금, 100만 배에서 자름)'));
+    // 안정 주기의 역수 ω (1/s)
+    function omega(rho: number, delayed: boolean) {
+      if (!delayed) return rho / GEN;
+      const b = GEN * LAM + BETA - rho;
+      return (-b + Math.sqrt(b * b + 4 * GEN * rho * LAM)) / (2 * GEN);
+    }
+    const fmtT = (s: number) => {
+      const a = Math.abs(s);
+      if (a < 1e-3) return `${(a * 1e6).toFixed(0)}마이크로초`;
+      if (a < 1) return `${(a * 1e3).toFixed(a < 0.01 ? 1 : 0)}밀리초`;
+      if (a < 120) return `${a.toFixed(1)}초`;
+      if (a < 7200) return `${(a / 60).toFixed(1)}분`;
+      return `${(a / 3600).toFixed(1)}시간`;
+    };
+    const fmtX = (lg: number) => {
+      if (lg > 6) return `약 10^${Math.floor(lg)}배`;
+      const v = 10 ** lg;
+      if (v >= 100) return `약 ${Math.round(v).toLocaleString('ko-KR')}배`;
+      if (v >= 0.01) return `약 ${v.toFixed(v >= 10 ? 0 : 2)}배`;
+      return `약 10^${Math.floor(lg)}배`;
+    };
+    function upd() {
+      const k = Number(kEl.value), delayed = !dEl.checked;
+      const rho = (k - 1) / k;
+      const w = omega(rho, delayed);
+      // 즉발 도약: 지발중성자가 있고 ρ 가 β 보다 작으면 출력이 β/(β-ρ) 배로 순간 이동
+      const jump = delayed && rho < BETA ? BETA / (BETA - rho) : 1;
+      $('rp-k-out').textContent = k.toFixed(4);
+      const pcm = rho * 1e5;
+      $('rp-rho').textContent = `${pcm >= 0 ? '+' : ''}${pcm.toFixed(0)}pcm (${(rho / BETA).toFixed(2)}달러)`;
+      $('rp-dbl').textContent = Math.abs(w) < 1e-9 ? '변하지 않음' : `${w > 0 ? '두 배' : '절반'} ${fmtT(Math.LN2 / Math.abs(w))}`;
+      const lg10 = Math.log10(jump) + w * 10 / Math.LN10;
+      $('rp-10').textContent = fmtX(lg10);
+      const pts: string[] = [];
+      for (let i = 0; i <= 300; i++) {
+        const t = i / 300 * T_MAX;
+        let lg = (t === 0 ? 0 : Math.log10(jump)) + w * t / Math.LN10;
+        const clipped = lg > LOG_MAX;
+        lg = Math.max(LOG_MIN, Math.min(LOG_MAX, lg));
+        pts.push(`${i ? 'L' : 'M'}${X(t).toFixed(1)},${Y(lg).toFixed(1)}`);
+        if (clipped) break;
+      }
+      $('rp-line').setAttribute('d', pts.join(''));
+    }
+    [kEl, dEl].forEach((e) => e.addEventListener('input', upd));
+    root.querySelectorAll<HTMLButtonElement>('[data-k]').forEach((b) => b.addEventListener('click', () => { kEl.value = b.dataset.k!; dEl.checked = false; upd(); }));
+    upd();
+  }
+</script>
