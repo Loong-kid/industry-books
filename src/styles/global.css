@@ -237,8 +237,8 @@ article.chapter { max-width: var(--measure); padding: 2.5rem 0 6rem; min-width: 
 .box > .box-title svg { flex: none; }
 .box > :last-child { margin-bottom: 0; }
 .box p { margin: 0 0 .7rem; }
-.box.qday, .box.lock, .box.plant, .box.reactor, .box.grid, .box.ess { background: var(--qday-soft); border-color: color-mix(in srgb, var(--qday) 35%, transparent); }
-.box.qday > .box-title, .box.lock > .box-title, .box.plant > .box-title, .box.reactor > .box-title, .box.grid > .box-title, .box.ess > .box-title { color: var(--qday); }
+.box.qday, .box.lock, .box.plant, .box.reactor, .box.grid, .box.ess, .box.solar { background: var(--qday-soft); border-color: color-mix(in srgb, var(--qday) 35%, transparent); }
+.box.qday > .box-title, .box.lock > .box-title, .box.plant > .box-title, .box.reactor > .box-title, .box.grid > .box-title, .box.ess > .box-title, .box.solar > .box-title { color: var(--qday); }
 .box.money { background: var(--money-soft); border-color: color-mix(in srgb, var(--money) 35%, transparent); }
 .box.money > .box-title { color: var(--money); }
 .box.check { background: var(--check-soft); border-color: color-mix(in srgb, var(--check) 35%, transparent); }
