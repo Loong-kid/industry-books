@@ -1,0 +1,76 @@
+---
+// 핵융합 15장: 디버터 판에 떨어지는 열속. q = P_sep × (1 − f_rad) × 바깥쪽 몫 ÷ (2πR × λq × 펼침 계수).
+---
+<div class="sim" id="df-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>디버터 판 1m²에 떨어지는 열</h4>
+  </div>
+  <div class="sim-body">
+    <div class="df-presets" id="df-presets"></div>
+    <div class="sim-controls">
+      <label>플라스마 밖으로 나오는 열(가둠 경계를 넘는 출력)<output id="df-p-out"></output>
+        <input id="df-p" type="range" min="10" max="500" step="5" value="100" />
+      </label>
+      <label>대반지름<output id="df-r-out"></output>
+        <input id="df-r" type="range" min="1" max="9" step="0.1" value="6.2" />
+      </label>
+      <label>열이 실려 나오는 띠의 폭(바깥쪽 가장자리)<output id="df-l-out"></output>
+        <input id="df-l" type="range" min="0.5" max="5" step="0.1" value="1" />
+      </label>
+      <label>디버터에 닿기 전 빛으로 흩뿌리는 몫<output id="df-f-out"></output>
+        <input id="df-f" type="range" min="0" max="95" step="1" value="0" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>디버터 판 최고 열속</span><strong id="df-q"></strong></div>
+      <div><span>재료 한계(약 10MW/m²) 대비</span><strong id="df-x"></strong></div>
+      <div><span>출력 ÷ 대반지름(배기 난이도)</span><strong id="df-pr"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 ITER급(100MW, 대반지름 6.2m, 띠 폭 1mm)에서 빛으로 흩뿌리지 않았을 때다. 판 열속이 약 57MW/m², 재료 한계의 5~6배다. 가정용 전기레인지 화구(약 0.1MW/m²)의 수백 배, 태양 표면이 내는 열(약 63MW/m²)에 가깝다.</li>
+      <li>"빛으로 흩뿌리는 몫"을 85%로 올려야 10MW/m² 아래로 내려온다. ITER가 가장자리에 질소 · 네온을 넣어 열의 대부분을 빛으로 바꾸는(분리 운전) 이유다.</li>
+      <li>"우리 발전소"를 누르자. 나오는 열이 250MW로 늘고 대반지름은 4.4m로 줄어, 80%를 흩뿌려도 약 40MW/m²로 한계의 4배이고, 95%를 흩뿌려야 겨우 한계에 닿는다. 작고 센 장치일수록 배기가 어렵다. 출력 ÷ 대반지름이 ITER의 3~4배다.</li>
+      <li>띠 폭은 장치를 키워도 거의 늘지 않는다(ITER 예측 약 1mm). 이 좁은 띠가 핵융합 배기 문제의 근원이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사. 나온 열의 3분의 2가 바깥쪽 디버터로 간다고 놓고, 띠가 디버터 판에서 자기장선의 펼침과 판의 기울기로 약 30배 넓어진다고 고정했다. 실제 설계는 판 모양 · 자기장 배치에 따라 이 계수가 크게 다르다. 태양 표면 열은 슈테판-볼츠만 법칙으로 계산(5,778K).</p>
+</div>
+<style is:global>
+  #df-sim .df-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #df-sim .df-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #df-sim .df-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('df-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const E = { p: $('df-p') as HTMLInputElement, r: $('df-r') as HTMLInputElement, l: $('df-l') as HTMLInputElement, f: $('df-f') as HTMLInputElement };
+    const P: [string, number, number, number, number][] = [
+      ['ITER급, 흩뿌리지 않음', 100, 6.2, 1, 0],
+      ['ITER급, 85% 흩뿌림', 100, 6.2, 1, 85],
+      ['우리 발전소, 80% 흩뿌림', 250, 4.4, 1, 80],
+      ['우리 발전소, 95% 흩뿌림', 250, 4.4, 1, 95],
+    ];
+    P.forEach(([n, p, r, l, f]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+      b.addEventListener('click', () => { E.p.value = String(p); E.r.value = String(r); E.l.value = String(l); E.f.value = String(f); upd(); });
+      $('df-presets').appendChild(b);
+    });
+    function upd() {
+      const p = +E.p.value, r = +E.r.value, l = +E.l.value / 1000, f = +E.f.value / 100;
+      $('df-p-out').textContent = `${p}MW`;
+      $('df-r-out').textContent = `${r.toFixed(1)}m`;
+      $('df-l-out').textContent = `${(+E.l.value).toFixed(1)}mm`;
+      $('df-f-out').textContent = `${Math.round(f * 100)}%`;
+      const area = 2 * Math.PI * r * l * 30;
+      const q = (p * (1 - f) * (2 / 3)) / area;
+      $('df-q').textContent = `${q >= 10 ? q.toFixed(0) : q.toFixed(1)}MW/m²`;
+      $('df-q').style.color = q > 10 ? 'var(--qday)' : '';
+      $('df-x').textContent = `${(q / 10).toFixed(1)}배`;
+      $('df-pr').textContent = `${(p / r).toFixed(0)}MW/m`;
+    }
+    Object.values(E).forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

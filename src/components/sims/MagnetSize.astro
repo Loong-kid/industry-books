@@ -1,0 +1,94 @@
+---
+// 핵융합 13장: 코일 최대 자기장 → 플라스마 중심 자기장 → 같은 핵융합 출력을 내는 데 필요한 장치 크기.
+// 출력 밀도 = k p², p = β B²/(2μ₀), k는 15keV D-T 값. 중심 자기장 = 코일 자기장 × (R − a − Δ)/R.
+---
+<div class="sim" id="ms-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>자석을 세게 만들면 토카막은 얼마나 작아지나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="ms-presets" id="ms-presets"></div>
+    <div class="sim-controls">
+      <label>코일이 견디는 최대 자기장<output id="ms-bc-out"></output>
+        <input id="ms-bc" type="range" min="6" max="25" step="0.1" value="12.5" />
+      </label>
+      <label>목표 핵융합 출력<output id="ms-pf-out"></output>
+        <input id="ms-pf" type="range" min="100" max="3000" step="50" value="1500" />
+      </label>
+      <label>베타(플라스마 압력 ÷ 자기 압력)<output id="ms-b-out"></output>
+        <input id="ms-b" type="range" min="1" max="6" step="0.1" value="3" />
+      </label>
+      <label>코일과 플라스마 사이 두께(블랭킷 · 차폐)<output id="ms-d-out"></output>
+        <input id="ms-d" type="range" min="0.3" max="1.8" step="0.05" value="1.2" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>필요한 대반지름</span><strong id="ms-r"></strong></div>
+      <div><span>플라스마 중심 자기장</span><strong id="ms-bax"></strong></div>
+      <div><span>플라스마 부피</span><strong id="ms-v"></strong></div>
+      <div><span>벽 1m²가 받는 중성자 출력</span><strong id="ms-w"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 저온 초전도(니오븀-주석) 코일 12.5T로 핵융합 1,500MW를 내는 발전소다. 대반지름 약 6.3m, ITER보다 조금 큰 장치가 된다.</li>
+      <li>"고온 초전도 20T"를 누르면 대반지름이 약 4.4m, 부피가 3분의 1로 준다. 코일 자기장은 1.6배인데 부피는 3배 작아진다. 출력이 자기장의 네제곱에 비례하기 때문이다(7장).</li>
+      <li>그런데 넷째 칸을 보자. 같은 출력을 작은 벽 면적으로 받으니 벽 1m²가 받는 중성자가 1.6MW에서 3.3MW로 두 배가 된다. 벽이 두 배 빨리 닳는다(16장). 작게 만드는 것에도 대가가 있다.</li>
+      <li>블랭킷 · 차폐 두께를 줄이면 코일이 플라스마에 가까워져 중심 자기장이 오른다. 그러나 차폐가 얇으면 중성자가 초전도 코일까지 와서 코일을 망가뜨린다. 두께는 삼중수소 증식(17장)과 코일 보호가 정한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 0차원 모형. D-T 15keV에서 출력 밀도 ≈ 8.4 × 10⁻⁶ × 압력²(W/m³, 압력은 Pa), 종횡비 R/a = 3, 길쭉함 1.8로 고정. 중심 자기장은 코일 자기장이 거리에 반비례해 줄어든다고 놓았다. ITER 조건(코일 11.8T, 베타 2.5%, 500MW, 두께 1.2m)에서 중심 자기장 약 5.4T, 부피 약 720m³로 실제(5.3T, 830m³)와 비슷하게 나온다. 가둠 시간(Q)은 따로 따지지 않았다(6장).</p>
+</div>
+<style is:global>
+  #ms-sim .ms-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #ms-sim .ms-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #ms-sim .ms-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('ms-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const E = { bc: $('ms-bc') as HTMLInputElement, pf: $('ms-pf') as HTMLInputElement, b: $('ms-b') as HTMLInputElement, d: $('ms-d') as HTMLInputElement };
+    const P: [string, number, number, number, number][] = [
+      ['ITER 조건', 11.8, 500, 2.5, 1.2],
+      ['저온 초전도 발전소', 12.5, 1500, 3, 1.2],
+      ['고온 초전도 20T', 20, 1500, 3, 1.2],
+      ['고온 초전도 23T · 얇은 차폐', 23, 1500, 3, 0.9],
+    ];
+    P.forEach(([n, bc, pf, b, d]) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = n;
+      bt.addEventListener('click', () => { E.bc.value = String(bc); E.pf.value = String(pf); E.b.value = String(b); E.d.value = String(d); upd(); });
+      $('ms-presets').appendChild(bt);
+    });
+    const mu0 = 4e-7 * Math.PI, K = 8.37e-6, A = 3, KAP = 1.8;
+    function solve(Bc: number, beta: number, Pf: number, D: number) {
+      let lo = 0.5, hi = 30;
+      for (let i = 0; i < 80; i++) {
+        const R = (lo + hi) / 2, a = R / A;
+        const Bax = (Bc * (R - a - D)) / R;
+        if (Bax <= 0) { lo = R; continue; }
+        const p = (beta * Bax * Bax) / (2 * mu0);
+        const V = 2 * Math.PI ** 2 * R * a * a * KAP;
+        if (K * p * p * V > Pf * 1e6) hi = R; else lo = R;
+      }
+      const R = (lo + hi) / 2, a = R / A;
+      const Bax = (Bc * (R - a - D)) / R;
+      const V = 2 * Math.PI ** 2 * R * a * a * KAP;
+      const S = 4 * Math.PI ** 2 * R * a * Math.sqrt((1 + KAP * KAP) / 2);
+      return { R, Bax, V, w: (0.8 * Pf) / S };
+    }
+    function upd() {
+      const Bc = +E.bc.value, Pf = +E.pf.value, beta = +E.b.value / 100, D = +E.d.value;
+      $('ms-bc-out').textContent = `${Bc.toFixed(1)}테슬라`;
+      $('ms-pf-out').textContent = `${Pf.toLocaleString('ko-KR')}MW`;
+      $('ms-b-out').textContent = `${(+E.b.value).toFixed(1)}%`;
+      $('ms-d-out').textContent = `${D.toFixed(2)}m`;
+      const r = solve(Bc, beta, Pf, D);
+      $('ms-r').textContent = r.R >= 29 ? '30m 넘음' : `${r.R.toFixed(1)}m`;
+      $('ms-bax').textContent = `${r.Bax.toFixed(1)}테슬라`;
+      $('ms-v').textContent = `${Math.round(r.V).toLocaleString('ko-KR')}m³`;
+      $('ms-w').textContent = `${r.w.toFixed(1)}MW`;
+    }
+    Object.values(E).forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>
