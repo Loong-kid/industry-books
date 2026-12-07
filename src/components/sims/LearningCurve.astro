@@ -1,35 +1,35 @@
 ---
 // ESS 13장: 라이트의 법칙(누적 생산 2배마다 가격 일정 비율 하락) + 원료 바닥값으로 저장용 팩 가격 전망.
 ---
-<div class="sim" id="lc-sim">
+<div class="sim" id="lrn-sim">
   <div class="sim-head">
     <span class="tag">계산기</span>
     <h4>저장용 배터리 팩 값은 어디까지 떨어지나</h4>
   </div>
   <div class="sim-body">
-    <svg class="lc-svg" viewBox="0 0 620 240" role="img" aria-label="연도별 저장용 팩 가격 전망">
-      <g id="lc-grid"></g><g id="lc-draw"></g>
+    <svg class="lrn-svg" viewBox="0 0 620 240" role="img" aria-label="연도별 저장용 팩 가격 전망">
+      <g id="lrn-grid"></g><g id="lrn-draw"></g>
     </svg>
-    <div class="lc-legend">
+    <div class="lrn-legend">
       <span><i style="background:var(--accent)"></i>팩 가격 전망</span>
       <span><i style="background:var(--money)"></i>원료 바닥값</span>
     </div>
-    <div class="lc-presets" id="lc-presets"></div>
+    <div class="lrn-presets" id="lrn-presets"></div>
     <div class="sim-controls">
-      <label>학습률(누적 생산 2배마다 떨어지는 비율)<output id="lc-r-out"></output>
-        <input id="lc-r" type="range" min="5" max="30" step="1" value="18" />
+      <label>학습률(누적 생산 2배마다 떨어지는 비율)<output id="lrn-r-out"></output>
+        <input id="lrn-r" type="range" min="5" max="30" step="1" value="18" />
       </label>
-      <label>연간 생산 증가율<output id="lc-g-out"></output>
-        <input id="lc-g" type="range" min="0" max="30" step="1" value="15" />
+      <label>연간 생산 증가율<output id="lrn-g-out"></output>
+        <input id="lrn-g" type="range" min="0" max="30" step="1" value="15" />
       </label>
-      <label>원료 바닥값(리튬 등 소재 원가)<output id="lc-f-out"></output>
-        <input id="lc-f" type="range" min="15" max="55" step="1" value="30" />
+      <label>원료 바닥값(리튬 등 소재 원가)<output id="lrn-f-out"></output>
+        <input id="lrn-f" type="range" min="15" max="55" step="1" value="30" />
       </label>
     </div>
     <div class="sim-out">
-      <div><span>2030년 팩 가격</span><strong id="lc-30"></strong></div>
-      <div><span>2035년 팩 가격</span><strong id="lc-35"></strong></div>
-      <div><span>2035년까지 누적 생산 배수</span><strong id="lc-dbl"></strong></div>
+      <div><span>2030년 팩 가격</span><strong id="lrn-30"></strong></div>
+      <div><span>2035년 팩 가격</span><strong id="lrn-35"></strong></div>
+      <div><span>2035년까지 누적 생산 배수</span><strong id="lrn-dbl"></strong></div>
     </div>
     <ol class="sim-try">
       <li>기본값(학습률 18%, 생산 연 15% 증가, 바닥 30달러)이면 2030년 약 59달러, 2035년 약 53달러다. 2010년대처럼 해마다 수십 %씩 떨어지지는 않는다. 값이 낮아질수록 "깎을 수 있는 몫"이 줄기 때문이다.</li>
@@ -41,34 +41,34 @@
   <p class="sim-assume">교육용 모형. 시작점은 2025년 저장용 팩 평균 70달러/kWh(BloombergNEF). 가격 = 바닥값 + (70 − 바닥값) × (누적 생산 ÷ 2025년 누적)^log₂(1 − 학습률). 2025년 말 리튬이온 누적 생산 약 6TWh, 2025년 생산 약 1.6TWh로 가정한 대략값이며, 학습은 원료 아닌 부분에만 적용했다. 달러는 명목.</p>
 </div>
 <style is:global>
-  #lc-sim .lc-svg { width: 100%; height: auto; color: var(--ink-3); }
-  #lc-sim .lc-svg text { font-size: 12px; fill: var(--ink-3); font-family: var(--sans); }
-  #lc-sim .lc-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .82rem; color: var(--ink-2); }
-  #lc-sim .lc-legend i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
-  #lc-sim .lc-presets { display: flex; flex-wrap: wrap; gap: 6px; }
-  #lc-sim .lc-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #lrn-sim .lrn-svg { width: 100%; height: auto; color: var(--ink-3); }
+  #lrn-sim .lrn-svg text { font-size: 12px; fill: var(--ink-3); font-family: var(--sans); }
+  #lrn-sim .lrn-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .82rem; color: var(--ink-2); }
+  #lrn-sim .lrn-legend i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
+  #lrn-sim .lrn-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #lrn-sim .lrn-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
 </style>
 <script>
-  const root = document.getElementById('lc-sim');
+  const root = document.getElementById('lrn-sim');
   if (root) {
     const $ = (id: string) => document.getElementById(id)!;
     const NS = 'http://www.w3.org/2000/svg';
     const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
-    const rEl = $('lc-r') as HTMLInputElement, gEl = $('lc-g') as HTMLInputElement, fEl = $('lc-f') as HTMLInputElement;
+    const rEl = $('lrn-r') as HTMLInputElement, gEl = $('lrn-g') as HTMLInputElement, fEl = $('lrn-f') as HTMLInputElement;
     const PRE: [string, number, number, number][] = [['기본값', 18, 15, 30], ['리튬 급등', 18, 15, 50], ['리튬 바닥 · 빠른 성장', 20, 25, 20], ['성장 정체', 18, 0, 30]];
-    PRE.forEach(([n, r, g, f]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { rEl.value = String(r); gEl.value = String(g); fEl.value = String(f); upd(); }); $('lc-presets').appendChild(b); });
+    PRE.forEach(([n, r, g, f]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { rEl.value = String(r); gEl.value = String(g); fEl.value = String(f); upd(); }); $('lrn-presets').appendChild(b); });
     const X0 = 44, X1 = 604, Y0 = 14, Y1 = 210, VMAX = 80;
     const sx = (y: number) => X0 + ((y - 2025) / 10) * (X1 - X0);
     const sy = (v: number) => Y1 - (Math.min(v, VMAX) / VMAX) * (Y1 - Y0);
-    const g0 = $('lc-grid');
+    const g0 = $('lrn-grid');
     for (let v = 0; v <= VMAX; v += 20) { g0.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'currentColor', 'stroke-opacity': 0.15 })); g0.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, `$${v}`)); }
     for (let y = 2025; y <= 2035; y += 5) g0.appendChild(el('text', { x: sx(y), y: Y1 + 18, 'text-anchor': 'middle' }, `${y}`));
     const Q0 = 6, A0 = 1.6, P0 = 70;
     function upd() {
       const r = +rEl.value / 100, g = +gEl.value / 100, f = +fEl.value;
-      $('lc-r-out').textContent = `${Math.round(r * 100)}%`;
-      $('lc-g-out').textContent = `연 ${Math.round(g * 100)}%`;
-      $('lc-f-out').textContent = `$${f}/kWh`;
+      $('lrn-r-out').textContent = `${Math.round(r * 100)}%`;
+      $('lrn-g-out').textContent = `연 ${Math.round(g * 100)}%`;
+      $('lrn-f-out').textContent = `$${f}/kWh`;
       const b = Math.log2(1 - r);
       const pts: [number, number][] = [];
       let Q = Q0;
@@ -78,11 +78,11 @@
         pts.push([y, Math.min(p, Math.max(P0, f))]);
       }
       const at = (y: number) => pts[y - 2025][1];
-      $('lc-30').textContent = `$${at(2030).toFixed(0)}/kWh`;
-      $('lc-35').textContent = `$${at(2035).toFixed(0)}/kWh`;
+      $('lrn-30').textContent = `$${at(2030).toFixed(0)}/kWh`;
+      $('lrn-35').textContent = `$${at(2035).toFixed(0)}/kWh`;
       let Qe = Q0; for (let k = 1; k <= 10; k++) Qe += A0 * (1 + g) ** k;
-      $('lc-dbl').textContent = `${(Qe / Q0).toFixed(1)}배`;
-      const dr = $('lc-draw'); dr.innerHTML = '';
+      $('lrn-dbl').textContent = `${(Qe / Q0).toFixed(1)}배`;
+      const dr = $('lrn-draw'); dr.innerHTML = '';
       dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(f), y2: sy(f), stroke: 'var(--money)', 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }));
       dr.appendChild(el('path', { d: pts.map(([y, p], i) => `${i ? 'L' : 'M'}${sx(y).toFixed(1)},${sy(p).toFixed(1)}`).join(''), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.6 }));
       pts.forEach(([y, p]) => { if (y % 5 === 0) dr.appendChild(el('circle', { cx: sx(y), cy: sy(p), r: 4, fill: 'var(--accent)' })); });
