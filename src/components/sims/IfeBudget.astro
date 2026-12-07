@@ -1,0 +1,95 @@
+---
+// 핵융합 11장: 관성 가둠(레이저) 발전소의 에너지 · 표적 수지.
+---
+<div class="sim" id="ife-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>레이저 핵융합 발전소: 몇 번 쏘고, 몇 배 얻고, 알갱이는 얼마여야 하나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="ife-presets" id="ife-presets"></div>
+    <div class="sim-controls">
+      <label>한 번 쏠 때 레이저(구동기) 에너지<output id="ife-e-out"></output>
+        <input id="ife-e" type="range" min="0.5" max="5" step="0.01" value="2.08" />
+      </label>
+      <label>표적 이득(나온 핵융합 ÷ 넣은 레이저)<output id="ife-g-out"></output>
+        <input id="ife-g" type="range" min="0" max="2.3" step="0.001" value="0.616" />
+      </label>
+      <label>1초에 쏘는 횟수<output id="ife-r-out"></output>
+        <input id="ife-r" type="range" min="0" max="20" step="0.5" value="10" />
+      </label>
+      <label>구동기 효율(전기 → 레이저)<output id="ife-d-out"></output>
+        <input id="ife-d" type="range" min="0.1" max="30" step="0.1" value="0.7" />
+      </label>
+      <label>표적 하나의 값<output id="ife-c-out"></output>
+        <input id="ife-c" type="range" min="0.1" max="10" step="0.1" value="0.5" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>핵융합 출력</span><strong id="ife-pf"></strong></div>
+      <div><span>레이저를 쏘는 데 드는 전기</span><strong id="ife-pd"></strong></div>
+      <div><span>순전력(만든 전기 − 레이저 전기)</span><strong id="ife-net"></strong></div>
+      <div><span>공학 Q</span><strong id="ife-qe"></strong></div>
+      <div><span>하루 표적 수</span><strong id="ife-n"></strong></div>
+      <div><span>표적 값만으로 전기 1MWh당</span><strong id="ife-cm"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 NIF의 2025년 기록(레이저 2.08MJ, 이득 4.13)을 1초에 10번 쏜다고 가정한 것이다. 구동기 효율이 0.7%라 레이저를 쏘는 데 핵융합 출력의 30배가 넘는 전기가 든다. 순전력은 크게 마이너스다.</li>
+      <li>"발전소 목표 어림"을 누르자. 이득 약 60, 구동기 효율 15%, 1초에 15번. 그제야 순전력이 수백 MW로 플러스가 된다. NIF에서 이득은 15배, 구동기 효율은 20배 넘게 올려야 한다.</li>
+      <li>표적 값을 0.5달러에서 5달러로 올려 보자. 표적 값만으로 MWh당 원가가 수백 달러로 뛴다. 하루 100만 개 넘게 쓰는 소모품이라, 지금 NIF 표적(정밀 가공품)을 그대로 쓸 수 없다. 대량 생산으로 수십 센트 아래로 내려야 한다.</li>
+      <li>1초에 쏘는 횟수를 0(하루 한 번 꼴)으로 내리면 NIF의 실제 운전에 가깝다. 지금 NIF는 점화 실험을 하루에 한 번도 못 쏜다. 반복 운전은 레이저 냉각 · 표적 주입 · 반응실 정리를 모두 바꿔야 하는 다른 기술이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사. 열 → 전기 효율 40%로 고정, 블랭킷에서 더해지는 에너지와 구동기 외 소내 전력(냉각 · 진공 · 삼중수소 처리)은 넣지 않았다. 표적 값의 MWh당 환산은 순전력이 플러스일 때만 계산했다. "발전소 목표 어림"은 2010년대 미국 LLNL의 관성 핵융합 발전소 개념 연구들이 제시한 범위를 둥글게 잡은 값이다.</p>
+</div>
+<style is:global>
+  #ife-sim .ife-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #ife-sim .ife-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #ife-sim .ife-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('ife-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const E = { e: $('ife-e') as HTMLInputElement, g: $('ife-g') as HTMLInputElement, r: $('ife-r') as HTMLInputElement, d: $('ife-d') as HTMLInputElement, c: $('ife-c') as HTMLInputElement };
+    // 회수 슬라이더: 0~20 선형이지만 0 근처는 '하루 한 번'으로 해석
+    const P: [string, number, number, number, number, number][] = [
+      ['NIF 2025 기록을 1초 10번', 2.08, 4.13, 10, 0.7, 0.5],
+      ['발전소 목표 어림', 2.2, 60, 15, 15, 0.4],
+    ];
+    P.forEach(([n, e, g, r, d, c]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+      b.addEventListener('click', () => { E.e.value = String(e); E.g.value = String(Math.log10(g)); E.r.value = String(r); E.d.value = String(d); E.c.value = String(c); upd(); });
+      $('ife-presets').appendChild(b);
+    });
+    const mw = (w: number) => { const a = Math.abs(w); const s = w < 0 ? '−' : ''; return a >= 1e9 ? `${s}${(a / 1e9).toFixed(2)}GW` : a >= 1e6 ? `${s}${Math.round(a / 1e6).toLocaleString('ko-KR')}MW` : `${s}${(a / 1e3).toFixed(0)}kW`; };
+    function upd() {
+      const e = +E.e.value * 1e6, g = 10 ** +E.g.value, rr = +E.r.value, d = +E.d.value / 100, c = +E.c.value;
+      const r = rr > 0 ? rr : 1 / 86400;
+      $('ife-e-out').textContent = `${(+E.e.value).toFixed(2)}MJ`;
+      $('ife-g-out').textContent = `${g >= 10 ? g.toFixed(0) : g.toFixed(2)}배`;
+      $('ife-r-out').textContent = rr > 0 ? `${rr}번` : '하루 한 번 꼴';
+      $('ife-d-out').textContent = `${(+E.d.value).toFixed(1)}%`;
+      $('ife-c-out').textContent = `${c.toFixed(1)}달러`;
+      const pf = e * g * r;
+      const pd = (e * r) / d;
+      const pe = pf * 0.4;
+      const net = pe - pd;
+      $('ife-pf').textContent = mw(pf);
+      $('ife-pd').textContent = mw(pd);
+      $('ife-net').textContent = mw(net);
+      $('ife-net').style.color = net < 0 ? 'var(--qday)' : '';
+      const qe = pe / pd;
+      $('ife-qe').textContent = qe >= 10 ? qe.toFixed(0) : qe >= 0.1 ? qe.toFixed(2) : qe.toFixed(3);
+      const n = r * 86400;
+      $('ife-n').textContent = n >= 1e4 ? `${Math.round(n / 1e4).toLocaleString('ko-KR')}만 개` : `${Math.round(n).toLocaleString('ko-KR')}개`;
+      if (net > 0) {
+        const mwhPerYear = (net / 1e6) * 8760;
+        const cost = c * n * 365;
+        $('ife-cm').textContent = `${(cost / mwhPerYear).toFixed(0)}달러`;
+      } else $('ife-cm').textContent = '해당 없음';
+    }
+    Object.values(E).forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>
