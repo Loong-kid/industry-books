@@ -1,0 +1,96 @@
+---
+// 전력망 9장: 교류 vs 직류 송전의 상대 비용(고정비 + 거리비). 손익분기 거리 = (직류 고정비 − 교류 고정비) ÷ (교류 km당 − 직류 km당).
+---
+<div class="sim" id="hv-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>몇 km부터 직류가 싼가</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="hv-svg" viewBox="0 0 620 250" role="img" aria-label="거리에 따른 교류와 직류 송전의 상대 비용">
+      <g id="hv-grid"></g><g id="hv-draw"></g>
+    </svg>
+    <div class="hv-legend">
+      <span><i style="background:var(--accent)"></i>교류(변전소는 싸지만 거리당 비쌈)</span>
+      <span><i style="background:var(--qday)"></i>직류(변환소가 비싸지만 거리당 쌈)</span>
+    </div>
+    <div class="hv-presets" id="hv-presets"></div>
+    <div class="sim-controls">
+      <label>거리<output id="hv-d-out"></output>
+        <input id="hv-d" type="range" min="5" max="1500" step="5" value="300" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>손익분기 거리</span><strong id="hv-be"></strong></div>
+      <div><span>이 거리에서 더 싼 쪽</span><strong id="hv-win"></strong></div>
+      <div><span>비용 차이</span><strong id="hv-diff"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"가공선"에서 손익분기는 약 600km다. 300km면 교류가 싸다. 직류는 양 끝에 교류 ↔ 직류 변환소를 지어야 해서 고정비가 크지만, 거리가 길어지면 전선 · 철탑 · 손실이 적어 따라잡는다.</li>
+      <li>"지중 케이블"을 누르면 손익분기가 약 90km로 확 줄어든다. 교류 케이블은 길어질수록 케이블이 무효전력을 만들어 실어 보낼 수 있는 몫이 줄기 때문이다.</li>
+      <li>"해저 케이블"은 약 40km다. 섬 연결 · 해상풍력 · 나라 간 연결이 거의 다 직류인 이유다. 제주와 육지를 잇는 선로도 직류다.</li>
+      <li>거리만이 아니다. 주파수가 다른 두 계통을 잇거나(일본의 50Hz · 60Hz), 흐르는 양을 정확히 조절해야 할 때도 거리와 상관없이 직류를 쓴다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 상대 비용 모형(2GW급). 단위는 임의의 비용 단위이며 손실 비용을 거리비에 포함했다. 고정비: 교류 100, 직류 700. km당: 가공선 교류 1.5 · 직류 0.5, 지중 케이블 교류 12 · 직류 5, 해저 케이블 교류 20 · 직류 6. 손익분기 거리는 업계에서 흔히 인용되는 범위(가공 약 600km, 지중 50~95km, 해저 24~50km)에 맞춰 잡았다. 실제 값은 전력 · 전압 · 지형 · 기기 가격에 따라 크게 다르다.</p>
+</div>
+<style is:global>
+  #hv-sim .hv-svg { width: 100%; height: auto; color: var(--ink-3); }
+  #hv-sim .hv-svg text { font-size: 12px; fill: var(--ink-3); font-family: var(--sans); }
+  #hv-sim .hv-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .82rem; color: var(--ink-2); }
+  #hv-sim .hv-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
+  #hv-sim .hv-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #hv-sim .hv-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #hv-sim .hv-presets button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<script>
+  const root = document.getElementById('hv-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const M: [string, number, number, number][] = [
+      ['가공선', 1.5, 0.5, 1500],
+      ['지중 케이블', 12, 5, 300],
+      ['해저 케이블', 20, 6, 200],
+    ];
+    const FAC = 100, FDC = 700;
+    let cur = 0;
+    const dEl = $('hv-d') as HTMLInputElement;
+    const btns: HTMLButtonElement[] = [];
+    M.forEach(([n, , , max], i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+      b.addEventListener('click', () => { cur = i; dEl.max = String(max); dEl.value = String(Math.round(max / 3)); upd(); });
+      btns.push(b); $('hv-presets').appendChild(b);
+    });
+    function upd() {
+      const [, cac, cdc, max] = M[cur];
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === cur)));
+      const d = +dEl.value;
+      $('hv-d-out').textContent = `${d}km`;
+      const be = (FDC - FAC) / (cac - cdc);
+      const ac = FAC + cac * d, dc = FDC + cdc * d;
+      $('hv-be').textContent = `약 ${Math.round(be)}km`;
+      $('hv-win').textContent = ac < dc ? '교류' : '직류';
+      $('hv-diff').textContent = `${Math.round(Math.abs(ac - dc) / Math.min(ac, dc) * 100)}%`;
+      const X0 = 50, X1 = 600, Y0 = 14, Y1 = 220;
+      const ymax = Math.max(FAC + cac * max, FDC + cdc * max) * 1.05;
+      const sx = (x: number) => X0 + (x / max) * (X1 - X0);
+      const sy = (y: number) => Y1 - (y / ymax) * (Y1 - Y0);
+      const g = $('hv-grid'); g.innerHTML = '';
+      g.appendChild(el('line', { x1: X0, x2: X1, y1: Y1, y2: Y1, stroke: 'currentColor', 'stroke-opacity': 0.5 }));
+      for (let i = 0; i <= 4; i++) { const x = (max * i) / 4; g.appendChild(el('text', { x: sx(x), y: Y1 + 18, 'text-anchor': 'middle' }, `${Math.round(x)}km`)); }
+      g.appendChild(el('text', { x: X0 - 6, y: Y0 + 8, 'text-anchor': 'end' }, '비용'));
+      const dr = $('hv-draw'); dr.innerHTML = '';
+      dr.appendChild(el('line', { x1: sx(0), y1: sy(FAC), x2: sx(max), y2: sy(FAC + cac * max), stroke: 'var(--accent)', 'stroke-width': 2.6 }));
+      dr.appendChild(el('line', { x1: sx(0), y1: sy(FDC), x2: sx(max), y2: sy(FDC + cdc * max), stroke: 'var(--qday)', 'stroke-width': 2.6 }));
+      if (be <= max) {
+        dr.appendChild(el('line', { x1: sx(be), x2: sx(be), y1: Y0, y2: Y1, stroke: 'var(--ink-3)', 'stroke-dasharray': '4 4' }));
+        dr.appendChild(el('text', { x: sx(be) + 4, y: Y0 + 12 }, `손익분기 약 ${Math.round(be)}km`));
+      }
+      dr.appendChild(el('line', { x1: sx(d), x2: sx(d), y1: Y0, y2: Y1, stroke: 'var(--ink)', 'stroke-width': 1.2 }));
+    }
+    dEl.addEventListener('input', upd);
+    upd();
+  }
+</script>
