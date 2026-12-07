@@ -1,0 +1,80 @@
+---
+// 전력망 5장: 3상 교류 송전 손실. 손실 = 3 × I² × R, I = P ÷ (√3 × V × 역률). 전압 등급별 대표 저항(다도체 포함)은 어림값.
+---
+<div class="sim" id="ll-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>같은 전력을 어떤 전압으로 보내면 얼마나 새나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="ll-presets" id="ll-presets"></div>
+    <div class="sim-controls">
+      <label>보낼 전력<output id="ll-p-out"></output>
+        <input id="ll-p" type="range" min="10" max="3000" step="10" value="1000" />
+      </label>
+      <label>거리<output id="ll-d-out"></output>
+        <input id="ll-d" type="range" min="5" max="500" step="5" value="100" />
+      </label>
+    </div>
+    <div class="ll-table" id="ll-table"></div>
+    <ol class="sim-try">
+      <li>기본값은 1GW를 100km 보내는 경우다. 345kV면 손실이 2% 안팎이지만, 154kV로 보내면 손실이 수십 %로 뛰고 선로 한 회선의 열 한계도 넘는다. 전압이 절반이면 전류가 두 배, 손실은 네 배다.</li>
+      <li>765kV는 같은 1GW를 보내는 데 손실이 0.2% 아래다. 한국이 동해안의 대형 발전 단지에서 수도권으로 765kV를 깐 이유다(22장).</li>
+      <li>거리를 400km로 늘려 보자. 손실은 거리에 비례해 늘어난다. 이보다 멀거나 바다를 건너면 직류(HVDC)가 유리해진다(9장).</li>
+      <li>"동네 배전선"(22.9kV, 10MW, 10km)을 누르면 손실이 몇 %다. 한국 전체의 송배전 손실률은 3%대로 세계에서 낮은 편이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 어림. 역률 0.95, 상당 저항(Ω/km)은 22.9kV 0.18, 154kV 0.06, 345kV 0.02(4도체), 765kV 0.008(6도체)로 놓았다. 한 회선의 대략적인 열 한계는 22.9kV 15MW, 154kV 400MW, 345kV 2,000MW, 765kV 5,000MW로 놓았다. 실제 선로는 도체 종류 · 기온 · 안정도 한계에 따라 다르다. 코로나 손실 · 변압기 손실은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #ll-sim .ll-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #ll-sim .ll-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #ll-sim .ll-presets button:hover { border-color: var(--accent); }
+  #ll-sim .ll-table table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  #ll-sim .ll-table th, #ll-sim .ll-table td { padding: .45rem .5rem; border-bottom: 1px solid var(--line); text-align: right; }
+  #ll-sim .ll-table th:first-child, #ll-sim .ll-table td:first-child { text-align: left; }
+  #ll-sim .ll-table .bad { color: var(--qday); font-weight: 700; }
+</style>
+<script>
+  const root = document.getElementById('ll-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const pEl = $('ll-p') as HTMLInputElement, dEl = $('ll-d') as HTMLInputElement;
+    const V: [string, number, number, number][] = [
+      ['22.9kV(배전)', 22.9, 0.18, 15],
+      ['154kV', 154, 0.06, 400],
+      ['345kV', 345, 0.02, 2000],
+      ['765kV', 765, 0.008, 5000],
+    ];
+    const P: [string, number, number][] = [
+      ['1GW · 100km', 1000, 100],
+      ['3GW · 300km', 3000, 300],
+      ['동네 배전선(10MW · 10km)', 10, 10],
+    ];
+    P.forEach(([n, p, d]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+      b.addEventListener('click', () => { pEl.value = String(p); dEl.value = String(d); upd(); });
+      $('ll-presets').appendChild(b);
+    });
+    const f = (x: number) => (x >= 100 ? Math.round(x).toLocaleString('ko-KR') : x >= 10 ? x.toFixed(0) : x >= 1 ? x.toFixed(1) : x.toFixed(2));
+    function upd() {
+      const P = +pEl.value, d = +dEl.value;
+      $('ll-p-out').textContent = `${P.toLocaleString('ko-KR')}MW`;
+      $('ll-d-out').textContent = `${d}km`;
+      let html = '<table><thead><tr><th>전압</th><th>전류</th><th>손실</th><th>손실률</th><th>필요한 회선 수</th></tr></thead><tbody>';
+      V.forEach(([name, kv, r, cap]) => {
+        const I = (P * 1e6) / (Math.sqrt(3) * kv * 1e3 * 0.95);
+        const loss = (3 * I * I * r * d) / 1e6;
+        const pct = (loss / P) * 100;
+        const n = Math.ceil(P / cap);
+        const lossPer = (3 * (I / n) ** 2 * r * d * n) / 1e6;
+        const pctPer = (lossPer / P) * 100;
+        html += `<tr><td>${name}</td><td>${f(I)}A</td><td>${f(loss)}MW</td><td class="${pct > 10 ? 'bad' : ''}">${pct > 100 ? '100% 넘음' : f(pct) + '%'}</td><td class="${n > 1 ? 'bad' : ''}">${n}회선${n > 1 ? `(나누면 손실 ${f(pctPer)}%)` : ''}</td></tr>`;
+      });
+      html += '</tbody></table>';
+      $('ll-table').innerHTML = html;
+    }
+    [pEl, dEl].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
