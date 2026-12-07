@@ -5,9 +5,110 @@ order: 101
 label: "A"
 question: "본문에서 미뤄 둔 단위와 식은 무엇인가?"
 goals:
-  - "단위와 식을 한곳에서 본다"
-status: outline
-updated: 2026-12-07
+  - "광자 · 효율 · 상세 균형 · 흡수 · 허용 인자 식을 한곳에서 본다"
+  - "균등화 원가 · 가치 계수 · 학습 곡선 식을 정확히 한다"
+status: draft
+updated: 2026-12-08
+asOf: 2026-12-08
 ---
 
-(집필 예정)
+본문은 표와 계산기로 설명하고, 식은 여기에 모은다. 괄호는 그 식을 쓴 장이다. 전력망 책 [부록 A](../../grid/physics/)의 전력 단위, ESS 책 [부록 A](../../ess/physics/)의 학습 곡선 식과 함께 본다.
+
+## 광자
+
+광자 에너지와 파장(2장):
+
+$$
+E = \frac{hc}{\lambda} \quad\Rightarrow\quad E\,[\mathrm{eV}] \approx \frac{1240}{\lambda\,[\mathrm{nm}]}
+$$
+
+$h$는 플랑크 상수, $c$는 빛의 속도다. 실리콘 밴드갭 1.12eV는 약 1,107nm, 페로브스카이트 1.55eV는 약 800nm, 탠덤 위층 1.68eV는 약 738nm에 해당한다.
+
+## 셀 효율
+
+$$
+\eta = \frac{J_{sc}\, V_{oc}\, \mathrm{FF}}{P_{in}}, \quad P_{in} = 100\ \mathrm{mW/cm^2}
+$$
+
+$P_{in}$은 표준 시험 조건의 입사광이고, $J_{sc}$는 단락 전류 밀도, $V_{oc}$는 개방 전압, FF는 곡선 인자다(2장).
+
+## 상세 균형
+
+3 · 14장 계산기의 다이오드 식. 셀에 흐르는 전류 $J$와 전압 $V$의 관계는
+
+$$
+J(V) = J_{sc} - J_0\left(e^{qV/kT} - 1\right)
+$$
+
+$J_{sc} = q\int_{E_g}^{\infty}\phi_{\mathrm{sun}}(E)\,dE$(밴드갭 위 광자 수), $J_0 = q\int_{E_g}^{\infty}\phi_{\mathrm{cell}}(E)\,dE$(셀 온도 $T$에서 셀이 내뿜는 광자 수)다. $\phi$는 흑체 광자 분포 $\frac{2\pi}{h^3c^2}\frac{E^2}{e^{E/kT}-1}$을 쓴다. 출력 $P = J \times V$가 최대인 점이 효율이다. 2단자 탠덤은 두 셀에 같은 $J$가 흐르고 전압을 더한다.
+
+$$
+P_{\mathrm{2T}} = \max_J\; J\,\left[V_{\mathrm{top}}(J) + V_{\mathrm{bot}}(J)\right], \quad J \le \min(J_{sc,\mathrm{top}}, J_{sc,\mathrm{bot}})
+$$
+
+## 흡수
+
+베르-람베르트 법칙(9장). 흡수 계수 $\alpha$, 두께 $d$, 뒷면 반사로 두 번 지날 때
+
+$$
+A = 1 - e^{-2\alpha d}
+$$
+
+90% 흡수에 필요한 두께는 $d_{90} = \ln 10 / (2\alpha)$다. $\alpha = 5\times10^4\,\mathrm{cm^{-1}}$이면 약 0.23µm다.
+
+## 결정 구조
+
+허용 인자와 팔면체 인자(8장):
+
+$$
+t = \frac{r_A + r_X}{\sqrt{2}\,(r_B + r_X)}, \qquad \mu = \frac{r_B}{r_X}
+$$
+
+MAPb(I₁₋ₓBrₓ)₃의 밴드갭 맞춤식: $E_g(x) \approx 1.57 + 0.39x + 0.33x^2$ eV.
+
+## 모듈 격차
+
+모놀리식 모듈의 기하 채움률과 투명 전극 저항 손실(11장). 줄무늬 폭 $w$, 죽은 영역 $d$, 활성 폭 $L = w - d$, 면저항 $R_s$, 최대 출력점 전류 밀도 $J$ · 전압 $V$일 때
+
+$$
+\mathrm{GFF} = \frac{w - d}{w}, \qquad f_R = \frac{J\,R_s\,L^2}{3V}
+$$
+
+## 균등화 원가
+
+17 · 25장. 설비비 $C$(kW당), 할인율 $r$, 수명 $n$년, 연 운영비 $O$, 연 발전량 $E_t$:
+
+$$
+\mathrm{LCOE} = \frac{C + \sum_{t=1}^{n} O/(1+r)^t}{\sum_{t=1}^{n} E_t/(1+r)^t}, \qquad \mathrm{CRF} = \frac{r(1+r)^n}{(1+r)^n - 1}
+$$
+
+17장 계산기는 간단히 $(C \cdot \mathrm{CRF} + O) / \bar{E}$로 쓴다.
+
+## 가치 계수
+
+19장. 시간 $h$의 발전량 $q_h$, 가격 $p_h$:
+
+$$
+\mathrm{VF} = \frac{\sum_h q_h p_h / \sum_h q_h}{\sum_h p_h / N}
+$$
+
+## 학습 곡선
+
+스완슨의 법칙(16장). 누적 출하 $Q$가 2배가 될 때마다 학습률 $\lambda$만큼 떨어진다.
+
+$$
+p(Q) = p_0\left(\frac{Q}{Q_0}\right)^{\log_2(1-\lambda)}
+$$
+
+$\lambda = 0.2$면 지수는 약 −0.32다.
+
+## 환산
+
+| 환산 | 값 |
+|---|---|
+| 1W(모듈) | 표준 시험 조건(1,000W/m², 25도, AM1.5G)의 출력 |
+| 효율 22% 모듈 1m² | 220W |
+| 100MW, 효율 23% | 모듈 면적 약 43만m² |
+| 1MW × 이용률 15% | 연 1,314MWh |
+| 달러/MWh → 원/kWh | 환율 1,400원 기준 × 1.4 |
+| 페로브스카이트 막 0.5µm · 1m² | 부피 0.5cm³, 약 2g, 납 약 0.7g |
