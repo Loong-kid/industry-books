@@ -1,0 +1,102 @@
+---
+// ESS 25장: 1GWh(250MW × 4h) 저장소의 20년 현금 흐름과 사업 IRR(세전 · 무차입). 미국 · 한국 프리셋.
+---
+<div class="sim" id="ei-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>1GWh ESS 계산서: 몇 %를 남기나</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="ei-svg" viewBox="0 0 620 240" role="img" aria-label="연도별 누적 현금 흐름">
+      <g id="ei-grid"></g><g id="ei-draw"></g>
+    </svg>
+    <div class="ei-presets" id="ei-presets"></div>
+    <div class="sim-controls">
+      <label>사업 전체 값(kWh당)<output id="ei-p-out"></output>
+        <input id="ei-p" type="range" min="100" max="350" step="5" value="250" />
+      </label>
+      <label>첫해 순수익(충전 비용 뺀 값)<output id="ei-r-out"></output>
+        <input id="ei-r" type="range" min="10" max="60" step="0.5" value="37" />
+      </label>
+      <label>수익 연 감소율(열화 · 시장 포화)<output id="ei-d-out"></output>
+        <input id="ei-d" type="range" min="0" max="5" step="0.5" value="1.5" />
+      </label>
+      <label>투자 세액공제<output id="ei-c-out"></output>
+        <input id="ei-c" type="range" min="0" max="50" step="10" value="30" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>사업 IRR(세전 · 부채 없음)</span><strong id="ei-irr"></strong></div>
+      <div><span>투자 회수</span><strong id="ei-pb"></strong></div>
+      <div><span>20년 누적 순현금</span><strong id="ei-sum"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"미국: 비중국 셀 + 공제 30%"가 기본값이다. 사업비 2.5억 달러, 첫해 순수익 3,700만 달러, 공제 약 6,750만 달러로 사업 IRR 약 13.5%, 6년 차에 투자를 회수한다.</li>
+      <li>"미국: 중국 셀 · 공제 없음"은 셀이 싸고 관세를 물어 사업비가 kWh당 215달러로 내려가지만, 공제를 잃어 IRR이 약 11.9%로 떨어진다. 공제를 지키는 쪽이 낫다(20장).</li>
+      <li>"한국: 중앙계약시장"은 공제가 없지만 사업비가 낮고(kWh당 190달러) 수익이 고정되어(감소율 0) IRR 약 12.9%다. 첫해 수익을 2,800만 달러로 내리면 약 10.6%, 3,500만 달러로 올리면 약 15.0%다. 한국판은 <b>낙찰 단가</b>가 거의 모든 것을 정한다.</li>
+      <li>미국 기본값에서 첫해 수익을 20% 깎으면(2,960만 달러) IRR이 9%로, 사업비를 300달러로 올리면 약 9.8%로 내려간다. 수익과 사업비가 공제보다 민감한 변수다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 1GWh(250MW × 4시간), 20년 운영, 잔존 가치 0. 공제는 사업비의 90%에 공제율을 곱해 1년 차에 현금으로 받는다고 가정(공제 양도). 운영 · 장기 유지 · 보험비는 매년 사업비의 2%. 보강은 8 · 14년 차에 사업비의 15% × 0.5 × 0.97^연차(배터리 값 하락 반영). 법인세 · 부채 · 감가상각 세효과는 넣지 않은 세전 · 무차입 사업 IRR이다. 실제 사업의 지분 IRR은 부채 지렛대(17장)로 이보다 높거나 낮을 수 있다.</p>
+</div>
+<style is:global>
+  #ei-sim .ei-svg { width: 100%; height: auto; color: var(--ink-3); }
+  #ei-sim .ei-svg text { font-size: 12px; fill: var(--ink-3); font-family: var(--sans); }
+  #ei-sim .ei-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #ei-sim .ei-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('ei-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const pE = $('ei-p') as HTMLInputElement, rE = $('ei-r') as HTMLInputElement, dE = $('ei-d') as HTMLInputElement, cE = $('ei-c') as HTMLInputElement;
+    const PRE: [string, number, number, number, number][] = [
+      ['미국: 비중국 셀 + 공제 30%', 250, 37, 1.5, 30],
+      ['미국: 에너지 공동체 40%', 250, 37, 1.5, 40],
+      ['미국: 중국 셀 · 공제 없음', 215, 37, 1.5, 0],
+      ['한국: 중앙계약시장', 190, 31.5, 0, 0],
+    ];
+    PRE.forEach(([n, p, r, d, c]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { pE.value = String(p); rE.value = String(r); dE.value = String(d); cE.value = String(c); upd(); }); $('ei-presets').appendChild(b); });
+    const X0 = 56, X1 = 604, Y0 = 14, Y1 = 210, VMIN = -350, VMAX = 450;
+    const sx = (t: number) => X0 + (t / 20) * (X1 - X0);
+    const sy = (v: number) => Y1 - ((Math.max(Math.min(v, VMAX), VMIN) - VMIN) / (VMAX - VMIN)) * (Y1 - Y0);
+    const g = $('ei-grid');
+    for (let v = -300; v <= 400; v += 100) { g.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'currentColor', 'stroke-opacity': v === 0 ? 0.5 : 0.15 })); g.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, `${v}M$`)); }
+    for (let t = 0; t <= 20; t += 5) g.appendChild(el('text', { x: sx(t), y: Y1 + 18, 'text-anchor': 'middle' }, `${t}년`));
+    const irr = (cfs: number[]) => {
+      const npv = (r: number) => cfs.reduce((s, c, t) => s + c / (1 + r) ** t, 0);
+      let lo = -0.5, hi = 0.6;
+      if (npv(lo) * npv(hi) > 0) return null;
+      for (let i = 0; i < 100; i++) { const m = (lo + hi) / 2; if (npv(lo) * npv(m) <= 0) hi = m; else lo = m; }
+      return (lo + hi) / 2;
+    };
+    function upd() {
+      const price = +pE.value, R1 = +rE.value, dec = +dE.value / 100, itc = +cE.value / 100;
+      $('ei-p-out').textContent = `$${price}/kWh(${(price / 100).toFixed(2)}억 달러)`;
+      $('ei-r-out').textContent = `${R1.toFixed(1)}백만 달러`;
+      $('ei-d-out').textContent = `연 ${(dec * 100).toFixed(1)}%`;
+      $('ei-c-out').textContent = `${Math.round(itc * 100)}%`;
+      const C = price; // 백만 달러(1GWh = 1e6 kWh)
+      const cfs = [-C]; let cum = -C, pb: number | null = null; const cumArr = [cum];
+      for (let t = 1; t <= 20; t++) {
+        let cf = R1 * (1 - dec) ** (t - 1) - 0.02 * C;
+        if (t === 1) cf += itc * 0.9 * C;
+        if (t === 8 || t === 14) cf -= 0.15 * C * 0.5 * 0.97 ** t;
+        cfs.push(cf); cum += cf; cumArr.push(cum);
+        if (pb === null && cum >= 0) pb = t;
+      }
+      const r = irr(cfs);
+      $('ei-irr').textContent = r === null ? '계산 불가' : `${(r * 100).toFixed(1)}%`;
+      $('ei-irr').style.color = r === null || r < 0.08 ? 'var(--qday)' : '';
+      $('ei-pb').textContent = pb === null ? '20년 안에 못 함' : `${pb}년 차`;
+      $('ei-sum').textContent = `${cum >= 0 ? '' : '−'}${Math.abs(cum).toFixed(0)}백만 달러`;
+      const dr = $('ei-draw'); dr.innerHTML = '';
+      dr.appendChild(el('path', { d: cumArr.map((v, t) => `${t ? 'L' : 'M'}${sx(t).toFixed(1)},${sy(v).toFixed(1)}`).join(''), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.6 }));
+      cumArr.forEach((v, t) => dr.appendChild(el('circle', { cx: sx(t), cy: sy(v), r: 3, fill: v >= 0 ? 'var(--accent)' : 'var(--qday)' })));
+    }
+    [pE, rE, dE, cE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
