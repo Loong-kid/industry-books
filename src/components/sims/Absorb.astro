@@ -1,0 +1,83 @@
+---
+// 태양광 9장: 베르-람베르트 흡수. 같은 두께에서 페로브스카이트와 실리콘이 빛을 얼마나 흡수하나.
+---
+<div class="sim" id="abs-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>머리카락의 100분의 1 두께로 빛을 다 먹는 막</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="abs-svg" viewBox="0 0 620 220" role="img" aria-label="두께에 따른 흡수율 곡선">
+      <g id="abs-grid"></g><g id="abs-draw"></g>
+    </svg>
+    <div class="abs-legend">
+      <span><i style="background:var(--accent)"></i>페로브스카이트(MAPbI3)</span>
+      <span><i style="background:var(--ink-3)"></i>실리콘</span>
+    </div>
+    <div class="abs-presets" id="abs-presets"></div>
+    <div class="sim-controls">
+      <label>막 두께<output id="abs-d-out"></output>
+        <input id="abs-d" type="range" min="-1" max="2.5" step="0.05" value="-0.3" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>페로브스카이트 흡수</span><strong id="abs-p"></strong></div>
+      <div><span>실리콘 흡수</span><strong id="abs-s"></strong></div>
+      <div><span>90% 흡수에 필요한 두께(페로브스카이트 · 실리콘)</span><strong id="abs-n"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>빨간빛(700nm), 두께 0.5µm(기본값)에서 페로브스카이트는 빛을 거의 다 먹지만 실리콘은 20%도 못 먹는다. 실리콘이 이 빛을 90% 먹으려면 6µm가 필요하다.</li>
+      <li>"밴드갭 근처(780nm)"로 바꾸면 페로브스카이트도 1µm 가까이 필요하다. 흡수는 밴드갭 바로 위에서 가장 약하다. 그래도 실리콘보다 수십 배 강하다.</li>
+      <li>"근적외선(1,000nm)"은 페로브스카이트(1.55eV, 약 800nm까지)가 아예 못 먹는다. 실리콘은 먹지만 약해서 100µm가 넘어야 한다. 실리콘 웨이퍼가 130µm 안팎으로 두꺼운 이유이고, 탠덤에서 이 빛은 아래 실리콘의 몫이다.</li>
+      <li>얇아도 된다는 것은 재료가 적게 들고, 전하가 짧은 거리만 이동하면 된다는 뜻이다. 그래서 순도가 실리콘만큼 높지 않아도 된다(결함 관용).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 뒷면 반사로 빛이 두 번 지나간다고 보고 흡수율 = 1 − exp(−2αd). 흡수 계수 α(cm⁻¹, 대략값): 페로브스카이트 500nm 1.5×10⁵, 700nm 5×10⁴, 780nm 1×10⁴, 1,000nm 0. 실리콘 500nm 1.1×10⁴, 700nm 1.9×10³, 780nm 1.0×10³, 1,000nm 64. 표면 반사 · 빛 가둠 구조는 넣지 않았다.</p>
+</div>
+<style is:global>
+  #abs-sim .abs-svg { width: 100%; height: auto; color: var(--ink-3); }
+  #abs-sim .abs-svg text { font-size: 12px; fill: var(--ink-3); font-family: var(--sans); }
+  #abs-sim .abs-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .82rem; color: var(--ink-2); }
+  #abs-sim .abs-legend i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
+  #abs-sim .abs-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #abs-sim .abs-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #abs-sim .abs-presets button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<script>
+  const root = document.getElementById('abs-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const WL: [string, number, number][] = [['파란빛 500nm', 1.5e5, 1.1e4], ['빨간빛 700nm', 5e4, 1.9e3], ['밴드갭 근처 780nm', 1e4, 1.0e3], ['근적외선 1,000nm', 0, 64]];
+    let w = 1;
+    const dEl = $('abs-d') as HTMLInputElement;
+    const btns: HTMLButtonElement[] = [];
+    WL.forEach(([n], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { w = i; upd(); }); btns.push(b); $('abs-presets').appendChild(b); });
+    const X0 = 44, X1 = 604, Y0 = 14, Y1 = 190, L0 = -1, L1 = 2.5;
+    const sx = (lg: number) => X0 + ((lg - L0) / (L1 - L0)) * (X1 - X0);
+    const sy = (v: number) => Y1 - v * (Y1 - Y0);
+    const g = $('abs-grid');
+    for (let v = 0; v <= 1.001; v += 0.25) { g.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'currentColor', 'stroke-opacity': 0.15 })); g.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, `${Math.round(v * 100)}%`)); }
+    [[-1, '0.1µm'], [0, '1µm'], [1, '10µm'], [2, '100µm']].forEach(([lg, t]) => g.appendChild(el('text', { x: sx(lg as number), y: Y1 + 18, 'text-anchor': 'middle' }, t as string)));
+    const A = (a: number, um: number) => 1 - Math.exp(-2 * a * um * 1e-4);
+    const d90 = (a: number) => (a <= 0 ? Infinity : Math.log(10) / (2 * a) * 1e4);
+    const fmt = (um: number) => (!isFinite(um) ? '흡수 안 함' : um < 1 ? `${Math.round(um * 1000)}nm` : `${um < 10 ? um.toFixed(1) : Math.round(um)}µm`);
+    function upd() {
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === w)));
+      const lg = +dEl.value, um = 10 ** lg;
+      const [, ap, as] = WL[w];
+      $('abs-d-out').textContent = fmt(um);
+      $('abs-p').textContent = `${(A(ap, um) * 100).toFixed(0)}%`;
+      $('abs-s').textContent = `${(A(as, um) * 100).toFixed(0)}%`;
+      $('abs-n').textContent = `${fmt(d90(ap))} · ${fmt(d90(as))}`;
+      const dr = $('abs-draw'); dr.innerHTML = '';
+      const path = (a: number) => { let d = ''; for (let l = L0; l <= L1 + 1e-9; l += 0.05) d += `${l === L0 ? 'M' : 'L'}${sx(l).toFixed(1)},${sy(A(a, 10 ** l)).toFixed(1)}`; return d; };
+      dr.appendChild(el('path', { d: path(as), fill: 'none', stroke: 'var(--ink-3)', 'stroke-width': 2.2 }));
+      dr.appendChild(el('path', { d: path(ap), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.6 }));
+      dr.appendChild(el('line', { x1: sx(lg), x2: sx(lg), y1: Y0, y2: Y1, stroke: 'var(--qday)', 'stroke-dasharray': '4 3' }));
+    }
+    dEl.addEventListener('input', upd);
+    upd();
+  }
+</script>

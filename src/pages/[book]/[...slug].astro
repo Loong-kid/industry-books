@@ -38,6 +38,11 @@ import FuelCost from '../../components/sims/FuelCost.astro';
 import EnrichWork from '../../components/sims/EnrichWork.astro';
 import PlantLcoe from '../../components/sims/PlantLcoe.astro';
 import BuildPace from '../../components/sims/BuildPace.astro';
+import PskLife from '../../components/sims/PskLife.astro';
+import TandemMatch from '../../components/sims/TandemMatch.astro';
+import ModuleGap from '../../components/sims/ModuleGap.astro';
+import Absorb from '../../components/sims/Absorb.astro';
+import PskMix from '../../components/sims/PskMix.astro';
 import SqLimit from '../../components/sims/SqLimit.astro';
 import EssIrr from '../../components/sims/EssIrr.astro';
 import Arbitrage from '../../components/sims/Arbitrage.astro';
@@ -119,7 +124,7 @@ const next = chapters[idx + 1];
 const href = (c: (typeof chapters)[number]) => `${base}${bookId}/${chapterSlug(c.id)}/`;
 const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
 const isAppendix = d.order >= 100;
-const components = { Box, Claim, Term, Quiz, Timeline, QecOverhead, BlochSphere, TwoQubit, Grover, NoiseBudget, QvEstimator, ThermalPop, RuntimeScale, LossBudget, GapChart, FridgeFleet, ControlBudget, SpeedupBreakEven, QDayClock, QkdDistance, ForecastDecomposer, AmplitudeArrows, RunwayCalc, RoadmapSlip, LayerTimeline, FreqCrack, RotorMachine, XorPad, EcbPattern, KeySearchCost, DhExchange, PaintMix, ModPow, RsaToy, FactorCost, EcAdd, HashLab, HandshakeTime, CertRenewal, RatchetDemo, TimingLeak, GroverKey, LatticeCvp, Bb84, Circuit, CapacityNeed, FissionSplit, ReactorPeriod, DecayHeat, HeatBudget, PwrLoop, IsotopeDecay, UraniumYears, SmrLearning, FusionQ, FleetRisk, FuelCost, EnrichWork, PlantLcoe, BuildPace, ReactionRate, GamowPeak, PlasmaScale, TripleProduct, ConfinementScaling, GyroRadius, TokamakCut, IfeBudget, MagnetSize, DivertorFlux, WallLife, TritiumCycle, PlantBalance, AvailabilityCalc, FusionLcoe, FusionRollout, GridChain, AcPhase, DuckCurve, FreqDrop, LineLoss, HvdcBreakeven, SolarFirm, AmorphousSave, MeritOrder, DcConnect, Degradation, LearningCurve, Arbitrage, EssIrr, SqLimit };
+const components = { Box, Claim, Term, Quiz, Timeline, QecOverhead, BlochSphere, TwoQubit, Grover, NoiseBudget, QvEstimator, ThermalPop, RuntimeScale, LossBudget, GapChart, FridgeFleet, ControlBudget, SpeedupBreakEven, QDayClock, QkdDistance, ForecastDecomposer, AmplitudeArrows, RunwayCalc, RoadmapSlip, LayerTimeline, FreqCrack, RotorMachine, XorPad, EcbPattern, KeySearchCost, DhExchange, PaintMix, ModPow, RsaToy, FactorCost, EcAdd, HashLab, HandshakeTime, CertRenewal, RatchetDemo, TimingLeak, GroverKey, LatticeCvp, Bb84, Circuit, CapacityNeed, FissionSplit, ReactorPeriod, DecayHeat, HeatBudget, PwrLoop, IsotopeDecay, UraniumYears, SmrLearning, FusionQ, FleetRisk, FuelCost, EnrichWork, PlantLcoe, BuildPace, ReactionRate, GamowPeak, PlasmaScale, TripleProduct, ConfinementScaling, GyroRadius, TokamakCut, IfeBudget, MagnetSize, DivertorFlux, WallLife, TritiumCycle, PlantBalance, AvailabilityCalc, FusionLcoe, FusionRollout, GridChain, AcPhase, DuckCurve, FreqDrop, LineLoss, HvdcBreakeven, SolarFirm, AmorphousSave, MeritOrder, DcConnect, Degradation, LearningCurve, Arbitrage, EssIrr, SqLimit, PskMix, Absorb, ModuleGap, TandemMatch, PskLife };
 ---
 <Base
   title={`${d.title} — ${book.title}`}

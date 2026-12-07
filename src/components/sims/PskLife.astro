@@ -1,0 +1,83 @@
+---
+// 태양광 12장: 탠덤 모듈의 열화율 · 수명 · 값 프리미엄이 균등화 원가에 주는 영향(실리콘 TOPCon 대비).
+---
+<div class="sim" id="pk-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>효율 4%p는 수명 몇 년과 맞바꿀 수 있나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="pk-gauge"><div class="pk-fill" id="pk-fill"></div><div class="pk-mid"></div></div>
+    <div class="pk-scale"><span>탠덤이 20% 쌈</span><span>같음</span><span>탠덤이 50% 비쌈</span></div>
+    <div class="pk-presets" id="pk-presets"></div>
+    <div class="sim-controls">
+      <label>탠덤 모듈 열화율<output id="pk-r-out"></output>
+        <input id="pk-r" type="range" min="0.2" max="5" step="0.1" value="1.5" />
+      </label>
+      <label>탠덤 모듈 수명<output id="pk-l-out"></output>
+        <input id="pk-l" type="range" min="5" max="30" step="1" value="20" />
+      </label>
+      <label>탠덤 모듈 와트당 값 프리미엄(실리콘 대비)<output id="pk-p-out"></output>
+        <input id="pk-p" type="range" min="-20" max="60" step="5" value="20" />
+      </label>
+      <label>면적에 비례하는 설치비(구조물 · 배선 · 땅 · 시공)<output id="pk-b-out"></output>
+        <input id="pk-b" type="range" min="0.1" max="0.5" step="0.02" value="0.2" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>탠덤 균등화 원가(실리콘 = 100)</span><strong id="pk-rel"></strong></div>
+      <div><span>면적 비례비 절감(와트당)</span><strong id="pk-save"></strong></div>
+      <div><span>실리콘과 같아지는 열화율(이 수명에서)</span><strong id="pk-be"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(열화 연 1.5%, 수명 20년, 프리미엄 20%)이면 탠덤 전기가 실리콘보다 20% 넘게 비싸다. 효율이 23%에서 27%로 올라도 아끼는 것은 면적에 비례하는 설치비뿐이라, 와트당 3센트 남짓이다.</li>
+      <li>"실리콘만큼 오래"(연 0.4%, 30년)를 누르면 프리미엄 20%에서도 실리콘과 거의 같아진다. 탠덤은 <b>수명이 실리콘과 같아야</b> 비로소 효율의 이득을 돈으로 바꾼다.</li>
+      <li>"미국 지붕"처럼 면적 비례비가 와트당 0.4달러로 크면 효율의 값이 커진다. 땅 · 노동이 비싼 곳, 지붕처럼 면적이 제한된 곳이 탠덤의 첫 시장인 이유다.</li>
+      <li>수명 15년, 열화 3%로 두면 프리미엄 0%라도 크게 비싸다. 페로브스카이트의 경제성은 효율이 아니라 수명이 정한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 실리콘 TOPCon(모듈 효율 23%): 시스템비 와트당 0.60달러 = 모듈 0.11 + 면적 비례비(조절값) + 나머지, 첫해 열화 1%, 이후 연 0.4%, 30년. 탠덤(모듈 효율 27%): 모듈 = 0.11 × (1 + 프리미엄), 면적 비례비 × 23/27, 첫해 열화 1%. 운영비 연 시스템비의 1%, 할인율 7%. 와트당 연간 발전량과 온도 계수 차이는 같다고 보았다.</p>
+</div>
+<style is:global>
+  #pk-sim .pk-gauge { position: relative; height: 22px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; }
+  #pk-sim .pk-fill { position: absolute; top: 0; bottom: 0; background: var(--accent); opacity: .8; }
+  #pk-sim .pk-mid { position: absolute; top: -2px; bottom: -2px; left: 28.57%; width: 2px; background: var(--ink); }
+  #pk-sim .pk-scale { display: flex; justify-content: space-between; font-size: .78rem; color: var(--ink-3); }
+  #pk-sim .pk-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #pk-sim .pk-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('pk-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const rE = $('pk-r') as HTMLInputElement, lE = $('pk-l') as HTMLInputElement, pE = $('pk-p') as HTMLInputElement, bE = $('pk-b') as HTMLInputElement;
+    const PRE: [string, number, number, number, number][] = [['기본값', 1.5, 20, 20, 0.2], ['실리콘만큼 오래', 0.4, 30, 20, 0.2], ['미국 지붕', 0.6, 25, 20, 0.4], ['초기 양산품', 3, 15, 0, 0.2]];
+    PRE.forEach(([n, r, l, p, b]) => { const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = n; bt.addEventListener('click', () => { rE.value = String(r); lE.value = String(l); pE.value = String(p); bE.value = String(b); upd(); }); $('pk-presets').appendChild(bt); });
+    const lcoe = (cap: number, r: number, life: number) => { let E = 0, Cc = cap; for (let t = 1; t <= life; t++) { E += Math.max(0, 1 - 0.01 - r * (t - 1)) / 1.07 ** t; Cc += (0.01 * cap) / 1.07 ** t; } return Cc / E; };
+    function upd() {
+      const r = +rE.value / 100, life = +lE.value, prem = +pE.value / 100, B = +bE.value;
+      $('pk-r-out').textContent = `연 ${(r * 100).toFixed(1)}%`;
+      $('pk-l-out').textContent = `${life}년`;
+      $('pk-p-out').textContent = `${prem >= 0 ? '+' : ''}${Math.round(prem * 100)}%`;
+      $('pk-b-out').textContent = `와트당 $${B.toFixed(2)}`;
+      const rest = 0.6 - 0.11 - 0.2;
+      const si = lcoe(0.11 + B + rest, 0.004, 30);
+      const tcap = (p: number) => 0.11 * (1 + p) + B * (23 / 27) + rest;
+      const rel = lcoe(tcap(prem), r, life) / si;
+      $('pk-rel').textContent = `${(rel * 100).toFixed(0)}`;
+      $('pk-rel').style.color = rel > 1.05 ? 'var(--qday)' : rel < 0.98 ? 'var(--check)' : '';
+      $('pk-save').textContent = `$${(B * (1 - 23 / 27)).toFixed(3)}`;
+      let lo = 0, hi = 0.1;
+      if (lcoe(tcap(prem), 0, life) / si >= 1) $('pk-be').textContent = '없음(열화 0이어도 비쌈)';
+      else { for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (lcoe(tcap(prem), m, life) / si < 1) lo = m; else hi = m; } $('pk-be').textContent = `연 ${(lo * 100).toFixed(2)}% 이하`; }
+      const pos = Math.min(Math.max((rel - 0.8) / 0.7, 0), 1);
+      const mid = 0.2 / 0.7;
+      const fill = $('pk-fill');
+      fill.style.left = `${Math.min(pos, mid) * 100}%`;
+      fill.style.width = `${Math.abs(pos - mid) * 100}%`;
+      fill.style.background = rel > 1 ? 'var(--qday)' : 'var(--check)';
+    }
+    [rE, lE, pE, bE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>

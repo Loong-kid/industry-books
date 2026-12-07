@@ -1,0 +1,105 @@
+---
+// 태양광 8장: 페로브스카이트 조성 실험실. A · B · X 자리 이온을 섞어 허용 인자 · 팔면체 인자 · 밴드갭(근사)을 본다.
+---
+<div class="sim" id="pm-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>조성 실험실: 이온을 섞으면 무엇이 바뀌나</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="pm-svg" viewBox="0 0 620 120" role="img" aria-label="허용 인자 눈금 위의 현재 조성">
+      <g id="pm-scale"></g><g id="pm-draw"></g>
+    </svg>
+    <div class="pm-presets" id="pm-presets"></div>
+    <div class="sim-controls">
+      <label>A 자리: FA 비율(나머지는 MA)<output id="pm-fa-out"></output>
+        <input id="pm-fa" type="range" min="0" max="1" step="0.05" value="0" />
+      </label>
+      <label>A 자리: Cs 비율<output id="pm-cs-out"></output>
+        <input id="pm-cs" type="range" min="0" max="1" step="0.05" value="0" />
+      </label>
+      <label>B 자리: Sn 비율(나머지는 Pb)<output id="pm-sn-out"></output>
+        <input id="pm-sn" type="range" min="0" max="1" step="0.05" value="0" />
+      </label>
+      <label>X 자리: Br 비율(나머지는 I)<output id="pm-br-out"></output>
+        <input id="pm-br" type="range" min="0" max="1" step="0.05" value="0" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>허용 인자 t</span><strong id="pm-t"></strong></div>
+      <div><span>팔면체 인자 μ</span><strong id="pm-mu"></strong></div>
+      <div><span>밴드갭(근사)</span><strong id="pm-eg"></strong></div>
+    </div>
+    <p class="pm-note" id="pm-note"></p>
+    <ol class="sim-try">
+      <li>"MAPbI3"(2009년의 첫 물질)는 t ≈ 0.91로 페로브스카이트 구조에 잘 맞고 밴드갭은 약 1.57eV다. 그러나 MA는 85도에서 오래 견디지 못하고 날아간다(12장).</li>
+      <li>"FAPbI3"는 t ≈ 0.99로 1에 너무 가깝다. 큰 FA가 틈을 꽉 채워 상온에서는 노란색 비(非)페로브스카이트(δ상)로 바뀌려 한다. 대신 밴드갭(약 1.48eV)이 쇼클리-콰이서 꼭대기에 가깝다.</li>
+      <li>"고효율 단일 셀"처럼 FA에 작은 Cs를 몇 % 섞으면 평균 이온이 작아져 t가 조금 내려오고(약 0.98) 검은 상이 안정해진다. 2020년대 기록 셀 대부분이 이런 FA 중심 혼합 조성이다.</li>
+      <li>Br를 넣으면 밴드갭이 커진다. "탠덤 위층"은 실리콘 위에 올리기 좋은 약 1.65~1.68eV를 만든다. 다만 Br가 20%를 넘으면 빛 아래에서 I와 Br가 갈라지는 상분리가 생길 수 있다.</li>
+      <li>Pb의 절반을 Sn으로 바꾸면 밴드갭이 1.2eV대로 내려간다(휨 효과). 페로브스카이트-페로브스카이트 탠덤의 아래층에 쓴다. Sn은 쉽게 산화되는 것이 약점이다(13장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사. 이온 반지름(Å): MA 2.17, FA 2.53, Cs 1.88, Pb 1.19, Sn 1.15, I 2.20, Br 1.96. 섞인 자리는 반지름을 몰 비율로 평균했다. t = (rA + rX) ÷ (√2 × (rB + rX)), μ = rB ÷ rX. 밴드갭은 A 자리 순물질값(MA 1.57 · FA 1.48 · Cs 1.73eV)의 평균에 Br 효과 0.39x + 0.33x²(MAPb(I₁₋ₓBrₓ)₃ 실측 맞춤식)와 Pb-Sn 휨(Sn 순물질 1.30eV, 휨 계수 0.85)을 더한 값이다. 허용 인자는 필요조건일 뿐 충분조건이 아니다.</p>
+</div>
+<style is:global>
+  #pm-sim .pm-svg { width: 100%; height: auto; }
+  #pm-sim .pm-svg text { font-size: 12px; fill: var(--ink-3); font-family: var(--sans); }
+  #pm-sim .pm-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #pm-sim .pm-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #pm-sim .pm-note { margin: 0; font-size: .9rem; color: var(--ink-2); }
+</style>
+<script>
+  const root = document.getElementById('pm-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const fa = $('pm-fa') as HTMLInputElement, cs = $('pm-cs') as HTMLInputElement, sn = $('pm-sn') as HTMLInputElement, br = $('pm-br') as HTMLInputElement;
+    const PRE: [string, number, number, number, number][] = [
+      ['MAPbI3', 0, 0, 0, 0], ['FAPbI3', 1, 0, 0, 0], ['CsPbI3', 0, 1, 0, 0], ['고효율 단일 셀(Cs 5% · FA 95%)', 0.95, 0.05, 0, 0],
+      ['탠덤 위층(Cs · FA · MA, Br 30%)', 0.8, 0.05, 0, 0.3], ['Pb-Sn 아래층(FA · MA, Sn 50%)', 0.5, 0, 0.5, 0],
+    ];
+    PRE.forEach(([n, a, c, s, b]) => { const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = n; bt.addEventListener('click', () => { fa.value = String(a); cs.value = String(c); sn.value = String(s); br.value = String(b); upd(); }); $('pm-presets').appendChild(bt); });
+    const X0 = 30, X1 = 590, T0 = 0.75, T1 = 1.1;
+    const sx = (t: number) => X0 + ((t - T0) / (T1 - T0)) * (X1 - X0);
+    const sc = $('pm-scale');
+    const band = (a: number, b: number, col: string, label: string) => { sc.appendChild(el('rect', { x: sx(a), y: 30, width: sx(b) - sx(a), height: 26, fill: col, 'fill-opacity': 0.25 })); sc.appendChild(el('text', { x: (sx(a) + sx(b)) / 2, y: 22, 'text-anchor': 'middle' }, label)); };
+    band(0.75, 0.8, 'var(--ink-3)', '구조 안 됨');
+    band(0.8, 0.9, 'var(--money)', '찌그러진 페로브스카이트');
+    band(0.9, 1.0, 'var(--check)', '이상적');
+    band(1.0, 1.1, 'var(--qday)', '육방정 · 노란 상');
+    for (let t = 0.75; t <= 1.101; t += 0.05) sc.appendChild(el('text', { x: sx(t), y: 76, 'text-anchor': 'middle' }, t.toFixed(2)));
+    function upd() {
+      let f = +fa.value, c = +cs.value;
+      if (f + c > 1) { c = Math.round((1 - f) * 100) / 100; cs.value = String(c); }
+      const m = Math.max(0, 1 - f - c), s = +sn.value, x = +br.value;
+      $('pm-fa-out').textContent = `FA ${Math.round(f * 100)}% · MA ${Math.round(m * 100)}%`;
+      $('pm-cs-out').textContent = `${Math.round(c * 100)}%`;
+      $('pm-sn-out').textContent = `${Math.round(s * 100)}%`;
+      $('pm-br-out').textContent = `${Math.round(x * 100)}%`;
+      const rA = 2.17 * m + 2.53 * f + 1.88 * c, rB = 1.19 * (1 - s) + 1.15 * s, rX = 2.2 * (1 - x) + 1.96 * x;
+      const t = (rA + rX) / (Math.SQRT2 * (rB + rX)), mu = rB / rX;
+      const egA = 1.57 * m + 1.48 * f + 1.73 * c;
+      const egPb = egA + 0.39 * x + 0.33 * x * x;
+      const eg = (1 - s) * egPb + s * (1.3 + 0.39 * x + 0.33 * x * x) - 0.85 * s * (1 - s);
+      $('pm-t').textContent = t.toFixed(3);
+      $('pm-mu').textContent = mu.toFixed(2);
+      $('pm-eg').textContent = `${eg.toFixed(2)}eV`;
+      const notes: string[] = [];
+      if (t > 0.985) notes.push('t가 1에 가까워 상온에서 노란 비페로브스카이트 상으로 바뀌기 쉽다. 작은 양이온(Cs · MA)을 섞어 낮추는 것이 보통이다.');
+      else if (t < 0.88) notes.push('t가 작아 팔면체가 기울어진 찌그러진 구조가 된다. CsPbI3처럼 상온에서 검은 상을 유지하기 어렵다.');
+      else notes.push('허용 인자가 안정 범위에 있다.');
+      if (x > 0.2 && x < 0.9) notes.push('Br 20% 이상: 빛을 받으면 I가 많은 영역과 Br가 많은 영역으로 갈라지는 상분리 위험.');
+      if (s > 0) notes.push('Sn 포함: Sn²⁺가 공기 중에서 Sn⁴⁺로 산화되기 쉬워 결함이 늘어난다.');
+      if (m > 0.3) notes.push('MA가 많음: 열에 약하다(85도 장시간에서 분해).');
+      $('pm-note').textContent = notes.join(' ');
+      const dr = $('pm-draw'); dr.innerHTML = '';
+      const xx = sx(Math.min(Math.max(t, T0), T1));
+      dr.appendChild(el('line', { x1: xx, x2: xx, y1: 26, y2: 60, stroke: 'var(--accent)', 'stroke-width': 3 }));
+      dr.appendChild(el('circle', { cx: xx, cy: 43, r: 6, fill: 'var(--accent)' }));
+      dr.appendChild(el('text', { x: xx, y: 100, 'text-anchor': 'middle', style: 'fill:var(--accent);font-weight:700' }, `t = ${t.toFixed(3)}`));
+    }
+    [fa, cs, sn, br].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>

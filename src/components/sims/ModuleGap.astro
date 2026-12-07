@@ -1,0 +1,86 @@
+---
+// 태양광 11장: 단일 페로브스카이트 모듈의 셀-모듈 효율 격차. 줄무늬 폭 · 죽은 영역 · 투명 전극 저항 · 대면적 균일도.
+---
+<div class="sim" id="mg-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>실험실 셀 26%는 왜 모듈에서 20%가 되나</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="mg-svg" viewBox="0 0 620 220" role="img" aria-label="줄무늬 폭에 따른 모듈 효율 곡선">
+      <g id="mg-grid"></g><g id="mg-draw"></g>
+    </svg>
+    <div class="mg-presets" id="mg-presets"></div>
+    <div class="sim-controls">
+      <label>줄무늬(서브셀) 폭<output id="mg-w-out"></output>
+        <input id="mg-w" type="range" min="2" max="15" step="0.25" value="6" />
+      </label>
+      <label>죽은 영역 폭(레이저 P1~P3)<output id="mg-d-out"></output>
+        <input id="mg-d" type="range" min="0.05" max="0.6" step="0.05" value="0.25" />
+      </label>
+      <label>투명 전극 면저항<output id="mg-r-out"></output>
+        <input id="mg-r" type="range" min="4" max="30" step="1" value="10" />
+      </label>
+      <label>대면적 균일도 손실(막 두께 · 결함 편차)<output id="mg-u-out"></output>
+        <input id="mg-u" type="range" min="0" max="20" step="1" value="8" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>모듈 효율(작은 셀 26% 기준)</span><strong id="mg-eta"></strong></div>
+      <div><span>면적 손실 · 저항 손실</span><strong id="mg-loss"></strong></div>
+      <div><span>이 조건의 최적 폭</span><strong id="mg-opt"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(폭 6mm, 죽은 영역 0.25mm, 10Ω/□, 균일도 손실 8%)이면 모듈 효율이 약 22%다. 작은 셀의 26%에서 4%p가 빠진다.</li>
+      <li>폭을 넓히면 죽은 영역의 비율은 줄지만 전류가 투명 전극을 따라 멀리 흘러 저항 손실이 폭의 제곱으로 커진다. 좁히면 반대다. 곡선의 꼭대기가 최적 폭이다.</li>
+      <li>"실험실 레이저"(죽은 영역 0.1mm)는 최적 폭이 좁아지고 효율이 오른다. 레이저 정밀도가 곧 모듈 효율이다.</li>
+      <li>균일도 손실을 15%로 올려 보자. 2m² 유리 전체에 0.5µm 막을 고르게 까는 것이 가장 어렵고, 이 손실이 셀-모듈 격차의 가장 큰 몫이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 모듈 효율 = 26% × (1 − 균일도 손실) × 기하 채움률 × (1 − 저항 손실). 기하 채움률 = (폭 − 죽은 영역) ÷ 폭. 저항 손실 = J × R × L² ÷ (3V), 최대 출력점 전류 밀도 J = 22mA/cm², 전압 V = 0.95V, L = 활성 폭. 금속 그리드 · 봉지 · 광학 손실은 균일도 손실에 뭉뚱그렸다.</p>
+</div>
+<style is:global>
+  #mg-sim .mg-svg { width: 100%; height: auto; color: var(--ink-3); }
+  #mg-sim .mg-svg text { font-size: 12px; fill: var(--ink-3); font-family: var(--sans); }
+  #mg-sim .mg-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #mg-sim .mg-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('mg-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const wE = $('mg-w') as HTMLInputElement, dE = $('mg-d') as HTMLInputElement, rE = $('mg-r') as HTMLInputElement, uE = $('mg-u') as HTMLInputElement;
+    const PRE: [string, number, number, number, number][] = [['기본값', 6, 0.25, 10, 8], ['실험실 레이저', 4, 0.1, 10, 8], ['양산 초기', 7, 0.4, 12, 15], ['좋은 투명 전극', 8, 0.2, 5, 8]];
+    PRE.forEach(([n, w, d, r, u]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { wE.value = String(w); dE.value = String(d); rE.value = String(r); uE.value = String(u); upd(); }); $('mg-presets').appendChild(b); });
+    const J = 220, V = 0.95, E0 = 26;
+    const eta = (w: number, d: number, R: number, u: number) => { const L = (w - d) / 1000; const gff = (w - d) / w; const fr = (J * R * L * L) / (3 * V); return { e: E0 * (1 - u) * gff * Math.max(0, 1 - fr), gff, fr }; };
+    const X0 = 44, X1 = 604, Y0 = 14, Y1 = 190, W0 = 2, W1 = 15, E1 = 26;
+    const sx = (w: number) => X0 + ((w - W0) / (W1 - W0)) * (X1 - X0);
+    const sy = (v: number) => Y1 - (Math.max(v, 10) - 10) / (E1 - 10) * (Y1 - Y0);
+    const g = $('mg-grid');
+    for (let v = 10; v <= 26; v += 4) { g.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'currentColor', 'stroke-opacity': 0.15 })); g.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, `${v}%`)); }
+    for (let w = 2; w <= 15; w += 2) g.appendChild(el('text', { x: sx(w), y: Y1 + 18, 'text-anchor': 'middle' }, `${w}mm`));
+    function upd() {
+      const w = +wE.value, d = +dE.value, R = +rE.value, u = +uE.value / 100;
+      $('mg-w-out').textContent = `${w}mm`;
+      $('mg-d-out').textContent = `${d.toFixed(2)}mm`;
+      $('mg-r-out').textContent = `${R}Ω/□`;
+      $('mg-u-out').textContent = `${Math.round(u * 100)}%`;
+      const r = eta(w, d, R, u);
+      $('mg-eta').textContent = `${r.e.toFixed(1)}%`;
+      $('mg-loss').textContent = `${((1 - r.gff) * 100).toFixed(1)}% · ${(r.fr * 100).toFixed(1)}%`;
+      let best = 0, bw = W0; for (let x = Math.max(W0, d + 0.1); x <= W1; x += 0.05) { const v = eta(x, d, R, u).e; if (v > best) { best = v; bw = x; } }
+      $('mg-opt').textContent = `${bw.toFixed(1)}mm(${best.toFixed(1)}%)`;
+      const dr = $('mg-draw'); dr.innerHTML = '';
+      let p = ''; for (let x = W0; x <= W1 + 1e-9; x += 0.1) { if (x <= d) continue; p += `${p ? 'L' : 'M'}${sx(x).toFixed(1)},${sy(eta(x, d, R, u).e).toFixed(1)}`; }
+      dr.appendChild(el('path', { d: p, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.6 }));
+      dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(E0), y2: sy(E0), stroke: 'var(--ink-3)', 'stroke-dasharray': '5 4' }));
+      dr.appendChild(el('text', { x: X1, y: sy(E0) - 5, 'text-anchor': 'end' }, '작은 셀 26%'));
+      dr.appendChild(el('circle', { cx: sx(w), cy: sy(r.e), r: 5, fill: 'var(--accent)' }));
+    }
+    [wE, dE, rE, uE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>

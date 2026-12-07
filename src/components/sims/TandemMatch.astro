@@ -1,0 +1,94 @@
+---
+// 태양광 14장: 페로브스카이트-실리콘 탠덤의 상세 균형 계산. 위층 밴드갭 · 두께(흡수율), 2단자 전류 정합 대 4단자.
+---
+<div class="sim" id="tm-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>탠덤: 위층 밴드갭과 전류 정합</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="tm-svg" viewBox="0 0 620 150" role="img" aria-label="위층과 아래층 전류 막대">
+      <g id="tm-draw"></g>
+    </svg>
+    <div class="tm-presets" id="tm-presets"></div>
+    <div class="sim-controls">
+      <label>위층(페로브스카이트) 밴드갭<output id="tm-e-out"></output>
+        <input id="tm-e" type="range" min="1.5" max="2.0" step="0.01" value="1.68" />
+      </label>
+      <label>위층 두께(밴드갭 위 빛을 흡수하는 몫)<output id="tm-a-out"></output>
+        <input id="tm-a" type="range" min="0.7" max="1" step="0.01" value="1" />
+      </label>
+      <label>연결 방식<output id="tm-m-out"></output>
+        <input id="tm-m" type="range" min="0" max="1" step="1" value="0" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>탠덤 이론 한계(이 모형)</span><strong id="tm-eff"></strong></div>
+      <div><span>현실 셀 추정(한계의 80%)</span><strong id="tm-real"></strong></div>
+      <div><span>실리콘 혼자(같은 모형 · 추정)</span><strong id="tm-si"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(1.68eV, 두꺼운 위층, 2단자)에서 위층 전류 약 22.2mA/cm², 아래층 약 21.9로 거의 맞는다. 이론 한계 약 44%, 현실 추정 약 35.5%로 2026년 셀 기록과 같다.</li>
+      <li>위층을 1.55eV(MAPbI3)로 바꾸면 위층이 빛을 너무 많이 먹어 아래 실리콘의 전류가 17.6으로 줄고, 2단자는 작은 쪽 전류만 흐르니 한계가 34.5%로 떨어진다. 실리콘 혼자(33.6%)와 비슷해진다.</li>
+      <li>1.55eV에서 위층 두께를 0.9까지 줄이면(빛 일부를 아래로 보냄) 전류가 맞아 한계가 42.7%로 회복된다. 실제로도 위층 두께가 전류 정합의 손잡이다.</li>
+      <li>연결 방식을 "4단자"로 바꾸면 두 셀이 따로 동작해 전류를 맞출 필요가 없다. 밴드갭이 어긋나도 한계가 크게 안 떨어진다. 대신 전극 · 인버터가 두 벌 필요하다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 상세 균형 모형. 태양 5,778K 흑체를 1,000W/m²로 맞춘 뒤 AM1.5G의 전류(실리콘 밴드갭 위 약 44mA/cm²)에 맞게 1.7eV 아래 광자를 1.25배, 위를 1.02배 보정했다. 아래층은 실리콘(1.12eV), 복사 재결합만 고려, 셀 온도 300K. 위층이 흡수하지 않은 빛은 손실 없이 아래로 간다. "현실 추정"은 최고 실험실 셀이 이 한계의 약 80%에 이른다는 경험값을 곱한 것이다.</p>
+</div>
+<style is:global>
+  #tm-sim .tm-svg { width: 100%; height: auto; }
+  #tm-sim .tm-svg text { font-size: 12px; fill: var(--ink-2); font-family: var(--sans); }
+  #tm-sim .tm-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #tm-sim .tm-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('tm-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const h = 6.62607015e-34, c = 2.998e8, q = 1.602176634e-19, k = 1.380649e-23;
+    const C = (2 * Math.PI) / (h ** 3 * c ** 2);
+    const phi = (eV: number, T: number) => { const E = eV * q, x = E / (k * T); return x > 700 ? 0 : (C * E * E) / Math.expm1(x); };
+    const dE = 0.004;
+    const Es: number[] = []; for (let e = 0.05; e < 6; e += dE) Es.push(e);
+    const f = 1000 / Es.reduce((s, e) => s + e * q * phi(e, 5778) * dE * q, 0);
+    const wgt = (e: number) => (e < 1.7 ? 1.25 : 1.02);
+    const flux = Es.map((e) => f * wgt(e) * phi(e, 5778) * dE * q);
+    const J0 = (Eg: number) => { let s = 0; for (let e = Eg; e < Eg + 1; e += 0.001) s += q * phi(e, 300) * 0.001 * q; return s; };
+    const kT = (k * 300) / q, EB = 1.12, j0b = J0(EB);
+    const V = (J: number, Jsc: number, j0: number) => (J < Jsc ? kT * Math.log((Jsc - J) / j0 + 1) : 0);
+    const pmax = (Jsc: number, j0: number) => { let b = 0; for (let i = 1; i < 600; i++) { const J = (Jsc * i) / 600; b = Math.max(b, J * V(J, Jsc, j0)); } return b; };
+    const JsiAll = Es.reduce((s, e, i) => (e >= EB ? s + q * flux[i] : s), 0);
+    const siEff = pmax(JsiAll, j0b) / 1000;
+    const eE = $('tm-e') as HTMLInputElement, aE = $('tm-a') as HTMLInputElement, mE = $('tm-m') as HTMLInputElement;
+    const PRE: [string, number, number, number][] = [['기본(1.68eV)', 1.68, 1, 0], ['MAPbI3 위층(1.55eV)', 1.55, 1, 0], ['1.55eV, 얇은 위층', 1.55, 0.9, 0], ['넓은 밴드갭 1.9eV', 1.9, 1, 0], ['4단자', 1.55, 1, 1]];
+    PRE.forEach(([n, e, a, m]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { eE.value = String(e); aE.value = String(a); mE.value = String(m); upd(); }); $('tm-presets').appendChild(b); });
+    function upd() {
+      const Et = +eE.value, a = +aE.value, four = +mE.value === 1;
+      $('tm-e-out').textContent = `${Et.toFixed(2)}eV`;
+      $('tm-a-out').textContent = `${Math.round(a * 100)}%`;
+      $('tm-m-out').textContent = four ? '4단자(따로 연결)' : '2단자(직렬, 전류 정합 필요)';
+      let Jt = 0, Jb = 0;
+      Es.forEach((e, i) => { if (e >= Et) { Jt += q * a * flux[i]; Jb += q * (1 - a) * flux[i]; } else if (e >= EB) Jb += q * flux[i]; });
+      const j0t = J0(Et);
+      let P = 0;
+      if (four) P = pmax(Jt, j0t) + pmax(Jb, j0b);
+      else { const Jm = Math.min(Jt, Jb); for (let i = 1; i < 600; i++) { const J = (Jm * i) / 600; P = Math.max(P, J * (V(J, Jt, j0t) + V(J, Jb, j0b))); } }
+      const eff = P / 1000;
+      $('tm-eff').textContent = `${(eff * 100).toFixed(1)}%`;
+      $('tm-real').textContent = `${(eff * 80).toFixed(1)}%`;
+      $('tm-si').textContent = `${(siEff * 100).toFixed(1)}% · ${(siEff * 80).toFixed(1)}%`;
+      const dr = $('tm-draw'); dr.innerHTML = '';
+      const X0 = 150, MAX = 30, W = 400;
+      const bar = (y: number, label: string, v: number, col: string) => { dr.appendChild(el('text', { x: X0 - 8, y: y + 16, 'text-anchor': 'end' }, label)); dr.appendChild(el('rect', { x: X0, y, width: (v / 10 / MAX) * W, height: 24, rx: 3, fill: col, 'fill-opacity': 0.8 })); dr.appendChild(el('text', { x: X0 + (v / 10 / MAX) * W + 6, y: y + 16 }, `${(v / 10).toFixed(1)}mA/cm²`)); };
+      bar(12, '위층 전류', Jt, 'var(--accent)');
+      bar(48, '아래층(실리콘) 전류', Jb, 'var(--ink-3)');
+      if (!four) { const Jm = Math.min(Jt, Jb); dr.appendChild(el('line', { x1: X0 + (Jm / 10 / MAX) * W, x2: X0 + (Jm / 10 / MAX) * W, y1: 6, y2: 80, stroke: 'var(--qday)', 'stroke-width': 2, 'stroke-dasharray': '4 3' })); dr.appendChild(el('text', { x: X0, y: 108 }, `2단자에서 흐르는 전류 = 작은 쪽 ${(Jm / 10).toFixed(1)}mA/cm². 남는 쪽 전류 ${(Math.abs(Jt - Jb) / 10).toFixed(1)}mA/cm²는 버려진다.`)); }
+      else dr.appendChild(el('text', { x: X0, y: 108 }, '4단자: 두 셀이 각자 최적점에서 따로 동작한다.'));
+    }
+    [eE, aE, mE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
