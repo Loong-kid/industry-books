@@ -1,0 +1,103 @@
+---
+// 핵융합 25장: 순전력 500MW 핵융합 발전소의 균등화 발전원가(LCOE).
+// 자본비 = 건설비 × 건설 중 이자 계수 × 자본회수계수 ÷ (8.76 × 가동률), 원자력 책 PlantLcoe와 같은 틀.
+// 여기에 고정 운영비, 블랭킷 교체비(교체 1회 비용 ÷ 교체 주기), 연료 · 폐기물 · 해체 충당(MWh당 고정값)을 더한다.
+---
+<div class="sim" id="fl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>핵융합 전기 1MWh는 얼마인가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="fl-presets" id="fl-presets"></div>
+    <div class="sim-controls">
+      <label>건설비(순전력 kW당, 이자 제외)<output id="fl-c-out"></output>
+        <input id="fl-c" type="range" min="2000" max="20000" step="250" value="8000" />
+      </label>
+      <label>짓는 기간<output id="fl-t-out"></output>
+        <input id="fl-t" type="range" min="3" max="12" step="1" value="6" />
+      </label>
+      <label>자본 비용(금리 · 기대 수익률)<output id="fl-r-out"></output>
+        <input id="fl-r" type="range" min="3" max="12" step="0.5" value="7" />
+      </label>
+      <label>가동률<output id="fl-a-out"></output>
+        <input id="fl-a" type="range" min="30" max="92" step="1" value="70" />
+      </label>
+      <label>고정 운영비(kW당 1년)<output id="fl-o-out"></output>
+        <input id="fl-o" type="range" min="50" max="400" step="10" value="150" />
+      </label>
+      <label>블랭킷 한 번 교체 비용<output id="fl-b-out"></output>
+        <input id="fl-b" type="range" min="0" max="600" step="10" value="200" />
+      </label>
+      <label>블랭킷 교체 주기(달력 기준)<output id="fl-i-out"></output>
+        <input id="fl-i" type="range" min="0.5" max="10" step="0.1" value="1.6" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>자본비</span><strong id="fl-cap"></strong></div>
+      <div><span>운영비</span><strong id="fl-om"></strong></div>
+      <div><span>블랭킷 교체</span><strong id="fl-bl"></strong></div>
+      <div><span>연료 · 폐기물 · 해체</span><strong>약 5달러</strong></div>
+      <div><span>MWh당 원가</span><strong id="fl-tot"></strong></div>
+      <div><span>kWh당(1달러 = 1,400원)</span><strong id="fl-krw"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 이 책 계산서의 기준 가정이다. 건설비 kW당 8,000달러, 6년, 자본 비용 7%, 가동률 70%, 블랭킷 2억 달러를 1.6년마다. MWh당 약 200달러가 나온다. 원자력 책의 보글 3 · 4호기 조건(200달러 이상)과 비슷하고, 한국 APR1400(약 50달러)의 네 배다.</li>
+      <li>"첫 발전소"를 누르면 500달러를 넘는다. 건설비가 비싸고, 가동률이 낮고, 블랭킷을 자주 간다. 첫 핵융합 발전소의 전기는 비싸다. 빅테크가 이 전기를 사는 이유는 값이 아니라 다른 데 있다(26장).</li>
+      <li>"성숙한 발전소(낙관)"는 약 80달러다. 건설비가 반으로, 가동률이 80%로, 블랭킷 수명이 3년으로 개선된 경우다. 서방 원전 신규 건설보다 싸지만 한국 원전 · 기존 원전 계속운전(약 40달러)보다는 비싸다.</li>
+      <li>기본값에서 가동률만 85%로 올리면 약 165달러, 자본 비용만 5%로 내리면 약 170달러다. 원자력과 마찬가지로 연료비는 거의 0이고, 원가는 건설비 · 금리 · 가동률이 정한다. 여기에 블랭킷 교체가 핵융합만의 큰 항목으로 더해진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 순전력 500MW, 운전 30년. 건설비는 공사 기간 동안 고르게 쓴다고 보고 건설 중 이자를 붙였다(원자력 책 부록 A의 식). 블랭킷 교체비 = 1회 비용 ÷ 교체 주기를 매년 운영비처럼 더했다. 연료(중수소 · 리튬) · 폐기물 · 해체 충당은 MWh당 5달러로 고정했다. 건설비 · 교체비 범위는 이 책의 가정이며 실제 사업 자료는 아직 없다.</p>
+</div>
+<style is:global>
+  #fl-sim .fl-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #fl-sim .fl-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #fl-sim .fl-presets button:hover { border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('fl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const K = ['c', 't', 'r', 'a', 'o', 'b', 'i'] as const;
+    const E = Object.fromEntries(K.map((k) => [k, $('fl-' + k) as HTMLInputElement])) as Record<(typeof K)[number], HTMLInputElement>;
+    const P: [string, number, number, number, number, number, number, number][] = [
+      ['기준 가정', 8000, 6, 7, 70, 150, 200, 1.6],
+      ['첫 발전소', 15000, 7, 8, 50, 200, 300, 2],
+      ['성숙한 발전소(낙관)', 4000, 5, 6, 80, 100, 100, 3],
+    ];
+    P.forEach(([n, ...v]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+      b.addEventListener('click', () => { K.forEach((k, i) => (E[k].value = String(v[i]))); upd(); });
+      $('fl-presets').appendChild(b);
+    });
+    const NET = 500, LIFE = 30;
+    function upd() {
+      const c = +E.c.value, T = +E.t.value, r = +E.r.value / 100, A = +E.a.value / 100, om = +E.o.value, bl = +E.b.value, bi = +E.i.value;
+      $('fl-c-out').textContent = `${c.toLocaleString('ko-KR')}달러`;
+      $('fl-t-out').textContent = `${T}년`;
+      $('fl-r-out').textContent = `${(+E.r.value).toFixed(1)}%`;
+      $('fl-a-out').textContent = `${Math.round(A * 100)}%`;
+      $('fl-o-out').textContent = `${om}달러`;
+      $('fl-b-out').textContent = `${bl.toLocaleString('ko-KR')}백만 달러`;
+      $('fl-i-out').textContent = `${bi.toFixed(1)}년`;
+      let idc = 0;
+      for (let t = 0; t < T; t++) idc += (1 + r) ** (T - t - 0.5);
+      idc /= T;
+      const crf = (r * (1 + r) ** LIFE) / ((1 + r) ** LIFE - 1);
+      const mwhPerKw = 8.76 * A;
+      const cap = (c * idc * crf) / mwhPerKw;
+      const o = om / mwhPerKw;
+      const b = (bl * 1e6) / bi / (NET * 8760 * A);
+      const tot = cap + o + b + 5;
+      const d = (x: number) => `${Math.round(x).toLocaleString('ko-KR')}달러`;
+      $('fl-cap').textContent = d(cap);
+      $('fl-om').textContent = d(o);
+      $('fl-bl').textContent = d(b);
+      $('fl-tot').textContent = d(tot);
+      $('fl-krw').textContent = `약 ${Math.round(tot * 1.4).toLocaleString('ko-KR')}원`;
+    }
+    K.forEach((k) => E[k].addEventListener('input', upd));
+    upd();
+  }
+</script>
