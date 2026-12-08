@@ -40,7 +40,7 @@
       <li>p를 1,000만 단위로 키우자. 1부터 시험하는 방법은 500만 번이 필요하지만, 체 방식은 사전 계산 몇천 번, 목표 하나 몇십 번이다. p가 커질수록 차이가 벌어진다.</li>
     </ol>
   </div>
-  <p class="sim-assume">이 계산기는 수체 체의 조상인 "지수 계산법"이다. 매끈한 수 찾기를 체 대신 나눗셈으로 했고, 수체(두 번째 수 체계)는 쓰지 않았다. p는 p = 2q + 1(q도 소수)인 안전 소수, g는 그 원시근이다. 실제 2048비트 공격은 이 뼈대 위에서 매끈한 수가 나올 확률을 높이는 기법(수체)과 수백만 × 수백만 크기의 연립방정식 풀이를 쓴다.</p>
+  <p class="sim-assume">이 계산기는 수체 체의 조상인 "지수 계산법"이다. 매끈한 수 찾기를 체 대신 나눗셈으로 했고, 수체(두 번째 수 체계)는 쓰지 않았다. p는 p = 2q + 1(q도 소수)인 안전 소수, g는 그 원시근이다. 실제 수체 체는 이 뼈대 위에서 매끈한 수가 나올 확률을 높이는 기법(수체)과 수백만 × 수백만 크기의 연립방정식 풀이를 쓴다.</p>
 </div>
 <style is:global>
   #ixc-sim .ixc-ps, #ixc-sim .ixc-btns { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -50,6 +50,7 @@
   #ixc-sim .ixc-step { margin: .4rem 0 0; font-weight: 700; color: var(--ink); }
   #ixc-sim .ixc-step span, #ixc-sim .ixc-cap { font-weight: 400; font-size: .82rem; color: var(--ink-3); }
   #ixc-sim .ixc-cap { margin: 0; }
+  #ixc-sim .ixc-table > .ixc-cap { grid-column: 1 / -1; font-family: var(--sans); }
   #ixc-sim .ixc-log { font-family: ui-monospace, Consolas, monospace; font-size: .78rem; background: var(--bg); border-radius: 8px; padding: .4rem .6rem; max-height: 13.5em; overflow-y: auto; display: grid; gap: 1px; min-height: 1.6em; }
   #ixc-sim .ixc-log div { color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #ixc-sim .ixc-log div.ok { color: var(--ink); }
