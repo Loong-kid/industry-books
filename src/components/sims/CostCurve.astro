@@ -21,7 +21,7 @@
     </svg>
     <div class="sim-out">
       <div><span>이 가격에 손해 보는 광산의 생산</span><strong id="ccv-loss"></strong></div>
-      <div><span>수요를 채우는 마지막(한계) 광산의 원가</span><strong id="ccv-marg"></strong></div>
+      <div><span>수요를 채우는 마지막(한계) 광산의 원가(파운드당)</span><strong id="ccv-marg"></strong></div>
       <div><span>원가 하위 4분의 1 광산의 이익률(파운드당)</span><strong id="ccv-q1"></strong></div>
     </div>
     <ol class="sim-try">
@@ -59,7 +59,7 @@
       for (const [q, c] of M) { if (c > Plb) loss += q; if (!marg) { cum += q; if (cum >= D) marg = c; } }
       if (!marg) marg = M[M.length - 1][1];
       $('ccv-loss').textContent = `${Math.round(loss / 10).toLocaleString()}만 톤 (${Math.round((loss / TOT) * 100)}%)`;
-      $('ccv-marg').textContent = `파운드당 ${marg.toFixed(2)}달러 (톤당 ${Math.round(marg * LB).toLocaleString()}달러)`;
+      $('ccv-marg').textContent = `${marg.toFixed(2)}달러/lb`;
       let qq = 0, qc = 0; for (const [q, c] of M) { if (qq < TOT / 4) { const take = Math.min(q, TOT / 4 - qq); qq += take; qc += take * c; } }
       $('ccv-q1').textContent = `${(Plb - qc / qq).toFixed(2)}달러`;
       const dr = $('ccv-draw'); dr.innerHTML = '';
