@@ -1,0 +1,74 @@
+---
+// 화합물 반도체 3장: 같은 전압을 버티는 드리프트층의 최소 면저항(발리가 한계) 재료별 비교.
+// R_on,sp = 4 V_B² / (ε μ E_c³)
+---
+<div class="sim" id="mfom-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>같은 전압을 버티면, 저항은 재료마다 몇 배 다른가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>버텨야 할 전압(항복 전압)<output id="mfom-v-out"></output>
+        <input id="mfom-v" type="range" min="1.5" max="4.3" step="0.01" value="2.81" />
+      </label>
+    </div>
+    <div class="mfom-bars" id="mfom-bars"></div>
+    <div class="sim-out">
+      <div><span>실리콘의 최소 면저항</span><strong id="mfom-si"></strong></div>
+      <div><span>SiC는 실리콘의</span><strong id="mfom-sic"></strong></div>
+      <div><span>같은 저항이면 SiC 칩 면적은</span><strong id="mfom-area"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>650V(노트북 충전기 · 서버 전원의 소자 등급)에서 실리콘은 약 40mΩ·cm²가 한계다. GaN은 그 1천분의 1 정도다. 같은 저항을 훨씬 작은 칩으로 만들 수 있으니 충전기가 작아진다(17장).</li>
+      <li>1,200V(800볼트 전기차 인버터 등급)로 올려 보라. 저항은 전압의 제곱으로 커져, 실리콘은 약 4배가 된다. 실리콘 MOSFET이 이 전압에서 쓸모가 없어 IGBT라는 다른 구조로 버티는 이유다(14장).</li>
+      <li>막대 길이가 로그 눈금이라는 점에 주의하라. 한 칸이 10배다. 재료를 바꾸는 효과는 공정 개선으로 얻는 몇십 퍼센트와는 차원이 다르다.</li>
+      <li>산화갈륨 · 다이아몬드는 숫자로는 SiC · GaN보다도 좋다. 하지만 p형을 못 만들거나(산화갈륨) 큰 기판이 없어(다이아몬드) 아직 실험실에 있다(18장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 발리가 한계식 R = 4V²/(εμE_c³)는 드리프트층만의 이론 최저값이다. 실제 소자는 채널 · 기판 · 접촉 저항이 더해져 SiC MOSFET은 이 값의 10배 이상, 실리콘 초접합(super junction) MOSFET은 구조 덕분에 이 한계보다 낮을 수 있다. 물성(상온): Si ε 11.7 · μ 1,400 · E_c 0.3MV/cm, GaAs 12.9 · 8,500 · 0.4, 4H-SiC 9.7 · 1,000 · 2.5, GaN 9.0 · 1,250 · 3.3, β-Ga₂O₃ 10 · 200 · 8, 다이아몬드 5.7 · 2,000 · 10. 항복 전계는 도핑에 따라 달라 문헌마다 다르다.</p>
+</div>
+<style is:global>
+  #mfom-sim .mfom-bars { display: grid; grid-template-columns: 5.5em 1fr 6.5em; gap: 6px 10px; align-items: center; font-size: .84rem; }
+  #mfom-sim .mfom-bars .t { height: 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  #mfom-sim .mfom-bars .t i { display: block; height: 100%; background: var(--money); }
+  #mfom-sim .mfom-bars .t i.si { background: var(--ink-3); }
+  #mfom-sim .mfom-bars .t i.lab { background: var(--check); }
+  #mfom-sim .mfom-bars .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+</style>
+<script>
+  const root = document.getElementById('mfom-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const vE = $('mfom-v') as HTMLInputElement;
+    const E0 = 8.854e-14;
+    // [이름, εr, μ(cm²/Vs), Ec(V/cm), 분류]
+    const M: [string, number, number, number, string][] = [
+      ['Si', 11.7, 1400, 3e5, 'si'], ['GaAs', 12.9, 8500, 4e5, ''], ['4H-SiC', 9.7, 1000, 2.5e6, ''],
+      ['GaN', 9.0, 1250, 3.3e6, ''], ['β-Ga₂O₃', 10, 200, 8e6, 'lab'], ['다이아몬드', 5.7, 2000, 1e7, 'lab'],
+    ];
+    const ron = (v: number, m: (typeof M)[number]) => (4 * v * v) / (m[1] * E0 * m[2] * Math.pow(m[3], 3)); // Ω·cm²
+    const fmt = (r: number) => { const mo = r * 1000; return mo >= 1 ? `${mo.toFixed(mo < 10 ? 1 : 0)}mΩ·cm²` : mo >= 0.001 ? `${(mo * 1000).toFixed(mo * 1000 < 10 ? 1 : 0)}μΩ·cm²` : `${(mo * 1e6).toFixed(1)}nΩ·cm²`; };
+    function upd() {
+      const v = Math.round(Math.pow(10, +vE.value) / 10) * 10;
+      $('mfom-v-out').textContent = `${v.toLocaleString()}V`;
+      const rs = M.map((m) => ron(v, m));
+      const lmax = Math.log10(rs[0]) + 0.3, lmin = Math.log10(Math.min(...rs)) - 0.3;
+      const box = $('mfom-bars'); box.innerHTML = '';
+      M.forEach((m, i) => {
+        const n = document.createElement('span'); n.textContent = m[0];
+        const t = document.createElement('div'); t.className = 't';
+        const b = document.createElement('i'); if (m[4]) b.className = m[4];
+        b.style.width = `${Math.max(2, ((Math.log10(rs[i]) - lmin) / (lmax - lmin)) * 100)}%`; t.appendChild(b);
+        const val = document.createElement('span'); val.className = 'v'; val.textContent = fmt(rs[i]);
+        box.append(n, t, val);
+      });
+      $('mfom-si').textContent = fmt(rs[0]);
+      const k = rs[0] / rs[2];
+      $('mfom-sic').textContent = `약 ${Math.round(k)}분의 1`;
+      $('mfom-area').textContent = `이론상 약 ${Math.round(k)}분의 1`;
+    }
+    vE.addEventListener('input', upd);
+    upd();
+  }
+</script>

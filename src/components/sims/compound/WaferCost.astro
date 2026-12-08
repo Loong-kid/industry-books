@@ -1,0 +1,123 @@
+---
+// 화합물 반도체 4장(15 · 16장 재사용): 웨이퍼 지름 · 기판 값 · 가공비 · 칩 면적 · 결함 밀도 → 좋은 칩 하나의 원가.
+// 칩 수 = π(d/2)²/A − πd/√(2A), 수율 = exp(−D·A) (푸아송 모형)
+---
+<div class="sim" id="wfc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>웨이퍼 한 장에서 좋은 칩 몇 개, 하나에 얼마</h4>
+  </div>
+  <div class="sim-body">
+    <div class="wfc-presets" id="wfc-presets"></div>
+    <div class="wfc-viz">
+      <canvas id="wfc-cv" width="220" height="220" aria-label="웨이퍼 위 칩 배치. 회색은 결함으로 버리는 칩"></canvas>
+      <div class="wfc-stack">
+        <div class="wfc-bar" id="wfc-bar"></div>
+        <div class="wfc-legend"><span><i style="background:var(--qday)"></i>기판</span><span><i style="background:var(--money)"></i>에피 · 가공</span></div>
+        <p id="wfc-msg"></p>
+      </div>
+    </div>
+    <div class="sim-controls">
+      <label>웨이퍼 지름<output id="wfc-d-out"></output>
+        <input id="wfc-d" type="range" min="0" max="3" step="1" value="1" />
+      </label>
+      <label>기판 한 장 값<output id="wfc-s-out"></output>
+        <input id="wfc-s" type="range" min="50" max="3000" step="25" value="800" />
+      </label>
+      <label>에피 · 칩 가공비(웨이퍼 한 장)<output id="wfc-p-out"></output>
+        <input id="wfc-p" type="range" min="50" max="3000" step="25" value="1100" />
+      </label>
+      <label>칩 하나의 면적<output id="wfc-a-out"></output>
+        <input id="wfc-a" type="range" min="1" max="80" step="1" value="25" />
+      </label>
+      <label>칩을 죽이는 결함 밀도<output id="wfc-k-out"></output>
+        <input id="wfc-k" type="range" min="0" max="2" step="0.02" value="0.5" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>웨이퍼당 칩(전체 → 좋은 것)</span><strong id="wfc-n"></strong></div>
+      <div><span>수율</span><strong id="wfc-y"></strong></div>
+      <div><span>좋은 칩 하나의 원가</span><strong id="wfc-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"SiC 6인치(2023)"에서 시작한다. 1,200V 전기차용 MOSFET 크기(25mm²) 칩이 약 640개 나오고, 결함 때문에 약 560개만 쓴다. 칩 하나 약 3.4달러이고, 그중 약 40%가 기판 값이다.</li>
+      <li>"SiC 6인치(2026 중국 기판)"을 누르면 기판 값이 300달러로 떨어진다. 칩 원가가 약 2.5달러로 내려간다. 기판 값 붕괴가 SiC 칩 값을 끌어내리는 구조이자, 기판을 팔던 울프스피드를 무너뜨린 구조다(16장).</li>
+      <li>지름을 8인치로 올려 보라. 면적이 약 1.8배라 칩이 거의 두 배 나온다. 그런데 기판 값이 비싸고 결함이 많으면 이득이 사라진다. 8인치 전환이 "언제 이득인가"는 결함 밀도와 기판 값에 달렸다.</li>
+      <li>칩 면적을 25에서 50mm²로 키워 보라. 결함 밀도가 같아도 수율이 크게 떨어진다. 큰 칩일수록 결함 하나에 걸릴 확률이 커서다. 결함이 많은 화합물 웨이퍼에서는 칩을 작게, 여러 개를 나란히 쓰는 설계가 흔하다.</li>
+      <li>"실리콘 IGBT 12인치(가정)"와 비교해 보라. 같은 면적 칩이 훨씬 싸다. SiC가 칩 값으로는 지는데도 쓰이는 이유는 15장의 계산서(시스템 이득)에 있다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 칩 수 = π(d/2)²/A − πd/√(2A)(가장자리 손실 근사), 수율 = e^(−D·A)(결함이 고르게 흩어진다는 푸아송 모형). 기판 값과 가공비는 저자의 가정으로, 업체 · 연도 · 물량에 따라 크게 다르다. 2026년 중국 6인치 SiC 기판 현물 시세는 장당 약 200~300달러, 상장 회사(티엔커허다) 평균 판매가는 2025년 약 1,700위안(약 240달러)으로 보도되었다(16장). 패키징 · 검사 비용과 웨이퍼 가장자리 배제 영역, 테스트 수율은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #wfc-sim .wfc-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #wfc-sim .wfc-presets button { font: inherit; font-size: .8rem; padding: .25rem .7rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #wfc-sim .wfc-viz { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  #wfc-sim canvas { width: 180px; height: 180px; flex: 0 0 auto; }
+  #wfc-sim .wfc-stack { flex: 1; min-width: 200px; }
+  #wfc-sim .wfc-bar { display: flex; height: 26px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: var(--bg); }
+  #wfc-sim .wfc-bar span { display: block; height: 100%; color: #fff; font-size: .76rem; line-height: 26px; padding-left: 6px; white-space: nowrap; overflow: hidden; }
+  #wfc-sim .wfc-legend { display: flex; gap: 1rem; font-size: .8rem; color: var(--ink-2); margin-top: 4px; }
+  #wfc-sim .wfc-legend i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
+  #wfc-sim .wfc-stack p { font-size: .86rem; color: var(--ink-2); margin: .5rem 0 0; }
+</style>
+<script>
+  const root = document.getElementById('wfc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const dE = $('wfc-d') as HTMLInputElement, sE = $('wfc-s') as HTMLInputElement, pE = $('wfc-p') as HTMLInputElement, aE = $('wfc-a') as HTMLInputElement, kE = $('wfc-k') as HTMLInputElement;
+    const DIA = [100, 150, 200, 300];
+    const DNAME = ['100mm(4인치)', '150mm(6인치)', '200mm(8인치)', '300mm(12인치)'];
+    // [이름, 지름 index, 기판, 가공, 면적, 결함]
+    const PRE: [string, number, number, number, number, number][] = [
+      ['SiC 6인치(2023)', 1, 800, 1100, 25, 0.5],
+      ['SiC 6인치(2026 중국 기판)', 1, 300, 1100, 25, 0.5],
+      ['SiC 8인치(초기)', 2, 1500, 1500, 25, 1.0],
+      ['SiC 8인치(성숙)', 2, 700, 1400, 25, 0.4],
+      ['실리콘 IGBT 12인치(가정)', 3, 120, 900, 25, 0.1],
+    ];
+    PRE.forEach(([n, d, s, p, a, k]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { dE.value = String(d); sE.value = String(s); pE.value = String(p); aE.value = String(a); kE.value = String(k); upd(); }); $('wfc-presets').appendChild(b); });
+    const cv = $('wfc-cv') as HTMLCanvasElement; const g = cv.getContext('2d')!;
+    let seed = 1; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    function draw(dmm: number, amm: number, y: number) {
+      const W = 220, R = 104, cx = 110, cy = 110; g.clearRect(0, 0, W, W);
+      const st = getComputedStyle(root!);
+      g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fillStyle = st.getPropertyValue('--bg') || '#f7f5f0'; g.fill(); g.strokeStyle = st.getPropertyValue('--line') || '#ccc'; g.stroke();
+      const side = Math.sqrt(amm) * (2 * R / dmm); // 픽셀
+      if (side < 2.2) { g.fillStyle = st.getPropertyValue('--money') || '#2f6b4a'; g.globalAlpha = 0.5; g.beginPath(); g.arc(cx, cy, R - 4, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1; return; }
+      seed = 7;
+      for (let x = cx - R; x < cx + R; x += side) for (let yy = cy - R; yy < cy + R; yy += side) {
+        const cs = [[x, yy], [x + side, yy], [x, yy + side], [x + side, yy + side]];
+        if (cs.every(([px, py]) => (px - cx) ** 2 + (py - cy) ** 2 <= (R - 2) ** 2)) {
+          g.fillStyle = rnd() < y ? (st.getPropertyValue('--money') || '#2f6b4a') : (st.getPropertyValue('--ink-3') || '#999');
+          g.fillRect(x + 0.6, yy + 0.6, side - 1.2, side - 1.2);
+        }
+      }
+    }
+    function upd() {
+      const di = +dE.value, d = DIA[di], s = +sE.value, p = +pE.value, a = +aE.value, k = +kE.value;
+      $('wfc-d-out').textContent = DNAME[di];
+      $('wfc-s-out').textContent = `$${s.toLocaleString()}`;
+      $('wfc-p-out').textContent = `$${p.toLocaleString()}`;
+      $('wfc-a-out').textContent = `${a}mm² (한 변 약 ${Math.sqrt(a).toFixed(1)}mm)`;
+      $('wfc-k-out').textContent = `${k.toFixed(2)}개/cm²`;
+      const A = a / 100; // cm²
+      const dc = d / 10; // cm
+      const gross = Math.max(0, Math.floor(Math.PI * (dc / 2) ** 2 / A - Math.PI * dc / Math.sqrt(2 * A)));
+      const y = Math.exp(-k * A);
+      const good = Math.floor(gross * y);
+      const cost = good > 0 ? (s + p) / good : NaN;
+      $('wfc-n').textContent = `${gross.toLocaleString()} → ${good.toLocaleString()}개`;
+      $('wfc-y').textContent = `${(y * 100).toFixed(0)}%`;
+      $('wfc-c').textContent = isFinite(cost) ? `$${cost < 10 ? cost.toFixed(2) : cost.toFixed(1)}` : '—';
+      const bar = $('wfc-bar'); bar.innerHTML = '';
+      const sh = s / (s + p);
+      const seg = (f: number, col: string, t: string) => { const e = document.createElement('span'); e.style.width = `${f * 100}%`; e.style.background = col; e.textContent = t; bar.appendChild(e); };
+      seg(sh, 'var(--qday)', `기판 ${(sh * 100).toFixed(0)}%`); seg(1 - sh, 'var(--money)', `가공 ${((1 - sh) * 100).toFixed(0)}%`);
+      $('wfc-msg').textContent = `웨이퍼 한 장 원가 $${(s + p).toLocaleString()} ÷ 좋은 칩 ${good.toLocaleString()}개. 기판 값만 칩 하나에 $${good > 0 ? (s / good).toFixed(2) : '—'}.`;
+      draw(d, a, y);
+    }
+    [dE, sE, pE, aE, kE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
