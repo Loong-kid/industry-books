@@ -1,0 +1,85 @@
+---
+// 암호학 1장: 공개키 연산이 왜 비싼가. 1장 측정표(OpenSSL 3.5.7, 코어 하나) 값으로 RSA만 쓸 때 vs 하이브리드, 서버 서명 코어 수.
+---
+<div class="sim" id="pkc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>공개키로 전부 하면 얼마나 걸리나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>보낼 데이터 크기<output id="pkc-d-out"></output>
+        <input id="pkc-d" type="range" min="0" max="5" step="1" value="2" />
+      </label>
+      <label>서버가 받는 초당 새 접속<output id="pkc-c-out"></output>
+        <input id="pkc-c" type="range" min="2" max="5" step="0.25" value="4" />
+      </label>
+    </div>
+    <svg class="pkc-svg" viewBox="0 0 620 170" role="img" aria-label="방식별 걸리는 시간 비교(로그 눈금)">
+      <g id="pkc-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>RSA만으로(받는 쪽이 푸는 시간)</span><strong id="pkc-rsa"></strong></div>
+      <div><span>하이브리드(RSA 1번 + AES)</span><strong id="pkc-hyb"></strong></div>
+      <div><span>서명만 하는 CPU 코어 수</span><strong id="pkc-core"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>데이터를 2MB(웹 페이지 하나)로 두면, RSA만으로는 6초 남짓, 하이브리드는 1밀리초도 안 걸린다. 하이브리드 시간의 대부분이 RSA 서명 한 번(0.6밀리초)이다.</li>
+      <li>1GB로 올려 보자. RSA만으로는 50분이 넘는다. AES는 0.1초. 데이터가 클수록 차이가 벌어진다.</li>
+      <li>접속 수를 초당 10만으로 올리면, RSA 서명만으로 코어 60개 남짓이 필요하다. ECDSA 서명이면 2개 남짓이다. 대형 사이트가 ECDSA 인증서를 쓰는 이유다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">1장 측정표 값(코어 하나): RSA-2048 서명 초당 1,650번(측정 범위 1,288~1,981번의 가운데, 개인키로 푸는 연산도 같은 비용), ECDSA P-256 서명 초당 5만 5천 번, AES-128-GCM 초당 9.2GB. "RSA만으로"는 RSA-OAEP(SHA-256)로 한 번에 190바이트씩 나눠 암호화했다고 가정했다. 실제로는 이렇게 쓰지 않는다. 네트워크 · 키 교환 비용은 뺐다.</p>
+</div>
+<style is:global>
+  #pkc-sim .pkc-svg { width: 100%; height: auto; }
+  #pkc-sim .pkc-svg text { font-size: 12px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('pkc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const dE = $('pkc-d') as HTMLInputElement, cE = $('pkc-c') as HTMLInputElement;
+    const SIZES: [number, string][] = [[1e3, '1KB(메시지 한 통)'], [1e5, '100KB(사진 한 장)'], [2e6, '2MB(웹 페이지 하나)'], [1e8, '100MB(앱 하나)'], [1e9, '1GB(영상 하나)'], [1e10, '10GB(게임 하나)']];
+    const RSA = 1 / 1650, ECDSA = 1 / 55000, AES = 9.2e9, OAEP = 190;
+    const fmtT = (s: number) => {
+      if (s < 1e-3) return `${(s * 1e6).toFixed(s < 1e-5 ? 1 : 0)}마이크로초`;
+      if (s < 1) return `${(s * 1e3).toFixed(s < 0.01 ? 2 : 1)}밀리초`;
+      if (s < 60) return `${s.toFixed(1)}초`;
+      if (s < 3600) return `${(s / 60).toFixed(0)}분`;
+      if (s < 86400) return `${(s / 3600).toFixed(1)}시간`;
+      return `${(s / 86400).toFixed(1)}일`;
+    };
+    function upd() {
+      const [D, label] = SIZES[+dE.value];
+      const C = Math.round(10 ** +cE.value);
+      $('pkc-d-out').textContent = label;
+      $('pkc-c-out').textContent = `${C.toLocaleString()}개`;
+      const tRsa = Math.ceil(D / OAEP) * RSA, tAes = D / AES, tHyb = RSA + tAes;
+      $('pkc-rsa').textContent = fmtT(tRsa);
+      $('pkc-hyb').textContent = fmtT(tHyb);
+      const cr = C * RSA, ce = C * ECDSA;
+      $('pkc-core').textContent = `RSA ${cr < 10 ? cr.toFixed(1) : Math.round(cr)}개 · ECDSA ${ce < 10 ? ce.toFixed(1) : Math.round(ce)}개`;
+      const dr = $('pkc-draw'); dr.innerHTML = '';
+      // 로그 눈금 막대: 1마이크로초 ~ 1일
+      const L0 = -6, L1 = 5, X0 = 150, X1 = 600;
+      const sx = (s: number) => X0 + ((Math.log10(Math.max(s, 1e-6)) - L0) / (L1 - L0)) * (X1 - X0);
+      [[1e-6, '1µs'], [1e-3, '1ms'], [1, '1초'], [60, '1분'], [3600, '1시간'], [86400, '1일']].forEach(([s, t]) => {
+        const x = sx(s as number);
+        dr.appendChild(el('line', { x1: x, x2: x, y1: 8, y2: 140, stroke: 'var(--line)', 'stroke-dasharray': '2 3' }));
+        dr.appendChild(el('text', { x, y: 158, 'text-anchor': 'middle', 'font-size': 11 }, t as string));
+      });
+      const rows: [string, number, string][] = [['RSA만으로', tRsa, 'var(--qday)'], ['하이브리드', tHyb, 'var(--accent)'], ['  └ 그중 AES', tAes, 'var(--ink-3)']];
+      rows.forEach(([n, s, c], i) => {
+        const y = 16 + i * 40;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 16, 'text-anchor': 'end' }, n));
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(2, sx(s) - X0), height: 24, rx: 3, fill: c }));
+        dr.appendChild(el('text', { x: Math.min(sx(s) + 6, X1 - 70), y: y + 16, style: 'font-weight:700' }, fmtT(s)));
+      });
+    }
+    [dE, cE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
