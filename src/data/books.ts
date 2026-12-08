@@ -492,6 +492,42 @@ export const books: Book[] = [
       { value: '14.6', unit: '조 원', label: '2026년 3분기 한국가스공사 미수금. 민수용 요금은 2024년 8월 이후 동결(18장).', source: '가스공사 · 보도', asOf: '2026-11', level: 'press' },
     ],
   },
+  {
+    id: 'pnp',
+    shelf: '수학',
+    title: 'P 대 NP',
+    subtitle: '스도쿠 한 판에서 백만 달러 질문까지',
+    lede:
+      '답을 확인하기 쉬운 문제는 모두 풀기도 쉬운가. 컴퓨터 과학에서 가장 유명한 이 질문을 수식 없이도 따라갈 수 있게 풀어 쓴다. 알고리즘의 시간과 튜링 기계에서 출발해 P와 NP, 쿡-레빈 정리와 환원, 스도쿠 · 지뢰찾기 · 외판원 문제가 모인 NP-완전 동물원, 현실의 SAT 풀이기, 증명을 가로막는 세 장벽, 암호 · 양자컴퓨터 · AI와의 관계, 그리고 P = NP라면 바뀔 세계까지 한 줄로 이어 읽는다. 양자컴퓨터 · 암호 책과 짝을 이룬다.',
+    status: '골격 · 집필 중',
+    started: '2026-12-08',
+    parts: [
+      { id: 'p1', label: 'I', title: '무엇을 묻나', blurb: '알고리즘의 시간, 튜링 기계, P와 NP' },
+      { id: 'p2', label: 'II', title: 'NP-완전', blurb: 'SAT, 환원, 문제 동물원, 현실의 풀이기, 근사' },
+      { id: 'p3', label: 'III', title: '왜 어려운가', blurb: '세 장벽, 복잡도 계층, 증명 시도, 전문가의 내기' },
+      { id: 'p4', label: 'IV', title: '세상에 주는 의미', blurb: '암호, 양자, P = NP라면, 다음 질문들' },
+      { id: 'ap', label: '부록', title: '연구 장부', blurb: '기호와 정의, 연표, 용어, 확인할 것들' },
+    ],
+    stackTitle: '복잡도 지도',
+    stack: [
+      { layer: '풀 수 없음', who: '정지 문제 등 결정 불가능한 문제', to: 'turing' },
+      { layer: '아주 어려움', who: 'PSPACE · EXP: 일반화 체스 · 바둑', to: 'beyond' },
+      { layer: 'NP-완전', who: 'SAT · 외판원 · 스도쿠 · 지뢰찾기 · 그래프 색칠', to: 'np-complete-zoo' },
+      { layer: 'NP', who: '답을 주면 빨리 확인할 수 있는 문제 전체', to: 'np-class' },
+      { layer: 'P', who: '정렬 · 최단 경로 · 소수 판정 · 선형 계획', to: 'p-class' },
+    ],
+    thread: {
+      title: '2¹⁰⁰의 계산서',
+      text:
+        '"변수 100개짜리 논리식(또는 숫자 100개의 부분합) 문제 하나를 풀려면 얼마나 걸리나?" 이 질문 하나를 장마다 들고 다닌다. 모든 경우를 다 해 보는 무차별 대입, 똑똑한 알고리즘, 현실의 SAT 풀이기, 양자컴퓨터, 그리고 P = NP라면의 답을 한 줄씩 채운다. 17장에서 합산한다.',
+    },
+    keyNumbers: [
+      { value: '100만', unit: '달러', label: '클레이 수학연구소가 2000년 내건 P 대 NP 문제의 상금. 일곱 밀레니엄 문제 중 하나로, 2026년 말까지 풀리지 않았다(1장).', source: '클레이 수학연구소', asOf: '2026-12', level: 'official' },
+      { value: '1971', unit: '년', label: '스티븐 쿡이 SAT가 NP-완전임을 증명한 해. P 대 NP 질문이 정식으로 태어났다(6장).', source: 'Cook (1971), STOC', asOf: '1971', level: 'peer' },
+      { value: '88%', label: '2019년 이론 컴퓨터 과학자 설문에서 P ≠ NP라고 답한 비율(14장).', source: 'Gasarch (2019) 설문', asOf: '2019', level: 'peer' },
+      { value: '4.27', label: '무작위 3-SAT 문제가 "거의 다 풀림"에서 "거의 다 안 풀림"으로 바뀌는 절과 변수의 비율. 가장 어려운 문제가 이 근처에 모인다(9장).', source: '무작위 3-SAT 상전이 연구', asOf: '—', level: 'peer' },
+    ],
+  },
 ];
 
 export const levelText: Record<KeyNumber['level'], string> = {
