@@ -1,0 +1,95 @@
+---
+title: "탄소: 석탄 알루미늄과 수력 알루미늄"
+part: p3
+order: 12
+question: "알루미늄 1톤은 이산화탄소를 얼마나 내고, 같은 금속의 탄소 발자국은 왜 네 배씩 차이 나며, 유럽의 탄소국경조정제도는 그 차이를 얼마나 따지나?"
+goals:
+  - "알루미늄 1톤의 배출을 전기 · 양극 · 상류 세 칸으로 나눠 계산한다"
+  - "세계 평균 14.8톤과 석탄 · 가스 · 수력 제련소의 차이를 이해한다"
+  - "유럽연합 CBAM이 알루미늄에 대해 직접 배출만 따진다는 것과 그 뜻을 안다"
+status: draft
+updated: 2026-12-09
+asOf: 2026-12-09
+---
+
+국제알루미늄협회에 따르면 2023년 1차 알루미늄 1톤의 생애 초기(보크사이트 채굴부터 공장 문까지) 온실가스 배출은 세계 평균 이산화탄소 환산 14.8톤이었다. 2022년 15.1톤에서 조금 줄었다.[^iai] <Claim level="official" /> 철강 1톤(세계 평균 약 1.9톤)과 비교하면 일곱 배가 넘는다.[^ws] 그런데 이 평균은 아주 다른 두 종류의 알루미늄을 섞은 숫자다.
+
+## 세 칸으로 나누기
+
+알루미늄 1톤의 배출을 이 책은 세 칸으로 나눈다.
+
+1. **전기(간접 배출).** 전기 14MWh × 그 전기의 탄소 집약도. 석탄 발전이면 kWh당 약 0.9~1.0kg, 가스 발전이면 약 0.4kg, 수력이면 거의 0이다.
+2. **양극과 전해(직접 배출).** 탄소 양극이 타며 나오는 이산화탄소 약 1.5톤(8장)과 양극 효과의 과불화탄소.
+3. **상류.** 알루미나 정제의 증기 · 하소 연료, 양극 제조, 운송. 이 책은 어림으로 약 2톤을 둔다.
+
+| 전원 | 전기 칸 | 직접 칸 | 상류 칸 | 합계(이 책의 어림) |
+|---|---|---|---|---|
+| 석탄(0.95kg/kWh) | 13.3 | 1.6 | 2.0 | 약 16.9톤 |
+| 가스(0.40kg/kWh) | 5.6 | 1.6 | 2.0 | 약 9.2톤 |
+| 유럽 전력망(0.25kg/kWh) | 3.5 | 1.6 | 2.0 | 약 7.1톤 |
+| 수력(0.01kg/kWh) | 0.1 | 1.6 | 2.0 | 약 3.7톤 |
+
+석탄과 수력의 차이는 네 배 남짓이고, 그 차이는 거의 전부 전기 칸에서 나온다. 중국 제련 능력의 72%가 석탄이고 세계 생산의 61%가 중국이니(10장), 세계 평균이 석탄 쪽으로 끌려간다. 위 어림으로 세계 생산을 섞어 보면(중국 석탄 44%, 중국 수력 약 12%, 나머지는 가스 · 수력 · 석탄이 반씩이라고 두면) 약 12톤이 나와 세계 평균 14.8톤보다 낮다. 실제 석탄 제련소에는 효율 낮은 자가발전과 석탄 증기로 돌리는 알루미나 정련이 섞여 이 어림보다 배출이 높은 곳이 많기 때문이다(부록 D).
+
+## 저탄소 알루미늄이라는 상품
+
+이 차이 때문에 "저탄소 알루미늄"이 별도 상품이 되었다. 노르웨이 하이드로, 알코아, 리오틴토, 러시아 루살 같은 수력 제련 회사들은 1톤당 배출이 4톤 아래인 금속에 상표를 붙여 웃돈을 받으려 한다. 자동차 · 음료 회사가 공급망 배출(스코프 3) 목표를 세우면서 수요가 생겼다. 다만 지금까지 저탄소 웃돈은 크지 않고 계약마다 다르다. 같은 금속이 탄소만으로 얼마나 다른 값을 받을 수 있는지는 다음 절의 제도가 좌우한다.
+
+## 유럽의 탄소국경조정제도(CBAM)
+
+유럽연합은 2026년 1월 1일부터 <Term en="Carbon Border Adjustment Mechanism (CBAM)" tip="유럽연합이 철강 · 알루미늄 · 시멘트 · 비료 · 전기 · 수소를 수입할 때 그 제품에 들어간 탄소만큼 배출권 값을 내게 하는 제도. 2026년 확정 단계 시작">탄소국경조정제도(CBAM)</Term>의 확정 단계를 시작했다. 알루미늄을 유럽에 들여오는 수입자는 제품에 들어간 배출량만큼 CBAM 인증서를 사서 내야 한다. 인증서 값은 유럽 배출권(EU ETS) 경매 가격을 따라가며, 2026년 1분기 값은 이산화탄소 1톤당 75.36유로였다. 2026년 수입분의 인증서는 2027년 2월부터 산다.[^cbam] <Claim level="official" />
+
+여기서 알루미늄에 중요한 대목이 둘 있다.
+
+1. **직접 배출만 센다.** 알루미늄 · 철강 · 수소는 당분간 전기에서 오는 간접 배출을 빼고 직접 배출(양극 · 공정)만 따진다.[^fm] <Claim level="press" /> 위 표의 "직접 칸"만 걸린다는 뜻이다. 석탄 알루미늄과 수력 알루미늄의 차이는 대부분 전기 칸에 있으므로, **지금의 CBAM은 그 차이를 거의 가려내지 못한다.**
+2. **천천히 들어온다.** 유럽 안의 생산자가 받는 무상 배출권이 2026~2034년에 걸쳐 줄어드는 만큼 CBAM 부담이 늘어난다.[^oecd] 2026년에는 무상 할당이 거의 그대로라 실제 부담은 전체의 몇 %에 그친다(배출권거래제 개정의 단계표를 따르면 2.5%, 부록 D).
+
+계산해 보자. 직접 배출 1.6톤 × 75유로 ≈ 120유로(약 140달러)가 완전 적용 때의 1톤당 부담이고, 2026년 2.5%만 적용되면 3~4달러다(이 책의 계산). 알루미늄 값 3,000달러에 비하면 작다. CBAM이 알루미늄 무역 흐름을 바꾸려면 간접 배출이 포함되거나 2030년대에 무상 할당이 사라질 때까지 기다려야 한다.
+
+<Box kind="note" title="과불화탄소(PFC)">
+
+양극 효과(8장) 때 나오는 CF₄ · C₂F₆는 이산화탄소보다 각각 수천~1만 배 넘게 강한 온실가스이고 대기에 수천 년 남는다. 제련소들은 알루미나를 자동으로 조금씩 자주 넣는 제어로 양극 효과를 크게 줄였다. 그래도 관리가 나쁜 제련소에서는 PFC가 직접 배출의 무시할 수 없는 몫이 된다.
+
+</Box>
+
+<Box kind="aluminum" title="알루미늄 1톤 계산서: 탄소 칸">
+
+| 칸 | 석탄 제련소 | 수력 제련소 |
+|---|---|---|
+| 이산화탄소(이 책의 어림) | 약 16.9톤 | 약 3.7톤 |
+| 그중 CBAM이 세는 직접 배출 | 약 1.6톤 | 약 1.6톤 |
+| CBAM 부담, 2026년(2.5%, 75유로) | 약 3~4달러 | 약 3~4달러 |
+| CBAM 부담, 완전 적용 때 | 약 140달러 | 약 140달러 |
+
+같은 부담이 매겨진다. 20장 계산기에서 CBAM 적용 비율과 간접 배출 포함 여부를 바꿔 볼 수 있다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 1차 알루미늄 1톤의 세계 평균 배출은 2023년 14.8톤(이산화탄소 환산)이다.
+2. 배출은 전기 · 직접(양극) · 상류 세 칸이고, 석탄 제련소(약 17톤)와 수력 제련소(약 4톤)의 차이는 거의 전기 칸에서 나온다.
+3. 수력 제련 회사들은 저탄소 상표로 웃돈을 노리지만, 웃돈은 아직 작고 계약마다 다르다.
+4. 유럽 CBAM은 2026년 확정 단계에 들어갔다. 알루미늄은 직접 배출만 세고 무상 할당이 2034년까지 줄며 들어와, 지금은 석탄과 수력 알루미늄을 거의 구별하지 못한다.
+
+</Box>
+
+<Quiz
+  q="석탄 전기로 만든 알루미늄과 수력 전기로 만든 알루미늄의 배출 차이는 주로 어디서 생기나?"
+  choices={['탄소 양극', '전기를 만들 때의 배출(간접 배출)', '보크사이트 채굴', '운송']}
+  answer={1}
+  why="1톤에 전기 14MWh가 들기 때문에 전기의 탄소 집약도가 결정적이다. 양극에서 나오는 직접 배출(약 1.6톤)은 둘이 비슷하다."
+/>
+
+<Quiz
+  q="2026년 확정 단계에 들어간 유럽 CBAM이 석탄 알루미늄과 수력 알루미늄을 잘 구별하지 못하는 이유는?"
+  choices={['알루미늄이 대상이 아니어서', '알루미늄은 직접 배출만 세고 전기에서 오는 간접 배출을 빼기 때문', '인증서 값이 0이어서', '중국산이 면제되어서']}
+  answer={1}
+  why="차이의 대부분은 전기(간접 배출)에 있는데, 알루미늄 CBAM은 당분간 양극 · 공정의 직접 배출만 센다."
+/>
+
+[^iai]: 국제알루미늄협회(IAI), "Global aluminium industry greenhouse gas emissions intensity reduction continues, with total emissions below 2020 peak"(2024-12): 1차 알루미늄 생애 초기 배출 2022년 15.1 → 2023년 14.8톤 CO₂e/톤. https://international-aluminium.org/global-aluminium-industry-greenhouse-gas-emissions-intensity-reduction-continues-with-total-emissions-below-2020-peak
+[^ws]: 세계철강협회(worldsteel), Sustainability indicators: 조강 1톤당 이산화탄소 약 1.9톤(최근 연도). https://worldsteel.org/data/sustainability-indicators/
+[^cbam]: 유럽연합 집행위원회 조세 · 관세총국, "CBAM definitive regime"; S&P Global, "Brussels confirms first CBAM certificate price for Q1 2026 at EUR75.36/mtCO2e"(2026-04-07): 2026-01-01 확정 단계, 2026년 분기 평균 · 2027년부터 주간 평균, 2027년 2월부터 인증서 구매. https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-definitive-regime_en ; https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/040726-brussels-confirms-first-cbam-certificate-price-for-q1-2026-at-eur7536mtco2e
+[^fm]: Fastmarkets, "EU set to keep indirect emissions out of CBAM for metals; adds pre-consumer scrap as separate product": 금속은 당분간 직접 배출(스코프 1)만. https://www.fastmarkets.com/insights/eu-to-keep-indirect-emissions-out-of-cbam-for-metals
+[^oecd]: OECD, "Advancing the implementation of the EU Carbon Border Adjustment Mechanism — CBAM framework and key features": 2026~2034년 무상 할당 단계적 폐지에 맞춰 인증서 수 조정(CBAM 계수). https://www.oecd.org/en/publications/advancing-the-implementation-of-the-eu-carbon-border-adjustment-mechanism_3ff6655c-en/full-report/cbam-framework-and-key-features_81d01b1c.html

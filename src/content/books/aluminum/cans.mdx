@@ -1,0 +1,104 @@
+---
+title: "캔: 가장 빨리 돌아오는 알루미늄"
+part: p4
+order: 17
+question: "음료 캔은 어떻게 만들어지고, 왜 나라마다 재활용률이 76%와 40%대로 갈리며, 재활용률 75%는 금속 1톤에게 무엇을 뜻하나?"
+goals:
+  - "캔 몸통과 뚜껑의 합금이 다르다는 것과 캔 판재 산업을 안다"
+  - "유럽 · 미국 · 세계의 캔 재활용률과 그 차이의 원인(보증금 제도)을 본다"
+  - "재활용률로 금속 1톤이 평균 몇 번 캔이 되는지 계산한다"
+status: draft
+updated: 2026-12-09
+asOf: 2026-12-09
+---
+
+캔은 알루미늄의 장점을 모두 쓴다. 가볍고, 빛과 산소를 막고, 빨리 식고, 녹여서 다시 캔이 된다. 미국에서는 포장이 알루미늄 소비의 24%로 운송 다음이다(14장). 이 장은 캔 하나를 따라간다.
+
+## 캔 하나에 합금 둘
+
+3장에서 본 대로 캔 몸통은 망간이 든 3104 합금, 뚜껑은 마그네슘이 더 많은 5182 합금이다. 몸통은 얇은 판을 컵 모양으로 찍은 뒤 벽을 잡아 늘려(디프 드로잉 · 아이어닝) 만든다. 이렇게 깊게 늘려도 찢어지지 않아야 하므로 잘 늘어나는 합금이 필요하다. 뚜껑은 따는 고리와 압력을 견뎌야 해 더 강한 합금을 쓴다. 캔 하나 무게는 이 책에서 약 13g으로 둔다(가정).
+
+캔 판재는 거대한 압연 공장이 만든다. 미국에서는 2025년 버지니아 · 웨스트버지니아의 판재 공장 두 곳이 문을 닫는 한편, 미시시피에 고철을 원료로 하는 연 65만 톤 압연 공장이 가동을 시작했다.[^usgs] <Claim level="official" /> 고철로 판을 만드는 공장이 커지는 것이 캔 산업의 방향이다. 한국에서는 노벨리스 코리아가 캔 판재를 만든다(3장).
+
+## 재활용률: 76%와 40%대
+
+| 지역 | 음료 캔 재활용률 | 출처 |
+|---|---|---|
+| 유럽(EU · 영국 · 스위스 · 노르웨이 · 아이슬란드), 2023 | 76.3%(사상 최고) | 유럽알루미늄협회 · Metal Packaging Europe |
+| 독일, 2023 | 99% | 같은 자료 |
+| 세계 | 약 75% | 국제알루미늄협회 |
+| 미국, 업계 재활용률(수출입 캔 포함) | 57% | 미국알루미늄협회 · 캔제조협회 |
+| 미국, 전국 평균 수거율 | 약 45% | 유노미아 |
+
+[^eu][^iaican][^aa][^eunomia] <Claim level="press" />
+
+차이의 가장 큰 원인은 **보증금 제도**다. 독일처럼 캔에 보증금을 붙여 돌려주면 돈을 받는 나라는 회수율이 거의 100%에 이른다. 미국은 보증금 제도가 일부 주에만 있어 나머지 주의 캔은 매립지로 많이 간다. 미국알루미늄협회는 2023년 미국 음료 캔 재활용률이 1990년 집계 시작 이후 가장 낮았다고 밝혔다.[^aa] 버려진 캔은 이미 전기 14MWh어치를 먹은 금속이 땅에 묻히는 것이다.
+
+## 캔은 같은 캔으로 돌아간다
+
+13장에서 본 것처럼 섞인 고철은 주조 합금으로 내려가지만(다운사이클), 다 쓴 음료 캔(UBC, used beverage can)은 몸통과 뚜껑이 늘 같은 두 합금이라 모아서 녹이면 다시 캔 판재가 된다. 뚜껑의 마그네슘 때문에 성분을 조금 맞춰야 할 뿐이다. 그래서 캔은 알루미늄에서 가장 닫힌 고리다.
+
+## 재활용률을 계산서로
+
+재활용률이 r이면, 처음 만든 1차 금속 1톤은 첫 캔이 되고, 그중 r이 돌아와 두 번째 캔이 되고, 그중 다시 r이 돌아와 세 번째 캔이 된다. 한 금속이 평균적으로 캔이 되는 횟수는 이 등비급수의 합이다.
+
+$$
+1 + r + r^2 + \cdots = \frac{1}{1 - r}
+$$
+
+| 재활용률 | 1차 금속 1톤이 평균 캔이 되는 횟수 |
+|---|---|
+| 45% | 약 1.8번 |
+| 57% | 약 2.3번 |
+| 76% | 약 4.2번 |
+| 99% | 약 100번 |
+
+(이 책의 계산, 녹이며 잃는 손실은 무시) 재활용률을 45%에서 76%로 올리면 같은 수의 캔을 만드는 데 드는 1차 금속이 절반 아래로 준다. 1차 금속 1톤에 전기 14MWh와 이산화탄소 약 15톤이 들었으니(8 · 12장), 재활용률 몇 %포인트가 곧 발전소와 제련소 몇 개다.
+
+<Box kind="note" title="관세와 캔 값">
+
+2025년 미국의 알루미늄 50% 관세(18장)는 캔 판재와 캔 값에도 그대로 옮겨 갔다. 미국 음료 회사와 캔 제조사는 판재 원가에 미국 중서부 프리미엄을 얹어 사야 한다. 미국 업계 매체는 이 프리미엄이 2026년 포장 원가의 큰 변수가 되었다고 전했다.[^dive] <Claim level="press" />
+
+</Box>
+
+<Box kind="aluminum" title="알루미늄 1톤 계산서: 캔 칸">
+
+| 칸 | 값 |
+|---|---|
+| 1톤으로 만드는 캔(13g) | 약 7만 7천 개 |
+| 재활용률 76%일 때 1차 금속 1톤이 만드는 캔의 일생 | 약 32만 개(7만 7천 × 4.2) |
+| 재활용률 45%일 때 | 약 14만 개 |
+
+같은 1톤의 계산서가 재활용 제도에 따라 두 배 넘게 다른 일을 한다(이 책의 계산).
+
+</Box>
+
+<Box kind="summary">
+
+1. 캔 몸통은 잘 늘어나는 3104, 뚜껑은 강한 5182 합금이다. 캔 판재 산업은 고철 원료 압연으로 옮겨 가고 있다.
+2. 음료 캔 재활용률은 유럽 76.3%(2023), 독일 99%, 세계 약 75%, 미국은 업계 기준 57% · 수거 기준 약 45%다. 차이는 보증금 제도에서 크게 갈린다.
+3. 다 쓴 캔은 같은 두 합금이라 다시 캔이 되는 닫힌 고리다.
+4. 재활용률 r이면 1차 금속 1톤이 평균 1/(1-r)번 캔이 된다. 76%면 약 4번, 45%면 약 1.8번이다.
+
+</Box>
+
+<Quiz
+  q="재활용률이 80%라면 처음 만든 알루미늄이 평균 몇 번 캔이 되나(손실 무시)?"
+  choices={['0.8번', '1.8번', '5번', '80번']}
+  answer={2}
+  why="1 + 0.8 + 0.8² + … = 1 / (1 - 0.8) = 5번이다."
+/>
+
+<Quiz
+  q="독일의 캔 재활용률(99%)이 미국(40~50%대)보다 훨씬 높은 가장 큰 이유는?"
+  choices={['독일 캔이 더 두꺼워서', '캔에 보증금을 붙여 돌려주면 돈을 받는 제도가 있어서', '독일이 알루미늄을 생산하지 않아서', '미국 캔은 재활용이 불가능해서']}
+  answer={1}
+  why="보증금 제도가 있으면 회수가 거의 100%에 이른다. 미국은 일부 주에만 보증금 제도가 있다."
+/>
+
+[^usgs]: 미국 지질조사국(USGS), Mineral Commodity Summaries 2026, "Aluminum": 2025년 버지니아 · 웨스트버지니아 판재 공장 폐쇄, 미시시피 연 65만 톤 재생 알루미늄 압연 공장 첫 코일 출하. https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf
+[^eu]: 유럽알루미늄협회 · Metal Packaging Europe, 2023년 음료 캔 재활용 결과(2026-02): 76.3%, 독일 99%. https://european-aluminium.eu/wp-content/uploads/2026/02/EA-MPE-BevCan-2023-Recycling-Results-Press-Release-17-February.pdf ; https://www.alcircle.com/news/europe-secures-76-3-in-aluminium-can-recycling-led-by-germany-with-99-117361
+[^iaican]: 국제알루미늄협회(IAI), "Global aluminium can recycling reaches 75%, marking major step toward circular economy". https://international-aluminium.org/global-aluminium-can-recycling-reaches-75-marking-major-step-toward-circular-economy
+[^aa]: 미국알루미늄협회, "Amid recycling rate decline, aluminum beverage can remains most recycled drinks package": 업계 재활용률 57%(수출입 캔 포함), 2023년 소비자 재활용률 1990년 이후 최저. https://aluminum.org/news/amid-recycling-rate-decline-aluminum-beverage-can-remains-most-recycled-drinks-package
+[^eunomia]: 유노미아 · 국제알루미늄협회, Recycling League factsheet(2024): 미국 음료 캔 전국 평균 45%. https://international-aluminium.org/wp-content/uploads/2024/10/Eunomia-recylcing-league-factsheet.pdf
+[^dive]: Packaging Dive, "Aluminum, steel, tinplate tariffs and the Midwest premium in 2026". https://www.packagingdive.com/news/aluminum-steel-tinplate-tariffs-midwest-premium-2026/813711/

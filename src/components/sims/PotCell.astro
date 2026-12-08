@@ -1,0 +1,92 @@
+---
+// 알루미늄 책 8장: 홀-에루 전해조 하나와 포트라인. 패러데이 법칙(1kg = 2,980Ah)으로
+// 전류 · 전압 · 전류 효율에서 생산량, 직류 kWh/kg, 포트라인 전력을 계산한다.
+---
+<div class="sim" id="pcl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>전해조 하나, 포트라인 하나: 패러데이 법칙으로 계산하기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>전류(전해조 하나, kA)<output id="pcl-i-out"></output>
+        <input id="pcl-i" type="range" min="50" max="650" step="10" value="500" />
+      </label>
+      <label>전해조 전압(V)<output id="pcl-v-out"></output>
+        <input id="pcl-v" type="range" min="3.6" max="5" step="0.05" value="4.1" />
+      </label>
+      <label>전류 효율(%)<output id="pcl-e-out"></output>
+        <input id="pcl-e" type="range" min="85" max="97" step="0.5" value="94" />
+      </label>
+      <label>포트라인의 전해조 수<output id="pcl-n-out"></output>
+        <input id="pcl-n" type="range" min="50" max="500" step="10" value="300" />
+      </label>
+    </div>
+    <svg class="pcl-svg" viewBox="0 0 620 150" role="img" aria-label="알루미늄 1kg에 드는 직류 전기를 이론 최소와 손실로 나눈 막대">
+      <g id="pcl-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>직류 전력 원단위(kWh/kg)</span><strong id="pcl-kwh"></strong></div>
+      <div><span>전해조 하나의 하루 생산</span><strong id="pcl-day"></strong></div>
+      <div><span>포트라인의 1년 생산</span><strong id="pcl-yr"></strong></div>
+      <div><span>포트라인 전력(직류)</span><strong id="pcl-mw"></strong></div>
+      <div><span>에너지 효율(이론 최소 ÷ 실제)</span><strong id="pcl-eff"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>전류를 50kA로 내려 보자. 노트가 말한 "수만 A" 시절의 전해조다. 하루 생산이 지금의 10분의 1 남짓이다. 전해조를 키운 것이 140년 동안의 가장 큰 진보다.</li>
+      <li>전압을 0.2V 낮춰 보자. 1kg에 약 0.6kWh, 1톤에 600kWh가 준다. 연 40만 톤 포트라인이면 1년에 240GWh, 전기값 MWh당 50달러로 약 1,200만 달러다. 제련소 엔지니어가 전압 0.01V에 매달리는 이유다.</li>
+      <li>전류 효율을 97%까지 올려도 원단위는 이론 최소(약 6.3kWh/kg)의 두 배 가까이 남는다. 나머지는 전해조를 950°C로 유지하는 열이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">패러데이 법칙: 알루미늄 1kg = 1,000 ÷ 26.98 × 3 × 96,485쿨롬 ≈ 2,980암페어시. 직류 원단위 = 2.98 × 전압 ÷ 전류 효율(kWh/kg). 생산량 = 전류 × 시간 × 전류 효율 ÷ 2,980. 1년 = 365일, 가동률 100% 가정. 이론 최소 6.34kWh/kg은 탄소 양극 반응의 열역학 값(직류). 교류 기준(정류기 · 부대 설비 포함)은 이보다 약 5~10% 크다. 포트라인 전력 = 전류 × 전압 × 전해조 수(직류).</p>
+</div>
+<style is:global>
+  #pcl-sim .pcl-svg { width: 100%; height: auto; }
+  #pcl-sim .pcl-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('pcl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['i', 'v', 'e', 'n'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $('pcl-' + k) as HTMLInputElement));
+    const AH = 2.98, THEO = 6.34;
+    function upd() {
+      const I = +E.i.value, V = +E.v.value, ce = +E.e.value / 100, N = +E.n.value;
+      $('pcl-i-out').textContent = `${I}kA`;
+      $('pcl-v-out').textContent = `${V.toFixed(2)}V`;
+      $('pcl-e-out').textContent = `${(ce * 100).toFixed(1)}%`;
+      $('pcl-n-out').textContent = `${N}개`;
+      const kwh = (AH * V) / ce;
+      const day = (I * 1000 * 24 * ce) / 2980; // kg
+      const kt = (day * 365 * N) / 1e6; // 천 톤
+      const mw = (I * 1000 * V * N) / 1e6;
+      $('pcl-kwh').textContent = kwh.toFixed(2);
+      $('pcl-day').textContent = `${(day / 1000).toFixed(2)}톤`;
+      $('pcl-yr').textContent = `약 ${(kt / 10).toFixed(1)}만 톤`;
+      $('pcl-mw').textContent = `${Math.round(mw).toLocaleString()}MW`;
+      $('pcl-eff').textContent = `${Math.round((THEO / kwh) * 100)}%`;
+      const dr = $('pcl-draw'); dr.innerHTML = '';
+      const X0 = 20, X1 = 600, max = 18;
+      const sx = (v: number) => X0 + (v / max) * (X1 - X0);
+      const y = 50, h = 34;
+      dr.appendChild(el('rect', { x: X0, y, width: sx(THEO) - X0, height: h, fill: 'var(--accent)', opacity: 0.9 }));
+      dr.appendChild(el('rect', { x: sx(THEO), y, width: Math.max(0, sx(kwh) - sx(THEO)), height: h, fill: 'var(--qday)', opacity: 0.75 }));
+      dr.appendChild(el('text', { x: X0 + 4, y: y - 8 }, '알루미늄 1kg에 드는 직류 전기(kWh)'));
+      dr.appendChild(el('text', { x: (X0 + sx(THEO)) / 2, y: y + 22, 'text-anchor': 'middle', style: 'fill:#fff;font-weight:700' }, `이론 최소 ${THEO}`));
+      if (kwh - THEO > 1.5) dr.appendChild(el('text', { x: (sx(THEO) + sx(kwh)) / 2, y: y + 22, 'text-anchor': 'middle', style: 'fill:#fff;font-weight:700' }, `열 · 저항 손실 ${(kwh - THEO).toFixed(1)}`));
+      for (let v = 0; v <= max; v += 3) {
+        dr.appendChild(el('line', { x1: sx(v), x2: sx(v), y1: y + h + 4, y2: y + h + 9, stroke: 'var(--line)' }));
+        dr.appendChild(el('text', { x: sx(v), y: y + h + 22, 'text-anchor': 'middle' }, `${v}`));
+      }
+      const ac = kwh * 1.08;
+      dr.appendChild(el('line', { x1: sx(ac), x2: sx(ac), y1: y - 4, y2: y + h + 4, stroke: 'var(--ink)', 'stroke-dasharray': '3 3' }));
+      dr.appendChild(el('text', { x: Math.min(sx(ac) + 4, X1 - 60), y: y + h + 40 }, `교류 기준 어림 ${ac.toFixed(1)}`));
+    }
+    ids.forEach((k) => E[k].addEventListener('input', upd));
+    upd();
+  }
+</script>

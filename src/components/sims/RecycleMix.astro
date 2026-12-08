@@ -1,0 +1,97 @@
+---
+// 알루미늄 책 13장: 재생 비율과 1차 금속의 출신(전원)에 따라 제품 1톤 · 제품 하나의 탄소가 어떻게 바뀌나.
+// 1차 금속 배출은 12장의 세 칸 어림(전기 · 직접 · 상류), 재생은 IAI의 "1차의 약 5%".
+---
+<div class="sim" id="rcm-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>재생 비율과 1차 금속의 출신: 제품의 탄소</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>재생(고철) 알루미늄 비율<output id="rcm-r-out"></output>
+        <input id="rcm-r" type="range" min="0" max="100" step="5" value="30" />
+      </label>
+      <label>나머지 1차 알루미늄의 출신<output id="rcm-p-out"></output>
+        <select id="rcm-p">
+          <option value="16.9">석탄 전기 제련소(약 16.9톤)</option>
+          <option value="14.8" selected>세계 평균(14.8톤, IAI 2023)</option>
+          <option value="9.2">가스 전기 제련소(약 9.2톤)</option>
+          <option value="7.1">유럽 전력망(약 7.1톤)</option>
+          <option value="3.7">수력 제련소(약 3.7톤)</option>
+        </select>
+      </label>
+      <label>재생 1톤의 배출(톤 CO₂e)<output id="rcm-s-out"></output>
+        <input id="rcm-s" type="range" min="0.3" max="2" step="0.05" value="0.75" />
+      </label>
+      <label>제품<output id="rcm-q-out"></output>
+        <select id="rcm-q">
+          <option value="0.000013">음료 캔 한 개(약 13g 가정)</option>
+          <option value="0.21">자동차 한 대의 알루미늄(약 210kg)</option>
+          <option value="21">태양광 1MW 시스템(약 21톤)</option>
+        </select>
+      </label>
+    </div>
+    <svg class="rcm-svg" viewBox="0 0 620 170" role="img" aria-label="재생과 1차 알루미늄이 제품 1톤의 탄소에 기여하는 몫을 나타낸 막대">
+      <g id="rcm-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>제품 알루미늄 1톤의 배출</span><strong id="rcm-t"></strong></div>
+      <div><span>제품 하나의 배출</span><strong id="rcm-one"></strong></div>
+      <div><span>에너지(1차 100% 대비)</span><strong id="rcm-e"></strong></div>
+      <div><span>같은 비율, 1차를 수력으로 바꾸면</span><strong id="rcm-h"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>재생 비율 0%에서 1차 출신을 석탄 → 수력으로 바꿔 보자. 같은 금속인데 탄소가 네 배 넘게 다르다(12장).</li>
+      <li>재생 50%, 1차 석탄인 제품과 재생 0%, 1차 수력인 제품을 비교해 보자. 앞쪽이 약 8.8톤, 뒤쪽이 약 3.7톤이다. 재생 비율만 보고 제품의 탄소를 판단하면 틀린다.</li>
+      <li>제품을 음료 캔으로 두고 재생 비율을 75%(유럽 캔 재활용률 수준)로 올려 보자. 캔 하나의 탄소가 수십 g으로 내려간다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 어림. 1차 알루미늄 1톤의 배출은 12장의 세 칸 어림(전기 14MWh × 전원 탄소 집약도 + 양극 · 공정 약 1.6톤 + 알루미나 · 양극 제조 · 운송 약 2톤), 세계 평균은 IAI 2023년 14.8톤. 재생 1톤 기본값 0.75톤은 IAI의 "1차의 약 5%"(14.8 × 5%)를 쓴 것으로, 실제로는 고철 분류 · 운송 · 용해로 연료에 따라 다르다. 제품 무게: 음료 캔 약 13g(가정), 자동차는 북미 2020년 평균 약 459파운드(약 210kg, 덕커 조사), 태양광은 시스템 전체 MW당 약 21톤(우드매켄지 자료, 하이드로 인용). 에너지는 재생 = 1차의 5%로 계산.</p>
+</div>
+<style is:global>
+  #rcm-sim .rcm-svg { width: 100%; height: auto; }
+  #rcm-sim .rcm-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #rcm-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('rcm-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const R = $('rcm-r') as HTMLInputElement, P = $('rcm-p') as HTMLSelectElement, S = $('rcm-s') as HTMLInputElement, Q = $('rcm-q') as HTMLSelectElement;
+    const fmtMass = (t: number) => (t >= 1 ? `${t.toLocaleString(undefined, { maximumFractionDigits: 1 })}톤` : t >= 0.001 ? `${Math.round(t * 1000).toLocaleString()}kg` : `${Math.round(t * 1e6).toLocaleString()}g`);
+    function upd() {
+      const r = +R.value / 100, p = +P.value, s = +S.value, q = +Q.value; // q: 제품 하나의 알루미늄(톤)
+      $('rcm-r-out').textContent = `${Math.round(r * 100)}%`;
+      $('rcm-p-out').textContent = '';
+      $('rcm-s-out').textContent = `${s.toFixed(2)}톤`;
+      $('rcm-q-out').textContent = '';
+      const prim = (1 - r) * p, sec = r * s, tot = prim + sec;
+      const hyd = (1 - r) * 3.7 + r * s;
+      $('rcm-t').textContent = `${tot.toFixed(1)}톤 CO₂e`;
+      $('rcm-one').textContent = fmtMass(tot * q) + ' CO₂e';
+      $('rcm-e').textContent = `${Math.round(((1 - r) * 1 + r * 0.05) * 100)}%`;
+      $('rcm-h').textContent = `${hyd.toFixed(1)}톤 CO₂e`;
+      const dr = $('rcm-draw'); dr.innerHTML = '';
+      const X0 = 110, X1 = 600, max = 18;
+      const sx = (v: number) => X0 + (v / max) * (X1 - X0);
+      const rows: [string, number, number][] = [['이 제품', prim, sec], ['1차 수력으로', (1 - r) * 3.7, sec], ['재생 0% · 석탄', 16.9, 0]];
+      rows.forEach(([n, a, b], i) => {
+        const y = 22 + i * 40;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 17, 'text-anchor': 'end' }, n));
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(0, sx(a) - X0), height: 24, fill: 'var(--qday)', opacity: 0.8 }));
+        dr.appendChild(el('rect', { x: sx(a), y, width: Math.max(0, sx(a + b) - sx(a)), height: 24, fill: 'var(--accent)', opacity: 0.9 }));
+        dr.appendChild(el('text', { x: sx(a + b) + 6, y: y + 17, style: 'font-weight:700' }, `${(a + b).toFixed(1)}`));
+      });
+      for (let v = 0; v <= max; v += 3) dr.appendChild(el('text', { x: sx(v), y: 160, 'text-anchor': 'middle' }, `${v}`));
+      dr.appendChild(el('rect', { x: X0, y: 138, width: 10, height: 8, fill: 'var(--qday)', opacity: 0.8 }));
+      dr.appendChild(el('text', { x: X0 + 14, y: 146 }, '1차 몫'));
+      dr.appendChild(el('rect', { x: X0 + 70, y: 138, width: 10, height: 8, fill: 'var(--accent)' }));
+      dr.appendChild(el('text', { x: X0 + 84, y: 146 }, '재생 몫(톤 CO₂e / 제품 알루미늄 1톤)'));
+    }
+    [R, P, S, Q].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>

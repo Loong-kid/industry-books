@@ -1,0 +1,179 @@
+---
+// 알루미늄 책 20장: 알루미늄 1톤 계산서. 지역(전기값 · 전원)을 고르고 알루미나 · 양극 · 그 밖의 비용,
+// 판매 시장(LME · 일본 · 유럽 · 미국)과 탄소국경조정(CBAM)을 바꿔 1톤의 원가 · 마진 · 탄소를 계산하고,
+// 같은 가정으로 7개 지역의 원가 곡선을 그린다.
+---
+<div class="sim" id="alc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>알루미늄 1톤 계산서: 어디서 만들어 어디에 파나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>제련소 지역<output id="alc-r-out"></output>
+        <select id="alc-r">
+          <option value="hy">캐나다 · 아이슬란드 수력(30달러, 0.01kg/kWh)</option>
+          <option value="gu">걸프 가스(40달러, 0.40)</option>
+          <option value="cc" selected>중국 석탄 자가발전(50달러, 0.95)</option>
+          <option value="cy">중국 윈난 수력(50달러, 0.10)</option>
+          <option value="us">미국 시장 전기(65달러, 0.38)</option>
+          <option value="eu">유럽 시장 전기(90달러, 0.25)</option>
+          <option value="e2">2022년 유럽 위기(250달러, 0.25)</option>
+        </select>
+      </label>
+      <label>전기값(MWh당, 지역을 고르면 기본값으로)<output id="alc-p-out"></output>
+        <input id="alc-p" type="range" min="10" max="300" step="5" value="50" />
+      </label>
+      <label>전기 원단위(MWh/톤)<output id="alc-e-out"></output>
+        <input id="alc-e" type="range" min="12" max="16" step="0.1" value="14" />
+      </label>
+      <label>알루미나 값(톤당, 1.93톤 투입)<output id="alc-a-out"></output>
+        <input id="alc-a" type="range" min="250" max="850" step="5" value="380" />
+      </label>
+      <label>탄소 양극 값(톤당, 0.43톤 투입)<output id="alc-c-out"></output>
+        <input id="alc-c" type="range" min="300" max="1000" step="10" value="600" />
+      </label>
+      <label>그 밖의 비용(인건비 · 유지보수 · 불화물 등)<output id="alc-o-out"></output>
+        <input id="alc-o" type="range" min="250" max="800" step="10" value="450" />
+      </label>
+      <label>LME 값(톤당)<output id="alc-l-out"></output>
+        <input id="alc-l" type="range" min="1500" max="4200" step="50" value="3000" />
+      </label>
+      <label>어디에 파나<output id="alc-m-out"></output>
+        <select id="alc-m">
+          <option value="lme" selected>LME 값만(프리미엄 0)</option>
+          <option value="jp">일본(4분기 MJP +255달러)</option>
+          <option value="eu">유럽(로테르담 +460달러, CBAM 적용)</option>
+          <option value="us">미국(중서부 +2,400달러, 수입이면 관세 50%)</option>
+        </select>
+      </label>
+      <label>CBAM 적용 비율(2026년 2.5% → 2034년 100%)<output id="alc-k-out"></output>
+        <input id="alc-k" type="range" min="0" max="100" step="2.5" value="2.5" />
+      </label>
+      <label>탄소 가격(이산화탄소 톤당 달러)<output id="alc-t-out"></output>
+        <input id="alc-t" type="range" min="0" max="200" step="1" value="88" />
+      </label>
+      <label class="alc-chk"><input id="alc-i" type="checkbox" /> CBAM에 전기의 간접 배출도 넣기(지금은 제외)</label>
+    </div>
+    <svg class="alc-svg" viewBox="0 0 620 330" role="img" aria-label="고른 지역의 1톤 원가 구성 막대와 일곱 지역의 원가 곡선">
+      <g id="alc-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>1톤 현금 원가(관세 · CBAM 포함)</span><strong id="alc-cost"></strong></div>
+      <div><span>1톤에 받는 값(LME + 프리미엄)</span><strong id="alc-rev"></strong></div>
+      <div><span>1톤 마진</span><strong id="alc-mar"></strong></div>
+      <div><span>원가 중 전기 몫</span><strong id="alc-ps"></strong></div>
+      <div><span>1톤의 이산화탄소(이 책의 어림)</span><strong id="alc-co2"></strong></div>
+      <div><span>관세 · CBAM 부담</span><strong id="alc-tax"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(중국 석탄, LME 3,000달러)에서 지역만 바꿔 보자. 원가 곡선 맨 아래 수력(약 1,860달러)과 유럽(약 2,700달러)의 차이 840달러는 거의 전부 전기값이다.</li>
+      <li>"2022년 유럽 위기"를 고르자. 전기만 3,500달러로 원가가 약 4,940달러, LME 3,000달러에서 1톤에 약 1,940달러를 잃는다. 2022년 유럽 제련소가 멈춘 이유다(9장).</li>
+      <li>지역을 "미국 시장 전기", 시장을 "미국"으로 두자. 미국 안 제련소는 관세 없이 프리미엄 2,400달러를 받아 마진이 3,000달러를 넘는다. 미국에 제련소 재가동 · 신설 계획이 나온 이유다. 같은 시장에 걸프 제련소가 팔면 관세 1,500달러를 내야 한다.</li>
+      <li>시장을 "유럽", CBAM 100%로 두고 지역을 석탄과 수력으로 바꿔 보자. 직접 배출만 세면 부담이 둘 다 약 140달러로 같다. "간접 배출도 넣기"를 켜면 석탄은 약 1,310달러, 수력은 약 150달러로 갈린다(12장).</li>
+      <li>알루미나를 805달러(2024년 12월 최고)로 올려 보자. 같은 제련소 원가가 820달러 오른다. 기니 한 나라의 결정이 세계 모든 제련소의 계산서를 바꾼다(6장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 투입 원단위: 알루미나 1.93톤, 순 탄소 양극 0.43톤, 전기는 슬라이더(기본 14MWh, 교류). 지역 전기값과 전원 탄소 집약도(kg CO₂/kWh)는 공개 계약 정보가 드물어 이 책이 정한 가정이다. 이산화탄소 = 전기 × 집약도 + 직접(양극 · 공정) 1.6톤 + 상류(알루미나 · 양극 제조 · 운송) 2.0톤. CBAM 부담 = (직접 1.6톤, 선택 시 + 간접) × 탄소 가격 × 적용 비율이며 유럽에 팔 때만 붙는다(유럽 안 제련소는 제외). 탄소 기본값 88달러는 2026년 1분기 CBAM 인증서 75.36유로를 1유로 ≈ 1.17달러로 환산한 값. 미국에 팔 때 미국 밖 제련소는 LME 값의 50%를 관세로 낸다고 두었다(나라별 추가 관세 · 반덤핑은 제외). 프리미엄은 18장의 2026년 값. 운송비 · 운전자본 · 감가상각 · 세금은 뺐다(현금 원가).</p>
+</div>
+<style is:global>
+  #alc-sim .alc-svg { width: 100%; height: auto; }
+  #alc-sim .alc-svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #alc-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+  #alc-sim .alc-chk { display: flex; gap: 0.4rem; align-items: center; }
+</style>
+<script>
+  const root = document.getElementById('alc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const REG: Record<string, { n: string; p: number; g: number; inUS?: boolean; inEU?: boolean }> = {
+      hy: { n: '수력', p: 30, g: 0.01 },
+      gu: { n: '걸프', p: 40, g: 0.4 },
+      cc: { n: '중국 석탄', p: 50, g: 0.95 },
+      cy: { n: '중국 윈난', p: 50, g: 0.1 },
+      us: { n: '미국', p: 65, g: 0.38, inUS: true },
+      eu: { n: '유럽', p: 90, g: 0.25, inEU: true },
+      e2: { n: '유럽 2022', p: 250, g: 0.25, inEU: true },
+    };
+    const PREM: Record<string, number> = { lme: 0, jp: 255, eu: 460, us: 2400 };
+    const AL = 1.93, AN = 0.43, DIR = 1.6, UP = 2.0;
+    const Rsel = $('alc-r') as HTMLSelectElement, Msel = $('alc-m') as HTMLSelectElement, Ichk = $('alc-i') as HTMLInputElement;
+    const ids = ['p', 'e', 'a', 'c', 'o', 'l', 'k', 't'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $('alc-' + k) as HTMLInputElement));
+    const d = (v: number) => `${v < 0 ? '-' : ''}${Math.abs(Math.round(v)).toLocaleString()}달러`;
+    function calc(key: string, power: number) {
+      const r = REG[key], e = +E.e.value, a = +E.a.value, c = +E.c.value, o = +E.o.value, L = +E.l.value;
+      const k = +E.k.value / 100, tp = +E.t.value, m = Msel.value;
+      const parts = { alumina: AL * a, anode: AN * c, power: e * power, other: o };
+      const base = parts.alumina + parts.anode + parts.power + parts.other;
+      const co2 = e * r.g + DIR + UP;
+      let tax = 0;
+      if (m === 'eu' && !r.inEU) tax += (DIR + (Ichk.checked ? e * r.g : 0)) * tp * k;
+      if (m === 'us' && !r.inUS) tax += 0.5 * L;
+      const rev = L + PREM[m];
+      return { parts, base, cost: base + tax, tax, rev, mar: rev - base - tax, co2 };
+    }
+    function upd(ev?: Event) {
+      if (ev && ev.target === Rsel) E.p.value = String(REG[Rsel.value].p);
+      const key = Rsel.value, P = +E.p.value;
+      $('alc-r-out').textContent = '';
+      $('alc-p-out').textContent = `${P}달러`;
+      $('alc-e-out').textContent = `${(+E.e.value).toFixed(1)}MWh`;
+      $('alc-a-out').textContent = `${E.a.value}달러`;
+      $('alc-c-out').textContent = `${E.c.value}달러`;
+      $('alc-o-out').textContent = `${E.o.value}달러`;
+      $('alc-l-out').textContent = `${(+E.l.value).toLocaleString()}달러`;
+      $('alc-m-out').textContent = '';
+      $('alc-k-out').textContent = `${(+E.k.value).toFixed(1)}%`;
+      $('alc-t-out').textContent = `${E.t.value}달러`;
+      const R = calc(key, P);
+      $('alc-cost').textContent = d(R.cost);
+      $('alc-rev').textContent = d(R.rev);
+      $('alc-mar').textContent = d(R.mar);
+      ($('alc-mar') as HTMLElement).style.color = R.mar < 0 ? 'var(--qday)' : '';
+      $('alc-ps').textContent = `${Math.round((R.parts.power / R.base) * 100)}%`;
+      $('alc-co2').textContent = `${R.co2.toFixed(1)}톤`;
+      $('alc-tax').textContent = d(R.tax);
+      const dr = $('alc-draw'); dr.innerHTML = '';
+      // 위: 고른 지역의 원가 구성 막대
+      const X0 = 70, X1 = 600, MX = 6000;
+      const sx = (v: number) => X0 + (Math.max(0, v) / MX) * (X1 - X0);
+      dr.appendChild(el('text', { x: 6, y: 42 }, REG[key].n));
+      const segs: [string, number, string][] = [['알루미나', R.parts.alumina, 'var(--ink-2)'], ['양극', R.parts.anode, 'var(--line)'], ['전기', R.parts.power, 'var(--accent)'], ['그 밖', R.parts.other, 'var(--ink)'], ['관세 · CBAM', R.tax, 'var(--qday)']];
+      let acc = 0;
+      segs.forEach(([n, v, c], i) => {
+        if (v <= 0) return;
+        dr.appendChild(el('rect', { x: sx(acc), y: 24, width: sx(acc + v) - sx(acc), height: 28, fill: c, opacity: 0.85 }));
+        if (sx(acc + v) - sx(acc) > 44) dr.appendChild(el('text', { x: (sx(acc) + sx(acc + v)) / 2, y: 66 + (i % 2) * 12, 'text-anchor': 'middle' }, `${n} ${Math.round(v)}`));
+        acc += v;
+      });
+      const xr = sx(R.rev);
+      dr.appendChild(el('line', { x1: xr, x2: xr, y1: 18, y2: 58, stroke: 'var(--qday)', 'stroke-width': 2 }));
+      dr.appendChild(el('text', { x: xr > X1 - 90 ? xr - 4 : xr + 4, y: 14, 'text-anchor': xr > X1 - 90 ? 'end' : 'start', style: 'fill:var(--qday);font-weight:700' }, `받는 값 ${Math.round(R.rev).toLocaleString()}`));
+      for (let v = 0; v <= MX; v += 1000) dr.appendChild(el('text', { x: sx(v), y: 112, 'text-anchor': 'middle' }, `${v / 1000}천`));
+      // 아래: 일곱 지역 원가 곡선(같은 가정, 지역 기본 전기값)
+      const Y0 = 300, H = 160, CMX = 6000;
+      const sy = (v: number) => Y0 - (Math.min(v, CMX) / CMX) * H;
+      dr.appendChild(el('text', { x: 6, y: 132 }, '원가 곡선: 같은 가정에서 지역 기본 전기값으로 본 1톤 현금 원가(관세 · CBAM 제외)'));
+      const keys = Object.keys(REG).map((k2) => ({ k: k2, v: calc(k2, k2 === key ? P : REG[k2].p).base })).sort((a, b) => a.v - b.v);
+      const w = (X1 - X0) / keys.length;
+      keys.forEach((o, i) => {
+        const x = X0 + i * w + 6;
+        dr.appendChild(el('rect', { x, y: sy(o.v), width: w - 12, height: Y0 - sy(o.v), fill: o.k === key ? 'var(--accent)' : 'var(--ink-2)', opacity: o.k === key ? 0.95 : 0.45 }));
+        dr.appendChild(el('text', { x: x + (w - 12) / 2, y: sy(o.v) - 4, 'text-anchor': 'middle', style: 'font-weight:700' }, `${Math.round(o.v).toLocaleString()}`));
+        dr.appendChild(el('text', { x: x + (w - 12) / 2, y: Y0 + 14, 'text-anchor': 'middle' }, REG[o.k].n));
+      });
+      const yl = sy(+E.l.value);
+      dr.appendChild(el('line', { x1: X0, x2: X1, y1: yl, y2: yl, stroke: 'var(--qday)', 'stroke-dasharray': '5 4', 'stroke-width': 1.5 }));
+      dr.appendChild(el('text', { x: X0 - 4, y: yl + 4, 'text-anchor': 'end', style: 'fill:var(--qday)' }, 'LME'));
+      dr.appendChild(el('line', { x1: X0, x2: X1, y1: Y0, y2: Y0, stroke: 'var(--line)' }));
+    }
+    Rsel.addEventListener('input', upd);
+    [Msel, Ichk].forEach((e) => e.addEventListener('input', () => upd()));
+    ids.forEach((k) => E[k].addEventListener('input', () => upd()));
+    upd();
+  }
+</script>
