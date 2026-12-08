@@ -1,0 +1,114 @@
+---
+// 천연가스 20장: 미국 LNG 한 척의 도착 원가와 아시아(JKM) · 유럽(TTF) 판매 마진. 고정 액화 수수료는 이미 낸 돈으로 보고 선적 여부를 판단.
+---
+<div class="sim" id="nbk-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>LNG 한 척 계산서: 한국으로 갈까, 유럽으로 갈까</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="nbk-svg" viewBox="0 0 620 170" role="img" aria-label="한국과 유럽 도착 원가 쌓기와 판매 가격">
+      <g id="nbk-draw"></g>
+    </svg>
+    <div class="nbk-legend">
+      <span><i style="background:var(--money)"></i>가스(헨리허브 × 115%)</span>
+      <span><i style="background:var(--ink-3)"></i>액화 수수료</span>
+      <span><i style="background:var(--accent)"></i>운송(용선 · 운하 · 연료 · 항만)</span>
+      <span><i style="background:var(--check)"></i>재기화</span>
+      <span><i style="background:var(--qday)"></i>판매 가격</span>
+    </div>
+    <div class="nbk-presets" id="nbk-presets"></div>
+    <div class="sim-controls">
+      <label>헨리허브<output id="nbk-h-out"></output>
+        <input id="nbk-h" type="range" min="1.5" max="10" step="0.1" value="3.5" />
+      </label>
+      <label>액화 수수료<output id="nbk-f-out"></output>
+        <input id="nbk-f" type="range" min="1.5" max="4" step="0.05" value="2.5" />
+      </label>
+      <label>LNG선 하루 용선료<output id="nbk-c-out"></output>
+        <input id="nbk-c" type="range" min="10" max="200" step="5" value="75" />
+      </label>
+      <label>아시아 가격(JKM)<output id="nbk-j-out"></output>
+        <input id="nbk-j" type="range" min="4" max="40" step="0.1" value="12.3" />
+      </label>
+      <label>유럽 가격(TTF)<output id="nbk-t-out"></output>
+        <input id="nbk-t" type="range" min="4" max="40" step="0.1" value="11.4" />
+      </label>
+      <label>한국행 항로<output id="nbk-r-out"></output>
+        <input id="nbk-r" type="range" min="0" max="1" step="1" value="0" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>한국 도착 원가 · 한 척 마진</span><strong id="nbk-kr"></strong></div>
+      <div><span>유럽 도착 원가 · 한 척 마진</span><strong id="nbk-eu"></strong></div>
+      <div><span>판단</span><strong id="nbk-v"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"평시 2025"(헨리허브 3.5달러, JKM 12.3 · TTF 11.4달러)이면 한국 도착 원가 약 8.7달러, 한 척에 약 1,300만 달러가 남는다. 유럽은 운송이 싸지만 값도 낮아 남는 몫이 비슷해 한국이 조금 낫다.</li>
+      <li>"2026년 3월 충격"이면 한국 쪽 마진이 한 척에 약 4,200만 달러로 세 배가 넘는다. 미국 LNG를 FOB로 가진 구매자 · 트레이더의 횡재다. 한국 가스공사가 이 값을 치른 쪽이다(18장).</li>
+      <li>"공급 과잉 2029"(JKM 8달러)이면 고정 수수료까지 넣은 계산은 적자다. 그래도 수수료는 이미 낸 돈이므로, 가스 · 운송 · 재기화만 넘으면 <b>싣는 편이 손해가 적다.</b> JKM이 6달러 아래로 가야 화물을 취소한다(13장의 2020년).</li>
+      <li>"파나마 막힘"(희망봉 우회)이면 한국행 운송비가 MMBtu당 약 0.6달러 늘어 유럽이 더 나은 목적지가 된다. 운하 하나가 대서양과 태평양 사이 LNG 흐름을 바꾼다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 17만 4천m³ LNG선, 하역 370만 MMBtu. 가스 = 1.15 × 헨리허브. 운송 = (용선료 × 왕복 일수 + 파나마 통행료 왕복 약 90만 달러 + 항만 · 보험 약 55만 달러 + 연료) ÷ 370만. 왕복 일수: 한국 파나마 경유 46일, 희망봉 경유 76일, 유럽 28일(하역 · 대기 포함). 연료는 하루 LNG 100톤(1톤 = 52MMBtu)을 선적 원가(가스 + 수수료)로 계산. 재기화 0.4달러. 마진 = (판매 가격 − 도착 원가) × 370만. 선적 판단은 수수료를 뺀 원가와 판매 가격 비교.</p>
+</div>
+<style is:global>
+  #nbk-sim .nbk-svg { width: 100%; height: auto; }
+  #nbk-sim .nbk-svg text { font-size: 12px; fill: var(--ink-2); font-family: var(--sans); }
+  #nbk-sim .nbk-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .82rem; color: var(--ink-2); }
+  #nbk-sim .nbk-legend i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
+  #nbk-sim .nbk-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #nbk-sim .nbk-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('nbk-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const hE = $('nbk-h') as HTMLInputElement, fE = $('nbk-f') as HTMLInputElement, cE = $('nbk-c') as HTMLInputElement, jE = $('nbk-j') as HTMLInputElement, tE = $('nbk-t') as HTMLInputElement, rE = $('nbk-r') as HTMLInputElement;
+    const PRE: [string, number, number, number, number, number, number][] = [
+      ['평시 2025', 3.5, 2.5, 75, 12.3, 11.4, 0], ['2026년 3월 충격', 4.0, 2.5, 90, 21, 18, 0], ['공급 과잉 2029', 3.5, 2.5, 50, 8, 7.5, 0], ['파나마 막힘', 3.5, 2.5, 75, 12.3, 11.4, 1],
+    ];
+    PRE.forEach(([n, h, f, c, j, t, r]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { hE.value = String(h); fE.value = String(f); cE.value = String(c); jE.value = String(j); tE.value = String(t); rE.value = String(r); upd(); }); $('nbk-presets').appendChild(b); });
+    const CARGO = 3.7e6, REGAS = 0.4;
+    const ship = (days: number, canal: number, charter: number, fob: number) => (charter * 1000 * days + canal + 550000 + 100 * days * 52 * fob) / CARGO;
+    function upd() {
+      const hh = +hE.value, fee = +fE.value, ch = +cE.value, jkm = +jE.value, ttf = +tE.value, cape = +rE.value === 1;
+      $('nbk-h-out').textContent = `$${hh.toFixed(1)}/MMBtu`;
+      $('nbk-f-out').textContent = `$${fee.toFixed(2)}`;
+      $('nbk-c-out').textContent = `$${ch}k/일`;
+      $('nbk-j-out').textContent = `$${jkm.toFixed(1)}`;
+      $('nbk-t-out').textContent = `$${ttf.toFixed(1)}`;
+      $('nbk-r-out').textContent = cape ? '희망봉 경유(76일 왕복)' : '파나마 경유(46일 왕복)';
+      const gas = 1.15 * hh, fob = gas + fee;
+      const shipKr = cape ? ship(76, 0, ch, fob) : ship(46, 900000, ch, fob);
+      const shipEu = ship(28, 0, ch, fob);
+      const kr = fob + shipKr + REGAS, eu = fob + shipEu + REGAS;
+      const mKr = (jkm - kr) * CARGO, mEu = (ttf - eu) * CARGO;
+      const M = (v: number) => `${v >= 0 ? '' : '−'}${(Math.abs(v) / 1e6).toFixed(1)}M$`;
+      $('nbk-kr').textContent = `$${kr.toFixed(2)} · ${M(mKr)}`;
+      $('nbk-eu').textContent = `$${eu.toFixed(2)} · ${M(mEu)}`;
+      $('nbk-kr').style.color = mKr >= 0 ? 'var(--check)' : 'var(--qday)';
+      $('nbk-eu').style.color = mEu >= 0 ? 'var(--check)' : 'var(--qday)';
+      const varKr = jkm - (kr - fee), varEu = ttf - (eu - fee);
+      let v = '';
+      if (Math.max(varKr, varEu) < 0) v = '화물 취소(수수료만 냄)';
+      else v = `${varKr >= varEu ? '한국행' : '유럽행'}${Math.max(mKr, mEu) < 0 ? ', 적자지만 싣는 편이 나음' : ''}`;
+      $('nbk-v').textContent = v;
+      const dr = $('nbk-draw'); dr.innerHTML = '';
+      const X0 = 70, W = 470, MAX = Math.max(kr, eu, jkm, ttf) * 1.08;
+      const row = (y: number, label: string, parts: [number, string][], price: number) => {
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 17, 'text-anchor': 'end' }, label));
+        let x = X0; parts.forEach(([val, col]) => { const w = (val / MAX) * W; dr.appendChild(el('rect', { x, y, width: Math.max(w, 0), height: 26, fill: col, 'fill-opacity': 0.85 })); x += w; });
+        dr.appendChild(el('text', { x: x + 6, y: y + 17 }, `$${parts.reduce((s, p) => s + p[0], 0).toFixed(2)}`));
+        const px = X0 + (price / MAX) * W; dr.appendChild(el('line', { x1: px, x2: px, y1: y - 6, y2: y + 32, stroke: 'var(--qday)', 'stroke-width': 3 }));
+        dr.appendChild(el('text', { x: px, y: y + 46, 'text-anchor': 'middle', style: 'fill:var(--qday)' }, `$${price.toFixed(1)}`));
+      };
+      row(18, '한국', [[gas, 'var(--money)'], [fee, 'var(--ink-3)'], [shipKr, 'var(--accent)'], [REGAS, 'var(--check)']], jkm);
+      row(96, '유럽', [[gas, 'var(--money)'], [fee, 'var(--ink-3)'], [shipEu, 'var(--accent)'], [REGAS, 'var(--check)']], ttf);
+    }
+    [hE, fE, cE, jE, tE, rE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
