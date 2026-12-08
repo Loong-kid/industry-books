@@ -1,0 +1,138 @@
+---
+// 양자컴퓨터 8장: 2025 노벨상 실험. 기울어진 빨래판 우물에 갇힌 위상(공)이 열로 넘는가, 터널로 뚫는가. 온도에 따른 탈출률.
+---
+<div class="sim" id="wsb-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>넘을까, 뚫을까: 1985년 버클리 실험</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="wsb-svg" viewBox="0 0 620 300" role="img" aria-label="기울어진 빨래판 우물과 온도에 따른 탈출률">
+      <g id="wsb-draw"></g>
+    </svg>
+    <div class="sim-controls">
+      <label>언덕 높이(계단 몇 칸 높이인가)<output id="wsb-b-out"></output>
+        <input id="wsb-b" type="range" min="2" max="8" step="0.5" value="3" />
+      </label>
+      <label>온도<output id="wsb-t-out"></output>
+        <input id="wsb-t" type="range" min="10" max="200" step="5" value="120" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>열로 넘는 탈출</span><strong id="wsb-th"></strong></div>
+      <div><span>터널로 뚫는 탈출</span><strong id="wsb-q"></strong></div>
+      <div><span>판정</span><strong id="wsb-v"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>온도를 120mK에서 천천히 내려 보자. 오른쪽 그래프의 탈출률(굵은 선)이 급격히 떨어진다. 열로 언덕을 넘는 일이 드물어지기 때문이다.</li>
+      <li>약 40mK 아래로 내려가면 굵은 선이 평평해진다. 아무리 식혀도 탈출이 줄지 않는다. 공이 언덕을 넘지 않고 뚫고 나간다. 버클리 연구진이 본 것이 바로 이 꺾임이다.</li>
+      <li>언덕 높이를 3칸에서 6칸으로 올리면 터널 탈출이 10억 배 넘게 줄어든다. 터널링은 벽이 높고 두꺼울수록 지수적으로 어려워진다. 실험에서는 흘리는 전류로 빨래판을 기울여 언덕 높이를 조절했다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 우물 안 계단 간격 hf를 5GHz(온도로 약 0.24K)로 고정했다. 열 탈출률 ≈ f × e^(−ΔU/kT), 터널 탈출률 ≈ f × √(864π ΔU/hf) × e^(−7.2 ΔU/hf)(손실이 작은 접합의 표준 근사, Caldeira · Leggett 1981 계열). 열과 양자의 갈림 온도는 대략 hf/(2πk) ≈ 38mK. 실제 1985년 실험의 접합 값과는 다르며, 그림의 빨래판 모양은 언덕 높이만 맞춘 개념도다.</p>
+</div>
+<style is:global>
+  #wsb-sim .wsb-svg { width: 100%; height: auto; }
+  #wsb-sim .wsb-svg text { font-size: 12px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('wsb-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const bE = $('wsb-b') as HTMLInputElement, tE = $('wsb-t') as HTMLInputElement;
+    const FP = 5e9, HF_K = 0.24; // 계단 간격 5GHz = 0.24K
+    const thermal = (B: number, TmK: number) => FP * Math.exp(-B / (TmK / 1000 / HF_K));
+    const quantum = (B: number) => FP * Math.sqrt(864 * Math.PI * B) * Math.exp(-7.2 * B);
+    const SUP: Record<string, string> = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+    const fmt = (x: number) => {
+      if (x < 1e-9) return '거의 0';
+      if (x >= 0.1 && x < 1e4) return `초당 ${x < 10 ? x.toFixed(1) : Math.round(x).toLocaleString()}회`;
+      const e = Math.floor(Math.log10(x)), m = x / 10 ** e;
+      return `초당 ${m.toFixed(1)}×10${String(e).split('').map((c) => SUP[c]).join('')}회`;
+    };
+    // 빨래판 U(φ) = EJ(−cos φ − sφ), 언덕 높이 ΔU = 2EJ(√(1−s²) − s·acos s)
+    const EJ = 10;
+    const dU = (s: number) => 2 * EJ * (Math.sqrt(1 - s * s) - s * Math.acos(s));
+    function solveS(B: number) { let lo = 0, hi = 0.9999; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (dU(m) > B) lo = m; else hi = m; } return (lo + hi) / 2; }
+    function upd() {
+      const B = +bE.value, T = +tE.value;
+      $('wsb-b-out').textContent = `${B}칸`;
+      $('wsb-t-out').textContent = `${T}mK`;
+      const th = thermal(B, T), q = quantum(B);
+      $('wsb-th').textContent = fmt(th);
+      $('wsb-q').textContent = fmt(q);
+      const tunnel = q > th;
+      $('wsb-v').textContent = tunnel ? '뚫고 나간다(양자 터널링)' : '넘어간다(열 탈출)';
+      $('wsb-v').style.color = tunnel ? 'var(--accent)' : 'var(--qday)';
+      // 갈림 온도
+      let lo = 1, hi = 1000;
+      for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (thermal(B, m) < q) lo = m; else hi = m; }
+      const Tx = lo;
+
+      const dr = $('wsb-draw'); dr.innerHTML = '';
+      // 왼쪽: 빨래판
+      const s = solveS(B), p0 = Math.asin(s), p1 = Math.PI - p0;
+      const U = (p: number) => EJ * (-Math.cos(p) - s * p);
+      const PA = p0 - 1.6, PB = p1 + 3.2;
+      let umin = Infinity, umax = -Infinity;
+      for (let p = PA; p <= PB; p += 0.02) { const u = U(p); umin = Math.min(umin, u); umax = Math.max(umax, u); }
+      const X0 = 10, X1 = 330, Y0 = 30, Y1 = 270;
+      const sx = (p: number) => X0 + ((p - PA) / (PB - PA)) * (X1 - X0);
+      const sy = (u: number) => Y1 - ((u - umin) / (umax - umin)) * (Y1 - Y0);
+      let d = '';
+      for (let p = PA; p <= PB + 1e-9; p += 0.02) d += `${d ? 'L' : 'M'}${sx(p).toFixed(1)},${sy(U(p)).toFixed(1)}`;
+      dr.appendChild(el('path', { d, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2.4 }));
+      const cross = (E: number, from: number, step: number, lim: number) => { let p = from; while ((step > 0 ? p < lim : p > lim) && U(p) < E) p += step; return p; };
+      const ub = U(p0);
+      for (let n = 0; ub + n + 0.5 < U(p1); n++) {
+        const E = ub + n + 0.5, a = cross(E, p0, -0.005, PA), b = cross(E, p0, 0.005, p1);
+        dr.appendChild(el('line', { x1: sx(a), x2: sx(b), y1: sy(E), y2: sy(E), stroke: n === 0 ? 'var(--accent)' : 'var(--ink-3)', 'stroke-width': n === 0 ? 2.6 : 1.4 }));
+      }
+      // 공
+      const E0 = ub + 0.5;
+      dr.appendChild(el('circle', { cx: sx(p0), cy: sy(E0) - 7, r: 7, fill: 'var(--ink)' }));
+      // 열 탈출: 언덕 위로 넘는 점선 호
+      const xt = sx(p1), yt = sy(U(p1));
+      dr.appendChild(el('path', { d: `M${sx(p0)},${sy(E0) - 16} Q${(sx(p0) + xt) / 2},${yt - 40} ${xt + 30},${yt - 4}`, fill: 'none', stroke: tunnel ? 'var(--ink-3)' : 'var(--qday)', 'stroke-width': tunnel ? 1.4 : 2.6, 'stroke-dasharray': '5 4' }));
+      dr.appendChild(el('text', { x: (sx(p0) + xt) / 2, y: yt - 30, 'text-anchor': 'middle', style: tunnel ? '' : 'font-weight:700' }, '열로 넘기'));
+      // 터널: 바닥 계단 높이로 언덕을 관통
+      const pa = cross(E0, p0, 0.005, p1);
+      let pOut = p1; while (pOut < PB && U(pOut) > E0) pOut += 0.005;
+      dr.appendChild(el('line', { x1: sx(pa), x2: sx(pOut) + 4, y1: sy(E0), y2: sy(E0), stroke: tunnel ? 'var(--accent)' : 'var(--ink-3)', 'stroke-width': tunnel ? 2.6 : 1.4, 'stroke-dasharray': '2 3' }));
+      dr.appendChild(el('text', { x: sx(pOut) + 8, y: sy(E0) + 4, style: tunnel ? 'font-weight:700' : '' }, '뚫기'));
+      dr.appendChild(el('text', { x: X0, y: Y0 - 12 }, '전압 0(갇힘)'));
+      dr.appendChild(el('text', { x: X1, y: Y1 + 18, 'text-anchor': 'end' }, '굴러 내려감 → 전압 발생'));
+
+      // 오른쪽: 온도-탈출률 그래프(로그)
+      const GX0 = 380, GX1 = 610, GY0 = 30, GY1 = 250, LMIN = -6, LMAX = 9, TMIN = 10, TMAX = 200;
+      const gx = (t: number) => GX0 + ((t - TMIN) / (TMAX - TMIN)) * (GX1 - GX0);
+      const gy = (r: number) => { const l = Math.max(LMIN, Math.min(LMAX, Math.log10(Math.max(r, 1e-30)))); return GY1 - ((l - LMIN) / (LMAX - LMIN)) * (GY1 - GY0); };
+      dr.appendChild(el('line', { x1: GX0, x2: GX0, y1: GY0, y2: GY1, stroke: 'var(--line)' }));
+      dr.appendChild(el('line', { x1: GX0, x2: GX1, y1: GY1, y2: GY1, stroke: 'var(--line)' }));
+      [0, 3, 6, 9, -3, -6].forEach((l) => dr.appendChild(el('text', { x: GX0 - 4, y: gy(10 ** l) + 4, 'text-anchor': 'end', 'font-size': 10 }, `10${String(l).split('').map((c) => SUP[c]).join('')}`)));
+      [10, 50, 100, 150, 200].forEach((t) => dr.appendChild(el('text', { x: gx(t), y: GY1 + 14, 'text-anchor': 'middle', 'font-size': 10 }, String(t))));
+      dr.appendChild(el('text', { x: GX1, y: GY1 + 30, 'text-anchor': 'end' }, '온도(mK)'));
+      dr.appendChild(el('text', { x: GX0, y: GY0 - 12, style: 'font-weight:700' }, '초당 탈출 횟수'));
+      let dt = '', dq = '', dsum = '';
+      for (let t = TMIN; t <= TMAX; t += 1) {
+        const a = thermal(B, t);
+        dt += `${dt ? 'L' : 'M'}${gx(t).toFixed(1)},${gy(a).toFixed(1)}`;
+        dq += `${dq ? 'L' : 'M'}${gx(t).toFixed(1)},${gy(q).toFixed(1)}`;
+        dsum += `${dsum ? 'L' : 'M'}${gx(t).toFixed(1)},${gy(a + q).toFixed(1)}`;
+      }
+      dr.appendChild(el('path', { d: dt, fill: 'none', stroke: 'var(--qday)', 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
+      dr.appendChild(el('path', { d: dq, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
+      dr.appendChild(el('path', { d: dsum, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2.6 }));
+      if (Tx > TMIN && Tx < TMAX) {
+        dr.appendChild(el('line', { x1: gx(Tx), x2: gx(Tx), y1: GY0, y2: GY1, stroke: 'var(--ink-3)', 'stroke-dasharray': '2 3' }));
+        dr.appendChild(el('text', { x: gx(Tx) + 4, y: GY0 + 12, 'font-size': 11 }, `갈림 약 ${Math.round(Tx)}mK`));
+      }
+      dr.appendChild(el('circle', { cx: gx(T), cy: gy(th + q), r: 5, fill: tunnel ? 'var(--accent)' : 'var(--qday)' }));
+      dr.appendChild(el('text', { x: GX1, y: gy(q) - 6, 'text-anchor': 'end', 'font-size': 10, fill: 'var(--accent)' }, '터널'));
+    }
+    [bE, tE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
