@@ -18,6 +18,7 @@
 | 에너지 자원 | [천연가스](https://loong-kid.github.io/industry-books/gas/) | 메탄 한 분자에서 LNG 한 척 계산서까지 |
 | 수학 | [P 대 NP](https://loong-kid.github.io/industry-books/pnp/) | 스도쿠 한 판에서 백만 달러 질문까지 |
 | 수학 | [선형대수학](https://loong-kid.github.io/industry-books/linalg/) | 화살표 하나에서 AI의 행렬 곱까지 |
+| 반도체 | [화합물 반도체](https://loong-kid.github.io/industry-books/compound/) | 실리콘이 못 하는 일에서 실리콘 대 화합물 계산서까지 |
 
 ## 만들기
 

@@ -564,6 +564,43 @@ export const books: Book[] = [
       { value: '10¹⁸', unit: '연산/초', label: '최신 슈퍼컴퓨터 순위(TOP500)는 거대한 연립방정식을 푸는 속도(LINPACK)로 매긴다. 상위 기계는 1엑사플롭스(초당 10¹⁸)를 넘는다(20장).', source: 'TOP500', asOf: '2025', level: 'official' },
     ],
   },
+  {
+    id: 'compound',
+    shelf: '반도체',
+    title: '화합물 반도체',
+    subtitle: '실리콘이 못 하는 일에서 실리콘 대 화합물 계산서까지',
+    lede:
+      '반도체 산업의 대부분은 실리콘이다. 그런데 빛을 내는 일, 수십 기가헤르츠로 전파를 키우는 일, 수백 볼트를 적은 손실로 끊고 잇는 일은 실리콘이 잘 못한다. 그 빈자리를 갈륨비소(GaAs) · 인화인듐(InP) · 질화갈륨(GaN) · 탄화규소(SiC)가 채운다. 밴드갭과 결정 성장에서 출발해 청색 LED와 마이크로 LED, AI 데이터센터의 광 트랜시버 레이저, 스마트폰과 레이더의 RF 증폭기, 전기차와 데이터센터의 전력 소자, 울프스피드의 파산과 중국의 갈륨까지 한 줄로 이어 읽는다.',
+    status: '골격 · 집필 시작',
+    started: '2026-12-08',
+    parts: [
+      { id: 'p1', label: 'I', title: '원리', blurb: '밴드갭, 재료, 결정 성장, 에피택시' },
+      { id: 'p2', label: 'II', title: '빛', blurb: 'LED, 마이크로 LED, 레이저, 광 트랜시버, 실리콘 포토닉스' },
+      { id: 'p3', label: 'III', title: '전파', blurb: 'HEMT, 스마트폰 프런트엔드, 기지국과 레이더' },
+      { id: 'p4', label: 'IV', title: '전력', blurb: '스위치의 손실, SiC와 전기차, GaN 전원, 다음 재료' },
+      { id: 'p5', label: 'V', title: '공급망 · 돈 · 전망', blurb: '갈륨과 중국, 공급망 지도, 한국, 계산서 합산, 투자' },
+      { id: 'ap', label: '부록', title: '연구 장부', blurb: '물리와 단위, 연표, 용어, 확인할 것들' },
+    ],
+    stackTitle: '산업 지도',
+    stack: [
+      { layer: '수요처', who: 'AI 데이터센터 · 전기차 · 스마트폰 · 기지국 · 방산 레이더 · 조명 · AR', to: 'overview' },
+      { layer: '모듈 · 시스템', who: '광 트랜시버(이노라이트 · 코히런트), RF 모듈(스카이웍스 · 코보), 인버터 · 전원', to: 'transceivers' },
+      { layer: '소자(칩)', who: '레이저(루멘텀 · 코히런트), GaAs PA, GaN HEMT(RFHIC · 스미토모), SiC MOSFET(ST · 인피니언 · 온세미)', to: 'supply-chain' },
+      { layer: '에피 · 장비', who: 'MOCVD(엑시트론 · 비코), 에피 웨이퍼(IQE), 파운드리(WIN · AWSC)', to: 'epitaxy' },
+      { layer: '기판 · 원료', who: 'SiC 기판(울프스피드 · SICC · 티엔커허다), GaAs · InP 기판(스미토모 · AXT), 갈륨 · 인듐(중국)', to: 'substrates' },
+    ],
+    thread: {
+      title: '실리콘 대 화합물 계산서',
+      text:
+        '"화합물 칩은 실리콘보다 몇 배 비싼데, 누가 왜 그 값을 내나?" 이 질문 하나를 장마다 들고 다닌다. 쓰임새마다 화합물이 더 받는 값(웃돈)과 그 대가로 시스템이 아끼는 값(이득)을 한 줄씩 적는다. 실리콘이 아예 못 하는 일(레이저 · 청색 빛)은 "대체 불가", 할 수는 있지만 손해인 일(전기차 인버터 · 충전기 · 기지국)은 "웃돈 대 이득"으로 계산한다. 22장에서 합산해 화합물 반도체가 실리콘을 이기는 경계선과 그 시장 크기를 그린다.',
+    },
+    keyNumbers: [
+      { value: '98%', label: '세계 1차 갈륨 생산 중 중국 몫. GaAs · GaN의 원료가 한 나라에 몰려 있다(19장).', source: '미국 지질조사국(USGS) 광물 요약', asOf: '2025', level: 'official' },
+      { value: '110억', unit: '달러', label: '2031년 전력용 SiC 소자 시장 전망(연 20% 성장). 800볼트 전기차가 가장 큰 몫이다(15장).', source: '욜 그룹(Yole) Power SiC 2026 보도', asOf: '2026', level: 'press' },
+      { value: '20억', unit: '달러 × 2', label: '2026년 3월 엔비디아가 루멘텀과 코히런트에 각각 투자한 금액. 인화인듐 레이저 생산 능력을 먼저 확보하려는 것이다(9장).', source: '엔비디아 발표 보도', asOf: '2026-03', level: 'press' },
+      { value: '2025-09-29', label: 'SiC 기판 1위 울프스피드가 파산 보호(챕터 11) 절차를 마치고 나온 날. 부채를 대부분 출자 전환했다(16장).', source: '울프스피드 10-K', asOf: '2026-08', level: 'official' },
+    ],
+  },
 ];
 
 export const levelText: Record<KeyNumber['level'], string> = {
