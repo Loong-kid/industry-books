@@ -1,0 +1,93 @@
+---
+// 천연가스 6장: 셰일 가스정의 쌍곡선 감퇴와 분지 생산을 유지하는 데 필요한 연간 시추 수.
+---
+<div class="sim" id="sd-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>셰일은 멈추면 줄어든다: 붉은 여왕의 경주</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="sd-svg" viewBox="0 0 620 230" role="img" aria-label="가스정 한 개의 생산 곡선과 시추를 멈췄을 때의 분지 생산">
+      <g id="sd-grid"></g><g id="sd-draw"></g>
+    </svg>
+    <div class="sd-legend">
+      <span><i style="background:var(--accent)"></i>가스정 1개 생산(첫해 최고 = 100)</span>
+      <span><i style="background:var(--qday)"></i>시추를 멈춘 분지 생산(지금 = 100)</span>
+    </div>
+    <div class="sd-presets" id="sd-presets"></div>
+    <div class="sim-controls">
+      <label>초기 생산량(가스정 1개)<output id="sd-q-out"></output>
+        <input id="sd-q" type="range" min="3" max="35" step="1" value="15" />
+      </label>
+      <label>초기 감퇴율(명목, 연)<output id="sd-d-out"></output>
+        <input id="sd-d" type="range" min="0.5" max="3.5" step="0.1" value="1.5" />
+      </label>
+      <label>감퇴 곡선 휨(b)<output id="sd-b-out"></output>
+        <input id="sd-b" type="range" min="0.5" max="1.2" step="0.05" value="0.9" />
+      </label>
+      <label>유지할 분지 생산<output id="sd-p-out"></output>
+        <input id="sd-p" type="range" min="5" max="40" step="1" value="15" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>가스정 1개 첫해 감퇴 · 30년 누적(EUR)</span><strong id="sd-eur"></strong></div>
+      <div><span>생산 유지에 필요한 새 가스정</span><strong id="sd-n"></strong></div>
+      <div><span>시추를 멈추면 1년 · 2년 뒤 분지 생산</span><strong id="sd-stop"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(헤인즈빌 비슷, 초기 하루 1,500만 입방피트, 첫해 약 61% 감퇴)이면 분지 하루 150억 입방피트(15Bcf/일)를 유지하는 데 해마다 새 가스정 약 440개가 필요하다.</li>
+      <li>시추를 멈추면 1년 뒤 분지 생산이 약 27% 줄어든다. 생산의 4분의 1 이상이 1년도 안 된 가스정에서 나오기 때문이다. 셰일은 "달려야 제자리"인 산업이다.</li>
+      <li>"애팔래치아(마셀러스)"처럼 감퇴가 덜 가파르면 멈췄을 때 덜 줄지만, 분지가 커서(36Bcf/일) 해마다 1,000개 넘는 가스정이 필요하다.</li>
+      <li>"가파른 감퇴"(첫해 75%)는 같은 생산을 유지하는 데 가스정이 거의 두 배 필요하다. 가스 값이 떨어져 시추가 줄면 몇 달 만에 생산이 꺾이는 이유이고, 반대로 값이 오르면 몇 달 만에 늘릴 수 있는 이유다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 아프스 쌍곡선 감퇴 q(t) = qi ÷ (1 + b · Di · t)^(1/b). 가스정 수명 30년, 분지는 과거 30년 동안 해마다 같은 수의 가스정을 뚫어 온 정상 상태로 보았다. 필요 가스정 수 = 분지 생산 ÷ (가스정 1개의 30년 평균 생산을 합한 값). 실제 분지는 신규 정의 생산성 변화, 파이프라인 · 가격, 오일 셰일의 부수 가스(퍼미안)에 따라 다르다. 단위 MMcf/일 = 하루 100만 입방피트.</p>
+</div>
+<style is:global>
+  #sd-sim .sd-svg { width: 100%; height: auto; color: var(--ink-3); }
+  #sd-sim .sd-svg text { font-size: 12px; fill: var(--ink-3); font-family: var(--sans); }
+  #sd-sim .sd-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .82rem; color: var(--ink-2); }
+  #sd-sim .sd-legend i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
+  #sd-sim .sd-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #sd-sim .sd-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('sd-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const qE = $('sd-q') as HTMLInputElement, dE = $('sd-d') as HTMLInputElement, bE = $('sd-b') as HTMLInputElement, pE = $('sd-p') as HTMLInputElement;
+    const PRE: [string, number, number, number, number][] = [['헤인즈빌(기본)', 15, 1.5, 0.9, 15], ['애팔래치아(마셀러스)', 10, 1.2, 1.0, 36], ['가파른 감퇴', 15, 2.5, 0.8, 15]];
+    PRE.forEach(([n, q, d, b, p]) => { const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = n; bt.addEventListener('click', () => { qE.value = String(q); dE.value = String(d); bE.value = String(b); pE.value = String(p); upd(); }); $('sd-presets').appendChild(bt); });
+    const X0 = 44, X1 = 604, Y0 = 14, Y1 = 200, T1 = 10;
+    const sx = (t: number) => X0 + (t / T1) * (X1 - X0);
+    const sy = (v: number) => Y1 - (Math.min(v, 100) / 100) * (Y1 - Y0);
+    const g = $('sd-grid');
+    for (let v = 0; v <= 100; v += 25) { g.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'currentColor', 'stroke-opacity': 0.15 })); g.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, String(v))); }
+    for (let t = 0; t <= T1; t += 2) g.appendChild(el('text', { x: sx(t), y: Y1 + 18, 'text-anchor': 'middle' }, `${t}년`));
+    function upd() {
+      const qi = +qE.value, Di = +dE.value, b = +bE.value, P = +pE.value * 1000;
+      $('sd-q-out').textContent = `${qi}MMcf/일`;
+      $('sd-d-out').textContent = Di.toFixed(1);
+      $('sd-b-out').textContent = b.toFixed(2);
+      $('sd-p-out').textContent = `${+pE.value}Bcf/일`;
+      const q = (t: number) => qi / (1 + b * Di * t) ** (1 / b);
+      const integ = (a: number, z: number) => { const n = 1500, h = (z - a) / n; let s = 0; for (let i = 0; i < n; i++) s += q(a + (i + 0.5) * h); return s * h; };
+      const tot = integ(0, 30);
+      const eur = (tot * 365) / 1000;
+      const N = P / tot;
+      const r1 = integ(1, 30) / tot, r2 = integ(2, 30) / tot;
+      $('sd-eur').textContent = `${Math.round((1 - q(1) / qi) * 100)}% · ${eur.toFixed(1)}Bcf`;
+      $('sd-n').textContent = `연 ${Math.round(N).toLocaleString()}개`;
+      $('sd-stop').textContent = `${Math.round(r1 * 100)} · ${Math.round(r2 * 100)}(지금 100)`;
+      const dr = $('sd-draw'); dr.innerHTML = '';
+      let p1 = '', p2 = '';
+      for (let t = 0; t <= T1 + 1e-9; t += 0.1) { p1 += `${t ? 'L' : 'M'}${sx(t).toFixed(1)},${sy((q(t) / qi) * 100).toFixed(1)}`; p2 += `${t ? 'L' : 'M'}${sx(t).toFixed(1)},${sy((integ(t, 30) / tot) * 100).toFixed(1)}`; }
+      dr.appendChild(el('path', { d: p1, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.4 }));
+      dr.appendChild(el('path', { d: p2, fill: 'none', stroke: 'var(--qday)', 'stroke-width': 2.4, 'stroke-dasharray': '6 4' }));
+    }
+    [qE, dE, bE, pE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>

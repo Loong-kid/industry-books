@@ -1,0 +1,84 @@
+---
+// 천연가스 5장: 스파크 스프레드. 가스 값 × 열소비율 + 탄소 비용과 전력 가격의 차이.
+---
+<div class="sim" id="ss-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>가스 발전소는 1MWh에 얼마를 남기나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="ss-bar" id="ss-bar"></div>
+    <div class="ss-legend">
+      <span><i style="background:var(--money)"></i>연료비</span>
+      <span><i style="background:var(--ink-3)"></i>탄소 비용</span>
+      <span><i style="background:var(--check)"></i>남는 몫(클린 스파크 스프레드)</span>
+      <span><i style="background:var(--qday)"></i>모자람</span>
+    </div>
+    <div class="ss-presets" id="ss-presets"></div>
+    <div class="sim-controls">
+      <label>가스 가격<output id="ss-g-out"></output>
+        <input id="ss-g" type="range" min="1" max="40" step="0.5" value="3.5" />
+      </label>
+      <label>열소비율(1MWh 만드는 데 드는 가스)<output id="ss-h-out"></output>
+        <input id="ss-h" type="range" min="6" max="11" step="0.1" value="6.4" />
+      </label>
+      <label>전력 가격<output id="ss-p-out"></output>
+        <input id="ss-p" type="range" min="20" max="300" step="5" value="45" />
+      </label>
+      <label>탄소 가격(CO₂ 1톤)<output id="ss-c-out"></output>
+        <input id="ss-c" type="range" min="0" max="150" step="1" value="0" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>발전 효율</span><strong id="ss-eff"></strong></div>
+      <div><span>연료비 + 탄소 비용(MWh당)</span><strong id="ss-cost"></strong></div>
+      <div><span>클린 스파크 스프레드</span><strong id="ss-spread"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"미국 복합화력 2025"(헨리허브 3.5달러, 열소비율 6.4)이면 연료비가 MWh당 약 22달러다. 전력 가격 45달러에서 약 23달러가 남는다. 셰일 가스가 미국 전기를 싸게 만든 구조다.</li>
+      <li>"유럽 복합화력 2026"(TTF 15달러, 탄소 80달러)이면 연료비 약 95달러 + 탄소 약 27달러로, 전력 가격 120달러에서 오히려 모자란다. 유럽 전기 값이 가스 값과 탄소 값에 묶여 있는 이유다.</li>
+      <li>"미국 첨두 발전 여름"은 효율이 낮지만(열소비율 9.5) 무더운 날 전력 가격이 150달러로 뛰어 크게 남긴다. 첨두 발전소는 1년에 몇백 시간의 이런 날로 먹고산다.</li>
+      <li>"한국 2026 현물"은 LNG가 20달러로 뛰자 연료비가 132달러가 된다. 한국 전력 시장은 LNG 발전소의 연료비가 도매 가격(SMP)을 정하는 시간이 많아, LNG 값이 오르면 전기 도매가가 따라 오른다(18장, 전력망 책 19장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 연료비 = 가스 가격(달러/MMBtu) × 열소비율(MMBtu/MWh). 탄소 비용 = 열소비율 × 0.0531tCO₂/MMBtu × 탄소 가격. 발전 효율 = 3.412 ÷ 열소비율. 운전 · 유지비, 용량 수익, 기동 비용은 넣지 않았다. 열소비율은 고위발열량 기준.</p>
+</div>
+<style is:global>
+  #ss-sim .ss-bar { display: flex; height: 28px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: var(--bg); }
+  #ss-sim .ss-bar span { display: block; height: 100%; color: #fff; font-size: .76rem; line-height: 28px; padding-left: 6px; white-space: nowrap; overflow: hidden; }
+  #ss-sim .ss-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .82rem; color: var(--ink-2); }
+  #ss-sim .ss-legend i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
+  #ss-sim .ss-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #ss-sim .ss-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('ss-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const gE = $('ss-g') as HTMLInputElement, hE = $('ss-h') as HTMLInputElement, pE = $('ss-p') as HTMLInputElement, cE = $('ss-c') as HTMLInputElement;
+    const PRE: [string, number, number, number, number][] = [
+      ['미국 복합화력 2025', 3.5, 6.4, 45, 0], ['미국 첨두 발전 여름', 3.5, 9.5, 150, 0], ['유럽 복합화력 2026', 15, 6.3, 120, 80],
+      ['한국 복합화력(장기 계약 LNG)', 12, 6.6, 100, 7], ['한국 2026 현물', 20, 6.6, 130, 7],
+    ];
+    PRE.forEach(([n, g, h, p, c]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { gE.value = String(g); hE.value = String(h); pE.value = String(p); cE.value = String(c); upd(); }); $('ss-presets').appendChild(b); });
+    function upd() {
+      const g = +gE.value, h = +hE.value, p = +pE.value, c = +cE.value;
+      $('ss-g-out').textContent = `$${g}/MMBtu`;
+      $('ss-h-out').textContent = `${h.toFixed(1)}MMBtu/MWh`;
+      $('ss-p-out').textContent = `$${p}/MWh`;
+      $('ss-c-out').textContent = `$${c}/t`;
+      const fuel = g * h, carb = h * 0.0531 * c, spread = p - fuel - carb;
+      $('ss-eff').textContent = `${((3.412 / h) * 100).toFixed(0)}%`;
+      $('ss-cost').textContent = `$${(fuel + carb).toFixed(0)}`;
+      $('ss-spread').textContent = `${spread >= 0 ? '+' : '−'}$${Math.abs(spread).toFixed(0)}`;
+      $('ss-spread').style.color = spread >= 0 ? 'var(--check)' : 'var(--qday)';
+      const bar = $('ss-bar'); bar.innerHTML = '';
+      const MAX = Math.max(p, fuel + carb);
+      const seg = (v: number, col: string, t: string) => { if (v <= 0) return; const s = document.createElement('span'); s.style.width = `${(v / MAX) * 100}%`; s.style.background = col; s.textContent = `${t} ${v.toFixed(0)}`; bar.appendChild(s); };
+      if (spread >= 0) { seg(fuel, 'var(--money)', '연료'); seg(carb, 'var(--ink-3)', '탄소'); seg(spread, 'var(--check)', '남음'); }
+      else { const scale = p / (fuel + carb); seg(fuel * scale, 'var(--money)', '연료'); seg(carb * scale, 'var(--ink-3)', '탄소'); seg(-spread, 'var(--qday)', '모자람'); }
+    }
+    [gE, hE, pE, cE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
