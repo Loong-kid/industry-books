@@ -1,0 +1,87 @@
+---
+// 광산 책 14장: 원가 곡선. 가상의 구리 광산 24개(묶음)를 단위원가(AISC, 달러/lb) 순으로 세운 막대.
+// 가격선을 움직이면 손해 보는 광산이, 수요를 움직이면 시장을 맞추는 한계 광산과 그 원가가 바뀐다.
+---
+<div class="sim" id="ccv-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>원가 곡선: 가격은 가장 비싼 광산이 정한다</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>구리 가격(톤당)<output id="ccv-p-out"></output>
+        <input id="ccv-p" type="range" min="4000" max="14000" step="250" value="9000" />
+      </label>
+      <label>세계가 필요로 하는 광산 구리(1년)<output id="ccv-d-out"></output>
+        <input id="ccv-d" type="range" min="17000" max="23000" step="250" value="21500" />
+      </label>
+    </div>
+    <svg class="ccv-svg" viewBox="0 0 620 250" role="img" aria-label="광산을 원가 순으로 세운 막대 그래프와 가격선">
+      <g id="ccv-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>이 가격에 손해 보는 광산의 생산</span><strong id="ccv-loss"></strong></div>
+      <div><span>수요를 채우는 마지막(한계) 광산의 원가</span><strong id="ccv-marg"></strong></div>
+      <div><span>원가 하위 4분의 1 광산의 이익률(파운드당)</span><strong id="ccv-q1"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>가격을 9천 달러에서 6천 달러로 내려 보자. 오른쪽 끝 광산들이 빨갛게 변한다. 이들이 먼저 감산하거나 문을 닫는다.</li>
+      <li>수요를 2,150만 톤에서 2,300만 톤으로 올려 보자. 수요를 채우려면 더 비싼 광산까지 돌아가야 해서, 한계 원가(가격의 바닥)가 가파르게 오른다. 곡선 오른쪽 끝이 가파를수록 가격이 더 크게 뛴다.</li>
+      <li>가격을 1만 3천 달러로 올려 보자. 왼쪽 끝 광산(원가 하위 4분의 1)은 파운드당 수 달러씩 남긴다. 원가 곡선 아래쪽에 있다는 것이 광산 자산의 가장 큰 가치다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 가상 곡선: 광산 묶음 24개, 생산 합계 약 2만 3천 천 톤(= 2,300만 톤, 2025년 세계 광산 생산 수준), 단위원가는 부산물 크레딧을 뺀 총유지원가(AISC) 성격으로 파운드당 0.9~4.6달러에 걸치게 임의로 정했다. 실제 업계 원가 곡선(우드맥켄지 · CRU 등 유료 자료)과 다르다. 1톤 = 2,204.6파운드.</p>
+</div>
+<style is:global>
+  #ccv-sim .ccv-svg { width: 100%; height: auto; }
+  #ccv-sim .ccv-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('ccv-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const pE = $('ccv-p') as HTMLInputElement, dE = $('ccv-d') as HTMLInputElement;
+    const LB = 2204.6;
+    // [생산(천 톤), 원가(달러/lb)] 원가 순
+    const M: [number, number][] = [
+      [1300, 0.9], [900, 1.05], [1100, 1.2], [800, 1.3], [1500, 1.45], [1200, 1.55], [900, 1.65], [1600, 1.75],
+      [1000, 1.85], [800, 1.95], [1200, 2.05], [900, 2.15], [1500, 2.25], [1100, 2.35], [800, 2.5], [900, 2.65],
+      [1000, 2.8], [900, 2.95], [800, 3.15], [700, 3.35], [600, 3.6], [600, 3.9], [500, 4.2], [400, 4.6],
+    ];
+    const TOT = M.reduce((s, m) => s + m[0], 0);
+    function upd() {
+      const P = +pE.value, D = +dE.value, Plb = P / LB;
+      $('ccv-p-out').textContent = `${P.toLocaleString()}달러 (파운드당 ${Plb.toFixed(2)}달러)`;
+      $('ccv-d-out').textContent = `${Math.round(D / 10).toLocaleString()}만 톤`;
+      let loss = 0, cum = 0, marg = 0;
+      for (const [q, c] of M) { if (c > Plb) loss += q; if (!marg) { cum += q; if (cum >= D) marg = c; } }
+      if (!marg) marg = M[M.length - 1][1];
+      $('ccv-loss').textContent = `${Math.round(loss / 10).toLocaleString()}만 톤 (${Math.round((loss / TOT) * 100)}%)`;
+      $('ccv-marg').textContent = `파운드당 ${marg.toFixed(2)}달러 (톤당 ${Math.round(marg * LB).toLocaleString()}달러)`;
+      let qq = 0, qc = 0; for (const [q, c] of M) { if (qq < TOT / 4) { const take = Math.min(q, TOT / 4 - qq); qq += take; qc += take * c; } }
+      $('ccv-q1').textContent = `${(Plb - qc / qq).toFixed(2)}달러`;
+      const dr = $('ccv-draw'); dr.innerHTML = '';
+      const X0 = 50, X1 = 600, Y0 = 215, Y1 = 15, YM = 6.5;
+      const sx = (q: number) => X0 + (q / TOT) * (X1 - X0);
+      const sy = (c: number) => Y0 - (c / YM) * (Y0 - Y1);
+      [0, 1, 2, 3, 4, 5, 6].forEach((v) => { dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'var(--line)', 'stroke-dasharray': v ? '2 3' : '' })); dr.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, `${v}`)); });
+      dr.appendChild(el('text', { x: 8, y: Y1 + 4 }, '달러/lb'));
+      [0, 5000, 10000, 15000, 20000].forEach((v) => dr.appendChild(el('text', { x: sx(v), y: Y0 + 14, 'text-anchor': 'middle' }, `${v / 10}만`)));
+      dr.appendChild(el('text', { x: (X0 + X1) / 2, y: Y0 + 30, 'text-anchor': 'middle' }, '누적 생산(톤) — 원가가 낮은 광산부터'));
+      let x = 0;
+      for (const [q, c] of M) {
+        dr.appendChild(el('rect', { x: sx(x) + 0.5, y: sy(c), width: Math.max(1, sx(x + q) - sx(x) - 1), height: Y0 - sy(c), fill: c > Plb ? 'var(--qday)' : 'var(--accent)', opacity: x < D ? 0.9 : 0.35 }));
+        x += q;
+      }
+      dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(Plb), y2: sy(Plb), stroke: 'var(--ink)', 'stroke-width': 2 }));
+      dr.appendChild(el('text', { x: X0 + 4, y: sy(Plb) - 6, style: 'font-weight:700' }, `가격 ${Plb.toFixed(2)}달러/lb`));
+      const xd = sx(Math.min(D, TOT));
+      dr.appendChild(el('line', { x1: xd, x2: xd, y1: Y0, y2: Y1, stroke: 'var(--ink-2)', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }));
+      dr.appendChild(el('text', { x: xd - 4, y: Y1 + 12, 'text-anchor': 'end', style: 'font-weight:700' }, '수요'));
+    }
+    [pE, dE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>

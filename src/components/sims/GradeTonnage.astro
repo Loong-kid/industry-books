@@ -1,0 +1,103 @@
+---
+// 광산 책 7장: 품위-톤수 곡선과 채굴 하한 품위. 가상의 반암동 광상(블록 품위 로그정규분포)에서
+// 구리 가격 · 광석 1톤당 비용 · 회수율로 손익분기 하한 품위를 정하고, 그 위의 광석량 · 평균 품위 · 구리량을 본다.
+---
+<div class="sim" id="gtc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>품위-톤수 곡선: 구리 값이 오르면 매장량이 늘어난다</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>구리 가격(톤당)<output id="gtc-p-out"></output>
+        <input id="gtc-p" type="range" min="5000" max="16000" step="500" value="9000" />
+      </label>
+      <label>광석 1톤을 캐고 처리하는 비용<output id="gtc-c-out"></output>
+        <input id="gtc-c" type="range" min="8" max="40" step="1" value="18" />
+      </label>
+      <label>회수율(광석 속 구리 중 실제로 건지는 비율)<output id="gtc-r-out"></output>
+        <input id="gtc-r" type="range" min="60" max="95" step="1" value="85" />
+      </label>
+    </div>
+    <svg class="gtc-svg" viewBox="0 0 620 250" role="img" aria-label="채굴 하한 품위에 따른 광석량과 평균 품위 곡선">
+      <g id="gtc-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>손익분기 하한 품위</span><strong id="gtc-cut"></strong></div>
+      <div><span>그 위의 광석(매장량)</span><strong id="gtc-t"></strong></div>
+      <div><span>매장량의 평균 품위</span><strong id="gtc-g"></strong></div>
+      <div><span>건질 수 있는 구리</span><strong id="gtc-cu"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>구리 가격을 9천 달러에서 1만 3천 달러로 올려 보자. 하한 품위가 내려가며 매장량(광석 톤수)이 크게 늘지만, 평균 품위는 떨어진다. 광산은 더 많은 돌을 더 옅게 캐게 된다.</li>
+      <li>비용을 18달러에서 30달러로 올려 보자(전기 · 경유 · 인건비 상승). 같은 땅에서 매장량이 줄어든다. 가격과 비용은 매장량을 반대 방향으로 민다.</li>
+      <li>회수율을 85%에서 70%로 낮춰 보자. 광물이 곱게 박혀 있어 잘 떨어지지 않는 광석이면 이렇게 된다. 같은 품위라도 경제성이 나빠진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모델: 피트 안 암석 30억 톤, 블록 품위가 중앙값 0.35% · 로그 표준편차 0.75인 로그정규분포를 따른다고 가정한 가상의 반암동 광상. 하한 품위 = 광석 1톤당 비용 ÷ (구리 가격 × 회수율). 폐석 처리 비용 · 부산물 · 할인율 · 채굴 순서는 뺐다. 실제 하한 품위는 광산 설계 프로그램으로 블록마다 계산한다.</p>
+</div>
+<style is:global>
+  #gtc-sim .gtc-svg { width: 100%; height: auto; }
+  #gtc-sim .gtc-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('gtc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const pE = $('gtc-p') as HTMLInputElement, cE = $('gtc-c') as HTMLInputElement, rE = $('gtc-r') as HTMLInputElement;
+    const TOTAL = 3000; // 백만 톤
+    const MU = Math.log(0.35), SG = 0.75; // 품위(%)의 로그정규
+    // 표준정규 누적분포(Abramowitz-Stegun 근사)
+    const Phi = (x: number) => { const t = 1 / (1 + 0.2316419 * Math.abs(x)); const d = 0.3989423 * Math.exp(-x * x / 2); const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; };
+    const above = (c: number) => { const z = (Math.log(c) - MU) / SG; const f = 1 - Phi(z); const m = Math.exp(MU + SG * SG / 2) * (1 - Phi(z - SG)); return { t: TOTAL * f, g: f > 1e-9 ? m / f : 0 }; };
+    const fmtMt = (mt: number) => (mt >= 100 ? `${(mt / 100).toFixed(1)}억 톤` : `${(mt * 100).toFixed(0)}만 톤`);
+    function upd() {
+      const P = +pE.value, C = +cE.value, R = +rE.value / 100;
+      $('gtc-p-out').textContent = `${P.toLocaleString()}달러`;
+      $('gtc-c-out').textContent = `${C}달러`;
+      $('gtc-r-out').textContent = `${Math.round(R * 100)}%`;
+      const cut = (C / (P * R)) * 100; // %
+      const a = above(cut);
+      const cu = a.t * (a.g / 100) * R; // 백만 톤
+      $('gtc-cut').textContent = `${cut.toFixed(3)}%`;
+      $('gtc-t').textContent = a.t >= 100 ? `${(a.t / 100).toFixed(1)}억 톤` : `${a.t.toFixed(0)}백만 톤`;
+      $('gtc-g').textContent = `${a.g.toFixed(2)}%`;
+      $('gtc-cu').textContent = fmtMt(cu);
+      // 그림: x = 하한 품위 0~1.2%, 왼쪽 y = 광석(억 톤, 0~30), 오른쪽 y = 평균 품위(0~2%)
+      const dr = $('gtc-draw'); dr.innerHTML = '';
+      const X0 = 50, X1 = 570, Y0 = 210, Y1 = 20, XM = 1.2;
+      const sx = (c: number) => X0 + (c / XM) * (X1 - X0);
+      const syT = (t: number) => Y0 - (t / TOTAL) * (Y0 - Y1);
+      const syG = (g: number) => Y0 - (g / 2) * (Y0 - Y1);
+      dr.appendChild(el('line', { x1: X0, x2: X1, y1: Y0, y2: Y0, stroke: 'var(--line)' }));
+      for (let c = 0; c <= XM + 1e-9; c += 0.2) {
+        dr.appendChild(el('line', { x1: sx(c), x2: sx(c), y1: Y0, y2: Y1, stroke: 'var(--line)', 'stroke-dasharray': '2 3' }));
+        dr.appendChild(el('text', { x: sx(c), y: Y0 + 14, 'text-anchor': 'middle' }, `${c.toFixed(1)}%`));
+      }
+      [0, 10, 20, 30].forEach((v) => dr.appendChild(el('text', { x: X0 - 6, y: syT(v * 100) + 4, 'text-anchor': 'end' }, `${v}억`)));
+      [0, 1, 2].forEach((v) => dr.appendChild(el('text', { x: X1 + 6, y: syG(v) + 4 }, `${v}%`)));
+      dr.appendChild(el('text', { x: (X0 + X1) / 2, y: Y0 + 32, 'text-anchor': 'middle' }, '채굴 하한 품위'));
+      let pT = '', pG = '';
+      for (let i = 1; i <= 120; i++) {
+        const c = (i / 120) * XM, r = above(c);
+        pT += `${i === 1 ? 'M' : 'L'}${sx(c).toFixed(1)},${syT(r.t).toFixed(1)}`;
+        pG += `${i === 1 ? 'M' : 'L'}${sx(c).toFixed(1)},${syG(Math.min(r.g, 2)).toFixed(1)}`;
+      }
+      dr.appendChild(el('path', { d: pT, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.5 }));
+      dr.appendChild(el('path', { d: pG, fill: 'none', stroke: 'var(--qday)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }));
+      dr.appendChild(el('text', { x: sx(0.05), y: syT(above(0.05).t) - 8, fill: 'var(--accent)', style: 'font-weight:700' }, '광석량(왼쪽)'));
+      dr.appendChild(el('text', { x: sx(0.95), y: syG(Math.min(above(0.95).g, 2)) - 8, 'text-anchor': 'end', style: 'font-weight:700;fill:var(--qday)' }, '평균 품위(오른쪽)'));
+      if (cut <= XM) {
+        const x = sx(cut);
+        dr.appendChild(el('line', { x1: x, x2: x, y1: Y0, y2: Y1, stroke: 'var(--ink)', 'stroke-width': 1.5 }));
+        dr.appendChild(el('circle', { cx: x, cy: syT(a.t), r: 4.5, fill: 'var(--accent)' }));
+        dr.appendChild(el('circle', { cx: x, cy: syG(Math.min(a.g, 2)), r: 4.5, fill: 'var(--qday)' }));
+        dr.appendChild(el('text', { x: x + 6, y: Y1 + 10, style: 'font-weight:700' }, `하한 ${cut.toFixed(2)}%`));
+      }
+    }
+    [pE, cE, rE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>

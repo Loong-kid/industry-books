@@ -1,0 +1,97 @@
+---
+// 광산 책 17장: 공급 시차가 만드는 가격 사이클. 가격이 유인 가격보다 높으면 새 광산을 결정하고,
+// 그 광산은 리드타임 뒤에야 생산에 들어온다. 수요가 갑자기 빨리 늘면(슈퍼사이클) 가격이 치솟고, 늦게 들어온 공급이 다음 침체를 만든다.
+---
+<div class="sim" id="spc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>공급이 늦게 오면 가격은 출렁인다</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>새 광산이 결정에서 생산까지 걸리는 해<output id="spc-l-out"></output>
+        <input id="spc-l" type="range" min="1" max="15" step="1" value="8" />
+      </label>
+      <label>평소 수요 증가율(1년)<output id="spc-g-out"></output>
+        <input id="spc-g" type="range" min="0" max="5" step="0.5" value="2.5" />
+      </label>
+      <label>5~12년째 추가 수요 증가(중국 같은 급성장)<output id="spc-s-out"></output>
+        <input id="spc-s" type="range" min="0" max="8" step="1" value="5" />
+      </label>
+    </div>
+    <svg class="spc-svg" viewBox="0 0 620 250" role="img" aria-label="40년 동안의 가격과 공급 · 수요">
+      <g id="spc-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>40년 중 가장 높은 가격(유인 가격 = 100)</span><strong id="spc-max"></strong></div>
+      <div><span>가장 낮은 가격</span><strong id="spc-min"></strong></div>
+      <div><span>가격이 100을 넘은 해</span><strong id="spc-yrs"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>리드타임을 8년으로 두고 급성장을 5%로 두자. 수요가 갑자기 빨라지면 몇 년 동안 공급이 못 따라가 가격이 치솟고, 그동안 결정한 광산들이 한꺼번에 들어오면 가격이 유인 가격 아래로 떨어진다. 2000년대 슈퍼사이클과 2010년대 중반 침체의 모양이다.</li>
+      <li>리드타임을 2년으로 줄여 보자(돼지 사이클이나 셰일 오일에 가까운 속도). 같은 수요 충격에도 가격 정점이 훨씬 낮고 빨리 가라앉는다.</li>
+      <li>리드타임을 15년으로 늘려 보자. 가격이 오래 높게 머물다 길게 처진다. 광산 리드타임이 18년인 지금의 구리는 이 쪽에 가깝다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모델: 가격 = 100 × (수요 ÷ 공급)의 세제곱(공급이 1% 모자라면 가격이 약 3% 오른다고 가정), 수요 파괴를 생각해 300에서 멈춘다. 평소 수요 증가분은 미리 계획된 공급이 채운다고 보고, 가격이 100을 넘은 해에는 넘은 1%마다 생산 능력의 0.1%만큼 새 광산을 결정해 리드타임 뒤 더한다. 가격이 100 밑이면 보충 투자가 줄고, 85 밑이면 비싼 광산이 해마다 최대 6%까지 문을 닫는다. 재고 · 재활용 · 수요의 가격 반응은 뺐다.</p>
+</div>
+<style is:global>
+  #spc-sim .spc-svg { width: 100%; height: auto; }
+  #spc-sim .spc-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('spc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const lE = $('spc-l') as HTMLInputElement, gE = $('spc-g') as HTMLInputElement, sE = $('spc-s') as HTMLInputElement;
+    const N = 40;
+    function run(L: number, g: number, s: number) {
+      const D: number[] = [], S: number[] = [], P: number[] = [];
+      const pipe = new Array(N + L + 2).fill(0);
+      let d = 100, cap = 100;
+      for (let t = 0; t < N; t++) {
+        const gr = g / 100 + (t >= 5 && t <= 12 ? s / 100 : 0);
+        if (t > 0) {
+          d *= 1 + gr;
+          const pl = P[t - 1];
+          const f = pl >= 100 ? 1 : Math.max(0, 1 - (100 - pl) / 25); // 값이 낮으면 보충 투자가 줄고
+          const close = pl >= 85 ? 0 : Math.min(0.06, ((85 - pl) / 85) * 0.15); // 아주 낮으면 비싼 광산이 문을 닫는다
+          cap = cap * (1 + (g / 100) * f - close) + pipe[t];
+        }
+        const p = Math.min(300, 100 * Math.pow(d / cap, 3));
+        D.push(d); S.push(cap); P.push(p);
+        if (p > 100) pipe[t + L] += cap * 0.001 * (p - 100);
+      }
+      return { D, S, P };
+    }
+    function upd() {
+      const L = +lE.value, g = +gE.value, s = +sE.value;
+      $('spc-l-out').textContent = `${L}년`;
+      $('spc-g-out').textContent = `${g}%`;
+      $('spc-s-out').textContent = `+${s}%포인트`;
+      const { D, S, P } = run(L, g, s);
+      $('spc-max').textContent = `${Math.round(Math.max(...P))}`;
+      $('spc-min').textContent = `${Math.round(Math.min(...P))}`;
+      $('spc-yrs').textContent = `${P.filter((p) => p > 100.5).length}년`;
+      const dr = $('spc-draw'); dr.innerHTML = '';
+      const X0 = 45, X1 = 600, Y0 = 215, Y1 = 15, PM = 300;
+      const sx = (t: number) => X0 + (t / (N - 1)) * (X1 - X0);
+      const sy = (p: number) => Y0 - (Math.min(p, PM) / PM) * (Y0 - Y1);
+      [0, 100, 200, 300].forEach((v) => { dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'var(--line)', 'stroke-dasharray': v === 100 ? '' : '2 3', 'stroke-width': v === 100 ? 1.5 : 1 })); dr.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, `${v}`)); });
+      [0, 10, 20, 30, 39].forEach((t) => dr.appendChild(el('text', { x: sx(t), y: Y0 + 14, 'text-anchor': 'middle' }, `${t}년`)));
+      dr.appendChild(el('rect', { x: sx(5), y: Y1, width: sx(12) - sx(5), height: Y0 - Y1, fill: 'var(--accent-soft)', opacity: s ? 0.6 : 0 }));
+      if (s) dr.appendChild(el('text', { x: (sx(5) + sx(12)) / 2, y: Y1 + 12, 'text-anchor': 'middle' }, '수요 급성장'));
+      let path = '';
+      P.forEach((p, t) => { path += `${t ? 'L' : 'M'}${sx(t).toFixed(1)},${sy(p).toFixed(1)}`; });
+      dr.appendChild(el('path', { d: path, fill: 'none', stroke: 'var(--qday)', 'stroke-width': 2.5 }));
+      // 공급 부족률 막대(수요/공급 - 1)
+      D.forEach((d, t) => { const gap = (d / S[t] - 1) * 100; const h = Math.max(-40, Math.min(40, gap * 4)); dr.appendChild(el('rect', { x: sx(t) - 3, y: h > 0 ? Y0 - h : Y0, width: 6, height: Math.abs(h), fill: h > 0 ? 'var(--qday)' : 'var(--accent)', opacity: 0.25 })); });
+      dr.appendChild(el('text', { x: X1, y: sy(Math.min(P[P.length - 1], PM)) - 8, 'text-anchor': 'end', style: 'font-weight:700;fill:var(--qday)' }, '가격'));
+      dr.appendChild(el('text', { x: X0 + 4, y: sy(100) - 6 }, '유인 가격 100'));
+    }
+    [lE, gE, sE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
