@@ -6,8 +6,56 @@ label: "B"
 question: "화합물 반도체는 어떤 순서로 여기까지 왔나?"
 goals:
   - "주요 사건을 시간 순으로 본다"
-status: outline
+status: draft
 updated: 2026-12-08
+asOf: 2026-12-08
 ---
 
-(집필 예정)
+본문에 나온 사건을 시간 순으로 모았다. 괄호는 다룬 장이다.
+
+<Timeline items={[
+  { when: '1916', what: '초크랄스키법', detail: '녹인 원료에서 단결정을 끌어올리는 법(4장).' },
+  { when: '1926', what: 'GaAs 첫 합성', detail: '골트슈미트(노트, 4장).' },
+  { when: '1952', what: '3-5족 반도체의 발견', detail: '벨커가 GaAs · InP 등의 반도체 성질을 제시(노트, 3장).' },
+  { when: '1962', what: '첫 반도체 레이저 · 가시광 LED', detail: '홀(GaAs 레이저, 77K 펄스), 홀로니악(적색 GaAsP), TI 적외선 LED(5 · 6 · 8장).' },
+  { when: '1963', what: '건 효과 · 이중 이종 접합 제안', detail: 'GaAs 마이크로파 발진(노트), 크뢰머 · 알표로프(5장).' },
+  { when: '1965', what: 'LEC로 GaAs 결정 성장 · 존슨 지수', detail: '멀린 등(4장), RCA 존슨(3장).' },
+  { when: '1970', what: '상온 연속 반도체 레이저', detail: '이종 접합 덕분(5 · 8장).' },
+  { when: '1972', what: '마루스카의 GaN 보라색 LED', detail: 'RCA(6장).' },
+  { when: '1977', what: 'VCSEL 제안', detail: '이가 겐이치(8장).' },
+  { when: '1978', what: 'SiC 승화 성장(PVT)', detail: '타이로프 · 츠베트코프(4장).' },
+  { when: '1980', what: 'HEMT', detail: '후지쓰 미무라 다카시(5 · 11장).' },
+  { when: '1982', what: '발리가 지수', detail: '전력 소자 재료의 성능 지수(3장).' },
+  { when: '1986', what: 'AlN 버퍼층', detail: '아카사키 · 아마노, 사파이어 위 GaN(6장).' },
+  { when: '1987', what: '크리 설립', detail: 'SiC 결정 성장 회사(16장).' },
+  { when: '1989', what: '전자선으로 p형 GaN', detail: '아카사키 · 아마노(6장).' },
+  { when: '1991', what: '투플로 MOCVD', detail: '나카무라의 노즐(5 · 6장).' },
+  { when: '1992', what: '열처리 p형 GaN', detail: '수소 패시베이션의 해명(6장).' },
+  { when: '1993-11', what: '밝은 청색 LED', detail: '니치아, 450nm · 약 1.5mW(6장).' },
+  { when: '1996', what: '백색 LED · 청보라 레이저', detail: '니치아(6장).' },
+  { when: '2000', what: '알표로프 · 크뢰머 노벨상', detail: '이종 접합(5장).' },
+  { when: '2001', what: '첫 상용 SiC 쇼트키 다이오드', detail: '인피니언(14장).' },
+  { when: '2010년 전후', what: 'SOI가 휴대폰 스위치를 가져감 · 중국 LED 증설', detail: '(6 · 12장).' },
+  { when: '2014', what: '청색 LED 노벨상', detail: '아카사키 · 아마노 · 나카무라(6장).' },
+  { when: '2017', what: '테슬라 모델 3 SiC 인버터 · 페이스 ID VCSEL', detail: '(8 · 15장).' },
+  { when: '2018', what: '첫 GaN 노트북 충전기', detail: '앤커 · 나비타스(17장).' },
+  { when: '2019-09', what: 'SK실트론, 듀폰 SiC 웨이퍼 사업 인수 발표', detail: '(16장).' },
+  { when: '2021', what: '크리 → 울프스피드', detail: 'LED 매각, SiC 집중(16장).' },
+  { when: '2022', what: '첫 200mm SiC 팹 · 구글 레시움 · 스냅 컴파운드 포토닉스 인수', detail: '(7 · 16장).' },
+  { when: '2023-08', what: '중국 갈륨 · 게르마늄 수출 허가제', detail: '(19장).' },
+  { when: '2023-12', what: '울프스피드 RF 사업 MACOM에 매각', detail: '(13장).' },
+  { when: '2024-12', what: '중국 대미 갈륨 수출 금지', detail: '(19장).' },
+  { when: '2025-02', what: '중국 인듐 수출 통제', detail: '(9 · 19장).' },
+  { when: '2025-05', what: '엔비디아 800V 직류 구조 발표', detail: '(17장).' },
+  { when: '2025-06-30', what: '울프스피드 챕터 11 신청', detail: '9월 29일 졸업(16장).' },
+  { when: '2025-07', what: 'TSMC GaN 파운드리 철수 발표', detail: '2027년 7월 종료(17장).' },
+  { when: '2025-08', what: 'KF-21 AESA 레이더 양산 1호기', detail: '한화시스템(13장).' },
+  { when: '2025-09', what: '메타 레이밴 디스플레이', detail: 'LCoS + 반사형 도파관(7장).' },
+  { when: '2025-10-27', what: '스카이웍스 · 코보 합병 합의', detail: '(12장).' },
+  { when: '2025-12', what: '마벨, 셀레스티얼 AI 인수 발표', detail: '(10장).' },
+  { when: '2026-03-02', what: '엔비디아, 루멘텀 · 코히런트에 각 20억 달러', detail: 'InP 레이저 생산 능력 확보(9장).' },
+  { when: '2026', what: 'InP 레이저 품귀 · CPO 스위치 출하', detail: '(9 · 10장).' },
+  { when: '2026-07', what: '두산, SK실트론 인수 합의 · SiC 미국 법인 청산', detail: '(16 · 21장).' },
+  { when: '2026-10-05', what: '스카이웍스 · 코보 합병 완료', detail: '(12장).' },
+  { when: '2026-11-24', what: '중국 대미 갈륨 금수 유예 연장', detail: '2027-01-27까지(19장).' },
+]} />
