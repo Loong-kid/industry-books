@@ -1,0 +1,80 @@
+---
+// 화합물 반도체 14장(15장 재사용): 3상 인버터 스위치 손실. 실리콘 IGBT 대 SiC MOSFET.
+// 도통 손실 + 스위칭 손실(E_sw × f), 출력 ≈ 0.86 × V_dc × I_rms
+---
+<div class="sim" id="swl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>인버터 스위치는 어디서 열을 내나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="swl-presets" id="swl-presets"></div>
+    <div class="swl-bars" id="swl-bars"></div>
+    <div class="swl-legend"><span><i style="background:var(--money)"></i>도통 손실(켜져 있는 동안)</span><span><i style="background:var(--qday)"></i>스위칭 손실(켜고 끄는 순간)</span></div>
+    <div class="sim-controls">
+      <label>배터리(직류) 전압<output id="swl-v-out"></output>
+        <input id="swl-v" type="range" min="300" max="900" step="10" value="800" />
+      </label>
+      <label>모터 전류(상 실효값)<output id="swl-i-out"></output>
+        <input id="swl-i" type="range" min="10" max="400" step="5" value="200" />
+      </label>
+      <label>스위칭 주파수<output id="swl-f-out"></output>
+        <input id="swl-f" type="range" min="2" max="60" step="1" value="10" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>인버터 출력</span><strong id="swl-p"></strong></div>
+      <div><span>효율(실리콘 IGBT → SiC)</span><strong id="swl-eff"></strong></div>
+      <div><span>손실이 줄어든 비율</span><strong id="swl-cut"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"고속도로 최대 출력"(800V, 200A)에서 IGBT 인버터는 약 2.4kW, SiC는 약 0.9kW를 열로 버린다. 효율로는 98.2%와 99.3%, 겨우 1%p 차이처럼 보이지만 열은 약 60% 준다.</li>
+      <li>"시내 주행(가벼운 부하)"(30A)로 바꿔 보라. 차는 대부분의 시간을 이렇게 달린다. IGBT는 켜져 있을 때 전류와 상관없이 약 0.9V의 문턱 전압을 먹어, 가벼운 부하에서 상대적으로 손해가 크다. SiC MOSFET은 저항처럼 동작해 전류가 작으면 손실도 아주 작다. 주행 거리 이득이 이 구간에서 나온다(15장).</li>
+      <li>스위칭 주파수를 10kHz에서 40kHz로 올려 보라. IGBT의 주황 막대(스위칭 손실)가 크게 자란다. 주파수를 올리면 코일 · 콘덴서를 작게 만들 수 있지만, 실리콘 IGBT는 그 대가를 못 치른다. SiC · GaN이 "더 빠르게 켜고 끄는" 재료라는 말의 뜻이다.</li>
+      <li>전압을 400V로 낮춰 보라. 같은 출력을 내려면 전류가 두 배 필요하고 도통 손실이 커진다. 800볼트 전기차가 SiC와 짝을 이루는 이유다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 3상 인버터 스위치 6개. 출력 ≈ 0.86 × 직류 전압 × 상 전류(변조 지수 0.9 · 역률 0.9). 스위치 하나의 도통 손실: IGBT = 0.9V × 0.45I + 3mΩ × 0.5I², SiC MOSFET = 5mΩ(고온) × 0.5I². 스위칭 손실 = E_sw × (I ÷ 200A) × (V ÷ 600V) × f, 기준 E_sw는 IGBT 20mJ · SiC 4mJ(200A · 600V). 다이오드 손실과 역회복, 온도 의존, 게이트 구동 손실은 넣지 않았다. 값은 1,200V · 수백 A급 모듈의 대략적 범위로, 특정 제품의 값이 아니다.</p>
+</div>
+<style is:global>
+  #swl-sim .swl-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #swl-sim .swl-presets button { font: inherit; font-size: .8rem; padding: .25rem .7rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #swl-sim .swl-bars { display: grid; grid-template-columns: 8.5em 1fr; gap: 6px 10px; align-items: center; font-size: .84rem; }
+  #swl-sim .swl-bars .t { display: flex; height: 22px; border-radius: 5px; overflow: hidden; border: 1px solid var(--line); background: var(--bg); }
+  #swl-sim .swl-bars .t span { display: block; height: 100%; color: #fff; font-size: .74rem; line-height: 22px; padding-left: 5px; white-space: nowrap; overflow: hidden; }
+  #swl-sim .swl-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .8rem; color: var(--ink-2); }
+  #swl-sim .swl-legend i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
+</style>
+<script>
+  const root = document.getElementById('swl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const vE = $('swl-v') as HTMLInputElement, iE = $('swl-i') as HTMLInputElement, fE = $('swl-f') as HTMLInputElement;
+    const PRE: [string, number, number, number][] = [['고속도로 최대 출력', 800, 200, 10], ['시내 주행(가벼운 부하)', 800, 30, 10], ['400V 차 같은 출력', 400, 400, 10], ['고주파(40kHz)', 800, 200, 40]];
+    PRE.forEach(([n, v, i, f]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { vE.value = String(v); iE.value = String(i); fE.value = String(f); upd(); }); $('swl-presets').appendChild(b); });
+    const kw = (w: number) => w >= 1000 ? `${(w / 1000).toFixed(w >= 1e4 ? 0 : 2)}kW` : `${Math.round(w)}W`;
+    function upd() {
+      const v = +vE.value, i = +iE.value, f = +fE.value * 1000;
+      $('swl-v-out').textContent = `${v}V`; $('swl-i-out').textContent = `${i}A`; $('swl-f-out').textContent = `${f / 1000}kHz`;
+      const sc = (i / 200) * (v / 600) * f;
+      const igC = 6 * (0.9 * 0.45 * i + 0.003 * 0.5 * i * i), igS = 6 * 0.020 * sc;
+      const scC = 6 * (0.005 * 0.5 * i * i), scS = 6 * 0.004 * sc;
+      const P = 0.86 * v * i;
+      const box = $('swl-bars'); box.innerHTML = '';
+      const MAX = Math.max(igC + igS, scC + scS);
+      ([['실리콘 IGBT', igC, igS], ['SiC MOSFET', scC, scS]] as [string, number, number][]).forEach(([n, c, s]) => {
+        const lab = document.createElement('span'); lab.textContent = `${n} ${kw(c + s)}`;
+        const t = document.createElement('div'); t.className = 't'; t.style.width = `${((c + s) / MAX) * 100}%`;
+        const a = document.createElement('span'); a.style.width = `${(c / (c + s)) * 100}%`; a.style.background = 'var(--money)'; a.textContent = kw(c);
+        const b = document.createElement('span'); b.style.width = `${(s / (c + s)) * 100}%`; b.style.background = 'var(--qday)'; b.textContent = kw(s);
+        t.append(a, b); box.append(lab, t);
+      });
+      const e1 = P / (P + igC + igS), e2 = P / (P + scC + scS);
+      $('swl-p').textContent = kw(P);
+      $('swl-eff').textContent = `${(e1 * 100).toFixed(1)}% → ${(e2 * 100).toFixed(1)}%`;
+      $('swl-cut').textContent = `${Math.round((1 - (scC + scS) / (igC + igS)) * 100)}%`;
+    }
+    [vE, iE, fE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>

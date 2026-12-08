@@ -1,0 +1,80 @@
+---
+// 화합물 반도체 15장: SiC 인버터의 웃돈 대 이득. 같은 주행 거리를 더 작은 배터리로 → 배터리 값 절약.
+// 절약 kWh = B × g / (1 + g)
+---
+<div class="sim" id="sev-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>SiC 인버터는 차 한 대에 남는 장사인가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sev-presets" id="sev-presets"></div>
+    <div class="sev-bars" id="sev-bars"></div>
+    <div class="sim-controls">
+      <label>배터리 용량<output id="sev-b-out"></output>
+        <input id="sev-b" type="range" min="40" max="120" step="1" value="75" />
+      </label>
+      <label>배터리 팩 값<output id="sev-c-out"></output>
+        <input id="sev-c" type="range" min="50" max="250" step="1" value="139" />
+      </label>
+      <label>SiC로 늘어나는 주행 효율(주행 주기 평균)<output id="sev-g-out"></output>
+        <input id="sev-g" type="range" min="1" max="10" step="0.5" value="6" />
+      </label>
+      <label>SiC 인버터의 웃돈(IGBT 대비, 차 한 대)<output id="sev-p-out"></output>
+        <input id="sev-p" type="range" min="0" max="800" step="10" value="300" />
+      </label>
+      <label>그 밖의 이득(냉각 · 부피 · 무게, 차 한 대)<output id="sev-o-out"></output>
+        <input id="sev-o" type="range" min="0" max="300" step="10" value="0" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>같은 주행 거리에 줄일 수 있는 배터리</span><strong id="sev-kwh"></strong></div>
+      <div><span>차 한 대의 순이득</span><strong id="sev-net"></strong></div>
+      <div><span>본전이 되는 웃돈</span><strong id="sev-be"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"2018 모델 3 시절"(배터리 75kWh · 팩 180달러)이면 효율 6%로 배터리를 약 4.2kWh 줄일 수 있고, 그 값이 약 760달러다. 웃돈 500달러를 내도 남는다. 테슬라가 2017년 SiC를 먼저 넣은 계산이다.</li>
+      <li>"2026 중국 LFP"를 눌러 보라. 배터리가 kWh당 81달러로 싸지자, 같은 효율로 아끼는 배터리 값이 약 270달러로 줄었다. 배터리가 싸질수록 SiC의 이득도 작아진다. 대신 중국산 기판 덕분에 웃돈도 120달러 안팎으로 내려와 여전히 남는다.</li>
+      <li>"본전이 되는 웃돈"을 보라. 이것이 자동차 회사가 SiC 칩 회사에 낼 수 있는 값의 상한이다. 배터리 값이 내려가면 이 상한이 내려가고, SiC 칩 값도 따라 내려가야 한다. 16장의 SiC 가격 하락은 이 압력의 결과이기도 하다.</li>
+      <li>효율 이득을 3%로 낮춰 보라(고속도로 위주 · 큰 모터). 판정이 아슬아슬해진다. 그래서 SiC는 소형차보다 800볼트 고급 · 고성능 차에서 먼저 퍼졌다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 효율이 g만큼 좋아지면 같은 거리를 배터리 B ÷ (1 + g)로 갈 수 있다고 보고, 줄어든 배터리 × 팩 값을 이득으로 셌다. 배터리 팩 값은 블룸버그NEF 조사(2018년 약 180, 2023년 139, 2025년 평균 108 · LFP 81 · 중국 84달러/kWh). 효율 이득(3~8%)과 SiC 웃돈은 업계 보도와 연구의 대략적 범위를 따른 저자의 가정이다. 충전 속도(800V), 감가상각, 보증 비용은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #sev-sim .sev-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #sev-sim .sev-presets button { font: inherit; font-size: .8rem; padding: .25rem .7rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #sev-sim .sev-bars { display: grid; grid-template-columns: 7em 1fr; gap: 6px 10px; align-items: center; font-size: .84rem; }
+  #sev-sim .sev-bars .t { height: 22px; border-radius: 5px; border: 1px solid var(--line); background: var(--bg); overflow: hidden; }
+  #sev-sim .sev-bars .t i { display: block; height: 100%; }
+</style>
+<script>
+  const root = document.getElementById('sev-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const bE = $('sev-b') as HTMLInputElement, cE = $('sev-c') as HTMLInputElement, gE = $('sev-g') as HTMLInputElement, pE = $('sev-p') as HTMLInputElement, oE = $('sev-o') as HTMLInputElement;
+    const PRE: [string, number, number, number, number, number][] = [
+      ['2018 모델 3 시절', 75, 180, 6, 500, 0], ['2023', 75, 139, 6, 300, 0], ['2026 중국 LFP', 60, 81, 6, 120, 0], ['2026 미국 · 유럽', 80, 130, 6, 200, 50],
+    ];
+    PRE.forEach(([n, b, c, g, p, o]) => { const el = document.createElement('button'); el.type = 'button'; el.textContent = n; el.addEventListener('click', () => { bE.value = String(b); cE.value = String(c); gE.value = String(g); pE.value = String(p); oE.value = String(o); upd(); }); $('sev-presets').appendChild(el); });
+    function upd() {
+      const b = +bE.value, c = +cE.value, g = +gE.value / 100, p = +pE.value, o = +oE.value;
+      $('sev-b-out').textContent = `${b}kWh`; $('sev-c-out').textContent = `$${c}/kWh`; $('sev-g-out').textContent = `${(g * 100).toFixed(1)}%`;
+      $('sev-p-out').textContent = `$${p}`; $('sev-o-out').textContent = `$${o}`;
+      const kwh = b * g / (1 + g), save = kwh * c + o, net = save - p;
+      $('sev-kwh').textContent = `${kwh.toFixed(1)}kWh ($${Math.round(kwh * c)})`;
+      $('sev-net').textContent = `${net >= 0 ? '+' : '−'}$${Math.abs(Math.round(net))}`;
+      $('sev-net').style.color = net >= 0 ? 'var(--money)' : 'var(--qday)';
+      $('sev-be').textContent = `$${Math.round(save)}`;
+      const box = $('sev-bars'); box.innerHTML = '';
+      const MAX = Math.max(save, p, 1);
+      ([['이득', save, 'var(--money)'], ['웃돈', p, 'var(--qday)']] as [string, number, string][]).forEach(([n, v, col]) => {
+        const l = document.createElement('span'); l.textContent = `${n} $${Math.round(v)}`;
+        const t = document.createElement('div'); t.className = 't'; const i = document.createElement('i'); i.style.width = `${(v / MAX) * 100}%`; i.style.background = col; t.appendChild(i);
+        box.append(l, t);
+      });
+    }
+    [bE, cE, gE, pE, oE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
