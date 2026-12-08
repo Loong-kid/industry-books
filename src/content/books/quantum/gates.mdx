@@ -49,6 +49,75 @@ $$
 
 </Box>
 
+<Box kind="note" title="참조: 게이트 행렬 계산 한눈에">
+
+이 장과 뒤의 장에서 쓰는 행렬 계산은 아래 다섯 가지가 전부다. 막히면 여기로 돌아오면 된다.
+
+**1. 상태는 세로 벡터다.** 위 칸이 $|0\rangle$의 진폭, 아래 칸이 $|1\rangle$의 진폭이다.
+
+$$
+|0\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \quad
+|1\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix}, \quad
+\alpha|0\rangle + \beta|1\rangle = \begin{pmatrix} \alpha \\ \beta \end{pmatrix}
+$$
+
+**2. 게이트를 건다 = 행렬 × 벡터.** 결과의 각 칸은 "행렬의 그 행"과 "벡터"를 칸끼리 곱해 더한 값이다.
+
+$$
+\begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} \alpha \\ \beta \end{pmatrix}
+= \begin{pmatrix} a\alpha + b\beta \\ c\alpha + d\beta \end{pmatrix}
+$$
+
+예를 들어 H를 $|0\rangle$에 걸면 첫 열이 그대로 나온다.
+
+$$
+H|0\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} 1 \\ 0 \end{pmatrix}
+= \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix} = |+\rangle
+$$
+
+요령: 행렬에 $|0\rangle$을 곱하면 **첫째 열**, $|1\rangle$을 곱하면 **둘째 열**이 나온다. 그래서 게이트 행렬의 열을 보면 "$|0\rangle$과 $|1\rangle$이 각각 어디로 가는지"를 바로 읽을 수 있다.
+
+**3. 게이트 두 개를 잇달아 건다 = 행렬 곱. 순서는 오른쪽부터.** 회로에서 A를 먼저, B를 나중에 걸면 행렬로는 $BA$다. 곱은 "왼쪽 행렬의 행 × 오른쪽 행렬의 열"을 칸마다 계산한다.
+
+$$
+\begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} e & f \\ g & h \end{pmatrix}
+= \begin{pmatrix} ae + bg & af + bh \\ ce + dg & cf + dh \end{pmatrix}
+$$
+
+예: H를 두 번 걸면 원래대로 돌아온다($I$는 아무것도 안 하는 항등 행렬).
+
+$$
+HH = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
+= \frac{1}{2}\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}
+= \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I
+$$
+
+행렬 곱은 순서를 바꾸면 결과가 달라질 수 있다. 예를 들어 $XZ = -ZX$다. 회로의 순서가 중요한 이유다.
+
+**4. 되돌리기 = 켤레 전치.** 행렬을 대각선 기준으로 뒤집고(전치), 복소수 칸은 $i$의 부호를 바꾼(켤레) 것을 $U^\dagger$라 쓴다. 유니터리 게이트는 $U^\dagger U = I$를 만족하므로, $U^\dagger$를 걸면 $U$를 건 것이 취소된다. X · Z · H는 실수이면서 대칭이라 $U^\dagger = U$, 곧 자기 자신이 역게이트다. T 게이트는 다르다.
+
+$$
+T = \begin{pmatrix} 1 & 0 \\ 0 & e^{i\pi/4} \end{pmatrix}, \quad
+T^\dagger = \begin{pmatrix} 1 & 0 \\ 0 & e^{-i\pi/4} \end{pmatrix}
+$$
+
+**5. 큐비트 두 개 = 칸 네 개.** 두 큐비트 상태는 $|00\rangle, |01\rangle, |10\rangle, |11\rangle$ 순서의 네 칸 벡터다. 각자 독립인 두 상태를 합칠 때는 앞 벡터의 각 칸에 뒤 벡터 전체를 곱해 늘어놓는다(텐서곱 $\otimes$).
+
+$$
+\begin{pmatrix} a \\ b \end{pmatrix} \otimes \begin{pmatrix} c \\ d \end{pmatrix}
+= \begin{pmatrix} ac \\ ad \\ bc \\ bd \end{pmatrix}
+$$
+
+2큐비트 게이트는 4×4 행렬이다. 아래 CNOT 절의 진리표를 행렬로 쓰면 이렇다(첫째 큐비트가 제어). 열을 읽으면 $|10\rangle \to |11\rangle$, $|11\rangle \to |10\rangle$이 보인다.
+
+$$
+\mathrm{CNOT} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}
+$$
+
+한 큐비트에만 게이트를 걸 때는 다른 큐비트에 $I$를 붙여 4×4로 만든다. 예를 들어 첫째 큐비트에만 H를 거는 것은 $H \otimes I$다.
+
+</Box>
+
 ## 가역성: 왜 되돌릴 수 있나
 
 이 절은 세 단계로 간다. 고전 게이트는 정보를 버린다 → 양자 게이트는 정보를 버리면 안 된다 → 그래서 고전 계산을 "버리지 않는" 방식으로 다시 짠다.
