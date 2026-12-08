@@ -1,0 +1,29 @@
+# 리서치 서가
+
+산업을 한 권씩 책으로 정리하는 사이트. 원리에서 출발해 산업 · 정책 · 돈까지, 장마다 계산기와 출처를 붙였다.
+
+**사이트: https://loong-kid.github.io/industry-books/**
+
+## 서가
+
+| 칸 | 책 | 부제 |
+|---|---|---|
+| 양자와 암호 | [양자컴퓨터](https://loong-kid.github.io/industry-books/quantum/) | 큐비트 하나에서 Q-Day 계산서까지 |
+| 양자와 암호 | [암호](https://loong-kid.github.io/industry-books/crypto/) | 카이사르의 치환표에서 양자 키 분배까지 |
+| 핵공학 | [원자력](https://loong-kid.github.io/industry-books/nuclear/) | 원자핵 하나에서 원전 한 기 계산서까지 |
+| 핵공학 | [핵융합](https://loong-kid.github.io/industry-books/fusion/) | 쿨롱 장벽에서 핵융합 발전소 계산서까지 |
+| 전력 | [전력망](https://loong-kid.github.io/industry-books/grid/) | 220볼트 콘센트에서 AI 데이터센터 접속 계산서까지 |
+| 전력 | [ESS](https://loong-kid.github.io/industry-books/ess/) | 배터리 셀 하나에서 1GWh 저장소 계산서까지 |
+| 전력 | [태양광](https://loong-kid.github.io/industry-books/solar/) | 빛이 전기가 되는 원리에서 페로브스카이트 탠덤까지 |
+
+## 만들기
+
+Astro 5 + MDX 정적 사이트. `main`에 push하면 GitHub Actions가 Pages로 배포한다.
+
+```
+npm install
+npm run dev      # 로컬 미리보기
+npm run build    # 배포 전 빌드 확인
+```
+
+집필 규칙은 [WRITING.md](WRITING.md)에 있다.
