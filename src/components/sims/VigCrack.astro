@@ -1,0 +1,177 @@
+---
+// 암호학 2장: 비즈네르 암호 체험. ① 키워드로 직접 암호화(빈도가 평평해지는 것 보기) ② 카시스키 · 일치 지수로 키 길이 찾고, 줄마다 빈도 분석으로 키워드 복원.
+// ②의 평문은 이 책이 쓴 영어 문단(492글자), 키워드는 BELLASO(벨라소, 이 방식을 처음 낸 사람).
+---
+<div class="sim" id="vig-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>비즈네르 암호: 걸고, 풀어 보기</h4>
+  </div>
+  <div class="sim-body">
+    <p class="vig-h">① 키워드로 암호화하기</p>
+    <div class="vig-inputs">
+      <label>평문(영어)<input id="vig-p" type="text" value="ATTACK SOON, ATTACK AT DAWN" maxlength="80" /></label>
+      <label>키워드<input id="vig-k" type="text" value="LEMON" maxlength="12" /></label>
+    </div>
+    <div class="vig-grid" id="vig-grid"></div>
+    <div class="vig-two">
+      <div><span class="vig-cap">평문의 글자 빈도</span><div class="vig-bars" id="vig-fp"></div></div>
+      <div><span class="vig-cap">암호문의 글자 빈도</span><div class="vig-bars" id="vig-fc"></div></div>
+    </div>
+    <p class="vig-note" id="vig-note"></p>
+
+    <p class="vig-h">② 키를 모르고 풀기</p>
+    <p class="vig-text" id="vig-c"></p>
+    <div class="vig-two">
+      <div>
+        <span class="vig-cap">1단계 · 되풀이되는 조각과 그 거리(카시스키)</span>
+        <div class="vig-rep" id="vig-rep"></div>
+      </div>
+      <div>
+        <span class="vig-cap">2단계 · 키 길이별 일치 지수(프리드먼). 영어면 약 0.066, 무작위면 0.038</span>
+        <div class="vig-ic" id="vig-ic"></div>
+      </div>
+    </div>
+    <div class="sim-controls">
+      <label>내가 고른 키 길이<output id="vig-l-out"></output>
+        <input id="vig-l" type="range" min="1" max="12" step="1" value="1" />
+      </label>
+    </div>
+    <span class="vig-cap">3단계 · 줄마다 카이사르 암호로 보고 빈도 분석. 글자 위아래 화살표로 직접 고쳐도 된다</span>
+    <div class="vig-key" id="vig-key"></div>
+    <div class="vig-btns">
+      <button type="button" id="vig-auto">줄마다 빈도 분석 자동</button>
+      <button type="button" id="vig-reset">키를 A로 되돌리기</button>
+    </div>
+    <p class="vig-text vig-plain" id="vig-out"></p>
+    <div class="sim-out">
+      <div><span>지금 키워드</span><strong id="vig-kw"></strong></div>
+      <div><span>제대로 풀린 글자</span><strong id="vig-ok"></strong></div>
+      <div><span>판정</span><strong id="vig-v"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>①에서 평문의 A 여러 개가 암호문에서는 제각각 다른 글자가 된다. 오른쪽 빈도 막대가 왼쪽보다 평평하다. 알킨디의 빈도 분석이 바로 먹히지 않는 이유다. 키워드를 길게 할수록 더 평평해진다.</li>
+      <li>그런데 ①의 평문에는 ATTACK이 두 번 나온다. 두 ATTACK의 거리는 10글자로 키워드 LEMON(5글자)의 배수라, 둘 다 키워드의 같은 자리에 걸려 암호문 조각도 똑같다(옅은 칸). 키워드를 LEMONS(6글자)로 바꿔 보자. 거리가 키 길이의 배수가 아니게 되어 같은 조각이 사라진다.</li>
+      <li>②에서 1단계 표의 거리들을 보자. 대부분 7의 배수다. 2단계 막대도 7에서 홀로 높다. 키 길이를 7로 맞추고 "줄마다 빈도 분석 자동"을 누르면 키워드와 평문이 한 번에 나온다.</li>
+      <li>키 길이를 6이나 8로 두고 자동을 눌러 보자. 줄마다 서로 다른 칸 수가 섞여 빈도 분석이 먹히지 않는다. 키 길이를 맞히는 것이 해독의 전부다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">영어 글자 빈도 기준값은 Lewand(2000)의 표. 일치 지수는 같은 줄에서 무작위로 두 글자를 뽑았을 때 같을 확률(키 길이로 나눈 줄들의 평균). 줄마다 칸 수는 되돌린 글자들의 영어 빈도 로그값 합이 가장 큰 것을 골랐다. ②의 평문은 이 책이 쓴 영어 문단(알파벳 492글자), 띄어쓰기와 문장부호를 지웠다. 되풀이 조각은 세 글자 이상, 거리가 짧은 순서로 일부만 보인다.</p>
+</div>
+<style is:global>
+  #vig-sim .vig-h { margin: .4rem 0 -.3rem; font-weight: 700; font-size: .95rem; }
+  #vig-sim .vig-inputs { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+  #vig-sim .vig-inputs label { display: grid; gap: 4px; font-size: .85rem; color: var(--ink-2); }
+  #vig-sim .vig-inputs input { font: inherit; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; text-transform: uppercase; padding: .35rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); min-width: 0; }
+  #vig-sim .vig-grid { overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .85rem; background: var(--bg); border-radius: 8px; padding: .5rem .6rem; }
+  #vig-sim .vig-grid table { border-collapse: collapse; margin: 0; }
+  #vig-sim .vig-grid th { font-family: var(--sans); font-weight: 400; color: var(--ink-3); font-size: .75rem; padding: 2px 8px 2px 0; text-align: left; white-space: nowrap; border: 0; background: none; }
+  #vig-sim .vig-grid td { padding: 2px 3px; text-align: center; border: 0; min-width: 1.1em; }
+  #vig-sim .vig-grid td.a { color: var(--accent); font-weight: 700; }
+  #vig-sim .vig-grid td.rep { background: var(--accent-soft); }
+  #vig-sim .vig-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { #vig-sim .vig-two, #vig-sim .vig-inputs { grid-template-columns: 1fr; } }
+  #vig-sim .vig-cap { display: block; font-size: .78rem; color: var(--ink-3); margin-bottom: 4px; }
+  #vig-sim .vig-bars { display: grid; grid-template-columns: repeat(26, 1fr); gap: 1px; align-items: end; height: 60px; }
+  #vig-sim .vig-bars span { display: block; background: var(--accent); opacity: .75; border-radius: 2px 2px 0 0; min-height: 1px; }
+  #vig-sim .vig-note { font-size: .85rem; color: var(--ink-2); margin: -.3rem 0 0; }
+  #vig-sim .vig-text { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .8rem; line-height: 1.6; background: var(--bg); border-radius: 8px; padding: .6rem .8rem; margin: 0; word-break: break-all; letter-spacing: .04em; max-height: 9.8em; overflow-y: auto; }
+  #vig-sim .vig-plain b { color: var(--accent); font-weight: 700; }
+  #vig-sim .vig-plain i { color: var(--ink-3); font-style: normal; opacity: .6; }
+  #vig-sim .vig-rep { font-family: ui-monospace, Consolas, monospace; font-size: .8rem; display: grid; grid-template-columns: auto auto 1fr; gap: 2px 10px; }
+  #vig-sim .vig-rep .f { color: var(--ink-3); font-family: var(--sans); font-size: .75rem; }
+  #vig-sim .vig-ic { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; align-items: end; height: 90px; }
+  #vig-sim .vig-ic div { display: grid; grid-template-rows: 1fr auto; height: 100%; text-align: center; font-size: .7rem; color: var(--ink-3); }
+  #vig-sim .vig-ic div > span { align-self: end; display: block; background: var(--line); border-radius: 2px 2px 0 0; }
+  #vig-sim .vig-ic div.cur > span { background: var(--accent); }
+  #vig-sim .vig-key { display: flex; flex-wrap: wrap; gap: 6px; }
+  #vig-sim .vig-key div { display: grid; justify-items: center; gap: 1px; }
+  #vig-sim .vig-key button { font: inherit; font-size: .7rem; line-height: 1; padding: 2px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink-2); cursor: pointer; }
+  #vig-sim .vig-key b { font-family: ui-monospace, Consolas, monospace; font-size: 1.05rem; color: var(--ink); }
+  #vig-sim .vig-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  #vig-sim .vig-btns button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('vig-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const F = [8.167, 1.492, 2.782, 4.253, 12.702, 2.228, 2.015, 6.094, 6.966, 0.153, 0.772, 4.025, 2.406, 6.749, 7.507, 1.929, 0.095, 5.987, 6.327, 9.056, 2.758, 0.978, 2.36, 0.15, 1.974, 0.074];
+    const LF = F.map((f) => Math.log(f));
+    const clean = (s: string) => s.toUpperCase().replace(/[^A-Z]/g, '');
+    const enc = (p: string, k: string) => p.split('').map((c, i) => String.fromCharCode(((c.charCodeAt(0) - 65 + k.charCodeAt(i % k.length) - 65) % 26) + 65)).join('');
+    const dec = (c: string, k: number[]) => c.split('').map((ch, i) => String.fromCharCode(((ch.charCodeAt(0) - 65 - k[i % k.length] + 26) % 26) + 65)).join('');
+    const freq = (s: string) => { const a = new Array(26).fill(0); for (const c of s) a[c.charCodeAt(0) - 65]++; return a; };
+    const bars = (host: HTMLElement, s: string) => { const f = freq(s), m = Math.max(1, ...f); host.innerHTML = f.map((v, i) => `<span style="height:${(v / m) * 100}%" title="${String.fromCharCode(65 + i)} ${v}"></span>`).join(''); };
+
+    // ① 암호화
+    const pE = $('vig-p') as HTMLInputElement, kE = $('vig-k') as HTMLInputElement;
+    function upd1() {
+      const p = clean(pE.value).slice(0, 60), k = clean(kE.value) || 'A';
+      const c = enc(p, k);
+      // 같은 암호문 3글자 조각이 되풀이되는 자리 표시
+      const mark = new Array(c.length).fill(false);
+      for (let i = 0; i + 3 <= c.length; i++) for (let j = i + 1; j + 3 <= c.length; j++) if (c.slice(i, i + 3) === c.slice(j, j + 3)) { for (let t = 0; t < 3; t++) { mark[i + t] = true; mark[j + t] = true; } }
+      const row = (name: string, s: string, cls: (i: number) => string) => `<tr><th>${name}</th>${s.split('').map((ch, i) => `<td class="${cls(i)}">${ch}</td>`).join('')}</tr>`;
+      const ks = p.split('').map((_, i) => k[i % k.length]).join('');
+      $('vig-grid').innerHTML = `<table>${row('평문', p, (i) => (p[i] === 'A' ? 'a' : ''))}${row('키', ks, () => '')}${row('암호문', c, (i) => (p[i] === 'A' ? 'a' : '') + (mark[i] ? ' rep' : ''))}</table>`;
+      bars($('vig-fp'), p); bars($('vig-fc'), c);
+      const aOut = new Set(p.split('').map((ch, i) => (ch === 'A' ? c[i] : '')).filter(Boolean));
+      const nA = p.split('').filter((ch) => ch === 'A').length;
+      $('vig-note').textContent = nA ? `평문의 A ${nA}개가 암호문에서 ${aOut.size}가지 글자(${[...aOut].join(', ')})가 되었다.${mark.some(Boolean) ? ' 옅은 칸은 암호문에서 되풀이된 조각이다.' : ''}` : '평문에 A가 없다.';
+    }
+    [pE, kE].forEach((e) => e.addEventListener('input', upd1));
+    upd1();
+
+    // ② 해독
+    const PLAIN = clean('THE VIGENERE CIPHER WAS CALLED UNBREAKABLE FOR NEARLY THREE HUNDRED YEARS. IT HIDES THE LETTER FREQUENCIES BY SHIFTING EACH LETTER WITH A DIFFERENT PART OF THE KEYWORD. YET THE KEYWORD REPEATS, AND THAT IS ITS FATAL WEAKNESS. WHEN THE SAME WORD IN THE MESSAGE MEETS THE SAME PART OF THE KEYWORD, THE SAME LETTERS APPEAR IN THE CIPHERTEXT. THE DISTANCE BETWEEN THESE REPEATS IS A MULTIPLE OF THE KEY LENGTH. ONCE THE LENGTH IS KNOWN, THE MESSAGE SPLITS INTO SEVERAL CAESAR CIPHERS, AND EACH ONE FALLS TO SIMPLE FREQUENCY ANALYSIS. THIS IS HOW BABBAGE AND KASISKI BROKE THE CIPHER IN THE NINETEENTH CENTURY.');
+    const C = enc(PLAIN, 'BELLASO');
+    $('vig-c').textContent = C.match(/.{1,5}/g)!.join(' ');
+    // 카시스키: 3글자 이상 되풀이, 거리
+    const reps: [string, number][] = [];
+    const pos = new Map<string, number[]>();
+    for (let i = 0; i + 3 <= C.length; i++) { const t = C.slice(i, i + 3); if (!pos.has(t)) pos.set(t, []); pos.get(t)!.push(i); }
+    pos.forEach((ps, t) => { for (let j = 1; j < ps.length; j++) reps.push([t, ps[j] - ps[j - 1]]); });
+    reps.sort((a, b) => a[1] - b[1]);
+    const factors = (d: number) => { const r: number[] = []; for (let f = 2; f <= 12; f++) if (d % f === 0) r.push(f); return r.join(' · '); };
+    $('vig-rep').innerHTML = reps.slice(0, 9).map(([t, d]) => `<span>${t}</span><span>${d}</span><span class="f">약수 ${factors(d) || '없음(12 이하)'}</span>`).join('');
+    const ic = (s: string) => { const f = freq(s), n = s.length; return n < 2 ? 0 : f.reduce((a, v) => a + v * (v - 1), 0) / (n * (n - 1)); };
+    const ics: number[] = [];
+    for (let L = 1; L <= 12; L++) { let sum = 0; for (let i = 0; i < L; i++) { let col = ''; for (let j = i; j < C.length; j += L) col += C[j]; sum += ic(col); } ics.push(sum / L); }
+    const lE = $('vig-l') as HTMLInputElement;
+    let key: number[] = [0];
+    const bestShift = (col: string) => { let b = 0, bs = -Infinity; for (let s = 0; s < 26; s++) { let sc = 0; for (const ch of col) sc += LF[(ch.charCodeAt(0) - 65 - s + 26) % 26]; if (sc > bs) { bs = sc; b = s; } } return b; };
+    function drawKey() {
+      $('vig-key').innerHTML = '';
+      key.forEach((s, i) => {
+        const d = document.createElement('div');
+        const up = document.createElement('button'); up.type = 'button'; up.textContent = '▲'; up.setAttribute('aria-label', `${i + 1}번째 글자 다음`);
+        const dn = document.createElement('button'); dn.type = 'button'; dn.textContent = '▼'; dn.setAttribute('aria-label', `${i + 1}번째 글자 이전`);
+        const b = document.createElement('b'); b.textContent = String.fromCharCode(65 + s);
+        up.addEventListener('click', () => { key[i] = (key[i] + 1) % 26; upd2(false); });
+        dn.addEventListener('click', () => { key[i] = (key[i] + 25) % 26; upd2(false); });
+        d.append(up, b, dn); $('vig-key').appendChild(d);
+      });
+    }
+    function upd2(resize: boolean) {
+      const L = +lE.value;
+      $('vig-l-out').textContent = `${L}글자`;
+      if (resize) key = Array.from({ length: L }, (_, i) => key[i] ?? 0);
+      const icHost = $('vig-ic'), mx = Math.max(...ics);
+      icHost.innerHTML = ics.map((v, i) => `<div class="${i + 1 === L ? 'cur' : ''}"><span style="height:${(v / mx) * 100}%" title="${v.toFixed(3)}"></span>${i + 1}</div>`).join('');
+      drawKey();
+      const out = dec(C, key);
+      let ok = 0;
+      $('vig-out').innerHTML = out.split('').map((ch, i) => { const g = ch === PLAIN[i]; if (g) ok++; return g ? `<b>${ch}</b>` : `<i>${ch}</i>`; }).join('');
+      const kw = key.map((s) => String.fromCharCode(65 + s)).join('');
+      $('vig-kw').textContent = kw;
+      const r = ok / C.length;
+      $('vig-ok').textContent = `${(r * 100).toFixed(0)}%`;
+      $('vig-v').textContent = r > 0.99 ? '해독 완료' : L % 7 === 0 ? '키 길이는 맞다' : '아직';
+      $('vig-v').style.color = r > 0.99 ? 'var(--check)' : 'var(--ink)';
+    }
+    lE.addEventListener('input', () => upd2(true));
+    $('vig-auto').addEventListener('click', () => { const L = +lE.value; key = Array.from({ length: L }, (_, i) => { let col = ''; for (let j = i; j < C.length; j += L) col += C[j]; return bestShift(col); }); upd2(false); });
+    $('vig-reset').addEventListener('click', () => { key = key.map(() => 0); upd2(false); });
+    upd2(true);
+  }
+</script>
