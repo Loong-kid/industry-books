@@ -32,7 +32,7 @@
     <div class="sim-out">
       <div><span>가스정 1개 첫해 감퇴 · 30년 누적(EUR)</span><strong id="sd-eur"></strong></div>
       <div><span>생산 유지에 필요한 새 가스정</span><strong id="sd-n"></strong></div>
-      <div><span>시추를 멈추면 1년 · 2년 뒤 분지 생산</span><strong id="sd-stop"></strong></div>
+      <div><span>시추를 멈추면 1년 · 2년 뒤 분지 생산(지금 대비)</span><strong id="sd-stop"></strong></div>
     </div>
     <ol class="sim-try">
       <li>기본값(헤인즈빌 비슷, 초기 하루 1,500만 입방피트, 첫해 약 61% 감퇴)이면 분지 하루 150억 입방피트(15Bcf/일)를 유지하는 데 해마다 새 가스정 약 440개가 필요하다.</li>
@@ -80,7 +80,7 @@
       const r1 = integ(1, 30) / tot, r2 = integ(2, 30) / tot;
       $('sd-eur').textContent = `${Math.round((1 - q(1) / qi) * 100)}% · ${eur.toFixed(1)}Bcf`;
       $('sd-n').textContent = `연 ${Math.round(N).toLocaleString()}개`;
-      $('sd-stop').textContent = `${Math.round(r1 * 100)} · ${Math.round(r2 * 100)}(지금 100)`;
+      $('sd-stop').textContent = `${Math.round(r1 * 100)}% · ${Math.round(r2 * 100)}%`;
       const dr = $('sd-draw'); dr.innerHTML = '';
       let p1 = '', p2 = '';
       for (let t = 0; t <= T1 + 1e-9; t += 0.1) { p1 += `${t ? 'L' : 'M'}${sx(t).toFixed(1)},${sy((q(t) / qi) * 100).toFixed(1)}`; p2 += `${t ? 'L' : 'M'}${sx(t).toFixed(1)},${sy((integ(t, 30) / tot) * 100).toFixed(1)}`; }
