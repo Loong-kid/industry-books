@@ -1,0 +1,82 @@
+---
+// 화합물 반도체 17장: 전력망 → GPU 전력 변환 사슬. 단계별 효율의 곱 = 종단 효율. 기존 교류 · 54V 랙 대 800V 직류 + SiC/GaN.
+---
+<div class="sim" id="pch-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>전력망에서 GPU까지, 몇 %가 열로 사라지나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="pch-presets" id="pch-presets"></div>
+    <div class="pch-chain" id="pch-chain"></div>
+    <div class="sim-controls" id="pch-ctrl"></div>
+    <div class="sim-controls">
+      <label>데이터센터 IT 부하(칩이 실제로 쓰는 전력)<output id="pch-it-out"></output>
+        <input id="pch-it" type="range" min="10" max="1000" step="10" value="100" />
+      </label>
+      <label>전기 값<output id="pch-e-out"></output>
+        <input id="pch-e" type="range" min="0.03" max="0.2" step="0.005" value="0.08" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>종단 효율</span><strong id="pch-eta"></strong></div>
+      <div><span>변환에서 사라지는 전력</span><strong id="pch-loss"></strong></div>
+      <div><span>1년 손실 전기 값</span><strong id="pch-cost"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"기존(교류 배전 · 54V 랙)"에서 단계마다 96~97%라도, 네 단계를 곱하면 GPU까지 약 81%만 간다. 100MW 데이터센터라면 약 23MW가 변환 과정에서 열이 된다. 그 열을 다시 냉방이 치운다.</li>
+      <li>"800V 직류 + SiC · GaN"을 눌러 보라. 교류 무정전 전원 장치와 서버 전원(PSU)의 교류 정류 단계가 사라지고, 남은 단계를 고체 변압기(SiC)와 고주파 직류 변환기(GaN)가 맡는다. 종단 효율이 약 85%로 3~4%p 오른다. 엔비디아가 밝힌 "종단 효율 최대 5%p 개선"과 비슷한 크기다.</li>
+      <li>IT 부하를 1GW(1,000MW)로 올려 보라(전력망 책의 관통 사례 규모). 효율 3~4%p는 약 50MW, 1년 전기 값으로 수천만 달러다. 발전소 하나를 덜 짓는 크기에 가깝다.</li>
+      <li>단계 하나의 효율을 1%p 올려 보라. 사슬은 곱이라 어느 단계를 올리든 종단 효율이 비슷하게 오른다. 그래서 SiC(고전압 단)와 GaN(저전압 고주파 단)이 서로 다른 단계를 나눠 맡는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 종단 효율 = 단계별 효율의 곱. 단계 구성과 효율은 저자의 대표값 가정이다(기존: 중전압 변압기 + 이중 변환 UPS 약 96%, 서버 PSU 교류 → 54V 약 96%, 54 → 12V 약 97%, 12V → 칩 전압 약 91%; 800V 직류: 고체 변압기 · 정류 약 98%, 800 → 50V 약 97.5%, 50 → 12V 약 97.5%, 12V → 칩 약 91%). 냉방 · 배터리 손실, 경부하 효율 저하, 배선 저항 손실은 넣지 않았다. 엔비디아 발표(2025)는 800V 직류가 종단 효율을 최대 5%p 높인다고 밝혔다.</p>
+</div>
+<style is:global>
+  #pch-sim .pch-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #pch-sim .pch-presets button { font: inherit; font-size: .8rem; padding: .25rem .7rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #pch-sim .pch-chain { display: flex; flex-wrap: wrap; gap: 4px; align-items: stretch; font-size: .78rem; }
+  #pch-sim .pch-chain div { flex: 1 1 110px; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; background: var(--bg); }
+  #pch-sim .pch-chain div b { display: block; font-size: .95rem; }
+  #pch-sim .pch-chain div small { color: var(--ink-2); }
+</style>
+<script>
+  const root = document.getElementById('pch-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    type St = [string, string, number];
+    const SETS: Record<string, St[]> = {
+      old: [['변압 · UPS(교류)', '실리콘 IGBT', 96], ['서버 PSU 교류 → 54V', '실리콘 · 일부 GaN', 96], ['54V → 12V', '실리콘 MOSFET', 97], ['12V → 칩(약 1V)', '실리콘 MOSFET', 91]],
+      dc: [['고체 변압기 → 800V 직류', 'SiC', 98], ['800V → 50V', 'GaN · SiC', 97.5], ['50V → 12V', 'GaN', 97.5], ['12V → 칩(약 1V)', '실리콘 · GaN', 91]],
+    };
+    let cur: St[] = SETS.old.map((s) => [...s] as St);
+    const itE = $('pch-it') as HTMLInputElement, eE = $('pch-e') as HTMLInputElement;
+    const ctrl = $('pch-ctrl');
+    function build() {
+      ctrl.innerHTML = '';
+      cur.forEach((s, i) => {
+        const l = document.createElement('label'); l.innerHTML = `${i + 1}단계 효율: ${s[0]}<output></output>`;
+        const r = document.createElement('input'); r.type = 'range'; r.min = '85'; r.max = '99.5'; r.step = '0.5'; r.value = String(s[2]);
+        r.addEventListener('input', () => { cur[i][2] = +r.value; upd(); });
+        l.appendChild(r); ctrl.appendChild(l);
+      });
+    }
+    ([['기존(교류 배전 · 54V 랙)', 'old'], ['800V 직류 + SiC · GaN', 'dc']] as [string, string][]).forEach(([n, k]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { cur = SETS[k].map((s) => [...s] as St); build(); upd(); }); $('pch-presets').appendChild(b); });
+    const mw = (v: number) => `${v >= 10 ? Math.round(v) : v.toFixed(1)}MW`;
+    const usd = (v: number) => v >= 1e6 ? `$${(v / 1e6).toFixed(v >= 1e8 ? 0 : 1)}M` : `$${Math.round(v / 1e3)}k`;
+    function upd() {
+      const it = +itE.value, e = +eE.value;
+      $('pch-it-out').textContent = `${it}MW`; $('pch-e-out').textContent = `$${e.toFixed(3)}/kWh`;
+      const eta = cur.reduce((a, s) => a * s[2] / 100, 1);
+      const grid = it / eta, loss = grid - it;
+      $('pch-eta').textContent = `${(eta * 100).toFixed(1)}%`;
+      $('pch-loss').textContent = mw(loss);
+      $('pch-cost').textContent = usd(loss * 1000 * 8760 * e);
+      const ch = $('pch-chain'); ch.innerHTML = '';
+      cur.forEach((s) => { const d = document.createElement('div'); d.innerHTML = `<small>${s[1]}</small><b>${s[2]}%</b>${s[0]}`; ch.appendChild(d); });
+      ctrl.querySelectorAll('output').forEach((o, i) => { o.textContent = `${cur[i][2]}%`; });
+    }
+    [itE, eE].forEach((x) => x.addEventListener('input', upd));
+    build(); upd();
+  }
+</script>
