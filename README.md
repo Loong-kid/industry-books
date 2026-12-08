@@ -17,6 +17,7 @@
 | 전력 | [태양광](https://loong-kid.github.io/industry-books/solar/) | 빛이 전기가 되는 원리에서 페로브스카이트 탠덤까지 |
 | 에너지 자원 | [천연가스](https://loong-kid.github.io/industry-books/gas/) | 메탄 한 분자에서 LNG 한 척 계산서까지 |
 | 수학 | [P 대 NP](https://loong-kid.github.io/industry-books/pnp/) | 스도쿠 한 판에서 백만 달러 질문까지 |
+| 수학 | [선형대수학](https://loong-kid.github.io/industry-books/linalg/) | 화살표 하나에서 AI의 행렬 곱까지 |
 
 ## 만들기
 
