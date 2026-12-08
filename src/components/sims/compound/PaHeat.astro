@@ -1,0 +1,91 @@
+---
+// 화합물 반도체 11장(13장 재사용): 전력 증폭기 효율 → 들어가는 전력 · 열 · 1년 전기 값. 실리콘 LDMOS 대 GaN.
+---
+<div class="sim" id="pah-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>증폭기 효율 10%p는 얼마의 열과 돈인가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="pah-presets" id="pah-presets"></div>
+    <div class="pah-bars" id="pah-bars"></div>
+    <div class="sim-controls">
+      <label>내보내는 전파 출력(평균)<output id="pah-p-out"></output>
+        <input id="pah-p" type="range" min="0" max="3" step="0.02" value="2.48" />
+      </label>
+      <label>실리콘 쪽 효율<output id="pah-a-out"></output>
+        <input id="pah-a" type="range" min="15" max="70" step="1" value="42" />
+      </label>
+      <label>GaN 쪽 효율<output id="pah-b-out"></output>
+        <input id="pah-b" type="range" min="15" max="80" step="1" value="55" />
+      </label>
+      <label>대수<output id="pah-n-out"></output>
+        <input id="pah-n" type="range" min="0" max="6" step="0.05" value="0" />
+      </label>
+      <label>전기 값(냉방 포함)<output id="pah-e-out"></output>
+        <input id="pah-e" type="range" min="0.05" max="0.4" step="0.01" value="0.15" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>한 대가 아끼는 전력</span><strong id="pah-dw"></strong></div>
+      <div><span>열은 몇 % 줄었나</span><strong id="pah-heat"></strong></div>
+      <div><span>1년 전기 값 차이(전체)</span><strong id="pah-cost"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"5G 기지국 한 곳"(평균 전파 300W)에서 효율이 42%에서 55%로 오르면 들어가는 전력이 약 714W에서 545W로 준다. 전파는 똑같이 나가고, 줄어든 170W는 전부 <strong>열</strong>이었다. 열이 줄면 방열판 · 팬이 작아지고 장비가 가벼워져 철탑에 올리기 쉬워진다.</li>
+      <li>대수를 10만 곳으로 올려 보라(한 나라 5G 망 규모). 1년 전기 값 차이가 약 2천만 달러다. 통신사에게 GaN의 웃돈은 이 숫자와 겨룬다(13장).</li>
+      <li>"스마트폰 PA"는 출력이 1W 안팎이라 효율 차이의 전기 값은 작다. 대신 배터리 시간과 발열이 문제다. 휴대폰은 전기 값이 아니라 배터리로 계산한다(12장).</li>
+      <li>"레이더 송수신 모듈 1천 개"는 모듈 하나가 수십 W를 수천 개 붙인다. 효율이 낮으면 열을 빼는 냉각 장치가 레이더 무게와 크기를 정한다. 전투기 · 함정에서는 전기 값보다 무게 · 부피가 더 비싸다(13장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 들어가는 전력 = 전파 출력 ÷ 효율, 열 = 들어가는 전력 − 전파 출력. 효율은 증폭기만의 평균 효율(드레인 효율 근사)로, 무선 장치 전체(디지털 처리 · 전원 손실)는 넣지 않았다. 전기 값에는 냉방 부담을 뭉뚱그려 넣었다. 프리셋 효율(LDMOS 도허티 약 42%, GaN 도허티 약 55%, GaAs HBT 휴대폰 PA 약 35~45%)은 업계에서 흔히 쓰는 범위의 대푯값이다.</p>
+</div>
+<style is:global>
+  #pah-sim .pah-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #pah-sim .pah-presets button { font: inherit; font-size: .8rem; padding: .25rem .7rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #pah-sim .pah-bars { display: grid; grid-template-columns: 6em 1fr; gap: 6px 10px; align-items: center; font-size: .84rem; }
+  #pah-sim .pah-bars .t { display: flex; height: 22px; border-radius: 5px; overflow: hidden; border: 1px solid var(--line); background: var(--bg); }
+  #pah-sim .pah-bars .t span { display: block; height: 100%; color: #fff; font-size: .74rem; line-height: 22px; padding-left: 5px; white-space: nowrap; overflow: hidden; }
+</style>
+<script>
+  const root = document.getElementById('pah-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const pE = $('pah-p') as HTMLInputElement, aE = $('pah-a') as HTMLInputElement, bE = $('pah-b') as HTMLInputElement, nE = $('pah-n') as HTMLInputElement, eE = $('pah-e') as HTMLInputElement;
+    const L = Math.log10;
+    // [이름, 출력W, 실리콘(또는 기준)효율, GaN효율, 대수, 전기값]
+    const PRE: [string, number, number, number, number, number][] = [
+      ['5G 기지국 한 곳', 300, 42, 55, 1, 0.15],
+      ['5G 망 10만 곳', 300, 42, 55, 1e5, 0.15],
+      ['스마트폰 PA', 1, 35, 45, 1, 0.15],
+      ['레이더 송수신 모듈 1천 개', 20, 35, 55, 1000, 0.3],
+    ];
+    PRE.forEach(([nm, p, a, b, n, e]) => { const el = document.createElement('button'); el.type = 'button'; el.textContent = nm; el.addEventListener('click', () => { pE.value = String(L(p)); aE.value = String(a); bE.value = String(b); nE.value = String(L(n)); eE.value = String(e); upd(); }); $('pah-presets').appendChild(el); });
+    const w = (v: number) => v >= 1000 ? `${(v / 1000).toFixed(v >= 1e4 ? 0 : 1)}kW` : `${v >= 10 ? Math.round(v) : v.toFixed(1)}W`;
+    const usd = (v: number) => v >= 1e6 ? `$${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `$${(v / 1e3).toFixed(1)}k` : `$${v.toFixed(v < 10 ? 2 : 0)}`;
+    function upd() {
+      const p = Math.pow(10, +pE.value), a = +aE.value / 100, b = +bE.value / 100, n = Math.round(Math.pow(10, +nE.value)), e = +eE.value;
+      $('pah-p-out').textContent = w(p);
+      $('pah-a-out').textContent = `${Math.round(a * 100)}%`;
+      $('pah-b-out').textContent = `${Math.round(b * 100)}%`;
+      $('pah-n-out').textContent = `${n.toLocaleString()}대`;
+      $('pah-e-out').textContent = `$${e.toFixed(2)}/kWh`;
+      const ia = p / a, ib = p / b, ha = ia - p, hb = ib - p;
+      const box = $('pah-bars'); box.innerHTML = '';
+      const MAX = Math.max(ia, ib);
+      ([['실리콘', ia, ha], ['GaN', ib, hb]] as [string, number, number][]).forEach(([nm, i, h]) => {
+        const lab = document.createElement('span'); lab.textContent = `${nm} ${w(i)}`;
+        const t = document.createElement('div'); t.className = 't'; t.style.width = `${(i / MAX) * 100}%`;
+        const s1 = document.createElement('span'); s1.style.width = `${(p / i) * 100}%`; s1.style.background = 'var(--money)'; s1.textContent = '전파';
+        const s2 = document.createElement('span'); s2.style.width = `${(h / i) * 100}%`; s2.style.background = 'var(--qday)'; s2.textContent = `열 ${w(h)}`;
+        t.append(s1, s2); box.append(lab, t);
+      });
+      const dw = ia - ib;
+      $('pah-dw').textContent = `${dw >= 0 ? '' : '−'}${w(Math.abs(dw))}`;
+      $('pah-heat').textContent = ha > 0 ? `${Math.round((1 - hb / ha) * 100)}%` : '—';
+      $('pah-cost').textContent = usd((dw * n * 8760 / 1000) * e);
+    }
+    [pE, aE, bE, nE, eE].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

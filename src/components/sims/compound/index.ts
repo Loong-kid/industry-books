@@ -4,5 +4,6 @@ import MaterialFom from './MaterialFom.astro';
 import WaferCost from './WaferCost.astro';
 import ArNits from './ArNits.astro';
 import LaserCount from './LaserCount.astro';
+import PaHeat from './PaHeat.astro';
 
-export default { BandgapColor, MaterialFom, WaferCost, ArNits, LaserCount };
+export default { BandgapColor, MaterialFom, WaferCost, ArNits, LaserCount, PaHeat };
