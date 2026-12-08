@@ -1,0 +1,80 @@
+---
+title: "세 개의 거래소와 관세"
+part: p5
+order: 16
+question: "구리 값은 어디서 정해지나? 2025년 미국 관세는 그 값을 어떻게 셋으로 갈라 놓았나?"
+goals:
+  - "LME · COMEX · 상하이선물거래소(SHFE)의 차이와 현물 프리미엄을 안다"
+  - "2025년 미국 구리 관세의 발표 → 웃돈 폭등 → 음극동 제외 → 폭락의 순서를 본다"
+  - "1996년 스미토모 사건으로 거래소 가격이 얼마나 조작에 취약할 수 있는지 본다"
+status: draft
+updated: 2026-12-09
+asOf: 2026-12-09
+---
+
+"구리 값"이라고 하면 보통 런던금속거래소(LME) 3개월물이나 현물 가격이다. 하지만 구리는 런던 · 뉴욕 · 상하이 세 곳에서 따로 거래되고, 실물을 사고팔 때는 그 위에 웃돈이 붙는다. 평소에는 세 가격이 운송비 차이만큼만 벌어지지만, 2025년에는 관세 하나가 그 틈을 톤당 2천 달러 넘게 벌려 놓았다. 거래소 일반의 구조는 광산 책 16장에서 보았다. 여기서는 구리만의 이야기를 쓴다.
+
+## 세 개의 거래소
+
+| 거래소 | 단위 · 호가 | 특징 |
+|---|---|---|
+| 런던금속거래소(LME) | Grade A 음극동 25톤, 달러/톤 | 세계 기준 가격. 63개월까지의 날짜별 거래, 세계 여러 나라의 지정 창고 |
+| 뉴욕상품거래소(COMEX, CME 그룹) | Grade 1 음극동 2만 5천 파운드, 센트/파운드 | 미국 가격. 투자 자금이 많이 들어온다 |
+| 상하이선물거래소(SHFE) | 위안/톤(부가세 포함) | 중국 국내 가격. 세계 최대 소비 시장의 체온 |
+
+[^lme][^comex] <Claim level="official" />
+
+세 거래소의 재고는 따로 쌓인다. 한쪽 재고가 줄고 값이 오르면 다른 쪽 창고에서 구리를 빼내 실어 나른다. 이 차익 거래가 세 가격을 묶어 둔다.
+
+실물 거래는 거래소 가격에 <Term en="Physical premium" tip="실물 구리를 특정 장소에 특정 시점에 인도받는 대가로 거래소 가격 위에 얹는 웃돈. 지역 수급을 보여 준다">현물 프리미엄</Term>을 얹는다. 중국 상하이 보세 창고에서 인도하는 음극동의 웃돈인 **양산 프리미엄**이 대표적이다. 중국 수입 수요가 강하면 오르고 약하면 내린다. 2026년 11월에는 이 웃돈이 톤당 약 290달러로 기록 수준 근처였다.[^yangshan] <Claim level="press" />
+
+## 2025년: 관세가 가격을 셋으로 갈랐다
+
+| 날짜 | 일 | 가격 |
+|---|---|---|
+| 2025년 초 | 미국, 구리 수입에 대한 국가 안보 조사(232조) 시작 | COMEX에 관세 위험 웃돈이 붙기 시작 |
+| 7월 8일 | 대통령이 구리 50% 관세 예고 | COMEX 하루 12% 넘게 급등, 사상 최고. COMEX-LME 웃돈 톤당 2,520달러 기록 |
+| 7~8월 | 관세 전 물량 확보 | 미국 정련 구리 수입이 2025년 170만 톤(전년 90만 톤)으로, 연말 미국 재고 45만 톤 |
+| 7월 30일 | 포고문: 반제품 · 파생 제품 50%(8월 1일부터), **정광 · 음극동 · 양극 · 고철은 제외** | COMEX가 몇 분 만에 19% 넘게 떨어지는 사상 최대 일중 폭락, 웃돈 소멸 |
+
+[^tariff][^spike][^plunge][^usgs] <Claim level="official" />
+
+시장은 정련 구리(음극동)에 관세가 붙을 것으로 보고 뉴욕 가격을 끌어올렸다. 그런데 정작 관세는 음극동을 빼고 선재 · 관 · 판 같은 반제품에 붙었다. 미국 안으로 실어 나른 음극동은 갑자기 웃돈을 잃었다. 거래소 가격이 수급이 아니라 **정책의 문장 하나**에 얼마나 크게 흔들리는지 보여 준 사건이다.
+
+포고문은 미국 안에서 생산한 고품질 고철과 구리 원료의 일정 비율(2027년 25%, 2028년 30%, 2029년 40%)을 국내에 팔도록 하는 요건도 넣었다. 그리고 상무부가 2026년 6월 30일까지 미국 정련 구리 시장을 다시 보고하면, 대통령이 **정련 구리에도 2027년 1월 15%, 2028년 1월 30%의 단계 관세**를 매길지 검토하기로 했다.[^tariff]
+
+<Box kind="check" title="정련 구리 단계 관세는 확정되었나">
+
+2026년 6월 30일 상무부 보고와 그 뒤 대통령 결정이 나왔는지, 2027년 1월 15% 관세가 실제로 시행되는지를 원자료로 확인하지 못했다(2026년 12월 9일 기준). 이 결정은 COMEX-LME 웃돈을 다시 벌릴 수 있는 가장 큰 변수다(부록 D).
+
+</Box>
+
+## 1996년: 미스터 5퍼센트
+
+거래소 가격이 한 사람에게 흔들린 적도 있다. 일본 스미토모상사의 구리 트레이더 하마나카 야스오는 세계 구리 거래의 상당 부분을 쥐고 흔든다는 뜻에서 "미스터 5퍼센트"로 불렸다. 그는 1985년부터 상사의 승인 없이 LME 브로커를 통해 구리 선물을 거래하며 가격을 떠받쳤다. 1996년 5월 해임되자 포지션이 풀리며 구리 값이 5월 톤당 약 2,800달러에서 6월 25일 1,785달러로 떨어졌다. 스미토모는 6월 13일 손실을 18억 달러로 발표했다가 9월 26억 달러로 늘렸고, 하마나카는 1998년 3월 징역 8년을 선고받았다.[^sumi] <Claim level="press" /> LME는 이 사건 뒤 대량 포지션 보고와 감독을 강화했다. 2022년 LME 니켈 거래 취소 사태(광산 책 16장)는 그 감독이 여전히 완벽하지 않다는 것을 보여 줬다.
+
+<Box kind="summary">
+
+1. 구리는 LME(25톤, 달러/톤), COMEX(2만 5천 파운드, 센트/파운드), SHFE(위안/톤)에서 따로 거래되고, 차익 거래가 세 가격을 묶는다.
+2. 실물 거래는 거래소 가격에 현물 프리미엄을 얹는다. 상하이 양산 프리미엄은 중국 수입 수요의 체온계다.
+3. 2025년 7월 미국 50% 관세 예고로 COMEX-LME 웃돈이 톤당 2,520달러까지 벌어졌다가, 7월 30일 음극동 제외 발표로 COMEX가 하루 19% 넘게 폭락했다.
+4. 관세 전 물량 확보로 2025년 미국 정련 구리 수입은 170만 톤, 연말 재고는 45만 톤으로 늘었다.
+5. 정련 구리 단계 관세(2027년 15%, 2028년 30%)의 시행 여부는 확인이 필요하다.
+
+</Box>
+
+<Quiz
+  q="2025년 7월 30일 COMEX 구리 값이 폭락한 직접적인 이유는?"
+  choices={['미국 경기 침체 발표', '관세 대상에서 음극동이 빠져, 미국 안 구리에 붙었던 관세 웃돈이 사라져서', '칠레 광산 재가동', 'LME 거래 중단']}
+  answer={1}
+  why="시장은 음극동에 관세가 붙을 것으로 보고 뉴욕 가격에 웃돈을 얹었다. 포고문이 반제품에만 관세를 매기자 웃돈이 한꺼번에 빠졌다."
+/>
+
+[^lme]: 런던금속거래소(LME), "LME Copper: Contract specifications": Grade A 25톤, 63개월까지 날짜별 거래, 달러/톤. https://www.lme.com/en/metals/non-ferrous/lme-copper/contract-specifications
+[^comex]: CME 그룹 COMEX 구리 선물 개요(Barchart 계약 정보 인용): 2만 5천 파운드, 센트/파운드. SHFE 계약 단위는 원문 미확인. https://www.barchart.com/futures/quotes/O9N27/profile
+[^yangshan]: 상하이유색금속망(SMM), LME 4개월 저점 기사(2026-11): 양산 프리미엄 약 290달러, 기록 수준 근처. https://news.metal.com/newscontent/HPSJFB5W7OIYMM4YPU4ZEOJU7MTVWGRUBNTCQ2A-lme-copper-hits-four-month-low-as-ai-selloff-and-china-weakness-weigh
+[^tariff]: 미국 대통령 포고문 10962(2025-07-30), "Adjusting Imports of Copper Into the United States", 연방관보 2025-08-05: 반제품 · 파생 제품 50%(2025-08-01), 정광 · 매트 · 음극동 · 양극 · 고철 제외, 국내 판매 요건, 2026-06-30 상무부 보고 후 정련 구리 단계 관세(2027-01-01 15%, 2028-01-01 30%) 검토. https://www.federalregister.gov/documents/2025/08/05/2025-14893/adjusting-imports-of-copper-into-the-united-states
+[^spike]: S&P Global Commodity Insights, "Factbox: Trump's 50% copper tariff plan sends US prices to record highs"(2025-07-09): 12% 넘게 급등, COMEX-LME 웃돈 톤당 2,520달러 기록. https://www.spglobal.com/commodity-insights/en/news-research/latest-news/metals/070925-factbox-trumps-50-copper-tariff-plan-sends-us-prices-to-record-highs
+[^plunge]: ING Think, "Comex copper plunges as Trump's tariff excludes refined metal"(2025-07-31): 몇 분 만에 19% 넘게 하락, 사상 최대 일중 하락. 하락률은 보도마다 19~22%. https://think.ing.com/articles/comex-copper-plunges-as-trumps-tariff-exclude-refined-metal-a
+[^usgs]: 미국 지질조사국(USGS), Mineral Commodity Summaries 2026, 구리 장: 정련 구리 수입 2024년 90만 3천 톤 → 2025년 170만 톤, 연말 재고 45만 톤. https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf
+[^sumi]: 위키백과 "Sumitomo copper affair"; CNNfn, "Sumitomo losses mount"(1996-09-19); Japan Times, "Rogue copper trader draws eight-year prison term"(1998-03-26). https://en.wikipedia.org/wiki/Sumitomo_copper_affair ; https://money.cnn.com/1996/09/19/companies/sumitomo/ ; https://www.japantimes.co.jp/news/1998/03/26/national/rogue-copper-trader-draws-eight-year-prison-term ; "미스터 5퍼센트" 별명: Investing.com, "Mr Five Percent: How Sumitomo's head copper trader manipulated the market". https://uk.investing.com/analysis/mr-five-percent-how-sumitomos-head-copper-trader-manipulated-the-market-200460020

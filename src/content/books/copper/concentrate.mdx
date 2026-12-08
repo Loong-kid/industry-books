@@ -1,0 +1,112 @@
+---
+title: "정광 무역과 제련 수수료 0달러"
+part: p3
+order: 8
+question: "광산과 제련소는 정광 값을 어떻게 나누나? 2026년 제련 수수료는 왜 0달러가 되었고, 제련소는 그래도 어떻게 버티나?"
+goals:
+  - "정광 가격 공식(지급 비율 · TC · RC)을 이해한다"
+  - "2024년 80달러 → 2025년 21.25달러 → 2026년 0달러로 떨어진 기준값과 그 원인을 본다"
+  - "계산기로 수수료 · 황산 · 프리 메탈 · 귀금속이 제련소 마진을 어떻게 만드는지 본다"
+status: draft
+updated: 2026-12-09
+asOf: 2026-12-09
+---
+
+페루 광산이 정광을 배에 실어 중국 제련소로 보낸다. 정광에는 구리가 4분의 1 남짓 들어 있고, 나머지는 대부분 황과 철이며 금 · 은이 조금 섞여 있다. 이 정광의 값은 어떻게 정할까? 구리 값에서 **제련소가 녹여 주는 품삯**을 빼는 방식이다. 그 품삯이 2026년 0달러가 되었다. 광산 책 11장에서 이 숫자를 짧게 보았다. 구리 책에서는 그 공식과, 0달러가 된 이유와, 그 뒤의 일을 본다.
+
+## 정광 값의 공식
+
+정광 거래 계약은 대체로 이렇게 생겼다.
+
+$$
+V = Q \times p \times P - \mathrm{TC} - \mathrm{RC} + C
+$$
+
+여기서 $V$는 정광 값, $Q$는 정광 속 구리 함량, $p$는 지급 비율, $P$는 LME 구리 가격, $C$는 금 · 은 지급분이다.
+
+- **지급 비율:** 정광 속 구리 중 광산이 값을 받는 몫. 보통 96.5% 안팎이다. 제련 · 정련에서 실제로 잃는 구리는 이보다 적어서, 그 차이가 제련소 몫으로 남는다. 이것을 <Term en="Free metal" tip="정광 계약의 지급 비율(약 96.5%)과 제련소의 실제 회수율(약 98%)의 차이만큼 제련소가 값을 내지 않고 얻는 구리">프리 메탈</Term>이라고 한다.
+- <Term en="Treatment charge (TC)" tip="제련소가 정광 1톤을 녹여 주는 대가로 정광 값에서 빼는 처리 수수료. 달러/건조 톤">TC(처리 수수료)</Term>: 정광 1톤을 녹여 주는 대가. 달러/톤.
+- <Term en="Refining charge (RC)" tip="제련소가 정광 속 지급 구리를 음극동으로 정련하는 대가로 빼는 정련 수수료. 센트/파운드. 관행상 TC의 10분의 1">RC(정련 수수료)</Term>: 구리를 음극동까지 정련하는 대가. 센트/파운드. 관행상 TC의 10분의 1로 묶는다(TC 80달러면 RC 8센트).
+
+구리 품위 28% 정광을 기준으로 구리 1톤당으로 바꾸면, TC 80달러/RC 8센트는 구리 1톤당 약 470달러다. 구리 값이 톤당 1만 달러일 때 4.7%다. 광산은 이만큼 덜 받고, 제련소는 이만큼 번다.
+
+## 기준값이 0이 되기까지
+
+해마다 연말에 칠레 안토파가스타나 프리포트 같은 대형 광산과 중국 제련소 협의체(CSPT)가 이듬해 연간 기준값을 정한다. 일본 · 한국 제련소도 이 값을 참고한다.
+
+| 연도 | 연간 기준 TC/RC | 구리 1톤당 환산(28% 정광) |
+|---|---|---|
+| 2024 | 80달러 / 8센트 | 약 470달러 |
+| 2025 | 21.25달러 / 2.125센트 | 약 125달러 |
+| 2026 | 0달러 / 0센트 | 0 |
+
+[^tc] <Claim level="press" /> 현물 시장 TC는 그보다 먼저 마이너스로 내려가, 제련소가 정광 값에 웃돈을 얹어 사는 거래까지 나왔다. 2026년 7월 반기 계약에서는 처음으로 고정 TC 대신 현물 지수에 연동하는(하한이 있는) 방식이 도입되었다.[^tc]
+
+원인은 단순하다. **정광은 모자라고 제련소는 너무 많다.** 2020년대 중국 · 인도 · 인도네시아 · 콩고에 새 제련소가 잇달아 들어섰는데, 광산 공급은 사고와 품위 하락으로 기대만큼 늘지 않았다(7장). 녹일 정광을 서로 가져가려는 제련소들이 품삯을 깎아 경쟁한 결과가 0달러다.
+
+## 그래도 문을 닫지 않는 제련소
+
+수수료가 0이면 제련소는 공짜로 일하는 셈인데, 2026년 중국의 정련 구리 생산은 오히려 기록을 세웠다.[^cn] 제련소에는 수수료 말고도 수입원이 있기 때문이다.
+
+1. **황산:** 정광 속 황을 태우면 이산화황이 나오고, 이것을 잡아 황산으로 판다. 구리 1톤에 황산 3톤쯤 나온다(어림값, 광산 책 11장). 황산 값이 좋으면 큰 수입이다.
+2. **프리 메탈:** 지급 비율과 실제 회수율의 차이. 구리 값이 오를수록 커진다.
+3. **금 · 은과 기타 금속:** 정련 찌꺼기(양극 슬라임)에서 건지는 금 · 은 · 셀레늄 등. 지급 조건에 따라 일부가 제련소 몫이 된다. 금값이 사상 최고권이던 2025~2026년에는 이 몫이 컸다.
+4. **고철과 블리스터:** 정광 대신 고철이나 조동을 녹여 가동률을 유지한다(10장).
+
+아래 계산기로 직접 나눠 보자.
+
+<SmelterMargin />
+
+## 감산 약속과 그 뒤
+
+중국 제련소 협의체(CSPT)는 2025년 말 2026년 1차 제련 가동률을 10% 넘게 줄이겠다고 약속했다. CRU는 10% 감산이 약 96만 톤으로, 자사가 예상한 정광 부족 83만 4천 톤을 대략 상쇄하는 크기라고 계산했다.[^cspt] <Claim level="press" /> 그러나 주요 중국 제련소들은 2026년 생산을 유지하거나 늘리겠다고 했고, 실제 생산도 줄지 않았다.[^nosign] 개별 제련소는 정광을 못 구해 가동률을 낮췄다. 중국비철금속공업협회 관계자는 2026년 정광으로 돌리는 제련 능력이 사실상 한계에 다다랐다고 말했다.[^ceiling] <Claim level="press" />
+
+한국도 같은 압박을 받는다. LS MnM은 2027년 정광 투입을 2026년 예산 165만 톤에서 140만 톤으로 약 15% 줄일 계획이라고 밝혔다. 회사는 제련 라인 두 개의 정비 때문이라고 설명했다.[^ls] <Claim level="press" />
+
+<Box kind="note" title="TC/RC는 구리 시장의 체온계">
+
+TC가 떨어지면 정광이 모자란다는 뜻이다. 광산 공급이 부족한지 보려면 구리 값보다 TC를 보는 편이 빠르다. 구리 값에는 투기 자금 · 관세 · 달러가 섞이지만, TC는 광산과 제련소 둘 사이의 수급만 반영한다. 19장의 체크리스트에 이 숫자를 넣는다.
+
+</Box>
+
+<Box kind="copper" title="2035년 구리 장부: 병목은 제련이 아니라 광산">
+
+| 칸 | 값 |
+|---|---|
+| 2026년 연간 기준 TC/RC | 0달러 / 0센트 |
+| 장부에 주는 뜻 | 제련 능력은 남는다. 모자라는 것은 정광이다 |
+
+장부에서 공급 칸은 "광산 + 고철"로 잡고 제련 능력은 제약으로 넣지 않는다. 지금 세계에는 녹일 정광보다 녹일 용광로가 더 많다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 정광 값은 구리 함량 × 지급 비율(약 96.5%) × LME 가격에서 TC(달러/톤)와 RC(센트/파운드)를 빼고 금 · 은 지급분을 더해 정한다.
+2. 연간 기준 TC/RC는 2024년 80달러 → 2025년 21.25달러 → 2026년 0달러로 떨어졌다. 현물 TC는 마이너스까지 갔다.
+3. 원인은 정광 부족과 제련소 과잉이다. 2026년 7월에는 처음으로 현물 지수 연동 계약이 도입되었다.
+4. 제련소는 황산 · 프리 메탈 · 금은 · 고철로 버틴다. 그래서 수수료 0에도 중국 정련 생산은 기록을 세웠다.
+5. CSPT의 10% 감산 약속은 지켜지지 않았고, 한국 LS MnM은 2027년 정광 투입을 약 15% 줄일 계획이다.
+
+</Box>
+
+<Quiz
+  q="TC/RC 기준값이 크게 떨어지는 것은 무엇을 뜻하나?"
+  choices={['구리 수요가 줄었다', '제련소에 비해 정광이 모자라다', '제련소가 너무 적다', '구리 값이 떨어졌다']}
+  answer={1}
+  why="정광을 서로 가져가려는 제련소들이 품삯을 깎아 경쟁하면 TC/RC가 내려간다. 광산 공급의 체온계다."
+/>
+
+<Quiz
+  q="수수료가 0이어도 제련소가 돌아갈 수 있는 이유가 아닌 것은?"
+  choices={['황산 판매', '지급 비율과 회수율 차이(프리 메탈)', '정련 찌꺼기의 금 · 은', '구리 값이 오를수록 수수료가 자동으로 오르는 계약']}
+  answer={3}
+  why="TC/RC는 구리 값과 무관한 고정 금액(또는 최근의 지수 연동)이다. 구리 값이 오르면 프리 메탈 가치가 커질 뿐이다."
+/>
+
+[^tc]: MINING.COM · 로이터, "Antofagasta agrees zero copper processing charges for 2026 with Chinese smelter"(2025-12); 2024년 80달러 · 2025년 21.25달러 기준값과 현물 마이너스 TC는 같은 보도 및 광산 책 11장; MINING.COM · SMM, "Antofagasta agrees spot-indexed copper ore sales with some Chinese smelters"; CRU, "Mid-year settlements signal a further shift towards copper concentrates index pricing"(2026). 구리 1톤당 환산은 이 책의 계산(지급 96.5%). https://www.mining.com/web/antofagasta-agrees-zero-copper-processing-charges-for-2026-with-chinese-smelter ; https://www.crugroup.com/en/communities/thought-leadership/2026/Mid-year-settlements-signal-a-further-shift-towards-copper-concentrates-index-pricing/
+[^cn]: S&P Global Commodity Insights, "China refined copper output hits record high despite concentrate crunch"(2026-07-21): 고철 · 블리스터로 정광 부족을 메움. https://www.spglobal.com/energy/en/news-research/latest-news/metals/072126-china-refined-copper-output-hits-record-high-despite-concentrate-crunch
+[^cspt]: CRU, "How CSPT smelter cuts could reshape China's copper demand in 2026": 10% 감산 약 96만 1천 톤, 정광 부족 전망 83만 4천 톤. https://www.crugroup.com/en/communities/thought-leadership/2025/How-CSPT-smelter-cuts-could-reshape-Chinas-copper-demand-in-2026/
+[^nosign]: MINING.COM · 로이터, "No sign yet of China's plan to cut copper output in major smelters' results"(2026). https://www.mining.com/web/no-sign-yet-of-chinas-plan-to-cut-copper-output-in-major-smelters-results
+[^ceiling]: Kitco · 로이터, "China's concentrate-fed copper smelting capacity nears a ceiling in 2026, association says"(2026-11-17). https://www.kitco.com/news/off-the-wire/2026-11-17/chinas-concentrate-fed-copper-smelting-capacity-nears-ceiling-2026
+[^ls]: Fastmarkets, "LS MnM to cut concentrate intake by 15% in 2027 on maintenance: LME Week"(2026-10). https://www.fastmarkets.com/insights/ls-mnm-to-cut-concentrate-intake-by-15-in-2027-on-maintenance-lme-week/

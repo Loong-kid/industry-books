@@ -1,0 +1,105 @@
+---
+// 구리 책 8장: 제련소의 1톤 계산서. 제련 수수료(TC/RC)가 0이 되어도 제련소가 바로 문을 닫지 않는 이유를
+// 수수료 · 황산 · 회수 차익(프리 메탈) · 귀금속 크레딧과 가공비로 나눠 본다.
+---
+<div class="sim" id="smm-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>제련소의 1톤 계산서: 수수료 0달러에도 버티는 이유</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>처리 수수료 TC(정광 1톤당, RC는 TC의 10분의 1 센트/lb)<output id="smm-tc-out"></output>
+        <input id="smm-tc" type="range" min="-80" max="100" step="2.5" value="0" />
+      </label>
+      <label>정광 품위(구리 %)<output id="smm-g-out"></output>
+        <input id="smm-g" type="range" min="20" max="35" step="1" value="28" />
+      </label>
+      <label>황산 값(톤당)<output id="smm-a-out"></output>
+        <input id="smm-a" type="range" min="0" max="200" step="5" value="80" />
+      </label>
+      <label>구리 값(LME, 톤당)<output id="smm-p-out"></output>
+        <input id="smm-p" type="range" min="7000" max="15000" step="250" value="12000" />
+      </label>
+      <label>금 · 은 회수 이익(구리 1톤당)<output id="smm-pm-out"></output>
+        <input id="smm-pm" type="range" min="0" max="400" step="10" value="100" />
+      </label>
+      <label>가공비(전기 · 인건비 · 유지보수, 구리 1톤당)<output id="smm-c-out"></output>
+        <input id="smm-c" type="range" min="200" max="900" step="10" value="450" />
+      </label>
+    </div>
+    <svg class="smm-svg" viewBox="0 0 620 210" role="img" aria-label="제련소 수입 항목과 비용을 비교한 막대">
+      <g id="smm-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>수수료 수입(TC + RC, 구리 1톤당)</span><strong id="smm-fee"></strong></div>
+      <div><span>부산물 · 차익(황산 + 프리 메탈 + 귀금속)</span><strong id="smm-by"></strong></div>
+      <div><span>구리 1톤당 현금 마진</span><strong id="smm-m"></strong></div>
+      <div><span>마진이 0이 되는 TC</span><strong id="smm-be"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>TC를 80달러(2024년 기준값)로 올렸다가 21.25달러(2025년), 0달러(2026년)로 내려 보자. 수수료 수입이 구리 1톤당 약 470달러에서 0으로 사라진다.</li>
+      <li>TC가 0이어도 마진이 남는지 보자. 황산 · 프리 메탈 · 금은이 가공비를 메운다. 2026년 중국 제련소가 수수료 0에도 생산을 늘린 이유다.</li>
+      <li>황산 값을 0으로, 금은 이익을 0으로 내려 보자. 부산물이 없으면 수수료 0은 곧 손실이다. 부산물 시장이 제련소의 생명줄이다.</li>
+      <li>TC를 마이너스로 내려 보자. 현물 시장에서는 제련소가 오히려 돈을 얹어 주고 정광을 사는 마이너스 TC가 나왔다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 지급 비율 96.5%(정광 속 구리 중 광산이 값을 받는 몫), 제련소 실제 회수율 98%로 두고 그 차이 1.5%p를 제련소의 프리 메탈로 계산했다. 구리 1톤당 황산 3톤(황동석 기준 어림값), RC(센트/lb)는 관행대로 TC(달러/톤)의 10분의 1. 금 · 은 이익과 가공비는 임의의 기본값으로, 제련소마다 크게 다르다. 운송 · 운전자본 · 세금은 뺐다. 1톤 = 2,204.6파운드.</p>
+</div>
+<style is:global>
+  #smm-sim .smm-svg { width: 100%; height: auto; }
+  #smm-sim .smm-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('smm-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['tc', 'g', 'a', 'p', 'pm', 'c'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $('smm-' + k) as HTMLInputElement));
+    const LB = 2204.6, PAY = 0.965, REC = 0.98, ACID = 3;
+    const fmt = (v: number) => `${v < 0 ? '-' : ''}${Math.abs(Math.round(v)).toLocaleString()}달러`;
+    function upd() {
+      const TC = +E.tc.value, g = +E.g.value / 100, A = +E.a.value, P = +E.p.value, PM = +E.pm.value, C = +E.c.value;
+      $('smm-tc-out').textContent = `${TC}달러 / RC ${(TC / 10).toFixed(2)}센트`;
+      $('smm-g-out').textContent = `${Math.round(g * 100)}%`;
+      $('smm-a-out').textContent = `${A}달러`;
+      $('smm-p-out').textContent = `${P.toLocaleString()}달러`;
+      $('smm-pm-out').textContent = `${PM}달러`;
+      $('smm-c-out').textContent = `${C}달러`;
+      // 구리(지급분) 1톤당
+      const tcPer = TC / (g * PAY);
+      const rcPer = (TC / 10 / 100) * LB;
+      const fee = tcPer + rcPer;
+      const acid = A * ACID;
+      const free = ((REC - PAY) / PAY) * P;
+      const by = acid + free + PM;
+      const m = fee + by - C;
+      // 손익분기 TC: TC*(1/(g*PAY) + LB/1000) + by - C = 0
+      const k = 1 / (g * PAY) + LB / 1000;
+      const be = (C - by) / k;
+      $('smm-fee').textContent = fmt(fee);
+      $('smm-by').textContent = fmt(by);
+      $('smm-m').textContent = fmt(m);
+      ($('smm-m') as HTMLElement).style.color = m < 0 ? 'var(--qday)' : '';
+      $('smm-be').textContent = `${be.toFixed(1)}달러/톤`;
+      const dr = $('smm-draw'); dr.innerHTML = '';
+      const items: [string, number, string][] = [['수수료', fee, 'var(--accent)'], ['황산', acid, 'var(--accent)'], ['프리 메탈', free, 'var(--accent)'], ['금 · 은', PM, 'var(--accent)'], ['가공비', -C, 'var(--qday)'], ['마진', m, m < 0 ? 'var(--qday)' : 'var(--ink)']];
+      const X0 = 70, X1 = 600, Y0 = 105, SC = 85 / 600;
+      dr.appendChild(el('line', { x1: X0, x2: X1, y1: Y0, y2: Y0, stroke: 'var(--line)' }));
+      const w = (X1 - X0) / items.length;
+      items.forEach(([n, v, c], i) => {
+        const h = Math.max(-95, Math.min(95, v * SC));
+        const x = X0 + i * w + 8;
+        dr.appendChild(el('rect', { x, y: h >= 0 ? Y0 - h : Y0, width: w - 16, height: Math.abs(h) || 1, fill: c, opacity: 0.88 }));
+        dr.appendChild(el('text', { x: x + (w - 16) / 2, y: 205, 'text-anchor': 'middle' }, n));
+        dr.appendChild(el('text', { x: x + (w - 16) / 2, y: h >= 0 ? Y0 - h - 5 : Y0 - h + 13, 'text-anchor': 'middle', style: 'font-weight:700' }, `${Math.round(v)}`));
+      });
+      dr.appendChild(el('text', { x: 6, y: 14 }, '달러 / 구리 1톤'));
+    }
+    ids.forEach((k) => E[k].addEventListener('input', upd));
+    upd();
+  }
+</script>

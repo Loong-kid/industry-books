@@ -20,6 +20,7 @@
 | 수학 | [선형대수학](https://loong-kid.github.io/industry-books/linalg/) | 화살표 하나에서 AI의 행렬 곱까지 |
 | 반도체 | [화합물 반도체](https://loong-kid.github.io/industry-books/compound/) | 실리콘이 못 하는 일에서 실리콘 대 화합물 계산서까지 |
 | 광물과 금속 | [광산에서 금속까지](https://loong-kid.github.io/industry-books/mining/) | 돌 1톤에서 금속 1톤까지, 모든 광물 책의 바탕 |
+| 광물과 금속 | [구리](https://loong-kid.github.io/industry-books/copper/) | 전기가 지나가는 금속, 1만 년과 다음 10년 |
 
 ## 만들기
 

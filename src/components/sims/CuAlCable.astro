@@ -1,0 +1,83 @@
+---
+// 구리 책 14장: 같은 전기를 보내는 구리선 대 알루미늄선. 전도율 61%만큼 단면적을 키우면 무게는 절반,
+// 금속값은 구리/알루미늄 가격비에 따라 달라진다. 굵어진 케이블의 추가 비용을 넣으면 손익분기 가격비가 나온다.
+---
+<div class="sim" id="cac-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>구리선 대 알루미늄선: 몇 배 비싸지면 바꾸나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>구리 값(톤당)<output id="cac-cu-out"></output>
+        <input id="cac-cu" type="range" min="4000" max="16000" step="250" value="12500" />
+      </label>
+      <label>알루미늄 값(톤당)<output id="cac-al-out"></output>
+        <input id="cac-al" type="range" min="1500" max="4000" step="50" value="2700" />
+      </label>
+      <label>알루미늄으로 바꿀 때 추가 비용(1km당: 더 굵은 절연 · 접속부 · 공간 · 시공)<output id="cac-x-out"></output>
+        <input id="cac-x" type="range" min="0" max="15000" step="250" value="6000" />
+      </label>
+    </div>
+    <svg class="cac-svg" viewBox="0 0 620 150" role="img" aria-label="구리선과 알루미늄선의 1km당 비용 비교 막대">
+      <g id="cac-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>구리 ÷ 알루미늄 가격비</span><strong id="cac-r"></strong></div>
+      <div><span>1km당 금속 무게(구리 95mm² 대 알루미늄 156mm²)</span><strong id="cac-w"></strong></div>
+      <div><span>알루미늄으로 바꿔 아끼는 돈(1km당)</span><strong id="cac-s"></strong></div>
+      <div><span>손익분기 가격비(이보다 높으면 알루미늄이 싸다)</span><strong id="cac-be"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>추가 비용을 0으로 내려 보자. 손익분기 가격비가 약 0.5배로 떨어진다. 같은 전기를 보내는 알루미늄선은 구리선 무게의 절반쯤이라, 금속값만 보면 구리가 알루미늄보다 톤당 조금이라도 비싸면 알루미늄이 싸다. 1992년 이후 가격비는 가장 낮을 때도 1.06배였다. 그러니 구리가 남아 있는 이유는 금속값 바깥에 있다.</li>
+      <li>추가 비용을 6천 달러로 두고 구리 값을 내려 보자. 손익분기 가격비가 3배 안팎이 된다. 업계가 흔히 말하는 "3.5배"는 이런 부대 비용까지 넣은 감각이다.</li>
+      <li>2026년 10월 가격(구리 약 1만 4,500달러, 알루미늄 약 3,060달러, 4.74배)을 넣어 보자. 대부분의 가정에서 알루미늄이 크게 싸다. 그런데도 건물 배선이 구리로 남는 이유는 돈이 아니라 공간 · 안전 규정 · 접속 신뢰성이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 같은 저항(같은 전류)을 내도록 알루미늄 단면적을 구리의 1/0.61배(약 1.64배)로 키웠다. 구리 95mm²(밀도 8.96) 1km는 약 851kg, 알루미늄 156mm²(밀도 2.70) 1km는 약 421kg. 금속값은 LME 가격 그대로이고 가공비는 같다고 보았다. 추가 비용은 임의 기본값으로, 용도마다 크게 다르다.</p>
+</div>
+<style is:global>
+  #cac-sim .cac-svg { width: 100%; height: auto; }
+  #cac-sim .cac-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('cac-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const cuE = $('cac-cu') as HTMLInputElement, alE = $('cac-al') as HTMLInputElement, xE = $('cac-x') as HTMLInputElement;
+    const ACU = 95, AAL = 95 / 0.61, DCU = 8.96, DAL = 2.70;
+    const MCU = (ACU * 1e-6 * 1000 * DCU * 1000) / 1000; // 톤
+    const MAL = (AAL * 1e-6 * 1000 * DAL * 1000) / 1000;
+    const usd = (v: number) => `${Math.round(v).toLocaleString()}달러`;
+    function upd() {
+      const PC = +cuE.value, PA = +alE.value, X = +xE.value;
+      $('cac-cu-out').textContent = usd(PC);
+      $('cac-al-out').textContent = usd(PA);
+      $('cac-x-out').textContent = usd(X);
+      const cu = MCU * PC, al = MAL * PA, alT = al + X;
+      $('cac-r').textContent = `${(PC / PA).toFixed(2)}배`;
+      $('cac-w').textContent = `구리 ${Math.round(MCU * 1000)}kg 대 알루미늄 ${Math.round(MAL * 1000)}kg`;
+      const s = cu - alT;
+      $('cac-s').textContent = s >= 0 ? usd(s) : `오히려 ${usd(-s)} 더 든다`;
+      ($('cac-s') as HTMLElement).style.color = s < 0 ? 'var(--qday)' : '';
+      const be = alT / MCU / PA;
+      $('cac-be').textContent = `${be.toFixed(2)}배`;
+      const dr = $('cac-draw'); dr.innerHTML = '';
+      const max = Math.max(cu, alT, 1), X0 = 110, X1 = 590;
+      const bar = (y: number, label: string, parts: [number, string][]) => {
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 15, 'text-anchor': 'end' }, label));
+        let x = X0;
+        parts.forEach(([v, c]) => { const w = ((X1 - X0) * v) / max; dr.appendChild(el('rect', { x, y, width: Math.max(0, w), height: 22, fill: c, opacity: 0.88 })); x += w; });
+        const tot = parts.reduce((a, p) => a + p[0], 0);
+        dr.appendChild(el('text', { x: Math.min(x + 6, X1 - 4), y: y + 15, 'text-anchor': x + 6 > X1 - 60 ? 'end' : 'start', style: 'font-weight:700' }, usd(tot)));
+      };
+      bar(20, '구리선', [[cu, 'var(--qday)']]);
+      bar(64, '알루미늄선', [[al, 'var(--accent)'], [X, 'var(--ink-2)']]);
+      dr.appendChild(el('text', { x: X0, y: 120 }, '알루미늄선: 진한 칸 = 금속값, 회색 칸 = 추가 비용 (1km당)'));
+    }
+    [cuE, alE, xE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
