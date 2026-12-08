@@ -3,11 +3,69 @@ title: "공식 모음"
 part: ap
 order: 101
 label: "A"
-question: "본문에서 미뤄 둔 단위와 식은 무엇인가?"
+question: "본문의 공식을 한곳에서 보면?"
 goals:
-  - "단위와 식을 한곳에서 본다"
-status: outline
+  - "자주 쓰는 공식을 빠르게 찾는다"
+status: draft
 updated: 2026-12-08
+asOf: 2026-12-08
 ---
 
-(집필 예정)
+본문은 그림과 계산기로 설명하고, 공식은 여기에 모은다. 괄호는 처음 나온 장이다. 양자컴퓨터 책 3장의 [행렬 계산 참조 상자](../../quantum/gates/)와 함께 본다.
+
+## 벡터
+
+| 이름 | 공식 | 장 |
+|---|---|---|
+| 내적 | $\mathbf{u}\cdot\mathbf{v} = \sum_i u_i v_i = \|\mathbf{u}\|\|\mathbf{v}\|\cos\theta$ | 3 |
+| 길이 | $\|\mathbf{v}\| = \sqrt{\mathbf{v}\cdot\mathbf{v}}$ | 3 |
+| 코사인 유사도 | $\cos\theta = \dfrac{\mathbf{u}\cdot\mathbf{v}}{\|\mathbf{u}\|\|\mathbf{v}\|}$ | 3 |
+| 사영(v 위로 u) | $\mathrm{proj}_{\mathbf{v}}\mathbf{u} = \dfrac{\mathbf{u}\cdot\mathbf{v}}{\mathbf{v}\cdot\mathbf{v}}\mathbf{v}$ | 15 |
+
+## 행렬
+
+| 이름 | 공식 | 장 |
+|---|---|---|
+| 행렬 × 벡터 | $A\mathbf{x} = x_1\mathbf{a}_1 + \cdots + x_n\mathbf{a}_n$(열의 일차결합) | 6 |
+| 행렬 곱의 칸 | $(AB)_{ij} = \sum_k A_{ik}B_{kj}$ | 7 |
+| 결합 · 비교환 | $(AB)C = A(BC)$, 일반적으로 $AB \ne BA$ | 7 |
+| 전치의 곱 | $(AB)^\mathsf{T} = B^\mathsf{T}A^\mathsf{T}$ | 13 |
+| 2×2 행렬식 | $\det\begin{pmatrix} a & b \\ c & d\end{pmatrix} = ad - bc$ | 8 |
+| 곱의 행렬식 | $\det(AB) = \det A\,\det B$ | 8 |
+| 2×2 역행렬 | $\dfrac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a\end{pmatrix}$ | 9 |
+| 곱의 역행렬 | $(AB)^{-1} = B^{-1}A^{-1}$ | 9 |
+| 계수-영공간 정리 | $\mathrm{rank}(A) + \dim\mathrm{Null}(A) = n$ | 10 |
+
+## 고유값과 분해
+
+| 이름 | 공식 | 장 |
+|---|---|---|
+| 고유 방정식 | $A\mathbf{v} = \lambda\mathbf{v}$, $\det(A - \lambda I) = 0$ | 11 |
+| 2×2 특성방정식 | $\lambda^2 - (a + d)\lambda + (ad - bc) = 0$ | 11 |
+| 합 · 곱 | $\sum\lambda_i = \mathrm{tr}A$, $\prod\lambda_i = \det A$ | 11 |
+| 대각화 | $A = PDP^{-1}$, $A^k = PD^kP^{-1}$ | 12 |
+| 스펙트럴 정리 | $A = A^\mathsf{T} \Rightarrow A = Q\Lambda Q^\mathsf{T}$ | 13 |
+| 특잇값 분해 | $A = U\Sigma V^\mathsf{T} = \sum_i \sigma_i\mathbf{u}_i\mathbf{v}_i^\mathsf{T}$ | 14 |
+| 정규방정식 | $A^\mathsf{T}A\hat{\mathbf{x}} = A^\mathsf{T}\mathbf{b}$ | 15 |
+| QR 분해 | $A = QR$ | 15 |
+
+## 응용
+
+| 이름 | 공식 | 장 |
+|---|---|---|
+| 회전(2차원) | $\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta\end{pmatrix}$ | 6 |
+| 페이지랭크 | $\mathbf{r} = \frac{1-d}{N}\mathbf{1} + dM\mathbf{r}$ | 17 |
+| 어텐션 | $\mathrm{softmax}(QK^\mathsf{T}/\sqrt{d})V$ | 18 |
+| 연산량 | 토큰 생성 약 $2N$, 학습 토큰 약 $6N$ | 18 |
+| 유니터리 · 에르미트 | $U^\dagger U = I$, $H^\dagger = H$ | 19 |
+| 교환자 | $XP - PX = i\hbar I$ | 19 |
+
+## 비용
+
+| 계산 | 연산 수 |
+|---|---|
+| 내적(길이 n) | $2n$ |
+| 행렬 × 벡터(n × n) | $2n^2$ |
+| 행렬 × 행렬(n × n) | $2n^3$(이론 최선 $n^{2.371}$) |
+| 가우스 소거 · LU | 약 $\frac{2}{3}n^3$ |
+| 고유값 · SVD(조밀 행렬) | $O(n^3)$ |
