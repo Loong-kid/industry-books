@@ -528,6 +528,42 @@ export const books: Book[] = [
       { value: '4.27', label: '무작위 3-SAT 문제가 "거의 다 풀림"에서 "거의 다 안 풀림"으로 바뀌는 절과 변수의 비율. 가장 어려운 문제가 이 근처에 모인다(9장).', source: '무작위 3-SAT 상전이 연구', asOf: '—', level: 'peer' },
     ],
   },
+  {
+    id: 'linalg',
+    shelf: '수학',
+    title: '선형대수학',
+    subtitle: '화살표 하나에서 AI의 행렬 곱까지',
+    lede:
+      '선형대수학은 왜 현대 기술의 공용어가 되었나. 화살표(벡터)와 그 덧셈에서 출발해, 행렬을 "공간을 휘는 변환"으로 보고, 행렬식 · 역행렬 · 계수 · 고유값 · 특잇값 분해를 그림과 계산기로 따라간다. 이어 컴퓨터 그래픽, 구글 페이지랭크, 최소제곱 회귀, AI 언어 모델, 양자역학, GPU와 행렬 계산 산업까지 한 줄로 이어 읽는다. 공식은 부록 A에 모으고, 본문은 직관을 먼저 쌓는다.',
+    status: '골격 · 집필 중',
+    started: '2026-12-08',
+    parts: [
+      { id: 'p1', label: 'I', title: '벡터와 공간', blurb: '화살표, 내적, 일차결합, 기저와 차원' },
+      { id: 'p2', label: 'II', title: '행렬은 변환이다', blurb: '변환, 곱, 행렬식, 역행렬과 연립방정식, 계수' },
+      { id: 'p3', label: 'III', title: '고유값과 분해', blurb: '고유벡터, 대각화, 대칭 행렬, SVD, 최소제곱' },
+      { id: 'p4', label: 'IV', title: '세상의 선형대수', blurb: '그래픽, 페이지랭크, AI, 양자, 행렬 계산 산업' },
+      { id: 'ap', label: '부록', title: '연구 장부', blurb: '공식 모음, 연표, 용어, 확인할 것들' },
+    ],
+    stackTitle: '개념 지도',
+    stack: [
+      { layer: '응용', who: '그래픽 · 페이지랭크 · AI · 양자 · 회귀', to: 'machine-learning' },
+      { layer: '분해', who: '고유값 분해 · 특잇값 분해(SVD) · QR · 최소제곱', to: 'svd' },
+      { layer: '변환', who: '행렬 · 행렬 곱 · 행렬식 · 역행렬 · 계수', to: 'matrices-as-maps' },
+      { layer: '공간', who: '벡터 · 내적 · 일차결합 · 기저 · 차원', to: 'vectors' },
+      { layer: '계산', who: 'BLAS · GPU · 행렬 곱 지수 ω · 수치 안정성', to: 'computing' },
+    ],
+    thread: {
+      title: 'AI 단어 하나의 계산서',
+      text:
+        '"AI 언어 모델이 단어(토큰) 하나를 만들 때 컴퓨터 안에서는 무슨 계산이 일어나고, 몇 번의 곱셈이 필요하며, 왜 GPU가 필요한가?" 이 질문 하나를 장마다 들고 다닌다. 단어를 벡터로(2장), 의미의 비교를 내적으로(3장), 층 하나를 행렬 곱으로(6 · 7장), 압축을 저계수 분해로(14장) 한 칸씩 채운다. 18장에서 합산하고 20장에서 하드웨어로 잇는다.',
+    },
+    keyNumbers: [
+      { value: '2×N', unit: '연산/토큰', label: '매개변수 N개짜리 언어 모델이 토큰 하나를 만들 때 드는 곱셈 · 덧셈 수의 어림값. 거의 전부 행렬 곱이다(18장).', source: '스케일링 법칙 문헌(Kaplan 등, 2020)', asOf: '2020', level: 'peer' },
+      { value: '2.371', label: 'n×n 행렬 곱셈에 필요한 시간 n^ω의 지수 ω의 현재 최선 상한. 단순한 방법은 3, 이론적 하한은 2다(20장).', source: 'Alman 등(2024)', asOf: '2024', level: 'peer' },
+      { value: '250억', unit: '달러', label: '구글 페이지랭크를 두고 수학자들이 붙인 별명 "250억 달러짜리 고유벡터"(17장).', source: 'Bryan · Leise(2006), SIAM Review', asOf: '2006', level: 'peer' },
+      { value: '10¹⁸', unit: '연산/초', label: '최신 슈퍼컴퓨터 순위(TOP500)는 거대한 연립방정식을 푸는 속도(LINPACK)로 매긴다. 상위 기계는 1엑사플롭스(초당 10¹⁸)를 넘는다(20장).', source: 'TOP500', asOf: '2025', level: 'official' },
+    ],
+  },
 ];
 
 export const levelText: Record<KeyNumber['level'], string> = {
