@@ -599,6 +599,9 @@ export const books: Book[] = [
       { value: '110억', unit: '달러', label: '2031년 전력용 SiC 소자 시장 전망(연 20% 성장). 800볼트 전기차가 가장 큰 몫이다(15장).', source: '욜 그룹(Yole) Power SiC 2026 보도', asOf: '2026', level: 'press' },
       { value: '20억', unit: '달러 × 2', label: '2026년 3월 엔비디아가 루멘텀과 코히런트에 각각 투자한 금액. 인화인듐 레이저 생산 능력을 먼저 확보하려는 것이다(9장).', source: '엔비디아 발표 보도', asOf: '2026-03', level: 'press' },
       { value: '2025-09-29', label: 'SiC 기판 1위 울프스피드가 파산 보호(챕터 11) 절차를 마치고 나온 날. 부채를 대부분 출자 전환했다(16장).', source: '울프스피드 10-K', asOf: '2026-08', level: 'official' },
+    ],
+  },
+  {
     id: 'mining',
     shelf: '광물과 금속',
     title: '광산에서 금속까지',
