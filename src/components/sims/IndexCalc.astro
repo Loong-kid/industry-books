@@ -1,0 +1,180 @@
+---
+// 암호학 6장: 수체 체의 뼈대인 "지수 계산법(index calculus)"을 작은 소수 p로 직접 돌린다.
+// ① 관계 모으기 + ② 연립방정식(사전 계산, p마다 한 번) → ③ 목표 하나 풀기(하강). p = 2q+1(안전 소수), 일차방정식은 mod q와 mod 2에서 따로 풀어 합친다.
+---
+<div class="sim" id="ixc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>작은 소수로 해 보는 "체" 공격: 사전 계산과 개별 풀이</h4>
+  </div>
+  <div class="sim-body">
+    <div class="ixc-ps" role="radiogroup" aria-label="소수 p 크기">
+      <button type="button" data-p="0" class="on">p = 1,019</button>
+      <button type="button" data-p="1">p = 100,043</button>
+      <button type="button" data-p="2">p = 10,000,223</button>
+    </div>
+    <p class="ixc-cap" id="ixc-info"></p>
+
+    <p class="ixc-step">① 관계 모으기 <span>(사전 계산: 이 p에 한 번)</span></p>
+    <div class="ixc-btns"><button type="button" id="ixc-collect">g의 거듭제곱 중 작은 소수로만 쪼개지는 것 모으기</button></div>
+    <div class="ixc-log" id="ixc-log1"></div>
+
+    <p class="ixc-step">② 연립방정식 풀기 <span>(사전 계산)</span></p>
+    <div class="ixc-table" id="ixc-table"><span class="ixc-cap">①을 끝내면 작은 소수들의 로그가 여기 채워진다.</span></div>
+
+    <p class="ixc-step">③ 목표 하나 풀기 <span>(하강: 대화 하나마다)</span></p>
+    <div class="ixc-btns">
+      <button type="button" id="ixc-solve" disabled>새 목표 h를 골라 로그 구하기</button>
+    </div>
+    <div class="ixc-log" id="ixc-log2"></div>
+
+    <div class="sim-out">
+      <div><span>사전 계산에 쓴 시도</span><strong id="ixc-pre">-</strong></div>
+      <div><span>목표 하나에 쓴 시도(평균)</span><strong id="ixc-desc">-</strong></div>
+      <div><span>이브처럼 1부터 시험하면(평균)</span><strong id="ixc-brute">-</strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>p = 1,019에서 ①을 누르자. g^k를 p로 나눈 나머지 중 2 · 3 · 5 · …처럼 작은 소수로만 쪼개지는 것("매끈한 수")만 남긴다. 걸러진 줄 하나하나가 "작은 소수들의 로그"에 대한 일차방정식이다.</li>
+      <li>방정식이 소수 개수보다 조금 많이 모이면 ②가 풀린다. 이제 이 p에서는 작은 소수의 로그를 다 안다.</li>
+      <li>③을 여러 번 눌러 보자. 목표가 바뀌어도 ①②는 다시 하지 않는다. 목표 하나는 몇 번의 시도로 끝난다. Logjam이 노린 것이 이 구조다.</li>
+      <li>p를 1,000만 단위로 키우자. 1부터 시험하는 방법은 500만 번이 필요하지만, 체 방식은 사전 계산 몇천 번, 목표 하나 몇십 번이다. p가 커질수록 차이가 벌어진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">이 계산기는 수체 체의 조상인 "지수 계산법"이다. 매끈한 수 찾기를 체 대신 나눗셈으로 했고, 수체(두 번째 수 체계)는 쓰지 않았다. p는 p = 2q + 1(q도 소수)인 안전 소수, g는 그 원시근이다. 실제 2048비트 공격은 이 뼈대 위에서 매끈한 수가 나올 확률을 높이는 기법(수체)과 수백만 × 수백만 크기의 연립방정식 풀이를 쓴다.</p>
+</div>
+<style is:global>
+  #ixc-sim .ixc-ps, #ixc-sim .ixc-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  #ixc-sim .ixc-ps button, #ixc-sim .ixc-btns button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #ixc-sim .ixc-ps button.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+  #ixc-sim .ixc-btns button:disabled { opacity: .45; cursor: default; }
+  #ixc-sim .ixc-step { margin: .4rem 0 0; font-weight: 700; color: var(--ink); }
+  #ixc-sim .ixc-step span, #ixc-sim .ixc-cap { font-weight: 400; font-size: .82rem; color: var(--ink-3); }
+  #ixc-sim .ixc-cap { margin: 0; }
+  #ixc-sim .ixc-log { font-family: ui-monospace, Consolas, monospace; font-size: .78rem; background: var(--bg); border-radius: 8px; padding: .4rem .6rem; max-height: 13.5em; overflow-y: auto; display: grid; gap: 1px; min-height: 1.6em; }
+  #ixc-sim .ixc-log div { color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #ixc-sim .ixc-log div.ok { color: var(--ink); }
+  #ixc-sim .ixc-log div.ok b { color: var(--accent); }
+  #ixc-sim .ixc-log div.res { color: var(--accent); font-weight: 700; white-space: normal; }
+  #ixc-sim .ixc-table { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 4px; font-family: ui-monospace, Consolas, monospace; font-size: .8rem; }
+  #ixc-sim .ixc-table > div { background: var(--bg); border-radius: 5px; padding: 3px 6px; color: var(--ink); }
+  #ixc-sim .ixc-table > div i { color: var(--ink-3); font-style: normal; }
+</style>
+<script>
+  const root = document.getElementById('ixc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const PRESETS = [
+      { p: 1019, g: 2, nb: 8 },
+      { p: 100043, g: 2, nb: 12 },
+      { p: 10000223, g: 5, nb: 20 },
+    ];
+    const PR = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71];
+    const mulmod = (a: number, b: number, m: number) => (a * b) % m; // p < 10^8 이라 a*b < 2^53
+    const powmod = (b: number, e: number, m: number) => { let r = 1; b %= m; while (e > 0) { if (e & 1) r = mulmod(r, b, m); b = mulmod(b, b, m); e = Math.floor(e / 2); } return r; };
+    const inv = (a: number, m: number) => powmod(((a % m) + m) % m, m - 2, m); // m 소수
+    const sup = (n: number) => (n === 1 ? '' : String(n).split('').map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join(''));
+    const fmt = (n: number) => n.toLocaleString();
+    const rnd = (n: number) => Math.floor(Math.random() * n);
+
+    let cur = PRESETS[0], fb: number[] = [], rels: { e: number[]; k: number }[] = [], L: number[] | null = null;
+    let preTries = 0, descTotal = 0, descN = 0, busy = false;
+
+    const factor = (x: number) => {
+      const e = new Array(fb.length).fill(0);
+      for (let i = 0; i < fb.length; i++) while (x % fb[i] === 0) { x /= fb[i]; e[i]++; }
+      return x === 1 ? e : null;
+    };
+    const showFac = (e: number[]) => e.map((v, i) => (v ? `${fb[i]}${sup(v)}` : '')).filter(Boolean).join('·');
+    // 소수 m 위 가우스 소거. 해가 하나로 정해지지 않으면 null.
+    const solve = (m: number) => {
+      const n = fb.length;
+      const M = rels.map((r) => [...r.e.map((v) => v % m), r.k % m]);
+      let row = 0;
+      for (let c = 0; c < n; c++) {
+        let pr = -1;
+        for (let i = row; i < M.length; i++) if (M[i][c] % m) { pr = i; break; }
+        if (pr < 0) return null;
+        [M[row], M[pr]] = [M[pr], M[row]];
+        const iv = inv(M[row][c], m);
+        M[row] = M[row].map((v) => mulmod(v, iv, m));
+        for (let i = 0; i < M.length; i++) if (i !== row && M[i][c]) { const f = M[i][c]; M[i] = M[i].map((v, j) => (((v - mulmod(f, M[row][j], m)) % m) + m) % m); }
+        row++;
+      }
+      return M.slice(0, n).map((r) => r[n]);
+    };
+    const tryFinish = () => {
+      const q = (cur.p - 1) / 2;
+      const a = solve(q), b = solve(2);
+      if (!a || !b) return false;
+      L = a.map((x, i) => (x % 2 === b[i] ? x : x + q)); // 중국인의 나머지 정리: mod q, mod 2 → mod 2q
+      return L.every((l, i) => powmod(cur.g, l, cur.p) === fb[i]);
+    };
+    const addLine = (box: HTMLElement, html: string, cls = '') => {
+      const d = document.createElement('div'); if (cls) d.className = cls; d.innerHTML = html; box.appendChild(d);
+      while (box.children.length > 60) box.removeChild(box.firstChild!);
+      box.scrollTop = box.scrollHeight;
+    };
+
+    const reset = () => {
+      fb = PR.slice(0, cur.nb); rels = []; L = null; preTries = 0; descTotal = 0; descN = 0;
+      $('ixc-info').textContent = `g = ${cur.g}. 작은 소수 ${fb.length}개(2 ~ ${fb[fb.length - 1]})를 "인수 기지"로 쓴다. 목표: g^x ≡ h (mod p)인 x 찾기.`;
+      $('ixc-log1').innerHTML = ''; $('ixc-log2').innerHTML = '';
+      $('ixc-table').innerHTML = '<span class="ixc-cap">①을 끝내면 작은 소수들의 로그가 여기 채워진다.</span>';
+      $('ixc-pre').textContent = '-'; $('ixc-desc').textContent = '-';
+      $('ixc-brute').textContent = `${fmt(Math.round((cur.p - 1) / 2))}번`;
+      ($('ixc-solve') as HTMLButtonElement).disabled = true;
+      ($('ixc-collect') as HTMLButtonElement).disabled = false;
+    };
+    root.querySelectorAll<HTMLButtonElement>('.ixc-ps button').forEach((b) => b.addEventListener('click', () => {
+      if (busy) return;
+      root.querySelectorAll('.ixc-ps button').forEach((x) => x.classList.toggle('on', x === b));
+      cur = PRESETS[+b.dataset.p!]; reset();
+    }));
+
+    $('ixc-collect').addEventListener('click', () => {
+      if (busy || L) return;
+      busy = true; ($('ixc-collect') as HTMLButtonElement).disabled = true;
+      const box = $('ixc-log1');
+      const per = cur.p < 2000 ? 1 : cur.p < 200000 ? 4 : 40; // 큰 p는 한 번에 여러 개 시험
+      const tick = () => {
+        for (let t = 0; t < per; t++) {
+          preTries++;
+          const k = 1 + rnd(cur.p - 2), v = powmod(cur.g, k, cur.p), e = factor(v);
+          if (e) { rels.push({ e, k }); addLine(box, `${cur.g}^${k} ≡ ${fmt(v)} = <b>${showFac(e)}</b> → ${k} ≡ ${e.map((x, i) => (x ? `${x > 1 ? x : ''}L(${fb[i]})` : '')).filter(Boolean).join(' + ')}`, 'ok'); }
+          else if (per === 1 || t === per - 1) addLine(box, `${cur.g}^${k} ≡ ${fmt(v)} · 큰 소인수가 남아 버림`);
+          if (rels.length >= fb.length && rels.length % 2 === 0 && tryFinish()) break;
+        }
+        $('ixc-pre').textContent = `${fmt(preTries)}번 (방정식 ${rels.length}개)`;
+        if (L) {
+          busy = false;
+          addLine(box, `방정식 ${rels.length}개 모음. 시도 ${fmt(preTries)}번 중 ${rels.length}개만 체를 통과했다.`, 'res');
+          const tb = $('ixc-table'); tb.innerHTML = '';
+          fb.forEach((b, i) => { const d = document.createElement('div'); d.innerHTML = `L(${b}) = ${fmt(L![i])}`; d.title = `${cur.g}^${L![i]} mod ${cur.p} = ${b}`; tb.appendChild(d); });
+          ($('ixc-solve') as HTMLButtonElement).disabled = false;
+        } else setTimeout(tick, cur.p < 2000 ? 60 : 30);
+      };
+      tick();
+    });
+
+    $('ixc-solve').addEventListener('click', () => {
+      if (!L) return;
+      const box = $('ixc-log2');
+      const h = 2 + rnd(cur.p - 3);
+      addLine(box, `목표 h = ${fmt(h)}`, 'res');
+      let tries = 0;
+      for (;;) {
+        tries++;
+        const s = rnd(cur.p - 1), v = mulmod(h, powmod(cur.g, s, cur.p), cur.p), e = factor(v);
+        if (!e) { if (tries <= 6) addLine(box, `h · ${cur.g}^${s} ≡ ${fmt(v)} · 탈락`); continue; }
+        const x = (((e.reduce((acc, ei, i) => acc + ei * L![i], 0) - s) % (cur.p - 1)) + (cur.p - 1)) % (cur.p - 1);
+        if (tries > 6) addLine(box, `… 탈락 ${tries - 7}번 더`);
+        addLine(box, `h · ${cur.g}^${s} ≡ ${fmt(v)} = <b>${showFac(e)}</b>`, 'ok');
+        addLine(box, `x = ${e.map((ei, i) => (ei ? `${ei > 1 ? ei + '·' : ''}L(${fb[i]})` : '')).filter(Boolean).join(' + ')} − ${s} = ${fmt(x)} (검산: ${cur.g}^${fmt(x)} mod p = ${fmt(powmod(cur.g, x, cur.p))}) · 시도 ${tries}번`, 'res');
+        break;
+      }
+      descTotal += tries; descN++;
+      $('ixc-desc').textContent = `${(descTotal / descN).toFixed(1)}번 (목표 ${descN}개)`;
+    });
+    reset();
+  }
+</script>

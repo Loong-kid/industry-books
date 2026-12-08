@@ -1,0 +1,318 @@
+---
+// 암호학 3장: 실제 에니그마 I 배선(회전자 I~V, 반사판 B · C)으로 동작하는 기계 + 크립 위치 거르기 + 단순화한 봄브 탐색.
+// 배선 · 노치는 공개된 에니그마 I 값. 시험값: I-II-III, 반사판 B, 링 AAA, 위치 AAA에서 AAAAA → BDZGO.
+const rows = ['QWERTZUIO', 'ASDFGHJK', 'PYXCVBNML'];
+const rotorNames = ['I', 'II', 'III', 'IV', 'V'];
+const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const slots = ['왼쪽', '가운데', '오른쪽'];
+---
+<div class="sim" id="eng-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>에니그마 I 직접 치기, 그리고 크립으로 깨 보기</h4>
+  </div>
+  <div class="sim-body">
+    <p class="eng-step">① 기계</p>
+    <div class="eng-set">
+      <label class="eng-ukw">반사판
+        <select id="eng-ukw"><option value="B">B</option><option value="C">C</option></select>
+      </label>
+      {slots.map((s, i) => (
+        <div class="eng-slot">
+          <span class="eng-slot-name">{s}</span>
+          <select class="eng-rot" data-i={i}>{rotorNames.map((r, j) => <option value={r} selected={j === i}>{r}</option>)}</select>
+          <button type="button" class="eng-up" data-i={i} aria-label={`${s} 회전자 앞으로`}>▲</button>
+          <span class="eng-win" data-i={i}>A</span>
+          <button type="button" class="eng-dn" data-i={i} aria-label={`${s} 회전자 뒤로`}>▼</button>
+          <label class="eng-ring">링<select class="eng-rg" data-i={i}>{AZ.map((l) => <option value={l}>{l}</option>)}</select></label>
+        </div>
+      ))}
+    </div>
+    <label class="eng-plug-l">플러그보드(두 글자씩 띄어 쓰기, 최대 10쌍)
+      <input id="eng-plug" type="text" spellcheck="false" autocomplete="off" placeholder="예: AV BS CG" />
+    </label>
+    <p class="eng-err" id="eng-err"></p>
+
+    <div class="eng-lamps" id="eng-lamps">
+      {rows.map((r) => <div class="eng-row">{r.split('').map((c) => <span class="eng-lamp" data-c={c}>{c}</span>)}</div>)}
+    </div>
+    <div class="eng-keys" id="eng-keys" tabindex="0" aria-label="에니그마 자판. 누르거나 이 칸을 고른 뒤 키보드로 친다">
+      {rows.map((r) => <div class="eng-row">{r.split('').map((c) => <button type="button" class="eng-key" data-c={c} tabindex="-1">{c}</button>)}</div>)}
+    </div>
+    <p class="eng-path" id="eng-path">자판을 누르면 전류가 지나는 길이 여기 나온다.</p>
+    <div class="eng-tape">
+      <div><span>친 글자</span><code id="eng-tin"></code></div>
+      <div><span>켜진 램프</span><code id="eng-tout"></code></div>
+    </div>
+    <label class="eng-bulk">한꺼번에 치기(영문만, 나머지는 무시)
+      <textarea id="eng-bulk" rows="2" spellcheck="false">AAAAA</textarea>
+    </label>
+    <div class="eng-btns">
+      <button type="button" id="eng-type">위 글자 치기</button>
+      <button type="button" id="eng-swap">켜진 램프를 위 칸에 옮기기</button>
+      <button type="button" id="eng-reset">시작 위치로 되돌리고 테이프 지우기</button>
+    </div>
+
+    <p class="eng-step">② 크립 겹치기: 독일 기상선이 보낸 암호문</p>
+    <p class="eng-note">나포한 설정표 조각에서 오늘의 <b>링 설정(F · K · R)</b>과 <b>플러그보드</b>는 알아냈다. 모르는 것은 <b>회전자 순서</b>와 <b>시작 위치</b>다. 이 기상선은 늘 앞머리 20글자 안쪽에 WETTERBERICHT(날씨 보고)를 넣는다.</p>
+    <div class="eng-crib" id="eng-crib"></div>
+    <div class="sim-controls">
+      <label>크립을 놓을 위치<output id="eng-off-out"></output>
+        <input id="eng-off" type="range" min="0" max="10" step="1" value="0" />
+      </label>
+    </div>
+    <p class="eng-cap" id="eng-okpos"></p>
+
+    <p class="eng-step">③ 봄브: 남은 위치에서 설정 찾기</p>
+    <div class="eng-btns">
+      <button type="button" id="eng-bombe">이 위치로 봄브 돌리기</button>
+      <button type="button" id="eng-all">앞 20글자 안 가능한 위치 전부 돌리기</button>
+      <button type="button" id="eng-load" disabled>찾은 설정을 ① 기계에 넣기</button>
+    </div>
+    <div class="eng-bar"><i id="eng-bar"></i></div>
+    <div class="sim-out">
+      <div><span>시험한 설정</span><strong id="eng-tried">0</strong></div>
+      <div><span>크립과 모순 없는 설정</span><strong id="eng-found">-</strong></div>
+      <div><span>걸린 시간</span><strong id="eng-time">-</strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>① 기본 설정(I-II-III, 링 AAA, 위치 AAA)에서 A를 다섯 번 치면 BDZGO가 켜진다. 실제 에니그마 I의 시험값과 같다. 칠 때마다 오른쪽 창이 한 칸씩 돈다.</li>
+      <li>"켜진 램프를 위 칸에 옮기기"를 누르고 시작 위치로 되돌려 치면 AAAAA가 나온다. 반사판 덕분에 암호화와 복호화가 같은 조작이다.</li>
+      <li>가운데 회전자의 이중 스텝: 위치를 A · D · U로 맞추고 세 번 쳐 보자. 창이 ADV → AEW → BFX로 바뀐다. 가운데가 두 번 연달아 돈다.</li>
+      <li>② 크립을 밀어 보자. 크립 글자와 바로 위 암호문 글자가 같은 칸(빨간색)이 하나라도 있으면 그 위치는 불가능하다. 에니그마는 글자를 자기 자신으로 바꾸지 않으니까.</li>
+      <li>③ 남은 위치 하나를 골라 봄브를 돌리자. 틀린 위치면 모순 없는 설정이 0개, 맞는 위치면 딱 하나가 나온다. 귀찮으면 "전부 돌리기"로 앞쪽 후보 위치를 차례로 다 시험한다. 그 설정을 기계에 넣고 암호문을 치면 날씨 보고가 읽힌다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">회전자 I~V와 반사판 B · C의 배선, 노치 위치(I Q, II E, III V, IV J, V Z), 이중 스텝은 공개된 에니그마 I 값 그대로다. 해군의 4회전자 M4는 넣지 않았다. ③은 단순화했다. 실제 봄브는 플러그보드를 모른 채 크립의 글자 고리에서 모순을 찾아 플러그보드까지 추론했고, 회전자 순서 하나당 위치 17,576개를 전기 기계로 돌렸다. 여기서는 플러그보드를 안다고 두고, 회전자 순서 60가지 × 시작 위치 17,576가지 = 1,054,560가지를 브라우저가 하나씩 시험한다. 과제 암호문은 이 책이 지은 문장을 숨긴 설정으로 암호화한 것이다.</p>
+</div>
+<style is:global>
+  #eng-sim .eng-step { margin: .4rem 0 0; font-weight: 700; color: var(--ink); }
+  #eng-sim .eng-note, #eng-sim .eng-cap { font-size: .85rem; color: var(--ink-2); margin: 0; }
+  #eng-sim .eng-set { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+  #eng-sim .eng-ukw { display: grid; gap: 4px; font-size: .8rem; color: var(--ink-3); align-content: center; }
+  #eng-sim .eng-slot { display: grid; justify-items: center; gap: 3px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font-size: .8rem; color: var(--ink-3); }
+  #eng-sim select { font: inherit; font-size: .85rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); padding: 1px 2px; }
+  #eng-sim .eng-slot button { font: inherit; font-size: .7rem; line-height: 1; padding: 2px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink-2); cursor: pointer; }
+  #eng-sim .eng-win { font-family: ui-monospace, Consolas, monospace; font-size: 1.3rem; font-weight: 700; color: var(--ink); background: var(--surface); border: 2px solid var(--ink-3); border-radius: 4px; width: 2rem; text-align: center; }
+  #eng-sim .eng-ring { display: flex; gap: 4px; align-items: center; }
+  #eng-sim .eng-plug-l, #eng-sim .eng-bulk { display: grid; gap: 4px; font-size: .85rem; color: var(--ink-2); }
+  #eng-sim .eng-plug-l input, #eng-sim .eng-bulk textarea { font-family: ui-monospace, Consolas, monospace; font-size: .9rem; text-transform: uppercase; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); padding: .3rem .5rem; }
+  #eng-sim .eng-err { color: var(--qday); font-size: .8rem; margin: -.4rem 0 0; min-height: 1em; }
+  #eng-sim .eng-lamps, #eng-sim .eng-keys { display: grid; gap: 5px; justify-items: center; padding: .5rem; border-radius: 8px; }
+  #eng-sim .eng-lamps { background: var(--bg); }
+  #eng-sim .eng-keys { outline: none; }
+  #eng-sim .eng-keys:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+  #eng-sim .eng-row { display: flex; gap: 5px; }
+  #eng-sim .eng-lamp, #eng-sim .eng-key { width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center; font-family: ui-monospace, Consolas, monospace; font-size: .9rem; font-weight: 700; }
+  #eng-sim .eng-lamp { border: 1px solid var(--line); color: var(--ink-3); background: var(--surface); transition: background .12s, color .12s; }
+  #eng-sim .eng-lamp.on { background: #f2c14e; color: #2b2100; border-color: #d9a520; box-shadow: 0 0 10px #f2c14e; }
+  #eng-sim .eng-key { border: 2px solid var(--ink-3); background: var(--ink); color: var(--surface); cursor: pointer; padding: 0; }
+  #eng-sim .eng-key:active, #eng-sim .eng-key.down { transform: translateY(1px); background: var(--ink-2); }
+  #eng-sim .eng-path { font-size: .8rem; color: var(--ink-2); margin: 0; font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+  #eng-sim .eng-tape { display: grid; gap: 4px; font-size: .8rem; color: var(--ink-3); }
+  #eng-sim .eng-tape div { display: grid; grid-template-columns: 5.5em 1fr; gap: 8px; }
+  #eng-sim .eng-tape code { font-size: .9rem; color: var(--ink); overflow-wrap: anywhere; min-height: 1.2em; }
+  #eng-sim .eng-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  #eng-sim .eng-btns button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #eng-sim .eng-btns button:disabled { opacity: .45; cursor: default; }
+  #eng-sim .eng-crib { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1px; overflow-x: auto; font-family: ui-monospace, Consolas, monospace; font-size: .78rem; background: var(--bg); border-radius: 8px; padding: .4rem; }
+  #eng-sim .eng-crib span { display: grid; justify-items: center; min-width: 1.05em; line-height: 1.35; color: var(--ink-3); }
+  #eng-sim .eng-crib b { color: var(--accent); }
+  #eng-sim .eng-crib .x { background: color-mix(in srgb, var(--qday) 22%, transparent); border-radius: 3px; }
+  #eng-sim .eng-crib .x b { color: var(--qday); }
+  #eng-sim .eng-bar { height: 8px; border-radius: 4px; background: var(--bg); overflow: hidden; }
+  #eng-sim .eng-bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+  #eng-sim .eng-ok { color: var(--accent); font-weight: 700; }
+  @media (max-width: 560px) { #eng-sim .eng-lamp, #eng-sim .eng-key { width: 1.75rem; height: 1.75rem; font-size: .78rem; } #eng-sim .eng-row { gap: 3px; } }
+</style>
+<script>
+  const root = document.getElementById('eng-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const ROT: Record<string, [string, string]> = {
+      I: ['EKMFLGDQVZNTOWYHXUSPAIBRCJ', 'Q'], II: ['AJDKSIRUXBLHWTMCQGZNPYFVOE', 'E'], III: ['BDFHJLCPRTXVZNYEIWGAKMUSQO', 'V'],
+      IV: ['ESOVPZJAYQUIRHXLNFTGKDCMWB', 'J'], V: ['VZBRGITYUPSDNHLXAWMJQOFECK', 'Z'],
+    };
+    const UKW: Record<string, string> = { B: 'YRUHQSLDPXNGOKMIEBFZCWVJAT', C: 'FVPJIAOYEDRZXWGCTKUQSBNMHL' };
+    const NAMES = ['I', 'II', 'III', 'IV', 'V'];
+    const FWD: Record<string, number[]> = {}, BWD: Record<string, number[]> = {}, NOTCH: Record<string, number> = {};
+    for (const n of NAMES) {
+      const w = ROT[n][0]; FWD[n] = [...w].map((c) => A.indexOf(c));
+      BWD[n] = new Array(26); FWD[n].forEach((v, i) => (BWD[n][v] = i)); NOTCH[n] = A.indexOf(ROT[n][1]);
+    }
+    const REF: Record<string, number[]> = { B: [...UKW.B].map((c) => A.indexOf(c)), C: [...UKW.C].map((c) => A.indexOf(c)) };
+    const md = (x: number) => ((x % 26) + 26) % 26;
+
+    type Cfg = { order: string[]; rings: number[]; ukw: string; plug: number[] };
+    const parsePlug = (s: string): number[] | string => {
+      const pb = Array.from({ length: 26 }, (_, i) => i);
+      const prs = s.toUpperCase().replace(/[^A-Z ]/g, ' ').split(/\s+/).filter(Boolean);
+      if (prs.length > 10) return '전선은 10개까지다.';
+      const used = new Set<string>();
+      for (const p of prs) {
+        if (p.length !== 2 || p[0] === p[1]) return `"${p}"는 서로 다른 두 글자여야 한다.`;
+        for (const c of p) { if (used.has(c)) return `${c}가 두 번 쓰였다. 한 글자에는 전선 하나만 꽂는다.`; used.add(c); }
+        const a = A.indexOf(p[0]), b = A.indexOf(p[1]); pb[a] = b; pb[b] = a;
+      }
+      return pb;
+    };
+    const step = (pos: number[], order: string[]) => {
+      if (pos[1] === NOTCH[order[1]]) { pos[0] = md(pos[0] + 1); pos[1] = md(pos[1] + 1); }
+      else if (pos[2] === NOTCH[order[2]]) pos[1] = md(pos[1] + 1);
+      pos[2] = md(pos[2] + 1);
+    };
+    // 한 글자 통과(위치는 이미 돈 상태). trace가 있으면 단계별 글자를 담는다.
+    const pass = (c: number, pos: number[], cfg: Cfg, trace?: string[]) => {
+      c = cfg.plug[c]; trace?.push(A[c]);
+      for (let i = 2; i >= 0; i--) { const s = pos[i] - cfg.rings[i]; c = md(FWD[cfg.order[i]][md(c + s)] - s); trace?.push(A[c]); }
+      c = REF[cfg.ukw][c]; trace?.push(A[c]);
+      for (let i = 0; i < 3; i++) { const s = pos[i] - cfg.rings[i]; c = md(BWD[cfg.order[i]][md(c + s)] - s); trace?.push(A[c]); }
+      c = cfg.plug[c]; trace?.push(A[c]);
+      return c;
+    };
+    const encText = (t: string, cfg: Cfg, start: number[]) => {
+      const pos = start.slice(); let out = '';
+      for (const ch of t) { step(pos, cfg.order); out += A[pass(A.indexOf(ch), pos, cfg)]; }
+      return out;
+    };
+    const grp = (s: string) => s.replace(/(.{5})/g, '$1 ').trim();
+
+    // ---------- ① 기계 ----------
+    const rotSel = [...root.querySelectorAll<HTMLSelectElement>('.eng-rot')];
+    const ringSel = [...root.querySelectorAll<HTMLSelectElement>('.eng-rg')];
+    const wins = [...root.querySelectorAll<HTMLElement>('.eng-win')];
+    const ukwSel = $('eng-ukw') as HTMLSelectElement, plugIn = $('eng-plug') as HTMLInputElement;
+    const lamps = new Map([...root.querySelectorAll<HTMLElement>('.eng-lamp')].map((e) => [e.dataset.c!, e]));
+    let pos = [0, 0, 0], start = [0, 0, 0], tin = '', tout = '', cfg: Cfg | null = null;
+
+    const readCfg = (): Cfg | null => {
+      const order = rotSel.map((s) => s.value);
+      if (new Set(order).size < 3) { $('eng-err').textContent = '같은 회전자를 두 자리에 끼울 수 없다.'; return null; }
+      const plug = parsePlug(plugIn.value);
+      if (typeof plug === 'string') { $('eng-err').textContent = plug; return null; }
+      $('eng-err').textContent = '';
+      return { order, rings: ringSel.map((s) => A.indexOf(s.value)), ukw: ukwSel.value, plug };
+    };
+    const showWins = () => wins.forEach((w, i) => (w.textContent = A[pos[i]]));
+    const showTape = () => { $('eng-tin').textContent = grp(tin); $('eng-tout').textContent = grp(tout); };
+    const resetTape = () => { tin = ''; tout = ''; start = pos.slice(); showTape(); lamps.forEach((l) => l.classList.remove('on')); $('eng-path').textContent = '자판을 누르면 전류가 지나는 길이 여기 나온다.'; };
+    const onCfg = () => { cfg = readCfg(); resetTape(); };
+    [...rotSel, ...ringSel, ukwSel].forEach((e) => e.addEventListener('change', onCfg));
+    plugIn.addEventListener('input', onCfg);
+    root.querySelectorAll<HTMLButtonElement>('.eng-up, .eng-dn').forEach((b) =>
+      b.addEventListener('click', () => { const i = +b.dataset.i!; pos[i] = md(pos[i] + (b.classList.contains('eng-up') ? 1 : -1)); showWins(); resetTape(); }));
+
+    let lampTimer = 0;
+    const press = (ch: string, show = true) => {
+      if (!cfg) return;
+      step(pos, cfg.order);
+      const tr: string[] = [];
+      const o = A[pass(A.indexOf(ch), pos, cfg, tr)];
+      tin += ch; tout += o;
+      if (show) {
+        showWins(); showTape();
+        lamps.forEach((l) => l.classList.remove('on')); lamps.get(o)?.classList.add('on');
+        clearTimeout(lampTimer); lampTimer = window.setTimeout(() => lamps.get(o)?.classList.remove('on'), 900);
+        const o_ = cfg.order;
+        $('eng-path').textContent = `${ch} → 플러그 ${tr[0]} → ${o_[2]} ${tr[1]} → ${o_[1]} ${tr[2]} → ${o_[0]} ${tr[3]} → 반사판 ${tr[4]} → ${o_[0]} ${tr[5]} → ${o_[1]} ${tr[6]} → ${o_[2]} ${tr[7]} → 플러그 ${tr[8]} → 램프 ${o}`;
+      }
+    };
+    root.querySelectorAll<HTMLButtonElement>('.eng-key').forEach((k) => k.addEventListener('click', () => { press(k.dataset.c!); ($('eng-keys') as HTMLElement).focus({ preventScroll: true }); }));
+    $('eng-keys').addEventListener('keydown', (e) => {
+      const ch = (e as KeyboardEvent).key.toUpperCase();
+      if (ch.length === 1 && A.includes(ch) && !(e as KeyboardEvent).ctrlKey && !(e as KeyboardEvent).metaKey) {
+        e.preventDefault(); press(ch);
+        const k = root.querySelector<HTMLElement>(`.eng-key[data-c="${ch}"]`); k?.classList.add('down'); setTimeout(() => k?.classList.remove('down'), 120);
+      }
+    });
+    $('eng-type').addEventListener('click', () => {
+      const t = ($('eng-bulk') as HTMLTextAreaElement).value.toUpperCase().replace(/[^A-Z]/g, '');
+      if (!t || !cfg) return;
+      for (let i = 0; i < t.length - 1; i++) press(t[i], false);
+      press(t[t.length - 1]);
+    });
+    $('eng-swap').addEventListener('click', () => { ($('eng-bulk') as HTMLTextAreaElement).value = tout; });
+    $('eng-reset').addEventListener('click', () => { pos = start.slice(); showWins(); resetTape(); });
+    cfg = readCfg(); showWins(); showTape();
+
+    // ---------- ② 크립 · ③ 봄브 ----------
+    const SECRET: Cfg = { order: ['IV', 'I', 'V'], rings: [5, 10, 17], ukw: 'B', plug: parsePlug('AQ BJ CW DS EP GU HO KZ LT MY') as number[] };
+    const PLUGTXT = 'AQ BJ CW DS EP GU HO KZ LT MY';
+    const PLAIN = 'ANXGRUPPEXNORDXWETTERBERICHTXWINDXSUEDWESTXSTAERKEXDREIXSICHTXZEHNXKILOMETERXREGEN';
+    const CT = encText(PLAIN, SECRET, [16, 12, 19]);
+    const CRIB = 'WETTERBERICHT';
+    const offE = $('eng-off') as HTMLInputElement; offE.max = String(CT.length - CRIB.length);
+    const okPos: number[] = [];
+    for (let o = 0; o <= CT.length - CRIB.length; o++) if (![...CRIB].some((c, i) => CT[o + i] === c)) okPos.push(o);
+    (root.querySelector('.eng-note') as HTMLElement).insertAdjacentHTML('beforeend', ` 플러그보드: <code>${PLUGTXT}</code>`);
+    const drawCrib = () => {
+      const o = +offE.value; const cr = $('eng-crib'); cr.innerHTML = '';
+      let bad = 0;
+      for (let i = 0; i < CT.length; i++) {
+        const s = document.createElement('span'); const k = i - o; const p = k >= 0 && k < CRIB.length ? CRIB[k] : '';
+        if (p && p === CT[i]) { s.className = 'x'; bad++; }
+        s.innerHTML = `${CT[i]}<b>${p || '&nbsp;'}</b>`; cr.appendChild(s);
+      }
+      $('eng-off-out').innerHTML = bad ? `${o}번째 · <span style="color:var(--qday)">불가능(같은 글자 ${bad}곳)</span>` : `${o}번째 · <span class="eng-ok">가능</span>`;
+      ($('eng-bombe') as HTMLButtonElement).disabled = bad > 0 || running;
+      ($('eng-all') as HTMLButtonElement).disabled = running;
+    };
+    $('eng-okpos').textContent = `${CT.length - CRIB.length + 1}개 위치 중 모순 없는 위치는 ${okPos.length}개뿐이다: ${okPos.join(', ')}번째.`;
+    offE.addEventListener('input', drawCrib);
+
+    let running = false, found: number[][] = [];
+    const ORDERS: string[][] = [];
+    for (const a of NAMES) for (const b of NAMES) for (const c of NAMES) if (a !== b && b !== c && a !== c) ORDERS.push([a, b, c]);
+    const cribIdx = [...CRIB].map((c) => A.indexOf(c));
+    const runBombe = (offs: number[]) => {
+      if (running) return;
+      running = true; found = []; drawCrib();
+      ($('eng-load') as HTMLButtonElement).disabled = true;
+      const ctIdx = [...CT].map((c) => A.indexOf(c)), total = offs.length * ORDERS.length;
+      const t0 = performance.now(); let oi = 0, wi = 0, tried = 0;
+      const chunk = () => {
+        const off = offs[wi], end = Math.min(ORDERS.length, oi + 4);
+        for (; oi < end; oi++) {
+          const c: Cfg = { order: ORDERS[oi], rings: SECRET.rings, ukw: 'B', plug: SECRET.plug };
+          for (let s = 0; s < 17576; s++) {
+            const st = [Math.floor(s / 676), Math.floor(s / 26) % 26, s % 26], p = st.slice();
+            for (let k = 0; k < off; k++) step(p, c.order);
+            let ok = true;
+            for (let k = 0; k < CRIB.length; k++) { step(p, c.order); if (pass(cribIdx[k], p, c) !== ctIdx[off + k]) { ok = false; break; } }
+            if (ok) found.push([oi, ...st, off]);
+          }
+          tried += 17576;
+        }
+        if (oi >= ORDERS.length && wi < offs.length - 1) { wi++; oi = 0; }
+        ($('eng-bar') as HTMLElement).style.width = `${((wi * ORDERS.length + oi) / total) * 100}%`;
+        $('eng-tried').textContent = `${tried.toLocaleString()}${offs.length > 1 ? ` (위치 ${offs[wi]}번째 시험 중)` : ''}`;
+        $('eng-found').textContent = found.length ? found.map((f) => `${f[4]}번째 위치 · ${ORDERS[f[0]].join('-')} · ${A[f[1]]}${A[f[2]]}${A[f[3]]}`).join(', ') : '아직 없음';
+        $('eng-time').textContent = `${((performance.now() - t0) / 1000).toFixed(1)}초`;
+        if (oi < ORDERS.length) setTimeout(chunk, 0);
+        else {
+          running = false; drawCrib();
+          $('eng-tried').textContent = tried.toLocaleString();
+          if (!found.length) $('eng-found').textContent = '0개 · 이 위치가 아니다';
+          else { offE.value = String(found[0][4]); drawCrib(); }
+          ($('eng-load') as HTMLButtonElement).disabled = !found.length;
+        }
+      };
+      chunk();
+    };
+    $('eng-bombe').addEventListener('click', () => runBombe([+offE.value]));
+    $('eng-all').addEventListener('click', () => runBombe(okPos.filter((o) => o <= 20)));
+    $('eng-load').addEventListener('click', () => {
+      if (!found.length) return;
+      const f = found[0];
+      ORDERS[f[0]].forEach((n, i) => (rotSel[i].value = n));
+      SECRET.rings.forEach((r, i) => (ringSel[i].value = A[r]));
+      ukwSel.value = 'B'; plugIn.value = PLUGTXT;
+      pos = [f[1], f[2], f[3]]; showWins(); onCfg();
+      ($('eng-bulk') as HTMLTextAreaElement).value = grp(CT);
+      $('eng-path').textContent = '설정을 넣었다. "위 글자 치기"를 누르면 암호문 전체를 친다.';
+      root.querySelector('.eng-set')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    drawCrib();
+  }
+</script>

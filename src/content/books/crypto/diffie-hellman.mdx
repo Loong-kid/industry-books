@@ -69,6 +69,37 @@ asOf: 2026-12-06
 
 계산기의 이브는 1부터 차례로 시험했다. 이 방법이면 p가 2배가 될 때 일도 2배가 되니, 2048비트 p면 약 2²⁰⁴⁷번이 필요하다. 그러나 4장에서 말했듯 보안 비트는 "알려진 가장 좋은 공격" 기준이다. 이산로그에는 9장에서 볼 인수분해 알고리즘의 사촌인 **수체 체** 방법이 있어서, 훨씬 빠르게 풀린다. 그래서 2048비트 p의 디피-헬먼은 2048비트가 아니라 약 112비트 보안이고, 128비트 보안을 원하면 p가 3072비트여야 한다.[^sp80057] 10장의 타원곡선판 디피-헬먼이 256비트로 같은 128비트 보안을 내는 이유는 이 지름길이 타원곡선에는 없기 때문이다.
 
+<Box kind="note" title="자세히: 수체 체 공격은 정확히 무엇을 하나">
+
+**1. 풀어야 할 문제.** 공개된 g, p와 엿들은 값 h(앨리스의 A 같은 것)를 보고, $g^x \equiv h \pmod p$인 비밀 지수 x를 찾는다. 1부터 하나씩 시험하면 평균 p의 절반만큼 시도해야 한다.
+
+**2. 로그는 곱셈을 덧셈으로 바꾼다.** $g^a \cdot g^b = g^{a+b}$이므로, 어떤 수의 지수(이산로그)를 L(·)이라고 쓰면 L(곱) = L(앞) + L(뒤)다. 그러니 h가 $h = 2^3 \cdot 5 \cdot 13$처럼 작은 소수로만 쪼개진다면 L(h) = 3·L(2) + L(5) + L(13)이다. 작은 소수 몇십 개의 로그만 알아 두면, 그 소수들로만 쪼개지는 수의 로그는 덧셈 한 번으로 나온다. 작은 소수로만 쪼개지는 수를 <Term en="Smooth number" tip="작은 소수들의 곱으로만 이루어진 수. 예를 들어 2³ · 5 · 13 = 520">매끈한 수</Term>라고 한다.
+
+**3. 관계 모으기: "체".** 작은 소수의 로그는 어떻게 알까. 아무 k나 골라 $g^k \bmod p$를 계산해 본다. 그 값이 매끈하면, 예를 들어 $2^3 \cdot 5 \cdot 13$이면 "k = 3·L(2) + L(5) + L(13)"이라는 방정식 하나가 생긴다(7장의 나머지 산술, mod p−1 위에서). 대부분의 값은 큰 소인수가 남아 버려지므로 엄청나게 많이 시험해야 한다. 이때 후보를 하나씩 나눠 보지 않고, 에라토스테네스의 체처럼 "2로 나눠지는 자리, 3으로 나눠지는 자리…"를 한꺼번에 표시해 매끈한 후보만 걸러 낸다. **체**라는 이름이 여기서 나왔다.
+
+**4. 연립방정식.** 작은 소수가 N개면, 방정식을 N개보다 조금 많이 모아 연립방정식을 푼다. 그러면 작은 소수 전부의 로그가 나온다.
+
+**5. 목표 하나 풀기: "하강".** 이제 엿들은 h에 대해, $h \cdot g^s$가 매끈해지는 s를 찾는다. 찾으면 L(h) = (작은 소수 로그들의 합) − s로 끝난다. 실제 공격에서는 한 번에 매끈해지지 않으므로, 큰 인수를 조금 작은 인수들로 계속 쪼개 내려간다. 그래서 하강이라고 부른다.
+
+**6. 그럼 "수체"는 어디에 쓰나.** 1~5단계의 방법을 <Term en="Index calculus" tip="작은 소수들의 이산로그를 먼저 구해 두고, 목표 값을 작은 소수의 곱으로 바꿔 로그를 덧셈으로 얻는 방법">지수 계산법</Term>이라고 한다. 약점은 체를 통과해야 하는 수가 p만큼 크다는 것이다. 수가 클수록 매끈할 확률은 급격히 떨어진다. 수체 체는 $f(m) \equiv 0 \pmod p$가 되는 다항식 f와 정수 m을 골라, 매끈해야 할 수를 두 쪽으로 나눈다. 한쪽은 보통 정수 a − bm이고, 다른 쪽은 f의 근 α를 정수에 덧붙인 더 넓은 수 체계(**수체**) 속의 수 a − bα다. 두 쪽 다 p보다 훨씬 작아 매끈할 확률이 크게 오른다. 그 결과 비용이 지수 계산법의 $(\ln p)^{1/2}$ 꼴에서 $\exp\big(1.923\,(\ln p)^{1/3}(\ln\ln p)^{2/3}\big)$ 꼴로 줄어든다.[^logjamcost] 9장의 인수분해 수체 체도 같은 뼈대다.
+
+**7. 비용은 앞쪽에 몰려 있다.** 수체 체는 다항식 고르기 → 체 → 연립방정식 → 하강의 네 단계다. 앞의 세 단계는 **p에만 달려 있고 목표 h와는 무관하다.** 2015년 Logjam 연구진이 512비트 p로 잰 값은 이렇다.[^logjamcost] <Claim level="peer" />
+
+| 단계 | 512비트 실측 | 1024비트 추정 |
+|---|---|---|
+| 다항식 고르기 | 3시간(2,000~3,000 코어) | 표에 따로 없음 |
+| 체 | 15시간, 관계 4,000만 개 | 1,000만 코어-년 |
+| 연립방정식 | 120시간, 216만 × 216만 행렬 | 3,500만 코어-년 |
+| 하강(목표 하나) | 중앙값 70초 | 약 30코어-일 |
+
+1024비트의 사전 계산은 합쳐 약 4,500만 코어-년이다. 엄청나지만 한 번만 하면 된다. 그 뒤로는 같은 p를 쓰는 모든 대화가 하강 한 번짜리 문제로 바뀐다. 아래 Logjam 상자의 공격이 정확히 이 구조를 노렸다.
+
+</Box>
+
+아래 계산기에서 작은 p로 1~5단계를 직접 돌려 보자. 수체 대신 보통 정수를 쓰는 지수 계산법이지만, "사전 계산은 무겁고 목표 하나는 가볍다"는 구조는 같다.
+
+<IndexCalc />
+
 ## 1976년
 
 디피와 헬먼의 논문 「암호학의 새로운 방향」은 1976년 11월 IEEE 정보이론 학술지에 실렸다.[^dh76] 첫 문장은 이렇다. "우리는 오늘 암호학 혁명의 문턱에 서 있다." 과장이 아니었다. 이 논문은 디피-헬먼 키 교환과 함께 두 가지 개념을 더 제시했다.
@@ -109,6 +140,33 @@ asOf: 2026-12-06
 둘째, 연결할 때마다 **새 비밀 수를 만들고 끝나면 버린다**. 이름 끝의 E(ephemeral, 임시)가 그 뜻이다. 이렇게 하면 <Term en="Forward secrecy" tip="서버의 장기 비밀키가 나중에 유출되어도 과거 대화를 풀 수 없는 성질">순방향 비밀성</Term>이 생긴다. 서버의 장기 비밀키(인증서의 키)는 서명에만 쓰이므로, 나중에 그 키가 유출되거나 법원 명령으로 넘겨져도 이미 끝난 대화의 키는 어디에도 남아 있지 않다.
 
 이 차이는 2013년 스노든 문서 공개 뒤 크게 부각되었다. 당시 많은 서버는 8장의 RSA로 대칭키를 직접 암호화해 보내는 방식을 썼는데, 이 경우 서버의 RSA 비밀키 하나만 있으면 그동안 녹화해 둔 모든 대화를 풀 수 있다. 정보기관이 통신을 대량으로 녹화한다는 사실이 알려지자 주요 사이트들이 서둘러 임시 디피-헬먼으로 옮겼고, 2018년 TLS 1.3은 순방향 비밀성이 없는 키 교환을 아예 없앴다.
+
+<Box kind="note" title="자세히: 2013년 스노든 문서 공개">
+
+**누가, 어떻게.** 에드워드 스노든은 미국 국가안보국(NSA)의 하와이 시설에서 일하던 외주 업체 직원이었다. 2013년 5월 20일 홍콩으로 건너가, 가디언의 글렌 그린월드, 다큐멘터리 감독 로라 포이트러스, 워싱턴포스트의 바턴 겔먼 등에게 NSA와 영국 GCHQ의 기밀문서를 넘겼다. 6월 9일 그는 가디언 인터뷰에서 자신이 출처라고 밝혔고, 그달 말 모스크바로 가 그곳에 머물렀다.[^snowden] <Claim level="press" />
+
+**무엇이 드러났나.** 보도는 몇 달에 걸쳐 이어졌다. 암호와 관련된 것만 추리면 다음과 같다.
+
+- **6월 5일, 버라이즌 명령:** 미국 해외정보감시법원이 통신사 버라이즌에 모든 통화의 메타데이터(누가 누구에게, 언제, 얼마나 걸었나)를 매일 NSA에 넘기라고 명령한 문서. 통화 내용은 아니었다.[^snowden]
+- **6월 6일, PRISM:** 법원 명령을 근거로 마이크로소프트 · 야후 · 구글 · 페이스북 · 애플 등 9개 인터넷 기업에서 사용자 데이터를 받아 오는 프로그램. 암호를 깰 필요 없이 **복호화된 데이터를 회사에서 받는** 길이다.[^snowden]
+- **9월 5일, BULLRUN:** 가디언 · 뉴욕타임스 · 프로퍼블리카 공동 보도. NSA가 "시긴트 활성화 프로젝트"라는 이름으로 2013년 한 해 2억 5,490만 달러를 요청했고, 그 목표는 상용 암호 제품의 설계에 몰래 영향을 주고, 표준과 규격을 움직이고, 암호 칩에 뒷문을 넣는 것이었다. 10장의 Dual_EC가 그 사례로 지목되었다.[^bullrun]
+- **10월 30일, MUSCULAR:** 워싱턴포스트 보도. NSA와 GCHQ가 구글 · 야후의 데이터센터 사이를 잇는 회선을 엿들었다. 문서에 있던 손그림에는 사용자와 구글 사이(인터넷 구간)에 "SSL added and removed here"라는 글과 웃는 얼굴이 그려져 있었다. 사용자와 구글 사이는 HTTPS로 암호화되지만, 구글 안쪽 데이터센터끼리는 평문으로 오가니 그 구간에서 뜨면 된다는 뜻이다.[^muscular]
+
+**암호학자가 읽은 교훈: 수학은 버텼고, 주변이 뚫렸다.** 스노든 자신이 6월 17일 독자 질의응답에서 이렇게 말했다. "암호화는 통한다. 제대로 구현한 강한 암호 체계는 믿을 수 있는 몇 안 되는 것이다. 불행히도 단말 보안이 너무 약해서 NSA는 자주 우회로를 찾는다."[^ask] 문서에 나온 길들은 대부분 우회였다. 회사에서 받기(PRISM), 암호화되지 않은 구간 엿듣기(MUSCULAR), 표준과 제품을 약하게 만들기(BULLRUN · Dual_EC), 그리고 단말 해킹이다. 1장의 "구현"과 "사람과 운영"의 길이다.
+
+한 가지 예외 후보가 있다. 공개된 문서에는 NSA가 VPN 연결의 키 교환 메시지를 수집해 고성능 계산 시스템에 넘기면 세션 키가 돌아오는 구조가 그려져 있었고, 시간당 10만 개의 키를 복구하는 것이 목표로 적혀 있었다. 2015년 Logjam 연구진은 이것이 위 상자의 "1024비트 p 하나에 대한 수체 체 사전 계산"을 이미 해 둔 것과 잘 맞는다고 분석했다. VPN의 대부분이 같은 1024비트 p 하나를 쓰고 있었기 때문이다.[^logjamcost] 다만 이것은 정황에서 끌어낸 가설이고 확인된 사실은 아니다. <Claim level="disputed" />
+
+**그 뒤에 바뀐 것.**
+
+- **녹화 대비:** 서버 키 하나로 녹화분 전체가 풀리는 RSA 키 전송을 버리고, 위에서 본 임시 디피-헬먼(순방향 비밀성)으로 옮겼다. 2018년 TLS 1.3에서 의무가 되었다.
+- **안쪽 구간도 암호화:** 구글은 MUSCULAR 보도 전부터 데이터센터 사이 회선 암호화를 서두르고 있다고 밝혔다.[^muscular] "안쪽은 안전하다"는 가정이 무너졌다.
+- **표준 기구의 원칙:** 인터넷 표준 기구 IETF는 2014년 5월 RFC 7258 「광범위한 감시는 공격이다」를 냈다. 새 프로토콜을 설계할 때 대량 감시를 도청 공격과 똑같이 막아야 할 위협으로 다루라는 원칙이다.[^rfc7258] <Claim level="official" />
+- **기본값 암호화:** 무료 인증서(Let's Encrypt, 13장)로 HTTPS가 기본이 되었고, 아이폰 저장 장치와 왓츠앱 메시지가 기본으로 암호화되었다(15 · 25장).
+- **법:** 미국은 2015년 6월 2일 미국 자유법(USA FREEDOM Act)으로 NSA의 대량 통화 메타데이터 수집을 끝내기로 했고, 그 수집은 2015년 11월 28일 멈췄다.[^freedom] <Claim level="official" />
+
+"지금 녹화해 두고 나중에 푼다"는 걱정은 여기서 끝나지 않았다. 20장에서 보듯 양자컴퓨터 시대를 앞두고 같은 걱정이 다시 키 교환 칸을 겨눈다.
+
+</Box>
 
 <Box kind="note" title="Logjam: 모두가 같은 소수를 쓸 때">
 
@@ -163,4 +221,11 @@ asOf: 2026-12-06
 [^dh76]: W. Diffie · M. Hellman, "New Directions in Cryptography", IEEE Transactions on Information Theory 22(6), 644–654 (1976-11).
 [^merkle]: R. Merkle, CS244 학기 과제 제안서(1974, 원본 공개) https://www.ralphmerkle.com/1974/ ; R. Merkle, "Secure Communications over Insecure Channels", Communications of the ACM 21(4) (1978).
 [^gchq]: J. H. Ellis, "The History of Non-Secret Encryption" (1987 작성, 1997-12 GCHQ 공개); C. Cocks, "A Note on Non-Secret Encryption" (1973); M. Williamson, "Non-Secret Encryption Using a Finite Field" (1974). S. Singh, The Code Book (1999) 6장.
+[^logjamcost]: D. Adrian 외, "Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice", ACM CCS 2015, 3.3절(512비트 실측: 다항식 고르기 약 3시간 · 7,600코어-시간, 체 15시간 · 21,400코어-시간 · 관계 40,003,519개, 연립방정식 120시간 · 6만 코어-시간 · 2,157,378행, 하강 중앙값 70초), 4.1절 표 2와 본문(DH-1024: 체 1,000만 코어-년, 연립방정식 3,500만 코어-년, 하강 30코어-일, 사전 계산 합계 약 4,500만 코어-년; 복잡도 상수 k = 1.923), 4.2절(NSA VPN 문서 분석, ESP 키 시간당 10만 개 목표). https://weakdh.org/imperfect-forward-secrecy.pdf · 이 분석에 대한 반론: E. Ronen · A. Shamir, "Critical Review of Imperfect Forward Secrecy" (2015).
+[^snowden]: G. Greenwald, "NSA collecting phone records of millions of Verizon customers daily", The Guardian, 2013-06-05(명령서 날짜 2013-04-25); B. Gellman · L. Poitras, "U.S., British intelligence mining data from nine U.S. Internet companies in broad secret program", The Washington Post, 2013-06-06; G. Greenwald · E. MacAskill · L. Poitras, "Edward Snowden: the whistleblower behind the NSA surveillance revelations", The Guardian, 2013-06-09. 홍콩 도착일(5월 20일)은 같은 보도 기준. PRISM 첫 보도일은 자료에 따라 6월 6일 또는 7일로 적힌다.
+[^bullrun]: J. Ball · J. Borger · G. Greenwald, "Revealed: how US and UK spy agencies defeat internet privacy and security", The Guardian, 2013-09-05; N. Perlroth · J. Larson · S. Shane, "N.S.A. Able to Foil Basic Safeguards of Privacy on Web", The New York Times · ProPublica, 2013-09-05. 예산은 NSA 2013 회계연도 예산 요구서의 "SIGINT Enabling" 항목(2억 5,490만 달러).
+[^muscular]: B. Gellman · A. Soltani, "NSA infiltrates links to Yahoo, Google data centers worldwide, Snowden documents say", The Washington Post, 2013-10-30.
+[^ask]: "Edward Snowden: NSA whistleblower answers reader questions", The Guardian 실시간 질의응답, 2013-06-17. 원문 "Encryption works. Properly implemented strong crypto systems are one of the few things that you can rely on. Unfortunately, endpoint security is so terrifically weak that NSA can frequently find ways around it." 가디언 원문은 직접 확인하지 못했고 TechCrunch(2013-06-17) 재인용 기준.
+[^rfc7258]: S. Farrell · H. Tschofenig, RFC 7258 (BCP 188), "Pervasive Monitoring Is an Attack", IETF, 2014-05.
+[^freedom]: USA FREEDOM Act of 2015, Pub. L. 114-23(2015-06-02 서명); 미국 국가정보국장실(ODNI) 공개 문서, 215조 대량 통화 메타데이터 수집 2015-11-28 종료.
 [^logjam]: D. Adrian 외, "Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice", ACM CCS 2015. https://weakdh.org/imperfect-forward-secrecy.pdf · 1024비트 관련 비율은 저자 발표 자료 기준.
