@@ -1,0 +1,138 @@
+---
+// 화합물 반도체 2장: 밴드갭 → 빛의 파장과 색. λ(nm) = 1239.84 / E(eV). InGaN 조성으로 밴드갭 맞추기.
+---
+<div class="sim" id="bgc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>밴드갭이 정하는 빛의 색</h4>
+  </div>
+  <div class="sim-body">
+    <div class="bgc-row">
+      <div class="bgc-swatch" id="bgc-swatch"><span id="bgc-swatch-t"></span></div>
+      <div class="bgc-scale">
+        <div class="bgc-rainbow" id="bgc-rainbow"><i id="bgc-mark"></i></div>
+        <div class="bgc-ticks" id="bgc-ticks"></div>
+      </div>
+    </div>
+    <div class="bgc-presets" id="bgc-presets"></div>
+    <div class="sim-controls">
+      <label>밴드갭 에너지<output id="bgc-e-out"></output>
+        <input id="bgc-e" type="range" min="0.4" max="6.2" step="0.01" value="1.42" />
+      </label>
+      <label>InGaN의 인듐 비율 x(움직이면 밴드갭을 이 합금 값으로 맞춘다)<output id="bgc-x-out"></output>
+        <input id="bgc-x" type="range" min="0" max="1" step="0.01" value="0" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>빛의 파장</span><strong id="bgc-lam"></strong></div>
+      <div><span>영역</span><strong id="bgc-band"></strong></div>
+      <div><span>가까운 재료</span><strong id="bgc-mat"></strong></div>
+    </div>
+    <p class="bgc-note" id="bgc-note"></p>
+    <ol class="sim-try">
+      <li>"Si"를 누르면 1.12eV, 약 1,100nm 근적외선이다. 그런데 실리콘은 간접 천이라 이 빛을 거의 내지 못한다(빨간 글씨). 실리콘 태양전지 · 카메라 센서는 이 빛을 흡수하는 쪽으로만 쓴다.</li>
+      <li>"GaAs"(1.42eV)는 약 870nm 근적외선을 낸다. 리모컨 LED, 얼굴 인식용 VCSEL이 이 근처(850 · 940nm)다.</li>
+      <li>광섬유는 1,310nm와 1,550nm에서 빛을 가장 적게 잃는다. 밴드갭을 0.8~0.95eV로 맞춰 보라. InP 기판 위에 키운 InGaAsP 합금이 이 자리를 채운다. 데이터센터 레이저가 InP인 이유다(8장).</li>
+      <li>InGaN 슬라이더를 0에서 올려 보라. 인듐이 0이면 순수 GaN(3.4eV, 자외선), 약 0.2에서 파란색, 약 0.3에서 초록, 0.4 넘어 빨강이다. 그런데 인듐을 많이 넣을수록 결정이 나빠져 효율이 떨어진다. 초록 · 빨강 LED가 어려운 "그린 갭"이다(6 · 7장).</li>
+      <li>"SiC"와 "GaN"은 둘 다 3eV가 넘는 넓은 밴드갭이다. 빛으로는 자외선이지만, 전력 소자로 쓰는 이유는 따로 있다. 밴드갭이 넓으면 높은 전압을 버틴다(3장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 파장 = 1239.84 ÷ 밴드갭(eV), 상온 값. 실제 LED · 레이저는 양자 우물과 온도 때문에 수십 nm 어긋난다. InGaN 밴드갭 = 3.42(1−x) + 0.77x − 1.43x(1−x)(휨 계수 1.43eV, 문헌값 범위 1.4~2.8 중 하나). 색 표시는 파장을 RGB로 바꾼 근사로, 380~780nm 밖은 회색으로 그린다.</p>
+</div>
+<style is:global>
+  #bgc-sim .bgc-row { display: flex; gap: 14px; align-items: stretch; }
+  #bgc-sim .bgc-swatch { flex: 0 0 92px; height: 74px; border-radius: 8px; border: 1px solid var(--line); display: flex; align-items: flex-end; justify-content: center; }
+  #bgc-sim .bgc-swatch span { font-size: .74rem; color: #fff; background: rgba(0,0,0,.45); padding: 1px 6px; border-radius: 4px; margin-bottom: 6px; white-space: nowrap; }
+  #bgc-sim .bgc-scale { flex: 1; min-width: 0; }
+  #bgc-sim .bgc-rainbow { position: relative; height: 30px; border-radius: 6px; border: 1px solid var(--line); }
+  #bgc-sim .bgc-rainbow i { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; background: var(--ink); border-radius: 2px; }
+  #bgc-sim .bgc-ticks { position: relative; height: 40px; font-size: .68rem; color: var(--ink-2); }
+  #bgc-sim .bgc-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  #bgc-sim .bgc-ticks span.ind { color: var(--qday); }
+  #bgc-sim .bgc-ticks span.lo { top: 18px; }
+  #bgc-sim .bgc-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #bgc-sim .bgc-presets button { font: inherit; font-size: .8rem; padding: .25rem .7rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #bgc-sim .bgc-presets button.ind { color: var(--qday); }
+  #bgc-sim .bgc-note { font-size: .88rem; color: var(--ink-2); margin: 0; min-height: 2.6em; }
+</style>
+<script>
+  const root = document.getElementById('bgc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const eE = $('bgc-e') as HTMLInputElement, xE = $('bgc-x') as HTMLInputElement;
+    const EMIN = 0.4, EMAX = 6.2;
+    // [이름, 밴드갭 eV, 직접 천이?, 설명]
+    const MAT: [string, number, boolean, string][] = [
+      ['Ge', 0.66, false, '게르마늄. 간접 천이. 광검출기 · 실리콘 포토닉스의 수광부'],
+      ['InGaAs', 0.75, true, 'InP 기판에 격자를 맞춘 InGaAs. 1,550nm까지 받는 광검출기'],
+      ['Si', 1.12, false, '실리콘. 간접 천이라 빛을 거의 못 낸다'],
+      ['InP', 1.34, true, '인화인듐. 이 위에 InGaAsP를 키워 1,310 · 1,550nm 레이저를 만든다'],
+      ['GaAs', 1.42, true, '갈륨비소. 850 · 940nm VCSEL, 적외선 LED, 휴대폰 증폭기'],
+      ['AlGaInP', 1.95, true, '알루미늄 갈륨 인듐 인. 빨강 · 주황 LED'],
+      ['GaP', 2.26, false, '인화갈륨. 간접 천이. 옛 초록 표시등'],
+      ['SiC', 3.26, false, '탄화규소(4H). 간접 천이. 빛보다 전력 소자로 쓴다'],
+      ['GaN', 3.42, true, '질화갈륨. 자외선 끝. 인듐을 섞어 파랑 · 초록을 낸다'],
+      ['Ga₂O₃', 4.8, true, '산화갈륨. 차세대 초고전압 전력 소자 후보(18장)'],
+      ['AlN', 6.0, true, '질화알루미늄. 심자외선 LED(살균)의 바탕'],
+    ];
+    const lam = (e: number) => 1239.84 / e;
+    function rgb(l: number): string {
+      let r = 0, g = 0, b = 0;
+      if (l >= 380 && l < 440) { r = -(l - 440) / 60; b = 1; }
+      else if (l < 490) { g = (l - 440) / 50; b = 1; }
+      else if (l < 510) { g = 1; b = -(l - 510) / 20; }
+      else if (l < 580) { r = (l - 510) / 70; g = 1; }
+      else if (l < 645) { r = 1; g = -(l - 645) / 65; }
+      else if (l <= 780) { r = 1; }
+      else return 'rgb(128,128,128)';
+      let f = 1;
+      if (l < 420) f = 0.3 + 0.7 * (l - 380) / 40; else if (l > 700) f = 0.3 + 0.7 * (780 - l) / 80;
+      const c = (v: number) => Math.round(255 * Math.pow(v * f, 0.8));
+      return `rgb(${c(r)},${c(g)},${c(b)})`;
+    }
+    const pos = (e: number) => ((e - EMIN) / (EMAX - EMIN)) * 100;
+    // 무지개 띠: 에너지 축 위에 가시광(1.59~3.26eV)만 색칠
+    const stops: string[] = [];
+    for (let i = 0; i <= 60; i++) { const e = EMIN + (EMAX - EMIN) * i / 60; const l = lam(e); stops.push(`${l >= 380 && l <= 780 ? rgb(l) : (l > 780 ? '#5a4a52' : '#4a4a66')} ${(i / 60 * 100).toFixed(1)}%`); }
+    $('bgc-rainbow').style.background = `linear-gradient(90deg, ${stops.join(',')})`;
+    const ticks = $('bgc-ticks');
+    MAT.forEach(([n, e, d], i) => {
+      const s = document.createElement('span'); s.textContent = n; s.style.left = `${pos(e)}%`;
+      if (!d) s.classList.add('ind'); if (i % 2) s.classList.add('lo'); ticks.appendChild(s);
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = n; if (!d) b.classList.add('ind');
+      b.addEventListener('click', () => { eE.value = String(e); xE.value = '0'; upd(false); }); $('bgc-presets').appendChild(b);
+    });
+    function band(l: number): string {
+      if (l < 280) return '심자외선(살균)';
+      if (l < 380) return '자외선';
+      if (l <= 780) { const names: [number, string][] = [[450, '보라'], [495, '파랑'], [570, '초록'], [590, '노랑'], [620, '주황'], [781, '빨강']]; return '가시광 · ' + names.find(([m]) => l < m)![1]; }
+      if (l >= 1260 && l <= 1360) return '근적외선 · 광통신 O대역(1,310nm)';
+      if (l >= 1530 && l <= 1565) return '근적외선 · 광통신 C대역(1,550nm)';
+      if (l < 1000) return '근적외선(센서 · 짧은 광링크)';
+      return '근적외선';
+    }
+    function upd(fromX: boolean) {
+      let e = +eE.value;
+      const x = +xE.value;
+      if (fromX) { e = 3.42 * (1 - x) + 0.77 * x - 1.43 * x * (1 - x); eE.value = e.toFixed(2); }
+      const l = lam(e);
+      $('bgc-e-out').textContent = `${e.toFixed(2)}eV`;
+      $('bgc-x-out').textContent = fromX || x > 0 ? `x = ${x.toFixed(2)} (In${x.toFixed(2)}Ga${(1 - x).toFixed(2)}N)` : '—';
+      $('bgc-lam').textContent = `${Math.round(l).toLocaleString()}nm`;
+      $('bgc-band').textContent = band(l);
+      const near = MAT.reduce((a, m) => Math.abs(m[1] - e) < Math.abs(a[1] - e) ? m : a);
+      const exact = Math.abs(near[1] - e) < 0.03;
+      $('bgc-mat').textContent = exact ? `${near[0]}${near[2] ? '' : ' (간접)'}` : `${near[0]} 근처`;
+      $('bgc-mat').style.color = exact && !near[2] ? 'var(--qday)' : '';
+      let note = exact ? near[3] + '.' : '';
+      if (x > 0) note = `InGaN 합금: 인듐 ${Math.round(x * 100)}%.` + (x > 0.25 ? ' 인듐이 많을수록 결정 결함과 상분리로 발광 효율이 떨어진다(그린 갭).' : ' 청색 LED의 발광층이 이 근처다.');
+      $('bgc-note').textContent = note;
+      $('bgc-swatch').style.background = rgb(l);
+      $('bgc-swatch-t').textContent = l >= 380 && l <= 780 ? '눈에 보임' : '눈에 안 보임';
+      ($('bgc-mark') as HTMLElement).style.left = `${Math.min(100, Math.max(0, pos(e)))}%`;
+    }
+    eE.addEventListener('input', () => { xE.value = '0'; upd(false); });
+    xE.addEventListener('input', () => upd(true));
+    upd(false);
+  }
+</script>
