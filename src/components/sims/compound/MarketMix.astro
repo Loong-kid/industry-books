@@ -1,0 +1,80 @@
+---
+// 화합물 반도체 22장: 2031년 화합물 반도체 소자 시장 합산. 갈래별 전망에 비관 · 기준 · 낙관 배수를 걸어 합계와 몫을 본다.
+---
+<div class="sim" id="mmx-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>2031년 화합물 반도체, 어느 갈래가 가장 커지나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="mmx-presets" id="mmx-presets"></div>
+    <div class="mmx-bars" id="mmx-bars"></div>
+    <div class="sim-controls" id="mmx-ctrl"></div>
+    <div class="sim-out">
+      <div><span>2025년 합계(추정)</span><strong id="mmx-a"></strong></div>
+      <div><span>2031년 합계</span><strong id="mmx-b"></strong></div>
+      <div><span>가장 큰 갈래</span><strong id="mmx-top"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"기준(전망 그대로)"에서 2031년 가장 큰 갈래는 SiC가 아니라 <strong>AI 광학 칩(InP · GaAs)</strong>이다. 2025년 약 23억 달러에서 약 300억 달러로, 욜 그룹 전망 그대로라면 6년 만에 13배다.</li>
+      <li>"AI 둔화"를 눌러 보라. AI 광학 전망을 절반으로 깎아도 여전히 가장 크거나 SiC와 비슷하다. 화합물 반도체 산업의 무게 중심이 "전기화(SiC)"에서 "AI(InP)"로 옮겨 가는 그림은 꽤 단단하다.</li>
+      <li>"전기차 둔화"는 SiC 전망을 깎는다. 15 · 16장에서 본 대로 SiC는 물량이 늘어도 값이 빠르게 내려가, 금액 전망이 가장 흔들리기 쉬운 갈래다.</li>
+      <li>슬라이더로 갈래 하나씩 0.5~1.5배를 걸어 보라. 1장에서 "작은 조각"이라고 한 화합물 반도체는 2031년에도 반도체 전체(2025년 약 7,700억 달러)의 수 %~10% 안팎이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 합산. 갈래별 2025 · 2031년 값은 이 책 각 장에 인용한 전망(욜 그룹 Power SiC · Power GaN · RF GaN · Photonics InP and GaAs for AI, 트렌드포스 LED 칩)을 그대로 옮기거나, 전망이 없는 갈래(GaAs RF, 기타)는 저자의 어림값(2025년 약 50억 · 2031년 약 55억 달러, 기타 약 15억 → 25억 달러)으로 채웠다. RF GaN은 2025년 약 12억(저자 어림값), 2031년 값은 2030년 전망(21억)을 약간 늘린 것이다. GaAs RF는 휴대폰 PA 외에 와이파이 · 기지국 · 방산용을 합친 어림값이다. 보고서마다 범위(맨 칩 · 패키지 · 모듈)가 달라 정확한 합계가 아니라 크기의 순서를 보는 도구다.</p>
+</div>
+<style is:global>
+  #mmx-sim .mmx-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #mmx-sim .mmx-presets button { font: inherit; font-size: .8rem; padding: .25rem .7rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #mmx-sim .mmx-bars { display: grid; grid-template-columns: 9em 1fr 5em; gap: 5px 10px; align-items: center; font-size: .82rem; }
+  #mmx-sim .mmx-bars .t { position: relative; height: 20px; border-radius: 4px; border: 1px solid var(--line); background: var(--bg); overflow: hidden; }
+  #mmx-sim .mmx-bars .t i { position: absolute; left: 0; top: 0; bottom: 0; }
+  #mmx-sim .mmx-bars .t i.a { background: var(--ink-3); opacity: .45; }
+  #mmx-sim .mmx-bars .t i.b { background: var(--money); height: 8px; top: auto; }
+  #mmx-sim .mmx-bars .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+</style>
+<script>
+  const root = document.getElementById('mmx-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    // [이름, 2025(억 달러), 2031 기준(억 달러), 장]
+    const SEG: [string, number, number, string][] = [
+      ['AI 광학 칩(InP · GaAs)', 23, 300, '9장'], ['전력 SiC', 37, 110, '15장'], ['GaAs RF(휴대폰 등)', 50, 55, '12장'],
+      ['전력 GaN', 5.9, 35, '17장'], ['RF GaN', 12, 23, '13장'], ['LED 칩', 28, 28, '6장'], ['기타(마이크로 LED · 검출기 등)', 15, 25, '7장'],
+    ];
+    const mult = SEG.map(() => 1);
+    const ctrl = $('mmx-ctrl');
+    SEG.forEach((s, i) => {
+      const l = document.createElement('label'); l.innerHTML = `${s[0]} 2031년 전망 배수<output></output>`;
+      const r = document.createElement('input'); r.type = 'range'; r.min = '0.3'; r.max = '1.5'; r.step = '0.05'; r.value = '1';
+      r.addEventListener('input', () => { mult[i] = +r.value; upd(); }); l.appendChild(r); ctrl.appendChild(l);
+    });
+    const setAll = (m: number[]) => { m.forEach((v, i) => { mult[i] = v; (ctrl.querySelectorAll('input')[i] as HTMLInputElement).value = String(v); }); upd(); };
+    ([['기준(전망 그대로)', [1, 1, 1, 1, 1, 1, 1]], ['AI 둔화', [0.5, 1, 1, 1, 1, 1, 1]], ['전기차 둔화', [1, 0.6, 1, 1, 1, 1, 1]], ['모두 비관', [0.5, 0.6, 0.9, 0.6, 0.8, 0.9, 0.7]]] as [string, number[]][]).forEach(([n, m]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => setAll(m)); $('mmx-presets').appendChild(b);
+    });
+    const usd = (v: number) => `$${(v / 10).toFixed(v >= 100 ? 0 : 1)}B`;
+    function upd() {
+      const b = SEG.map((s, i) => s[2] * mult[i]);
+      const sa = SEG.reduce((a, s) => a + s[1], 0), sb = b.reduce((a, v) => a + v, 0);
+      const MAX = Math.max(...b, ...SEG.map((s) => s[1]));
+      const box = $('mmx-bars'); box.innerHTML = '';
+      SEG.forEach((s, i) => {
+        const n = document.createElement('span'); n.textContent = `${s[0]}`;
+        const t = document.createElement('div'); t.className = 't';
+        const ia = document.createElement('i'); ia.className = 'a'; ia.style.width = `${(s[1] / MAX) * 100}%`;
+        const ib = document.createElement('i'); ib.className = 'b'; ib.style.width = `${(b[i] / MAX) * 100}%`;
+        t.append(ia, ib);
+        const v = document.createElement('span'); v.className = 'v'; v.textContent = `${usd(s[1])} → ${usd(b[i])}`;
+        box.append(n, t, v);
+      });
+      ctrl.querySelectorAll('output').forEach((o, i) => { o.textContent = `× ${mult[i].toFixed(2)}`; });
+      $('mmx-a').textContent = usd(sa);
+      $('mmx-b').textContent = `${usd(sb)} (${((sb / 7720) * 100).toFixed(1)}% · 반도체 2025년 대비)`;
+      const top = b.indexOf(Math.max(...b));
+      $('mmx-top').textContent = `${SEG[top][0]} ${Math.round((b[top] / sb) * 100)}%`;
+    }
+    upd();
+  }
+</script>

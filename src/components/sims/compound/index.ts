@@ -8,5 +8,6 @@ import PaHeat from './PaHeat.astro';
 import SwitchLoss from './SwitchLoss.astro';
 import SicEv from './SicEv.astro';
 import PowerChain from './PowerChain.astro';
+import MarketMix from './MarketMix.astro';
 
-export default { BandgapColor, MaterialFom, WaferCost, ArNits, LaserCount, PaHeat, SwitchLoss, SicEv, PowerChain };
+export default { BandgapColor, MaterialFom, WaferCost, ArNits, LaserCount, PaHeat, SwitchLoss, SicEv, PowerChain, MarketMix };
