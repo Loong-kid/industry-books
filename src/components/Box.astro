@@ -11,7 +11,8 @@
 //  grid    — 책 전체를 관통하는 사례 "AI 데이터센터 접속 계산서" 에 이 장이 보태는 칸 (전력망 책)
 //  ess     — 책 전체를 관통하는 사례 "1GWh ESS 계산서" 에 이 장이 보태는 칸 (ESS 책)
 //  solar   — 책 전체를 관통하는 사례 "100MW 태양광 계산서" 에 이 장이 보태는 칸 (태양광 책)
-interface Props { kind: 'qday' | 'lock' | 'plant' | 'reactor' | 'grid' | 'ess' | 'solar' | 'money' | 'check' | 'note' | 'summary'; title?: string }
+//  lng     — 책 전체를 관통하는 사례 "LNG 한 척 계산서" 에 이 장이 보태는 칸 (천연가스 책)
+interface Props { kind: 'qday' | 'lock' | 'plant' | 'reactor' | 'grid' | 'ess' | 'solar' | 'lng' | 'money' | 'check' | 'note' | 'summary'; title?: string }
 const { kind, title } = Astro.props;
 const defaults = {
   qday: 'Q-Day 계산서',
@@ -21,6 +22,7 @@ const defaults = {
   grid: 'AI 데이터센터 접속 계산서',
   ess: '1GWh ESS 계산서',
   solar: '100MW 태양광 계산서',
+  lng: 'LNG 한 척 계산서',
   money: '돈의 흐름',
   check: '확인 필요',
   note: '짚고 가기',
@@ -34,12 +36,13 @@ const icons = {
   grid: 'M13 2L4 14h7l-2 8 9-12h-7z',
   ess: 'M3 7h16v10H3zM19 10h2v4h-2zM6 10h3v4H6zM10.5 10h3v4h-3z',
   solar: 'M3 20l3-9h12l3 9zM8.5 11l-1.3 9M15.5 11l1.3 9M4.6 15.5h14.8M12 2v3M5.6 4.6l2 2M18.4 4.6l-2 2',
+  lng: 'M2 15h20l-3 5H5zM6 15a3 3 0 0 1 6 0M12 15a3 3 0 0 1 6 0M11 5v5M7 8h8',
   money: 'M3 17l6-6 4 4 8-8M15 7h6v6',
   check: 'M12 8v5m0 3.5v.5M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
   note: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 6v.5M12 11v6',
   summary: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
 };
-const filled = kind === 'qday' || kind === 'lock' || kind === 'plant' || kind === 'reactor' || kind === 'grid' || kind === 'ess' || kind === 'solar';
+const filled = kind === 'qday' || kind === 'lock' || kind === 'plant' || kind === 'reactor' || kind === 'grid' || kind === 'ess' || kind === 'solar' || kind === 'lng';
 ---
 <aside class={`box ${kind}`} data-box={kind}>
   <p class="box-title">

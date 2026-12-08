@@ -455,6 +455,43 @@ export const books: Book[] = [
       { value: '2028', unit: '년 말', label: '한화큐셀이 밝힌 페로브스카이트 탠덤 셀 · 모듈 양산 목표. 2026년 초 목표에서 미뤄졌다(15장).', source: '한화솔루션 발표 보도', asOf: '2026-10', level: 'press' },
     ],
   },
+  {
+    id: 'gas',
+    shelf: '에너지 자원',
+    title: '천연가스',
+    subtitle: '메탄 한 분자에서 LNG 한 척 계산서까지',
+    lede:
+      '천연가스는 왜 가장 정치적인 연료가 되었나. 메탄과 단위에서 출발해 셰일 혁명, 가스 발전, 파이프라인과 저장, 영하 162도의 액화와 LNG선, 헨리허브 · TTF · JKM 가격과 계약, 2022년 유럽 위기와 2026년 호르무즈 충격, 러시아의 방향 전환, 한국가스공사의 미수금까지 한 줄로 이어 읽는다. 전력망 책 16장(가스 발전)에서 시작한 이야기를 연료의 쪽에서 펼친다.',
+    status: '골격 · 집필 중',
+    started: '2026-12-08',
+    parts: [
+      { id: 'p1', label: 'I', title: '원리', blurb: '메탄, 단위, 셰일, 쓰임, 가스 발전' },
+      { id: 'p2', label: 'II', title: '공급과 운송', blurb: '생산에서 파이프라인 · 저장 · 액화 · LNG선 · 재기화까지' },
+      { id: 'p3', label: 'III', title: '가격과 시장', blurb: '세 개의 가격, 계약, 두 번의 위기, 공급 물결' },
+      { id: 'p4', label: 'IV', title: '지정학과 한국', blurb: '러시아의 방향 전환, 한국의 가스, 메탄과 기후' },
+      { id: 'p5', label: 'V', title: '돈 · 산업 · 전망', blurb: '계산서 합산, 투자, 다음 10년' },
+      { id: 'ap', label: '부록', title: '연구 장부', blurb: '단위 환산, 연표, 용어, 확인할 것들' },
+    ],
+    stackTitle: '산업 지도',
+    stack: [
+      { layer: '수요처', who: '발전사 · 데이터센터, 산업 · 화학, 도시가스 · 난방, 수입국 공기업(가스공사 · JERA)', to: 'uses' },
+      { layer: '재기화 · 유통', who: 'LNG 터미널 · FSRU, 도시가스, 트레이더', to: 'regas' },
+      { layer: 'LNG 운송', who: 'LNG선 선주 · 조선(한국 3사) · 화물창(GTT)', to: 'lng-ships' },
+      { layer: '액화', who: '셰니에르 · 벤처글로벌 · 카타르에너지 · 셸', to: 'liquefaction' },
+      { layer: '생산 · 미드스트림', who: 'EQT · 익스팬드(옛 CHK), 킨더모건 · 원옥, 압축기(AROC)', to: 'us-upstream' },
+    ],
+    thread: {
+      title: 'LNG 한 척 계산서',
+      text:
+        '"미국 루이지애나에서 출발한 LNG선 한 척(17만 4천m³)이 한국 통영에 닿기까지, MMBtu당 얼마가 들고, 그 배 한 척의 가스는 얼마에 팔리나?" 이 질문 하나를 장마다 들고 다닌다. 헨리허브 가격에서 출발해 액화비, 뱃삯과 운하, 증발 손실, 재기화비를 한 줄씩 더하고, 아시아(JKM) · 유럽(TTF) 가격과 비교한다. 20장에서 평시(2025)와 호르무즈 충격(2026)으로 합산한다.',
+    },
+    keyNumbers: [
+      { value: '3.53', unit: '달러/MMBtu', label: '2025년 미국 헨리허브 평균 가격. 같은 해 아시아 · 유럽 가격의 3분의 1 안팎이다(12장).', source: '미국 에너지정보청(EIA)', asOf: '2026-08', level: 'official' },
+      { value: '15.1', unit: 'Bcf/일', label: '2025년 미국 LNG 수출. 세계 최초로 한 해 1억 톤을 넘겼고 세계 LNG 교역의 약 26%다(9장).', source: 'EIA · LSEG', asOf: '2026', level: 'official' },
+      { value: '17%', label: '2026년 3월 공격으로 멈춘 카타르 LNG 수출 능력. 복구는 2029년 중반 예정이다(15장).', source: '카타르에너지 발표 보도', asOf: '2026-12', level: 'press' },
+      { value: '14.6', unit: '조 원', label: '2026년 3분기 한국가스공사 미수금. 민수용 요금은 2024년 8월 이후 동결(18장).', source: '가스공사 · 보도', asOf: '2026-11', level: 'press' },
+    ],
+  },
 ];
 
 export const levelText: Record<KeyNumber['level'], string> = {
