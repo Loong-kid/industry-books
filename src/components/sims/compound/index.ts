@@ -2,5 +2,6 @@
 import BandgapColor from './BandgapColor.astro';
 import MaterialFom from './MaterialFom.astro';
 import WaferCost from './WaferCost.astro';
+import ArNits from './ArNits.astro';
 
-export default { BandgapColor, MaterialFom, WaferCost };
+export default { BandgapColor, MaterialFom, WaferCost, ArNits };
