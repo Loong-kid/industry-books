@@ -1,0 +1,71 @@
+---
+// 천연가스 10장: LNG선 항해 중 증발 가스(BOG). 화물창 증발률 · 항로 · 가격과 연료로 쓰는 몫.
+---
+<div class="sim" id="bog-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>항해 중에 날아가는 LNG는 얼마인가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="bog-row"><span class="bog-lab">화물창</span><div class="bog-presets" id="bog-tank"></div></div>
+    <div class="bog-row"><span class="bog-lab">항로</span><div class="bog-presets" id="bog-route"></div></div>
+    <div class="sim-controls">
+      <label>추진 엔진의 하루 연료 수요<output id="bog-f-out"></output>
+        <input id="bog-f" type="range" min="60" max="180" step="5" value="100" />
+      </label>
+      <label>LNG 가격<output id="bog-p-out"></output>
+        <input id="bog-p" type="range" min="2" max="30" step="0.5" value="10" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>하루 증발 · 항해 전체 증발</span><strong id="bog-d"></strong></div>
+      <div><span>화물 대비</span><strong id="bog-pct"></strong></div>
+      <div><span>증발분의 가치 · 연료로 쓰고 남는 몫</span><strong id="bog-v"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>NO96(하루 0.10%)으로 미국 걸프에서 파나마 운하를 거쳐 한국까지(약 21일) 가면 약 1,600톤, 화물의 약 2.1%가 증발한다. LNG 10달러면 약 80만 달러어치다.</li>
+      <li>Mark III(하루 0.07%)로 바꾸면 증발이 30% 줄어든다. 노트의 메모 그대로, 같은 항해에서 NO96이 "무려 30% 더" 버린다.</li>
+      <li>다만 증발 가스는 대부분 버리지 않고 엔진 연료로 쓴다. ME-GI 같은 2행정 가스 엔진은 하루 약 100톤을 먹어, 하루 증발량(약 53~76톤)보다 많다. 모자라는 연료는 화물을 일부러 기화해 채운다. 그래서 증발률의 진짜 의미는 "손실"보다 "연료로 쓰고도 남는 잉여 증발"과 빈 배 귀항 · 대기 중의 손실이다.</li>
+      <li>"희망봉 우회"(약 36일)는 파나마가 막혔을 때의 항로다. 2023~24년 파나마 운하 가뭄 때 실제로 이렇게 돌았다. 증발과 연료가 두 배 가까이 든다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 17만 4천m³ LNG선, 적재 LNG 약 7만 6천 톤, 1톤 ≈ 52MMBtu. 증발률은 화물 무게 대비 하루 %(노트: Mark III 0.07%, NO96 0.10%, 최신 개량형 약 0.05%). 항해 일수는 미국 걸프 → 한국 파나마 경유 약 21일, 희망봉 경유 약 36일, 미국 걸프 → 유럽 약 12일, 카타르 → 한국 약 12일(대략). 증발 가스가 엔진 연료 수요보다 적으면 모두 연료로 쓴다고 보았다.</p>
+</div>
+<style is:global>
+  #bog-sim .bog-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+  #bog-sim .bog-lab { font-size: .82rem; color: var(--ink-3); min-width: 4.5em; }
+  #bog-sim .bog-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #bog-sim .bog-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #bog-sim .bog-presets button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<script>
+  const root = document.getElementById('bog-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const TANK: [string, number][] = [['NO96 (0.10%)', 0.1], ['Mark III (0.07%)', 0.07], ['최신 개량형 (0.05%)', 0.05]];
+    const ROUTE: [string, number][] = [['미국 → 한국(파나마)', 21], ['미국 → 한국(희망봉)', 36], ['미국 → 유럽', 12], ['카타르 → 한국', 12]];
+    let tk = 0, rt = 0;
+    const tb: HTMLButtonElement[] = [], rb: HTMLButtonElement[] = [];
+    TANK.forEach(([n], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { tk = i; upd(); }); tb.push(b); $('bog-tank').appendChild(b); });
+    ROUTE.forEach(([n], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { rt = i; upd(); }); rb.push(b); $('bog-route').appendChild(b); });
+    const fE = $('bog-f') as HTMLInputElement, pE = $('bog-p') as HTMLInputElement;
+    const CARGO = 76000;
+    function upd() {
+      tb.forEach((b, i) => b.setAttribute('aria-pressed', String(i === tk)));
+      rb.forEach((b, i) => b.setAttribute('aria-pressed', String(i === rt)));
+      const rate = TANK[tk][1] / 100, days = ROUTE[rt][1], fuel = +fE.value, price = +pE.value;
+      $('bog-f-out').textContent = `${fuel}톤/일`;
+      $('bog-p-out').textContent = `$${price}/MMBtu`;
+      let cargo = CARGO, total = 0;
+      for (let d = 0; d < days; d++) { const b = cargo * rate; total += b; cargo -= b; }
+      const daily = CARGO * rate;
+      $('bog-d').textContent = `${Math.round(daily)}톤 · ${Math.round(total).toLocaleString()}톤`;
+      $('bog-pct').textContent = `${((total / CARGO) * 100).toFixed(1)}%`;
+      const value = total * 52 * price;
+      const surplus = Math.max(0, daily - fuel) * days;
+      $('bog-v').textContent = `$${(value / 1e6).toFixed(2)}M · ${surplus > 0 ? `${Math.round(surplus).toLocaleString()}톤 잉여` : '모두 연료로 씀'}`;
+    }
+    [fE, pE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
