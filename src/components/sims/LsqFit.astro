@@ -1,0 +1,71 @@
+---
+// 선형대수 15장: 최소제곱 직선. 직접 기울기 · 절편을 맞춰 보고 정규방정식의 답과 비교.
+---
+<div class="sim" id="lsq-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>점들을 가장 잘 지나는 직선</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="lsq-svg" viewBox="0 0 620 300" role="img" aria-label="점들과 직선, 잔차">
+      <g id="lsq-grid"></g><g id="lsq-draw"></g>
+    </svg>
+    <div class="lsq-presets" id="lsq-presets"></div>
+    <div class="sim-controls">
+      <label>기울기<output id="lsq-m-out"></output><input id="lsq-m" type="range" min="-1" max="3" step="0.01" value="0.5" /></label>
+      <label>절편<output id="lsq-b-out"></output><input id="lsq-b" type="range" min="-5" max="10" step="0.05" value="2" /></label>
+    </div>
+    <div class="sim-out">
+      <div><span>내 직선의 오차 제곱합</span><strong id="lsq-e"></strong></div>
+      <div><span>최소제곱 직선의 오차 제곱합</span><strong id="lsq-best"></strong></div>
+      <div><span>최소제곱 직선</span><strong id="lsq-eq"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기울기와 절편을 움직여 빨간 세로 막대(잔차)들의 제곱합을 최대한 줄여 보자. 손으로 맞추면 최솟값 근처까지는 가지만 정확히 닿기는 어렵다.</li>
+      <li>"최소제곱 답"을 누르면 정규방정식 AᵀA x = Aᵀb의 해로 직선이 한 번에 맞춰진다. 오차 제곱합이 어떤 직선보다도 작다.</li>
+      <li>"이상치 하나"를 누르면 멀리 떨어진 점 하나가 직선을 크게 끌어당긴다. 제곱으로 재기 때문에 큰 오차를 특히 무겁게 친다. 최소제곱의 약점이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">점 (xᵢ, yᵢ)에 대해 직선 y = mx + b의 오차 제곱합 Σ(yᵢ − mxᵢ − b)²을 최소로 하는 m, b는 A = [xᵢ 1]로 놓은 정규방정식 AᵀA [m b]ᵀ = Aᵀy의 해다. 점은 교육용으로 만든 자료다.</p>
+</div>
+<style is:global>
+  #lsq-sim .lsq-svg { width: 100%; height: auto; color: var(--ink-3); }
+  #lsq-sim .lsq-svg text { font-size: 12px; fill: var(--ink-3); font-family: var(--sans); }
+  #lsq-sim .lsq-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #lsq-sim .lsq-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('lsq-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const BASE: [number, number][] = [[1, 2.6], [2, 3.1], [3, 4.4], [4, 4.6], [5, 6.0], [6, 6.3], [7, 7.6], [8, 7.9], [9, 9.4], [10, 9.8]];
+    let pts = BASE.slice();
+    const mE = $('lsq-m') as HTMLInputElement, bE = $('lsq-b') as HTMLInputElement;
+    const fit = () => { let sx = 0, sy = 0, sxx = 0, sxy = 0; const n = pts.length; pts.forEach(([x, y]) => { sx += x; sy += y; sxx += x * x; sxy += x * y; }); const m = (n * sxy - sx * sy) / (n * sxx - sx * sx); return [m, (sy - m * sx) / n]; };
+    const sse = (m: number, b: number) => pts.reduce((s, [x, y]) => s + (y - m * x - b) ** 2, 0);
+    [['최소제곱 답', () => { const [m, b] = fit(); mE.value = m.toFixed(2); bE.value = b.toFixed(2); upd(); }], ['이상치 하나', () => { pts = BASE.slice(); pts[8] = [9, 2]; upd(); }], ['처음 자료', () => { pts = BASE.slice(); upd(); }]].forEach(([t, f]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t as string; b.addEventListener('click', f as () => void); $('lsq-presets').appendChild(b); });
+    const X0 = 44, X1 = 604, Y0 = 14, Y1 = 270, XM = 11, YM = 12;
+    const sx = (x: number) => X0 + (x / XM) * (X1 - X0);
+    const sy = (y: number) => Y1 - (y / YM) * (Y1 - Y0);
+    const g = $('lsq-grid');
+    for (let y = 0; y <= YM; y += 2) { g.appendChild(el('line', { x1: X0, x2: X1, y1: sy(y), y2: sy(y), stroke: 'currentColor', 'stroke-opacity': 0.15 })); g.appendChild(el('text', { x: X0 - 6, y: sy(y) + 4, 'text-anchor': 'end' }, String(y))); }
+    for (let x = 0; x <= 10; x += 2) g.appendChild(el('text', { x: sx(x), y: Y1 + 18, 'text-anchor': 'middle' }, String(x)));
+    function upd() {
+      const m = +mE.value, b = +bE.value;
+      $('lsq-m-out').textContent = m.toFixed(2); $('lsq-b-out').textContent = b.toFixed(2);
+      const [bm, bb] = fit();
+      $('lsq-e').textContent = sse(m, b).toFixed(2);
+      $('lsq-best').textContent = sse(bm, bb).toFixed(2);
+      $('lsq-eq').textContent = `y = ${bm.toFixed(2)}x + ${bb.toFixed(2)}`;
+      const dr = $('lsq-draw'); dr.innerHTML = '';
+      pts.forEach(([x, y]) => dr.appendChild(el('line', { x1: sx(x), x2: sx(x), y1: sy(y), y2: sy(m * x + b), stroke: 'var(--qday)', 'stroke-width': 2, 'stroke-opacity': 0.7 })));
+      dr.appendChild(el('line', { x1: sx(0), y1: sy(bb), x2: sx(XM), y2: sy(bm * XM + bb), stroke: 'var(--check)', 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }));
+      dr.appendChild(el('line', { x1: sx(0), y1: sy(b), x2: sx(XM), y2: sy(m * XM + b), stroke: 'var(--accent)', 'stroke-width': 2.6 }));
+      pts.forEach(([x, y]) => dr.appendChild(el('circle', { cx: sx(x), cy: sy(y), r: 5, fill: 'var(--ink)' })));
+    }
+    [mE, bE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>

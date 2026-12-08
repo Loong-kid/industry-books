@@ -1,0 +1,94 @@
+---
+// 선형대수 11장: 벡터 v를 돌려 가며 Av와 비교. 방향이 같아지는 순간이 고유벡터.
+---
+<div class="sim" id="eig-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>방향이 안 바뀌는 화살표를 찾아라</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="eig-svg" viewBox="-200 -200 400 400" role="img" aria-label="벡터 v와 변환된 벡터 Av, 고유벡터 방향">
+      <g id="eig-grid"></g><g id="eig-draw"></g>
+    </svg>
+    <div class="eig-presets" id="eig-presets"></div>
+    <div class="sim-controls">
+      <label>v의 방향(각도)<output id="eig-t-out"></output>
+        <input id="eig-t" type="range" min="0" max="360" step="1" value="20" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>v와 Av 사이 각도</span><strong id="eig-ang"></strong></div>
+      <div><span>고유값</span><strong id="eig-vals"></strong></div>
+      <div><span>판정</span><strong id="eig-v"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본 행렬 [[2, 1], [1, 2]]에서 v를 천천히 돌려 보자. 대부분의 방향에서 Av(주황)는 v(파랑)와 다른 쪽을 가리킨다. 그런데 45°에서는 같은 방향이 되고 길이가 3배다. 고유벡터, 고유값 3이다.</li>
+      <li>135°에서도 같은 직선 위에 놓인다. 길이는 그대로(고유값 1). 점선이 고유벡터 방향이다. 이 두 방향 위에서 행렬은 "늘이기"만 한다.</li>
+      <li>"회전 90°"는 어느 방향으로 돌려도 Av가 v와 직각이다. 실수 고유벡터가 없다. 고유값이 복소수(±i)로 나온다. 회전에는 고정된 방향이 없다.</li>
+      <li>"전단"은 고유벡터 방향이 하나뿐이다(x축). 고유값 1이 두 번 겹쳤는데 방향은 하나라 대각화할 수 없다(12장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">2×2 행렬의 고유값은 λ² − (a + d)λ + (ad − bc) = 0의 근이다. v는 단위 벡터, 그림 눈금 1칸 = 1. Av가 v와 평행(각도 0° 또는 180°)이면 고유벡터다.</p>
+</div>
+<style is:global>
+  #eig-sim .eig-svg { width: 100%; max-width: 420px; display: block; margin: 0 auto; height: auto; background: var(--bg); border-radius: 8px; }
+  #eig-sim .eig-svg text { font-family: var(--sans); }
+  #eig-sim .eig-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #eig-sim .eig-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #eig-sim .eig-presets button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<script>
+  const root = document.getElementById('eig-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const MATS: [string, number[]][] = [['[[2, 1], [1, 2]]', [2, 1, 1, 2]], ['늘이기 [[3, 0], [0, 1]]', [3, 0, 0, 1]], ['회전 90°', [0, -1, 1, 0]], ['전단', [1, 1, 0, 1]], ['[[1, 2], [2, −2]]', [1, 2, 2, -2]]];
+    let mi = 0;
+    const btns: HTMLButtonElement[] = [];
+    MATS.forEach(([n], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { mi = i; upd(); }); btns.push(b); $('eig-presets').appendChild(b); });
+    const tE = $('eig-t') as HTMLInputElement;
+    const S = 45;
+    const g = $('eig-grid');
+    for (let k = -4; k <= 4; k++) { g.appendChild(el('line', { x1: k * S, y1: -200, x2: k * S, y2: 200, stroke: 'var(--line)', 'stroke-width': k === 0 ? 1.5 : 0.6 })); g.appendChild(el('line', { x1: -200, y1: k * S, x2: 200, y2: k * S, stroke: 'var(--line)', 'stroke-width': k === 0 ? 1.5 : 0.6 })); }
+    const arrow = (x: number, y: number, col: string, lab: string, w = 3.5) => {
+      const gg = el('g', {}); const L = Math.hypot(x, y) || 1, ux = x / L, uy = y / L, tx = x * S, ty = -y * S, h = 10;
+      gg.appendChild(el('line', { x1: 0, y1: 0, x2: tx, y2: ty, stroke: col, 'stroke-width': w }));
+      gg.appendChild(el('path', { d: `M${tx},${ty} L${tx - h * ux + h * 0.5 * uy},${ty + h * uy + h * 0.5 * ux} L${tx - h * ux - h * 0.5 * uy},${ty + h * uy - h * 0.5 * ux} Z`, fill: col }));
+      gg.appendChild(el('text', { x: tx + 10 * ux, y: ty - 10 * uy, fill: col, 'font-size': 15, 'font-weight': 700 }, lab));
+      return gg;
+    };
+    function upd() {
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === mi)));
+      const [a, b, c, d] = MATS[mi][1];
+      const t = (+tE.value * Math.PI) / 180, vx = Math.cos(t), vy = Math.sin(t);
+      $('eig-t-out').textContent = `${tE.value}°`;
+      const ax = a * vx + b * vy, ay = c * vx + d * vy;
+      const cross = vx * ay - vy * ax, dot = vx * ax + vy * ay;
+      const ang = Math.abs((Math.atan2(cross, dot) * 180) / Math.PI);
+      $('eig-ang').textContent = `${ang.toFixed(1)}°`;
+      const tr = a + d, det = a * d - b * c, disc = tr * tr - 4 * det;
+      const dr = $('eig-draw'); dr.innerHTML = '';
+      if (disc >= 0) {
+        const l1 = (tr + Math.sqrt(disc)) / 2, l2 = (tr - Math.sqrt(disc)) / 2;
+        $('eig-vals').textContent = Math.abs(l1 - l2) < 1e-9 ? `${l1.toFixed(2)}(겹침)` : `${l1.toFixed(2)}, ${l2.toFixed(2)}`;
+        [l1, l2].forEach((l) => {
+          let ex = b, ey = l - a; if (Math.hypot(ex, ey) < 1e-9) { ex = l - d; ey = c; } if (Math.hypot(ex, ey) < 1e-9) { ex = 1; ey = 0; }
+          const L = Math.hypot(ex, ey); ex /= L; ey /= L;
+          dr.appendChild(el('line', { x1: -ex * 200, y1: ey * 200, x2: ex * 200, y2: -ey * 200, stroke: 'var(--check)', 'stroke-width': 2, 'stroke-dasharray': '6 5' }));
+        });
+      } else {
+        const re = tr / 2, im = Math.sqrt(-disc) / 2;
+        $('eig-vals').textContent = `${re.toFixed(2)} ± ${im.toFixed(2)}i(복소수)`;
+      }
+      const isEig = ang < 2 || ang > 178;
+      const lam = (dot >= 0 ? 1 : -1) * Math.hypot(ax, ay);
+      $('eig-v').textContent = isEig ? `고유벡터! Av = ${lam.toFixed(2)} × v` : '방향이 바뀜';
+      $('eig-v').style.color = isEig ? 'var(--check)' : '';
+      dr.appendChild(arrow(ax, ay, 'var(--money)', 'Av'));
+      dr.appendChild(arrow(vx, vy, 'var(--accent)', 'v'));
+    }
+    tE.addEventListener('input', upd);
+    upd();
+  }
+</script>

@@ -1,0 +1,121 @@
+---
+// 선형대수 14장: 64×64 흑백 그림을 행렬로 보고 특잇값 분해. 상위 k개 특잇값만 남긴 저계수 근사로 압축.
+---
+<div class="sim" id="svd-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>특잇값 몇 개면 그림이 남나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="svd-row">
+      <figure><canvas id="svd-orig" width="64" height="64"></canvas><figcaption>원본(64 × 64 = 4,096칸)</figcaption></figure>
+      <figure><canvas id="svd-approx" width="64" height="64"></canvas><figcaption id="svd-cap">근사</figcaption></figure>
+      <figure class="svd-bars"><svg id="svd-sv" viewBox="0 0 220 150" role="img" aria-label="특잇값 크기"></svg><figcaption>특잇값 크기(큰 것부터)</figcaption></figure>
+    </div>
+    <div class="svd-presets" id="svd-presets"></div>
+    <div class="sim-controls">
+      <label>남길 특잇값 수 k<output id="svd-k-out"></output>
+        <input id="svd-k" type="range" min="1" max="40" step="1" value="8" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>저장할 숫자</span><strong id="svd-store"></strong></div>
+      <div><span>원본 대비</span><strong id="svd-ratio"></strong></div>
+      <div><span>남은 오차</span><strong id="svd-err"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>k = 1이면 그림이 가로줄 × 세로줄 무늬 하나로 뭉개진다. 계수 1 행렬은 "열 하나 × 행 하나"라 그런 무늬밖에 못 그린다.</li>
+      <li>k를 8로 올리면 글자와 도형이 알아볼 만큼 돌아온다. 저장하는 숫자는 원본의 약 4분의 1이다. 특잇값 그래프를 보면 앞쪽 몇 개가 압도적으로 크다. 그림의 "정보"가 앞쪽에 몰려 있다.</li>
+      <li>"잡음 그림"은 특잇값이 고르게 퍼져 있어 압축이 거의 안 된다. 무늬가 있는 그림일수록 저계수로 잘 근사된다. 이것이 추천 시스템 · AI 모델 압축(LoRA)의 원리다(18장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">그림을 64 × 64 행렬 A(밝기 0~1)로 보고 AᵀA의 고유 분해(야코비 방법)로 특잇값 σ와 오른쪽 특이벡터 v를 구한 뒤 u = Av/σ로 계산한다. 근사 Aₖ = Σᵢ≤ₖ σᵢuᵢvᵢᵀ, 저장 숫자 = k × (64 + 64 + 1). 오차 = ‖A − Aₖ‖ ÷ ‖A‖(프로베니우스 노름).</p>
+</div>
+<style is:global>
+  #svd-sim .svd-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+  #svd-sim figure { margin: 0; text-align: center; font-size: .8rem; color: var(--ink-3); }
+  #svd-sim canvas { width: 160px; height: 160px; image-rendering: pixelated; border: 1px solid var(--line); border-radius: 6px; display: block; }
+  #svd-sim .svd-bars svg { width: 220px; height: 150px; background: var(--bg); border-radius: 6px; }
+  #svd-sim .svd-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #svd-sim .svd-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #svd-sim .svd-presets button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<script>
+  const root = document.getElementById('svd-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const N = 64;
+    const kE = $('svd-k') as HTMLInputElement;
+    function makeImage(kind: number): Float64Array {
+      const c = document.createElement('canvas'); c.width = N; c.height = N;
+      const x = c.getContext('2d')!;
+      const A = new Float64Array(N * N);
+      if (kind === 2) { let s = 7; for (let i = 0; i < N * N; i++) { s = (s * 16807) % 2147483647; A[i] = (s % 1000) / 1000; } return A; }
+      x.fillStyle = '#fff'; x.fillRect(0, 0, N, N);
+      if (kind === 0) {
+        x.fillStyle = '#000'; x.beginPath(); x.arc(20, 20, 12, 0, Math.PI * 2); x.fill();
+        x.fillRect(36, 8, 20, 24);
+        x.font = 'bold 26px sans-serif'; x.textAlign = 'center'; x.fillText('Ax', 32, 58);
+      } else {
+        const gr = x.createLinearGradient(0, 0, N, N); gr.addColorStop(0, '#000'); gr.addColorStop(1, '#fff'); x.fillStyle = gr; x.fillRect(0, 0, N, N);
+        x.fillStyle = '#fff'; for (let i = 0; i < 6; i++) x.fillRect(4 + i * 10, 0, 4, N);
+        x.fillStyle = '#000'; x.beginPath(); x.arc(44, 44, 14, 0, Math.PI * 2); x.fill();
+      }
+      const d = x.getImageData(0, 0, N, N).data;
+      for (let i = 0; i < N * N; i++) A[i] = d[i * 4] / 255;
+      return A;
+    }
+    function jacobiEig(S: Float64Array, n: number) {
+      const a = Float64Array.from(S), V = new Float64Array(n * n); for (let i = 0; i < n; i++) V[i * n + i] = 1;
+      for (let sweep = 0; sweep < 12; sweep++) {
+        let off = 0; for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) off += a[p * n + q] ** 2; if (off < 1e-18) break;
+        for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) {
+          const apq = a[p * n + q]; if (Math.abs(apq) < 1e-14) continue;
+          const th = (a[q * n + q] - a[p * n + p]) / (2 * apq), t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), s = t * c;
+          for (let k = 0; k < n; k++) { const akp = a[k * n + p], akq = a[k * n + q]; a[k * n + p] = c * akp - s * akq; a[k * n + q] = s * akp + c * akq; }
+          for (let k = 0; k < n; k++) { const apk = a[p * n + k], aqk = a[q * n + k]; a[p * n + k] = c * apk - s * aqk; a[q * n + k] = s * apk + c * aqk; }
+          for (let k = 0; k < n; k++) { const vkp = V[k * n + p], vkq = V[k * n + q]; V[k * n + p] = c * vkp - s * vkq; V[k * n + q] = s * vkp + c * vkq; }
+        }
+      }
+      const vals = Array.from({ length: n }, (_, i) => a[i * n + i]);
+      return { vals, V };
+    }
+    let A = new Float64Array(0), sig: number[] = [], U: Float64Array[] = [], Vv: Float64Array[] = [], normA = 1;
+    function decompose() {
+      const S = new Float64Array(N * N);
+      for (let i = 0; i < N; i++) for (let j = i; j < N; j++) { let s = 0; for (let r = 0; r < N; r++) s += A[r * N + i] * A[r * N + j]; S[i * N + j] = s; S[j * N + i] = s; }
+      const { vals, V } = jacobiEig(S, N);
+      const order = vals.map((v, i) => [v, i]).sort((p, q) => q[0] - p[0]);
+      sig = []; U = []; Vv = [];
+      order.forEach(([lam, idx]) => {
+        const s = Math.sqrt(Math.max(lam, 0)); const v = new Float64Array(N); for (let k = 0; k < N; k++) v[k] = V[k * N + idx];
+        const u = new Float64Array(N); if (s > 1e-9) for (let r = 0; r < N; r++) { let t = 0; for (let k = 0; k < N; k++) t += A[r * N + k] * v[k]; u[r] = t / s; }
+        sig.push(s); U.push(u); Vv.push(v);
+      });
+      normA = Math.sqrt(A.reduce((s, x) => s + x * x, 0));
+    }
+    const paint = (id: string, M: Float64Array) => { const c = $(id) as HTMLCanvasElement, x = c.getContext('2d')!, im = x.createImageData(N, N); for (let i = 0; i < N * N; i++) { const v = Math.max(0, Math.min(255, Math.round(M[i] * 255))); im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } x.putImageData(im, 0, 0); };
+    function upd() {
+      const k = +kE.value;
+      $('svd-k-out').textContent = String(k);
+      const Ak = new Float64Array(N * N);
+      for (let i = 0; i < k; i++) { const s = sig[i], u = U[i], v = Vv[i]; for (let r = 0; r < N; r++) { const su = s * u[r]; for (let c = 0; c < N; c++) Ak[r * N + c] += su * v[c]; } }
+      paint('svd-approx', Ak);
+      let e = 0; for (let i = 0; i < N * N; i++) e += (A[i] - Ak[i]) ** 2;
+      const store = k * (N + N + 1);
+      $('svd-cap').textContent = `계수 ${k} 근사`;
+      $('svd-store').textContent = `${store.toLocaleString()}개`;
+      $('svd-ratio').textContent = `${((store / (N * N)) * 100).toFixed(0)}%`;
+      $('svd-err').textContent = `${((Math.sqrt(e) / normA) * 100).toFixed(1)}%`;
+      const sv = $('svd-sv'); sv.innerHTML = '';
+      const NSs = 'http://www.w3.org/2000/svg', top = sig[0] || 1;
+      for (let i = 0; i < 40; i++) { const h = (sig[i] / top) * 130, r = document.createElementNS(NSs, 'rect'); r.setAttribute('x', String(6 + i * 5.2)); r.setAttribute('y', String(140 - h)); r.setAttribute('width', '4'); r.setAttribute('height', String(Math.max(h, 0.5))); r.setAttribute('fill', i < k ? 'var(--accent)' : 'var(--line)'); sv.appendChild(r); }
+    }
+    const IMGS = ['도형과 글자', '줄무늬와 원', '잡음 그림'];
+    const btns: HTMLButtonElement[] = [];
+    function load(i: number) { btns.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j))); A = makeImage(i); paint('svd-orig', A); decompose(); upd(); }
+    IMGS.forEach((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => load(i)); btns.push(b); $('svd-presets').appendChild(b); });
+    kE.addEventListener('input', upd);
+    load(0);
+  }
+</script>

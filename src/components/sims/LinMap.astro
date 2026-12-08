@@ -1,0 +1,105 @@
+---
+// 선형대수 6 · 8장: 2×2 행렬이 평면을 어떻게 바꾸는지. 격자 · 기저 벡터 · 단위 정사각형(넓이 = 행렬식).
+---
+<div class="sim" id="lm-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>행렬은 평면을 휜다</h4>
+  </div>
+  <div class="sim-body">
+    <div class="lm-wrap">
+      <svg class="lm-svg" viewBox="-200 -200 400 400" role="img" aria-label="행렬로 변환된 격자와 기저 벡터">
+        <g id="lm-ghost"></g><g id="lm-grid"></g><g id="lm-draw"></g>
+      </svg>
+      <div class="lm-mat">
+        <div class="lm-bracket">
+          <span id="lm-a"></span><span id="lm-b"></span>
+          <span id="lm-c"></span><span id="lm-d"></span>
+        </div>
+        <p class="lm-legend"><i style="background:var(--accent)"></i>첫째 열 = <b>î</b>가 가는 곳<br /><i style="background:var(--money)"></i>둘째 열 = <b>ĵ</b>가 가는 곳</p>
+      </div>
+    </div>
+    <div class="lm-presets" id="lm-presets"></div>
+    <div class="sim-controls">
+      <label>a(î의 x)<output id="lm-ao"></output><input id="lm-ai" type="range" min="-3" max="3" step="0.1" value="1" /></label>
+      <label>c(î의 y)<output id="lm-co"></output><input id="lm-ci" type="range" min="-3" max="3" step="0.1" value="0" /></label>
+      <label>b(ĵ의 x)<output id="lm-bo"></output><input id="lm-bi" type="range" min="-3" max="3" step="0.1" value="0" /></label>
+      <label>d(ĵ의 y)<output id="lm-do"></output><input id="lm-di" type="range" min="-3" max="3" step="0.1" value="1" /></label>
+    </div>
+    <div class="sim-out">
+      <div><span>행렬식(넓이 배율)</span><strong id="lm-det"></strong></div>
+      <div><span>방향</span><strong id="lm-ori"></strong></div>
+      <div><span>역행렬</span><strong id="lm-inv"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"항등"에서 시작해 a를 2로 올려 보자. 가로로 두 배 늘어나고 정사각형 넓이도 두 배가 된다. 행렬식 = 2.</li>
+      <li>"회전 45°"는 격자가 돌기만 하고 넓이는 그대로다. 행렬식 = 1. 회전은 넓이를 바꾸지 않는다.</li>
+      <li>"전단"은 정사각형이 기울어진 평행사변형이 되지만 넓이는 1 그대로다. 모양은 바뀌어도 넓이가 같을 수 있다.</li>
+      <li>"반사"는 행렬식이 −1이다. 넓이는 같지만 앞뒤가 뒤집혔다(î에서 ĵ로 도는 방향이 바뀜).</li>
+      <li>"찌그러뜨리기"는 평면 전체를 한 직선으로 눌러 버린다. 행렬식 = 0, 넓이가 사라진다. 한번 눌린 것은 되돌릴 수 없으니 역행렬이 없다(9 · 10장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">행렬 [[a, b], [c, d]]가 점 (x, y)를 (ax + by, cx + dy)로 보낸다. 흐린 회색은 원래 격자, 색 있는 격자가 변환 뒤다. 칠해진 도형은 단위 정사각형이 간 곳이고 그 넓이가 |ad − bc|다.</p>
+</div>
+<style is:global>
+  #lm-sim .lm-wrap { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  #lm-sim .lm-svg { flex: 1 1 280px; max-width: 420px; height: auto; background: var(--bg); border-radius: 8px; }
+  #lm-sim .lm-mat { flex: 0 1 180px; }
+  #lm-sim .lm-bracket { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem 1rem; padding: .4rem .9rem; border-left: 2px solid var(--ink); border-right: 2px solid var(--ink); border-radius: 6px; font-variant-numeric: tabular-nums; font-size: 1.2rem; text-align: center; }
+  #lm-sim .lm-bracket span:nth-child(odd) { color: var(--accent); }
+  #lm-sim .lm-bracket span:nth-child(even) { color: var(--money); }
+  #lm-sim .lm-legend { font-size: .82rem; color: var(--ink-2); margin: .6rem 0 0; }
+  #lm-sim .lm-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: .3rem; vertical-align: middle; }
+  #lm-sim .lm-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #lm-sim .lm-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('lm-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ins = ['a', 'b', 'c', 'd'].map((k) => $(`lm-${k}i`) as HTMLInputElement);
+    const S = 40;
+    const r45 = Math.SQRT1_2;
+    const PRE: [string, number[]][] = [
+      ['항등', [1, 0, 0, 1]], ['회전 45°', [r45, -r45, r45, r45]], ['늘이기', [2, 0, 0, 0.5]], ['전단', [1, 1, 0, 1]],
+      ['반사', [-1, 0, 0, 1]], ['찌그러뜨리기', [1, 2, 0.5, 1]], ['회전 + 확대', [1, -1, 1, 1]],
+    ];
+    PRE.forEach(([n, m]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { ins.forEach((e, i) => (e.value = String(+m[i].toFixed(2)))); upd(); }); $('lm-presets').appendChild(b); });
+    const gh = $('lm-ghost');
+    for (let k = -5; k <= 5; k++) { gh.appendChild(el('line', { x1: k * S, y1: -200, x2: k * S, y2: 200, stroke: 'var(--line)', 'stroke-width': k === 0 ? 1.5 : 0.7 })); gh.appendChild(el('line', { x1: -200, y1: k * S, x2: 200, y2: k * S, stroke: 'var(--line)', 'stroke-width': k === 0 ? 1.5 : 0.7 })); }
+    const arrow = (x: number, y: number, col: string, lab: string) => {
+      const g = el('g', {});
+      const L = Math.hypot(x, y) || 1, ux = x / L, uy = y / L;
+      g.appendChild(el('line', { x1: 0, y1: 0, x2: x * S, y2: -y * S, stroke: col, 'stroke-width': 3.5 }));
+      const tx = x * S, ty = -y * S, h = 10;
+      g.appendChild(el('path', { d: `M${tx},${ty} L${tx - h * ux + h * 0.5 * uy},${ty + h * uy + h * 0.5 * ux} L${tx - h * ux - h * 0.5 * uy},${ty + h * uy - h * 0.5 * ux} Z`, fill: col }));
+      g.appendChild(el('text', { x: tx + 8 * ux, y: ty - 8 * uy, fill: col, 'font-size': 16, 'font-weight': 700 }, lab));
+      return g;
+    };
+    function upd() {
+      const [a, b, c, d] = ins.map((e) => +e.value);
+      ['a', 'b', 'c', 'd'].forEach((k, i) => { $(`lm-${k}o`).textContent = (+ins[i].value).toFixed(1); $(`lm-${k}`).textContent = (+ins[i].value).toFixed(2); });
+      const det = a * d - b * c;
+      $('lm-det').textContent = det.toFixed(2);
+      $('lm-ori').textContent = Math.abs(det) < 1e-6 ? '평면이 눌림' : det > 0 ? '그대로' : '뒤집힘';
+      $('lm-inv').textContent = Math.abs(det) < 1e-6 ? '없음' : '있음';
+      $('lm-inv').style.color = Math.abs(det) < 1e-6 ? 'var(--qday)' : '';
+      const T = (x: number, y: number): [number, number] => [a * x + b * y, c * x + d * y];
+      const g = $('lm-grid'); g.innerHTML = '';
+      for (let k = -6; k <= 6; k++) {
+        const [x1, y1] = T(k, -8), [x2, y2] = T(k, 8), [x3, y3] = T(-8, k), [x4, y4] = T(8, k);
+        g.appendChild(el('line', { x1: x1 * S, y1: -y1 * S, x2: x2 * S, y2: -y2 * S, stroke: 'var(--accent)', 'stroke-opacity': k === 0 ? 0.6 : 0.22 }));
+        g.appendChild(el('line', { x1: x3 * S, y1: -y3 * S, x2: x4 * S, y2: -y4 * S, stroke: 'var(--money)', 'stroke-opacity': k === 0 ? 0.6 : 0.22 }));
+      }
+      const dr = $('lm-draw'); dr.innerHTML = '';
+      const pts = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([x, y]) => T(x, y)).map(([x, y]) => `${x * S},${-y * S}`).join(' ');
+      dr.appendChild(el('polygon', { points: pts, fill: det < 0 ? 'var(--qday)' : 'var(--check)', 'fill-opacity': 0.25, stroke: 'var(--ink-3)' }));
+      dr.appendChild(arrow(a, c, 'var(--accent)', 'î'));
+      dr.appendChild(arrow(b, d, 'var(--money)', 'ĵ'));
+    }
+    ins.forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>

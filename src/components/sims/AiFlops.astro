@@ -1,0 +1,77 @@
+---
+// 선형대수 18장: 언어 모델 토큰 하나의 연산량(≈ 2 × 매개변수)과 GPU 한 장에서의 시간. 연산 한계 대 메모리 대역폭 한계.
+---
+<div class="sim" id="afl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>AI 단어 하나에 곱셈이 몇 번인가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="afl-presets" id="afl-presets"></div>
+    <div class="sim-controls">
+      <label>모델 매개변수 수<output id="afl-p-out"></output>
+        <input id="afl-p" type="range" min="0" max="3" step="0.05" value="1.85" />
+      </label>
+      <label>매개변수 하나의 크기<output id="afl-b-out"></output>
+        <input id="afl-b" type="range" min="0" max="2" step="1" value="1" />
+      </label>
+      <label>GPU 연산 속도(초당 조 단위 연산, TFLOPS)<output id="afl-f-out"></output>
+        <input id="afl-f" type="range" min="10" max="2500" step="10" value="1000" />
+      </label>
+      <label>GPU 메모리 대역폭<output id="afl-m-out"></output>
+        <input id="afl-m" type="range" min="0.2" max="8" step="0.05" value="3.35" />
+      </label>
+      <label>한 번에 같이 처리하는 요청 수(배치)<output id="afl-n-out"></output>
+        <input id="afl-n" type="range" min="1" max="256" step="1" value="1" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>토큰 하나의 연산(≈ 2N)</span><strong id="afl-ops"></strong></div>
+      <div><span>연산으로 걸리는 시간 · 메모리로 걸리는 시간</span><strong id="afl-t"></strong></div>
+      <div><span>요청 하나당 초당 토큰</span><strong id="afl-tps"></strong></div>
+    </div>
+    <p class="afl-note" id="afl-note"></p>
+    <ol class="sim-try">
+      <li>"700억 모델 · GPU 한 장"이면 토큰 하나에 약 1,400억 번의 연산이다. GPU는 초당 1,000조 번을 하니 연산만 보면 0.14밀리초. 그런데 실제로는 가중치 140GB를 메모리에서 읽어 오는 데 약 42밀리초가 걸린다. <b>병목은 곱셈이 아니라 읽기</b>다.</li>
+      <li>배치를 256으로 올리면 같은 가중치를 한 번 읽어 256개 요청에 함께 쓴다. 이제 연산이 병목에 가까워진다. 행렬-벡터 곱이 행렬-행렬 곱이 되면서 GPU가 제 힘을 낸다(7 · 20장). 그래서 AI 서비스는 요청을 모아 처리한다.</li>
+      <li>매개변수 크기를 "4비트"로 줄이면(양자화) 읽을 양이 4분의 1이 되어 속도가 크게 오른다. 정밀도를 조금 잃는 대신이다.</li>
+      <li>"노트북 70억 모델"은 노트북 GPU로도 초당 80개 남짓의 토큰이 나온다. 매개변수 수가 사용 경험을 정한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 어림. 연산량은 순전파 토큰당 약 2 × 매개변수(곱셈 + 덧셈), 어텐션 · 기타 연산은 뺐다. 메모리 시간 = 매개변수 × 바이트 ÷ 대역폭(배치 안에서 한 번 읽음). 실제 시간 = 둘 중 큰 쪽, GPU 이용률 100% 가정. 실제 서비스는 키-값 캐시 · 여러 GPU 분산 · 통신 비용이 더해진다.</p>
+</div>
+<style is:global>
+  #afl-sim .afl-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #afl-sim .afl-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #afl-sim .afl-note { margin: 0; font-size: .9rem; color: var(--ink-2); }
+</style>
+<script>
+  const root = document.getElementById('afl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const pE = $('afl-p') as HTMLInputElement, bE = $('afl-b') as HTMLInputElement, fE = $('afl-f') as HTMLInputElement, mE = $('afl-m') as HTMLInputElement, nE = $('afl-n') as HTMLInputElement;
+    const BYTES = [0.5, 2, 4], BLAB = ['4비트(0.5바이트)', '16비트(2바이트)', '32비트(4바이트)'];
+    const PRE: [string, number, number, number, number, number][] = [
+      ['700억 모델 · GPU 한 장', Math.log10(70), 1, 1000, 3.35, 1], ['같은 모델 · 배치 256', Math.log10(70), 1, 1000, 3.35, 256],
+      ['700억 · 4비트', Math.log10(70), 0, 1000, 3.35, 1], ['노트북 70억 모델(4비트)', Math.log10(7), 0, 30, 0.3, 1],
+    ];
+    PRE.forEach(([n, p, b, f, m, k]) => { const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = n; bt.addEventListener('click', () => { pE.value = String(p); bE.value = String(b); fE.value = String(f); mE.value = String(m); nE.value = String(k); upd(); }); $('afl-presets').appendChild(bt); });
+    const fmtT = (s: number) => (s < 1e-3 ? `${(s * 1e6).toFixed(0)}µs` : s < 1 ? `${(s * 1e3).toFixed(1)}ms` : `${s.toFixed(2)}초`);
+    function upd() {
+      const Nb = 10 ** +pE.value, N = Nb * 1e9, by = BYTES[+bE.value], F = +fE.value * 1e12, M = +mE.value * 1e12, B = +nE.value;
+      $('afl-p-out').textContent = Nb >= 1000 ? `${(Nb / 1000).toFixed(1)}조` : `${Math.round(Nb * 10).toLocaleString()}억`;
+      $('afl-b-out').textContent = BLAB[+bE.value];
+      $('afl-f-out').textContent = `${fE.value}`;
+      $('afl-m-out').textContent = `${(+mE.value).toFixed(2)}TB/s`;
+      $('afl-n-out').textContent = `${B}`;
+      const ops = 2 * N;
+      const tc = (ops * B) / F, tm = (N * by) / M, t = Math.max(tc, tm);
+      $('afl-ops').textContent = ops >= 1e12 ? `${(ops / 1e12).toFixed(2)}조 번` : `${Math.round(ops / 1e8).toLocaleString()}억 번`;
+      $('afl-t').textContent = `${fmtT(tc)} · ${fmtT(tm)}`;
+      $('afl-tps').textContent = `${(1 / t).toFixed(1)}개`;
+      $('afl-note').textContent = tm > tc ? `메모리 대역폭이 병목이다(읽기가 계산보다 ${(tm / tc).toFixed(0)}배 오래 걸림). 가중치 ${((N * by) / 1e9).toFixed(0)}GB를 토큰마다 읽어야 한다.` : `연산이 병목이다. GPU의 곱셈 능력을 거의 다 쓰고 있다.`;
+    }
+    [pE, bE, fE, mE, nE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
