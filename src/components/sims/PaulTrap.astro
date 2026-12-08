@@ -1,0 +1,129 @@
+---
+// 양자컴퓨터 9장: 언쇼 정리와 폴 트랩. 고정된 안장(정전기)에서는 이온이 흘러내리고, 안장을 빠르게 뒤집으면(RF) 갇힌다. 마티외 방정식 a = 0.
+---
+<div class="sim" id="ptr-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>안장을 뒤집어 이온을 가둔다</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="ptr-svg" viewBox="0 0 620 300" role="img" aria-label="트랩 안 이온의 궤적과 시간에 따른 위치">
+      <g id="ptr-draw"></g>
+    </svg>
+    <div class="ptr-presets" id="ptr-presets"></div>
+    <div class="sim-controls">
+      <label>q(전압이 클수록, 뒤집는 속도가 느릴수록 커진다)<output id="ptr-q-out"></output>
+        <input id="ptr-q" type="range" min="0.1" max="1.1" step="0.01" value="0.3" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>판정</span><strong id="ptr-v"></strong></div>
+      <div><span>이온의 느린 진동</span><strong id="ptr-f"></strong></div>
+      <div><span>RF 박자의 떨림(미세 운동)</span><strong id="ptr-m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"정전기만"을 눌러 보자. 안장이 고정되어 있으면 이온은 x 방향으로는 출렁이며 갇히지만, y 방향으로 금세 흘러내려 탈출한다. 전압을 어떻게 바꿔도 어느 한 방향은 반드시 열려 있다(언쇼 정리).</li>
+      <li>"RF로 뒤집기"를 누르면 같은 안장을 계속 뒤집는다. 이온이 가운데 근처를 맴돈다. 오른쪽 그래프에서 느린 큰 진동 위에 RF 박자의 잔떨림이 얹힌 것이 보인다.</li>
+      <li>q를 0.9 넘게 올려 보자(뒤집기가 너무 느리거나 전압이 너무 큼). 뒤집히기 전에 이온이 너무 멀리 밀려나 다시 탈출한다. 실제 트랩은 q를 0.1~0.4쯤에 둔다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 2차원 사중극 안장 V ∝ (x² − y²)cos Ωt에서의 운동을 무차원 마티외 방정식 x″ = 2q cos(2τ)x, y″ = −2q cos(2τ)y(τ = Ωt/2)로 풀었다(룽게-쿠타). 정전기 모드는 같은 모양의 고정된 안장. 안정 조건 q &lt; 약 0.908, 느린 진동 주파수 ≈ RF × q/(2√2)(q가 작을 때의 근사), 미세 운동 진폭 ≈ 느린 진동 진폭 × q/2. RF 30MHz를 예로 들었다.</p>
+</div>
+<style is:global>
+  #ptr-sim .ptr-svg { width: 100%; height: auto; }
+  #ptr-sim .ptr-svg text { font-size: 12px; fill: var(--ink-2); font-family: var(--sans); }
+  #ptr-sim .ptr-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #ptr-sim .ptr-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #ptr-sim .ptr-presets button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<script>
+  const root = document.getElementById('ptr-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const qE = $('ptr-q') as HTMLInputElement;
+    let mode = 1, raf = 0;
+    const btns: HTMLButtonElement[] = [];
+    ['정전기만', 'RF로 뒤집기'].forEach((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { mode = i; upd(); }); btns.push(b); $('ptr-presets').appendChild(b); });
+    const T = 120, DT = 0.01, R0 = 0.3, ESC = 1.5, A_STATIC = 0.2;
+    function simulate(q: number) {
+      let x = R0, y = R0, vx = 0, vy = 0, t = 0;
+      const acc = (x: number, y: number, t: number): [number, number] => { if (mode === 0) return [-A_STATIC * x, A_STATIC * y]; const c = 2 * q * Math.cos(2 * t); return [c * x, -c * y]; };
+      const pts: number[][] = [[t, x, y]];
+      let escaped = false;
+      while (t < T) {
+        const [ax1, ay1] = acc(x, y, t);
+        // 룽게-쿠타-니스트룀(2계 방정식용 4차)
+        const h = DT, h8 = h * h / 8;
+        const [ax2, ay2] = acc(x + vx * h / 2 + h8 * ax1, y + vy * h / 2 + h8 * ay1, t + h / 2);
+        const [ax3, ay3] = acc(x + vx * h / 2 + h8 * ax2, y + vy * h / 2 + h8 * ay2, t + h / 2);
+        const [ax4, ay4] = acc(x + vx * h + h * h / 2 * ax3, y + vy * h + h * h / 2 * ay3, t + h);
+        const nx = x + DT * (vx + DT / 6 * (ax1 + ax2 + ax3)), ny = y + DT * (vy + DT / 6 * (ay1 + ay2 + ay3));
+        vx += DT / 6 * (ax1 + 2 * ax2 + 2 * ax3 + ax4); vy += DT / 6 * (ay1 + 2 * ay2 + 2 * ay3 + ay4);
+        x = nx; y = ny; t += DT;
+        pts.push([t, x, y]);
+        if (Math.hypot(x, y) > ESC) { escaped = true; break; }
+      }
+      return { pts, escaped };
+    }
+    function upd() {
+      cancelAnimationFrame(raf);
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === mode)));
+      const q = +qE.value;
+      $('ptr-q-out').textContent = mode === 0 ? '(정전기: 해당 없음)' : q.toFixed(2);
+      qE.disabled = mode === 0;
+      const { pts, escaped } = simulate(q);
+      $('ptr-v').textContent = escaped ? '탈출' : '갇힘';
+      $('ptr-v').style.color = escaped ? 'var(--qday)' : 'var(--check)';
+      if (mode === 0) { $('ptr-f').textContent = '없음(y로 흘러내림)'; $('ptr-m').textContent = '없음'; }
+      else if (escaped) { $('ptr-f').textContent = '불안정'; $('ptr-m').textContent = '불안정'; }
+      else { const r = q / (2 * Math.SQRT2); $('ptr-f').textContent = `RF의 약 ${(r * 100).toFixed(0)}% (30MHz면 약 ${(30 * r).toFixed(1)}MHz)`; $('ptr-m').textContent = `느린 진동 진폭의 약 ${Math.round(q / 2 * 100)}%`; }
+
+      const dr = $('ptr-draw'); dr.innerHTML = '';
+      // 왼쪽: 위에서 본 트랩(x-y 평면)
+      const CX = 150, CY = 150, S = 120 / ESC;
+      const px = (x: number) => CX + x * S, py = (y: number) => CY - y * S;
+      dr.appendChild(el('rect', { x: CX - 120, y: CY - 120, width: 240, height: 240, fill: 'none', stroke: 'var(--line)' }));
+      // 전극 네 개(사중극)
+      [[0, -1], [0, 1], [-1, 0], [1, 0]].forEach(([dx, dy]) => dr.appendChild(el('circle', { cx: CX + dx * 132, cy: CY + dy * 132, r: 10, fill: 'var(--line)' })));
+      // 안장 등고선 x² − y² = ±c
+      const hyper = (c: number, sw: boolean) => { let d = ''; for (let u = -1.4; u <= 1.4001; u += 0.05) { const a = Math.sqrt(c) * Math.cosh(u), b = Math.sqrt(c) * Math.sinh(u); const X = sw ? b : a, Y = sw ? a : b; if (Math.abs(X) > ESC || Math.abs(Y) > ESC) continue; d += `${d ? 'L' : 'M'}${px(X).toFixed(1)},${py(Y).toFixed(1)}`; } return d; };
+      const contours = el('g', {});
+      [0.15, 0.6].forEach((c) => [false, true].forEach((sw) => [1, -1].forEach((s) => { const g = el('path', { d: hyper(c, sw), fill: 'none', stroke: 'var(--ink-3)', 'stroke-width': 1, 'stroke-dasharray': '3 4', transform: s < 0 ? `rotate(180 ${CX} ${CY})` : '' }); contours.appendChild(g); })));
+      dr.appendChild(contours);
+      dr.appendChild(el('text', { x: CX - 120, y: CY - 128 }, '위에서 본 트랩'));
+      const phase = el('text', { x: CX, y: CY + 140, 'text-anchor': 'middle', style: 'font-weight:700' }, '');
+      dr.appendChild(phase);
+      const path = el('path', { d: '', fill: 'none', stroke: 'var(--accent)', 'stroke-width': 1.4 });
+      dr.appendChild(path);
+      const ball = el('circle', { cx: px(R0), cy: py(R0), r: 6, fill: 'var(--ink)' });
+      dr.appendChild(ball);
+      // 오른쪽: x(τ) 그래프
+      const GX0 = 330, GX1 = 610, GY = 150, GH = 110;
+      const gx = (t: number) => GX0 + (t / T) * (GX1 - GX0), gy = (v: number) => GY - Math.max(-1, Math.min(1, v / ESC)) * GH;
+      dr.appendChild(el('line', { x1: GX0, x2: GX1, y1: GY, y2: GY, stroke: 'var(--line)' }));
+      dr.appendChild(el('text', { x: GX0, y: GY - GH - 8, style: 'font-weight:700' }, '시간에 따른 x 위치'));
+      dr.appendChild(el('text', { x: GX1, y: GY + GH + 16, 'text-anchor': 'end' }, '시간 →'));
+      let dx = '';
+      for (let i = 0; i < pts.length; i += 2) dx += `${dx ? 'L' : 'M'}${gx(pts[i][0]).toFixed(1)},${gy(pts[i][1]).toFixed(1)}`;
+      dr.appendChild(el('path', { d: dx, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.4 }));
+      if (escaped) dr.appendChild(el('text', { x: gx(pts[pts.length - 1][0]) + 6, y: GY - GH + 14, style: 'font-weight:700', fill: 'var(--qday)' }, '탈출'));
+      // 애니메이션: 궤적을 차례로 그린다
+      let i = 0;
+      const step = () => {
+        i = Math.min(pts.length - 1, i + 12);
+        let d = '';
+        for (let k = 0; k <= i; k += 3) d += `${d ? 'L' : 'M'}${px(pts[k][1]).toFixed(1)},${py(pts[k][2]).toFixed(1)}`;
+        path.setAttribute('d', d);
+        ball.setAttribute('cx', String(px(pts[i][1]))); ball.setAttribute('cy', String(py(pts[i][2])));
+        const c = mode === 0 ? -1 : Math.cos(2 * pts[i][0]);
+        phase.textContent = c < 0 ? 'x 방향 가둠 · y 방향 밀어냄' : 'y 방향 가둠 · x 방향 밀어냄';
+        if (i < pts.length - 1) raf = requestAnimationFrame(step);
+      };
+      step();
+    }
+    qE.addEventListener('input', upd);
+    upd();
+  }
+</script>
