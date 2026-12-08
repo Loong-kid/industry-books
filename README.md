@@ -15,6 +15,7 @@
 | 전력 | [전력망](https://loong-kid.github.io/industry-books/grid/) | 220볼트 콘센트에서 AI 데이터센터 접속 계산서까지 |
 | 전력 | [ESS](https://loong-kid.github.io/industry-books/ess/) | 배터리 셀 하나에서 1GWh 저장소 계산서까지 |
 | 전력 | [태양광](https://loong-kid.github.io/industry-books/solar/) | 빛이 전기가 되는 원리에서 페로브스카이트 탠덤까지 |
+| 에너지 자원 | [천연가스](https://loong-kid.github.io/industry-books/gas/) | 메탄 한 분자에서 LNG 한 척 계산서까지 |
 
 ## 만들기
 
