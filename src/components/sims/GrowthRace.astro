@@ -1,0 +1,80 @@
+---
+// P 대 NP 2장: 입력 크기 n에 따라 n, n², n³, 2ⁿ, n! 단계가 걸리는 시간(로그 눈금).
+---
+<div class="sim" id="grw-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>다항 시간과 지수 시간의 경주</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="grw-svg" viewBox="0 0 620 250" role="img" aria-label="알고리즘별 걸리는 시간 막대(로그 눈금)">
+      <g id="grw-draw"></g>
+    </svg>
+    <div class="grw-presets" id="grw-presets"></div>
+    <div class="sim-controls">
+      <label>입력 크기 n<output id="grw-n-out"></output>
+        <input id="grw-n" type="range" min="1" max="200" step="1" value="100" />
+      </label>
+      <label>컴퓨터 속도(1초에 하는 단계)<output id="grw-s-out"></output>
+        <input id="grw-s" type="range" min="6" max="24" step="1" value="9" />
+      </label>
+    </div>
+    <ol class="sim-try">
+      <li>n = 100, 노트북(1초에 10⁹단계)이면 n³ 알고리즘은 1천분의 1초, 2ⁿ 알고리즘은 우주 나이의 수천 배가 걸린다. 같은 "100"인데 차이는 시간이 아니라 세계의 차이다.</li>
+      <li>속도를 엑사스케일 슈퍼컴퓨터(10¹⁸)로 올려도 2¹⁰⁰은 약 4만 년이다. 컴퓨터를 10억 배 빠르게 해도 지수 알고리즘이 감당하는 n은 30 정도만 늘어난다(2³⁰ ≈ 10⁹).</li>
+      <li>n을 20으로 내리면 2ⁿ도 1천분의 1초다. 지수 알고리즘이 작은 입력에서는 멀쩡해 보이는 이유이고, "작은 예제로 시험해 봤더니 빨랐다"가 함정인 이유다.</li>
+      <li>n!(모든 순서 다 해 보기)은 2ⁿ보다도 훨씬 빨리 커진다. 외판원 문제를 무차별로 풀면 도시 20개에서 이미 수십 년이다(8장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">한 "단계"를 같은 시간으로 본 교육용 비교. 실제 알고리즘의 상수 배 · 메모리 · 병렬화는 넣지 않았다. 우주 나이는 약 138억 년(약 4.35 × 10¹⁷초).</p>
+</div>
+<style is:global>
+  #grw-sim .grw-svg { width: 100%; height: auto; }
+  #grw-sim .grw-svg text { font-size: 12px; fill: var(--ink-2); font-family: var(--sans); }
+  #grw-sim .grw-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #grw-sim .grw-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('grw-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const nE = $('grw-n') as HTMLInputElement, sE = $('grw-s') as HTMLInputElement;
+    const PRE: [string, number, number][] = [['노트북 · n=100', 100, 9], ['엑사스케일 · n=100', 100, 18], ['노트북 · n=20', 20, 9], ['외판원 · 도시 20개', 20, 9]];
+    PRE.forEach(([n, a, b]) => { const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = n; bt.addEventListener('click', () => { nE.value = String(a); sE.value = String(b); upd(); }); $('grw-presets').appendChild(bt); });
+    const lgFact = (n: number) => { let s = 0; for (let i = 2; i <= n; i++) s += Math.log10(i); return s; };
+    const AGE = Math.log10(4.35e17);
+    const human = (lg: number) => {
+      if (lg < -6) return '100만분의 1초 미만';
+      if (lg < -3) return `${(10 ** (lg + 6)).toFixed(0)}µs`;
+      if (lg < 0) return `${(10 ** (lg + 3)).toFixed(0)}ms`;
+      const s = 10 ** lg;
+      if (lg < Math.log10(60)) return `${s.toFixed(1)}초`;
+      if (lg < Math.log10(3600)) return `${(s / 60).toFixed(1)}분`;
+      if (lg < Math.log10(86400)) return `${(s / 3600).toFixed(1)}시간`;
+      if (lg < Math.log10(3.156e7)) return `${(s / 86400).toFixed(0)}일`;
+      if (lg < AGE) { const y = s / 3.156e7; return y < 1e4 ? `${Math.round(y).toLocaleString()}년` : `약 10^${Math.floor(Math.log10(y))}년`; }
+      return `우주 나이의 약 10^${Math.floor(lg - AGE)}배`;
+    };
+    function upd() {
+      const n = +nE.value, sp = +sE.value;
+      $('grw-n-out').textContent = String(n);
+      $('grw-s-out').textContent = `10^${sp}${sp === 9 ? '(노트북)' : sp === 18 ? '(엑사스케일)' : ''}`;
+      const rows: [string, number][] = [['n', Math.log10(n)], ['n²', 2 * Math.log10(n)], ['n³', 3 * Math.log10(n)], ['2ⁿ', n * Math.log10(2)], ['n!', lgFact(n)]];
+      const dr = $('grw-draw'); dr.innerHTML = '';
+      const X0 = 60, W = 330, LO = -9, HI = 40;
+      const sx = (lg: number) => X0 + ((Math.max(Math.min(lg, HI), LO) - LO) / (HI - LO)) * W;
+      [[-6, '1µs'], [0, '1초'], [Math.log10(3.156e7), '1년'], [AGE, '우주 나이']].forEach(([lg, t]) => { const x = sx(lg as number); dr.appendChild(el('line', { x1: x, x2: x, y1: 6, y2: 222, stroke: 'var(--line)', 'stroke-dasharray': '3 3' })); dr.appendChild(el('text', { x, y: 240, 'text-anchor': 'middle' }, t as string)); });
+      rows.forEach(([lab, lgSteps], i) => {
+        const lg = lgSteps - sp, y = 14 + i * 42;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 17, 'text-anchor': 'end', style: 'font-weight:700' }, lab));
+        const poly = i < 3;
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(sx(lg) - X0, 2), height: 26, rx: 3, fill: poly ? 'var(--check)' : 'var(--qday)', 'fill-opacity': 0.8 }));
+        dr.appendChild(el('text', { x: Math.min(sx(lg), X0 + W) + 8, y: y + 17 }, human(lg)));
+      });
+    }
+    [nE, sE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
