@@ -94,7 +94,7 @@
       dr.appendChild(el('text', { x: BX, y: Y0 + 4, style: 'font-weight:700' }, '전이 주파수(GHz)'));
       const fmax = levels.length > 1 ? (levels[1] - levels[0]) * 1.1 : 6;
       for (let n = 0; n < Math.min(levels.length - 1, 5); n++) {
-        const f = levels[n + 1] - levels[n], y = Y0 + 24 + n * 34, w = (f / fmax) * 130;
+        const f = levels[n + 1] - levels[n], y = Y0 + 24 + n * 34, w = (f / fmax) * 95;
         const hit = Math.abs(f - f01) < bw / 2 + 1e-9;
         dr.appendChild(el('rect', { x: BX, y, width: w, height: 20, rx: 3, fill: hit ? (n === 0 ? 'var(--accent)' : 'var(--qday)') : 'var(--line)' }));
         dr.appendChild(el('text', { x: BX + w + 4, y: y + 15 }, `${n}→${n + 1}  ${f.toFixed(2)}`));
