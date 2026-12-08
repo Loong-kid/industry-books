@@ -1,0 +1,107 @@
+---
+// 양자컴퓨터 8장: LC 공진 회로(포물선 우물, 같은 간격 사다리)와 트랜즈몬(코사인 우물, 위로 갈수록 좁아지는 사다리). 펄스 길이에 따른 누설 위험.
+---
+<div class="sim" id="lad-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>우물 모양이 사다리 간격을 정한다</h4>
+  </div>
+  <div class="sim-body">
+    <svg class="lad-svg" viewBox="0 0 620 300" role="img" aria-label="퍼텐셜 우물과 에너지 준위">
+      <g id="lad-draw"></g>
+    </svg>
+    <div class="lad-presets" id="lad-presets"></div>
+    <div class="sim-controls">
+      <label>조셉슨 에너지 ÷ 충전 에너지(E_J/E_C)<output id="lad-r-out"></output>
+        <input id="lad-r" type="range" min="10" max="120" step="1" value="50" />
+      </label>
+      <label>마이크로파 펄스 길이<output id="lad-t-out"></output>
+        <input id="lad-t" type="range" min="2" max="60" step="1" value="20" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>0→1 · 1→2 주파수</span><strong id="lad-f"></strong></div>
+      <div><span>두 간격의 차이(비조화성)</span><strong id="lad-a"></strong></div>
+      <div><span>판정</span><strong id="lad-v"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"LC 공진 회로"는 우물이 포물선이고 사다리 간격이 모두 같다. 0→1에 맞춘 펄스가 1→2, 2→3도 똑같이 올린다. 우물 벽이 위로 끝없이 올라가니 사다리도 끝없이 이어진다(화살표).</li>
+      <li>"트랜즈몬"은 우물이 코사인 모양이다. 바닥은 포물선과 거의 같지만 위로 갈수록 벌어져, 사다리 간격이 조금씩 좁아진다. 0→1은 약 4.75GHz, 1→2는 약 4.5GHz. 이 차이(약 250MHz)가 두 준위만 골라 쓰게 해 준다.</li>
+      <li>펄스 길이를 3나노초로 줄여 보자. 펄스가 짧을수록 주파수 폭이 넓어져(대략 1 ÷ 길이), 1→2 주파수까지 건드린다. 누설(5장)이 생긴다. 트랜즈몬 게이트가 수십 나노초인 이유다.</li>
+      <li>E_J/E_C를 120으로 올리면 전하 잡음에는 더 둔감해지지만(트랜즈몬의 설계 의도) 비조화성은 그대로 E_C 근처다. 10으로 낮추면 비조화성이 크게 보이지만 이 근사식이 부정확해지고 전하 잡음에 예민해진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 에너지는 주파수 단위(GHz). E_C = 0.25GHz로 두고 E_J = 비율 × E_C. LC 회로는 바닥 곡률이 같은 포물선 E_J φ²/2, 준위는 같은 간격 √(8E_JE_C). 트랜즈몬은 코사인 우물 E_J(1 − cos φ), 준위는 근사식 Eₙ ≈ √(8E_JE_C)(n + ½) − (E_C/12)(6n² + 6n + 3)(Koch 등, 2007). 펄스의 주파수 폭은 약 1 ÷ 펄스 길이로 어림했다.</p>
+</div>
+<style is:global>
+  #lad-sim .lad-svg { width: 100%; height: auto; }
+  #lad-sim .lad-svg text { font-size: 12px; fill: var(--ink-2); font-family: var(--sans); }
+  #lad-sim .lad-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #lad-sim .lad-presets button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #lad-sim .lad-presets button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); }
+</style>
+<script>
+  const root = document.getElementById('lad-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const rE = $('lad-r') as HTMLInputElement, tE = $('lad-t') as HTMLInputElement;
+    let mode = 1;
+    const btns: HTMLButtonElement[] = [];
+    ['LC 공진 회로', '트랜즈몬'].forEach((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { mode = i; upd(); }); btns.push(b); $('lad-presets').appendChild(b); });
+    const EC = 0.25;
+    function upd() {
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === mode)));
+      const r = +rE.value, tau = +tE.value, EJ = r * EC, wp = Math.sqrt(8 * EJ * EC);
+      $('lad-r-out').textContent = String(r);
+      $('lad-t-out').textContent = `${tau}ns`;
+      const top = 2 * EJ;
+      const levels: number[] = [];
+      for (let n = 0; n < 40; n++) {
+        const e = mode === 0 ? wp * (n + 0.5) : wp * (n + 0.5) - (EC / 12) * (6 * n * n + 6 * n + 3);
+        if (mode === 1 && (e > top * 0.92 || (n > 0 && e - levels[n - 1] < 0.2 * wp))) break;
+        if (e > top * 1.05) break;
+        levels.push(e);
+      }
+      const f01 = levels[1] - levels[0], f12 = levels[2] - levels[1];
+      const alpha = f12 - f01, bw = 1 / tau;
+      $('lad-f').textContent = `${f01.toFixed(2)} · ${f12.toFixed(2)}GHz`;
+      $('lad-a').textContent = `${(alpha * 1000).toFixed(0)}MHz`;
+      const leak = Math.abs(alpha) < bw;
+      $('lad-v').textContent = mode === 0 ? '두 준위만 고를 수 없음' : leak ? `누설 위험(펄스 폭 약 ${(bw * 1000).toFixed(0)}MHz)` : '0과 1만 골라 다룰 수 있음';
+      $('lad-v').style.color = mode === 0 || leak ? 'var(--qday)' : 'var(--check)';
+      const dr = $('lad-draw'); dr.innerHTML = '';
+      const X0 = 40, X1 = 400, Y0 = 20, Y1 = 280, PH = Math.PI;
+      const sx = (p: number) => X0 + ((p + PH) / (2 * PH)) * (X1 - X0);
+      const sy = (e: number) => Y1 - (e / (top * 1.1)) * (Y1 - Y0);
+      const U = (p: number) => (mode === 0 ? (EJ * p * p) / 2 : EJ * (1 - Math.cos(p)));
+      let d = '';
+      for (let p = -PH; p <= PH + 1e-9; p += PH / 100) { const u = Math.min(U(p), top * 1.1); d += `${d ? 'L' : 'M'}${sx(p).toFixed(1)},${sy(u).toFixed(1)}`; }
+      dr.appendChild(el('path', { d, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2.4 }));
+      dr.appendChild(el('text', { x: X0, y: Y1 + 16 }, '−π'));
+      dr.appendChild(el('text', { x: X1, y: Y1 + 16, 'text-anchor': 'end' }, 'π'));
+      dr.appendChild(el('text', { x: (X0 + X1) / 2, y: Y1 + 16, 'text-anchor': 'middle' }, '위상 φ(회로의 "위치")'));
+      const pInv = (e: number) => { if (mode === 0) return Math.sqrt((2 * e) / EJ); const c = 1 - e / EJ; return c <= -1 ? PH : Math.acos(Math.max(-1, Math.min(1, c))); };
+      levels.forEach((e, n) => {
+        const w = Math.min(pInv(e), PH), y = sy(e);
+        dr.appendChild(el('line', { x1: sx(-w), x2: sx(w), y1: y, y2: y, stroke: n < 2 ? 'var(--accent)' : 'var(--ink-3)', 'stroke-width': n < 2 ? 3 : 1.6 }));
+        if (n < 6) dr.appendChild(el('text', { x: sx(w) + 6, y: y + 4 }, `|${n}⟩`));
+      });
+      if (mode === 0) dr.appendChild(el('text', { x: (X0 + X1) / 2, y: Y0 + 4, 'text-anchor': 'middle', style: 'font-weight:700' }, '↑ 위로 끝없이 같은 간격'));
+      // 오른쪽: 전이 주파수 막대
+      const BX = 450;
+      dr.appendChild(el('text', { x: BX, y: Y0 + 4, style: 'font-weight:700' }, '전이 주파수(GHz)'));
+      const fmax = levels.length > 1 ? (levels[1] - levels[0]) * 1.1 : 6;
+      for (let n = 0; n < Math.min(levels.length - 1, 5); n++) {
+        const f = levels[n + 1] - levels[n], y = Y0 + 24 + n * 34, w = (f / fmax) * 130;
+        const hit = Math.abs(f - f01) < bw / 2 + 1e-9;
+        dr.appendChild(el('rect', { x: BX, y, width: w, height: 20, rx: 3, fill: hit ? (n === 0 ? 'var(--accent)' : 'var(--qday)') : 'var(--line)' }));
+        dr.appendChild(el('text', { x: BX + w + 4, y: y + 15 }, `${n}→${n + 1}  ${f.toFixed(2)}`));
+      }
+      dr.appendChild(el('text', { x: BX, y: Y0 + 24 + 5 * 34 + 8, 'font-size': 11 }, '색칠 = 0→1 펄스가 건드리는 전이'));
+    }
+    [rE, tE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
