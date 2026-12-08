@@ -1,0 +1,89 @@
+---
+// 화합물 반도체 9장: AI 클러스터 GPU 한 장당 광 트랜시버 · 레이저 수. 팻트리 스케일아웃 망 가정.
+// 트랜시버/GPU = GPU당 대역폭 × 2(링크 양 끝) × (첫 홉 광 비율 + 위층 수) ÷ 트랜시버 속도
+---
+<div class="sim" id="lsc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>GPU 한 장에 레이저가 몇 개 붙나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="lsc-presets" id="lsc-presets"></div>
+    <div class="sim-controls">
+      <label>클러스터 GPU 수<output id="lsc-n-out"></output>
+        <input id="lsc-n" type="range" min="3" max="6" step="0.05" value="5" />
+      </label>
+      <label>GPU 한 장의 스케일아웃 대역폭<output id="lsc-b-out"></output>
+        <input id="lsc-b" type="range" min="0" max="3" step="1" value="2" />
+      </label>
+      <label>스위치 층 수(팻트리)<output id="lsc-t-out"></output>
+        <input id="lsc-t" type="range" min="2" max="3" step="1" value="3" />
+      </label>
+      <label>GPU → 첫 스위치 구간 중 광 연결 비율(나머지는 구리선)<output id="lsc-f-out"></output>
+        <input id="lsc-f" type="range" min="0" max="1" step="0.1" value="1" />
+      </label>
+      <label>트랜시버 한 개 속도<output id="lsc-s-out"></output>
+        <input id="lsc-s" type="range" min="0" max="2" step="1" value="1" />
+      </label>
+      <label>트랜시버 방식<output id="lsc-m-out"></output>
+        <input id="lsc-m" type="range" min="0" max="2" step="1" value="0" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>GPU 한 장당 트랜시버</span><strong id="lsc-tg"></strong></div>
+      <div><span>GPU 한 장당 레이저 칩</span><strong id="lsc-lg"></strong></div>
+      <div><span>클러스터 전체</span><strong id="lsc-tot"></strong></div>
+    </div>
+    <p class="lsc-note" id="lsc-note"></p>
+    <ol class="sim-try">
+      <li>"H100 시절(2023)"은 GPU당 400Gb/s, 3층, 800G 트랜시버다. GPU 한 장에 트랜시버 3개, EML 방식이면 레이저 24개다. 업계에서 흔히 말하던 "GPU당 2.5~3.5개"가 이 계산이다.</li>
+      <li>"B300 시절(2026)"로 바꾸면 GPU당 대역폭이 800Gb/s로 두 배가 되고 트랜시버는 1.6T가 된다. 트랜시버 수는 같아도, 한 개에 든 레이저가 200Gb/s급 고속 EML이라 만들기가 훨씬 어렵다.</li>
+      <li>트랜시버 방식을 "실리콘 포토닉스(CW 레이저)"로 바꿔 보라. 변조를 실리콘이 맡아 InP 레이저가 트랜시버당 8개에서 2개로 준다. 레이저 품귀가 실리콘 포토닉스 전환을 앞당기는 이유다(10장).</li>
+      <li>GPU 수를 10만 장으로 올려 보라. EML 방식이면 레이저 칩이 수백만 개다. 2026년 세계 1.6T 트랜시버 출하 전망(약 2천만 개)과 비교하면, 대형 클러스터 몇 곳이 시장의 큰 몫을 먹는다.</li>
+      <li>첫 구간 광 비율을 0.5로 낮춰 보라. 랙 안이나 옆 랙까지는 구리선(능동 전기 케이블 AEC)으로 잇는다는 뜻이다. 노트의 "CRDO가 만드는 AEC가 가장 가성비가 좋은 것"이 이 선택이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 막힘 없는(비차단) 팻트리 스케일아웃 망을 가정해, 층마다 GPU 대역폭만큼의 링크가 위로 올라가고 링크 하나의 양 끝에 트랜시버가 하나씩 붙는다고 셌다. GPU 사이 NVLink(스케일업, 랙 안 구리선)와 스토리지 · 프런트엔드 망, 여분 포트는 넣지 않았다. 레이저 수: EML DR8 = 8개(레인당 1개), 실리콘 포토닉스 DR8 = 고출력 CW 레이저 2개(레이저 하나를 4레인이 나눠 씀), VCSEL SR8 = 8개(GaAs, 100m 이내). 실제 망은 오버서브스크립션 · 레일 최적화 구성에 따라 크게 다르다.</p>
+</div>
+<style is:global>
+  #lsc-sim .lsc-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #lsc-sim .lsc-presets button { font: inherit; font-size: .8rem; padding: .25rem .7rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #lsc-sim .lsc-note { font-size: .88rem; color: var(--ink-2); margin: 0; }
+</style>
+<script>
+  const root = document.getElementById('lsc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const nE = $('lsc-n') as HTMLInputElement, bE = $('lsc-b') as HTMLInputElement, tE = $('lsc-t') as HTMLInputElement, fE = $('lsc-f') as HTMLInputElement, sE = $('lsc-s') as HTMLInputElement, mE = $('lsc-m') as HTMLInputElement;
+    const BW = [200, 400, 800, 1600];
+    const SP = [800, 1600, 3200];
+    const MODE: [string, number, string][] = [['EML(InP, 레인당 1개)', 8, 'InP'], ['실리콘 포토닉스(CW 레이저 2개)', 2, 'InP'], ['VCSEL(GaAs, 100m 이내)', 8, 'GaAs']];
+    // [이름, log10 N, bw idx, tiers, f, sp idx, mode]
+    const PRE: [string, number, number, number, number, number, number][] = [
+      ['H100 시절(2023)', Math.log10(16384), 1, 3, 1, 0, 0],
+      ['B300 시절(2026)', Math.log10(32768), 2, 3, 1, 1, 0],
+      ['B300 + 실리콘 포토닉스', Math.log10(32768), 2, 3, 1, 1, 1],
+      ['10만 장 클러스터', 5, 2, 3, 0.5, 1, 0],
+    ];
+    PRE.forEach(([n, ln, b, t, f, s, m]) => { const el = document.createElement('button'); el.type = 'button'; el.textContent = n; el.addEventListener('click', () => { nE.value = String(ln); bE.value = String(b); tE.value = String(t); fE.value = String(f); sE.value = String(s); mE.value = String(m); upd(); }); $('lsc-presets').appendChild(el); });
+    const big = (v: number) => v >= 1e8 ? `${(v / 1e8).toFixed(1)}억` : v >= 1e4 ? `${Math.round(v / 1e4).toLocaleString()}만` : Math.round(v).toLocaleString();
+    function upd() {
+      const n = Math.round(Math.pow(10, +nE.value) / 100) * 100, b = BW[+bE.value], t = +tE.value, f = +fE.value, s = SP[+sE.value], m = MODE[+mE.value];
+      $('lsc-n-out').textContent = `${n.toLocaleString()}장`;
+      $('lsc-b-out').textContent = `${b}Gb/s`;
+      $('lsc-t-out').textContent = `${t}층`;
+      $('lsc-f-out').textContent = `${Math.round(f * 100)}%`;
+      $('lsc-s-out').textContent = s >= 1600 ? `${s / 1000}T` : `${s}G`;
+      $('lsc-m-out').textContent = m[0];
+      const tpg = (b * 2 * (f + (t - 1))) / s;
+      const lpg = tpg * m[1];
+      $('lsc-tg').textContent = `${tpg.toFixed(tpg < 10 ? 2 : 0)}개`;
+      $('lsc-lg').textContent = `${lpg.toFixed(lpg < 10 ? 1 : 0)}개`;
+      $('lsc-tot').textContent = `트랜시버 ${big(tpg * n)}개 · 레이저 ${big(lpg * n)}개`;
+      const lane = s / 8;
+      $('lsc-note').textContent = `트랜시버 한 개 = ${lane}Gb/s × 8레인. 레이저 재료: ${m[2]}.` + (m[2] === 'InP' && m[1] === 8 && lane >= 200 ? ' 레인당 200Gb/s EML은 2026년 가장 모자란 부품이다.' : '') + (m[2] === 'GaAs' ? ' VCSEL은 100m를 넘지 못해, 실제로는 랙 사이 짧은 구간에만 쓴다.' : '');
+    }
+    [nE, bE, tE, fE, sE, mE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
