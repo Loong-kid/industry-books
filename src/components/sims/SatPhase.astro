@@ -12,27 +12,27 @@
     </svg>
     <div class="sat-legend">
       <span><i style="background:var(--accent)"></i>풀리는(충족 가능한) 문제 비율</span>
-      <span><i style="background:var(--qday)"></i>풀이기의 평균 수고(최댓값 = 100)</span>
+      <span><i style="background:var(--qday)"></i>풀이기의 평균 수고: 막다른 길 수(최댓값 = 100)</span>
     </div>
     <div class="sim-controls">
       <label>변수 수 n<output id="sat-n-out"></output>
-        <input id="sat-n" type="range" min="10" max="40" step="5" value="25" />
+        <input id="sat-n" type="range" min="15" max="50" step="5" value="35" />
       </label>
       <label>비율마다 만들 문제 수<output id="sat-k-out"></output>
-        <input id="sat-k" type="range" min="10" max="60" step="10" value="30" />
+        <input id="sat-k" type="range" min="10" max="50" step="10" value="20" />
       </label>
     </div>
     <div class="sat-presets"><button type="button" id="sat-run">실험 다시 돌리기</button><span id="sat-status"></span></div>
     <div class="sim-out">
       <div><span>풀리는 비율이 50%가 되는 곳</span><strong id="sat-half"></strong></div>
       <div><span>수고가 가장 큰 곳</span><strong id="sat-peak"></strong></div>
-      <div><span>그곳의 평균 재귀 호출</span><strong id="sat-calls"></strong></div>
+      <div><span>그곳의 평균 막다른 길(되돌아감)</span><strong id="sat-calls"></strong></div>
     </div>
     <ol class="sim-try">
       <li>이 그림은 브라우저가 지금 실제로 무작위 문제를 만들어 풀어 본 결과다. 비율(절 수 ÷ 변수 수)이 작으면 조건이 느슨해 거의 다 풀리고, 크면 조건이 빡빡해 거의 다 안 풀린다.</li>
       <li>그 사이 4 근처에서 풀림 → 안 풀림이 급하게 바뀐다. 변수가 많을수록 더 급해지고, 경계는 약 4.27로 다가간다. 물이 얼듯 갑자기 바뀌어 "상전이"라 부른다.</li>
       <li>풀이기의 수고(빨간 선)는 바로 그 경계에서 가장 크다. 느슨한 문제는 답이 금방 나오고, 빡빡한 문제는 "답 없음"이 금방 드러난다. 어려운 문제는 그 사이, 될 듯 말 듯한 곳에 모인다.</li>
-      <li>n을 40으로 올려 다시 돌려 보자. 경계의 수고가 크게 뛴다. NP-완전 문제의 "최악"이 어디에 사는지 보여 주는 실험이다.</li>
+      <li>n을 50으로 올려 다시 돌려 보자. 경계의 수고가 크게 뛰고, 50% 지점이 4.27 쪽으로 다가간다. 변수가 적으면 경계가 조금 오른쪽(4.5~5)에 나타나는 것이 정상이다. NP-완전 문제의 "최악"이 어디에 사는지 보여 주는 실험이다.</li>
     </ol>
   </div>
   <p class="sim-assume">무작위 3-SAT: 절마다 서로 다른 변수 3개를 고르고 각각 50% 확률로 부정. 풀이기는 단위 전파와 가장 짧은 절의 변수부터 고르는 단순 DPLL이다(현대 CDCL 풀이기보다 훨씬 느리다). 비율 2.0~7.0을 0.25 간격으로 재며, 문제 수가 적어 곡선에 잡음이 있다.</p>
@@ -72,7 +72,6 @@
       const asg = new Int8Array(n + 1); let calls = 0;
       const val = (l: number) => { const a = asg[Math.abs(l)]; return a === 0 ? 0 : (l > 0 ? a : -a); };
       function rec(): boolean {
-        calls++;
         const trail: number[] = [];
         // 단위 전파
         for (;;) {
@@ -84,7 +83,7 @@
             if (free === 0) { conflict = true; break; }
             if (free === 1) { unit = last; break; }
           }
-          if (conflict) { for (const v of trail) asg[v] = 0; return false; }
+          if (conflict) { calls++; for (const v of trail) asg[v] = 0; return false; }
           if (!unit) break;
           asg[Math.abs(unit)] = unit > 0 ? 1 : -1; trail.push(Math.abs(unit));
         }
@@ -126,7 +125,7 @@
     }
     function draw(res: [number, number][]) {
       const dr = $('sat-draw'); dr.innerHTML = '';
-      const maxC = Math.max(...res.map((x) => x[1]));
+      const maxC = Math.max(1e-9, ...res.map((x) => x[1]));
       let p1 = '', p2 = '';
       res.forEach(([f, c], j) => { const x = sx(RATIOS[j]); p1 += `${j ? 'L' : 'M'}${x.toFixed(1)},${sy(f).toFixed(1)}`; p2 += `${j ? 'L' : 'M'}${x.toFixed(1)},${sy(c / maxC).toFixed(1)}`; });
       dr.appendChild(el('path', { d: p1, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.6 }));
@@ -136,7 +135,7 @@
       let pk = 0; res.forEach((x, j) => { if (x[1] > res[pk][1]) pk = j; });
       $('sat-half').textContent = half;
       $('sat-peak').textContent = `비율 약 ${RATIOS[pk].toFixed(2)}`;
-      $('sat-calls').textContent = `${Math.round(res[pk][1]).toLocaleString()}번`;
+      $('sat-calls').textContent = `${res[pk][1].toFixed(1)}번`;
     }
     [nE, kE].forEach((e) => e.addEventListener('change', run));
     [nE, kE].forEach((e) => e.addEventListener('input', () => { $('sat-n-out').textContent = nE.value; $('sat-k-out').textContent = `${kE.value}개`; }));
