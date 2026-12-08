@@ -1,6 +1,6 @@
 # 리서치 서가
 
-산업을 한 권씩 책으로 정리하는 사이트. 원리에서 출발해 산업 · 정책 · 돈까지, 장마다 계산기와 출처를 붙였다.
+산업과 수학 주제를 한 권씩 책으로 정리하는 사이트. 원리에서 출발해 산업 · 정책 · 돈(수학 책은 정리 · 증명 · 의미)까지, 장마다 계산기와 출처를 붙였다.
 
 **사이트: https://loong-kid.github.io/industry-books/**
 
@@ -16,6 +16,7 @@
 | 전력 | [ESS](https://loong-kid.github.io/industry-books/ess/) | 배터리 셀 하나에서 1GWh 저장소 계산서까지 |
 | 전력 | [태양광](https://loong-kid.github.io/industry-books/solar/) | 빛이 전기가 되는 원리에서 페로브스카이트 탠덤까지 |
 | 에너지 자원 | [천연가스](https://loong-kid.github.io/industry-books/gas/) | 메탄 한 분자에서 LNG 한 척 계산서까지 |
+| 수학 | [P 대 NP](https://loong-kid.github.io/industry-books/pnp/) | 스도쿠 한 판에서 백만 달러 질문까지 |
 
 ## 만들기
 
