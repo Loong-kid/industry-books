@@ -39,12 +39,12 @@
       <g id="tch-draw"></g>
     </svg>
     <div class="sim-out">
-      <div><span>산 소재 · 칩</span><strong id="tch-buy"></strong></div>
+      <div><span id="tch-buy-l">산 소재</span><strong id="tch-buy"></strong></div>
       <div><span>새로 만들 스펀지</span><strong id="tch-sp"></strong></div>
-      <div><span>필요한 광물</span><strong id="tch-ore"></strong></div>
+      <div><span id="tch-ore-l">필요한 광물</span><strong id="tch-ore"></strong></div>
       <div><span>크롤법 전기</span><strong id="tch-kwh"></strong></div>
       <div><span>전기의 이산화탄소</span><strong id="tch-co2"></strong></div>
-      <div><span>2025년 세계 스펀지(37만 톤) 대비</span><strong id="tch-share"></strong></div>
+      <div><span>세계 스펀지 37만 톤 대비</span><strong id="tch-share"></strong></div>
     </div>
     <ol class="sim-try">
       <li>기본값(787 한 대, 10 : 1, 재활용 0%)은 산 소재 176톤, 스펀지 176톤, 일메나이트 약 650톤, 전기 약 8.8GWh다(19장).</li>
@@ -91,9 +91,11 @@
       const buy = fly * b, chip = buy - fly, sp = buy - chip * r;
       const tio2 = sp * 1.668, ore = tio2 / g / c;
       const el_kwh = sp * 1000 * k, co2 = (el_kwh * e) / 1000;
-      $('tch-buy').textContent = `${tons(buy)} · 칩 ${tons(chip)}`;
+      $('tch-buy').textContent = tons(buy);
+      $('tch-buy-l').textContent = `산 소재(그중 칩 ${tons(chip)})`;
       $('tch-sp').textContent = tons(sp);
-      $('tch-ore').textContent = `${tons(ore)} (TiO2 ${tons(tio2)})`;
+      $('tch-ore').textContent = tons(ore);
+      $('tch-ore-l').textContent = `필요한 광물(TiO2 ${tons(tio2)})`;
       $('tch-kwh').textContent = kwh(el_kwh);
       $('tch-co2').textContent = tons(co2);
       const sh = (sp / 370000) * 100;
