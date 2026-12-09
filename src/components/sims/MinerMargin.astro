@@ -1,0 +1,100 @@
+---
+// 금 책 10장: 금광 회사의 마진과 레버리지. 금값 · 전부 포함 유지 비용(AISC) · 생산량 · 로열티를 바꿔
+// 온스당 마진, 연간 마진, 금값 10% 변화에 대한 마진 변화를 계산하고 금값-마진 선을 그린다.
+---
+<div class="sim" id="gmm-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>금광의 마진: 금값이 10% 움직이면 이익은 몇 % 움직이나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>금값(달러/온스)<output id="gmm-p-out"></output>
+        <input id="gmm-p" type="range" min="1000" max="6000" step="10" value="3780" />
+      </label>
+      <label>AISC(지금 금값에서, 달러/온스)<output id="gmm-c-out"></output>
+        <input id="gmm-c" type="range" min="600" max="3500" step="10" value="1930" />
+      </label>
+      <label>AISC 가운데 금값에 연동되는 몫(로열티 · 생산세, 금값의 %)<output id="gmm-r-out"></output>
+        <input id="gmm-r" type="range" min="0" max="12" step="0.5" value="5" />
+      </label>
+      <label>한 해 생산(만 온스)<output id="gmm-q-out"></output>
+        <input id="gmm-q" type="range" min="10" max="700" step="5" value="100" />
+      </label>
+    </div>
+    <svg class="gmm-svg" viewBox="0 0 620 260" role="img" aria-label="금값에 따른 온스당 마진 선 그래프와 현재 점, 손익분기점">
+      <g id="gmm-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>온스당 마진</span><strong id="gmm-m"></strong></div>
+      <div><span>마진율</span><strong id="gmm-mr"></strong></div>
+      <div><span>한 해 마진(세전 · 성장 투자 전)</span><strong id="gmm-y"></strong></div>
+      <div><span>금값 +10%일 때 마진 변화</span><strong id="gmm-lv"></strong></div>
+      <div><span>손익분기 금값</span><strong id="gmm-be"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(금값 3,780달러, AISC 1,930달러, 100만 온스)에서 금값이 10% 오르면 마진은 약 19% 오른다. 금광 주식이 금보다 크게 움직이는 이유다.</li>
+      <li>AISC를 3,000달러로 올려 보자(비용이 높은 광산). 같은 10% 금값 변화에 마진이 40% 넘게 움직인다. 비싼 광산일수록 금값에 더 민감하다.</li>
+      <li>금값을 2,000달러로 내려 보자. 기본 AISC에서 마진이 거의 사라진다. 2013~2015년 금값이 1,100~1,300달러이던 때 많은 광산이 이 처지였다.</li>
+      <li>생산을 589만 온스(뉴몬트 2025년)로 두고 금값을 4,317달러(뉴몬트 3분기 실현 가격), AISC를 1,609달러로 맞춰 보자. 한 해 마진이 150억 달러를 넘는다. 실제 잉여현금흐름(2025년 73억 달러)과의 차이가 세금 · 성장 투자 · 이자다(7장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. AISC는 "금값에 연동되지 않는 몫 + 금값 × 연동 비율"로 나눴다. 슬라이더의 AISC는 지금 금값에서의 값이고, 그래프의 선은 연동 몫만 금값을 따라 움직인다고 가정한다. 실제로는 금값이 오르면 낮은 품위를 캐는 등 다른 비용도 오른다(10장). 법인세 · 이자 · 성장 투자는 빠져 있다.</p>
+</div>
+<style is:global>
+  #gmm-sim .gmm-svg { width: 100%; height: auto; }
+  #gmm-sim .gmm-svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('gmm-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const P = $('gmm-p') as HTMLInputElement, C = $('gmm-c') as HTMLInputElement, R = $('gmm-r') as HTMLInputElement, Q = $('gmm-q') as HTMLInputElement;
+    const d = (v: number) => `${v < 0 ? '-' : ''}${Math.abs(Math.round(v)).toLocaleString()}달러`;
+    function upd() {
+      const p = +P.value, c = +C.value, r = +R.value / 100, q = +Q.value * 1e4;
+      $('gmm-p-out').textContent = d(p);
+      $('gmm-c-out').textContent = d(c);
+      $('gmm-r-out').textContent = `${(r * 100).toFixed(1)}%`;
+      $('gmm-q-out').textContent = `${(+Q.value).toLocaleString()}만 온스(약 ${(q * 31.1034768 / 1e6).toFixed(1)}톤)`;
+      const fixed = Math.max(0, c - r * p);
+      const cost = (x: number) => fixed + r * x;
+      const m = p - c, m2 = p * 1.1 - cost(p * 1.1);
+      $('gmm-m').textContent = d(m);
+      $('gmm-mr').textContent = `${((m / p) * 100).toFixed(0)}%`;
+      const y = m * q;
+      $('gmm-y').textContent = Math.abs(y) >= 1e10 ? `${(y / 1e8).toFixed(0)}억 달러` : Math.abs(y) >= 1e8 ? `${(y / 1e8).toFixed(1)}억 달러` : `${(y / 1e6).toFixed(0)}백만 달러`;
+      $('gmm-lv').textContent = m > 0 ? `${m2 >= m ? '+' : ''}${((m2 / m - 1) * 100).toFixed(0)}%` : '적자';
+      const be = fixed / (1 - r);
+      $('gmm-be').textContent = d(be);
+      const dr = $('gmm-draw'); dr.innerHTML = '';
+      const X0 = 56, X1 = 605, T = 16, B = 220, xmin = 1000, xmax = 6000, ymin = -2000, ymax = 5000;
+      const sx = (v: number) => X0 + ((v - xmin) / (xmax - xmin)) * (X1 - X0);
+      const sy = (v: number) => B - ((v - ymin) / (ymax - ymin)) * (B - T);
+      for (let v = ymin; v <= ymax; v += 1000) {
+        dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: v === 0 ? 'var(--ink-2)' : 'var(--line)', 'stroke-dasharray': v === 0 ? '' : '2 3' }));
+        dr.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, `${v / 1000}천`));
+      }
+      for (let x = 1000; x <= 6000; x += 1000) dr.appendChild(el('text', { x: sx(x), y: B + 16, 'text-anchor': 'middle' }, `${x.toLocaleString()}`));
+      dr.appendChild(el('text', { x: X1, y: B + 32, 'text-anchor': 'end' }, '금값(달러/온스)'));
+      dr.appendChild(el('text', { x: 6, y: 10 }, '온스당 마진(달러)'));
+      const marks: [number, string][] = [[1772, '2011.9'], [2863, '2025 1분기'], [5020, '2026.2']];
+      marks.forEach(([x, t]) => {
+        dr.appendChild(el('line', { x1: sx(x), x2: sx(x), y1: T, y2: B, stroke: 'var(--line)', 'stroke-dasharray': '1 3' }));
+        dr.appendChild(el('text', { x: sx(x) + 3, y: T + 10 }, t));
+      });
+      let path = '';
+      for (let x = xmin; x <= xmax; x += 50) { const v = Math.max(ymin, Math.min(ymax, x - cost(x))); path += `${x === xmin ? 'M' : 'L'}${sx(x).toFixed(1)},${sy(v).toFixed(1)}`; }
+      dr.appendChild(el('path', { d: path, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2 }));
+      if (be >= xmin && be <= xmax) {
+        dr.appendChild(el('circle', { cx: sx(be), cy: sy(0), r: 3.5, fill: 'var(--ink)' }));
+        dr.appendChild(el('text', { x: sx(be), y: sy(0) + 16, 'text-anchor': 'middle' }, `손익분기 ${Math.round(be).toLocaleString()}`));
+      }
+      dr.appendChild(el('circle', { cx: sx(p), cy: sy(Math.max(ymin, Math.min(ymax, m))), r: 5, fill: 'var(--qday)' }));
+    }
+    [P, C, R, Q].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

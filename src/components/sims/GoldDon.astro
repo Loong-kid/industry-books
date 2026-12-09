@@ -1,0 +1,114 @@
+---
+// 금 책 3 · 19장: 금 한 돈 값 계산기. 국제 시세(달러/트로이 온스)와 환율에서 단위별 국제 기준 값을 구하고,
+// 국내 웃돈 · 유통 마진 · 부가가치세를 차례로 얹어 매장 값을 어림한다.
+---
+<div class="sim" id="gdn-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>금 한 돈 값: 국제 시세에서 매장 값까지</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>국제 금값(달러/트로이 온스)<output id="gdn-p-out"></output>
+        <input id="gdn-p" type="range" min="200" max="6000" step="10" value="3780" />
+      </label>
+      <label>원/달러 환율<output id="gdn-e-out"></output>
+        <input id="gdn-e" type="range" min="900" max="1600" step="5" value="1320" />
+      </label>
+      <label>국내 웃돈(김치 프리미엄)<output id="gdn-k-out"></output>
+        <input id="gdn-k" type="range" min="-5" max="25" step="0.5" value="0" />
+      </label>
+      <label>유통 마진(금은방 · 은행 · 가공)<output id="gdn-m-out"></output>
+        <input id="gdn-m" type="range" min="0" max="20" step="0.5" value="5" />
+      </label>
+      <label>단위<output id="gdn-u-out"></output>
+        <span class="gdn-btns" id="gdn-u">
+          <button type="button" data-w="3.75" class="on">한 돈</button>
+          <button type="button" data-w="1">1g</button>
+          <button type="button" data-w="37.5">한 냥</button>
+          <button type="button" data-w="31.1034768">1온스</button>
+          <button type="button" data-w="1000">1kg</button>
+        </span>
+      </label>
+      <label class="gdn-chk"><input id="gdn-v" type="checkbox" checked /> 부가가치세 10% 넣기(실물을 살 때. KRX 금시장 안에서는 없음)</label>
+    </div>
+    <svg class="gdn-svg" viewBox="0 0 620 150" role="img" aria-label="국제 기준 값, 국내 웃돈, 유통 마진, 부가가치세를 차례로 쌓은 가로 막대">
+      <g id="gdn-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>국제 기준 값</span><strong id="gdn-base"></strong></div>
+      <div><span>매장에서 살 때(어림)</span><strong id="gdn-shop"></strong></div>
+      <div><span>국제 기준 대비</span><strong id="gdn-ratio"></strong></div>
+      <div><span>1g 국제 기준</span><strong id="gdn-g"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(3,780달러, 1,320원, 웃돈 0%, 마진 5%, 부가세)은 한 돈 약 69만 5천 원이다. 2026년 11월 30일 한국금거래소의 살 때 고시가(69만 5천 원)와 거의 같다(18장).</li>
+      <li>금값을 5,590달러(2026년 1월 장중 최고), 환율을 1,470원으로 올려 보자. 국제 기준만 99만 원이 넘는다(19장의 가정).</li>
+      <li>웃돈을 20%로 올려 보자. 2025년 2월 KRX 금이 국제 시세보다 20% 넘게 비쌌을 때다. 국제 시세가 그대로여도 웃돈이 빠지면 산 사람은 그만큼 잃는다.</li>
+      <li>금값 260달러, 환율 1,300원(2001년 4월 바닥 무렵)으로 내려 보자. 한 돈 국제 기준이 4만 원대다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 1 트로이 온스 = 31.1034768g, 한 돈 = 3.75g. 계산 순서는 국제 기준 값 × (1 + 웃돈) × (1 + 유통 마진) × (1 + 부가세 10%)로 이 책이 정했다. 실제 매장 값은 업체 · 제품(골드바 · 장신구 공임)마다 다르고, 팔 때 값은 살 때보다 낮다(18장).</p>
+</div>
+<style is:global>
+  #gdn-sim .gdn-svg { width: 100%; height: auto; }
+  #gdn-sim .gdn-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #gdn-sim .gdn-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #gdn-sim .gdn-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gdn-sim .gdn-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  #gdn-sim .gdn-chk { display: flex; gap: 0.4rem; align-items: center; }
+</style>
+<script>
+  const root = document.getElementById('gdn-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const OZ = 31.1034768;
+    const P = $('gdn-p') as HTMLInputElement, E = $('gdn-e') as HTMLInputElement, K = $('gdn-k') as HTMLInputElement, M = $('gdn-m') as HTMLInputElement, V = $('gdn-v') as HTMLInputElement;
+    let w = 3.75, wName = '한 돈';
+    const won = (v: number) => {
+      if (Math.abs(v) >= 1e8) return `${(v / 1e8).toFixed(2)}억 원`;
+      if (Math.abs(v) >= 1e4) { const man = Math.floor(Math.abs(v) / 1e4), rest = Math.round((Math.abs(v) % 1e4) / 1000); return `${v < 0 ? '-' : ''}${man.toLocaleString()}만${rest ? ` ${rest}천` : ''} 원`; }
+      return `${Math.round(v).toLocaleString()}원`;
+    };
+    function upd() {
+      const p = +P.value, e = +E.value, k = +K.value / 100, m = +M.value / 100, vat = V.checked ? 0.1 : 0;
+      $('gdn-p-out').textContent = `${p.toLocaleString()}달러`;
+      $('gdn-e-out').textContent = `${e.toLocaleString()}원`;
+      $('gdn-k-out').textContent = `${k >= 0 ? '+' : ''}${(k * 100).toFixed(1)}%`;
+      $('gdn-m-out').textContent = `${(m * 100).toFixed(1)}%`;
+      $('gdn-u-out').textContent = wName;
+      const base = (p * e * w) / OZ;
+      const prem = base * k, marg = (base + prem) * m, tax = (base + prem + marg) * vat;
+      const shop = base + prem + marg + tax;
+      $('gdn-base').textContent = won(base);
+      $('gdn-shop').textContent = won(shop);
+      $('gdn-ratio').textContent = `${((shop / base) * 100).toFixed(0)}%`;
+      $('gdn-g').textContent = won((p * e) / OZ);
+      const dr = $('gdn-draw'); dr.innerHTML = '';
+      const X0 = 20, X1 = 600, Y = 40, H = 34;
+      const max = Math.max(shop, base) * 1.02;
+      const sx = (v: number) => X0 + (v / max) * (X1 - X0);
+      const segs: [string, number, string][] = [['국제 기준', base, 'var(--accent)'], ['웃돈', prem, 'var(--qday)'], ['유통 마진', marg, 'var(--ink-2)'], ['부가세', tax, 'var(--line)']];
+      let x = 0, row = 0;
+      segs.forEach(([t, v, c]) => {
+        if (Math.abs(v) < 1e-9) return;
+        const a = sx(Math.min(x, x + v)), b = sx(Math.max(x, x + v));
+        dr.appendChild(el('rect', { x: a, y: Y, width: Math.max(1, b - a), height: H, fill: c, opacity: v < 0 ? 0.35 : 0.9 }));
+        const ly = row % 2 ? Y + H + 30 : Y + H + 16;
+        const cx = (a + b) / 2;
+        dr.appendChild(el('text', { x: Math.min(cx, X1), y: ly, 'text-anchor': cx > X1 - 60 ? 'end' : 'middle' }, `${t} ${won(v)}`));
+        x += v; row++;
+      });
+      dr.appendChild(el('text', { x: X0, y: 24 }, `${wName} · 국제 시세 ${p.toLocaleString()}달러 · 환율 ${e.toLocaleString()}원`));
+      dr.appendChild(el('line', { x1: sx(shop), x2: sx(shop), y1: Y - 6, y2: Y + H + 4, stroke: 'var(--ink)', 'stroke-width': 1.5 }));
+    }
+    document.querySelectorAll<HTMLButtonElement>('#gdn-u button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#gdn-u button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); w = +b.dataset.w!; wName = b.textContent || ''; upd();
+    }));
+    [P, E, K, M, V].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

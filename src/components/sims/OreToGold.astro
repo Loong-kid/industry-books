@@ -1,0 +1,111 @@
+---
+// 금 책 8장: 금 → 광석 → 옮긴 돌 → 이산화탄소. 품위(g/t) · 회수율 · 박토비 · 온스당 배출을 바꿔
+// 한 돈 · 1온스 · 1kg · 티어 1 광산 1년치에 필요한 광석과 돌을 로그 눈금 막대로 비교한다.
+---
+<div class="sim" id="oge-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>금 한 돈 뒤의 돌: 품위 · 회수율 · 박토비</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>얼마의 금<output id="oge-t-out"></output>
+        <span class="oge-btns" id="oge-t">
+          <button type="button" data-g="3.75" class="on">한 돈</button>
+          <button type="button" data-g="31.1034768">1온스</button>
+          <button type="button" data-g="1000">1kg</button>
+          <button type="button" data-g="15551738">티어 1 광산 1년(50만 온스)</button>
+        </span>
+      </label>
+      <label>품위(광석 1톤의 금, g/t)<output id="oge-g-out"></output>
+        <input id="oge-g" type="range" min="0.2" max="12" step="0.02" value="0.88" />
+      </label>
+      <label>회수율<output id="oge-r-out"></output>
+        <input id="oge-r" type="range" min="40" max="98" step="1" value="76" />
+      </label>
+      <label>박토비(광석 1톤마다 걷어 내는 버력, 지하 광산은 0에 가깝게)<output id="oge-s-out"></output>
+        <input id="oge-s" type="range" min="0" max="10" step="0.5" value="3" />
+      </label>
+      <label>금 1온스당 온실가스(kg CO2e)<output id="oge-c-out"></output>
+        <input id="oge-c" type="range" min="200" max="2000" step="1" value="829" />
+      </label>
+    </div>
+    <svg class="oge-svg" viewBox="0 0 620 190" role="img" aria-label="금, 광석, 옮긴 돌의 무게를 로그 눈금 가로 막대로 비교">
+      <g id="oge-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>필요한 광석</span><strong id="oge-ore"></strong></div>
+      <div><span>옮긴 돌(광석 + 버력)</span><strong id="oge-rock"></strong></div>
+      <div><span>광석 속 금 가운데 잃는 몫</span><strong id="oge-loss"></strong></div>
+      <div><span>온실가스</span><strong id="oge-co2"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(노천 평균 0.88g/t, 회수율 76%, 박토비 3)에서 한 돈은 광석 약 5.6톤, 옮긴 돌 약 22톤이다(5장).</li>
+      <li>지하 평균(4.54g/t, 회수율 92%, 박토비 0)으로 바꿔 보자. 광석이 1톤 아래로 줄어든다. 대신 지하는 톤당 비용이 훨씬 크다.</li>
+      <li>"티어 1 광산 1년"을 고르고 품위를 0.5g/t, 회수율 60%(더미 침출)로 내려 보자. 한 해 광석만 5천만 톤이 넘는다. 저품위 대형 노천 광산의 규모다.</li>
+      <li>품위를 0.001g/t(노트의 "돌 1,000톤에 1g")에 가깝게 내리면 어떻게 될까. 막대가 눈금 밖으로 나간다. 광상이 지각 평균보다 수백~천 배 진해야 하는 이유다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 광석 = 금 ÷ (품위 × 회수율), 옮긴 돌 = 광석 × (1 + 박토비). 기본값은 S&P 글로벌의 2022년 노천 평균(0.88g/t, 76%)과 온스당 829kg CO2e이고, 박토비 3과 트럭 적재량(15톤 덤프트럭, 220톤 광산 트럭)은 이 책의 가정이다. 온실가스는 품위와 따로 슬라이더로 두었다. 실제로는 품위가 낮을수록 커진다.</p>
+</div>
+<style is:global>
+  #oge-sim .oge-svg { width: 100%; height: auto; }
+  #oge-sim .oge-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #oge-sim .oge-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #oge-sim .oge-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #oge-sim .oge-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('oge-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const OZ = 31.1034768;
+    const G = $('oge-g') as HTMLInputElement, R = $('oge-r') as HTMLInputElement, S = $('oge-s') as HTMLInputElement, C = $('oge-c') as HTMLInputElement;
+    let gold = 3.75, gName = '한 돈';
+    const tons = (t: number) => {
+      if (t >= 1e4) return `${(t / 1e4).toLocaleString(undefined, { maximumFractionDigits: t >= 1e6 ? 0 : 1 })}만 톤`;
+      if (t >= 10) return `${Math.round(t).toLocaleString()}톤`;
+      if (t >= 1) return `${t.toFixed(1)}톤`;
+      return `${Math.round(t * 1000).toLocaleString()}kg`;
+    };
+    const grams = (g: number) => (g >= 1e6 ? tons(g / 1e6) : g >= 1000 ? `${(g / 1000).toFixed(1)}kg` : `${g.toFixed(2)}g`);
+    function upd() {
+      const g = +G.value, r = +R.value / 100, s = +S.value, c = +C.value;
+      $('oge-t-out').textContent = gName;
+      $('oge-g-out').textContent = `${g.toFixed(2)}g/t`;
+      $('oge-r-out').textContent = `${Math.round(r * 100)}%`;
+      $('oge-s-out').textContent = `${s}`;
+      $('oge-c-out').textContent = `${c}kg`;
+      const ore = gold / (g * r), rock = ore * (1 + s);
+      const co2 = (gold / OZ) * c;
+      $('oge-ore').textContent = tons(ore);
+      $('oge-rock').textContent = `${tons(rock)}${rock < 2000 ? ` · 덤프트럭 ${(rock / 15).toFixed(1)}대` : ` · 광산 트럭 ${Math.round(rock / 220).toLocaleString()}대`}`;
+      $('oge-loss').textContent = `${Math.round((1 - r) * 100)}% (${grams(gold / r - gold)})`;
+      $('oge-co2').textContent = tons(co2 / 1000);
+      const dr = $('oge-draw'); dr.innerHTML = '';
+      const X0 = 120, X1 = 600, L0 = -6, L1 = 9; // 로그 눈금: 1μt(1g) ~ 10억 톤
+      const sx = (t: number) => X0 + ((Math.log10(Math.max(t, 1e-6)) - L0) / (L1 - L0)) * (X1 - X0);
+      for (let k = L0; k <= L1; k += 3) {
+        dr.appendChild(el('line', { x1: sx(10 ** k), x2: sx(10 ** k), y1: 20, y2: 160, stroke: 'var(--line)', 'stroke-dasharray': '2 3' }));
+        const lab = k === -6 ? '1g' : k === -3 ? '1kg' : k === 0 ? '1톤' : k === 3 ? '1천 톤' : k === 6 ? '1백만 톤' : '10억 톤';
+        dr.appendChild(el('text', { x: sx(10 ** k), y: 178, 'text-anchor': 'middle' }, lab));
+      }
+      const rows: [string, number, string][] = [['얻는 금', gold / 1e6, 'var(--qday)'], ['광석 속 금', gold / r / 1e6, 'var(--ink-2)'], ['광석', ore, 'var(--accent)'], ['옮긴 돌', rock, 'var(--ink)']];
+      rows.forEach(([t, v, col], i) => {
+        const y = 26 + i * 34;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 15, 'text-anchor': 'end' }, t));
+        const w = Math.max(2, sx(v) - X0);
+        dr.appendChild(el('rect', { x: X0, y, width: Math.min(w, X1 - X0), height: 22, fill: col, opacity: 0.85 }));
+        if (sx(v) > X1) dr.appendChild(el('text', { x: X1 - 4, y: y + 15, 'text-anchor': 'end', style: 'fill:var(--bg)' }, '눈금 밖'));
+      });
+    }
+    document.querySelectorAll<HTMLButtonElement>('#oge-t button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#oge-t button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); gold = +b.dataset.g!; gName = b.textContent || ''; upd();
+    }));
+    [G, R, S, C].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>
