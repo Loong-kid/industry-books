@@ -3,4 +3,5 @@ import AbbeLimit from './AbbeLimit.astro';
 import PhaseDelay from './PhaseDelay.astro';
 import DryMass from './DryMass.astro';
 import HtCoverage from './HtCoverage.astro';
-export default { AbbeLimit, PhaseDelay, DryMass, HtCoverage };
+import TimelapseData from './TimelapseData.astro';
+export default { AbbeLimit, PhaseDelay, DryMass, HtCoverage, TimelapseData };

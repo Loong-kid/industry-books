@@ -1,0 +1,105 @@
+---
+// 홀로토모그래피 17장: 살아 있는 세포를 며칠씩 3D로 찍으면 자료가 얼마나 쌓이나.
+// 한 덩어리 = (시야/화소)² × (깊이/z 간격) × 칸당 바이트. 총량 = 한 덩어리 × 촬영 횟수 × 위치 수.
+---
+<div class="sim" id="tdv-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>타임랩스 3D 영상은 얼마나 무거운가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="tdv-presets" id="tdv-presets"></div>
+    <div class="sim-controls">
+      <label>시야 한 변<output id="tdv-f-out"></output>
+        <input id="tdv-f" type="range" min="50" max="1000" step="10" value="200" />
+      </label>
+      <label>화소 크기(가로)<output id="tdv-p-out"></output>
+        <input id="tdv-p" type="range" min="80" max="600" step="5" value="150" />
+      </label>
+      <label>찍는 깊이<output id="tdv-d-out"></output>
+        <input id="tdv-d" type="range" min="5" max="500" step="5" value="30" />
+      </label>
+      <label>깊이 간격<output id="tdv-z-out"></output>
+        <input id="tdv-z" type="range" min="0.2" max="5" step="0.1" value="0.5" />
+      </label>
+      <label>칸 하나 저장 형식<output id="tdv-b-out"></output>
+        <input id="tdv-b" type="range" min="0" max="2" step="1" value="2" />
+      </label>
+      <label>촬영 간격<output id="tdv-i-out"></output>
+        <input id="tdv-i" type="range" min="1" max="120" step="1" value="10" />
+      </label>
+      <label>관찰 기간<output id="tdv-t-out"></output>
+        <input id="tdv-t" type="range" min="1" max="168" step="1" value="48" />
+      </label>
+      <label>찍는 위치 수(웰 · 시야)<output id="tdv-n-out"></output>
+        <input id="tdv-n" type="range" min="1" max="96" step="1" value="24" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>3D 한 덩어리 크기</span><strong id="tdv-v"></strong></div>
+      <div><span>칸 수(가로 × 세로 × 깊이)</span><strong id="tdv-c"></strong></div>
+      <div><span>위치 하나 전체</span><strong id="tdv-one"></strong></div>
+      <div><span>실험 하나 전체</span><strong id="tdv-all"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(시야 200μm, 깊이 30μm, 10분 간격 이틀, 24개 위치)만으로 실험 하나가 테라바이트(TB) 단위가 된다. 연구자가 3D 영상 수천 개를 눈으로 하나하나 볼 수는 없다. 자동 분석 소프트웨어와 AI가 선택이 아니라 필수인 이유다(16장).</li>
+      <li>"오가노이드"를 눌러 깊이를 300μm로 늘려 보라. 깊이 칸 수가 열 배 늘어 자료도 열 배가 된다. 두꺼운 시료로 갈수록 자료 처리 · 저장 비용이 장비 가격만큼 중요해진다.</li>
+      <li>저장 형식을 32비트에서 8비트로 바꿔 보라. 4분의 1로 준다. 굴절률은 소수점 셋째 자리가 의미 있는 값이라(1.337 대 1.340), 무작정 줄이면 정량성을 잃는다. 압축 · 요약 전략이 분석 소프트웨어 경쟁력의 일부다.</li>
+      <li>"고속 스크리닝" 프리셋은 96웰 판 전체를 1시간 간격으로 하루 찍는다. 약물 후보 수천 개를 가리는 고속 영상 스크리닝(HCS)에 홀로토모그래피를 쓰려면 촬영 속도만큼 자료 처리 속도가 병목이 된다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사. 3D 굴절률 덩어리 한 개의 크기를 (시야 ÷ 화소)² × (깊이 ÷ 깊이 간격) × 칸당 바이트로 셈했다. 원본 홀로그램 · 형광 채널 · 메타데이터 · 압축은 넣지 않았다. 실제 장비의 시야 · 화소 · 저장 형식은 제품마다 다르며, 여기 기본값은 고 NA 홀로토모그래피 장비의 대략적인 크기에서 고른 예시다. 1GB = 10⁹ 바이트로 셈했다.</p>
+</div>
+<style is:global>
+  #tdv-sim .tdv-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #tdv-sim .tdv-presets button { font: inherit; font-size: .8rem; padding: .25rem .7rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('tdv-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const ids = ['f', 'p', 'd', 'z', 'b', 'i', 't', 'n'];
+    const el: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (el[k] = $(`tdv-${k}`) as HTMLInputElement));
+    const BYTES: [string, number][] = [['8비트 정수', 1], ['16비트 정수', 2], ['32비트 실수', 4]];
+    // [이름, 시야, 화소, 깊이, 간격, 형식, 촬영 간격 분, 기간 시간, 위치 수]
+    const PRE: [string, number, number, number, number, number, number, number, number][] = [
+      ['배양 세포 이틀', 200, 150, 30, 0.5, 2, 10, 48, 24],
+      ['오가노이드', 300, 200, 300, 1, 2, 30, 72, 12],
+      ['고속 스크리닝', 200, 300, 20, 1, 1, 60, 24, 96],
+      ['세포 분열 1시간 연속', 100, 120, 15, 0.3, 2, 1, 1, 1],
+    ];
+    PRE.forEach(([name, f, p, d, z, b, i, t, n]) => {
+      const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = name;
+      btn.addEventListener('click', () => {
+        const v: Record<string, number> = { f, p, d, z, b, i, t, n };
+        ids.forEach((k) => (el[k].value = String(v[k])));
+        upd();
+      });
+      $('tdv-presets').appendChild(btn);
+    });
+    const size = (b: number) => b >= 1e12 ? `${(b / 1e12).toFixed(2)} TB` : b >= 1e9 ? `${(b / 1e9).toFixed(1)} GB` : `${Math.round(b / 1e6)} MB`;
+    function upd() {
+      const f = +el.f.value, p = +el.p.value / 1000, d = +el.d.value, z = +el.z.value;
+      const [bname, by] = BYTES[+el.b.value];
+      const iv = +el.i.value, t = +el.t.value, n = +el.n.value;
+      const nx = Math.round(f / p), nz = Math.max(1, Math.round(d / z));
+      const vol = nx * nx * nz * by;
+      const shots = Math.floor((t * 60) / iv) + 1;
+      $('tdv-f-out').textContent = `${f}μm`;
+      $('tdv-p-out').textContent = `${el.p.value}nm`;
+      $('tdv-d-out').textContent = `${d}μm`;
+      $('tdv-z-out').textContent = `${z.toFixed(1)}μm`;
+      $('tdv-b-out').textContent = `${bname} (${by}바이트)`;
+      $('tdv-i-out').textContent = `${iv}분마다`;
+      $('tdv-t-out').textContent = t >= 24 ? `${t}시간 (${(t / 24).toFixed(1)}일)` : `${t}시간`;
+      $('tdv-n-out').textContent = `${n}곳`;
+      $('tdv-v').textContent = size(vol);
+      $('tdv-c').textContent = `${nx.toLocaleString()} × ${nx.toLocaleString()} × ${nz} = ${(nx * nx * nz / 1e6).toFixed(0)}백만 칸`;
+      $('tdv-one').textContent = `${size(vol * shots)} (${shots.toLocaleString()}번 촬영)`;
+      $('tdv-all').textContent = size(vol * shots * n);
+    }
+    ids.forEach((k) => el[k].addEventListener('input', upd));
+    upd();
+  }
+</script>
