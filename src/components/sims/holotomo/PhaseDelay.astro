@@ -1,0 +1,120 @@
+---
+// 홀로토모그래피 5 · 6장: 세포 두께 · 굴절률 · 매질 · 파장 → 광경로차와 위상 지연, 명시야 대비(0)와 위상차 대비.
+// φ = 2π·(n_cell − n_medium)·t / λ. 위상차 세기 I = |b·i + (e^{iφ} − 1)|² / b² (배경을 90° 밀고 진폭 b로 줄인 이상적 위상판)
+---
+<div class="sim" id="phd-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>투명한 세포가 빛에 남기는 흔적</h4>
+  </div>
+  <div class="sim-body">
+    <div class="phd-presets" id="phd-presets"></div>
+    <canvas id="phd-cv" width="640" height="220" aria-label="세포 단면을 지난 빛의 위상 지연과 명시야 · 위상차 세기 단면"></canvas>
+    <div class="phd-legend"><span><i class="a"></i>명시야 세기</span><span><i class="b"></i>위상차 세기</span><span><i class="c"></i>위상 지연(오른쪽 눈금)</span></div>
+    <div class="sim-controls">
+      <label>세포 가운데 두께<output id="phd-t-out"></output>
+        <input id="phd-t" type="range" min="0.5" max="40" step="0.5" value="5" />
+      </label>
+      <label>세포 평균 굴절률<output id="phd-n-out"></output>
+        <input id="phd-n" type="range" min="1.335" max="1.42" step="0.001" value="1.367" />
+      </label>
+      <label>배양액 굴절률<output id="phd-m-out"></output>
+        <input id="phd-m" type="range" min="1.333" max="1.40" step="0.001" value="1.337" />
+      </label>
+      <label>빛의 파장<output id="phd-l-out"></output>
+        <input id="phd-l" type="range" min="400" max="700" step="5" value="532" />
+      </label>
+      <label>위상판이 남기는 배경 밝기<output id="phd-b-out"></output>
+        <input id="phd-b" type="range" min="5" max="100" step="5" value="25" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>광경로차(가운데)</span><strong id="phd-opd"></strong></div>
+      <div><span>위상 지연(가운데)</span><strong id="phd-phi"></strong></div>
+      <div><span>명시야 대비</span><strong id="phd-bf"></strong></div>
+      <div><span>위상차 대비(가운데)</span><strong id="phd-pc"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(두께 5μm, 굴절률 차 0.03)에서 위상은 약 100° 늦지만 명시야 세기 곡선은 평평하다. 흡수가 없으니 밝기로는 세포가 보이지 않는다. 1장의 "투명한 세포"다.</li>
+      <li>위상차 곡선을 보라. 같은 세포가 배경보다 어둡게(또는 밝게) 드러난다. 체르니케가 위상을 명암으로 바꾼 방법이다(6장). 배경 밝기를 100%에서 25%로 낮추면 대비가 커진다. 실제 위상판에 흡수막을 입히는 이유다.</li>
+      <li>"두꺼운 세포 덩어리(30μm)"를 눌러 보라. 위상이 한 바퀴(360°)를 넘으면서 위상차 곡선이 오르내리며 뒤집힌다. 위상차 영상은 위상에 비례하지 않으므로 두꺼운 시료에서는 해석이 어렵다. 숫자로 위상을 재는 정량 위상(12장)이 필요한 이유다.</li>
+      <li>배양액 굴절률을 세포와 같게(1.367) 올려 보라. 위상 지연이 0이 되어 세포가 사라진다. 굴절률 "차이"만 보인다는 뜻이고, 거꾸로 매질 굴절률을 바꿔 가며 재면 세포의 굴절률과 두께를 따로 구할 수 있다(12장).</li>
+      <li>파장을 바꿔 보라. 같은 광경로차라도 짧은 파장에서 위상이 더 크다. 위상은 "광경로차를 파장 단위로 잰 것"이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사. 세포 단면을 반구 모양 두께 t(x)로 두고, 빛이 곧게 지난다고 보아 위상 φ(x) = 2π·Δn·t(x)/λ로 계산했다(회절 · 산란 무시, 14장에서 다룬다). 흡수는 0으로 두었다. 위상차 세기는 곧게 지난 배경 빛만 90° 밀고 진폭을 줄이는 이상적인 위상판을 가정했다. 실제 위상차 현미경은 고리 모양 조명 때문에 테두리 후광과 셰이드오프가 더해진다(6장). 굴절률 대표값: 물 1.333, 배양액 약 1.337, 세포질 약 1.36~1.39, 지질 방울 약 1.4 이상.</p>
+</div>
+<style is:global>
+  #phd-sim .phd-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #phd-sim .phd-presets button { font: inherit; font-size: .8rem; padding: .25rem .7rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #phd-sim canvas { width: 100%; height: auto; max-width: 640px; display: block; }
+  #phd-sim .phd-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .8rem; color: var(--ink-2); }
+  #phd-sim .phd-legend i { display: inline-block; width: 14px; height: 3px; margin-right: 4px; vertical-align: middle; }
+  #phd-sim .phd-legend i.a { background: var(--ink-3); }
+  #phd-sim .phd-legend i.b { background: var(--qday); }
+  #phd-sim .phd-legend i.c { background: var(--money); }
+</style>
+<script>
+  const root = document.getElementById('phd-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const T = $('phd-t') as HTMLInputElement, NC = $('phd-n') as HTMLInputElement, NM = $('phd-m') as HTMLInputElement;
+    const L = $('phd-l') as HTMLInputElement, B = $('phd-b') as HTMLInputElement;
+    const cv = $('phd-cv') as HTMLCanvasElement, ctx = cv.getContext('2d')!;
+    const P: [string, number, number, number, number][] = [
+      ['얇은 배양 세포(5μm)', 5, 1.367, 1.337, 532], ['적혈구(2μm, 헤모글로빈 진함)', 2, 1.40, 1.337, 532],
+      ['세균(1μm)', 1, 1.38, 1.333, 532], ['두꺼운 세포 덩어리(30μm)', 30, 1.367, 1.337, 532],
+    ];
+    P.forEach(([name, t, n, m, l]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = name;
+      b.addEventListener('click', () => { T.value = String(t); NC.value = String(n); NM.value = String(m); L.value = String(l); upd(); });
+      $('phd-presets').appendChild(b);
+    });
+    const css = (v: string) => getComputedStyle(root).getPropertyValue(v).trim() || '#888';
+    function pcI(phi: number, b: number) {
+      // 배경: 진폭 b, 위상 +90°  →  (0, b). 산란 성분: e^{iφ} − 1
+      const re = Math.cos(phi) - 1, im = b + Math.sin(phi);
+      return (re * re + im * im) / (b * b);
+    }
+    function upd() {
+      const t = +T.value, nc = +NC.value, nm = +NM.value, lam = +L.value, b = Math.sqrt(+B.value / 100);
+      const dn = nc - nm, opd = dn * t * 1000; // nm
+      const phi0 = (2 * Math.PI * opd) / lam;
+      $('phd-t-out').textContent = `${t}μm`;
+      $('phd-n-out').textContent = nc.toFixed(3);
+      $('phd-m-out').textContent = nm.toFixed(3);
+      $('phd-l-out').textContent = `${lam}nm`;
+      $('phd-b-out').textContent = `${B.value}%`;
+      $('phd-opd').textContent = `${opd.toFixed(0)}nm (Δn ${dn.toFixed(3)})`;
+      const deg = (phi0 * 180) / Math.PI;
+      $('phd-phi').textContent = `${deg.toFixed(0)}° · 파장의 ${(opd / lam).toFixed(2)}배`;
+      $('phd-bf').textContent = '0% (흡수 없음)';
+      const c0 = pcI(phi0, b) - 1;
+      $('phd-pc').textContent = `${c0 >= 0 ? '+' : ''}${(c0 * 100).toFixed(0)}% (${c0 < 0 ? '배경보다 어둡게' : '배경보다 밝게'})`;
+      // 그림
+      const W = cv.width, H = cv.height, padL = 34, padR = 44, padT = 12, padB = 22;
+      ctx.clearRect(0, 0, W, H);
+      const xs = 300, Imax = 3, phMax = Math.max(Math.PI, Math.abs(phi0) * 1.1);
+      const X = (i: number) => padL + (i / (xs - 1)) * (W - padL - padR);
+      const YI = (v: number) => padT + (1 - Math.min(v, Imax) / Imax) * (H - padT - padB);
+      const YP = (v: number) => padT + (1 - v / phMax) * (H - padT - padB);
+      ctx.strokeStyle = css('--line'); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, YI(0)); ctx.lineTo(W - padR, YI(0)); ctx.stroke();
+      ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(padL, YI(1)); ctx.lineTo(W - padR, YI(1)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = css('--ink-3'); ctx.font = '11px sans-serif';
+      ctx.fillText('세기 1', 2, YI(1) + 4); ctx.fillText('0', 20, YI(0) + 4); ctx.fillText(`${Math.round((phMax * 180) / Math.PI)}°`, W - padR + 4, padT + 8);
+      const draw = (f: (x: number) => number, Y: (v: number) => number, color: string, w: number) => {
+        ctx.strokeStyle = color; ctx.lineWidth = w; ctx.beginPath();
+        for (let i = 0; i < xs; i++) { const x = -1 + (2 * i) / (xs - 1); const y = Y(f(x)); i ? ctx.lineTo(X(i), y) : ctx.moveTo(X(i), y); }
+        ctx.stroke();
+      };
+      const th = (x: number) => (Math.abs(x) < 0.75 ? Math.sqrt(1 - (x / 0.75) ** 2) : 0);
+      draw((x) => phi0 * th(x), YP, css('--money'), 1.5);
+      draw(() => 1, YI, css('--ink-3'), 2);
+      draw((x) => pcI(phi0 * th(x), b), YI, css('--qday'), 2);
+      ctx.fillStyle = css('--ink-3'); ctx.fillText('세포', X(xs / 2) - 10, H - 6);
+    }
+    [T, NC, NM, L, B].forEach((el) => el.addEventListener('input', upd));
+    upd();
+  }
+</script>
