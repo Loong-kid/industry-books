@@ -4,10 +4,113 @@ part: p3
 order: 16
 question: "표지 없는 영상에서 분자의 정체를 어떻게 추론하나?"
 goals:
-  - "준비 중"
-status: outline
+  - "가상 염색의 원리, 즉 형광 정답과 표지 없는 영상을 짝지어 학습시키는 방식을 안다"
+  - "홀로토모그래피 + AI의 대표 성과(소기관 가상 염색 · 3D 가상 H&E · 진단 분류)를 정리한다"
+  - "AI가 만든 영상을 얼마나 믿을 수 있는지(일반화 · 환각 · 검증)를 따져 본다"
+status: draft
 updated: 2026-12-09
 asOf: 2026-12-09
 ---
 
-준비 중이다.
+15장의 결론은 굴절률이 "얼마나 빽빽한가"는 말하지만 "무엇인가"는 말하지 않는다는 것이었다. 그런데 사람은 형광 없이도 위상차 영상에서 핵과 세포질을 가리고, 숙련된 병리의사는 염색 슬라이드의 모양만 보고 암을 가린다. 모양 · 결 · 위치 · 밀도의 조합에 정체에 대한 단서가 들어 있다는 뜻이다. 2010년대 후반 딥러닝은 이 단서를 사람보다 잘 읽기 시작했다. 정리 노트의 "RI 패턴을 디지털화하고 가상 염색을 해서 시각화하는 소프트웨어 기술"이 이 장의 주제다.
+
+## 가상 염색: 정답지를 주고 배우게 하기
+
+원리는 단순하다.
+
+1. 같은 세포를 **두 번** 찍는다. 한 번은 표지 없는 영상(굴절률), 한 번은 형광 영상(예: 미토콘드리아 염료).
+2. 수천~수만 쌍을 모아 신경망에 "이 굴절률 영상을 보고 저 형광 영상을 그려 내라"고 학습시킨다.
+3. 학습이 끝나면 **형광 없이** 굴절률 영상만 넣어도 신경망이 미토콘드리아 형광 영상을 그려 낸다.
+
+이것이 <Term en="Virtual staining" tip="표지 없는 영상을 입력받아 형광 · 화학 염색 영상을 딥러닝으로 예측해 그려 내는 기법. 형광 정답과 짝지은 자료로 학습한다">가상 염색</Term>이다. 2018년 구글의 "인 실리코 표지"(위상차 · 명시야 영상 → 형광 예측)와 앨런 세포과학연구소의 3D 형광 예측 연구가 거의 동시에 이 길을 열었다.<Claim level="peer" />[^vs2018] 같은 시기 UCLA의 아이도간 오즈칸 그룹은 조직 슬라이드의 자가형광 영상으로 병리 염색(H&E)을 흉내 내는 가상 조직 염색을 보였다.
+
+홀로토모그래피는 가상 염색에 특히 유리한 입력이다. 명시야 · 위상차 영상은 밝기가 장비 설정에 따라 흔들리지만, 굴절률은 물리량이라 입력이 안정적이다. 그리고 3D다.
+
+## 홀로토모그래피 + AI의 대표 성과
+
+**여러 소기관 동시 가상 염색(2021).** KAIST 박용근 연구실과 토모큐브는 3D 굴절률 영상에서 핵 · 핵소체 · 미토콘드리아 · 세포막 등 여러 구조를 한꺼번에 가상 염색하는 신경망을 *Nature Cell Biology*에 발표했다.<Claim level="peer" />[^jo21] 형광으로는 색이 4~5개로 묶이고(8장) 광표백 때문에 오래 못 찍지만, 가상 염색은 굴절률 한 번 찍은 것으로 여러 채널을 만들고 며칠씩 이어 볼 수 있다. 세포 분열 중 소기관이 어떻게 나뉘는지 같은 장시간 영상이 가능해졌다.
+
+**3D 가상 H&E(2025).** 병원의 조직 검사는 조직을 4~5μm로 얇게 썰어 H&E(헤마톡실린 · 에오신)로 염색해 2D로 본다. 2025년 발표된 연구는 염색하지 않은 4~50μm 두께 암 조직을 홀로토모그래피로 찍고, 생성형 신경망(GAN)으로 **3D H&E 영상**을 만들었다.<Claim level="peer" />[^vhe] 분비샘과 핵 같은 미세 구조가 화학 염색과 높은 유사도로 재현되었고(구조 유사도 SSIM 0.75 이상), 병리의사가 조직을 썰지 않고 3D로 훑어볼 수 있다. 수술 중 절제 경계를 빨리 확인하는 용도가 중기 목표로 거론된다(19장).
+
+**진단 분류.** 굴절률 영상을 바로 분류기에 넣어 판정하는 연구도 늘었다.
+- 뇌척수액 속 면역세포의 3D 모양으로 중추신경계 감염이 바이러스성인지 아닌지 가리고 예후를 예측(AUROC 0.89 이상, 2025).<Claim level="peer" />[^csf]
+- 담도암 세포를 지질 방울 특징으로 98% 넘는 정확도로 분류(2025).<Claim level="peer" />[^btc]
+- 세포 죽음의 네 경로(세포자멸사 · 괴사성 세포사 · 괴사 · 페롭토시스)를 모양만으로 구분하고, 형광 표지보다 몇 시간 먼저 변화를 감지(2025).<Claim level="preprint" />[^death]
+- 세균 수십~수백 개의 3D 굴절률로 균 종류를 빠르게 판별하는 연구(2022)는 배양에 며칠 걸리는 감염 진단을 줄이려는 시도다.<Claim level="peer" />[^bact]
+
+**소기관 인식 표현 학습.** 살아 있는 사람 신경세포에서 미토콘드리아와 리소좀을 표지 없이 나누고, 미토콘드리아 기능 이상(조각남)을 감지하는 자기 지도 학습 모델도 나왔다.<Claim level="preprint" />[^review] 15장에서 "숫자만으로는 어렵다"고 한 바로 그 구분이다.
+
+박용근 등은 2023년 *Nature Methods* 리뷰에서 AI가 정량 위상 이미징의 측정 · 재구성 · 분석 전 단계를 바꾸고 있다고 정리했다.<Claim level="peer" />[^qpiai]
+
+## 믿을 수 있나
+
+가상 염색 영상은 **측정이 아니라 예측**이다. 이 차이가 이 기술의 가장 큰 숙제다.
+
+**일반화(도메인 이동).** 한 세포주 · 한 실험실 · 한 장비 자료로 학습한 모델이 다른 세포 종류, 다른 배양 조건, 다른 장비에서도 맞을까. 대부분의 성과는 내부 자료에서 잰 것이다. 박용근의 2025년 리뷰도 이를 중기 핵심 과제로 꼽고, 여러 기관 자료로 학습한 대형 기반 모델과 표준화를 해법으로 제시한다.<Claim level="preprint" />[^review]
+
+**환각.** 생성형 모델은 학습 자료에 흔한 모양을 그럴듯하게 그려 낸다. 처음 보는 이상 구조(드문 암세포, 약물로 망가진 소기관)를 정상처럼 그리거나, 없는 구조를 만들어 낼 수 있다. 연구용 그림이면 참고로 끝나지만 진단에 쓰이면 위험하다. 14장의 정규화 걱정과 같은 뿌리다.
+
+**정답지의 한계.** 학습 정답인 형광 영상 자체가 광독성 · 표지 간섭 · 광표백을 품고 있다(8장). AI는 형광의 장점만이 아니라 그 왜곡까지 배운다.
+
+**검증의 길.** 의료에 쓰려면 화학 염색과의 일치도를 전향적(미리 계획한) 환자 코호트에서 보여야 하고, 규제 기관 승인이 필요하다. 리뷰는 초기 임상 도입이 기존 병리를 대체하기보다 **보조** 용도부터 시작될 것으로 본다.
+
+<Box kind="check" title="AI 성과 숫자의 성격">
+
+이 장의 정확도 · AUROC · SSIM 숫자는 각 논문이 자기 자료로 잰 값이다. 외부 기관 자료 검증이나 전향적 임상 연구 결과가 아니다. 또 일부는 아직 학술지 게재 전이거나(프리프린트), 토모큐브 창업자의 리뷰를 통해 2차 인용한 것이다. 토모큐브 장비로 한 연구가 대부분이라 회사 홍보 자료에서 자주 인용된다는 점도 감안해야 한다. 독립 연구진의 외부 검증 여부를 부록 D에 남긴다.
+
+</Box>
+
+## 사업으로서의 AI
+
+AI는 장비 회사의 사업 모델도 바꾼다. 현미경은 한 번 팔면 끝인 장비지만, 분석 소프트웨어 · 학습된 모델 · 자료 처리는 반복 매출이 될 수 있다. 홀로토모그래피 3D 영상은 한 덩어리에 수백 MB~수 GB라 사람이 일일이 볼 수 없고, 자동 분석이 사실상 필수다. 장비가 많이 깔릴수록 학습 자료가 쌓이고, 모델이 좋아질수록 장비가 더 팔리는 순환을 노린다. 토모큐브가 분석 소프트웨어와 AI를 함께 내세우는 이유다. 회사는 2025년 주주서한에서 소모품 · 소프트웨어 매출이 "점진적으로 확대"되고 있다고 썼지만 비중은 밝히지 않았다(21장). 매출의 대부분은 아직 장비로 보이며, 소프트웨어 반복 매출은 "기대" 칸에 있다.
+
+<Box kind="cell">
+
+**계산서 열다섯째 줄: 홀로토모그래피 + AI(2018~)**
+
+| 칸 | 값 |
+|---|---|
+| 대비 | 굴절률 → 예측된 형광 · H&E 채널 |
+| 분자 특이성 | 학습한 구조에 한해 "추론" |
+| 표지 | 학습 때만 필요, 사용 때 불필요 |
+| 빛 부담 | 홀로토모그래피와 같음(매우 작음) |
+| 채널 수 | 형광의 4~5개 제한 없음 |
+| 신뢰도 | 학습 자료 밖에서 불확실(일반화 · 환각) |
+
+비어 있던 "무엇인가" 칸을 예측으로 채웠다. 측정이 아니라 예측이라는 표시를 계속 달고 다녀야 한다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 가상 염색은 같은 세포의 표지 없는 영상과 형광 영상을 짝지어 학습시켜, 이후 표지 없는 영상만으로 형광을 예측한다(2018년 구글 · 앨런연구소 등).
+2. 굴절률은 물리량이고 3D라 가상 염색 입력으로 유리하다. 2021년 여러 소기관 동시 가상 염색, 2025년 두꺼운 조직의 3D 가상 H&E가 나왔다.
+3. 감염 판별 · 암세포 분류 · 세포 죽음 경로 구분 등 진단 분류 연구가 늘었다. 숫자는 대부분 내부 자료 기준이다.
+4. 일반화(도메인 이동) · 환각 · 정답지(형광)의 왜곡이 숙제이고, 의료 도입은 보조 용도부터 시작될 가능성이 크다.
+5. AI는 장비 회사에 소프트웨어 반복 매출의 길을 열지만, 토모큐브의 매출은 아직 대부분 장비다.
+
+</Box>
+
+<Quiz
+  q="가상 염색 모델을 학습시키는 데 필요한 자료는?"
+  choices={['표지 없는 영상만 많이', '형광 영상만 많이', '같은 세포를 찍은 표지 없는 영상과 형광(또는 화학 염색) 영상의 짝', '세포의 유전체 서열']}
+  answer={2}
+  why="신경망은 '이 굴절률 영상이면 형광은 이렇다'는 짝을 보고 배운다. 학습이 끝나면 사용할 때는 표지 없는 영상만 있으면 된다."
+/>
+
+<Quiz
+  q="가상 염색 영상을 진단에 그대로 쓰기 어려운 가장 큰 이유는?"
+  choices={['영상이 흑백이라서', '측정이 아니라 예측이라, 학습 자료와 다른 세포 · 장비에서 틀리거나 없는 구조를 그려 낼 수 있어서', '계산이 너무 빨라서', '형광보다 해상도가 높아서']}
+  answer={1}
+  why="AI는 학습 자료의 분포 안에서 잘 맞춘다. 처음 보는 이상 구조나 다른 실험 조건에서는 그럴듯하지만 틀린 그림을 낼 수 있어, 외부 검증과 전향적 임상 연구가 필요하다."
+/>
+
+[^vs2018]: E. M. Christiansen et al., "In silico labeling: predicting fluorescent labels in unlabeled images", *Cell* 173, 792–803 (2018); C. Ounkomol et al., "Label-free prediction of three-dimensional fluorescence images from transmitted-light microscopy", *Nature Methods* 15, 917–920 (2018).
+[^jo21]: Y. Jo, H. Cho, W. S. Park, G. Kim, D. Ryu, Y. S. Kim et al., Y. Park, "Label-free multiplexed microtomography of endogenous subcellular dynamics using generalizable deep learning", *Nature Cell Biology* 23, 1329–1337 (2021).
+[^vhe]: J. Park, S.-J. Shin, G. Kim et al., "Revealing 3D microanatomical structures of unlabeled thick cancer tissues using holotomography and virtual H&E staining", *Nature Communications* 16, 4781 (2025).
+[^csf]: B. K. Choi et al., "Deep-learning model for central nervous system infection diagnosis and prognosis using label-free 3D immune-cell morphology in the cerebrospinal fluid", *Advanced Intelligent Systems* 7, 2401145 (2025).
+[^btc]: S. W. Park et al., "Enhancing biliary tract cancer diagnosis using AI-driven 3D optical diffraction tomography", *Methods* 241, 196–203 (2025).
+[^death]: M. Kim, W. S. Park, G. Kim, S. Oh, J. Do, J. Park, Y. Park, "Label-free classification of cell death pathways via holotomography-based deep learning framework"(박용근 2025 리뷰의 인용, 게재 정보 미확인).
+[^bact]: G. Kim et al., "Rapid species identification of pathogenic bacteria from a minute quantity exploiting three-dimensional quantitative phase imaging and artificial neural network", *Light: Science & Applications* 11, 190 (2022).
+[^review]: Y. Park, "Holotomography in 2025: From Morphometric Imaging to AI-Driven Multimodal Phenotyping", arXiv 프리프린트(2025~2026). 저자는 토모큐브 창업자다.
+[^qpiai]: J. Park, B. Bai, D. Ryu et al., A. Ozcan, Y. Park, "Artificial intelligence-enabled quantitative phase imaging methods for life sciences", *Nature Methods* 20, 1645–1660 (2023).

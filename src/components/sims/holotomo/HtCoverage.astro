@@ -1,0 +1,135 @@
+---
+// 홀로토모그래피 14장: 조명 각도를 바꿔 가며 모은 산란 정보가 주파수 공간(kx-kz 단면)을 얼마나 채우나.
+// 투과형 회절 단층(울프 1969): 조명 k_in, 산란 k_out(대물 NA 안), 측정되는 공간 주파수 K = k_out − k_in (이발드 호).
+// 실수 물체라 K와 −K가 짝(에르미트 대칭)이므로 원점 대칭으로 함께 칠한다.
+---
+<div class="sim" id="htc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>조명을 돌리면 주파수 공간이 채워진다</h4>
+  </div>
+  <div class="sim-body">
+    <div class="htc-presets" id="htc-presets"></div>
+    <canvas id="htc-cv" width="640" height="360" aria-label="주파수 공간 채움 그림"></canvas>
+    <div class="sim-controls">
+      <label>빛의 파장<output id="htc-l-out"></output>
+        <input id="htc-l" type="range" min="400" max="700" step="1" value="532" />
+      </label>
+      <label>대물렌즈 NA(빛을 받는 쪽)<output id="htc-o-out"></output>
+        <input id="htc-o" type="range" min="0.2" max="1.3" step="0.01" value="1.2" />
+      </label>
+      <label>조명 NA(가장 기울인 조명)<output id="htc-i-out"></output>
+        <input id="htc-i" type="range" min="0" max="1.3" step="0.01" value="1.2" />
+      </label>
+      <label>조명 방향 수(이 단면 안)<output id="htc-n-out"></output>
+        <input id="htc-n" type="range" min="1" max="41" step="2" value="21" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>가로 해상도 ≈ λ / (NA대물 + NA조명)</span><strong id="htc-x"></strong></div>
+      <div><span>깊이 해상도 ≈ 1 / (채운 kz 최댓값)</span><strong id="htc-z"></strong></div>
+      <div><span>깊이 대 가로 비</span><strong id="htc-r"></strong></div>
+      <div><span>채운 면적(수직 조명 한 장 대비)</span><strong id="htc-a"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"수직 조명 한 장"을 누르면 주파수 공간에 얇은 호(이발드 호) 하나만 그려진다. 11~12장의 디지털 홀로그래피 한 장이 이것이다. 깊이 방향(kz)으로는 거의 아무것도 없다. 2D 위상 지도가 깊이를 모르는 이유다.</li>
+      <li>조명 방향 수를 1에서 41까지 늘려 보라. 기울어진 조명마다 호가 옆으로 밀려 나며 사과 모양 영역이 채워진다. 이 영역이 거꾸로 푸리에 변환되어 3D 굴절률 지도가 된다. 13장의 CT가 투영 방향마다 직선을 채웠다면, 여기서는 조명 방향마다 호를 채운다.</li>
+      <li>가로 해상도를 보라. 조명 NA를 0에서 대물 NA만큼 올리면 해상도가 두 배 좋아진다. 비스듬한 조명이 렌즈 밖으로 새던 정보를 끌어들이는 합성 개구다(10장).</li>
+      <li>그림의 위아래 가운데, kz 축을 따라 빈 쐐기가 남는다. 조명과 대물이 모두 렌즈 각도 안에 갇혀 있어 생기는 "빠진 원뿔"이다. 아무리 조명 방향을 늘려도 사라지지 않는다. 그래서 깊이 해상도가 가로보다 서너 배 나쁘고, 세포가 위아래로 늘어져 보인다.</li>
+      <li>"건식 저 NA"를 눌러 보라. NA가 작으면 사과가 납작해지고 깊이 해상도가 수 μm로 나빠진다. 고 NA 물 침지 렌즈와 기울기 큰 조명이 홀로토모그래피 장비의 핵심 부품인 이유다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사. 3D 대신 kx-kz 단면 하나에서 1차 근사(보른 · 라이토프) 회절 단층의 측정 영역을 그렸다. 매질 굴절률은 1.337(배양액)로 고정했고, 대물 · 조명 NA는 이 값을 넘지 못하게 잘랐다. 해상도는 채운 공간 주파수 최댓값의 역수로 정의했는데, 회사 사양서는 정의(반주기 · 나이퀴스트 등)에 따라 이보다 절반 안팎 작은 숫자를 쓰기도 한다. 실제 장비는 2D 조명 패턴으로 3D 사과 모양을 채우며, 잡음 · 다중 산란 · 정규화 계산(14장)이 결과를 바꾼다.</p>
+</div>
+<style is:global>
+  #htc-sim .htc-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #htc-sim .htc-presets button { font: inherit; font-size: .8rem; padding: .25rem .7rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #htc-sim canvas { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+</style>
+<script>
+  const root = document.getElementById('htc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const L = $('htc-l') as HTMLInputElement, O = $('htc-o') as HTMLInputElement, I = $('htc-i') as HTMLInputElement, N = $('htc-n') as HTMLInputElement;
+    const cv = $('htc-cv') as HTMLCanvasElement, ctx = cv.getContext('2d')!;
+    const NM = 1.337;
+    const PRE: [string, number, number, number, number][] = [
+      ['수직 조명 한 장', 532, 1.2, 0, 1], ['고 NA 물 침지(양쪽 1.2)', 532, 1.2, 1.2, 41],
+      ['건식 고 NA(양쪽 0.95)', 532, 0.95, 0.95, 41], ['건식 저 NA(양쪽 0.4)', 532, 0.4, 0.4, 41], ['조명 5방향만', 532, 1.2, 1.2, 5],
+    ];
+    PRE.forEach(([name, l, o, i, n]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = name;
+      b.addEventListener('click', () => { L.value = String(l); O.value = String(o); I.value = String(i); N.value = String(n); upd(); });
+      $('htc-presets').appendChild(b);
+    });
+    const css = (v: string, fb: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || fb;
+    const G = 220; // 격자 칸 수(한 변)
+    function coverage(lam: number, nao: number, nai: number, nIll: number) {
+      const k = NM / lam; // 1/μm
+      const ao = Math.asin(Math.min(nao, NM) / NM), ai = Math.asin(Math.min(nai, NM) / NM);
+      const pts: [number, number][] = [];
+      for (let j = 0; j < nIll; j++) {
+        const ti = nIll === 1 ? 0 : -ai + (2 * ai * j) / (nIll - 1);
+        const kix = k * Math.sin(ti), kiz = k * Math.cos(ti);
+        for (let s = 0; s <= 400; s++) {
+          const t = -ao + (2 * ao * s) / 400;
+          const kx = k * Math.sin(t) - kix, kz = k * Math.cos(t) - kiz;
+          pts.push([kx, kz], [-kx, -kz]);
+        }
+      }
+      return { pts, k };
+    }
+    function raster(pts: [number, number][], span: number) {
+      const g = new Uint8Array(G * G);
+      for (const [x, z] of pts) {
+        const ix = Math.floor(((x + span) / (2 * span)) * G), iz = Math.floor(((z + span) / (2 * span)) * G);
+        if (ix >= 0 && ix < G && iz >= 0 && iz < G) g[iz * G + ix] = 1;
+      }
+      let c = 0; for (let q = 0; q < g.length; q++) c += g[q];
+      return { g, c };
+    }
+    function upd() {
+      const lamNm = +L.value, lam = lamNm / 1000;
+      const nao = Math.min(+O.value, NM), nai = Math.min(+I.value, NM), nIll = +N.value;
+      $('htc-l-out').textContent = `${lamNm}nm`;
+      $('htc-o-out').textContent = nao.toFixed(2);
+      $('htc-i-out').textContent = nai === 0 ? '0 (수직 조명만)' : nai.toFixed(2);
+      $('htc-n-out').textContent = `${nIll}개`;
+      const { pts, k } = coverage(lam, nao, nai, nIll);
+      const span = 2 * k * 1.02;
+      let kxMax = 0, kzMax = 0;
+      for (const [x, z] of pts) { if (Math.abs(x) > kxMax) kxMax = Math.abs(x); if (Math.abs(z) > kzMax) kzMax = Math.abs(z); }
+      const ref = raster(coverage(lam, nao, 0, 1).pts, span).c;
+      const { g, c } = raster(pts, span);
+      const dx = lam / (nao + nai), dz = kzMax > 0 ? 1 / kzMax : Infinity;
+      const f = (um: number) => (um >= 1 ? `${um.toFixed(2)}μm` : `${Math.round(um * 1000)}nm`);
+      $('htc-x').textContent = f(dx);
+      $('htc-z').textContent = isFinite(dz) && dz < 50 ? f(dz) : '정보 거의 없음';
+      $('htc-r').textContent = isFinite(dz) && dz < 50 ? `${(dz / dx).toFixed(1)}배` : '-';
+      $('htc-a').textContent = `${(c / ref).toFixed(1)}배`;
+      // 그리기
+      const W = cv.width, H = cv.height, cx = W / 2, cz = H / 2;
+      const sc = (H / 2 - 14) / span;
+      ctx.clearRect(0, 0, W, H);
+      const lineC = css('--line', '#ccc'), inkC = css('--ink-3', '#888'), fillC = css('--qday', '#3a6ea5'), mC = css('--money', '#2a8');
+      ctx.strokeStyle = lineC; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, cz); ctx.lineTo(W, cz); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.stroke();
+      // 이론적 최대 경계(대물+조명 NA 원)
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = inkC;
+      ctx.beginPath(); ctx.arc(cx, cz, ((nao + nai) / lam) * sc, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = fillC;
+      const cell = (2 * span * sc) / G;
+      for (let iz = 0; iz < G; iz++) for (let ix = 0; ix < G; ix++) {
+        if (!g[iz * G + ix]) continue;
+        const x = cx + (-span + (ix / G) * 2 * span) * sc, y = cz - (-span + (iz / G) * 2 * span) * sc - cell;
+        ctx.fillRect(x, y, Math.max(cell, 1.2), Math.max(cell, 1.2));
+      }
+      ctx.fillStyle = inkC; ctx.font = '12px sans-serif';
+      ctx.fillText('kx (가로 무늬의 촘촘함)', W - 150, cz - 6);
+      ctx.fillText('kz (깊이 방향)', cx + 6, 14);
+      ctx.fillStyle = mC; ctx.fillText('점선: 가로 해상도 한계 원', 8, H - 8);
+    }
+    [L, O, I, N].forEach((el) => el.addEventListener('input', upd));
+    upd();
+  }
+</script>

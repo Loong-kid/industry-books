@@ -1,0 +1,86 @@
+---
+// 홀로토모그래피 12장: 위상 지도 → 건조 질량(바러 1952~1953).
+// m = λ · (평균 위상) · (투영 면적) / (2π · α), α = 굴절률 증가율(mL/g = μm³/pg)
+// 평균 농도 C = m / V, 굴절률 차이 Δn = α · C
+---
+<div class="sim" id="drm-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>위상으로 세포 무게 달기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="drm-presets" id="drm-presets"></div>
+    <div class="sim-controls">
+      <label>빛의 파장<output id="drm-l-out"></output>
+        <input id="drm-l" type="range" min="400" max="700" step="1" value="532" />
+      </label>
+      <label>세포 위의 평균 위상<output id="drm-p-out"></output>
+        <input id="drm-p" type="range" min="0.05" max="4" step="0.01" value="1.5" />
+      </label>
+      <label>세포가 덮은 면적<output id="drm-a-out"></output>
+        <input id="drm-a" type="range" min="0.5" max="3" step="0.01" value="2.7" />
+      </label>
+      <label>세포 부피<output id="drm-v-out"></output>
+        <input id="drm-v" type="range" min="-0.5" max="4" step="0.01" value="3.3" />
+      </label>
+      <label>굴절률 증가율 α<output id="drm-k-out"></output>
+        <input id="drm-k" type="range" min="0.17" max="0.21" step="0.001" value="0.19" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>면적당 건조 질량</span><strong id="drm-s"></strong></div>
+      <div><span>세포 하나의 건조 질량</span><strong id="drm-m"></strong></div>
+      <div><span>세포 안 평균 고형분 농도</span><strong id="drm-c"></strong></div>
+      <div><span>배양액보다 높은 평균 굴절률</span><strong id="drm-n"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"적혈구"를 누르면 건조 질량이 약 29pg로 나온다. 병원 혈액검사의 평균 적혈구 혈색소량(MCH) 정상 범위 27~33pg와 거의 같다. 적혈구 고형분의 대부분이 혈색소이기 때문이다. 위상 지도 한 장으로 혈액검사 항목 하나를 세포 하나 단위로 잰 셈이다.</li>
+      <li>"대장균"과 "사람 배양세포"를 비교하라. 질량이 1천 배 넘게 차이 나지만 평균 농도는 0.15~0.3 g/mL로 비슷한 범위에 있다. 세포는 크기와 상관없이 비슷한 밀도로 속을 채운다.</li>
+      <li>평균 위상을 두 배로 올려 보라. 질량이 정확히 두 배가 된다. 질량은 위상에 정비례한다. 세포가 자라는 동안 위상 지도를 계속 찍으면 성장 곡선이 바로 나온다(바러가 1950년대에 이미 이 생각을 했다).</li>
+      <li>α를 0.17에서 0.21까지 움직여 보라. 질량이 약 ±10% 흔들린다. 단백질 · 지질 · 핵산의 α가 조금씩 달라서 생기는 불확실성이다. 지방 방울이 많은 세포는 이 오차가 더 커진다(15장).</li>
+      <li>마지막 줄 Δn은 14장 홀로토모그래피가 3D로 재는 값의 평균이다. 세포 부피를 모르면 이 줄을 계산할 수 없다. 2D 위상 지도만으로는 질량은 정확히 알아도 농도(굴절률)는 모른다는 뜻이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사. 건조 질량 m = λ · φ̄ · A / (2π · α)는 바러(1952~1953)의 관계를 그대로 쓴 것이고, α는 단백질의 대표값 0.18~0.19 mL/g(= μm³/pg)이다. 위상은 배양액 기준이고 위상 펼침(12장)이 끝난 값으로 가정했다. 세포 안 성분마다 α가 다르고(지질은 더 크다), 배양액에 녹은 단백질 · 염분은 무시했다. 부피는 따로 재야 하는 값(14장 3D 측정 또는 모양 가정)이다. 프리셋 값은 문헌의 대표 범위에서 고른 예시다.</p>
+</div>
+<style is:global>
+  #drm-sim .drm-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #drm-sim .drm-presets button { font: inherit; font-size: .8rem; padding: .25rem .7rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('drm-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const L = $('drm-l') as HTMLInputElement, P = $('drm-p') as HTMLInputElement, A = $('drm-a') as HTMLInputElement;
+    const V = $('drm-v') as HTMLInputElement, K = $('drm-k') as HTMLInputElement;
+    // [이름, 파장 nm, 평균 위상 rad, 면적 μm², 부피 μm³]
+    const PRE: [string, number, number, number, number][] = [
+      ['대장균', 532, 0.34, 2, 1], ['효모', 532, 1.6, 20, 50], ['적혈구', 532, 1.4, 46, 90], ['사람 배양세포', 532, 1.5, 500, 2000],
+    ];
+    const lg = (x: number) => Math.pow(10, x);
+    PRE.forEach(([name, l, p, a, v]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = name;
+      b.addEventListener('click', () => { L.value = String(l); P.value = String(p); A.value = String(Math.log10(a)); V.value = String(Math.log10(v)); upd(); });
+      $('drm-presets').appendChild(b);
+    });
+    const num = (x: number) => x >= 100 ? Math.round(x).toLocaleString() : x >= 10 ? x.toFixed(1) : x >= 1 ? x.toFixed(2) : x.toFixed(3);
+    function upd() {
+      const lam = +L.value / 1000, phi = +P.value, area = lg(+A.value), vol = lg(+V.value), k = +K.value;
+      const sigma = (lam * phi) / (2 * Math.PI * k); // pg/μm²
+      const m = sigma * area; // pg
+      const c = m / vol; // pg/μm³ = g/mL
+      const dn = k * c;
+      $('drm-l-out').textContent = `${L.value}nm`;
+      $('drm-p-out').textContent = `${phi.toFixed(2)} rad (${((phi * 180) / Math.PI).toFixed(0)}°)`;
+      $('drm-a-out').textContent = `${num(area)} μm²`;
+      $('drm-v-out').textContent = `${num(vol)} μm³ (${num(vol)} fL)`;
+      $('drm-k-out').textContent = `${k.toFixed(3)} mL/g`;
+      $('drm-s').textContent = `${sigma.toFixed(3)} pg/μm²`;
+      $('drm-m').textContent = `${num(m)} pg`;
+      $('drm-c').textContent = `${c.toFixed(3)} g/mL${c > 0.45 ? ' (비현실적으로 높음)' : c < 0.05 ? ' (비현실적으로 낮음)' : ''}`;
+      $('drm-n').textContent = `Δn ≈ ${dn.toFixed(4)} (약 ${(1.337 + dn).toFixed(3)})`;
+    }
+    [L, P, A, V, K].forEach((el) => el.addEventListener('input', upd));
+    upd();
+  }
+</script>
