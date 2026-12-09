@@ -1,0 +1,97 @@
+---
+// 티타늄 책 8장: 흰 안료의 굴절률과 바인더 굴절률 차이로 경계 반사율 R = ((np-nb)/(np+nb))^2 를 비교한다.
+---
+<div class="sim" id="tph-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>왜 하필 이산화티타늄인가: 굴절률 차이와 흰 정도</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>안료를 감싼 물질
+        <span class="tph-btns" id="tph-b">
+          <button type="button" data-n="1.5" class="on">페인트 수지 · 기름(1.50)</button>
+          <button type="button" data-n="1.33">물(1.33)</button>
+          <button type="button" data-n="1.0">공기(1.00)</button>
+        </span>
+      </label>
+      <label>바인더 굴절률 직접 조정<output id="tph-n-out"></output>
+        <input id="tph-n" type="range" min="1" max="2" step="0.01" value="1.5" />
+      </label>
+    </div>
+    <svg class="tph-svg" viewBox="0 0 620 300" role="img" aria-label="흰 안료별 경계 반사율을 루틸형 이산화티타늄을 100으로 놓고 가로 막대로 비교">
+      <g id="tph-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>루틸형 경계 반사율</span><strong id="tph-rr"></strong></div>
+      <div><span>탄산칼슘은 루틸형의</span><strong id="tph-ca"></strong></div>
+      <div><span>아나타스형은 루틸형의</span><strong id="tph-an"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>페인트 수지(1.50) 속에서 탄산칼슘은 루틸형의 약 1%, 고령토는 약 0.5%다. 수지와 굴절률이 거의 같아 빛이 그냥 지나간다.</li>
+      <li>"공기"를 골라 보자. 탄산칼슘이 루틸형의 약 4분의 1까지 올라온다. 마른 분필 가루가 하얗고, 젖으면 어두워 보이는 까닭이다.</li>
+      <li>바인더를 2.0 가까이 올리면 산화아연 · 연백의 막대가 0으로 떨어진다. 차이가 사라지면 아무리 하얀 가루도 보이지 않는다.</li>
+      <li>공기 구멍(1.00)이 수지 속에서 루틸형의 절반 가까운 반사를 내는 것도 보자. 거품 낀 물이 하얗게 보이는 것과 같은 원리다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 수직 입사 프레넬 반사 R = ((n_p − n_b)/(n_p + n_b))² 하나로 비교한다. 실제 은폐력은 입자 크기(0.2~0.3μm가 최적), 농도, 입자끼리의 겹침, 흡수에 따라 달라진다. 굴절률은 대표값(루틸 2.73, 아나타스 2.55, 다이아몬드 2.42, 황화아연 2.37, 산화아연 2.0, 연백 2.0, 탄산칼슘 1.59, 고령토 1.56)이다.</p>
+</div>
+<style is:global>
+  #tph-sim .tph-svg { width: 100%; height: auto; }
+  #tph-sim .tph-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #tph-sim .tph-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #tph-sim .tph-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #tph-sim .tph-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('tph-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const N = $('tph-n') as HTMLInputElement;
+    const P: [string, number, string][] = [
+      ['루틸형 TiO2', 2.73, 'var(--accent)'],
+      ['아나타스형 TiO2', 2.55, 'var(--accent)'],
+      ['다이아몬드', 2.42, 'var(--ink-2)'],
+      ['황화아연', 2.37, 'var(--ink-2)'],
+      ['산화아연', 2.0, 'var(--ink-2)'],
+      ['연백(납)', 2.0, 'var(--ink-2)'],
+      ['탄산칼슘', 1.59, 'var(--ink-2)'],
+      ['고령토', 1.56, 'var(--ink-2)'],
+      ['공기 구멍', 1.0, 'var(--qday)'],
+    ];
+    const R = (np: number, nb: number) => ((np - nb) / (np + nb)) ** 2;
+    const pct = (x: number) => (x >= 10 ? `${Math.round(x)}` : x >= 1 ? x.toFixed(1) : x.toFixed(2));
+    function upd() {
+      const nb = +N.value;
+      $('tph-n-out').textContent = nb.toFixed(2);
+      const rr = R(2.73, nb);
+      $('tph-rr').textContent = `${(rr * 100).toFixed(2)}%`;
+      $('tph-ca').textContent = rr > 0 ? `${pct((R(1.59, nb) / rr) * 100)}%` : '-';
+      $('tph-an').textContent = rr > 0 ? `${pct((R(2.55, nb) / rr) * 100)}%` : '-';
+      const dr = $('tph-draw'); dr.innerHTML = '';
+      const X0 = 130, X1 = 560;
+      const rel = P.map(([, n]) => (R(n, nb) / Math.max(rr, 1e-9)) * 100);
+      const top = Math.max(100, Math.ceil(Math.max(...rel) / 50) * 50);
+      [0, 0.25, 0.5, 0.75, 1].forEach((f) => {
+        const x = X0 + f * (X1 - X0);
+        dr.appendChild(el('line', { x1: x, x2: x, y1: 12, y2: 282, stroke: 'var(--line)', 'stroke-dasharray': '2 3' }));
+        dr.appendChild(el('text', { x, y: 296, 'text-anchor': 'middle' }, f === 1 ? `${Math.round(f * top)} (루틸형 = 100)` : `${Math.round(f * top)}`));
+      });
+      P.forEach(([name, n, col], i) => {
+        const y = 14 + i * 30;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 15, 'text-anchor': 'end' }, `${name} ${n.toFixed(2)}`));
+        const w = Math.max(1.5, (rel[i] / top) * (X1 - X0));
+        dr.appendChild(el('rect', { x: X0, y, width: w, height: 20, fill: col, opacity: 0.85 }));
+        dr.appendChild(el('text', { x: Math.min(X0 + w + 5, X1 + 8), y: y + 15 }, pct(rel[i])));
+      });
+    }
+    document.querySelectorAll<HTMLButtonElement>('#tph-b button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#tph-b button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); N.value = b.dataset.n!; upd();
+    }));
+    N.addEventListener('input', () => { document.querySelectorAll('#tph-b button').forEach((x) => x.classList.toggle('on', Math.abs(+(x as HTMLButtonElement).dataset.n! - +N.value) < 0.005)); upd(); });
+    upd();
+  }
+</script>

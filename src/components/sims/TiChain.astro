@@ -1,0 +1,125 @@
+---
+// 티타늄 책 12 · 19장: 비행하는 티타늄 → 산 소재 → 칩 → 새 스펀지 → TiO2 → 광물, 그리고 크롤법 전기 · CO2.
+// 바이 투 플라이 · 칩 재활용 · 광물 품위 · 회수율 · 크롤법 전력 · 전력 탄소 집약도를 바꿔 로그 눈금 막대로 본다.
+---
+<div class="sim" id="tch-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>비행하는 1kg 뒤의 사슬: 바이 투 플라이 · 재활용 · 크롤법</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>비행하는 티타늄<output id="tch-t-out"></output>
+        <span class="tch-btns" id="tch-t">
+          <button type="button" data-t="0.001">부품 1kg</button>
+          <button type="button" data-t="17.6" class="on">787 한 대(17.6톤)</button>
+          <button type="button" data-t="1408">787 80대(가정)</button>
+        </span>
+      </label>
+      <label>바이 투 플라이(산 소재 ÷ 완성 부품)<output id="tch-b-out"></output>
+        <input id="tch-b" type="range" min="1" max="40" step="0.5" value="10" />
+      </label>
+      <label>칩을 다시 녹이는 비율<output id="tch-r-out"></output>
+        <input id="tch-r" type="range" min="0" max="90" step="5" value="0" />
+      </label>
+      <label>광물의 TiO2 품위(일메나이트 약 50%, 루틸 약 95%)<output id="tch-g-out"></output>
+        <input id="tch-g" type="range" min="40" max="96" step="1" value="50" />
+      </label>
+      <label>고품위화 · 염소화까지 회수율<output id="tch-c-out"></output>
+        <input id="tch-c" type="range" min="60" max="98" step="1" value="90" />
+      </label>
+      <label>크롤법 전력(티타늄 1kg당 kWh)<output id="tch-k-out"></output>
+        <input id="tch-k" type="range" min="30" max="60" step="1" value="50" />
+      </label>
+      <label>전력의 탄소(kg CO2/kWh, 수력 · 원자력 0 · 석탄 약 0.9)<output id="tch-e-out"></output>
+        <input id="tch-e" type="range" min="0" max="1" step="0.05" value="0.9" />
+      </label>
+    </div>
+    <svg class="tch-svg" viewBox="0 0 620 230" role="img" aria-label="비행하는 티타늄, 산 소재, 칩, 새 스펀지, 광물의 무게를 로그 눈금 가로 막대로 비교">
+      <g id="tch-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>산 소재 · 칩</span><strong id="tch-buy"></strong></div>
+      <div><span>새로 만들 스펀지</span><strong id="tch-sp"></strong></div>
+      <div><span>필요한 광물</span><strong id="tch-ore"></strong></div>
+      <div><span>크롤법 전기</span><strong id="tch-kwh"></strong></div>
+      <div><span>전기의 이산화탄소</span><strong id="tch-co2"></strong></div>
+      <div><span>2025년 세계 스펀지(37만 톤) 대비</span><strong id="tch-share"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(787 한 대, 10 : 1, 재활용 0%)은 산 소재 176톤, 스펀지 176톤, 일메나이트 약 650톤, 전기 약 8.8GWh다(19장).</li>
+      <li>바이 투 플라이를 40으로 올려 보자. 787 날개 연결부 한 부품의 비율(보도)이다. 모든 막대가 네 배가 된다.</li>
+      <li>재활용을 50%로 올리면 스펀지와 전기가 약 45% 줄어든다. 칩 양은 그대로다(13장).</li>
+      <li>품위를 95%(루틸)로 바꾸면 광물만 절반 가까이 줄고 전기 · 스펀지는 그대로다. 무엇이 무엇을 움직이는지 나눠 보자.</li>
+      <li>"787 80대"를 고르면 세계 스펀지의 약 3.8%다. 재활용을 90%로 올리면 얼마가 되나.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 산 소재 = 비행 무게 × 바이 투 플라이, 칩 = 산 소재 − 비행 무게, 새 스펀지 = 산 소재 − 칩 × 재활용 비율, TiO2 = 스펀지 × 1.67, 광물 = TiO2 ÷ 품위 ÷ 회수율, 전기 = 스펀지 × kWh/kg. 787 한 대 17.6톤은 빈 무게 259,000파운드의 15%(로이터), 크롤법 50kWh/kg은 문헌 대표값이다. 용해 · 단조 · 가공의 에너지, 염소화의 이산화탄소, 재활용 칩의 손실은 넣지 않았다. 80대 · 전력 탄소는 이 책의 가정이다.</p>
+</div>
+<style is:global>
+  #tch-sim .tch-svg { width: 100%; height: auto; }
+  #tch-sim .tch-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #tch-sim .tch-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #tch-sim .tch-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #tch-sim .tch-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('tch-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const B = $('tch-b') as HTMLInputElement, Rr = $('tch-r') as HTMLInputElement, G = $('tch-g') as HTMLInputElement, C = $('tch-c') as HTMLInputElement, K = $('tch-k') as HTMLInputElement, E = $('tch-e') as HTMLInputElement;
+    let fly = 17.6, fName = '787 한 대';
+    const tons = (t: number) => {
+      if (t >= 1e4) return `${(t / 1e4).toLocaleString(undefined, { maximumFractionDigits: 1 })}만 톤`;
+      if (t >= 10) return `${Math.round(t).toLocaleString()}톤`;
+      if (t >= 1) return `${t.toFixed(1)}톤`;
+      if (t >= 0.001) return `${(t * 1000).toLocaleString(undefined, { maximumFractionDigits: 1 })}kg`;
+      return `${Math.round(t * 1e6).toLocaleString()}g`;
+    };
+    const kwh = (k: number) => (k >= 1e6 ? `${(k / 1e6).toLocaleString(undefined, { maximumFractionDigits: 1 })}GWh` : k >= 1e3 ? `${(k / 1e3).toLocaleString(undefined, { maximumFractionDigits: 1 })}MWh` : `${Math.round(k)}kWh`);
+    function upd() {
+      const b = +B.value, r = +Rr.value / 100, g = +G.value / 100, c = +C.value / 100, k = +K.value, e = +E.value;
+      $('tch-t-out').textContent = fName;
+      $('tch-b-out').textContent = `${b} : 1`;
+      $('tch-r-out').textContent = `${Math.round(r * 100)}%`;
+      $('tch-g-out').textContent = `${Math.round(g * 100)}%`;
+      $('tch-c-out').textContent = `${Math.round(c * 100)}%`;
+      $('tch-k-out').textContent = `${k}kWh`;
+      $('tch-e-out').textContent = `${e.toFixed(2)}kg`;
+      const buy = fly * b, chip = buy - fly, sp = buy - chip * r;
+      const tio2 = sp * 1.668, ore = tio2 / g / c;
+      const el_kwh = sp * 1000 * k, co2 = (el_kwh * e) / 1000;
+      $('tch-buy').textContent = `${tons(buy)} · 칩 ${tons(chip)}`;
+      $('tch-sp').textContent = tons(sp);
+      $('tch-ore').textContent = `${tons(ore)} (TiO2 ${tons(tio2)})`;
+      $('tch-kwh').textContent = kwh(el_kwh);
+      $('tch-co2').textContent = tons(co2);
+      const sh = (sp / 370000) * 100;
+      $('tch-share').textContent = sh >= 0.1 ? `${sh.toFixed(1)}%` : sh >= 0.001 ? `${sh.toFixed(3)}%` : '0.001% 미만';
+      const dr = $('tch-draw'); dr.innerHTML = '';
+      const X0 = 120, X1 = 600, L0 = -3, L1 = 6; // 1kg ~ 100만 톤
+      const sx = (t: number) => X0 + ((Math.log10(Math.max(t, 1e-4)) - L0) / (L1 - L0)) * (X1 - X0);
+      for (let q = L0; q <= L1; q += 3) {
+        dr.appendChild(el('line', { x1: sx(10 ** q), x2: sx(10 ** q), y1: 14, y2: 200, stroke: 'var(--line)', 'stroke-dasharray': '2 3' }));
+        const lab = q === -3 ? '1kg' : q === 0 ? '1톤' : q === 3 ? '1천 톤' : '1백만 톤';
+        dr.appendChild(el('text', { x: sx(10 ** q), y: 218, 'text-anchor': q === L1 ? 'end' : q === L0 ? 'start' : 'middle' }, lab));
+      }
+      const rows: [string, number, string][] = [['비행 티타늄', fly, 'var(--qday)'], ['산 소재', buy, 'var(--accent)'], ['칩 · 자투리', chip, 'var(--ink-2)'], ['새 스펀지', sp, 'var(--accent)'], ['광물', ore, 'var(--ink)']];
+      rows.forEach(([t, v, col], i) => {
+        const y = 18 + i * 36;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 16, 'text-anchor': 'end' }, t));
+        if (v <= 0) { dr.appendChild(el('text', { x: X0 + 4, y: y + 16 }, '0')); return; }
+        const w = Math.max(2, sx(v) - X0);
+        dr.appendChild(el('rect', { x: X0, y, width: Math.min(w, X1 - X0), height: 24, fill: col, opacity: 0.85 }));
+      });
+    }
+    document.querySelectorAll<HTMLButtonElement>('#tch-t button').forEach((bt) => bt.addEventListener('click', () => {
+      document.querySelectorAll('#tch-t button').forEach((x) => x.classList.remove('on'));
+      bt.classList.add('on'); fly = +bt.dataset.t!; fName = bt.textContent || ''; upd();
+    }));
+    [B, Rr, G, C, K, E].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

@@ -1,0 +1,101 @@
+---
+// 티타늄 책 14장: 같은 하중을 견디는 1m 인장 막대를 재료별로 만들 때 무게 · 재료비 · 가능 여부(온도, 탄소 섬유 접촉)를 비교한다.
+---
+<div class="sim" id="tmp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>어떤 재료로 만들까: 무게 · 온도 · 탄소 섬유와의 짝</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>견뎌야 할 당기는 힘<output id="tmp-f-out"></output>
+        <input id="tmp-f" type="range" min="10" max="1000" step="10" value="100" />
+      </label>
+      <label>부품이 놓일 온도<output id="tmp-t-out"></output>
+        <input id="tmp-t" type="range" min="20" max="700" step="10" value="80" />
+      </label>
+      <label>탄소 섬유 복합재와 맞닿나<output id="tmp-c-out"></output>
+        <span class="tmp-btns" id="tmp-c">
+          <button type="button" data-c="1" class="on">맞닿는다</button>
+          <button type="button" data-c="0">아니다</button>
+        </span>
+      </label>
+    </div>
+    <svg class="tmp-svg" viewBox="0 0 620 230" role="img" aria-label="재료별로 같은 힘을 견디는 1미터 막대의 무게를 가로 막대로 비교하고, 쓸 수 없는 재료는 흐리게 표시">
+      <g id="tmp-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>쓸 수 있는 가장 가벼운 재료</span><strong id="tmp-best"></strong></div>
+      <div><span>그 무게 · 재료비</span><strong id="tmp-bm"></strong></div>
+      <div><span>쓸 수 있는 가장 싼 재료</span><strong id="tmp-cheap"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(80°C, 탄소 섬유와 맞닿음)에서는 복합재 자신을 빼면 티타늄이 가장 가볍다. 알루미늄은 무게로는 가깝지만 부식 때문에 빠진다.</li>
+      <li>"아니다"를 고르면 알루미늄이 돌아온다. 탄소 섬유와 떨어진 곳에서는 여전히 알루미늄이 싸고 가볍다.</li>
+      <li>온도를 300°C로 올리면 알루미늄 · 복합재가 빠진다. 티타늄이 엔진 앞쪽을 맡는 구간이다.</li>
+      <li>400°C를 넘기면 Ti-6Al-4V가, 540°C를 넘기면 고온 티타늄 합금도 빠지고 니켈 초합금만 남는다. 고압 압축기 뒤쪽 · 터빈의 세계다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 길이 1m의 인장 막대가 힘을 항복 강도에서 정확히 견딘다고 놓고, 무게 = 밀도 × 길이 × 힘 ÷ 강도로 계산했다(안전 계수 · 피로 · 좌굴 · 접합부 무시). 재료값(밀도 g/cm³ · 강도 MPa · 사용 온도 상한 °C): Ti-6Al-4V 4.43 · 880 · 400, 고온 티타늄 합금(Ti-6242) 4.54 · 900 · 540, 4340 강 7.85 · 1,000 · 425, 알루미늄 7075 2.81 · 500 · 120, 인코넬 718 8.19 · 1,030 · 650, 탄소 섬유 복합재(에폭시, 섬유 방향) 1.6 · 600 · 120. 탄소 섬유와 맞닿을 때 알루미늄은 갈바닉 부식, 강철은 부식 주의로 뺐다. 재료비(kg당 달러: 알루미늄 5, 강 3, 티타늄 30, 고온 티타늄 45, 인코넬 40, 복합재 40)는 이 책의 어림 가정이며 가공비는 넣지 않았다.</p>
+</div>
+<style is:global>
+  #tmp-sim .tmp-svg { width: 100%; height: auto; }
+  #tmp-sim .tmp-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #tmp-sim .tmp-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #tmp-sim .tmp-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #tmp-sim .tmp-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('tmp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const F = $('tmp-f') as HTMLInputElement, T = $('tmp-t') as HTMLInputElement;
+    let cfrp = true;
+    // [이름, 밀도, 강도, 온도 상한, 탄소 섬유와 맞닿아도 되나, kg당 달러, 색]
+    const M: [string, number, number, number, boolean, number, string][] = [
+      ['Ti-6Al-4V', 4.43, 880, 400, true, 30, 'var(--accent)'],
+      ['고온 티타늄(Ti-6242)', 4.54, 900, 540, true, 45, 'var(--accent)'],
+      ['4340 강', 7.85, 1000, 425, false, 3, 'var(--ink-2)'],
+      ['알루미늄 7075', 2.81, 500, 120, false, 5, 'var(--ink-2)'],
+      ['인코넬 718', 8.19, 1030, 650, true, 40, 'var(--ink)'],
+      ['탄소 섬유 복합재', 1.6, 600, 120, true, 40, 'var(--qday)'],
+    ];
+    const kg = (x: number) => (x >= 10 ? `${x.toFixed(1)}kg` : x >= 1 ? `${x.toFixed(2)}kg` : `${Math.round(x * 1000)}g`);
+    function upd() {
+      const f = +F.value * 1000, t = +T.value;
+      $('tmp-f-out').textContent = `${F.value}kN(약 ${(+F.value / 9.81).toFixed(1)}톤의 무게)`;
+      $('tmp-t-out').textContent = `${t}°C`;
+      $('tmp-c-out').textContent = cfrp ? '맞닿는다' : '아니다';
+      const rows = M.map(([name, rho, sig, tmax, okC, usd, col]) => {
+        const mass = (rho * (f / sig) * 1000) / 1000 / 1000; // g/cm³ × mm² × 1000mm → g → kg
+        const why = t > tmax ? `온도 초과(${tmax}°C까지)` : cfrp && !okC ? (name.startsWith('알루미늄') ? '갈바닉 부식' : '부식 주의') : '';
+        return { name, mass, cost: mass * usd, why, col };
+      });
+      const ok = rows.filter((r) => !r.why);
+      const best = ok.slice().sort((a, b) => a.mass - b.mass)[0];
+      const cheap = ok.slice().sort((a, b) => a.cost - b.cost)[0];
+      $('tmp-best').textContent = best ? best.name : '없음';
+      $('tmp-bm').textContent = best ? `${kg(best.mass)} · 약 ${best.cost < 10 ? best.cost.toFixed(1) : Math.round(best.cost)}달러` : '-';
+      $('tmp-cheap').textContent = cheap ? `${cheap.name}(약 ${cheap.cost < 10 ? cheap.cost.toFixed(1) : Math.round(cheap.cost)}달러)` : '없음';
+      const dr = $('tmp-draw'); dr.innerHTML = '';
+      const X0 = 150, X1 = 440;
+      const mx = Math.max(...rows.map((r) => r.mass));
+      rows.forEach((r, i) => {
+        const y = 10 + i * 36;
+        const off = !!r.why;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 16, 'text-anchor': 'end', style: off ? 'opacity:0.45' : '' }, r.name));
+        const w = Math.max(2, (r.mass / mx) * (X1 - X0));
+        dr.appendChild(el('rect', { x: X0, y, width: w, height: 24, fill: r.col, opacity: off ? 0.18 : 0.85, stroke: r === best ? 'var(--ink)' : 'none', 'stroke-width': 1.5 }));
+        dr.appendChild(el('text', { x: X0 + w + 6, y: y + 16, style: off ? 'opacity:0.6' : '' }, off ? `${kg(r.mass)} · ${r.why}` : kg(r.mass)));
+      });
+    }
+    document.querySelectorAll<HTMLButtonElement>('#tmp-c button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#tmp-c button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); cfrp = b.dataset.c === '1'; upd();
+    }));
+    [F, T].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>
