@@ -1,0 +1,88 @@
+---
+// 군과 체 책 5장: 15퍼즐과 순열의 짝 · 홀. 판의 상태를 16칸의 순열로 보고 순환 표기 · 부호를 계산하며,
+// '순열의 짝 · 홀 + 빈칸의 이동 거리 짝 · 홀'이라는 불변량으로 풀 수 있는지 판정한다.
+---
+<div class="sim" id="prm-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>15퍼즐의 짝과 홀</h4>
+  </div>
+  <div class="sim-body">
+    <div class="prm-btns">
+      <button type="button" id="prm-shuf">섞기(합법적으로 밀기만)</button>
+      <button type="button" id="prm-swap">14와 15 바꾸기(타일을 들어 올림)</button>
+      <button type="button" id="prm-reset">처음으로</button>
+    </div>
+    <svg class="prm-svg" viewBox="0 0 620 260" role="img" aria-label="15퍼즐 판과 순열의 짝 · 홀 판정">
+      <g id="prm-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>판을 순열로 쓰면(순환 표기)</span><strong id="prm-cyc"></strong></div>
+      <div><span>순열의 부호</span><strong id="prm-sg"></strong></div>
+      <div><span>빈칸의 원래 자리까지 거리</span><strong id="prm-bd"></strong></div>
+      <div><span>풀 수 있나</span><strong id="prm-ok"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>빈칸 옆 타일을 눌러 몇 번 밀어 보자. 한 번 밀 때마다 순열의 부호와 빈칸 거리의 짝 · 홀이 함께 바뀌고, "풀 수 있나"는 그대로다.</li>
+      <li>"섞기"를 여러 번 눌러도 언제나 풀 수 있다고 나온다. 합법적으로 미는 한 불변량이 바뀌지 않는다.</li>
+      <li>"14와 15 바꾸기"를 누르자. 호환 하나를 곱한 것이라 부호만 바뀌고 빈칸은 그대로다. 이제 어떻게 밀어도 풀 수 없다. 샘 로이드의 판이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">판의 16칸을 왼쪽 위부터 1 ~ 16으로 번호 매기고 빈칸을 16으로 본다. 순열은 "자리 i에 놓인 타일 번호"이고, 순환 표기에서 제자리에 있는 칸은 생략했다. 빈칸 거리는 오른쪽 아래(원래 자리)까지의 가로 + 세로 칸 수. 풀 수 있는 조건: 순열의 부호(짝 = +1)와 빈칸 거리의 짝 · 홀이 일치(존슨 · 스토리, 1879).</p>
+</div>
+<style is:global>
+  #prm-sim .prm-svg { width: 100%; height: auto; }
+  #prm-sim .prm-svg text { font-family: var(--sans); }
+  #prm-sim .prm-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
+  #prm-sim .prm-btns button { font: inherit; padding: 0.35rem 0.7rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; }
+  #prm-sim .prm-tile { cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('prm-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    let B: number[] = [...Array(16)].map((_, i) => i + 1); // 16 = 빈칸
+    const nb = (i: number) => { const r = Math.floor(i / 4), c = i % 4, o: number[] = []; if (r) o.push(i - 4); if (r < 3) o.push(i + 4); if (c) o.push(i - 1); if (c < 3) o.push(i + 1); return o; };
+    function move(i: number) { const b = B.indexOf(16); if (nb(b).includes(i)) { [B[b], B[i]] = [B[i], B[b]]; } }
+    function cycles() {
+      const seen = new Array(16).fill(false), out: number[][] = [];
+      for (let s = 0; s < 16; s++) { if (seen[s]) continue; const c: number[] = []; let j = s; while (!seen[j]) { seen[j] = true; c.push(j + 1); j = B[j] - 1; } if (c.length > 1) out.push(c); }
+      return out;
+    }
+    function upd() {
+      const cs = cycles();
+      const trans = cs.reduce((s, c) => s + c.length - 1, 0);
+      const b = B.indexOf(16), dist = (3 - Math.floor(b / 4)) + (3 - (b % 4));
+      const ok = trans % 2 === dist % 2;
+      const txt = cs.length ? cs.map((c) => `(${c.join(' ')})`).join('') : '항등(제자리)';
+      $('prm-cyc').textContent = txt.length > 60 ? txt.slice(0, 58) + '…' : txt;
+      $('prm-sg').textContent = trans % 2 ? `홀(호환 ${trans}개)` : `짝(호환 ${trans}개)`;
+      $('prm-bd').textContent = `${dist}칸(${dist % 2 ? '홀' : '짝'})`;
+      $('prm-ok').textContent = ok ? '풀 수 있다' : '풀 수 없다';
+      ($('prm-ok') as HTMLElement).style.color = ok ? '' : 'var(--qday)';
+      const dr = $('prm-draw'); dr.innerHTML = '';
+      const X0 = 30, Y0 = 12, S = 58;
+      for (let i = 0; i < 16; i++) {
+        const v = B[i], x = X0 + (i % 4) * S, y = Y0 + Math.floor(i / 4) * S;
+        if (v === 16) { dr.appendChild(el('rect', { x, y, width: S - 4, height: S - 4, rx: 6, fill: 'none', stroke: 'var(--line)', 'stroke-dasharray': '4 3' })); continue; }
+        const home = v - 1 === i;
+        const g = el('g', { class: 'prm-tile' });
+        g.appendChild(el('rect', { x, y, width: S - 4, height: S - 4, rx: 6, fill: home ? 'var(--accent)' : 'var(--qday)', opacity: home ? 0.85 : 0.75 }));
+        g.appendChild(el('text', { x: x + (S - 4) / 2, y: y + S / 2 + 4, 'text-anchor': 'middle', style: 'fill:#fff;font-weight:700;font-size:18px' }, `${v}`));
+        g.addEventListener('click', () => { move(i); upd(); });
+        dr.appendChild(g);
+      }
+      dr.appendChild(el('text', { x: 290, y: 40, style: 'font-size:13px;fill:var(--ink);font-weight:700' }, '불변량 = 순열의 짝 · 홀 + 빈칸 거리의 짝 · 홀'));
+      dr.appendChild(el('text', { x: 290, y: 66, style: 'font-size:12px;fill:var(--ink-2)' }, '한 번 밀면: 호환 하나(부호 바뀜) + 빈칸 한 칸(거리 짝 · 홀 바뀜)'));
+      dr.appendChild(el('text', { x: 290, y: 88, style: 'font-size:12px;fill:var(--ink-2)' }, '→ 둘이 함께 바뀌므로 "일치 여부"는 그대로'));
+      dr.appendChild(el('text', { x: 290, y: 130, style: 'font-size:14px;font-weight:700;fill:' + (ok ? 'var(--accent)' : 'var(--qday)') }, ok ? '부호와 거리의 짝 · 홀이 일치: 풀 수 있음' : '부호와 거리의 짝 · 홀이 어긋남: 풀 수 없음'));
+      dr.appendChild(el('text', { x: 290, y: 160, style: 'font-size:12px;fill:var(--ink-2)' }, '파란 타일 = 제자리, 붉은 타일 = 다른 자리'));
+    }
+    $('prm-shuf').addEventListener('click', () => { for (let k = 0; k < 300; k++) { const b = B.indexOf(16); const n = nb(b); move(n[Math.floor(Math.random() * n.length)]); } upd(); });
+    $('prm-swap').addEventListener('click', () => { const a = B.indexOf(14), c = B.indexOf(15); [B[a], B[c]] = [B[c], B[a]]; upd(); });
+    $('prm-reset').addEventListener('click', () => { B = [...Array(16)].map((_, i) => i + 1); upd(); });
+    upd();
+  }
+</script>

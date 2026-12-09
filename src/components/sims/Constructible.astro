@@ -1,0 +1,80 @@
+---
+// 군과 체 책 15장: 정n각형의 작도 가능성(가우스-방첼 정리). n = 3 ~ 100 판을 칠하고,
+// 고른 n의 소인수분해 · φ(n) · 페르마 소수 조건을 보여 준다.
+---
+<div class="sim" id="cns-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>어떤 정다각형을 자와 컴퍼스로 그릴 수 있나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>n(판의 칸을 눌러도 된다)<output id="cns-n-out"></output>
+        <input id="cns-n" type="range" min="3" max="100" step="1" value="17" />
+      </label>
+    </div>
+    <svg class="cns-svg" viewBox="0 0 620 330" role="img" aria-label="3부터 100까지 정n각형의 작도 가능 여부 판과 고른 n의 정다각형">
+      <g id="cns-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>소인수분해</span><strong id="cns-f"></strong></div>
+      <div><span>φ(n)</span><strong id="cns-phi"></strong></div>
+      <div><span>작도</span><strong id="cns-ok"></strong></div>
+      <div><span>3 ~ 100 중 작도 가능한 n</span><strong id="cns-cnt"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>n = 17을 보자. φ(17) = 16 = 2⁴이라 작도할 수 있다. 가우스가 1796년 보인 것이다.</li>
+      <li>n = 7, 9, 11, 13을 차례로 보자. φ(n)에 2가 아닌 소인수(3, 5 등)가 섞여 모두 안 된다.</li>
+      <li>n = 51 = 3 × 17, 85 = 5 × 17은 된다. 서로 다른 페르마 소수의 곱이기 때문이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">가우스-방첼 정리: 정n각형을 작도할 수 있다 ⟺ n = 2ᵏ × (서로 다른 페르마 소수의 곱) ⟺ φ(n)이 2의 거듭제곱. 알려진 페르마 소수는 3, 5, 17, 257, 65537. φ(n)은 1 ~ n 가운데 n과 서로소인 수의 개수.</p>
+</div>
+<style is:global>
+  #cns-sim .cns-svg { width: 100%; height: auto; }
+  #cns-sim .cns-svg text { font-size: 10px; fill: var(--ink-2); font-family: var(--sans); }
+  #cns-sim .cns-cell { cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('cns-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const N = $('cns-n') as HTMLInputElement;
+    const factor = (n: number) => { const f: [number, number][] = []; for (let p = 2; p * p <= n; p++) { let e = 0; while (n % p === 0) { n /= p; e++; } if (e) f.push([p, e]); } if (n > 1) f.push([n, 1]); return f; };
+    const phi = (n: number) => factor(n).reduce((s, [p, e]) => s * (p - 1) * Math.pow(p, e - 1), 1);
+    const pow2 = (x: number) => (x & (x - 1)) === 0;
+    const ok = (n: number) => pow2(phi(n));
+    const sup = (e: number) => (e === 1 ? '' : String(e).split('').map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join(''));
+    function upd() {
+      const n = +N.value;
+      $('cns-n-out').textContent = `${n}`;
+      const f = factor(n), ph = phi(n);
+      $('cns-f').textContent = f.map(([p, e]) => `${p}${sup(e)}`).join(' × ');
+      $('cns-phi').textContent = `${ph}${pow2(ph) ? ` = 2${sup(Math.log2(ph)) || '¹'}` : ' (2의 거듭제곱 아님)'}`;
+      $('cns-ok').textContent = ok(n) ? '가능' : '불가능';
+      ($('cns-ok') as HTMLElement).style.color = ok(n) ? '' : 'var(--qday)';
+      let cnt = 0; for (let k = 3; k <= 100; k++) if (ok(k)) cnt++;
+      $('cns-cnt').textContent = `${cnt}개`;
+      const dr = $('cns-draw'); dr.innerHTML = '';
+      const X0 = 10, Y0 = 20, S = 31;
+      for (let k = 3; k <= 100; k++) {
+        const i = k - 3, x = X0 + (i % 10) * S, y = Y0 + Math.floor(i / 10) * S;
+        const r = el('rect', { x, y, width: S - 3, height: S - 3, rx: 4, fill: ok(k) ? 'var(--accent)' : 'var(--line)', opacity: ok(k) ? 0.85 : 0.6, class: 'cns-cell', stroke: k === n ? 'var(--qday)' : 'none', 'stroke-width': 2.5 });
+        r.addEventListener('click', () => { N.value = String(k); upd(); });
+        dr.appendChild(r);
+        dr.appendChild(el('text', { x: x + (S - 3) / 2, y: y + S / 2 + 2, 'text-anchor': 'middle', style: `pointer-events:none;font-weight:700;fill:${ok(k) ? '#fff' : 'var(--ink-2)'}` }, `${k}`));
+      }
+      dr.appendChild(el('text', { x: X0, y: 12 }, '파랑 = 작도 가능, 회색 = 불가능'));
+      const cx = 480, cy = 150, R = 105;
+      let d = '';
+      for (let v = 0; v <= n; v++) { const a = -Math.PI / 2 + (2 * Math.PI * v) / n; d += `${v ? 'L' : 'M'}${(cx + R * Math.cos(a)).toFixed(1)},${(cy + R * Math.sin(a)).toFixed(1)}`; }
+      dr.appendChild(el('circle', { cx, cy, r: R, fill: 'none', stroke: 'var(--line)', 'stroke-dasharray': '3 3' }));
+      dr.appendChild(el('path', { d, fill: ok(n) ? 'var(--accent)' : 'var(--qday)', opacity: 0.2, stroke: ok(n) ? 'var(--accent)' : 'var(--qday)', 'stroke-width': 1.5 }));
+      dr.appendChild(el('text', { x: cx, y: cy + R + 24, 'text-anchor': 'middle', style: 'font-size:13px;font-weight:700;fill:var(--ink)' }, `정${n}각형 · ${ok(n) ? '작도 가능' : '작도 불가능'}`));
+    }
+    N.addEventListener('input', upd);
+    upd();
+  }
+</script>

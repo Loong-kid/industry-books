@@ -1,0 +1,127 @@
+---
+// 군과 체 책 2 · 3 · 4장: 정n각형의 대칭군 D_n과 시계 산술 Z_n의 케일리 표. 원소를 고르면 그 원소가 다각형을 어떻게 옮기는지,
+// 위수(몇 번 하면 제자리인지)와 그 원소가 만드는 부분군을 보여 준다.
+---
+<div class="sim" id="grp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>케일리 표: 정다각형의 대칭과 시계 산술</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>군 고르기<output id="grp-k-out"></output>
+        <select id="grp-k">
+          <option value="D3" selected>정3각형의 대칭(6개)</option>
+          <option value="D4">정4각형의 대칭(8개)</option>
+          <option value="D5">정5각형의 대칭(10개)</option>
+          <option value="D6">정6각형의 대칭(12개)</option>
+          <option value="Z4">시계 산술 mod 4(4개)</option>
+          <option value="Z6">시계 산술 mod 6(6개)</option>
+          <option value="Z12">시계 산술 mod 12(12개)</option>
+        </select>
+      </label>
+      <label>원소 고르기(표의 칸을 눌러도 된다)<output id="grp-e-out"></output>
+        <select id="grp-e"></select>
+      </label>
+    </div>
+    <svg class="grp-svg" viewBox="0 0 620 330" role="img" aria-label="군의 케일리 표와 고른 원소가 다각형을 옮기는 그림">
+      <g id="grp-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>군의 크기(위수)</span><strong id="grp-n"></strong></div>
+      <div><span>교환 법칙</span><strong id="grp-ab"></strong></div>
+      <div><span>고른 원소의 위수</span><strong id="grp-ord"></strong></div>
+      <div><span>고른 원소가 만드는 부분군</span><strong id="grp-sub"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>표의 행은 "먼저 하는 것", 열은 "그다음 하는 것"이다. 정3각형에서 R120 행 · F0 열 칸과 F0 행 · R120 열 칸을 비교해 보자. 다르다. 대칭의 합성은 순서에 따라 결과가 바뀐다.</li>
+      <li>모든 행과 열에 같은 원소가 두 번 나오지 않는다(스도쿠처럼). 역원이 있기 때문이다.</li>
+      <li>정5각형에서 회전 하나를 고르면 위수가 5, 뒤집기는 2다. 부분군의 크기(1 · 2 · 5 · 10)는 모두 군의 크기 10의 약수다. 라그랑주 정리(4장)다.</li>
+      <li>시계 산술 mod 12에서 3을 고르자. 3, 6, 9, 0으로 4개짜리 부분군을 만든다. 시계 산술은 표가 대각선에 대해 대칭이다. 아벨 군이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">정n각형의 꼭짓점을 0 ~ n-1로 두고, 회전 Rθ는 꼭짓점 v를 v + k(mod n)로, 뒤집기 Fk는 v를 k - v(mod n)로 옮긴다(Fk는 꼭짓점 번호 합이 k인 쌍을 맞바꾸는 축). 표의 칸 = 행의 원소를 먼저, 열의 원소를 그다음에 한 결과. 시계 산술 mod n은 덧셈 군이다. 색은 원소마다 하나씩이다.</p>
+</div>
+<style is:global>
+  #grp-sim .grp-svg { width: 100%; height: auto; }
+  #grp-sim .grp-svg text { font-size: 10px; fill: var(--ink-2); font-family: var(--sans); }
+  #grp-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+  #grp-sim .grp-cell { cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('grp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const K = $('grp-k') as HTMLSelectElement, ES = $('grp-e') as HTMLSelectElement;
+    type G = { n: number; perms: number[][]; names: string[]; poly: number; dihedral: boolean };
+    function build(key: string): G {
+      const t = key[0], m = +key.slice(1);
+      const perms: number[][] = [], names: string[] = [];
+      if (t === 'D') {
+        for (let k = 0; k < m; k++) { perms.push([...Array(m)].map((_, v) => (v + k) % m)); names.push(`R${Math.round((360 * k) / m)}`); }
+        for (let k = 0; k < m; k++) { perms.push([...Array(m)].map((_, v) => (((k - v) % m) + m) % m)); names.push(`F${k}`); }
+        return { n: 2 * m, perms, names, poly: m, dihedral: true };
+      }
+      for (let k = 0; k < m; k++) { perms.push([...Array(m)].map((_, v) => (v + k) % m)); names.push(`${k}`); }
+      return { n: m, perms, names, poly: m, dihedral: false };
+    }
+    let g = build('D3'), sel = 1;
+    const key = (p: number[]) => p.join(',');
+    function compose(a: number, b: number) { const pa = g.perms[a], pb = g.perms[b]; const r = pa.map((v) => pb[v]); return g.perms.findIndex((p) => key(p) === key(r)); }
+    function table() { const T: number[][] = []; for (let a = 0; a < g.n; a++) { T.push([]); for (let b = 0; b < g.n; b++) T[a].push(compose(a, b)); } return T; }
+    const col = (i: number) => `hsl(${Math.round((i * 360) / g.n)}, 55%, ${g.dihedral && i >= g.n / 2 ? 72 : 60}%)`;
+    function fillSel() { ES.innerHTML = ''; g.names.forEach((nm, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = g.dihedral ? (i < g.n / 2 ? `${nm}: ${nm.slice(1)}° 회전` : `${nm}: 뒤집기(축 ${nm.slice(1)})`) : `${nm}: ${nm}시간 더하기`; ES.appendChild(o); }); ES.value = String(sel); }
+    function upd() {
+      const T = table();
+      let ab = true; for (let a = 0; a < g.n; a++) for (let b = 0; b < g.n; b++) if (T[a][b] !== T[b][a]) ab = false;
+      // 위수와 생성 부분군
+      const sub: number[] = [0]; let cur = sel, ord = 1;
+      while (cur !== 0) { sub.push(cur); cur = compose(cur, sel); ord++; if (ord > 50) break; }
+      $('grp-k-out').textContent = ''; $('grp-e-out').textContent = '';
+      $('grp-n').textContent = `${g.n}`;
+      $('grp-ab').textContent = ab ? '성립(아벨 군)' : '성립하지 않음';
+      $('grp-ord').textContent = sel === 0 ? '1(항등원)' : `${ord}`;
+      $('grp-sub').textContent = `{${sub.map((i) => g.names[i]).join(', ')}} · 크기 ${sub.length}`;
+      const dr = $('grp-draw'); dr.innerHTML = '';
+      const X0 = 40, Y0 = 34, S = Math.min(38, 290 / g.n);
+      g.names.forEach((nm, i) => {
+        dr.appendChild(el('text', { x: X0 + i * S + S / 2, y: Y0 - 6, 'text-anchor': 'middle', style: i === sel ? 'font-weight:700;fill:var(--ink)' : '' }, nm));
+        dr.appendChild(el('text', { x: X0 - 4, y: Y0 + i * S + S * 0.65, 'text-anchor': 'end', style: i === sel ? 'font-weight:700;fill:var(--ink)' : '' }, nm));
+      });
+      for (let a = 0; a < g.n; a++) for (let b = 0; b < g.n; b++) {
+        const v = T[a][b];
+        const r = el('rect', { x: X0 + b * S, y: Y0 + a * S, width: S - 1, height: S - 1, fill: col(v), class: 'grp-cell', stroke: a === sel || b === sel ? 'var(--ink)' : 'none', 'stroke-width': a === sel || b === sel ? 0.6 : 0 });
+        r.addEventListener('click', () => { sel = v; ES.value = String(sel); upd(); });
+        dr.appendChild(r);
+        if (S >= 22) dr.appendChild(el('text', { x: X0 + b * S + S / 2, y: Y0 + a * S + S * 0.65, 'text-anchor': 'middle', style: 'fill:#222;pointer-events:none' }, g.names[v]));
+      }
+      dr.appendChild(el('text', { x: X0, y: 14 }, '행 = 먼저, 열 = 그다음'));
+      // 다각형 그림: 원래와 옮긴 뒤
+      const cx1 = 420, cx2 = 552, cy = 140, R = 50, m = g.poly;
+      const pos = (v: number, cx: number) => { const ang = -Math.PI / 2 + (2 * Math.PI * v) / m; return [cx + R * Math.cos(ang), cy + R * Math.sin(ang)]; };
+      [cx1, cx2].forEach((cx, w) => {
+        let d = '';
+        for (let v = 0; v <= m; v++) { const [x, y] = pos(v % m, cx); d += `${v ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`; }
+        dr.appendChild(el('path', { d, fill: w ? 'var(--accent)' : 'var(--line)', opacity: w ? 0.18 : 0.5, stroke: 'var(--ink-2)' }));
+        for (let v = 0; v < m; v++) {
+          const lab = w ? g.perms[sel].indexOf(v) : v; // 자리 v에 온 꼭짓점 번호
+          const [x, y] = pos(v, cx);
+          dr.appendChild(el('circle', { cx: x, cy: y, r: 10, fill: `hsl(${(lab * 360) / m},60%,62%)` }));
+          dr.appendChild(el('text', { x, y: y + 3.5, 'text-anchor': 'middle', style: 'fill:#111;font-weight:700' }, `${lab}`));
+        }
+      });
+      dr.appendChild(el('text', { x: cx1, y: cy + R + 32, 'text-anchor': 'middle' }, '처음'));
+      dr.appendChild(el('text', { x: cx2, y: cy + R + 32, 'text-anchor': 'middle', style: 'font-weight:700' }, `${g.names[sel]} 뒤`));
+      dr.appendChild(el('text', { x: (cx1 + cx2) / 2, y: cy + 4, 'text-anchor': 'middle', style: 'font-size:16px' }, '→'));
+      if (g.dihedral && sel >= g.n / 2) {
+        const k = sel - g.n / 2; const a1 = -Math.PI / 2 + (Math.PI * k) / m;
+        dr.appendChild(el('line', { x1: cx2 - (R + 14) * Math.cos(a1), y1: cy - (R + 14) * Math.sin(a1), x2: cx2 + (R + 14) * Math.cos(a1), y2: cy + (R + 14) * Math.sin(a1), stroke: 'var(--qday)', 'stroke-dasharray': '4 3' }));
+      }
+    }
+    K.addEventListener('input', () => { g = build(K.value); sel = Math.min(1, g.n - 1); fillSel(); upd(); });
+    ES.addEventListener('input', () => { sel = +ES.value; upd(); });
+    fillSel(); upd();
+  }
+</script>

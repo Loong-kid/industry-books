@@ -1,0 +1,116 @@
+---
+// 군과 체 책 14장: 유한체 두 가지. (1) ℤₚ의 곱셈군 — 원소 g를 거듭제곱하며 원시근인지 본다.
+// (2) AES의 GF(2⁸) — 기약 다항식 x⁸+x⁴+x³+x+1로 바이트 곱셈 · 역원을 단계별로 계산한다.
+---
+<div class="sim" id="gff-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>유한체: ℤₚ의 원시근과 AES의 GF(2⁸) 곱셈</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>보기<output id="gff-m-out"></output>
+        <select id="gff-m">
+          <option value="zp" selected>ℤₚ: 거듭제곱과 원시근</option>
+          <option value="gf">GF(2⁸): AES의 바이트 곱셈</option>
+        </select>
+      </label>
+      <label class="gff-zp">소수 p<output id="gff-p-out"></output>
+        <select id="gff-p">
+          <option>5</option><option selected>7</option><option>11</option><option>13</option><option>17</option><option>19</option><option>23</option><option>29</option><option>31</option>
+        </select>
+      </label>
+      <label class="gff-zp">거듭제곱할 원소 g<output id="gff-g-out"></output>
+        <input id="gff-g" type="range" min="1" max="6" step="1" value="3" />
+      </label>
+      <label class="gff-gf">바이트 a<output id="gff-a-out"></output>
+        <input id="gff-a" type="range" min="0" max="255" step="1" value="87" />
+      </label>
+      <label class="gff-gf">바이트 b<output id="gff-b-out"></output>
+        <input id="gff-b" type="range" min="0" max="255" step="1" value="131" />
+      </label>
+    </div>
+    <svg class="gff-svg" viewBox="0 0 620 300" role="img" aria-label="유한체 계산 그림: ℤₚ 거듭제곱의 순환 또는 GF(2⁸) 곱셈 단계">
+      <g id="gff-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span id="gff-l1"></span><strong id="gff-o1"></strong></div>
+      <div><span id="gff-l2"></span><strong id="gff-o2"></strong></div>
+      <div><span id="gff-l3"></span><strong id="gff-o3"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>ℤ₇에서 g = 3이면 0 아닌 원소 6개를 모두 돈다(원시근). g = 2로 바꾸면 2, 4, 1 셋만 돈다. 위수 3은 6의 약수다(라그랑주 정리).</li>
+      <li>p를 바꿔 가며 원시근의 개수를 보자. 언제나 φ(p − 1)개다. 어떤 소수에서도 원시근이 있다. 곱셈군이 순환군이기 때문이다.</li>
+      <li>GF(2⁸)에서 a = 87(16진 57), b = 131(16진 83)이면 곱은 16진 C1이다. 미국 AES 표준 문서(FIPS 197)에 실린 바로 그 예다.</li>
+      <li>a = 83(16진 53)으로 두면 역원이 16진 CA다. AES S-상자는 이 역원에서 출발한다. a × 역원 = 1을 확인해 보자.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">ℤₚ: 0이 아닌 나머지 1 ~ p − 1의 곱셈군. g의 위수 = gᵏ ≡ 1이 되는 가장 작은 k. 원시근의 개수 φ(p − 1)은 오일러 피 함수. GF(2⁸): 바이트의 비트를 7차 이하 다항식의 계수로 읽고, 곱셈은 2배(왼쪽 밀기 후 넘치면 16진 1B와 XOR)를 되풀이하는 방식(FIPS 197의 xtime), 역원 = a²⁵⁴. 덧셈은 XOR.</p>
+</div>
+<style is:global>
+  #gff-sim .gff-svg { width: 100%; height: auto; }
+  #gff-sim .gff-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #gff-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('gff-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const M = $('gff-m') as HTMLSelectElement, P = $('gff-p') as HTMLSelectElement, G = $('gff-g') as HTMLInputElement, A = $('gff-a') as HTMLInputElement, Bb = $('gff-b') as HTMLInputElement;
+    const hex = (v: number) => '16진 ' + v.toString(16).toUpperCase().padStart(2, '0');
+    const bin = (v: number) => v.toString(2).padStart(8, '0');
+    const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+    const phi = (n: number) => { let c = 0; for (let k = 1; k <= n; k++) if (gcd(k, n) === 1) c++; return c; };
+    function gmul(a: number, b: number, trace?: string[]) {
+      let p = 0;
+      for (let i = 0; i < 8; i++) {
+        if (b & 1) { p ^= a; if (trace) trace.push(`b의 ${i}번째 비트 1 → 누적 ^= ${hex(a)} → ${hex(p)}`); }
+        const hi = a & 0x80; a = (a << 1) & 0xff; if (hi) a ^= 0x1b; b >>= 1;
+      }
+      return p;
+    }
+    const inv = (a: number) => { if (!a) return 0; let r = 1; for (let k = 0; k < 254; k++) r = gmul(r, a); return r; };
+    function upd() {
+      const mode = M.value;
+      root.querySelectorAll<HTMLElement>('.gff-zp').forEach((e) => (e.style.display = mode === 'zp' ? '' : 'none'));
+      root.querySelectorAll<HTMLElement>('.gff-gf').forEach((e) => (e.style.display = mode === 'gf' ? '' : 'none'));
+      $('gff-m-out').textContent = ''; $('gff-p-out').textContent = '';
+      const dr = $('gff-draw'); dr.innerHTML = '';
+      if (mode === 'zp') {
+        const p = +P.value; G.max = String(p - 1); if (+G.value > p - 1) G.value = String(p - 1);
+        const g = +G.value; $('gff-g-out').textContent = `${g}`;
+        const seq: number[] = []; let x = 1; do { x = (x * g) % p; seq.push(x); } while (x !== 1 && seq.length < p);
+        const prims: number[] = []; for (let h = 1; h < p; h++) { let y = 1, o = 0; do { y = (y * h) % p; o++; } while (y !== 1); if (o === p - 1) prims.push(h); }
+        $('gff-l1').textContent = `${g}의 거듭제곱(mod ${p})`; $('gff-o1').textContent = seq.join(', ');
+        $('gff-l2').textContent = `${g}의 위수`; $('gff-o2').textContent = `${seq.length}${seq.length === p - 1 ? ' (원시근)' : ` (${p - 1}의 약수)`}`;
+        $('gff-l3').textContent = `원시근 ${prims.length}개 = φ(${p - 1})`; $('gff-o3').textContent = prims.join(', ');
+        const cx = 300, cy = 150, R = 115, n = p - 1;
+        const pos = (v: number) => { const a = -Math.PI / 2 + (2 * Math.PI * (v - 1)) / n; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; };
+        let prev = 1;
+        seq.forEach((v) => { const [x1, y1] = pos(prev), [x2, y2] = pos(v); dr.appendChild(el('line', { x1, y1, x2, y2, stroke: 'var(--accent)', 'stroke-width': 1.8, opacity: 0.8 })); prev = v; });
+        for (let v = 1; v < p; v++) {
+          const [x, y] = pos(v), on = seq.includes(v);
+          dr.appendChild(el('circle', { cx: x, cy: y, r: 11, fill: on ? 'var(--accent)' : 'var(--line)' }));
+          dr.appendChild(el('text', { x, y: y + 4, 'text-anchor': 'middle', style: `font-weight:700;fill:${on ? '#fff' : 'var(--ink-2)'}` }, `${v}`));
+        }
+        dr.appendChild(el('text', { x: 8, y: 14 }, `1에서 출발해 ${g}를 곱하며 따라간 길(색칠된 원 = 도달한 원소)`));
+      } else {
+        const a = +A.value, b = +Bb.value;
+        $('gff-a-out').textContent = `${hex(a)} = ${bin(a)}`; $('gff-b-out').textContent = `${hex(b)} = ${bin(b)}`;
+        const tr: string[] = []; const pr = gmul(a, b, tr); const ia = inv(a);
+        $('gff-l1').textContent = 'a × b(GF(2⁸))'; $('gff-o1').textContent = `${hex(pr)} = ${bin(pr)}`;
+        $('gff-l2').textContent = 'a + b(= XOR)'; $('gff-o2').textContent = `${hex(a ^ b)}`;
+        $('gff-l3').textContent = 'a의 곱셈 역원(a²⁵⁴)'; $('gff-o3').textContent = a ? `${hex(ia)} (확인: a × 역원 = ${hex(gmul(a, ia))})` : '0은 역원 없음';
+        dr.appendChild(el('text', { x: 8, y: 16, style: 'font-weight:700;fill:var(--ink)' }, '곱셈 단계: b의 비트가 1인 자리마다 "a를 2배씩 한 값"을 XOR로 더한다'));
+        dr.appendChild(el('text', { x: 8, y: 34 }, '2배 = 왼쪽으로 한 칸 밀기, 8비트를 넘치면 16진 1B(= x⁸을 x⁴+x³+x+1로 바꾼 것)와 XOR'));
+        tr.slice(0, 8).forEach((t, i) => dr.appendChild(el('text', { x: 20, y: 62 + i * 22, style: 'font-family:ui-monospace,monospace' }, t)));
+        if (!tr.length) dr.appendChild(el('text', { x: 20, y: 62 }, 'b = 0이라 곱은 0'));
+        dr.appendChild(el('text', { x: 8, y: 290, style: 'font-weight:700' }, `결과 ${hex(a)} × ${hex(b)} = ${hex(pr)}`));
+      }
+    }
+    [M, P, G, A, Bb].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
