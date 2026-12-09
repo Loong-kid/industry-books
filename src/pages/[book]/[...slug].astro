@@ -1,5 +1,6 @@
 ---
 import compoundSims from '../../components/sims/compound/index';
+import holotomoSims from '../../components/sims/holotomo/index';
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { getBook } from '../../data/books';
@@ -226,7 +227,7 @@ const components = { Box, Claim, Term, Quiz, Timeline, QecOverhead, BlochSphere,
         </div>
       )}
       <div class="prose">
-        <Content components={{ ...compoundSims, ...components }} />
+        <Content components={{ ...compoundSims, ...holotomoSims, ...components }} />
       </div>
       <nav class="pager">
         {prev && <a class="prev" href={href(prev)}><span class="dir">이전</span>{chapterLabel(prev.data)} {prev.data.title}</a>}

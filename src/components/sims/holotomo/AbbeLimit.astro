@@ -1,0 +1,91 @@
+---
+// 홀로토모그래피 4장: 파장 · 매질 · 렌즈가 받아들이는 각도 → NA, 가로 · 세로 해상도, 쓸모 있는 배율, 보이는 구조.
+// d = λ/(2·NA) (아베), 레일리 0.61λ/NA, 세로 ≈ 2nλ/NA² (넓은 시야 근사)
+---
+<div class="sim" id="abl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>배율이 아니라 NA: 무엇까지 보이나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="abl-presets" id="abl-presets"></div>
+    <div class="abl-list" id="abl-list"></div>
+    <div class="sim-controls">
+      <label>빛의 파장<output id="abl-l-out"></output>
+        <input id="abl-l" type="range" min="250" max="700" step="5" value="550" />
+      </label>
+      <label>렌즈와 시료 사이 매질<output id="abl-n-out"></output>
+        <input id="abl-n" type="range" min="0" max="2" step="1" value="0" />
+      </label>
+      <label>대물렌즈가 받아들이는 반각<output id="abl-a-out"></output>
+        <input id="abl-a" type="range" min="5" max="72" step="1" value="40" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>개구수 NA = n · sin(반각)</span><strong id="abl-na"></strong></div>
+      <div><span>가로 해상도(아베 · 레일리)</span><strong id="abl-d"></strong></div>
+      <div><span>세로(깊이) 해상도</span><strong id="abl-z"></strong></div>
+      <div><span>쓸모 있는 총배율</span><strong id="abl-m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"레이우엔훅 단렌즈"를 누르면 NA 약 0.3 렌즈로 가로 해상도가 약 1μm가 된다. 세균(1~2μm)이 겨우 보이는 크기다. 17세기에 세균을 처음 본 사람이 렌즈 한 알을 쓴 이유다(2장).</li>
+      <li>"건식 고배율(NA 0.95)"과 "오일 침지(NA 1.4)"를 비교해 보라. 렌즈와 유리 사이를 공기 대신 굴절률 1.515의 기름으로 채우면 같은 각도에서 NA가 1.5배가 되고, 해상도는 약 200nm까지 내려간다. 1878년 아베가 만든 균질 침지 렌즈의 효과다.</li>
+      <li>파장을 550nm에서 250nm(자외선)로 줄여 보라. 해상도가 두 배 넘게 좋아진다. 1904년 자이스가 자외선 현미경을 만든 이유이고, 파장이 훨씬 짧은 전자를 쓰는 전자현미경(1931)의 발상이다.</li>
+      <li>반각을 아무리 키워도 NA는 매질의 굴절률을 넘지 못한다. 빛으로 보는 한 200nm 안팎이 벽이다. 리보솜(25nm)이나 미세소관(25nm)은 이 계산기로는 "보이지 않음"에서 벗어나지 못한다. 그 벽을 넘는 이야기는 10장에 있다.</li>
+      <li>세로 해상도를 보라. 가로보다 세 배 안팎 나쁘다. 렌즈가 옆에서 오는 빛만 받고 위아래 방향의 정보는 덜 받기 때문이다. 이 비대칭은 14장의 "빠진 원뿔"로 다시 나온다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사. 가로 해상도는 아베 식 λ/(2·NA)(비스듬한 조명으로 콘덴서까지 NA를 채운 경우)와 레일리 기준 0.61λ/NA(점 두 개를 가르는 기준)를 함께 보였다. 세로 해상도는 넓은 시야 현미경의 근사 2nλ/NA²이며 NA가 클 때는 정확하지 않다. 쓸모 있는 총배율은 흔히 쓰는 경험칙 500~1,000 × NA다. 실제 렌즈는 수차 · 시료 두께 · 덮개 유리 때문에 이 한계보다 나쁘다. 구조 크기는 대표값이다.</p>
+</div>
+<style is:global>
+  #abl-sim .abl-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #abl-sim .abl-presets button { font: inherit; font-size: .8rem; padding: .25rem .7rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #abl-sim .abl-list { display: grid; grid-template-columns: 1fr auto auto; gap: 3px 12px; font-size: .84rem; align-items: center; }
+  #abl-sim .abl-list .sz { color: var(--ink-3); font-variant-numeric: tabular-nums; text-align: right; }
+  #abl-sim .abl-list .ok { color: var(--money); font-weight: 600; }
+  #abl-sim .abl-list .no { color: var(--ink-3); }
+</style>
+<script>
+  const root = document.getElementById('abl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const L = $('abl-l') as HTMLInputElement, N = $('abl-n') as HTMLInputElement, A = $('abl-a') as HTMLInputElement;
+    const MED: [string, number][] = [['공기', 1.0], ['물', 1.333], ['침지 기름', 1.515]];
+    const OBJ: [string, number][] = [
+      ['사람 세포(지름)', 15000], ['세균', 1000], ['미토콘드리아(폭)', 500], ['핵막 구멍 사이 간격 · 리소좀', 250],
+      ['바이러스(코로나)', 100], ['리보솜 · 미세소관(굵기)', 25], ['단백질 하나', 5],
+    ];
+    const P: [string, number, number, number][] = [
+      ['레이우엔훅 단렌즈', 550, 0, 17], ['건식 저배율(NA 0.25)', 550, 0, 14], ['건식 고배율(NA 0.95)', 550, 0, 72],
+      ['물 침지(NA 1.2)', 550, 1, 64], ['오일 침지(NA 1.4)', 550, 2, 68], ['자외선 + 오일', 260, 2, 68],
+    ];
+    P.forEach(([name, l, n, a]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = name;
+      b.addEventListener('click', () => { L.value = String(l); N.value = String(n); A.value = String(a); upd(); });
+      $('abl-presets').appendChild(b);
+    });
+    const fmt = (nm: number) => nm >= 1000 ? `${(nm / 1000).toFixed(nm >= 10000 ? 0 : 2)}μm` : `${Math.round(nm)}nm`;
+    function upd() {
+      const lam = +L.value, [mname, n] = MED[+N.value], a = +A.value;
+      const na = n * Math.sin((a * Math.PI) / 180);
+      const d = lam / (2 * na), ray = (0.61 * lam) / na, z = (2 * n * lam) / (na * na);
+      $('abl-l-out').textContent = `${lam}nm${lam < 400 ? ' (자외선)' : ''}`;
+      $('abl-n-out').textContent = `${mname} (n = ${n.toFixed(3)})`;
+      $('abl-a-out').textContent = `${a}°`;
+      $('abl-na').textContent = na.toFixed(2);
+      $('abl-d').textContent = `${fmt(d)} · ${fmt(ray)}`;
+      $('abl-z').textContent = `약 ${fmt(z)} (가로의 ${(z / d).toFixed(1)}배)`;
+      $('abl-m').textContent = `약 ${Math.round(500 * na)}~${Math.round(1000 * na)}배`;
+      const box = $('abl-list'); box.innerHTML = '';
+      OBJ.forEach(([name, size]) => {
+        const s1 = document.createElement('span'); s1.textContent = name;
+        const s2 = document.createElement('span'); s2.className = 'sz'; s2.textContent = fmt(size);
+        const ok = size >= d;
+        const s3 = document.createElement('span'); s3.className = ok ? 'ok' : 'no'; s3.textContent = ok ? '구분됨' : '보이지 않음';
+        box.append(s1, s2, s3);
+      });
+    }
+    [L, N, A].forEach((el) => el.addEventListener('input', upd));
+    upd();
+  }
+</script>
