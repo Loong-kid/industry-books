@@ -4,4 +4,5 @@ import PhaseDelay from './PhaseDelay.astro';
 import DryMass from './DryMass.astro';
 import HtCoverage from './HtCoverage.astro';
 import TimelapseData from './TimelapseData.astro';
-export default { AbbeLimit, PhaseDelay, DryMass, HtCoverage, TimelapseData };
+import Breakeven from './Breakeven.astro';
+export default { AbbeLimit, PhaseDelay, DryMass, HtCoverage, TimelapseData, Breakeven };

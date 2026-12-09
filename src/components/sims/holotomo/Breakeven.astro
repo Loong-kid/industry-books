@@ -1,0 +1,84 @@
+---
+// 홀로토모그래피 23장: 장비 회사의 손익분기. 영업이익 = 매출 × 매출총이익률 − 판매관리비, 손익분기 매출 = 판관비 ÷ 매출총이익률.
+---
+<div class="sim" id="bep-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>몇 대를 팔아야 흑자인가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="bep-presets" id="bep-presets"></div>
+    <div class="sim-controls">
+      <label>연 매출<output id="bep-r-out"></output>
+        <input id="bep-r" type="range" min="40" max="500" step="1" value="113" />
+      </label>
+      <label>매출총이익률<output id="bep-g-out"></output>
+        <input id="bep-g" type="range" min="40" max="85" step="0.1" value="65.8" />
+      </label>
+      <label>판매관리비(연구개발 포함)<output id="bep-s-out"></output>
+        <input id="bep-s" type="range" min="60" max="300" step="1" value="130" />
+      </label>
+      <label>장비 평균 단가<output id="bep-p-out"></output>
+        <input id="bep-p" type="range" min="0.5" max="5" step="0.1" value="2" />
+      </label>
+      <label>보유 현금<output id="bep-c-out"></output>
+        <input id="bep-c" type="range" min="0" max="500" step="5" value="280" />
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>영업이익 (영업이익률)</span><strong id="bep-op"></strong></div>
+      <div><span>손익분기 매출 = 판관비 ÷ 매출총이익률</span><strong id="bep-be"></strong></div>
+      <div><span>손익분기까지 장비 대수(전부 장비라고 볼 때)</span><strong id="bep-u"></strong></div>
+      <div><span>지금 적자가 이어질 때 현금이 버티는 기간</span><strong id="bep-run"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"2025년 실적"은 회사 IR 숫자다. 영업손실 약 56억 원이 나오고, 손익분기 매출은 약 198억 원이다. 회사와 증권사가 2026년 목표로 "매출 200억 원 · 손익분기"를 말한 근거가 이 나눗셈이다.</li>
+      <li>"2026년 목표"와 "2026년 전망(키움 추정)"을 비교하라. 매출이 165억 원 안팎에 머물면, 판관비를 2025년 수준으로 묶어도 연간으로는 적자가 남는다. 4분기 하나의 흑자와 연간 흑자는 다르다.</li>
+      <li>매출총이익률을 65.8%에서 75%로 올려 보라. 손익분기 매출이 약 25억 원 내려간다. 비바이오 장비(매출총이익률 60% 후반)와 고가 제품 비중, 소모품 · 소프트웨어 비중이 이 숫자를 움직인다.</li>
+      <li>판관비를 130억에서 160억 원으로 늘려 보라. 손익분기 매출이 240억 원대로 밀린다. 해외 법인 · 영업 인력 · 연구개발을 늘리면 성장은 빨라질 수 있지만 흑자는 멀어진다. 매출 성장률과 판관비 증가율의 경주다.</li>
+      <li>장비 단가를 2억에서 1억 원으로 낮춰 보라(보급형 mini 비중이 커지는 경우). 같은 손익분기 매출에 필요한 대수가 두 배가 된다. 대수를 늘릴 영업망이 따라가야 한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사. 판매관리비를 매출과 무관한 고정비로, 매출총이익률을 매출 규모와 무관한 상수로 놓았다. 실제로는 판매 수수료 · 설치비처럼 매출에 따라 느는 판관비가 있고, 규모가 커지면 매출총이익률이 오르는 경향이 있다. 금융 손익 · 세금 · 운전자본 · 설비 투자는 넣지 않았다(현금 버팀 기간은 영업손실만으로 셈). 프리셋의 보유 현금은 대략값이다. 장비 평균 단가는 공개 가격이 없어 연구용 장비의 대략 범위(1억~5억 원)에서 고른 가정이다. 2026년 전망 프리셋의 매출 165억 원은 3분기 누적 100억 원에 키움증권 4분기 전망 65억 원을 더한 것이고, 매출총이익률 · 판관비는 가정이다.</p>
+</div>
+<style is:global>
+  #bep-sim .bep-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  #bep-sim .bep-presets button { font: inherit; font-size: .8rem; padding: .25rem .7rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #bep-sim .pos { color: var(--money); }
+</style>
+<script>
+  const root = document.getElementById('bep-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const R = $('bep-r') as HTMLInputElement, G = $('bep-g') as HTMLInputElement, S = $('bep-s') as HTMLInputElement;
+    const P = $('bep-p') as HTMLInputElement, C = $('bep-c') as HTMLInputElement;
+    const PRE: [string, number, number, number, number, number][] = [
+      ['2024년 실적', 59, 60.4, 124, 2, 380], ['2025년 실적', 113, 65.8, 130, 2, 280],
+      ['2026년 목표', 200, 66, 132, 2, 280], ['2026년 전망(키움 추정)', 165, 68, 140, 2, 250],
+      ['비바이오 · 고가 비중 확대', 250, 72, 150, 3, 250],
+    ];
+    PRE.forEach(([name, r, g, s, p, c]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = name;
+      b.addEventListener('click', () => { R.value = String(r); G.value = String(g); S.value = String(s); P.value = String(p); C.value = String(c); upd(); });
+      $('bep-presets').appendChild(b);
+    });
+    const won = (x: number) => `${x < 0 ? '−' : ''}${Math.abs(x).toFixed(0)}억 원`;
+    function upd() {
+      const r = +R.value, g = +G.value / 100, s = +S.value, p = +P.value, c = +C.value;
+      const op = r * g - s, be = s / g;
+      $('bep-r-out').textContent = `${r}억 원`;
+      $('bep-g-out').textContent = `${(+G.value).toFixed(1)}%`;
+      $('bep-s-out').textContent = `${s}억 원`;
+      $('bep-p-out').textContent = `${p.toFixed(1)}억 원`;
+      $('bep-c-out').textContent = `${c}억 원`;
+      const opEl = $('bep-op');
+      opEl.textContent = `${won(op)} (${((op / r) * 100).toFixed(1)}%)`;
+      opEl.className = op >= 0 ? 'pos' : '';
+      $('bep-be').textContent = `${won(be)}${r >= be ? ' (달성)' : ` (지금보다 ${((be / r - 1) * 100).toFixed(0)}% 더)`}`;
+      $('bep-u').textContent = `약 ${Math.ceil(be / p)}대/년 (지금 매출이면 약 ${Math.round(r / p)}대)`;
+      $('bep-run').textContent = op >= 0 ? '흑자라 줄지 않음' : `약 ${(c / -op).toFixed(1)}년`;
+    }
+    [R, G, S, P, C].forEach((el) => el.addEventListener('input', upd));
+    upd();
+  }
+</script>
