@@ -1,0 +1,94 @@
+---
+// 집합론 책 7장: 칸토어의 대각선 논법. 0과 1 사이 실수(이진 소수)의 목록에서 대각선 자리를 뒤집어
+// 목록에 없는 수 d를 만든다. 칸을 눌러 목록을 바꾸거나 d를 목록에 넣어 봐도 새 d가 또 빠진다.
+---
+<div class="sim" id="dgn-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>대각선 논법: 목록에 없는 수 만들기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="dgn-btns">
+      <button type="button" id="dgn-rand">목록 무작위로 바꾸기</button>
+      <button type="button" id="dgn-ins">d를 목록 맨 위에 끼워 넣기</button>
+      <button type="button" id="dgn-zero">모두 0으로</button>
+    </div>
+    <svg class="dgn-svg" viewBox="0 0 620 320" role="img" aria-label="이진 소수 목록과 대각선, 대각선을 뒤집은 수 d">
+      <g id="dgn-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>대각선</span><strong id="dgn-diag"></strong></div>
+      <div><span>뒤집은 수 d</span><strong id="dgn-d"></strong></div>
+      <div><span>d의 십진 근삿값</span><strong id="dgn-dec"></strong></div>
+      <div><span>d가 목록에 있나</span><strong id="dgn-in"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>목록의 칸을 눌러 0과 1을 바꿔 보자. 대각선(테두리 칸)이 바뀌면 d도 바로 바뀐다.</li>
+      <li>"d를 목록 맨 위에 끼워 넣기"를 눌러 보자. 목록이 한 줄씩 밀리면서 대각선이 달라지고, 새 d는 또 목록에 없다. 아무리 고쳐도 빠지는 수가 생긴다.</li>
+      <li>"모두 0으로"를 누르면 d = 0.1111…이다. 목록이 0.000…으로만 되어 있으면 d는 그 어느 것과도 첫 자리부터 다르다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">진짜 목록은 무한히 길고 수마다 자릿수도 무한하다. 그림은 앞의 8줄 · 12자리만 보여 준다. d의 n번째 자리 = n번 수의 n번째 자리를 뒤집은 것(0 ↔ 1)이므로, d는 n번 수와 적어도 n번째 자리에서 다르다. 이중 표기(0.0111… = 0.1000…)는 본문처럼 표기를 통일해 피한다고 가정한다.</p>
+</div>
+<style is:global>
+  #dgn-sim .dgn-svg { width: 100%; height: auto; }
+  #dgn-sim .dgn-svg text { font-family: var(--mono, monospace); fill: var(--ink); }
+  #dgn-sim .dgn-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; }
+  #dgn-sim .dgn-btns button { font: inherit; padding: 0.3rem 0.65rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; }
+  #dgn-sim .dgn-cell { cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('dgn-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const R = 8, C = 12, S = 26, X0 = 118, Y0 = 34;
+    const rnd = () => Array.from({ length: C }, () => (Math.random() < 0.5 ? 0 : 1));
+    let rows: number[][] = [
+      [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0], [1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1], [0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1], [1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0],
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0], [0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1], [1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1],
+    ];
+    const dBits = () => rows.map((r, i) => 1 - r[i]);
+    function upd() {
+      const dr = $('dgn-draw'); dr.innerHTML = '';
+      const d = dBits();
+      for (let c = 0; c < C; c++) dr.appendChild(el('text', { x: X0 + c * S + S / 2, y: Y0 - 10, 'text-anchor': 'middle', style: 'font-size:10px;fill:var(--ink-2)' }, String(c + 1)));
+      dr.appendChild(el('text', { x: X0 - 8, y: Y0 - 10, 'text-anchor': 'end', style: 'font-size:10px;fill:var(--ink-2)' }, '자리 →'));
+      rows.forEach((r, i) => {
+        const y = Y0 + i * S;
+        dr.appendChild(el('text', { x: X0 - 34, y: y + 17, 'text-anchor': 'end', style: 'font-size:12px;fill:var(--ink-2)' }, `${i + 1}번`));
+        dr.appendChild(el('text', { x: X0 - 6, y: y + 17, 'text-anchor': 'end', style: 'font-size:13px' }, '0.'));
+        r.forEach((v, c) => {
+          const x = X0 + c * S, diag = c === i;
+          const rect = el('rect', { x: x + 1, y: y + 1, width: S - 2, height: S - 2, rx: 3, fill: v ? 'var(--accent)' : 'var(--line)', opacity: v ? 0.8 : 0.45, stroke: diag ? 'var(--qday)' : 'none', 'stroke-width': diag ? 2.5 : 0, class: 'dgn-cell' });
+          rect.addEventListener('click', () => { rows[i][c] = 1 - rows[i][c]; upd(); });
+          dr.appendChild(rect);
+          dr.appendChild(el('text', { x: x + S / 2, y: y + 17, 'text-anchor': 'middle', style: `font-size:13px;font-weight:700;pointer-events:none;fill:${v ? '#fff' : 'var(--ink)'}` }, String(v)));
+        });
+        dr.appendChild(el('text', { x: X0 + C * S + 12, y: y + 17, style: 'font-size:11px;fill:var(--qday)' }, `d와 ${i + 1}째 자리가 다름`));
+      });
+      const yd = Y0 + R * S + 28;
+      dr.appendChild(el('line', { x1: X0 - 60, y1: yd - 10, x2: X0 + C * S, y2: yd - 10, stroke: 'var(--line)' }));
+      dr.appendChild(el('text', { x: X0 - 34, y: yd + 17, 'text-anchor': 'end', style: 'font-size:12px;font-weight:700;fill:var(--qday)' }, 'd'));
+      dr.appendChild(el('text', { x: X0 - 6, y: yd + 17, 'text-anchor': 'end', style: 'font-size:13px' }, '0.'));
+      for (let c = 0; c < C; c++) {
+        const x = X0 + c * S;
+        if (c < R) {
+          dr.appendChild(el('rect', { x: x + 1, y: yd + 1, width: S - 2, height: S - 2, rx: 3, fill: 'var(--qday)', opacity: d[c] ? 0.9 : 0.35 }));
+          dr.appendChild(el('text', { x: x + S / 2, y: yd + 17, 'text-anchor': 'middle', style: `font-size:13px;font-weight:700;fill:${d[c] ? '#fff' : 'var(--ink)'}` }, String(d[c])));
+        } else dr.appendChild(el('text', { x: x + S / 2, y: yd + 17, 'text-anchor': 'middle', style: 'font-size:13px;fill:var(--ink-2)' }, '…'));
+      }
+      dr.appendChild(el('text', { x: X0 + C * S + 12, y: yd + 17, style: 'font-size:11px;fill:var(--ink-2)' }, '대각선을 뒤집은 수'));
+      $('dgn-diag').textContent = '0.' + rows.map((r, i) => r[i]).join('') + '…';
+      $('dgn-d').textContent = '0.' + d.join('') + '…';
+      const dec = d.reduce((s, b, i) => s + b / 2 ** (i + 1), 0);
+      $('dgn-dec').textContent = `약 ${dec.toFixed(4)}(앞 ${R}자리 기준)`;
+      $('dgn-in').textContent = `없다(${R}줄 모두와 다름)`;
+    }
+    $('dgn-rand').addEventListener('click', () => { rows = rows.map(() => rnd()); upd(); });
+    $('dgn-zero').addEventListener('click', () => { rows = rows.map(() => Array(C).fill(0)); upd(); });
+    $('dgn-ins').addEventListener('click', () => { const d = dBits(); const nr = [...d, ...rnd().slice(R)]; rows = [nr, ...rows.slice(0, R - 1)]; upd(); });
+    upd();
+  }
+</script>

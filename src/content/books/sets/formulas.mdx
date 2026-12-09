@@ -1,0 +1,92 @@
+---
+title: "기호와 공리 모음"
+part: ap
+order: 101
+label: "A"
+question: "이 책의 기호 · 정의 · 정리를 한곳에서 다시 보려면?"
+goals:
+  - "집합 기호, 기수 · 순서수의 규칙, ZFC 공리, 주요 정리를 빠르게 찾는다"
+status: draft
+updated: 2026-12-09
+asOf: 2026-12-09
+---
+
+## 기호(2~4장)
+
+| 기호 | 읽기 | 뜻 |
+|---|---|---|
+| $x \in A$ | x는 A의 원소 | |
+| $A \subseteq B$ | A는 B의 부분집합 | A의 원소는 모두 B에 있다 |
+| $\varnothing$ | 공집합 | 원소가 없는 집합 |
+| $A \cup B$, $A \cap B$ | 합집합, 교집합 | 또는, 그리고 |
+| $A \setminus B$, $A^c$ | 차집합, 여집합 | A에 있고 B에 없는 것, 전체에서 A에 없는 것 |
+| $\mathcal{P}(A)$, $2^A$ | 멱집합 | A의 부분집합 전체 |
+| $A \times B$ | 곱집합 | 순서쌍 (a, b) 전체 |
+| $(a, b)$ | 순서쌍 | $\lbrace \lbrace a \rbrace, \lbrace a, b \rbrace \rbrace$(쿠라토프스키) |
+| $f : A \to B$ | 함수 | A의 원소마다 B의 원소 하나 |
+| $B^A$ | 함수 전체 | A에서 B로 가는 함수 전체 |
+| $\lvert A \rvert$ | 기수 | A의 크기 |
+
+## 법칙
+
+| 이름 | 식 |
+|---|---|
+| 드모르간 | $(A \cup B)^c = A^c \cap B^c$, $(A \cap B)^c = A^c \cup B^c$ |
+| 부분집합 수 | 원소 n개 → $2^n$개 |
+| 함수 수 | $\lvert B^A \rvert = \lvert B \rvert^{\lvert A \rvert}$ |
+| 칸토어의 짝 함수 | $\pi(a,b) = (a+b)(a+b+1)/2 + b$ |
+
+## 기수(6~9장)
+
+| 항목 | 내용 |
+|---|---|
+| 같은 크기 | 전단사가 있다 |
+| 크지 않다 | 단사가 있다 |
+| 칸토어-베른슈타인 | 양쪽 단사 → 전단사 |
+| 칸토어 정리 | $\lvert A \rvert \lt \lvert \mathcal{P}(A) \rvert$ |
+| 가산 | ℕ, ℤ, ℚ, 대수적 수, 유한 문자열: $\aleph_0$ |
+| 연속체 | ℝ, ℝⁿ, 칸토어 집합, 0 · 1 수열: $\mathfrak{c} = 2^{\aleph_0}$ |
+| 덧셈 · 곱셈 | 무한이면 $\kappa + \lambda = \kappa \cdot \lambda = \max(\kappa, \lambda)$(선택 공리) |
+| 연속체 가설 | $2^{\aleph_0} = \aleph_1$ |
+| 일반 연속체 가설 | 모든 무한 $\kappa$에 대해 $2^\kappa = \kappa^+$ |
+
+## 순서수(11 · 12장)
+
+| 항목 | 내용 |
+|---|---|
+| 폰 노이만 자연수 | $0 = \varnothing$, $n+1 = n \cup \lbrace n \rbrace$ |
+| 순서수 | 자기보다 작은 순서수 전체의 집합 |
+| 순서 | $0, 1, \ldots, \omega, \omega+1, \ldots, \omega \cdot 2, \ldots, \omega^2, \ldots, \omega^\omega, \ldots, \varepsilon_0, \ldots, \omega_1$ |
+| 비가환 | $1 + \omega = \omega \ne \omega + 1$, $2 \cdot \omega = \omega \ne \omega \cdot 2$ |
+| $\aleph_1$ | 가산 순서수 전체 $\omega_1$의 크기 |
+
+## ZFC 공리(10장)
+
+| 공리 | 내용 |
+|---|---|
+| 외연 | 원소가 같으면 같은 집합 |
+| 정칙(기초) | 공집합이 아닌 집합에는 자기와 공통 원소가 없는 원소가 있다 |
+| 분리(공리꼴) | $\lbrace x \in A \mid \varphi(x) \rbrace$는 집합 |
+| 짝 | $\lbrace x, y \rbrace$는 집합 |
+| 합집합 | $\bigcup \mathcal{F}$는 집합 |
+| 치환(공리꼴) | 집합의 함수적 상은 집합 |
+| 무한 | $\varnothing$을 포함하고 $x \mapsto x \cup \lbrace x \rbrace$에 닫힌 집합이 있다 |
+| 멱집합 | $\mathcal{P}(A)$는 집합 |
+| 선택 | 공집합 아닌 집합들의 모임에는 선택 함수가 있다 |
+
+## 누적 위계와 구성 가능 우주(10 · 16장)
+
+$$
+V_0 = \varnothing,\ V_{\alpha+1} = \mathcal{P}(V_\alpha),\ V_\lambda = \bigcup_{\beta \lt \lambda} V_\beta \qquad L_0 = \varnothing,\ L_{\alpha+1} = \mathrm{Def}(L_\alpha),\ L_\lambda = \bigcup_{\beta \lt \lambda} L_\beta
+$$
+
+## 독립성(15~18장)
+
+| 문장 | 결과 |
+|---|---|
+| 괴델 문장, Con(ZFC) | ZFC와 독립(무모순이면) |
+| 선택 공리 | ZF와 독립(괴델 1938, 코언 1963) |
+| 연속체 가설 | ZFC와 독립(괴델 1938, 코언 1963) |
+| 큰 기수 공리 | CH를 결정하지 못함(레비-솔로베이 1967) |
+| 굿스타인 정리 | 페아노 산술과 독립, ZFC에서 증명됨 |
+| BB(643)의 값 | ZFC로 결정 불가(2024, 동료심사 전) |

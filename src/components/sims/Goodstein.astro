@@ -1,0 +1,108 @@
+---
+// 집합론 책 12장: 굿스타인 수열. 수를 유전적 밑 b 표기로 쓰고, 밑을 b + 1로 바꾼 뒤 1을 빼는 일을 반복한다.
+// 같은 표기에서 밑을 ω로 바꾼 순서수는 단계마다 엄격하게 줄어든다. 수는 표기의 나무로 저장해 큰 값도 다룬다.
+---
+<div class="sim" id="gst-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>굿스타인 수열: 폭발하는 수, 줄어드는 순서수</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>시작하는 수 n<output id="gst-n-out"></output>
+        <input id="gst-n" type="range" min="1" max="20" step="1" value="4" />
+      </label>
+    </div>
+    <div class="gst-btns">
+      <button type="button" id="gst-s1">1단계</button>
+      <button type="button" id="gst-s100">100단계</button>
+      <button type="button" id="gst-s1e4">1만 단계</button>
+      <button type="button" id="gst-reset">처음으로</button>
+    </div>
+    <div class="gst-wrap"><table class="gst-tab"><thead><tr><th>단계</th><th>밑</th><th>값</th><th>유전적 표기</th><th>밑을 ω로 바꾼 순서수</th></tr></thead><tbody id="gst-body"></tbody></table></div>
+    <div class="sim-out">
+      <div><span>지금 단계 · 밑</span><strong id="gst-step"></strong></div>
+      <div><span>지금 값</span><strong id="gst-val"></strong></div>
+      <div><span>순서수</span><strong id="gst-ord"></strong></div>
+      <div><span>상태</span><strong id="gst-st"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>n = 3을 고르고 "1단계"를 몇 번 누르자. 3, 3, 3, 2, 1, 0으로 5단계 만에 끝난다.</li>
+      <li>n = 4로 바꾸고 "1만 단계"를 여러 번 누르자. 값은 계속 커지는데, 오른쪽 순서수는 첫 단계에 ω^ω에서 ω^2·2 + ω·2 + 2로 떨어진 뒤 단계마다 조금씩 줄어든다. 이 수열도 언젠가 0이 되지만, 그때까지의 단계 수는 자릿수가 1억 자리를 넘는다.</li>
+      <li>n = 19를 고르고 1단계씩 보자. 둘째 값이 7,625,597,484,990이다. 그래도 순서수 ω^(ω^ω) + …는 단계마다 줄어든다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">유전적 밑 b 표기: 수를 밑 b의 거듭제곱 합으로 쓰고, 지수도 다시 밑 b로 쓰기를 끝까지 반복한 것. 한 단계 = 밑을 b에서 b + 1로 바꾸고 1을 뺀다. 첫 밑은 2. 순서수는 표기의 밑을 모두 ω로 바꾼 것이며(칸토어 정규형), 밑을 바꾸는 동안에는 그대로이고 1을 빼면 엄격하게 줄어든다. 값이 30자리를 넘으면 자릿수만 보이고, 한 번에 펼쳐야 할 항이 5,000개를 넘으면 계산을 멈춘다.</p>
+</div>
+<style is:global>
+  #gst-sim .gst-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 0.6rem; }
+  #gst-sim .gst-btns button { font: inherit; padding: 0.3rem 0.65rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; }
+  #gst-sim .gst-wrap { overflow-x: auto; }
+  #gst-sim .gst-tab { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  #gst-sim .gst-tab th, #gst-sim .gst-tab td { border-bottom: 1px solid var(--line); padding: 0.25rem 0.4rem; text-align: left; vertical-align: top; }
+  #gst-sim .gst-tab td { font-family: var(--mono, monospace); word-break: break-all; }
+  #gst-sim .gst-tab td:nth-child(1), #gst-sim .gst-tab td:nth-child(2) { white-space: nowrap; word-break: normal; }
+</style>
+<script>
+  const root = document.getElementById('gst-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    type T = { e: T[]; c: number }[]; // 항: c · b^e (지수 e도 같은 꼴의 나무), 큰 지수부터
+    const LIMIT = 5000;
+    const fromInt = (n: number, b: number): T => {
+      const out: T = []; let p = 0; const digs: number[] = [];
+      while (n > 0) { digs.push(n % b); n = Math.floor(n / b); }
+      for (p = digs.length - 1; p >= 0; p--) if (digs[p]) out.push({ e: fromInt(p, b), c: digs[p] });
+      return out;
+    };
+    const toNum = (t: T, b: number): number => t.reduce((s, x) => s + x.c * Math.pow(b, toNum(x.e, b)), 0);
+    const log10 = (t: T, b: number): number => { if (!t.length) return -Infinity; const top = t[0]; return Math.log10(top.c) + toNum(top.e, b) * Math.log10(b) + (t.length > 1 ? Math.log10(1 + Math.pow(10, log10(t.slice(1), b) - Math.log10(top.c) - toNum(top.e, b) * Math.log10(b))) : 0); };
+    const toBig = (t: T, b: number): bigint => t.reduce((s, x) => s + BigInt(x.c) * BigInt(b) ** BigInt(Math.round(toNum(x.e, b))), 0n);
+    const fmt = (t: T, base: string): string => {
+      if (!t.length) return '0';
+      return t.map(({ e, c }) => {
+        if (!e.length) return String(c);
+        const isOne = e.length === 1 && !e[0].e.length && e[0].c === 1;
+        const es = fmt(e, base); const ex = isOne ? '' : '^' + (/[ ^·+]/.test(es) ? '(' + es + ')' : es);
+        const pw = base + ex;
+        return base === 'ω' ? (c > 1 ? `${pw}·${c}` : pw) : (c > 1 ? `${c}·${pw}` : pw);
+      }).join(' + ');
+    };
+    const clip = (s: string, n = 90) => (s.length > n ? s.slice(0, n) + ' …' : s);
+    let t: T = [], b = 2, step = 0, stopped = '';
+    let hist: { step: number; b: number; val: string; her: string; ord: string }[] = [];
+    const valStr = (t: T, b: number) => { if (!t.length) return '0'; const L = log10(t, b); if (L < 30) return toBig(t, b).toLocaleString('en-US'); return Number.isFinite(L) ? `약 10^${Math.floor(L).toLocaleString('en-US')} (${(Math.floor(L) + 1).toLocaleString('en-US')}자리)` : '너무 큼'; };
+    const snap = () => ({ step, b, val: valStr(t, b), her: clip(fmt(t, String(b))), ord: clip(fmt(t, 'ω')) });
+    function dec(t: T, b: number): boolean {
+      const last = t[t.length - 1];
+      if (!last.e.length) { last.c--; if (!last.c) t.pop(); return true; }
+      const eInt = toNum(last.e, b);
+      if (!Number.isFinite(eInt) || eInt > LIMIT) return false;
+      last.c--; if (!last.c) t.pop();
+      for (let i = eInt - 1; i >= 0; i--) t.push({ e: fromInt(i, b), c: b - 1 });
+      return true;
+    }
+    function stepOnce(): boolean {
+      if (!t.length || stopped) return false;
+      const nt: T = t.map((x) => ({ e: x.e, c: x.c }));
+      if (!dec(nt, b + 1)) { stopped = `다음 단계에서 펼칠 항이 ${LIMIT.toLocaleString('en-US')}개를 넘어 계산을 멈춘다(수열 자체는 계속된다)`; return false; }
+      t = nt; b++; step++; return true;
+    }
+    function reset() { const n = +($('gst-n') as HTMLInputElement).value; t = fromInt(n, 2); b = 2; step = 0; stopped = ''; hist = [snap()]; render(); }
+    function run(k: number) { for (let i = 0; i < k; i++) { if (!stepOnce()) break; if (i >= k - 6 || k === 1) hist.push(snap()); } if (hist[hist.length - 1].step !== step) hist.push(snap()); hist = hist.slice(-8); render(); }
+    function render() {
+      $('gst-n-out').textContent = ($('gst-n') as HTMLInputElement).value;
+      $('gst-body').innerHTML = hist.map((h) => `<tr><td>${h.step.toLocaleString('en-US')}</td><td>${h.b.toLocaleString('en-US')}</td><td>${h.val}</td><td>${h.her}</td><td>${h.ord}</td></tr>`).join('');
+      $('gst-step').textContent = `${step.toLocaleString('en-US')}단계 · 밑 ${b.toLocaleString('en-US')}`;
+      $('gst-val').textContent = valStr(t, b);
+      $('gst-ord').textContent = clip(fmt(t, 'ω'), 60);
+      $('gst-st').textContent = !t.length ? `0에 도달(${step}단계)` : stopped || '진행 중. 순서수는 단계마다 줄어든다';
+    }
+    $('gst-n').addEventListener('input', reset);
+    $('gst-s1').addEventListener('click', () => run(1));
+    $('gst-s100').addEventListener('click', () => run(100));
+    $('gst-s1e4').addEventListener('click', () => run(10000));
+    $('gst-reset').addEventListener('click', reset);
+    reset();
+  }
+</script>

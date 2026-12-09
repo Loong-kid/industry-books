@@ -19,6 +19,7 @@
 | 수학 | [P 대 NP](https://loong-kid.github.io/industry-books/pnp/) | 스도쿠 한 판에서 백만 달러 질문까지 |
 | 수학 | [선형대수학](https://loong-kid.github.io/industry-books/linalg/) | 화살표 하나에서 AI의 행렬 곱까지 |
 | 수학 | [군과 체](https://loong-kid.github.io/industry-books/galois/) | 대칭의 대수에서 5차 방정식의 불가능성까지 |
+| 수학 | [집합론](https://loong-kid.github.io/industry-books/sets/) | 무한을 세는 법에서 증명할 수 없는 질문까지 |
 | 반도체 | [화합물 반도체](https://loong-kid.github.io/industry-books/compound/) | 실리콘이 못 하는 일에서 실리콘 대 화합물 계산서까지 |
 | 광물과 금속 | [광산에서 금속까지](https://loong-kid.github.io/industry-books/mining/) | 돌 1톤에서 금속 1톤까지, 모든 광물 책의 바탕 |
 | 광물과 금속 | [구리](https://loong-kid.github.io/industry-books/copper/) | 전기가 지나가는 금속, 1만 년과 다음 10년 |

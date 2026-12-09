@@ -1,0 +1,82 @@
+---
+title: "칸토어의 낙원에서 형식 증명까지"
+part: p5
+order: 20
+question: "집합론은 어떤 사람들의 손에서 만들어졌고, 컴퓨터가 증명을 검사하는 시대에 집합론의 자리는 어떻게 바뀌고 있나?"
+goals:
+  - "칸토어 · 체르멜로 · 괴델 · 코언으로 이어지는 역사를 안다"
+  - "ZFC 위의 형식 증명(Metamath)과 타입 이론 위의 형식 증명(Lean)의 차이를 안다"
+  - "CH 독립성의 형식 증명(Flypitch)과 직접 해 볼 만한 Lean 연습을 본다"
+status: draft
+updated: 2026-12-09
+asOf: 2026-12-09
+---
+
+## 칸토어
+
+게오르크 칸토어(1845~1918)는 상트페테르부르크에서 태어나 독일 할레 대학에서 평생 가르쳤다. 1870년대 삼각급수의 수렴 문제를 연구하다가 "예외점의 집합"을 다루게 되었고, 그것이 무한 집합 이론으로 이어졌다.[^cantor] <Claim level="official" /> 그의 이론은 당시 큰 반발을 샀다. 베를린의 크로네커는 실재하는 것은 정수뿐이라는 입장에서 칸토어의 무한을 강하게 반대했다. 칸토어는 말년에 여러 차례 우울증으로 입원했고, 1918년 할레의 요양원에서 세상을 떠났다.
+
+반발이 칸토어의 병의 원인이었다는 이야기가 널리 퍼져 있지만, 전기 작가들은 그것을 지나친 단순화로 본다(부록 D).
+
+그러나 그가 남긴 이론은 20세기 수학의 언어가 되었다. 1926년 힐베르트는 이렇게 썼다. "칸토어가 우리를 위해 만든 낙원에서 아무도 우리를 쫓아낼 수 없을 것이다."[^paradise] <Claim level="official" />
+
+## 그 뒤의 사람들
+
+| 사람 | 무엇을 | 장 |
+|---|---|---|
+| 데데킨트(1831~1916) | 절단으로 실수 정의, 무한의 정의 | 4 · 11 |
+| 프레게(1848~1925) | 논리에서 산술 끌어내기, 러셀 역설로 좌초 | 5 |
+| 러셀(1872~1970) | 역설 발견, 유형 이론 | 5 |
+| 체르멜로(1871~1953) | 정렬 정리, 첫 공리 체계 | 10 · 13 |
+| 폰 노이만(1903~1957) | 순서수의 정의, 누적 위계 | 11 · 12 |
+| 괴델(1906~1978) | 불완전성, 구성 가능 우주 L | 15 · 16 |
+| 코언(1934~2007) | 강제법, CH와 선택 공리의 독립 | 17 |
+| 셸라(1945~) | 화이트헤드 문제 등 강제법 응용 | 17 |
+| 우딘(1955~) | 우딘 기수, (*), 궁극 L | 18 |
+
+## 형식 증명: 공리를 컴퓨터가 검사한다
+
+15장의 불완전성은 "공리에서 출발한 증명"이 무엇인지 정확히 정의했기에 가능했다. 그 정의 덕분에 오늘날 컴퓨터가 증명을 한 줄씩 검사한다. 바닥에 무엇을 두느냐에 따라 두 갈래가 있다.
+
+- **ZFC 위:** Metamath의 set.mm 데이터베이스는 1차 논리와 ZFC 공리에서 출발해 실수 · 복소수 · 해석학까지 쌓았다. 2025년 1월 기준 검증된 정리가 약 4만 4천 개였다.[^mm] <Claim level="preprint" /> 공리에서 정리까지 모든 단계를 사람이 따라갈 수 있게 펼쳐 놓은 것이 특징이다.
+- **타입 이론 위:** Lean과 그 수학 라이브러리 Mathlib은 ZFC 대신 의존 타입 이론을 바닥으로 쓴다. 11장의 "3 ∈ 5" 같은 부산물이 문법으로 막히고, 수학자가 실제로 생각하는 방식(이것은 자연수, 저것은 실수)에 더 가깝다. 논리적 강도는 ZFC보다 조금 강한 정도(도달 불가능 기수 몇 개를 더한 ZFC와 비슷)로 분석되었다.[^carneiro] <Claim level="preprint" /> Mathlib 안에서도 ZFC의 집합을 `ZFSet`이라는 타입으로 만들어 다룰 수 있다.
+
+그리고 CH의 독립성 자체가 형식 증명되었다. 2019~2020년 한(Jesse Michael Han)과 판 도른(Floris van Doorn)의 Flypitch 프로젝트는 Lean 3에서 불리언 값 모형으로 강제법을 형식화해, ZFC가 무모순이면 CH도 그 부정도 증명할 수 없다는 것을 컴퓨터로 검증했다.[^flypitch] <Claim level="peer" /> 형식화 분야의 오래된 도전 목록에 있던 과제였다.
+
+<Box kind="note" title="Lean으로 해 볼 만한 것">
+
+Mathlib에 이미 들어 있는 정리들이다(이름은 Mathlib 버전에 따라 바뀔 수 있다). 증명을 열어 보거나, 같은 진술을 직접 증명해 보는 연습으로 좋다.
+
+| 이 책 | Mathlib 이름 | 내용 |
+|---|---|---|
+| 8장 칸토어 정리 | `Function.cantor_surjective` | 집합 α에서 `Set α`로 가는 전사는 없다 |
+| 8장 칸토어 정리(기수) | `Cardinal.cantor` | `a < 2 ^ a` |
+| 8장 칸토어-베른슈타인 | `Function.Embedding.schroeder_bernstein` | 양쪽 단사 → 전단사 |
+| 7 · 9장 실수의 크기 | `Cardinal.not_countable_real`, `Cardinal.mk_real` | 실수는 비가산, #ℝ = 𝔠 |
+| 6장 유리수 | `Countable ℚ` 인스턴스 | 유리수는 가산 |
+| 13장 초른 보조정리 | `zorn_le` | 사슬마다 상계 → 극대 원소 |
+
+`Function.cantor_surjective`의 증명은 8장의 집합 D를 그대로 쓰는 몇 줄짜리다. 형식 증명에 익숙해지는 첫 연습으로 알맞다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 칸토어는 반발 속에서 무한 집합론을 세웠고, 힐베르트는 그것을 '칸토어의 낙원'이라 불렀다.
+2. 데데킨트 · 러셀 · 체르멜로 · 폰 노이만 · 괴델 · 코언 · 셸라 · 우딘이 그 뒤를 이었다.
+3. 형식 증명은 ZFC 위(Metamath set.mm)와 타입 이론 위(Lean · Mathlib)로 갈린다. CH의 독립성은 Lean으로 형식 검증되었다(Flypitch).
+
+</Box>
+
+<Quiz
+  q="Lean · Mathlib이 ZFC 대신 바닥으로 쓰는 것은?"
+  choices={['페아노 산술', '의존 타입 이론', '1차 논리만', '범주론']}
+  answer={1}
+  why="Lean은 의존 타입 이론 위에 서 있다. 러셀의 유형 이론의 먼 후손이고, 논리적 강도는 ZFC보다 조금 강한 정도로 분석된다. ZFC의 집합도 그 안에서 ZFSet 타입으로 만들 수 있다."
+/>
+
+[^cantor]: MacTutor, "Georg Cantor" 전기. https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/
+[^paradise]: 위키백과, "Cantor's paradise"(힐베르트, "Über das Unendliche", 1926). https://en.wikipedia.org/wiki/Cantor%27s_paradise
+[^mm]: arXiv:2505.12305, "Mathematical Knowledge Bases as Grammar-Compressed Proof Terms: Exploring Metamath Proof Structures"(set.mm 정리 43,920개, 2025년 1월). https://arxiv.org/abs/2505.12305
+[^carneiro]: Carneiro, M. (2019), "The Type Theory of Lean"(석사 논문). https://github.com/digama0/lean-type-theory
+[^flypitch]: Han, J. M. & van Doorn, F. (2020), "A Formal Proof of the Independence of the Continuum Hypothesis", CPP 2020; arXiv:2102.02901. https://arxiv.org/abs/2102.02901
