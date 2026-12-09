@@ -1,0 +1,100 @@
+---
+// 드론 책 12장: 드론 배송 한 건의 원가. 기체 감가 · 배터리 · 전기 · 조종 인력 · 정비 · 거점 비용을 더하고,
+// 조종사 1명이 맡는 드론 수(규제)와 하루 비행 횟수(수요)가 원가를 어떻게 바꾸는지 본다.
+---
+<div class="sim" id="dlv-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>드론 배송 한 건의 원가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>드론 한 대 값(달러)<output id="dlv-c-out"></output>
+        <input id="dlv-c" type="range" min="2000" max="60000" step="1000" value="20000" />
+      </label>
+      <label>드론 수명(비행 횟수)<output id="dlv-l-out"></output>
+        <input id="dlv-l" type="range" min="500" max="20000" step="500" value="5000" />
+      </label>
+      <label>조종사 1명이 맡는 드론 수(규제가 정함)<output id="dlv-r-out"></output>
+        <input id="dlv-r" type="range" min="1" max="40" step="1" value="10" />
+      </label>
+      <label>조종 · 운영 인력 시간당 비용(달러)<output id="dlv-w-out"></output>
+        <input id="dlv-w" type="range" min="10" max="80" step="1" value="40" />
+      </label>
+      <label>드론 한 대의 시간당 배송 횟수(수요 · 거리)<output id="dlv-f-out"></output>
+        <input id="dlv-f" type="range" min="0.2" max="4" step="0.1" value="2" />
+      </label>
+      <label>정비 · 보험 · 거점 비용(한 건당)<output id="dlv-o-out"></output>
+        <input id="dlv-o" type="range" min="0.5" max="10" step="0.5" value="3" />
+      </label>
+      <label>비교: 사람 배달 한 건 비용(가정)<output id="dlv-h-out"></output>
+        <input id="dlv-h" type="range" min="2" max="20" step="0.5" value="8" />
+      </label>
+    </div>
+    <svg class="dlv-svg" viewBox="0 0 620 200" role="img" aria-label="배송 한 건 원가의 항목별 막대와 사람 배달 비용 비교선">
+      <g id="dlv-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>배송 한 건 원가</span><strong id="dlv-t"></strong></div>
+      <div><span>그중 사람값</span><strong id="dlv-p"></strong></div>
+      <div><span>사람 배달 대비</span><strong id="dlv-vs"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>조종사 1명이 맡는 드론 수를 1로 내려 보자(가시권 규칙). 사람값이 원가 대부분이 되어 사람 배달보다 비싸진다. 비가시권 규칙(11장)이 왜 결정적인지 보인다.</li>
+      <li>시간당 배송 횟수를 0.5로 내려 보자. 드론이 거점에서 기다리는 시간이 길면 기체값과 사람값을 적은 배송이 나눠 진다. 배송 사업은 수요 밀도 사업이다.</li>
+      <li>드론 값을 1만 달러, 수명을 1만 회로 바꿔 보자. 기체 감가는 1달러 아래로 떨어진다. 큰 몫은 결국 사람 · 거점 · 정비다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 어림. 한 건 원가 = 기체값 ÷ 수명 비행 + 배터리(팩 500달러 ÷ 800회) + 전기(한 비행 300Wh × kWh당 0.15달러) + 인력(시간당 비용 ÷ (조종사 1명이 맡는 드론 수 × 드론 한 대의 시간당 배송)) + 정비 · 보험 · 거점. 사람 배달 비용은 비교를 위한 가정값이다. 실제 사업자의 원가는 공개되지 않았다.</p>
+</div>
+<style is:global>
+  #dlv-sim .dlv-svg { width: 100%; height: auto; }
+  #dlv-sim .dlv-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('dlv-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['c', 'l', 'r', 'w', 'f', 'o', 'h'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $('dlv-' + k) as HTMLInputElement));
+    const d2 = (v: number) => `${v.toFixed(2)}달러`;
+    function upd() {
+      const c = +E.c.value, l = +E.l.value, r = +E.r.value, w = +E.w.value, f = +E.f.value, o = +E.o.value, h = +E.h.value;
+      $('dlv-c-out').textContent = `${c.toLocaleString()}달러`;
+      $('dlv-l-out').textContent = `${l.toLocaleString()}회`;
+      $('dlv-r-out').textContent = `${r}대`;
+      $('dlv-w-out').textContent = `${w}달러`;
+      $('dlv-f-out').textContent = `${f.toFixed(1)}회`;
+      $('dlv-o-out').textContent = `${o.toFixed(1)}달러`;
+      $('dlv-h-out').textContent = `${h.toFixed(1)}달러`;
+      const parts: [string, number][] = [['기체 감가', c / l], ['배터리', 500 / 800], ['전기', 0.3 * 0.15], ['사람', w / (r * f)], ['정비 · 거점', o]];
+      const tot = parts.reduce((s, p) => s + p[1], 0);
+      $('dlv-t').textContent = d2(tot);
+      $('dlv-p').textContent = `${d2(parts[3][1])}(${Math.round((parts[3][1] / tot) * 100)}%)`;
+      $('dlv-vs').textContent = `${Math.round((tot / h) * 100)}%`;
+      ($('dlv-vs') as HTMLElement).style.color = tot > h ? 'var(--qday)' : '';
+      const dr = $('dlv-draw'); dr.innerHTML = '';
+      const X0 = 90, X1 = 600, MX = Math.max(h * 1.3, tot * 1.1, 5);
+      const sx = (v: number) => X0 + (v / MX) * (X1 - X0);
+      let acc = 0;
+      const cols = ['var(--ink-2)', 'var(--line)', 'var(--accent)', 'var(--qday)', 'var(--ink)'];
+      parts.forEach(([n, v], i) => {
+        dr.appendChild(el('rect', { x: sx(acc), y: 40, width: Math.max(0.5, sx(acc + v) - sx(acc)), height: 34, fill: cols[i], opacity: 0.85 }));
+        if (sx(acc + v) - sx(acc) > 46) dr.appendChild(el('text', { x: (sx(acc) + sx(acc + v)) / 2, y: 92 + (i % 2) * 13, 'text-anchor': 'middle' }, `${n} ${v.toFixed(2)}`));
+        acc += v;
+      });
+      dr.appendChild(el('text', { x: X0 - 8, y: 62, 'text-anchor': 'end' }, '드론 한 건'));
+      dr.appendChild(el('rect', { x: X0, y: 128, width: sx(h) - X0, height: 26, fill: 'var(--ink-2)', opacity: 0.35 }));
+      dr.appendChild(el('text', { x: X0 - 8, y: 146, 'text-anchor': 'end' }, '사람 배달'));
+      dr.appendChild(el('text', { x: sx(h) + 6, y: 146, style: 'font-weight:700' }, d2(h)));
+      dr.appendChild(el('text', { x: Math.min(sx(tot) + 6, X1 - 50), y: 34, style: 'font-weight:700' }, d2(tot)));
+      for (let k = 0; k <= 4; k++) { const v = (MX * k) / 4; dr.appendChild(el('text', { x: sx(v), y: 185, 'text-anchor': 'middle' }, `${v.toFixed(0)}`)); }
+      dr.appendChild(el('text', { x: 6, y: 14 }, '배송 한 건 원가(달러)'));
+    }
+    ids.forEach((k) => E[k].addEventListener('input', upd));
+    upd();
+  }
+</script>

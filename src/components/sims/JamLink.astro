@@ -1,0 +1,118 @@
+---
+// 드론 책 6장: 전파 방해(재밍)와 조종 링크. 자유 공간 감쇠(거리 제곱)로 방해 대 신호 비(J/S)를 계산하고,
+// 드론이 표적(방해기)으로 다가갈 때 링크가 어디서 끊기는지 그린다.
+---
+<div class="sim" id="lnk-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>전파 방해 대 조종 신호: 드론은 어디서 끊기나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>조종기 출력(W)<output id="lnk-ps-out"></output>
+        <input id="lnk-ps" type="range" min="0.1" max="5" step="0.1" value="1" />
+      </label>
+      <label>조종 안테나 이득(지향성, dB)<output id="lnk-g-out"></output>
+        <input id="lnk-g" type="range" min="0" max="20" step="1" value="10" />
+      </label>
+      <label>조종사에서 표적까지 거리(km)<output id="lnk-ds-out"></output>
+        <input id="lnk-ds" type="range" min="1" max="20" step="0.5" value="5" />
+      </label>
+      <label>표적 옆 방해기 출력(W)<output id="lnk-pj-out"></output>
+        <input id="lnk-pj" type="range" min="1" max="500" step="1" value="20" />
+      </label>
+      <label>낮게 날 때 조종 신호가 지형에 가려 잃는 몫(dB)<output id="lnk-ob-out"></output>
+        <input id="lnk-ob" type="range" min="0" max="30" step="1" value="10" />
+      </label>
+      <label>링크 종류<output id="lnk-k-out"></output>
+        <select id="lnk-k">
+          <option value="5">아날로그 영상(신호가 방해보다 5dB 세야 보임)</option>
+          <option value="-10" selected>디지털 · 주파수 도약(처리 이득으로 방해가 10dB 세도 버팀)</option>
+          <option value="-25">고급 대역 확산(방해가 25dB 세도 버팀)</option>
+          <option value="fiber">광섬유(전파를 쓰지 않음)</option>
+        </select>
+      </label>
+    </div>
+    <svg class="lnk-svg" viewBox="0 0 620 250" role="img" aria-label="드론이 표적에 다가갈 때 방해 대 신호 비의 변화와 링크가 끊기는 지점">
+      <g id="lnk-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>표적 500m 앞에서 방해 대 신호 비</span><strong id="lnk-js"></strong></div>
+      <div><span>링크가 끊기는 지점(표적까지 남은 거리)</span><strong id="lnk-cut"></strong></div>
+      <div><span>끊긴 뒤 자동 유도로 가야 할 구간</span><strong id="lnk-auto"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>링크를 "아날로그 영상"으로 바꿔 보자. 표적 수 km 앞에서 이미 화면이 사라진다. 2023년 무렵 우크라이나 FPV가 대량으로 떨어진 이유다.</li>
+      <li>"디지털 · 주파수 도약"에서 방해기 출력을 500W로 올려 보자. 끊기는 지점이 표적에서 멀어진다. 방해 출력 열 배는 거리 √10 ≈ 3.2배와 같다.</li>
+      <li>조종사 거리를 20km로 늘려 보자. 멀리서 조종할수록 마지막 구간에서 링크를 잃기 쉽다. 장거리 FPV에 중계 드론과 자동 유도가 붙는 이유다.</li>
+      <li>"광섬유"를 고르자. 방해 대 신호 비가 의미가 없어진다. 대신 무게와 스풀 길이가 한계다(6장 본문).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 어림. 자유 공간 감쇠(거리 제곱)만 넣고, 주파수는 같다고 두었다. 조종기는 지향성 안테나 이득을 더하고 방해기는 무지향(0dB)으로 두었다. 방해기는 표적 바로 옆에 있다고 보고, 드론이 표적에서 x만큼 떨어져 있을 때 방해기까지 거리 = x, 조종사까지 = 조종사-표적 거리 - x. 낮게 날 때 지형에 가려지는 손실은 표적 2km 안쪽에서 선형으로 커진다고 두었다. 링크가 버티는 기준(신호 대 방해 필요 값)은 링크 종류별 어림값으로, 실제 장비 · 변조 방식마다 다르다.</p>
+</div>
+<style is:global>
+  #lnk-sim .lnk-svg { width: 100%; height: auto; }
+  #lnk-sim .lnk-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #lnk-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('lnk-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['ps', 'g', 'ds', 'pj', 'ob'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $('lnk-' + k) as HTMLInputElement));
+    const K = $('lnk-k') as HTMLSelectElement;
+    const fmtD = (m: number) => (m >= 1000 ? `${(m / 1000).toFixed(1)}km` : `${Math.round(m)}m`);
+    function js(x: number, ps: number, D: number, pj: number, ob: number, g: number) {
+      // x: 드론-표적 거리(m), D: 조종사-표적(m)
+      const dj = Math.max(x, 10), ds = Math.max(D - x, 10);
+      const obs = x < 2000 ? ob * (1 - x / 2000) : 0;
+      return 10 * Math.log10(pj / ps) - g + 20 * Math.log10(ds / dj) + obs;
+    }
+    function upd() {
+      const ps = +E.ps.value, g = +E.g.value, D = +E.ds.value * 1000, pj = +E.pj.value, ob = +E.ob.value, k = K.value;
+      $('lnk-g-out').textContent = `${g}dB`;
+      $('lnk-ps-out').textContent = `${ps.toFixed(1)}W`;
+      $('lnk-ds-out').textContent = `${(D / 1000).toFixed(1)}km`;
+      $('lnk-pj-out').textContent = `${pj}W`;
+      $('lnk-ob-out').textContent = `${ob}dB`;
+      $('lnk-k-out').textContent = '';
+      const fiber = k === 'fiber';
+      const need = fiber ? 0 : -(+k); // 버티는 최대 J/S(dB): J/S <= need
+      const v500 = js(500, ps, D, pj, ob, g);
+      $('lnk-js').textContent = fiber ? '의미 없음(광섬유)' : `${v500.toFixed(0)}dB`;
+      let cut = -1;
+      if (!fiber) { for (let x = D - 10; x >= 10; x -= 10) { if (js(x, ps, D, pj, ob, g) > need) { cut = x; break; } } }
+      $('lnk-cut').textContent = fiber ? '끊기지 않음' : cut < 0 ? '표적까지 유지' : fmtD(cut);
+      $('lnk-auto').textContent = fiber || cut < 0 ? '없음' : fmtD(cut);
+      const dr = $('lnk-draw'); dr.innerHTML = '';
+      const X0 = 52, X1 = 600, T0 = 20, B0 = 200, Y1 = 60, Y0 = -40;
+      const sx = (x: number) => X1 - (x / D) * (X1 - X0); // 오른쪽이 표적
+      const sy = (v: number) => B0 - ((Math.max(Y0, Math.min(Y1, v)) - Y0) / (Y1 - Y0)) * (B0 - T0);
+      for (let v = Y0; v <= Y1; v += 20) {
+        dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'var(--line)', 'stroke-dasharray': v ? '2 3' : '' }));
+        dr.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, `${v}`));
+      }
+      if (!fiber) {
+        dr.appendChild(el('rect', { x: X0, y: T0, width: X1 - X0, height: Math.max(0, sy(need) - T0), fill: 'var(--qday)', opacity: 0.08 }));
+        dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(need), y2: sy(need), stroke: 'var(--qday)', 'stroke-dasharray': '6 4' }));
+        dr.appendChild(el('text', { x: X0 + 6, y: sy(need) - 6, style: 'fill:var(--qday)' }, '이 선 위로 올라가면 링크가 끊긴다'));
+        let d = '';
+        for (let i = 0; i <= 200; i++) { const x = D - (D - 10) * (i / 200); d += `${i ? 'L' : 'M'}${sx(x).toFixed(1)},${sy(js(x, ps, D, pj, ob, g)).toFixed(1)}`; }
+        dr.appendChild(el('path', { d, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2 }));
+        if (cut > 0) { dr.appendChild(el('circle', { cx: sx(cut), cy: sy(need), r: 5, fill: 'var(--qday)' })); }
+      } else {
+        dr.appendChild(el('text', { x: (X0 + X1) / 2, y: (T0 + B0) / 2, 'text-anchor': 'middle', style: 'font-weight:700' }, '광섬유: 전파 방해와 무관'));
+      }
+      for (let i = 0; i <= 4; i++) { const x = (D * i) / 4; dr.appendChild(el('text', { x: sx(x), y: B0 + 16, 'text-anchor': 'middle' }, i === 0 ? '표적' : fmtD(x))); }
+      dr.appendChild(el('text', { x: X0, y: B0 + 34 }, '← 조종사 쪽'));
+      dr.appendChild(el('text', { x: X1, y: B0 + 34, 'text-anchor': 'end' }, '표적(방해기) 쪽 →'));
+      dr.appendChild(el('text', { x: 6, y: 12 }, '방해 대 신호 비(dB) — 드론이 오른쪽으로 갈수록 표적에 가까워진다'));
+    }
+    [K, ...ids.map((k) => E[k])].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>

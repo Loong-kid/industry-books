@@ -1,0 +1,102 @@
+---
+title: "지도: 하늘을 나는 스마트폰"
+part: p1
+order: 1
+question: "드론은 무엇이고, 2025~26년 세계는 드론을 얼마나 만들고 어디에 쓰며, 왜 지금 드론이 산업과 전쟁을 동시에 바꾸고 있나?"
+goals:
+  - "드론 · 무인기 · 무인 항공 체계(UAS)의 뜻과 크기별 분류를 안다"
+  - "민간(촬영 · 농업 · 배송)과 군사(우크라이나 · 러시아 · 미국)의 2025~26년 숫자를 한 장에 본다"
+  - "드론이 싸진 이유가 스마트폰 부품이라는 것을 이해한다"
+  - "이 책의 관통 사례 '드론 한 대 계산서'의 빈칸을 본다"
+status: draft
+updated: 2026-12-09
+asOf: 2026-12-09
+---
+
+2025년 우크라이나군은 FPV 드론 300만 대를 받았다.[^ua] 같은 해 중국에서는 농약을 뿌리는 드론 약 30만 대가 연인원 2억 헥타르 넘게 들판을 날았고,[^ag] 미국 텍사스에서는 월마트 물건을 실은 드론이 2026년 11월까지 누적 200만 건을 배달했다.[^wm] <Claim level="press" /> 10년 전에는 취미용 장난감이거나 미군의 수천만 달러짜리 정찰기였던 물건이, 이제는 하루에 수만 대씩 소모되는 공산품이 되었다. 이 책은 그 변화를 따라간다.
+
+## 드론이란
+
+<Term en="Drone" tip="사람이 타지 않고 원격 조종하거나 스스로 나는 항공기. 법률 · 군사 용어로는 무인 항공기(UAV), 지상 장비 · 통신까지 합쳐 무인 항공 체계(UAS)라고 한다">드론</Term>은 사람이 타지 않고 원격으로 조종하거나 스스로 나는 항공기다. 법과 군사 문서는 비행체만을 <Term en="Unmanned Aerial Vehicle (UAV)" tip="사람이 타지 않는 항공기 자체. 무인기">무인 항공기(UAV)</Term>, 조종 장비와 통신 링크까지 합친 전체를 <Term en="Unmanned Aircraft System (UAS)" tip="무인기 + 지상 조종 장비 + 통신 링크 + 운용 인원을 합친 체계">무인 항공 체계(UAS)</Term>라고 부른다. 이 책은 셋을 크게 구분하지 않고 "드론"이라고 쓰되, 체계 전체를 말할 때는 UAS라고 쓴다.
+
+크기와 성능은 손바닥만 한 장난감부터 날개폭 40m의 고고도 정찰기까지 넓다. 미군은 무게 · 고도 · 속도로 다섯 그룹으로 나눈다.
+
+| 그룹 | 최대 이륙 무게 | 대표 |
+|---|---|---|
+| 1 | 약 9kg(20파운드) 이하 | FPV 드론, 소형 정찰 드론, DJI 매빅 |
+| 2 | 약 9~25kg | 소형 고정익 정찰기 |
+| 3 | 약 600kg 이하 | 중형 전술 무인기, 샤헤드급 자폭 드론 |
+| 4 | 600kg 초과, 고도 약 5.5km 아래 | MQ-1C 그레이 이글 |
+| 5 | 600kg 초과, 그보다 높게 | MQ-9 리퍼, RQ-4 글로벌 호크 |
+
+[^groups] <Claim level="official" />
+
+이 책의 주인공은 대부분 그룹 1~3이다. 값이 싸고 많이 만들어지는 쪽에서 지금 변화가 일어나고 있기 때문이다.
+
+## 2025~26년 숫자 지도
+
+| 분야 | 숫자 | 장 |
+|---|---|---|
+| 민간 드론 시장 | DJI가 세계 소비자 드론의 약 70%(추정). 2025년 매출 800억 위안 이상(보도) | 8장 |
+| 농업 방제 | 중국 방제 드론 약 30만 9천 대, 2025년 연 2억 300만 헥타르 작업(추정) | 13장 |
+| 배송 | 월마트 누적 200만 건(2026년 11월), 집라인 회사 전체 누적 200만 건(2026년 1월) | 12장 |
+| 우크라이나 | 2025년 FPV 300만 대 수령, 2026년 700만 대 이상 생산 계획 | 15장 |
+| 러시아 | 샤헤드형(게란) 월 약 5,800대 생산 추정(2026년 8월) | 16장 |
+| 미국 | "드론 지배" 사업 약 11억 달러, 2027년까지 소형 자폭 드론 수십만 대 구매 목표 | 19 · 20장 |
+| 한국 | 2026년 6월 국방드론본부 신설, 교육용 드론 2026년 1만 1천 대 | 21장 |
+
+[^dji][^ag][^wm][^ua][^ru][^us][^kr] <Claim level="press" /> 숫자마다 출처의 성격이 다르다. 전쟁 숫자는 대부분 당사국 정부 발표라 독립 검증이 어렵다. 각 장에서 따로 적는다.
+
+## 왜 지금인가: 스마트폰 부품
+
+2000년대의 군용 무인기는 비싼 항공기였다. 2010년대에 상황이 바뀐 것은 스마트폰 덕분이다. 스마트폰이 수십억 대 팔리면서 리튬 배터리, 손톱만 한 관성 센서(가속도계 · 자이로), GPS 칩, 카메라 모듈, 저전력 프로세서와 무선 칩이 엄청나게 싸졌다. 여기에 전기차 · 가전용 브러시리스 모터와 희토류 자석이 더해지자, 이 부품을 프레임에 붙이고 프로펠러 네 개를 달면 나는 기계가 되었다. 드론은 **하늘을 나는 스마트폰**이다(3 · 5 · 9장).
+
+이 출신이 드론의 세 가지 성질을 정한다.
+
+1. **싸다.** 부품이 대량 생산품이라 5인치 FPV 드론 한 대가 수백 달러다(10장).
+2. **많이 만들 수 있다.** 항공기 공장이 아니라 전자 조립 공장에서 만든다. 우크라이나에는 수백 개의 소규모 드론 회사가 있다(15장).
+3. **잃어도 된다.** 그래서 군은 소형 드론을 탄약처럼 "소모품"으로 다루기 시작했다(19장).
+
+그리고 같은 출신이 약점도 정한다. 부품의 대부분이 중국에서 오고(9장), 무선 링크는 전파 방해에 약하다(6장).
+
+<Box kind="drone" title="드론 한 대 계산서: 빈칸">
+
+이 책은 우크라이나 전선의 **5인치 FPV 공격 드론 한 대**를 기준으로 계산서를 채운다.
+
+| 칸 | 채우는 장 | 값 |
+|---|---|---|
+| 무게와 체공 시간 | 3장 | ? |
+| 배터리 에너지 | 4장 | ? |
+| 두뇌와 통신(전파 방해 · 광섬유) | 5 · 6장 | ? |
+| 부품값과 중국 몫 | 9 · 10장 | ? |
+| 맞바꾸는 표적의 값 | 15장 | ? |
+| 막는 쪽의 비용 | 18장 | ? |
+
+22장에서 FPV · 샤헤드형 장거리 드론 · 요격 드론 · 배송 드론의 계산서를 나란히 놓고 합산한다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 드론은 사람이 타지 않는 항공기다. 비행체는 UAV, 조종 장비와 링크까지 합치면 UAS다. 미군은 무게 · 고도로 그룹 1~5로 나눈다.
+2. 2025~26년: DJI가 소비자 드론의 약 70%, 중국 방제 드론 약 30만 대, 월마트 배송 누적 200만 건, 우크라이나 FPV 300만 대(2025), 러시아 샤헤드형 월 수천 대.
+3. 드론이 싸진 이유는 스마트폰 부품(배터리 · 센서 · 칩 · 카메라)과 전기차 모터다. 그래서 싸고, 많이 만들 수 있고, 잃어도 된다.
+4. 같은 출신이 약점도 만든다. 부품의 중국 의존과 전파 방해다.
+
+</Box>
+
+<Quiz
+  q="2010년대에 소형 드론이 갑자기 싸지고 흔해진 가장 큰 이유는?"
+  choices={['군사 기술이 공개되어서', '스마트폰 대량 생산으로 배터리 · 센서 · GPS · 카메라 · 칩이 싸졌기 때문', '항공 규제가 사라져서', '제트 엔진이 싸져서']}
+  answer={1}
+  why="드론의 핵심 부품은 스마트폰 · 전기차 부품과 같다. 수십억 대 규모의 대량 생산이 값을 끌어내렸다."
+/>
+
+[^groups]: 미국 국방부 무인 항공 체계 그룹 분류(위키백과 "U.S. military UAS groups" 정리). https://en.wikipedia.org/wiki/U.S._military_UAS_groups
+[^dji]: CKGSB Knowledge, "Facing uncertainty: DJI's future amid US regulations": 소비자 드론 시장 70% 이상; 36Kr(2026): 2025년 매출 800억 위안 이상. https://english.ckgsb.edu.cn/knowledge/article/facing-uncertainty-djis-future-amid-us-regulations/ ; https://eu.36kr.com/en/p/3776555707894018
+[^ag]: CleanTechnica, "China agricultural drones 30 times US"(2026-09-20): 2026년 초 방제 드론 약 30만 9천 대, 2025년 약 2억 300만 헥타르 작업(같은 밭 여러 번 = 여러 헥타르). https://cleantechnica.com/2026/09/20/china-agricultural-drones-30-times-us/
+[^wm]: 월마트, "Walmart celebrates 1 million drone deliveries"(2026-05-29); Supermarket News, 월마트 · 집라인 300곳 추가 계약, 누적 200만 건 이상(2026-11). https://corporate.walmart.com/news/2026/05/29/walmart-celebrates-1-million-drone-deliveries-marking-a-major-milestone-in-customer-convenience ; https://www.supermarketnews.com/grocery-technology/walmart-zipline-reach-agreement-to-add-300-drone-delivery-sites
+[^ua]: Euromaidan Press, "Ukraine will build 7 million drones in 2026"(2026-01-26): 국방부 발표 2025년 FPV 300만 대 수령, 2026년 700만 대 이상 계획. https://euromaidanpress.com/2026/01/26/ukraine-aims-to-build-7-million-drones-in-2026/
+[^ru]: 과학국제안보연구소(ISIS), "September 2026 Updated Analysis of Russian Shahed-type UAVs Deployment Against Ukraine": 게란-2/4/5 월 약 5,800대. https://isis-online.org/uploads/isis-reports/documents/September_2026-Updated-Analysis-of-Russian-Shahed-type-UAVs-Deployment-Against-Ukraine.pdf
+[^us]: DefenseScoop, "Hegseth drone dominance program (DDP) gauntlets"(2025-12-02); Military Times(2026-02-03): 약 11억 달러 4단계 사업. https://defensescoop.com/2025/12/02/hegseth-drone-dominance-program-ddp-gauntlets-website-rfi/ ; https://www.militarytimes.com/air/2026/02/03/pentagon-taps-25-firms-for-small-cheap-attack-drone-competition/
+[^kr]: 머니투데이, "드론사, '국방드론본부'로 개편…2030년 자폭드론 'K-LUCAS' 도입"(2026-06-26); 정책브리핑(국방부) 교육용 상용드론 2026년 1만 1천여 대. https://www.mt.co.kr/politics/2026/06/26/2026062612010698506 ; https://www.korea.kr/news/policyNewsView.do?newsId=156768313

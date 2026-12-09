@@ -1,0 +1,87 @@
+---
+// 드론 책 10장: 5인치 FPV 한 대의 부품표. 묶음별 부품값(이 책의 어림)에 탈중국 웃돈과 선택 장비(광섬유 · 자동 유도 · 열상)를 더해
+// 한 대 값과 중국 의존 몫을 계산하고, 미국 '드론 지배' 사업의 단가 목표와 비교한다.
+---
+<div class="sim" id="bom-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>FPV 한 대의 부품표: 중국산으로, 탈중국으로</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>탈중국 비율(중국산 부품을 다른 곳 부품으로 바꾼 몫)<output id="bom-x-out"></output>
+        <input id="bom-x" type="range" min="0" max="100" step="5" value="0" />
+      </label>
+      <label>탈중국 부품의 평균 웃돈<output id="bom-p-out"></output>
+        <input id="bom-p" type="range" min="0" max="200" step="5" value="60" />
+      </label>
+      <label>조립 · 시험 · 이윤(한 대당)<output id="bom-a-out"></output>
+        <input id="bom-a" type="range" min="20" max="400" step="10" value="90" />
+      </label>
+      <label class="bom-chk"><input id="bom-f" type="checkbox" /> 광섬유 스풀(10km급, +약 700달러)</label>
+      <label class="bom-chk"><input id="bom-g" type="checkbox" /> 마지막 구간 자동 유도 모듈(+약 150달러)</label>
+      <label class="bom-chk"><input id="bom-t" type="checkbox" /> 열상 카메라(+약 200달러)</label>
+    </div>
+    <svg class="bom-svg" viewBox="0 0 620 230" role="img" aria-label="FPV 드론 부품 묶음별 값 막대와 비교 기준선">
+      <g id="bom-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>한 대 값(탄두 제외)</span><strong id="bom-tot"></strong></div>
+      <div><span>중국산 부품 몫(부품값 기준)</span><strong id="bom-cn"></strong></div>
+      <div><span>미국 1차 구매 단가(5,000달러) 대비</span><strong id="bom-us"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(중국산 부품, 무선 링크)은 약 370달러다. 우크라이나 국방부 쪽 문서가 말하는 FPV 평균 약 400달러와 비슷하다.</li>
+      <li>"광섬유 스풀"을 켜 보자. 한 대 값이 두 배 넘게 뛴다. 광섬유 FPV가 전파 방해를 이기는 대가다(6장).</li>
+      <li>탈중국 비율을 100%, 웃돈을 60%로 두자. 부품값이 60% 오른다. 여기에 미국의 인건비 · 인증 · 소량 생산을 얹으면 미국 1차 구매 단가 5,000달러에 다가간다.</li>
+      <li>조립 · 이윤을 400달러로 올려 보자. 부품값보다 사람과 공장이 더 비싼 나라에서는 탈중국보다 인건비가 값을 정한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">부품값은 취미용 FPV 부품 소매가 수준에서 이 책이 잡은 어림이다(프레임 25 · 모터 4개 60 · 4-in-1 변속기 40 · 비행 제어기 30 · 조종 수신기 15 · 영상 송신기 25 · 카메라 20 · 안테나 · 배선 15 · 프로펠러 5 · 6셀 배터리 45달러). 탄두는 군이 따로 대는 경우가 많아 뺐다. 광섬유 스풀 값은 보도마다 500~1,200달러로 흩어져 가운데를 잡았다. 미국 비교값은 국방부 '드론 지배' 1단계 예상 단가 5,000달러(장기 목표 2,000달러). 탈중국 웃돈은 사용자가 정하는 가정이다.</p>
+</div>
+<style is:global>
+  #bom-sim .bom-svg { width: 100%; height: auto; }
+  #bom-sim .bom-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #bom-sim .bom-chk { display: flex; gap: 0.4rem; align-items: center; }
+</style>
+<script>
+  const root = document.getElementById('bom-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const X = $('bom-x') as HTMLInputElement, P = $('bom-p') as HTMLInputElement, A = $('bom-a') as HTMLInputElement;
+    const F = $('bom-f') as HTMLInputElement, G = $('bom-g') as HTMLInputElement, T = $('bom-t') as HTMLInputElement;
+    const GROUPS: [string, number][] = [['동력(모터 · 변속기 · 프로펠러)', 105], ['에너지(배터리)', 45], ['두뇌(비행 제어기 · 수신기)', 45], ['눈과 링크(카메라 · 송신기 · 안테나)', 60], ['기체(프레임)', 25]];
+    function upd() {
+      const x = +X.value / 100, p = +P.value / 100, a = +A.value;
+      $('bom-x-out').textContent = `${Math.round(x * 100)}%`;
+      $('bom-p-out').textContent = `+${Math.round(p * 100)}%`;
+      $('bom-a-out').textContent = `${a}달러`;
+      const rows: [string, number][] = GROUPS.map(([n, v]) => [n, v * (1 + x * p)]);
+      if (F.checked) rows.push(['광섬유 스풀', 700]);
+      if (G.checked) rows.push(['자동 유도 모듈', 150]);
+      if (T.checked) rows.push(['열상 카메라', 200]);
+      rows.push(['조립 · 시험 · 이윤', a]);
+      const tot = rows.reduce((s, r) => s + r[1], 0);
+      const partsBase = GROUPS.reduce((s, g) => s + g[1], 0);
+      const cnParts = partsBase * (1 - x) + (F.checked ? 700 : 0) + (G.checked ? 150 * (1 - x) : 0) + (T.checked ? 200 * (1 - x) : 0);
+      const allParts = rows.filter((r) => r[0] !== '조립 · 시험 · 이윤').reduce((s, r) => s + r[1], 0);
+      $('bom-tot').textContent = `${Math.round(tot).toLocaleString()}달러`;
+      $('bom-cn').textContent = `${Math.round((cnParts / allParts) * 100)}%`;
+      $('bom-us').textContent = `${(tot / 5000 * 100).toFixed(0)}%`;
+      const dr = $('bom-draw'); dr.innerHTML = '';
+      const X0 = 200, X1 = 590, MX = Math.max(800, Math.ceil(Math.max(...rows.map((r) => r[1])) / 100) * 100);
+      const h = Math.min(22, 190 / rows.length - 4);
+      rows.forEach(([n, v], i) => {
+        const y = 10 + i * (h + 4);
+        dr.appendChild(el('text', { x: X0 - 8, y: y + h * 0.7, 'text-anchor': 'end' }, n));
+        dr.appendChild(el('rect', { x: X0, y, width: ((X1 - X0) * v) / MX, height: h, fill: n === '광섬유 스풀' ? 'var(--qday)' : 'var(--accent)', opacity: 0.85 }));
+        dr.appendChild(el('text', { x: X0 + ((X1 - X0) * v) / MX + 6, y: y + h * 0.7, style: 'font-weight:700' }, `${Math.round(v)}`));
+      });
+      dr.appendChild(el('text', { x: X0, y: 224 }, `막대 끝 = ${MX.toLocaleString()}달러 · 한 대 합계 ${Math.round(tot).toLocaleString()}달러`));
+    }
+    [X, P, A, F, G, T].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>

@@ -1,0 +1,139 @@
+---
+// 드론 책 3장: 운동량 이론으로 멀티콥터의 제자리 비행 전력과 체공 시간을 계산한다.
+// P_ideal = T^1.5 / sqrt(2 ρ A), 배터리 전력 = P_ideal / (성능 지수 × 구동 효율).
+---
+<div class="sim" id="hvp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>제자리 비행 전력과 체공 시간: 운동량 이론</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>보기 드론(고르면 값이 바뀐다)<output id="hvp-pre-out"></output>
+        <select id="hvp-pre">
+          <option value="fpv" selected>5인치 FPV(폭탄 포함)</option>
+          <option value="cam">촬영 드론(매빅급)</option>
+          <option value="ag">방제 드론(대형, 탱크 가득)</option>
+        </select>
+      </label>
+      <label>이륙 무게(kg)<output id="hvp-m-out"></output>
+        <input id="hvp-m" type="range" min="0.2" max="100" step="0.1" value="1" />
+      </label>
+      <label>로터 수<output id="hvp-n-out"></output>
+        <input id="hvp-n" type="range" min="3" max="8" step="1" value="4" />
+      </label>
+      <label>프로펠러 지름(인치)<output id="hvp-d-out"></output>
+        <input id="hvp-d" type="range" min="2" max="60" step="0.5" value="5" />
+      </label>
+      <label>성능 지수(프로펠러 효율)<output id="hvp-fm-out"></output>
+        <input id="hvp-fm" type="range" min="0.35" max="0.8" step="0.01" value="0.5" />
+      </label>
+      <label>모터 · 변속기 효율<output id="hvp-ef-out"></output>
+        <input id="hvp-ef" type="range" min="0.6" max="0.95" step="0.01" value="0.8" />
+      </label>
+      <label>배터리 에너지(Wh)<output id="hvp-b-out"></output>
+        <input id="hvp-b" type="range" min="5" max="2000" step="1" value="33" />
+      </label>
+      <label>쓸 수 있는 몫(%)<output id="hvp-u-out"></output>
+        <input id="hvp-u" type="range" min="50" max="95" step="1" value="80" />
+      </label>
+      <label>고도(공기 밀도)<output id="hvp-h-out"></output>
+        <select id="hvp-h">
+          <option value="1.225" selected>해수면(1.225kg/m³)</option>
+          <option value="1.058">1,500m(1.058)</option>
+          <option value="0.909">3,000m(0.909)</option>
+          <option value="0.777">4,500m(0.777)</option>
+        </select>
+      </label>
+    </div>
+    <svg class="hvp-svg" viewBox="0 0 620 240" role="img" aria-label="무게에 따른 제자리 비행 시간 곡선과 현재 드론의 위치">
+      <g id="hvp-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>이상 전력</span><strong id="hvp-pi"></strong></div>
+      <div><span>배터리에서 꺼내는 전력</span><strong id="hvp-pe"></strong></div>
+      <div><span>제자리 비행 시간</span><strong id="hvp-t"></strong></div>
+      <div><span>무게 1kg당 전력</span><strong id="hvp-wk"></strong></div>
+      <div><span>원판 하중(N/m²)</span><strong id="hvp-dl"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>FPV를 고른 채 무게를 1.0kg에서 1.5kg으로 올려 보자(폭탄을 더 무겁게). 체공 시간이 약 7분에서 4분 남짓으로 줄어든다. 무게의 1.5제곱이 효과를 낸다.</li>
+      <li>FPV에서 프로펠러만 5인치 → 7인치로 바꿔 보자. 같은 무게를 더 적은 전력으로 띄운다. 장거리 FPV가 7~10인치 프로펠러를 쓰는 이유다.</li>
+      <li>고도를 4,500m로 바꿔 보자. 공기가 묽어 전력이 약 25% 늘어난다. 산악 지역 작전과 고원 배송이 어려운 이유다.</li>
+      <li>방제 드론을 골라 보자. 80kg을 띄우는 데 수 kW가 들어 1.5kWh 넘는 배터리로도 10분 안팎이다. 방제 드론이 배터리를 몇 개씩 돌려 가며 충전하는 이유다(13장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">운동량 이론(작동 원판): 이상 전력 = 추력^1.5 ÷ √(2 × 공기 밀도 × 원판 넓이 합), 추력 = 무게 × 9.81. 배터리 전력 = 이상 전력 ÷ (성능 지수 × 모터 · 변속기 효율). 체공 시간 = 배터리 에너지 × 쓸 수 있는 몫 ÷ 배터리 전력. 동축 · 겹친 로터의 손실, 전자 장비 · 카메라 전력, 바람, 전진 비행의 전이 양력은 뺀 제자리 비행 어림이다. 보기 드론 값은 이 책의 가정(촬영 드론 배터리 77Wh, 방제 드론 8로터 54인치 · 배터리 약 1,566Wh는 대형 방제 드론 공개 사양 수준). 고도별 밀도는 국제 표준 대기.</p>
+</div>
+<style is:global>
+  #hvp-sim .hvp-svg { width: 100%; height: auto; }
+  #hvp-sim .hvp-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #hvp-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('hvp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['m', 'n', 'd', 'fm', 'ef', 'b', 'u'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $('hvp-' + k) as HTMLInputElement));
+    const PRE = $('hvp-pre') as HTMLSelectElement, H = $('hvp-h') as HTMLSelectElement;
+    const PRESETS: Record<string, Record<string, number>> = {
+      fpv: { m: 1, n: 4, d: 5, fm: 0.5, ef: 0.8, b: 33, u: 80 },
+      cam: { m: 0.9, n: 4, d: 9.5, fm: 0.65, ef: 0.85, b: 77, u: 85 },
+      ag: { m: 80, n: 8, d: 54, fm: 0.7, ef: 0.85, b: 1566, u: 80 },
+    };
+    function power(m: number, n: number, dIn: number, rho: number, fm: number, ef: number) {
+      const T = m * 9.81, r = (dIn * 0.0254) / 2, A = n * Math.PI * r * r;
+      const pi = Math.pow(T, 1.5) / Math.sqrt(2 * rho * A);
+      return { pi, pe: pi / (fm * ef), dl: T / A };
+    }
+    function upd(ev?: Event) {
+      if (ev && ev.target === PRE) { const p = PRESETS[PRE.value]; for (const k in p) E[k].value = String(p[k]); }
+      const m = +E.m.value, n = +E.n.value, d = +E.d.value, fm = +E.fm.value, ef = +E.ef.value, b = +E.b.value, u = +E.u.value / 100, rho = +H.value;
+      $('hvp-pre-out').textContent = ''; $('hvp-h-out').textContent = '';
+      $('hvp-m-out').textContent = `${m.toFixed(1)}kg`;
+      $('hvp-n-out').textContent = `${n}개`;
+      $('hvp-d-out').textContent = `${d}인치(${(d * 2.54).toFixed(0)}cm)`;
+      $('hvp-fm-out').textContent = fm.toFixed(2);
+      $('hvp-ef-out').textContent = ef.toFixed(2);
+      $('hvp-b-out').textContent = `${b}Wh`;
+      $('hvp-u-out').textContent = `${Math.round(u * 100)}%`;
+      const P = power(m, n, d, rho, fm, ef);
+      const tmin = ((b * u) / P.pe) * 60;
+      const fw = (v: number) => (v >= 1000 ? `${(v / 1000).toFixed(2)}kW` : `${Math.round(v)}W`);
+      $('hvp-pi').textContent = fw(P.pi);
+      $('hvp-pe').textContent = fw(P.pe);
+      $('hvp-t').textContent = `${tmin.toFixed(1)}분`;
+      $('hvp-wk').textContent = `${Math.round(P.pe / m)}W/kg`;
+      $('hvp-dl').textContent = `${Math.round(P.dl)}`;
+      const dr = $('hvp-draw'); dr.innerHTML = '';
+      const X0 = 50, X1 = 600, T0 = 18, B0 = 200;
+      const mmax = m * 2.5, mmin = m * 0.3;
+      const pts: [number, number][] = [];
+      for (let i = 0; i <= 60; i++) { const mm = mmin + ((mmax - mmin) * i) / 60; const pp = power(mm, n, d, rho, fm, ef); pts.push([mm, ((b * u) / pp.pe) * 60]); }
+      const tmax = Math.max(...pts.map((p) => p[1]));
+      const ytop = Math.max(5, Math.ceil(tmax / 5) * 5);
+      const sx = (v: number) => X0 + ((v - mmin) / (mmax - mmin)) * (X1 - X0);
+      const sy = (v: number) => B0 - (Math.min(v, ytop) / ytop) * (B0 - T0);
+      for (let k = 0; k <= 4; k++) {
+        const v = (ytop * k) / 4;
+        dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'var(--line)', 'stroke-dasharray': k ? '2 3' : '' }));
+        dr.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, `${Math.round(v)}`));
+      }
+      for (let k = 0; k <= 5; k++) { const v = mmin + ((mmax - mmin) * k) / 5; dr.appendChild(el('text', { x: sx(v), y: B0 + 16, 'text-anchor': 'middle' }, `${v < 10 ? v.toFixed(1) : Math.round(v)}kg`)); }
+      let dd = '';
+      pts.forEach(([a, c], i) => { dd += `${i ? 'L' : 'M'}${sx(a).toFixed(1)},${sy(c).toFixed(1)}`; });
+      dr.appendChild(el('path', { d: dd, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2 }));
+      dr.appendChild(el('circle', { cx: sx(m), cy: sy(tmin), r: 5, fill: 'var(--qday)' }));
+      dr.appendChild(el('text', { x: sx(m) + 8, y: sy(tmin) - 8, style: 'font-weight:700' }, `${tmin.toFixed(1)}분`));
+      dr.appendChild(el('text', { x: 8, y: 12 }, '제자리 비행 시간(분) — 같은 프로펠러 · 배터리로 무게만 바꿀 때'));
+    }
+    PRE.addEventListener('input', upd);
+    H.addEventListener('input', () => upd());
+    ids.forEach((k) => E[k].addEventListener('input', () => upd()));
+    upd();
+  }
+</script>

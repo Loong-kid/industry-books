@@ -1,0 +1,117 @@
+---
+// 드론 책 18장: 샤헤드형 드론 떼를 3겹 방어(레이저 · 기관포 → 요격 드론 → 요격 미사일)로 막을 때
+// 방어 비용 · 뚫리는 드론 · 공격 대 방어 비용비를 계산한다.
+---
+<div class="sim" id="cxr-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>하룻밤의 비용 교환: 드론 떼 대 3겹 방어</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>날아오는 드론 수<output id="cxr-n-out"></output>
+        <input id="cxr-n" type="range" min="50" max="1000" step="10" value="500" />
+      </label>
+      <label>공격 드론 한 대 값(달러)<output id="cxr-a-out"></output>
+        <input id="cxr-a" type="range" min="5000" max="60000" step="1000" value="35000" />
+      </label>
+      <label>1겹: 레이저 · 기관포 교전 가능 횟수(하룻밤)<output id="cxr-c1-out"></output>
+        <input id="cxr-c1" type="range" min="0" max="400" step="10" value="50" />
+      </label>
+      <label>1겹 격추 확률<output id="cxr-p1-out"></output>
+        <input id="cxr-p1" type="range" min="0.1" max="0.95" step="0.05" value="0.5" />
+      </label>
+      <label>2겹: 요격 드론 보유(하룻밤 쓸 수 있는 수)<output id="cxr-c2-out"></output>
+        <input id="cxr-c2" type="range" min="0" max="1000" step="10" value="300" />
+      </label>
+      <label>요격 드론 한 대 값(달러)<output id="cxr-u-out"></output>
+        <input id="cxr-u" type="range" min="1000" max="10000" step="500" value="3000" />
+      </label>
+      <label>요격 드론 격추 확률<output id="cxr-p2-out"></output>
+        <input id="cxr-p2" type="range" min="0.1" max="0.95" step="0.05" value="0.6" />
+      </label>
+      <label>3겹: 요격 미사일 한 발 값(달러)<output id="cxr-m-out"></output>
+        <input id="cxr-m" type="range" min="20000" max="1000000" step="5000" value="25000" />
+      </label>
+      <label>요격 미사일 격추 확률<output id="cxr-p3-out"></output>
+        <input id="cxr-p3" type="range" min="0.5" max="0.99" step="0.01" value="0.85" />
+      </label>
+    </div>
+    <svg class="cxr-svg" viewBox="0 0 620 236" role="img" aria-label="드론 떼가 3겹 방어를 지나며 줄어드는 흐름과 방어 비용 막대">
+      <g id="cxr-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>공격 쪽이 쓴 돈</span><strong id="cxr-at"></strong></div>
+      <div><span>방어 쪽이 쓴 돈(소모품)</span><strong id="cxr-df"></strong></div>
+      <div><span>방어 ÷ 공격</span><strong id="cxr-r"></strong></div>
+      <div><span>뚫린 드론</span><strong id="cxr-lk"></strong></div>
+      <div><span>미사일만으로 막았다면 방어 비용</span><strong id="cxr-mo"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>요격 드론을 0으로, 레이저 · 기관포를 0으로 두자. 미사일만으로 500대를 막으면 방어 비용이 공격 비용에 가깝거나 넘는다. 미사일 값을 50만 달러로 올리면 방어 쪽이 파산한다.</li>
+      <li>요격 드론을 1,000대로 늘려 보자. 방어 비용이 공격 비용의 몇 분의 1로 떨어진다. 2026년 우크라이나가 요격 드론을 월 수만 대 단위로 늘린 이유다.</li>
+      <li>레이저 교전 횟수를 400으로 올려 보자. 한 발 몇 달러라 소모품 비용은 거의 늘지 않는다. 다만 레이저 포대 자체의 값(설치비)은 이 계산에 없다.</li>
+      <li>공격 드론 값을 5,000달러로 내려 보자(값싼 미끼). 같은 방어라도 비용비가 방어 쪽에 불리해진다. 미끼가 섞이는 이유다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 어림. 드론 하나는 1겹 → 2겹 → 3겹 순서로 만나며, 각 겹에서 한 번씩 교전한다(1 · 2겹은 교전 가능 횟수까지만). 1겹 소모품 비용은 교전 한 번에 5달러(레이저 전기 · 냉각, 이스라엘 아이언 빔 공개 추정 수준)로 두었고, 레이저 · 기관포 · 레이더 등 장비 설치비와 인건비는 넣지 않았다. 기본값: 공격 드론 3만 5천 달러(LUCAS 수준), 요격 드론 3,000달러 · 요격 미사일 2만 5천 달러(우크라이나 국방부 자문관 발언 범위). 격추 확률은 사용자가 정하는 가정이다.</p>
+</div>
+<style is:global>
+  #cxr-sim .cxr-svg { width: 100%; height: auto; }
+  #cxr-sim .cxr-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('cxr-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['n', 'a', 'c1', 'p1', 'c2', 'u', 'p2', 'm', 'p3'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $('cxr-' + k) as HTMLInputElement));
+    const money = (v: number) => (v >= 1e4 ? `${Math.round(v / 1e4).toLocaleString()}만 달러` : `${Math.round(v).toLocaleString()}달러`);
+    function upd() {
+      const n = +E.n.value, a = +E.a.value, c1 = +E.c1.value, p1 = +E.p1.value, c2 = +E.c2.value, u = +E.u.value, p2 = +E.p2.value, m = +E.m.value, p3 = +E.p3.value;
+      $('cxr-n-out').textContent = `${n}대`;
+      $('cxr-a-out').textContent = `${a.toLocaleString()}달러`;
+      $('cxr-c1-out').textContent = `${c1}회`;
+      $('cxr-p1-out').textContent = p1.toFixed(2);
+      $('cxr-c2-out').textContent = `${c2}대`;
+      $('cxr-u-out').textContent = `${u.toLocaleString()}달러`;
+      $('cxr-p2-out').textContent = p2.toFixed(2);
+      $('cxr-m-out').textContent = `${m.toLocaleString()}달러`;
+      $('cxr-p3-out').textContent = p3.toFixed(2);
+      const e1 = Math.min(n, c1), k1 = e1 * p1, r1 = n - k1;
+      const e2 = Math.min(r1, c2), k2 = e2 * p2, r2 = r1 - k2;
+      const e3 = r2, k3 = e3 * p3, leak = r2 - k3;
+      const cost1 = e1 * 5, cost2 = e2 * u, cost3 = e3 * m;
+      const def = cost1 + cost2 + cost3, att = n * a;
+      $('cxr-at').textContent = money(att);
+      $('cxr-df').textContent = money(def);
+      $('cxr-r').textContent = `${(def / att).toFixed(2)}배`;
+      ($('cxr-r') as HTMLElement).style.color = def > att ? 'var(--qday)' : '';
+      $('cxr-lk').textContent = `${leak.toFixed(0)}대(${((leak / n) * 100).toFixed(0)}%)`;
+      $('cxr-mo').textContent = money(n * m);
+      const dr = $('cxr-draw'); dr.innerHTML = '';
+      const stages: [string, number][] = [['날아옴', n], ['1겹 뒤', r1], ['2겹 뒤', r2], ['뚫림', leak]];
+      const X0 = 30, W = 130, H = 105, B = 142;
+      stages.forEach(([s, v], i) => {
+        const h = (v / n) * H, x = X0 + i * 145;
+        dr.appendChild(el('rect', { x, y: B - h, width: W - 30, height: Math.max(1, h), fill: i === 3 ? 'var(--qday)' : 'var(--accent)', opacity: 0.85 }));
+        dr.appendChild(el('text', { x: x + (W - 30) / 2, y: B - h - 5, 'text-anchor': 'middle', style: 'font-weight:700' }, `${Math.round(v)}`));
+        dr.appendChild(el('text', { x: x + (W - 30) / 2, y: B + 14, 'text-anchor': 'middle' }, s));
+      });
+      const costs: [string, number][] = [['1겹 소모품', cost1], ['요격 드론', cost2], ['요격 미사일', cost3], ['공격 쪽', att]];
+      const MX = Math.max(att, def, 1);
+      costs.forEach(([s, v], i) => {
+        const y = 168 + i * 16, w = (v / MX) * 360;
+        dr.appendChild(el('text', { x: 120, y: y + 9, 'text-anchor': 'end' }, s));
+        dr.appendChild(el('rect', { x: 126, y, width: Math.max(1, w), height: 11, fill: i === 3 ? 'var(--ink-2)' : 'var(--qday)', opacity: 0.7 }));
+        dr.appendChild(el('text', { x: 132 + w, y: y + 9 }, money(v)));
+      });
+      dr.appendChild(el('text', { x: 6, y: 12 }, '드론 수의 흐름(위)과 하룻밤 비용(아래)'));
+    }
+    ids.forEach((k) => E[k].addEventListener('input', upd));
+    upd();
+  }
+</script>
