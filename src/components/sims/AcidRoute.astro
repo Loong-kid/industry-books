@@ -1,0 +1,125 @@
+---
+// 인 책 8장: 광석 품위 · 황산 원단위 · 원료 값을 바꿔 오산화인 1톤의 물질 흐름과 DAP 1톤의 원료비를 계산한다.
+---
+<div class="sim" id="pac-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>인산 비료 한 톤의 원료 계산서</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>프리셋(황 · 암모니아 값은 가정)<output id="pac-pre-out"></output>
+        <span class="pac-btns" id="pac-pre">
+          <button type="button" data-p="calm" class="on">평시</button>
+          <button type="button" data-p="hormuz">호르무즈 충격</button>
+        </span>
+      </label>
+      <label>광석 품위(오산화인)<output id="pac-g-out"></output>
+        <input id="pac-g" type="range" min="18" max="36" step="1" value="30" />
+      </label>
+      <label>광석에서 인산까지 회수율(가정)<output id="pac-r-out"></output>
+        <input id="pac-r" type="range" min="80" max="98" step="1" value="92" />
+      </label>
+      <label>오산화인 1톤당 황산(가정, 이론 2.3톤)<output id="pac-a-out"></output>
+        <input id="pac-a" type="range" min="2.3" max="3.2" step="0.1" value="2.6" />
+      </label>
+      <label>오산화인 1톤당 인산석고<output id="pac-y-out"></output>
+        <input id="pac-y" type="range" min="4" max="6.5" step="0.1" value="5" />
+      </label>
+      <label>인광석 값<output id="pac-pr-out"></output>
+        <input id="pac-pr" type="range" min="80" max="350" step="5" value="170" />
+      </label>
+      <label>황 값<output id="pac-ps-out"></output>
+        <input id="pac-ps" type="range" min="50" max="1000" step="10" value="150" />
+      </label>
+      <label>암모니아 값<output id="pac-pn-out"></output>
+        <input id="pac-pn" type="range" min="200" max="1200" step="10" value="400" />
+      </label>
+    </div>
+    <svg class="pac-svg" viewBox="0 0 620 170" role="img" aria-label="오산화인 1톤에 드는 인광석 · 황과 생기는 인산석고의 무게 막대, DAP 1톤 원료비를 인광석 · 황 · 암모니아로 나눈 막대와 DAP 시세선">
+      <g id="pac-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>오산화인 1톤의 인광석</span><strong id="pac-rock"></strong></div>
+      <div><span>오산화인 1톤의 인산석고</span><strong id="pac-gyp"></strong></div>
+      <div><span>DAP 1톤 원료비</span><strong id="pac-dap"></strong></div>
+      <div><span>원료비 속 황 · 암모니아 몫</span><strong id="pac-sh"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(평시)에서 오산화인 1톤에 인광석 약 3.6톤, 황 약 0.85톤이 들고 인산석고 5톤이 생긴다. DAP 1톤의 원료비는 약 430달러로, 2026년 10월 DAP 값 803달러의 절반쯤이다.</li>
+      <li>"호르무즈 충격"을 누르면 황이 150달러에서 450달러, 암모니아가 400달러에서 650달러로 오르고 원료비가 약 600달러로 뛴다. 인광석 값은 그대로인데 약 170달러가 오른다.</li>
+      <li>광석 품위를 30%에서 20%로 내리면 인광석이 약 5.4톤으로 는다. 중국 저품위 광석의 부담이다(7장).</li>
+      <li>인광석 값을 2023년 수준(320달러)으로 올려 보면, 이번에는 광석이 원료비를 끌어올린다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 인광석(톤) = 1 ÷ (품위 × 회수율). 황 = 황산 × 0.327(황을 태워 황산을 만든다고 가정). DAP 1톤에는 오산화인 0.46톤과 암모니아 0.219톤(질소 18%)이 든다고 보고, 원료비 = 0.46 × (인광석 + 황 비용) + 0.219 × 암모니아 값으로 계산했다. 가공비 · 에너지 · 운송 · 이윤은 넣지 않았다. 황 · 암모니아 값(평시 150 · 400달러, 충격 450 · 650달러)과 회수율 · 황산 원단위는 이 책의 가정이다. 인광석 기본값 170달러와 DAP 803달러는 세계은행 2026년 10월 값이다.</p>
+</div>
+<style is:global>
+  #pac-sim .pac-svg { width: 100%; height: auto; }
+  #pac-sim .pac-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #pac-sim .pac-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #pac-sim .pac-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #pac-sim .pac-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('pac-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const inp = (id: string) => $(id) as HTMLInputElement;
+    const G = inp('pac-g'), R = inp('pac-r'), A = inp('pac-a'), Y = inp('pac-y'), PR = inp('pac-pr'), PS = inp('pac-ps'), PN = inp('pac-pn');
+    const PRE: Record<string, [string, number, number]> = { calm: ['평시', 150, 400], hormuz: ['호르무즈 충격', 450, 650] };
+    const DAP = 803;
+    let pre = 'calm';
+    function upd() {
+      const g = +G.value / 100, r = +R.value / 100, a = +A.value, y = +Y.value, pr = +PR.value, ps = +PS.value, pn = +PN.value;
+      const rock = 1 / (g * r), s = a * 0.327;
+      const cRock = 0.46 * rock * pr, cS = 0.46 * s * ps, cN = 0.219 * pn, tot = cRock + cS + cN;
+      $('pac-pre-out').textContent = PRE[pre][0];
+      $('pac-g-out').textContent = `${G.value}%`;
+      $('pac-r-out').textContent = `${R.value}%`;
+      $('pac-a-out').textContent = `${a.toFixed(1)}톤`;
+      $('pac-y-out').textContent = `${y.toFixed(1)}톤`;
+      $('pac-pr-out').textContent = `${pr}달러/톤`;
+      $('pac-ps-out').textContent = `${ps}달러/톤`;
+      $('pac-pn-out').textContent = `${pn}달러/톤`;
+      $('pac-rock').textContent = `${rock.toFixed(2)}톤`;
+      $('pac-gyp').textContent = `${y.toFixed(1)}톤`;
+      $('pac-dap').textContent = `약 ${Math.round(tot).toLocaleString('ko-KR')}달러`;
+      $('pac-sh').textContent = `${Math.round(((cS + cN) / tot) * 100)}%`;
+      const dr = $('pac-draw'); dr.innerHTML = '';
+      // 1) 물질 흐름(톤)
+      const X0 = 130, X1 = 520;
+      const sx = (v: number) => (v / 7) * (X1 - X0);
+      dr.appendChild(el('text', { x: 4, y: 14 }, '오산화인 1톤에'));
+      ([['인광석', rock, 'var(--ink)'], ['황', s, 'var(--qday)'], ['인산석고(생김)', y, 'var(--ink-2)']] as [string, number, string][]).forEach(([n, v, col], i) => {
+        const yy = 20 + i * 22;
+        dr.appendChild(el('text', { x: X0 - 8, y: yy + 13, 'text-anchor': 'end' }, n));
+        dr.appendChild(el('rect', { x: X0, y: yy, width: Math.max(2, Math.min(sx(v), X1 - X0 + 60)), height: 16, fill: col, opacity: 0.8 }));
+        dr.appendChild(el('text', { x: X0 + Math.min(sx(v), X1 - X0 + 60) + 5, y: yy + 13 }, `${v.toFixed(2)}톤`));
+      });
+      // 2) DAP 원료비(달러)
+      const Y2 = 112, MAXD = 1000;
+      const dx = (v: number) => (v / MAXD) * (X1 - X0);
+      dr.appendChild(el('text', { x: X0 - 8, y: Y2 + 15, 'text-anchor': 'end' }, 'DAP 1톤 원료비'));
+      let cx = X0;
+      ([['인광석', cRock, 'var(--ink)'], ['황', cS, 'var(--qday)'], ['암모니아', cN, 'var(--accent)']] as [string, number, string][]).forEach(([n, v, col]) => {
+        const w = Math.max(1, dx(v));
+        dr.appendChild(el('rect', { x: cx, y: Y2, width: w, height: 22, fill: col, opacity: 0.85 }));
+        if (w > 50) dr.appendChild(el('text', { x: cx + 4, y: Y2 + 36 }, `${n} ${Math.round(v)}`));
+        cx += w;
+      });
+      const lx = X0 + dx(DAP);
+      dr.appendChild(el('line', { x1: lx, y1: Y2 - 8, x2: lx, y2: Y2 + 30, stroke: 'var(--ink)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }));
+      dr.appendChild(el('text', { x: lx + 4, y: Y2 - 1 }, `DAP 값 ${DAP}`));
+    }
+    document.querySelectorAll<HTMLButtonElement>('#pac-pre button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#pac-pre button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); pre = b.dataset.p!;
+      PS.value = String(PRE[pre][1]); PN.value = String(PRE[pre][2]); upd();
+    }));
+    [G, R, A, Y, PR, PS, PN].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

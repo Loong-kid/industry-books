@@ -1,0 +1,65 @@
+---
+title: "LFP 배터리: 비료와 같은 인을 찾는 새 손님"
+part: p3
+order: 11
+question: "LFP 배터리는 인을 얼마나 쓰고, 그것이 비료와 다툴 만큼 큰가?"
+goals:
+  - "LFP의 배터리 시장 비중을 안다"
+  - "1GWh와 한 팩에 드는 인 · 인광석을 계산한다"
+  - "배터리용 인이 '양'보다 '순도'의 문제인 까닭을 안다"
+status: draft
+updated: 2026-12-10
+asOf: 2026-12-10
+---
+
+## LFP가 다수가 되었다
+
+국제에너지기구(IEA)에 따르면 2025년 세계 전기차 배터리의 55% 넘게가 LFP였고(2024년 약 50%), 에너지 저장 장치(ESS)에서는 90%를 넘는다.[^iea][^iea2] <Claim level="official" /> 코발트 책 12장이 다룬 바로 그 흐름이다. 코발트 · 니켈을 쓰지 않는 대신, 철과 인을 쓴다. <Term en="Lithium iron phosphate, LFP" tip="리튬인산철. LiFePO4. 값싸고 안전하며 수명이 긴 배터리 양극재. 에너지 밀도는 니켈계보다 낮다">LFP</Term> 양극재의 인은 배터리급 순도의 인산 · 인산철에서 온다.
+
+## 1GWh에 드는 인
+
+| 단계 | 이 책의 계산 | 노트의 값 |
+|---|---|---|
+| kWh당 LFP 양극재 | 1.95kg(160mAh/g × 3.2V 가정) | 2.5kg(1GWh에 2,500톤) |
+| 1GWh의 LFP | 약 1,950톤 | 2,500톤 |
+| 그 속 인(19.6%) | 약 383톤 | 약 490톤 |
+| 오산화인 | 약 878톤 | 약 1,120톤 |
+| 인광석(LFP 1톤에 4.3톤) | 약 8,400톤 | 약 1만 750톤 |
+
+노트의 kWh당 2.5kg은 이론 용량보다 실제 셀의 여유분을 크게 잡은 값으로 보인다. 이 책은 코발트 책과 같은 가정(1.95kg)을 쓴다.
+
+**4.3톤의 수수께끼.** 노트는 LFP 1톤에 인광석 4.3톤이 든다고 했다. 다른 증권사 보고서는 3.5톤으로 잡는다.[^orient] <Claim level="press" /> 그런데 LFP 1톤 속 오산화인은 약 450kg이고, 오산화인 30% 광석으로는 이론상 1.5톤이면 된다. 4.3톤이면 광석 속 인의 약 35%만 배터리에 닿는다는 뜻이다. 중국 광석의 낮은 품위, 선광 손실, 그리고 무엇보다 **배터리급 순도로 정제하는 과정에서 버려지는 인**이 그 차이를 만든다. 정제 찌꺼기 쪽 인은 보통 비료로 간다. 정확한 손실 구조는 부록 D에 남긴다.
+
+## 비료와 다툴 만큼 큰가
+
+- 영국 왕립화학회 학술지에 실린 분석은 2045년 LFP용 인산 수요가 현재 세계 인광석 생산의 4~22%에 해당한다고 본다. 고품위 광석만 쓴다고 하면 15~77%로 커진다.[^rsc] <Claim level="peer" />
+- 노트는 지금 LFP에 쓰이는 인광석을 "2,000만 톤 내외"라고 적었다. 세계 생산 2억 5,000만 톤의 8% 안팎이다. 업계 추정은 1,000만 톤대 중반에서 그 이상까지 갈리고, 원자료를 확인하지 못했다(부록 D). <Claim level="disputed" />
+- 노트의 "2028년 LFP에 인광석 1억 톤" 전망은 LFP 2,300만 톤 이상을 뜻해 출처 확인이 필요하다(부록 D).
+
+같은 왕립화학회 분석의 결론은 이렇다. LFP만으로 지질학적 인 부족이 오지는 않는다. 그러나 **값싸게 만들고 고객 인증을 받은 배터리급 인 화합물**은, 특히 중국 밖에서 모자랄 수 있다.[^rsc] <Claim level="peer" /> 인의 문제는 양보다 순도와 공장의 위치다.
+
+<Box kind="phosphorus">
+
+60kWh 팩: LFP 117kg → 인 23kg → 오산화인 52.7kg → 인광석 약 500kg(LFP 1톤에 4.3톤, 노트 기준) 또는 이론 최소 176kg(5장). 약 500kg은 한 사람 몫 인광석(1년 30kg)의 약 16년 치다.
+
+</Box>
+
+<Box kind="summary">
+
+- 2025년 전기차 배터리의 55% 넘게, ESS의 90% 넘게가 LFP다.
+- 1GWh에 인 약 380~490톤, 인광석 약 8,400~1만 750톤이 든다.
+- 배터리용 인의 병목은 양이 아니라 배터리급 순도와 정제 공장의 위치다.
+
+</Box>
+
+<Quiz
+  q="노트의 'LFP 1톤에 인광석 4.3톤'이 이론값(약 1.5톤)보다 큰 주된 까닭은?"
+  choices={['LFP에 인이 70% 들어서', '정제 · 선광 과정에서 많은 인이 배터리로 가지 못하고 다른 쪽으로 빠져서', '인광석이 물에 녹아서', '철이 인을 대신해서']}
+  answer={1}
+  why="낮은 품위와 선광 손실, 배터리급 정제에서 버려지는 인 때문에 광석 속 인의 일부만 배터리에 닿는다."
+/>
+
+[^iea]: IEA, Global EV Outlook 2026, "Electric vehicle batteries". https://www.iea.org/reports/global-ev-outlook-2026/electric-vehicle-batteries
+[^iea2]: IEA 논평, "Global battery markets are growing strongly, and so are the supply risks". https://iea.org/commentaries/global-battery-markets-are-growing-strongly-and-so-are-the-supply-risks
+[^orient]: 동방증권(Orient Securities) 보고서 요약(Futu 뉴스). https://news.futunn.com/en/post/64837575/orient-securities-positive-outlook-on-the-upward-potential-of-phosphate
+[^rsc]: "Opportunities and challenges for the expansion of LFP battery supply chains", RSC 학술지. https://pubs.rsc.org/eb/article/2/4/1135/1266098/Opportunities-and-challenges-for-the-expansion-of

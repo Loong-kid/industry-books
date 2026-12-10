@@ -1,0 +1,75 @@
+---
+title: "피크 인: 바닥나는가, 모이는가"
+part: p4
+order: 16
+question: "인은 정말 고갈되는가? 숫자는 무엇을 말하고 무엇을 말하지 않나?"
+goals:
+  - "피크 인 논쟁의 흐름을 안다"
+  - "매장량 ÷ 생산량의 단순 계산과 그 한계를 안다"
+  - "진짜 위험이 '고갈'보다 '집중'인 까닭을 안다"
+status: draft
+updated: 2026-12-10
+asOf: 2026-12-10
+---
+
+## 노트의 걱정
+
+노트는 "2040년을 기점으로 인의 고갈이 시작"한다는 그래프를 보고 "아무튼 인광석 가격 오르겠는데??"라고 적었다. 이 걱정에는 역사가 있다.
+
+## 논쟁의 흐름
+
+| 때 | 주장 |
+|---|---|
+| 2000년대 후반 | 원유의 '피크 오일'처럼 인 생산이 2030년대 중반에 정점을 찍고 줄 것이라는 '피크 인' 주장(코델 등). 당시 USGS 매장량 약 160억 톤을 바탕으로 함 |
+| 2010년 | IFDC가 세계 매장량을 약 600억 톤으로 재평가(대부분 모로코). "인산 생산에 알맞은 인광석은 먼 미래까지 쓸 수 있다" |
+| 2010년 | 세계 인 연구 이니셔티브(GPRI): 매장량이 늘어도 정점을 몇십 년 미룰 뿐이고, 집중 문제는 더 심해졌다 |
+| 2014년 | 에딕스호번 등: IFDC 재평가가 가상 자원을 매장량으로 옮겨 부풀렸을 가능성 |
+| 2026년 | USGS: 매장량 730억 톤, 자원 3,000억 톤 이상, "임박한 부족은 없다" |
+
+출처: IFDC · Resilience(GPRI) · Edixhoven et al. · USGS.[^ifdc][^res][^edix][^usgs] <Claim level="press" /> 코델 등의 정점 연도(2033~2034년)는 원 논문을 확인하지 못했다(부록 D).
+
+## 단순 계산과 그 한계
+
+<Term en="Reserves-to-production ratio" tip="가채 연수(R/P 비율). 매장량을 한 해 생산량으로 나눈 값. 생산 증가와 매장량 재평가를 무시한 정적 지표">매장량을 올해 생산량으로 나누면</Term> '몇 년 치'가 나온다(이 책의 계산).
+
+| 범위 | 매장량 | 2025년 생산 | 몇 년 치 |
+|---|---|---|---|
+| 세계 | 730억 톤 | 2억 5,000만 톤 | 약 290년 |
+| 모로코 | 500억 톤 | 3,600만 톤 | 약 1,390년 |
+| 중국 | 34억 톤 | 1억 1,000만 톤 | 약 31년 |
+| 미국 | 10억 톤 | 2,000만 톤 | 50년 |
+
+이 숫자는 두 방향으로 틀린다. 생산이 늘면 더 빨리 줄고(아래 계산기의 성장률), 값이 오르고 기술이 나아지면 지금은 매장량이 아닌 자원이 매장량으로 넘어온다. 매장량은 지질의 숫자가 아니라 경제의 숫자다. 「광산에서 금속까지」의 매장량 · 자원 구분이 여기서 그대로 쓰인다.
+
+<ReserveClock />
+
+## 고갈보다 집중
+
+숫자가 말하는 진짜 위험은 '세계가 바닥난다'보다 <strong>'세계가 모로코로 모인다'</strong>다. 중국 · 미국의 매장량이 수십 년 안에 줄면, 세계 생산은 매장량의 68%를 가진 한 나라에 더 기댄다. 그리고 인은 농업에서 대체재가 없다. 원유처럼 다른 에너지로 갈아탈 수도 없다. 미국(2025)과 유럽연합(2023)이 모두 인광석을 핵심광물 · 핵심원자재 목록에 넣은 까닭이다.[^usgs][^eu] <Claim level="official" />
+
+<Box kind="phosphorus">
+
+관통 사례로 보면, 60kWh 팩 하나의 인광석 약 500kg은 세계 매장량 730억 톤에 비해 티끌이다. 그러나 LFP 배터리가 해마다 수천만 대 분량으로 늘고(11장), 그 대부분을 31년 치 매장량의 중국이 만든다. 고갈은 세계가 아니라 중국에서 먼저 체감될 수 있다.
+
+</Box>
+
+<Box kind="summary">
+
+- 피크 인 주장은 2010년 매장량 재평가로 힘을 잃었지만, 재평가 자체도 비판받았다.
+- 세계 매장량은 약 290년 치지만 중국은 31년, 미국은 50년 치다.
+- 진짜 위험은 고갈보다 모로코로의 집중과 대체재 없음이다.
+
+</Box>
+
+<Quiz
+  q="단순한 '매장량 ÷ 생산량' 계산이 틀리는 까닭이 아닌 것은?"
+  choices={['생산이 해마다 늘 수 있어서', '값과 기술에 따라 자원이 매장량으로 바뀌어서', '인이 방사성 붕괴로 사라져서', '나라마다 매장량 평가 기준이 달라서']}
+  answer={2}
+  why="인은 안정한 원소다. 나머지 셋이 단순 계산을 흔드는 실제 이유다."
+/>
+
+[^ifdc]: Van Kauwenbergh, S. J.(2010), "World Phosphate Rock Reserves and Resources", IFDC. https://hub.ifdc.org/handle/20.500.14297/1742
+[^res]: Resilience(2010-09-28), "Peak phosphorus still a threat to food security, despite new report". https://www.resilience.org/stories/2010-09-28/peak-phosphorus-still-threat-food-security-despite-new-report/
+[^edix]: Edixhoven, J. D. et al.(2014), Earth System Dynamics 5, 491. https://esd.copernicus.org/articles/5/491/2014/esd-5-491-2014.pdf
+[^usgs]: 미국 지질조사국(USGS), Mineral Commodity Summaries 2026, "Phosphate Rock". https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf
+[^eu]: 유럽연합 집행위원회, "Critical raw materials". https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials_en

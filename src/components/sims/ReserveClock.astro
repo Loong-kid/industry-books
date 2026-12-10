@@ -1,0 +1,116 @@
+---
+// 인 책 16장: 매장량 · 생산 · 생산 증가율 · 추가 수요를 바꿔 '몇 년 치'를 나라별로 계산한다(로그 막대).
+---
+<div class="sim" id="prc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>인광석은 몇 년 치인가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>살펴볼 곳<output id="prc-k-out"></output>
+        <span class="prc-btns" id="prc-k">
+          <button type="button" data-k="world" class="on">세계</button>
+          <button type="button" data-k="mar">모로코</button>
+          <button type="button" data-k="chn">중국</button>
+          <button type="button" data-k="usa">미국</button>
+          <button type="button" data-k="old">세계(2010년 이전 매장량)</button>
+        </span>
+      </label>
+      <label>생산 증가율(해마다, 모든 곳에 같게)<output id="prc-g-out"></output>
+        <input id="prc-g" type="range" min="-2" max="6" step="0.5" value="0" />
+      </label>
+      <label>고른 곳의 추가 수요(예: LFP)<output id="prc-x-out"></output>
+        <input id="prc-x" type="range" min="0" max="50" step="1" value="0" />
+      </label>
+      <label>매장량 재평가 배수(고른 곳)<output id="prc-m-out"></output>
+        <input id="prc-m" type="range" min="0.5" max="3" step="0.1" value="1" />
+      </label>
+    </div>
+    <svg class="prc-svg" viewBox="0 0 620 210" role="img" aria-label="세계 · 모로코 · 중국 · 미국 · 2010년 이전 세계 매장량의 가채 연수를 로그 눈금 가로 막대로 표시">
+      <g id="prc-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>고른 곳의 매장량</span><strong id="prc-r"></strong></div>
+      <div><span>올해 생산(추가 수요 포함)</span><strong id="prc-p"></strong></div>
+      <div><span>바닥나기까지</span><strong id="prc-y"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(증가율 0%)에서 세계는 약 292년, 모로코 약 1,390년, 중국 약 31년, 미국 50년 치다.</li>
+      <li>증가율을 2%로 올리면 세계가 약 97년, 중국이 약 24년으로 준다. 생산이 늘면 '몇 년 치'는 빠르게 준다.</li>
+      <li>중국을 고르고 추가 수요를 15백만 톤(LFP가 늘어난다는 가정)으로 올려 보자. 증가율 0%에서도 약 27년으로 준다.</li>
+      <li>"세계(2010년 이전 매장량)"는 IFDC 재평가 전 160억 톤에 지금 생산을 댄 것이다. 약 64년 치로, 피크 인 걱정이 왜 나왔는지 보인다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 매장량(R) · 2025년 생산(P)은 USGS MCS 2026(세계 730억 · 2억 5,000만 톤, 모로코 500억 · 3,600만, 중국 34억 · 1억 1,000만, 미국 10억 · 2,000만)이고, "2010년 이전" 매장량 160억 톤은 IFDC 재평가 전 USGS 추정이다. 생산이 해마다 g씩 늘면 바닥나는 해 n은 R = P × ((1 + g)^n − 1) ÷ g를 풀어 구한다(g = 0이면 R ÷ P). 생산이 줄면(g &lt; 0) 끝내 바닥나지 않을 수 있다. 매장량은 값과 기술에 따라 바뀌는 경제의 숫자이며, 이 계산은 그 변화를 재평가 배수 하나로만 흉내 낸다.</p>
+</div>
+<style is:global>
+  #prc-sim .prc-svg { width: 100%; height: auto; }
+  #prc-sim .prc-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #prc-sim .prc-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #prc-sim .prc-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #prc-sim .prc-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('prc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    // [이름, 매장량 백만 톤, 생산 백만 톤]
+    const D: [string, string, number, number][] = [
+      ['world', '세계', 73000, 250],
+      ['mar', '모로코', 50000, 36],
+      ['chn', '중국', 3400, 110],
+      ['usa', '미국', 1000, 20],
+      ['old', '세계(2010년 이전)', 16000, 250],
+    ];
+    const G = $('prc-g') as HTMLInputElement, X = $('prc-x') as HTMLInputElement, M = $('prc-m') as HTMLInputElement;
+    let k = 'world';
+    const years = (R: number, P: number, g: number) => {
+      if (P <= 0) return Infinity;
+      if (Math.abs(g) < 1e-9) return R / P;
+      const v = 1 + (R * g) / P;
+      if (v <= 0) return Infinity;
+      return Math.log(v) / Math.log(1 + g);
+    };
+    const mt = (v: number) => (v >= 10000 ? `${(v / 100).toLocaleString('ko-KR', { maximumFractionDigits: 0 })}억 톤` : v >= 100 ? `${(v / 100).toFixed(1)}억 톤` : `${Math.round(v * 100).toLocaleString('ko-KR')}만 톤`);
+    const yr = (n: number) => (isFinite(n) ? `약 ${Math.round(n).toLocaleString('ko-KR')}년` : '바닥나지 않음');
+    function upd() {
+      const g = +G.value / 100, x = +X.value, m = +M.value;
+      $('prc-g-out').textContent = `${(+G.value).toFixed(1)}%`;
+      $('prc-x-out').textContent = `${x}백만 톤/년`;
+      $('prc-m-out').textContent = `× ${m.toFixed(1)}`;
+      const rows = D.map(([id, name, R, P]) => {
+        const sel = id === k;
+        const RR = sel ? R * m : R, PP = sel ? P + x : P;
+        return { id, name, R: RR, P: PP, n: years(RR, PP, g), sel };
+      });
+      const s = rows.find((r) => r.sel)!;
+      $('prc-k-out').textContent = s.name;
+      $('prc-r').textContent = mt(s.R);
+      $('prc-p').textContent = mt(s.P);
+      $('prc-y').textContent = yr(s.n);
+      const dr = $('prc-draw'); dr.innerHTML = '';
+      const X0 = 140, X1 = 540, L0 = 1, L1 = 4; // 10년 ~ 1만 년
+      const xa = (n: number) => X0 + ((Math.log10(Math.min(Math.max(n, 10), 1e4)) - L0) / (L1 - L0)) * (X1 - X0);
+      [10, 100, 1000, 10000].forEach((t) => {
+        const xx = xa(t);
+        dr.appendChild(el('line', { x1: xx, y1: 6, x2: xx, y2: 186, stroke: 'var(--line)', 'stroke-width': 1 }));
+        dr.appendChild(el('text', { x: xx, y: 202, 'text-anchor': 'middle' }, `${t.toLocaleString('ko-KR')}년`));
+      });
+      rows.forEach((r, i) => {
+        const y = 12 + i * 35, xx = xa(r.n);
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 15, 'text-anchor': 'end', style: r.sel ? 'font-weight:700' : '' }, r.name));
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(2, xx - X0), height: 22, fill: r.id === 'old' ? 'var(--ink-2)' : 'var(--accent)', opacity: r.sel ? 0.95 : 0.45 }));
+        dr.appendChild(el('text', { x: Math.min(xx + 5, 560), y: y + 15 }, yr(r.n)));
+      });
+    }
+    document.querySelectorAll<HTMLButtonElement>('#prc-k button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#prc-k button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); k = b.dataset.k!; X.value = '0'; M.value = '1'; upd();
+    }));
+    [G, X, M].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

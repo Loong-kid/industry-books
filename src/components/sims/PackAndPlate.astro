@@ -1,0 +1,92 @@
+---
+// 인 책 19장: LFP 팩 크기 · 양극재 원단위 · 광석 품위 · 인 수율 · 하루 섭취를 바꿔 팩 속 인을 밥상과 비료의 '몇 년 치'로 바꾼다.
+---
+<div class="sim" id="ppp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>배터리 한 팩은 밥상 몇 년 치인가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>LFP 팩 크기<output id="ppp-k-out"></output>
+        <input id="ppp-k" type="range" min="10" max="120" step="5" value="60" />
+      </label>
+      <label>kWh당 LFP 양극재<output id="ppp-l-out"></output>
+        <input id="ppp-l" type="range" min="1.6" max="2.6" step="0.05" value="1.95" />
+      </label>
+      <label>광석 품위(오산화인)<output id="ppp-g-out"></output>
+        <input id="ppp-g" type="range" min="15" max="36" step="1" value="30" />
+      </label>
+      <label>광석 속 인이 배터리에 닿는 비율(가정)<output id="ppp-y-out"></output>
+        <input id="ppp-y" type="range" min="20" max="100" step="1" value="35" />
+      </label>
+      <label>한 사람이 하루 먹는 인(가정)<output id="ppp-d-out"></output>
+        <input id="ppp-d" type="range" min="0.7" max="2" step="0.1" value="1.2" />
+      </label>
+    </div>
+    <svg class="ppp-svg" viewBox="0 0 620 150" role="img" aria-label="팩 속 인이 한 사람의 먹는 인 · 비료 인 · 인광석 몫으로 몇 년 치인지 가로 막대로 표시">
+      <g id="ppp-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>팩 속 인</span><strong id="ppp-p"></strong></div>
+      <div><span>오산화인</span><strong id="ppp-o"></strong></div>
+      <div><span>캐야 할 인광석</span><strong id="ppp-r"></strong></div>
+      <div><span>LFP 양극재</span><strong id="ppp-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(60kWh, 수율 35%)에서 인 약 23kg, 인광석 약 500kg이다. 한 사람이 먹는 인으로 약 52년, 비료 인으로 약 9년, 인광석 몫으로 약 16년 치다.</li>
+      <li>수율을 100%로 올리면 인광석이 이론 최소 약 176kg으로 준다. 노트의 "LFP 1톤에 인광석 4.3톤"은 수율 약 35%에 해당한다(11장).</li>
+      <li>광석 품위를 30%에서 19%(노트가 말한 중국 광석으로 읽은 값)로 내리면 인광석이 약 790kg으로 는다.</li>
+      <li>kWh당 양극재를 노트 값 2.5kg에 가깝게 올리면 인이 약 29kg으로 늘어난다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 양극재 = 팩 kWh × kWh당 양극재(기본 1.95kg = 1000 ÷ (160mAh/g × 3.2V)). 인 = 양극재 × 0.1963(LiFePO4 속 인). 오산화인 = 인 × 2.291. 인광석 = 오산화인 ÷ (품위 × 수율). 한 사람 몫은 세계 인구 82억 명 가정으로, 비료 속 인 연 2.54kg(USGS 2025년 비료 오산화인 4,780만 톤), 인광석 연 30.5kg(USGS 2025년 생산 2억 5,000만 톤)이다. 하루 섭취 1.2g과 수율 35%는 이 책의 가정이다.</p>
+</div>
+<style is:global>
+  #ppp-sim .ppp-svg { width: 100%; height: auto; }
+  #ppp-sim .ppp-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('ppp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const inp = (id: string) => $(id) as HTMLInputElement;
+    const K = inp('ppp-k'), L = inp('ppp-l'), G = inp('ppp-g'), Y = inp('ppp-y'), D = inp('ppp-d');
+    const FERT = 2.54, ROCK = 30.5;
+    const kg = (v: number) => (v >= 1000 ? `${(v / 1000).toFixed(2)}톤` : `${Math.round(v)}kg`);
+    function upd() {
+      const k = +K.value, l = +L.value, g = +G.value / 100, y = +Y.value / 100, d = +D.value;
+      const lfp = k * l, p = lfp * 0.1963, o = p * 2.291, rock = o / (g * y);
+      const eat = (d * 365) / 1000;
+      $('ppp-k-out').textContent = `${k}kWh`;
+      $('ppp-l-out').textContent = `${l.toFixed(2)}kg`;
+      $('ppp-g-out').textContent = `${G.value}%`;
+      $('ppp-y-out').textContent = `${Y.value}%`;
+      $('ppp-d-out').textContent = `${d.toFixed(1)}g`;
+      $('ppp-p').textContent = `${p.toFixed(1)}kg`;
+      $('ppp-o').textContent = `${o.toFixed(1)}kg`;
+      $('ppp-r').textContent = kg(rock);
+      $('ppp-c').textContent = kg(lfp);
+      const rows: [string, number, string][] = [
+        ['먹는 인으로', p / eat, 'var(--accent)'],
+        ['비료 인으로', p / FERT, 'var(--qday)'],
+        ['인광석 몫으로', rock / ROCK, 'var(--ink)'],
+      ];
+      const dr = $('ppp-draw'); dr.innerHTML = '';
+      const X0 = 110, X1 = 520;
+      const mx = Math.max(60, ...rows.map((r) => r[1]));
+      const sx = (v: number) => (v / mx) * (X1 - X0);
+      dr.appendChild(el('text', { x: 4, y: 14 }, '이 팩은 한 사람의'));
+      rows.forEach(([n, v, col], i) => {
+        const yy = 24 + i * 38;
+        dr.appendChild(el('text', { x: X0 - 8, y: yy + 17, 'text-anchor': 'end' }, n));
+        dr.appendChild(el('rect', { x: X0, y: yy, width: Math.max(2, sx(v)), height: 26, fill: col, opacity: 0.85 }));
+        dr.appendChild(el('text', { x: X0 + sx(v) + 6, y: yy + 17 }, `약 ${v >= 10 ? Math.round(v) : v.toFixed(1)}년 치`));
+      });
+    }
+    [K, L, G, Y, D].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>
