@@ -1,0 +1,75 @@
+---
+// 텅스텐 책 10 · 17장: mtu 단위를 풀고, 중국 내수 APT 값(위안/t, 부가세 포함)과 유럽 APT 값(달러/mtu)을 같은 단위로 맞춰 본다.
+---
+<div class="sim" id="wmu-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>mtu를 풀면: 중국 안과 밖의 APT 값</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>중국 내수 APT(부가세 13% 포함)<output id="wmu-c-out"></output>
+        <input id="wmu-c" type="range" min="100000" max="1000000" step="10000" value="560000" />
+      </label>
+      <label>유럽 APT<output id="wmu-e-out"></output>
+        <input id="wmu-e" type="range" min="200" max="3500" step="25" value="2775" />
+      </label>
+      <label>환율(위안/달러, 가정)<output id="wmu-x-out"></output>
+        <input id="wmu-x" type="range" min="6.5" max="7.5" step="0.05" value="7" />
+      </label>
+    </div>
+    <svg class="wmu-svg" viewBox="0 0 620 150" role="img" aria-label="중국 내수 APT와 유럽 APT를 같은 단위(달러/mtu)로 바꾼 가로 막대">
+      <g id="wmu-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>중국 APT(부가세 뺌)</span><strong id="wmu-cm"></strong></div>
+      <div><span>유럽 ÷ 중국</span><strong id="wmu-ratio"></strong></div>
+      <div><span>유럽 APT, 텅스텐 kg당</span><strong id="wmu-ekg"></strong></div>
+      <div><span>유럽 APT 1t 값</span><strong id="wmu-et"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 2026년 12월 9일 중국텅스텐협회 보도의 가운데 값이다(중국 APT 54만~58만 위안/t, 유럽 APT 2,600~2,930달러/mtu). 부가세를 빼고 mtu로 바꾸면 중국 APT는 약 800달러/mtu, 유럽은 그 세 배 반쯤이다.</li>
+      <li>환율을 6.5나 7.5로 바꿔도 배수는 3.2~3.7배로 크게 움직이지 않는다. 차이는 환율이 아니라 수출 통제가 만든다(18장).</li>
+      <li>유럽 APT를 330달러로 내려 보자. 2025년 1월 값이다(알몬티 보고서). 그때는 중국 안팎 값이 비슷했다.</li>
+      <li>"텅스텐 kg당"을 보자. 1mtu는 WO₃ 10kg, 텅스텐으로는 7.93kg이다. 2,775달러/mtu는 텅스텐 kg당 약 350달러다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 환산. APT는 WO₃ 88.5%로 보고 1t = 88.5mtu로 계산했다. 중국 내수 값은 부가세 13%를 포함한 위안/t 시세라 1.13으로 나눴다. 환율은 이 책의 가정이며 실제 거래에는 운임 · 관세 · 수출 허가 비용이 더 붙는다. 기본값의 출처는 중국텅스텐협회 뉴스센터(2026-12-09)이고, 330달러는 알몬티 2026년 3분기 보고서가 인용한 2025년 1월 유럽 APT 값이다(17장).</p>
+</div>
+<style is:global>
+  #wmu-sim .wmu-svg { width: 100%; height: auto; }
+  #wmu-sim .wmu-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('wmu-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const C = $('wmu-c') as HTMLInputElement, E = $('wmu-e') as HTMLInputElement, X = $('wmu-x') as HTMLInputElement;
+    const MTU_PER_T = 88.5, VAT = 1.13, KG = 7.93;
+    function upd() {
+      const c = +C.value, e = +E.value, x = +X.value;
+      const cm = c / VAT / MTU_PER_T / x;
+      $('wmu-c-out').textContent = `${(c / 10000).toFixed(0)}만 위안/t`;
+      $('wmu-e-out').textContent = `${e.toLocaleString('ko-KR')}달러/mtu`;
+      $('wmu-x-out').textContent = x.toFixed(2);
+      $('wmu-cm').textContent = `약 ${Math.round(cm).toLocaleString('ko-KR')}달러/mtu`;
+      $('wmu-ratio').textContent = `${(e / cm).toFixed(1)}배`;
+      $('wmu-ekg').textContent = `약 ${Math.round(e / KG).toLocaleString('ko-KR')}달러`;
+      { const t = Math.round((e * MTU_PER_T) / 1000); const m = Math.floor(t / 10), r = t % 10; $('wmu-et').textContent = m > 0 ? `약 ${m.toLocaleString('ko-KR')}만${r ? ` ${r}천` : ''} 달러` : `약 ${r}천 달러`; }
+      const dr = $('wmu-draw'); dr.innerHTML = '';
+      const X0 = 130, X1 = 520, top = Math.max(e, cm, 3500);
+      const rows: [string, number, string][] = [['중국 APT(부가세 뺌)', cm, 'var(--accent)'], ['유럽 APT', e, 'var(--qday)']];
+      rows.forEach(([n, v, col], i) => {
+        const y = 20 + i * 50, w = (v / top) * (X1 - X0);
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 18, 'text-anchor': 'end' }, n));
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(2, w), height: 28, fill: col, opacity: 0.85 }));
+        dr.appendChild(el('text', { x: X0 + w + 6, y: y + 18 }, `${Math.round(v).toLocaleString('ko-KR')}달러/mtu`));
+      });
+      dr.appendChild(el('text', { x: X0, y: 140 }, '단위: 달러/mtu(WO₃ 10kg)'));
+    }
+    [C, E, X].forEach((z) => z.addEventListener('input', upd));
+    upd();
+  }
+</script>
