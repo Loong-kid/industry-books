@@ -43,6 +43,7 @@
     <div class="sim-out">
       <div><span>새로 캐야 할 크로뮴</span><strong id="cst-new"></strong></div>
       <div><span>캐야 할 광석</span><strong id="cst-ore"></strong></div>
+      <div><span>광석 값(290달러/톤)</span><strong id="cst-orev"></strong></div>
       <div><span>제련 전기</span><strong id="cst-mwh"></strong></div>
       <div><span>크로뮴 값(전체)</span><strong id="cst-usd"></strong></div>
     </div>
@@ -92,7 +93,8 @@
       $('cst-p-out').textContent = `${P.value}센트/파운드`;
       $('cst-t-out').textContent = tons === 1 ? '1톤' : tons === 1000 ? '1천 톤' : '6,420만 톤';
       $('cst-new').textContent = w(nw);
-      $('cst-ore').textContent = `${w(ore)} (광석 값 ${money((ore / 1000) * ORE_USD)})`;
+      $('cst-ore').textContent = w(ore);
+      $('cst-orev').textContent = money((ore / 1000) * ORE_USD);
       $('cst-mwh').textContent = energy(mwh);
       $('cst-usd').textContent = money(crKg * 2.20462 * p / 100);
       const dr = $('cst-draw'); dr.innerHTML = '';

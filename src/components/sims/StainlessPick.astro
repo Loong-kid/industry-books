@@ -101,7 +101,7 @@
         dr.appendChild(el('line', { x1: sx(t), y1: 8, x2: sx(t), y2: 206, stroke: 'var(--line)', 'stroke-width': 1 }));
         dr.appendChild(el('text', { x: sx(t), y: 222, 'text-anchor': 'middle' }, String(t)));
       });
-      Object.keys(G).forEach((k, i) => {
+      ['430', '201', '304', '316', '2205', '2507'].forEach((k, i) => {
         const y = 12 + i * 32, v = pren(k), sel = k === g, ok = v >= need;
         dr.appendChild(el('text', { x: X0 - 8, y: y + 15, 'text-anchor': 'end', style: sel ? 'font-weight:700' : '' }, k));
         dr.appendChild(el('rect', { x: X0, y, width: sx(v) - X0, height: 22, fill: ok ? 'var(--accent)' : 'var(--ink-2)', opacity: sel ? 0.95 : 0.4 }));
