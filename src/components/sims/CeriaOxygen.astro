@@ -1,0 +1,79 @@
+---
+// 세륨 책 11 · 15장: 산화세륨이 산소를 내놓고(CeO₂ → CeO₂₋δ) 다시 받는 양을 원자 수 셈으로 계산한다. 배기가스 촉매의 "산소 창고"와 물 분해 수소 생산의 크기 감각.
+---
+<div class="sim" id="cox-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>산소 창고: 세리아는 산소를 얼마나 내놓고 받나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>산소 빈자리 δ(CeO₂₋δ)<output id="cox-d-out"></output>
+        <input id="cox-d" type="range" min="0" max="0.28" step="0.005" value="0.05" />
+      </label>
+      <label>산화세륨의 양(가정)<output id="cox-m-out"></output>
+        <input id="cox-m" type="range" min="10" max="1000" step="10" value="100" />
+      </label>
+    </div>
+    <svg class="cox-svg" viewBox="0 0 620 200" role="img" aria-label="세륨 이온 격자 그림. 산소 빈자리가 늘수록 Ce4+가 Ce3+로 바뀌는 비율이 커진다">
+      <g id="cox-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>Ce³⁺가 된 세륨의 비율(2δ)</span><strong id="cox-f"></strong></div>
+      <div><span>내놓는 산소(O₂)</span><strong id="cox-o"></strong></div>
+      <div><span>그 산소로 태울 수 있는 일산화탄소</span><strong id="cox-co"></strong></div>
+      <div><span>물로 다시 채울 때 나오는 수소</span><strong id="cox-h"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>δ는 산화세륨 한 단위(CeO₂)가 잃은 산소 원자 수다. 산소 원자 하나가 빠지면 전자 두 개가 남아 세륨 두 개가 +4가에서 +3가로 바뀐다. 그래서 Ce³⁺ 비율은 2δ다.</li>
+      <li>δ를 끝(0.28)까지 올려 보자. 산화세륨 100g이 산소 약 2.6g을 내놓는다. 고온에서 산소가 빠진 세리아의 δ는 0과 0.28 사이에 있다(2 · 11장).</li>
+      <li>촉매에서는 연료가 많을 때(산소 부족) 산소를 내놓아 일산화탄소를 태우고, 산소가 남을 때 다시 받는다. 이 왕복이 "산소 저장 능력"이다(11장).</li>
+      <li>"수소" 칸은 산소가 빠진 세리아를 물(H₂O)로 다시 산화할 때 나오는 수소다. 열화학 물 분해 연구가 이 반응을 쓴다(15장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 원자 수 셈. CeO₂ 몰 질량 172.115g, 산소 32.00g/mol, 일산화탄소 28.01g/mol, 수소 2.016g/mol로 계산했다(2CO + O₂ → 2CO₂, CeO₂₋δ + δH₂O → CeO₂ + δH₂). 실제 δ는 온도와 산소 분압으로 정해지며, 촉매에 쓰는 산화세륨 · 지르코니아 혼합 산화물의 양과 실제 산소 저장 능력은 제품마다 다르다. "산화세륨의 양"은 이 책의 가정이다.</p>
+</div>
+<style is:global>
+  #cox-sim .cox-svg { width: 100%; height: auto; }
+  #cox-sim .cox-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('cox-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const Dd = $('cox-d') as HTMLInputElement, Mm = $('cox-m') as HTMLInputElement;
+    const MW = 172.115;
+    // 고정된 무작위 순서(씨앗값)로 어느 칸이 Ce3+가 되는지 정한다
+    const order: number[] = []; { let s = 7; const idx = Array.from({ length: 100 }, (_, i) => i); for (let i = 99; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor((s / 233280) * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; } order.push(...idx); }
+    const g = (v: number) => (v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2));
+    function upd() {
+      const d = +Dd.value, m = +Mm.value;
+      const n = m / MW, o2 = (n * d) / 2;
+      $('cox-d-out').textContent = d.toFixed(3);
+      $('cox-m-out').textContent = `${m}g`;
+      $('cox-f').textContent = `${(2 * d * 100).toFixed(1)}%`;
+      $('cox-o').textContent = `${g(o2 * 32.0)}g`;
+      $('cox-co').textContent = `${g(o2 * 2 * 28.01)}g`;
+      $('cox-h').textContent = `${g(n * d * 2.016)}g`;
+      const dr = $('cox-draw'); dr.innerHTML = '';
+      const k = Math.round(2 * d * 100);
+      const red = new Set(order.slice(0, k));
+      for (let i = 0; i < 100; i++) {
+        const r = Math.floor(i / 10), c = i % 10, x = 40 + c * 17, y = 15 + r * 17;
+        dr.appendChild(el('circle', { cx: x, cy: y, r: 7, fill: red.has(i) ? 'var(--qday)' : 'var(--accent)', opacity: 0.85 }));
+      }
+      dr.appendChild(el('text', { x: 40, y: 192 }, `세륨 100개 중 Ce³⁺ ${k}개`));
+      const bx = 260;
+      dr.appendChild(el('circle', { cx: bx, cy: 30, r: 7, fill: 'var(--accent)' })); dr.appendChild(el('text', { x: bx + 14, y: 34 }, 'Ce⁴⁺(산소를 꽉 쥔 상태)'));
+      dr.appendChild(el('circle', { cx: bx, cy: 56, r: 7, fill: 'var(--qday)' })); dr.appendChild(el('text', { x: bx + 14, y: 60 }, 'Ce³⁺(산소를 내놓은 자리 옆)'));
+      dr.appendChild(el('text', { x: bx, y: 100 }, `CeO₂ → CeO${(2 - d).toFixed(3)}`));
+      dr.appendChild(el('text', { x: bx, y: 122 }, `산화세륨 ${m}g = ${n.toFixed(3)}몰`));
+      dr.appendChild(el('text', { x: bx, y: 144 }, `내놓는 산소 원자 ${(n * d).toFixed(4)}몰 = O₂ ${o2.toFixed(4)}몰`));
+      dr.appendChild(el('text', { x: bx, y: 166 }, '연료가 많을 때 내놓고, 산소가 남을 때 다시 받는다'));
+    }
+    [Dd, Mm].forEach((z) => z.addEventListener('input', upd));
+    upd();
+  }
+</script>

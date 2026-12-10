@@ -1,0 +1,91 @@
+---
+// 세륨 책 16장: 2010~2025년 산화세륨 값(미국 지질조사국)과 2026년 중국 내수 시세(SMM)를 한 그래프에 놓고, 광석 1톤의 세륨 값이 해마다 얼마였는지 본다.
+---
+<div class="sim" id="cph-sim">
+  <div class="sim-head">
+    <span class="tag">그래프</span>
+    <h4>산화세륨 값의 역사: 61달러에서 1.7달러로</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>볼 해<output id="cph-y-out"></output>
+        <input id="cph-y" type="range" min="2010" max="2025" step="1" value="2025" />
+      </label>
+      <label>세로축<output id="cph-s-out"></output>
+        <select id="cph-s">
+          <option value="log" selected>로그(10배 간격)</option>
+          <option value="lin">보통 눈금</option>
+        </select>
+      </label>
+      <label>2026년 위안 시세 환산 환율(위안/달러, 가정)<output id="cph-x-out"></output>
+        <input id="cph-x" type="range" min="6.8" max="7.4" step="0.05" value="7.1" />
+      </label>
+    </div>
+    <svg class="cph-svg" viewBox="0 0 620 250" role="img" aria-label="2010년부터 2025년까지 산화세륨 값의 꺾은선과 2026년 중국 내수 시세 점">
+      <g id="cph-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>그해 산화세륨 값</span><strong id="cph-p"></strong></div>
+      <div><span>2025년 값의 몇 배</span><strong id="cph-r"></strong></div>
+      <div><span>광석 1t에서 회수한 세륨 20.7kg의 값</span><strong id="cph-v"></strong></div>
+      <div><span>2026년 9월 중국 내수(환산)</span><strong id="cph-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>2010년으로 옮겨 보자. 연말 값 60~62달러다. 중국의 수출 쿼터 축소로 모든 희토류 값이 치솟던 때다(16 · 17장). 계산서의 세륨 20.7kg이 1,200달러가 넘었다.</li>
+      <li>2012~2015년을 지나 보자. 3년 사이에 값이 20분의 1로 떨어졌다. 2015년부터는 2달러 안팎에서 거의 움직이지 않는다.</li>
+      <li>세로축을 보통 눈금으로 바꾸면 2015년 이후가 바닥에 붙은 한 줄로 보인다. 로그 눈금은 그 바닥 안의 작은 움직임(2023년 1.03달러, 2025년 1.71달러)을 보여 준다.</li>
+      <li>오른쪽 끝의 점은 2026년 중국 내수 시세(부가세 포함 위안/t)를 달러/kg으로 바꾼 것이다. 환율을 바꿔도 2달러 안팎이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">2010~2014년은 미국 지질조사국 광물 요약 2015의 연말 값 범위(99% 이상) 가운데 값이고, 2015~2020년은 광물 요약 2020 · 2023의 연평균(정수로 반올림된 값), 2021~2025년은 광물 요약 2026의 연평균(99.5% 이상, 중국 본선 인도, 아거스)이다. 기준이 연말 값에서 연평균으로 바뀌었으므로 2014년과 2015년 사이는 같은 잣대가 아니다. 2026년 점은 SMM 주간 시세(3월 쓰촨 15,000위안/t, 9월 14,000~14,500위안/t)를 이 책이 환산한 것이며 부가세를 빼지 않았다.</p>
+</div>
+<style is:global>
+  #cph-sim .cph-svg { width: 100%; height: auto; }
+  #cph-sim .cph-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #cph-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('cph-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const P: [number, number][] = [
+      [2010, 61], [2011, 42.5], [2012, 11], [2013, 5.5], [2014, 4.5],
+      [2015, 3], [2016, 2], [2017, 2], [2018, 2], [2019, 2], [2020, 2],
+      [2021, 1.54], [2022, 1.45], [2023, 1.03], [2024, 1.21], [2025, 1.71],
+    ];
+    const CN26: [number, number][] = [[2026.2, 15000], [2026.7, 14250]];
+    const KG = 20.67, P25 = 1.71;
+    const Y = $('cph-y') as HTMLInputElement, S = $('cph-s') as HTMLSelectElement, X = $('cph-x') as HTMLInputElement;
+    function upd() {
+      const yr = +Y.value, lg = S.value === 'log', fx = +X.value;
+      const p = P.find((q) => q[0] === yr)![1];
+      $('cph-y-out').textContent = `${yr}년`;
+      $('cph-s-out').textContent = lg ? '로그' : '보통';
+      $('cph-x-out').textContent = fx.toFixed(2);
+      $('cph-p').textContent = `${p.toFixed(2)}달러/kg`;
+      $('cph-r').textContent = `${(p / P25).toFixed(1)}배`;
+      $('cph-v').textContent = `약 ${Math.round(p * KG).toLocaleString('ko-KR')}달러`;
+      $('cph-c').textContent = `약 ${(14250 / fx / 1000).toFixed(2)}달러/kg`;
+      const dr = $('cph-draw'); dr.innerHTML = '';
+      const X0 = 50, X1 = 590, T = 15, B = 215;
+      const lo = lg ? Math.log10(0.8) : 0, hi = lg ? Math.log10(100) : 70;
+      const sy = (v: number) => B - ((lg ? Math.log10(v) : v) - lo) / (hi - lo) * (B - T);
+      const sx = (y: number) => X0 + (y - 2010) / 16.8 * (X1 - X0);
+      const ticks = lg ? [1, 2, 5, 10, 20, 50, 100] : [0, 10, 20, 30, 40, 50, 60, 70];
+      ticks.forEach((t) => { if (lg && t < 0.8) return; const y = sy(lg ? t : t); dr.appendChild(el('line', { x1: X0, x2: X1, y1: y, y2: y, stroke: 'var(--line)', 'stroke-width': 0.5 })); dr.appendChild(el('text', { x: X0 - 6, y: y + 4, 'text-anchor': 'end' }, String(t))); });
+      [2010, 2014, 2018, 2022, 2026].forEach((y) => dr.appendChild(el('text', { x: sx(y), y: B + 16, 'text-anchor': 'middle' }, String(y))));
+      dr.appendChild(el('line', { x1: sx(2014.5), x2: sx(2014.5), y1: T, y2: B, stroke: 'var(--line)', 'stroke-dasharray': '3 3' }));
+      dr.appendChild(el('text', { x: sx(2014.5) + 4, y: T + 10 }, '연말 값 | 연평균'));
+      dr.appendChild(el('polyline', { points: P.map(([y, v]) => `${sx(y)},${sy(v)}`).join(' '), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2 }));
+      P.forEach(([y, v]) => dr.appendChild(el('circle', { cx: sx(y), cy: sy(v), r: y === yr ? 5 : 2.5, fill: y === yr ? 'var(--qday)' : 'var(--accent)' })));
+      CN26.forEach(([y, c]) => { const v = c / fx / 1000; dr.appendChild(el('rect', { x: sx(y) - 3.5, y: sy(v) - 3.5, width: 7, height: 7, fill: 'var(--qday)' })); });
+      dr.appendChild(el('text', { x: sx(2026.4), y: sy(2.1) - 10, 'text-anchor': 'middle' }, '2026 중국'));
+      dr.appendChild(el('text', { x: sx(yr) + 8, y: sy(p) - 8 }, `${p}달러`));
+      dr.appendChild(el('text', { x: X0, y: 245 }, '단위: 달러/kg(산화세륨)'));
+    }
+    [Y, S, X].forEach((z) => z.addEventListener('input', upd));
+    upd();
+  }
+</script>

@@ -1,0 +1,106 @@
+---
+// 세륨 책 1 · 8 · 20장: 광석 1톤에서 나오는 세륨과 NdPr을 무게와 값으로 나눠 본다. 균형 문제를 숫자로 보는 계산기.
+---
+<div class="sim" id="ceb-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>광석 1톤의 세륨 계산서: 무게로는 절반, 값으로는 한 줌</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>광산(원소 분포)<output id="ceb-m-out"></output>
+        <select id="ceb-m">
+          <option value="mp" selected>마운틴 패스(바스트네사이트)</option>
+          <option value="bo">바이윈오보(바스트네사이트)</option>
+          <option value="mw">마운트 웰드(모나자이트)</option>
+        </select>
+      </label>
+      <label>광석 품위(희토류 산화물 %)<output id="ceb-g-out"></output>
+        <input id="ceb-g" type="range" min="1" max="10" step="0.02" value="7.06" />
+      </label>
+      <label>회수율(가정)<output id="ceb-r-out"></output>
+        <input id="ceb-r" type="range" min="40" max="90" step="1" value="60" />
+      </label>
+      <label>산화세륨 값<output id="ceb-c-out"></output>
+        <input id="ceb-c" type="range" min="0.5" max="62" step="0.01" value="1.71" />
+      </label>
+      <label>NdPr 산화물 값<output id="ceb-n-out"></output>
+        <input id="ceb-n" type="range" min="30" max="150" step="1" value="69" />
+      </label>
+    </div>
+    <svg class="ceb-svg" viewBox="0 0 620 170" role="img" aria-label="회수한 희토류 산화물을 원소별 무게와 값으로 나눈 두 개의 가로 막대">
+      <g id="ceb-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>회수한 산화세륨</span><strong id="ceb-ce"></strong></div>
+      <div><span>회수한 NdPr 산화물</span><strong id="ceb-np"></strong></div>
+      <div><span>세륨 ÷ NdPr(무게)</span><strong id="ceb-ratio"></strong></div>
+      <div><span>세륨의 값과 바구니 속 몫</span><strong id="ceb-val"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 마운틴 패스 광석(품위 7.06%), 회수율 60%(가정), 2025년 미국 지질조사국 평균값(산화세륨 1.71달러, NdPr 69달러)이다. 산화세륨이 약 20.7kg으로 NdPr의 세 배지만, 값은 바구니의 약 7%다.</li>
+      <li>광산을 바이윈오보로 바꿔 보자. 세륨 몫은 비슷한데 NdPr이 1.5배 많아 세륨의 값 몫이 더 줄어든다.</li>
+      <li>산화세륨 값을 61달러로 올려 보자. 2010년 말 값이다(16장). NdPr 값을 그대로 두면 세륨이 바구니 값의 절반 넘게가 된다.</li>
+      <li>회수율을 바꿔도 "세륨 ÷ NdPr" 배수는 그대로다. 비율은 광물이 정한다. 이것이 균형 문제다(8장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 계산. 원소 분포는 광석별 분포표(인덱스 문디)의 란타넘 · 세륨 · 프라세오디뮴 · 네오디뮴 비율이고, 나머지 원소는 "기타"로 묶어 값을 0으로 두었다. 산화란타넘은 2025년 평균 1.00달러/kg로 고정했다. 모든 원소의 회수율이 같다고 가정했지만 실제 공장에서는 원소마다 다르다. 마운틴 패스 품위 7.06%는 2020년 매장량 기준이다(5장).</p>
+</div>
+<style is:global>
+  #ceb-sim .ceb-svg { width: 100%; height: auto; }
+  #ceb-sim .ceb-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #ceb-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('ceb-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const D: Record<string, { n: string; la: number; ce: number; pr: number; nd: number }> = {
+      mp: { n: '마운틴 패스', la: 34.0, ce: 48.8, pr: 4.2, nd: 11.7 },
+      bo: { n: '바이윈오보', la: 23.0, ce: 50.0, pr: 6.2, nd: 18.5 },
+      mw: { n: '마운트 웰드', la: 23.9, ce: 47.6, pr: 5.2, nd: 18.1 },
+    };
+    const M = $('ceb-m') as HTMLSelectElement, G = $('ceb-g') as HTMLInputElement, R = $('ceb-r') as HTMLInputElement, C = $('ceb-c') as HTMLInputElement, N = $('ceb-n') as HTMLInputElement;
+    const LA_P = 1.0;
+    const f1 = (v: number) => v.toLocaleString('ko-KR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+    const f0 = (v: number) => Math.round(v).toLocaleString('ko-KR');
+    function upd() {
+      const d = D[M.value], g = +G.value / 100, r = +R.value / 100, pc = +C.value, pn = +N.value;
+      const reo = 1000 * g * r;
+      const la = reo * d.la / 100, ce = reo * d.ce / 100, np = reo * (d.pr + d.nd) / 100, ot = reo - la - ce - np;
+      const vla = la * LA_P, vce = ce * pc, vnp = np * pn, tot = vla + vce + vnp;
+      $('ceb-m-out').textContent = d.n;
+      $('ceb-g-out').textContent = `${(+G.value).toFixed(2)}%`;
+      $('ceb-r-out').textContent = `${R.value}%`;
+      $('ceb-c-out').textContent = `${pc.toFixed(2)}달러/kg`;
+      $('ceb-n-out').textContent = `${pn}달러/kg`;
+      $('ceb-ce').textContent = `${f1(ce)}kg`;
+      $('ceb-np').textContent = `${f1(np)}kg`;
+      $('ceb-ratio').textContent = `${(ce / np).toFixed(2)}배`;
+      $('ceb-val').textContent = `${f0(vce)}달러 · ${((vce / tot) * 100).toFixed(1)}%`;
+      const dr = $('ceb-draw'); dr.innerHTML = '';
+      const X0 = 70, W = 530;
+      const segs = (vals: [string, number, string][], y: number, label: string, unit: (v: number) => string) => {
+        const sum = vals.reduce((a, b) => a + b[1], 0);
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 20, 'text-anchor': 'end' }, label));
+        let x = X0;
+        vals.forEach(([n, v, col]) => {
+          const w = sum > 0 ? (v / sum) * W : 0;
+          if (w <= 0) return;
+          dr.appendChild(el('rect', { x, y, width: w, height: 32, fill: col, opacity: 0.85 }));
+          if (w > 44) dr.appendChild(el('text', { x: x + 4, y: y + 14 }, n));
+          if (w > 44) dr.appendChild(el('text', { x: x + 4, y: y + 27 }, unit(v)));
+          x += w;
+        });
+      };
+      segs([['란타넘', la, 'var(--money)'], ['세륨', ce, 'var(--accent)'], ['NdPr', np, 'var(--qday)'], ['기타', ot, 'var(--surface-2)']], 14, '무게', (v) => `${f1(v)}kg`);
+      segs([['란타넘', vla, 'var(--money)'], ['세륨', vce, 'var(--accent)'], ['NdPr', vnp, 'var(--qday)']], 74, '값', (v) => `${f0(v)}달러`);
+      dr.appendChild(el('text', { x: X0, y: 140 }, `광석 1t × 품위 ${(+G.value).toFixed(2)}% × 회수율 ${R.value}% = 희토류 산화물 ${f1(reo)}kg`));
+      dr.appendChild(el('text', { x: X0, y: 158 }, `바구니 값 합계 약 ${f0(tot)}달러(기타 원소 제외)`));
+    }
+    [M, G, R, C, N].forEach((z) => z.addEventListener('input', upd));
+    upd();
+  }
+</script>
