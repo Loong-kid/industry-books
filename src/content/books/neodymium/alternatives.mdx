@@ -1,0 +1,90 @@
+---
+title: "희토류 없이: 다른 모터, 다른 자석, 다시 쓰기"
+part: p4
+order: 18
+question: "네오디뮴 자석을 안 쓰거나 덜 쓰는 길은 무엇이 있고, 각각 무엇을 포기하나?"
+goals:
+  - "유도 모터 · 권선형 동기 모터처럼 자석 없는 모터의 장단점을 안다"
+  - "페라이트 · 질화철 같은 대체 자석의 위치를 안다"
+  - "재활용이 왜 아직 작고, 앞으로 커질 수 있는지 안다"
+status: draft
+updated: 2026-12-10
+asOf: 2026-12-10
+---
+
+## 한 문장으로
+
+희토류를 피하는 길은 셋이다. 자석 없이 도는 모터를 쓰거나, 더 약하지만 흔한 자석을 쓰거나, 이미 만든 자석을 다시 쓰는 것이다. 어느 쪽도 공짜가 아니어서, 지금까지는 네오디뮴 자석이 효율과 크기에서 이겨 왔다.
+
+## 자석 없는 모터
+
+영구 자석 모터의 회전자 자석은 전기를 쓰지 않고 자기장을 만든다. 이 자기장을 다른 방법으로 만들면 자석이 필요 없다.
+
+- <Term en="Induction motor" tip="유도 모터. 고정자의 회전 자기장이 회전자 도체에 전류를 유도해 돌린다. 자석이 없어 튼튼하고 싸지만, 회전자에서 열이 나서 저속 · 부분 부하 효율이 영구 자석 모터보다 낮다">유도 모터</Term>: 회전자에 전류를 유도해 자기장을 만든다. 테슬라의 초기 차들이 썼다. 자석이 없는 대신 회전자에 열이 나서 도심 주행처럼 낮은 부하에서 효율이 떨어진다.
+- <Term en="Electrically excited synchronous motor, EESM" tip="권선형(전기 여자) 동기 모터. 회전자에 코일을 감고 브러시 등으로 전류를 넣어 자기장을 만든다. 희토류가 필요 없고 자기장 세기를 조절할 수 있지만, 회전자에 전류를 넣는 장치와 그 손실이 생긴다">권선형 동기 모터</Term>: 회전자에 코일을 감고 전류를 넣어 자석 대신 쓴다. BMW가 이 방식을 쓴다.[^mining] <Claim level="press" /> 자기장 세기를 조절할 수 있는 장점이 있지만, 회전자에 전류를 넣는 장치가 들고 손실이 생긴다.
+
+테슬라는 2023년 투자자의 날에 다음 세대 영구 자석 모터에서 희토류를 전혀 쓰지 않겠다고 밝혔다. IEEE 스펙트럼은 페라이트 같은 약한 자석으로 같은 성능을 내기는 어렵다며 회의적인 전문가 의견을 전했다.[^ieee] <Claim level="press" /> 2026년 9월에는 테슬라의 새 희토류 없는 모터에 대한 보도가 나왔다.[^electrek] <Claim level="press" /> 실제 차종 · 성능 · 원가는 아직 회사 자료와 보도에 기대고 있다.
+
+## 더 흔한 자석
+
+<Term en="Ferrite magnet" tip="페라이트 자석. 산화철에 바륨 · 스트론튬을 섞어 구운 세라믹 자석. 매우 싸고 녹슬지 않지만 자기 에너지곱이 네오디뮴 자석의 10분의 1 안팎이라, 같은 힘을 내려면 훨씬 크고 무거워진다">페라이트 자석</Term>은 냉장고 자석의 그 검은 자석이다. 원료가 산화철이라 값싸고 공급 걱정이 없지만, 최대 에너지곱이 네오디뮴 자석의 10분의 1 안팎이다.[^ndmag] <Claim level="peer" /> 같은 힘을 내려면 자석이 몇 배 커지고, 모터 전체가 무거워진다. 무게와 크기가 덜 중요한 가전 · 산업 모터에서는 쓸 만하지만, 전기차 구동 모터는 어렵다.
+
+사마륨-코발트 자석은 고온에 강해 항공 · 국방에서 쓰지만, 사마륨도 희토류이고 코발트도 비싸다(「코발트」 책). 2025년 중국 수출 통제의 일곱 원소에 사마륨도 들어 있다(20장).
+
+새 자석도 있다. 미국의 나이런 마그네틱스(Niron Magnetics)는 철과 질소로 만든 질화철(Fe₁₆N₂) 자석을 개발하고 있다. 혼다 · GM · 스텔란티스 · 마그나가 투자했고, 미국 에너지부에서 1,750만 달러 보조금을 받았으며, 2029년 무렵 자동차 구동 모터 적용을 목표로 한다.[^niron] <Claim level="press" /> 이론상 자기 성질은 좋지만, 대량 생산에서 네오디뮴 자석과 같은 성능을 낸 사례는 아직 없다.
+
+## 다시 쓰기
+
+자석을 재활용하는 길은 둘이다. 자석을 통째로 되살리는 것(수소로 부숴 가루로 만든 뒤 다시 성형 · 소결, 15장의 공정 일부를 반복)과, 녹여서 희토류 원소를 다시 분리하는 것(12장의 공정으로 돌아감)이다.
+
+지금 재활용의 대부분은 자석 공장의 가공 부스러기다. 15장에서 본 것처럼 소결 자석은 가공에서 4분의 1쯤 깎여 나가고, 이 부스러기는 성분이 알려져 있고 한곳에 모여 있어 되살리기 쉽다. 다 쓴 제품 속 자석은 작고 흩어져 있고 접착 · 코팅되어 있어서 모으고 떼어 내는 비용이 크다.
+
+그래도 흐름이 바뀌고 있다.
+
+- 아다마스 인텔리전스는 2035년이면 한 해 약 20만 톤의 NdFeB 자석이 폐기물로 나올 것이라고 추정한다.[^adamas] <Claim level="press" />
+- 애플은 2025년 7월 MP 머티리얼즈와 5억 달러 규모의 미국산 자석 구매 계약을 맺으면서, 마운틴패스에 재활용 원료(중고 전자 제품 · 공장 부스러기)를 처리하는 시설을 짓기로 했다. 애플은 자기 기기의 자석 거의 전부가 이미 100% 재활용 희토류로 만들어진다고 밝혔다.[^apple] <Claim level="press" />
+- 미국 지질조사국은 미국 국방부가 인디애나주 매리언의 희토류 재활용 업체에 8,000만 달러 대출을, 휴스턴의 재활용 업체에 510만 달러를 지원했다고 적는다.[^usgsh] <Claim level="official" />
+
+<Box kind="check" title="확인 필요: 재활용 비율">
+
+다 쓴 제품에서 회수되는 희토류의 비율은 "1% 남짓"부터 몇 %까지 자료마다 다르고, 공장 부스러기를 넣느냐에 따라 크게 달라진다. 이 책은 숫자를 싣지 않았다(부록 D).
+
+</Box>
+
+<Box kind="neodymium">
+
+계산서 열두째 칸: 빼기. 기준 모터의 자석 1.8kg을 만드는 데 합금 2.4kg이 들어갔다. 차이 약 0.6kg이 공장 부스러기이고, 그 속 NdPr 산화물 상당량은 약 0.18kg이다. 이 부스러기를 전부 되살리면 광산에서 와야 할 NdPr이 4분의 1 줄어든다. 15년 뒤 차를 폐차할 때 자석 1.8kg을 회수하면, 그것으로 새 모터 하나 분의 자석 대부분이 나온다. 재활용은 "광석 107kg"(6장)을 건너뛰는 길이다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 유도 모터 · 권선형 동기 모터는 자석 없이 돌지만 효율 · 크기 · 부품에서 대가를 치른다.
+2. 페라이트 자석은 싸고 흔하지만 에너지곱이 10분의 1 안팎이라 전기차 구동 모터에는 어렵다.
+3. 질화철 같은 새 자석은 2029년 무렵 상용화를 목표로 하나 대량 생산 실적은 아직 없다.
+4. 재활용은 지금 대부분 공장 부스러기이고, 2035년 무렵 폐기 자석이 크게 늘어 커질 수 있다.
+
+</Box>
+
+<Quiz
+  q="공장 가공 부스러기가 다 쓴 제품 속 자석보다 재활용하기 쉬운 까닭은?"
+  choices={['디스프로슘이 더 많이 들어 있어서', '성분이 알려져 있고 한곳에 모여 있어서', '자석이 아니라서', '법으로 재활용이 정해져 있어서']}
+  answer={1}
+  why="제품 속 자석은 작고 흩어져 있고 붙어 있어 모으고 떼어 내는 비용이 크다. 부스러기는 성분이 같고 한곳에 쌓인다."
+/>
+
+<Quiz
+  q="페라이트 자석으로 전기차 구동 모터를 만들기 어려운 가장 큰 이유는?"
+  choices={['값이 너무 비싸서', '녹이 잘 슬어서', '에너지곱이 작아 같은 힘에 자석과 모터가 커지고 무거워져서', '중국에서만 만들어서']}
+  answer={2}
+  why="페라이트는 싸고 흔하지만 에너지곱이 네오디뮴 자석의 10분의 1 안팎이다."
+/>
+
+[^mining]: Mining.com(블룸버그), "Tesla's vision of EVs without rare earths will spur magnet race": BMW의 전자석(권선형) 모터, 대체 기술 경쟁. https://www.mining.com/web/teslas-vision-of-evs-without-rare-earths-will-spur-magnet-race/
+[^ieee]: IEEE Spectrum, 테슬라의 희토류 없는 영구 자석 모터 기사(2023): 테슬라 발표와 전문가의 회의적 의견. https://spectrum.ieee.org/permanent-magnet-tesla
+[^electrek]: Electrek, 테슬라의 새 희토류 없는 전기차 모터 기사(2026-09-04). https://electrek.co/2026/09/04/teslas-new-rare-earth-free-ev-motor/
+[^ndmag]: Wikipedia, "Neodymium magnet"(자석 종류별 최대 에너지곱 비교 표). https://en.wikipedia.org/wiki/Neodymium_magnet
+[^niron]: Design News, "Niron Develops Rare-Earth-Free Magnets to Power Variable-Flux EV Traction Motors of the Future": 질화철 자석, 혼다 · GM · 스텔란티스 · 마그나 투자, 에너지부 1,750만 달러, 2029년 목표, CES 2026. https://www.designnews.com/automotive-engineering/niron-develops-rare-earth-free-magnets-to-power-variable-flux-ev-traction-motors-of-the-future
+[^adamas]: Adamas Intelligence(2024-10-23): 2035년 폐기물로 나오는 NdFeB 자석 약 20만 톤 추정. https://www.adamasintel.com/?p=13958
+[^apple]: Apple Newsroom, "Apple expands U.S. supply chain with USD 500 million commitment to American rare earth magnets"(2025-07-15). https://www.apple.com/newsroom/2025/07/apple-expands-us-supply-chain-with-500-million-usd-commitment/
+[^usgsh]: U.S. Geological Survey, Mineral Commodity Summaries 2026, "Rare Earths (Heavy)": 국방부의 인디애나주 매리언 재활용 업체 8,000만 달러 대출, 휴스턴 재활용 업체 510만 달러 지원. https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths-heavy.pdf

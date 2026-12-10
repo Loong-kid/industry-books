@@ -1,0 +1,125 @@
+---
+// 네오디뮴 책 1 · 22장: 전기차 구동 모터 하나의 자석에서 NdPr · 디스프로슘 · 희토류 산화물 · 광석 · 값까지 거슬러 계산한다.
+---
+<div class="sim" id="ndc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>전기차 모터 하나의 네오디뮴 계산서</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>모터 최대 출력<output id="ndc-w-out"></output>
+        <input id="ndc-w" type="range" min="50" max="400" step="10" value="150" />
+      </label>
+      <label>출력 100kW당 자석 무게<output id="ndc-i-out"></output>
+        <input id="ndc-i" type="range" min="0.6" max="2.0" step="0.1" value="1.2" />
+      </label>
+      <label>자석 등급(견디는 온도)<output id="ndc-g-out"></output>
+        <select id="ndc-g">
+          <option value="0.3">N(80°C, 디스프로슘 0.3%)</option>
+          <option value="2.8">H(120°C, 2.8%)</option>
+          <option value="4.2" selected>SH(150°C, 4.2%)</option>
+          <option value="6.5">UH(180°C, 6.5%)</option>
+        </select>
+      </label>
+      <label>광산<output id="ndc-m-out"></output>
+        <select id="ndc-m">
+          <option value="mp">미국 마운틴 패스(NdPr 15.9%, 품위 7.1%)</option>
+          <option value="bo">중국 바이윈오보(NdPr 24.7%, 품위 약 5%)</option>
+          <option value="mw">호주 마운트 웰드(NdPr 23.3%, 품위 약 7%)</option>
+        </select>
+      </label>
+      <label>산화디스프로슘 값<output id="ndc-d-out"></output>
+        <select id="ndc-d">
+          <option value="220">중국 안(약 220달러/kg)</option>
+          <option value="3800">로테르담(약 3,800달러/kg)</option>
+        </select>
+      </label>
+    </div>
+    <svg class="ndc-svg" viewBox="0 0 620 270" role="img" aria-label="자석 · 원료 합금 · NdPr 산화물 · 디스프로슘 · 희토류 산화물 · 함께 나오는 란타넘과 세륨 · 광석의 무게를 로그 눈금 가로 막대로 표시">
+      <g id="ndc-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>자석 무게</span><strong id="ndc-mag"></strong></div>
+      <div><span>NdPr 산화물</span><strong id="ndc-ox"></strong></div>
+      <div><span>디스프로슘(금속)</span><strong id="ndc-dy"></strong></div>
+      <div><span>캐야 할 광석</span><strong id="ndc-ore"></strong></div>
+      <div><span>희토류 원료값(NdPr 110달러 + 디스프로슘)</span><strong id="ndc-cost"></strong></div>
+      <div><span>MP 한 분기 NdPr(1,018톤)이면 모터</span><strong id="ndc-mp"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(150kW, SH, 마운틴 패스)에서 자석 1.8kg, NdPr 산화물 약 0.72kg, 디스프로슘 약 100g, 광석 약 107kg이다.</li>
+      <li>NdPr 0.72kg을 얻는 동안 란타넘 · 세륨이 약 3.8kg 함께 나온다. 값은 kg당 1~2달러라 다 합쳐도 몇 달러다. 13장의 "균형 문제"가 이 막대다.</li>
+      <li>광산을 바이윈오보로 바꾸면 같은 NdPr에 희토류 산화물이 약 3분의 1 적게 든다. 광석 속 NdPr 비율이 광산의 값어치를 가른다(6장).</li>
+      <li>디스프로슘 값을 "로테르담"으로 바꿔 보자. 원료값이 약 105달러에서 약 520달러로 뛴다. 같은 모터인데 어디서 원료를 사느냐가 다섯 배를 가른다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 출력 100kW당 자석 1.2kg과 가공 손실(100kW당 합금 0.4kg, 곧 수율 75%)은 아다마스 인텔리전스의 2019년 평균 추정이다(17장). 자석 속 희토류 합계 30%(그중 디스프로슘은 등급별 값, 나머지는 NdPr)와 광석 → 분리 산화물 회수율 60%는 이 책의 가정이다. 광산별 원소 분포(La · Ce · Pr · Nd %)는 공개 표의 값(6장 각주)이고 품위는 마운틴 패스 7.06%(2020 매장량), 바이윈오보 · 마운트 웰드는 보도된 대략값이다. 산화물 → 금속: NdPr 0.857, 디스프로슘 0.871. NdPr 산화물 110달러/kg은 2026년 11월 말 중국 값 환산(약 111달러)과 미국 국방부 하한(110달러)에 맞춘 값, 디스프로슘 값은 16장과 같다. 함께 나오는 란타넘 · 세륨 값은 미국 지질조사국 2025년 평균(1.00 · 1.71달러/kg)으로 계산했다. 사마륨 · 가돌리늄 등 다른 원소는 뺐다.</p>
+</div>
+<style is:global>
+  #ndc-sim .ndc-svg { width: 100%; height: auto; }
+  #ndc-sim .ndc-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #ndc-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('ndc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const W = $('ndc-w') as HTMLInputElement, I = $('ndc-i') as HTMLInputElement, Gs = $('ndc-g') as HTMLSelectElement, Ms = $('ndc-m') as HTMLSelectElement, Ds = $('ndc-d') as HTMLSelectElement;
+    const MINES: Record<string, { la: number; ce: number; pr: number; nd: number; g: number }> = {
+      mp: { la: 34, ce: 48.8, pr: 4.2, nd: 11.7, g: 7.06 },
+      bo: { la: 23, ce: 50, pr: 6.2, nd: 18.5, g: 5 },
+      mw: { la: 23.88, ce: 47.55, pr: 5.16, nd: 18.13, g: 7 },
+    };
+    const RE = 30, YLD = 0.75, REC = 0.6, NDPR = 110, LA = 1.0, CE = 1.71;
+    const kg = (v: number) => (v >= 1000 ? `${(v / 1000).toFixed(2)}톤` : v >= 1 ? `${v.toFixed(v >= 100 ? 0 : 2)}kg` : `${Math.round(v * 1000)}g`);
+    function upd() {
+      const w = +W.value, it = +I.value, dy = +Gs.value, mine = MINES[Ms.value], pd = +Ds.value;
+      const mag = (w / 100) * it, raw = mag / YLD;
+      const ndprM = (raw * (RE - dy)) / 100, ndprOx = ndprM / 0.857;
+      const dyM = (raw * dy) / 100, dyOx = dyM / 0.871;
+      const share = (mine.pr + mine.nd) / 100, reo = ndprOx / share;
+      const laKg = reo * (mine.la / 100), ceKg = reo * (mine.ce / 100);
+      const ore = reo / ((mine.g / 100) * REC);
+      const cost = ndprOx * NDPR + dyOx * pd, coVal = laKg * LA + ceKg * CE;
+      $('ndc-w-out').textContent = `${w}kW`;
+      $('ndc-i-out').textContent = `${it.toFixed(1)}kg`;
+      $('ndc-g-out').textContent = '';
+      $('ndc-m-out').textContent = '';
+      $('ndc-d-out').textContent = '';
+      $('ndc-mag').textContent = kg(mag);
+      $('ndc-ox').textContent = kg(ndprOx);
+      $('ndc-dy').textContent = kg(dyM);
+      $('ndc-ore').textContent = `약 ${kg(ore)}`;
+      $('ndc-cost').textContent = `약 ${Math.round(cost / 5) * 5}달러(란타넘 · 세륨 덤 약 ${coVal.toFixed(0)}달러)`;
+      $('ndc-mp').textContent = `약 ${(1018000 / ndprOx / 10000).toFixed(0)}만 대`;
+      const rows: [string, number, string][] = [
+        ['완성 자석', mag, 'var(--qday)'],
+        ['원료 합금', raw, 'var(--qday)'],
+        ['NdPr 산화물', ndprOx, 'var(--accent)'],
+        ['디스프로슘', dyM, 'var(--accent)'],
+        ['희토류 산화물', reo, 'var(--ink-2)'],
+        ['란타넘 · 세륨', laKg + ceKg, 'var(--ink-2)'],
+        ['광석', ore, 'var(--ink)'],
+      ];
+      const dr = $('ndc-draw'); dr.innerHTML = '';
+      const X0 = 100, X1 = 520, L0 = -2, L1 = 3;
+      const sx = (v: number) => ((Math.log10(Math.max(v, 0.01)) - L0) / (L1 - L0)) * (X1 - X0);
+      [-2, -1, 0, 1, 2, 3].forEach((e) => {
+        const x = X0 + ((e - L0) / (L1 - L0)) * (X1 - X0);
+        dr.appendChild(el('line', { x1: x, x2: x, y1: 6, y2: 246, stroke: 'var(--line)', 'stroke-dasharray': '2 3' }));
+        dr.appendChild(el('text', { x, y: 262, 'text-anchor': 'middle' }, ['10g', '100g', '1kg', '10kg', '100kg', '1톤'][e + 2]));
+      });
+      rows.forEach(([n, v, col], i) => {
+        const y = 10 + i * 34;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 16, 'text-anchor': 'end' }, n));
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(2, sx(v)), height: 22, fill: col, opacity: 0.85 }));
+        dr.appendChild(el('text', { x: X0 + sx(v) + 6, y: y + 16 }, kg(v)));
+      });
+    }
+    [W, I, Gs, Ms, Ds].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

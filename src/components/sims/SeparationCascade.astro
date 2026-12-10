@@ -1,0 +1,93 @@
+---
+// 네오디뮴 책 12장: 분리 계수 β와 목표 순도로 향류 용매 추출에 필요한 단수를 계산한다.
+// 최소 단수는 펜스케 식(전환류), 실제 단수는 특허 두 예에서 역산한 배수(약 3.8배)를 곱한 근사.
+---
+<div class="sim" id="nsx-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>네오디뮴과 프라세오디뮴을 가르는 데 몇 단이 드나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>추출제(분리 계수 β)<output id="nsx-p-out"></output>
+        <select id="nsx-p">
+          <option value="1.4">PC-88A(중국명 P507), Nd/Pr 1.4</option>
+          <option value="2.5">새 추출제 DODGAA, Nd/Pr 2.5</option>
+          <option value="custom">직접 정하기</option>
+        </select>
+      </label>
+      <label>분리 계수 β<output id="nsx-b-out"></output>
+        <input id="nsx-b" type="range" min="1.1" max="6" step="0.05" value="1.4" />
+      </label>
+      <label>네오디뮴 제품 순도<output id="nsx-n-out"></output>
+        <input id="nsx-n" type="range" min="90" max="99.99" step="0.01" value="99.9" />
+      </label>
+      <label>프라세오디뮴 제품 순도<output id="nsx-r-out"></output>
+        <input id="nsx-r" type="range" min="90" max="99.99" step="0.01" value="99.5" />
+      </label>
+    </div>
+    <svg class="nsx-svg" viewBox="0 0 620 150" role="img" aria-label="믹서-세틀러 단을 작은 칸으로 늘어놓고, 칸마다 네오디뮴 비율을 색으로 표시한 그림">
+      <g id="nsx-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>최소 단수(이론, 무한 환류)</span><strong id="nsx-min"></strong></div>
+      <div><span>실제 단수 추정(× 3.8)</span><strong id="nsx-real"></strong></div>
+      <div><span>β 1.4 대비 단수</span><strong id="nsx-rel"></strong></div>
+      <div><span>한 단에서 Nd:Pr 비가 바뀌는 배수</span><strong id="nsx-step"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(PC-88A, Nd 99.9% · Pr 99.5%)에서 최소 약 36단, 실제 약 140단이다. 특허의 비교 예가 바로 이 조건에서 추출 72단 + 세정 72단을 썼다.</li>
+      <li>추출제를 DODGAA(β 2.5)로 바꾸면 최소 약 13단, 실제 약 50단으로 줄어든다. 특허는 24 + 24단을 썼다. 분리 계수가 1.4에서 2.5로 바뀌었을 뿐인데 공장 길이가 3분의 1이 된다.</li>
+      <li>"직접 정하기"로 두고 β를 1.2로 내려 보자. 단수가 β 1.4의 약 1.8배로 는다. 이웃 희토류일수록 β가 1에 가깝고, 그래서 공장이 길어진다.</li>
+      <li>두 순도를 99%로 낮추면 단수가 4분의 3쯤으로 준다. 자석에는 Nd와 Pr을 가르지 않은 NdPr 산화물을 그대로 쓰므로, 이 두 원소를 끝까지 가를 필요가 없다(13장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 최소 단수는 펜스케 식 N = ln[(xN ÷ (1 − xN)) × (xP ÷ (1 − xP))] ÷ ln β (전환류, 각 단이 평형에 도달한다고 가정). 실제 단수는 최소 단수에 3.8을 곱했다. 이 배수는 신에쓰화학 특허(US8177881B2)의 두 예(β 1.4에서 144단, β 2.5에서 48단, 둘 다 Nd 99.9% · Pr 약 99.5%)를 이 식에 넣어 역산한 값(약 4.0, 3.6)의 평균으로, 이 책의 가정이다. 실제 공장의 단수는 환류비 · 유량 · 회수율 목표에 따라 다르다. 그림의 칸 색은 전환류에서 한 단마다 Nd:Pr 비가 β배씩 바뀐다고 보고 그린 이상적 분포다.</p>
+</div>
+<style is:global>
+  #nsx-sim .nsx-svg { width: 100%; height: auto; }
+  #nsx-sim .nsx-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #nsx-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('nsx-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const P = $('nsx-p') as HTMLSelectElement, B = $('nsx-b') as HTMLInputElement, N = $('nsx-n') as HTMLInputElement, R = $('nsx-r') as HTMLInputElement;
+    const FAC = 3.8;
+    const nmin = (b: number, xn: number, xp: number) => Math.log((xn / (1 - xn)) * (xp / (1 - xp))) / Math.log(b);
+    function upd() {
+      if (P.value !== 'custom') B.value = P.value;
+      B.disabled = P.value !== 'custom';
+      const b = +B.value, xn = +N.value / 100, xp = +R.value / 100;
+      const m = nmin(b, xn, xp), real = m * FAC, ref = nmin(1.4, xn, xp);
+      $('nsx-p-out').textContent = '';
+      $('nsx-b-out').textContent = b.toFixed(2);
+      $('nsx-n-out').textContent = `${(+N.value).toFixed(2)}%`;
+      $('nsx-r-out').textContent = `${(+R.value).toFixed(2)}%`;
+      $('nsx-min').textContent = `약 ${Math.round(m)}단`;
+      $('nsx-real').textContent = `약 ${Math.round(real / 5) * 5}단`;
+      $('nsx-rel').textContent = `${(m / ref).toFixed(2)}배`;
+      $('nsx-step').textContent = `${b.toFixed(2)}배`;
+      const dr = $('nsx-draw'); dr.innerHTML = '';
+      const n = Math.min(Math.round(real), 240);
+      const X0 = 20, W = 580, per = W / n, h = 46, y = 40;
+      // 단 i의 Nd 비율: 한쪽 끝 Pr 제품(Nd 1 − xp)에서 다른 끝 Nd 제품(xn)까지 로그 비가 고르게 변한다고 근사
+      const r0 = Math.log((1 - xp) / xp), r1 = Math.log(xn / (1 - xn));
+      for (let i = 0; i < n; i++) {
+        const r = r0 + ((r1 - r0) * (i + 0.5)) / n;
+        const f = 1 / (1 + Math.exp(-r));
+        const hue = 200 - 170 * f;
+        dr.appendChild(el('rect', { x: X0 + i * per, y, width: Math.max(per - (per > 4 ? 1 : 0), 0.8), height: h, fill: `hsl(${hue} 55% 55%)` }));
+      }
+      dr.appendChild(el('text', { x: X0, y: 28 }, `프라세오디뮴 제품 쪽(Pr ${(xp * 100).toFixed(1)}%)`));
+      dr.appendChild(el('text', { x: X0 + W, y: 28, 'text-anchor': 'end' }, `네오디뮴 제품 쪽(Nd ${(xn * 100).toFixed(1)}%)`));
+      dr.appendChild(el('text', { x: X0 + W / 2, y: 108, 'text-anchor': 'middle' }, `믹서-세틀러 ${n}단 (칸 하나가 한 단, 색은 그 단의 Nd 비율)`));
+      dr.appendChild(el('text', { x: X0 + W / 2, y: 130, 'text-anchor': 'middle' }, `원료 Nd:Pr 비는 이 사이 어딘가에서 들어간다`));
+    }
+    [P, B, N, R].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

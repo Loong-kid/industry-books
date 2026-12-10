@@ -1,0 +1,102 @@
+---
+// 네오디뮴 책 16장: 모터 자석이 견딜 온도를 고르면 등급 · 디스프로슘 함량 · 디스프로슘 값이 나온다.
+// 중국 안 값과 로테르담 값의 차이(2026년 말 15배 넘게)를 바로 비교한다.
+---
+<div class="sim" id="nmg-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>뜨거운 모터에는 디스프로슘이 얼마나 드나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>자석이 견뎌야 할 최고 온도<output id="nmg-t-out"></output>
+        <input id="nmg-t" type="range" min="60" max="220" step="5" value="150" />
+      </label>
+      <label>모터 한 대의 자석 무게<output id="nmg-m-out"></output>
+        <input id="nmg-m" type="range" min="0.2" max="5" step="0.1" value="1.8" />
+      </label>
+      <label>입계 확산으로 줄이는 디스프로슘<output id="nmg-g-out"></output>
+        <input id="nmg-g" type="range" min="0" max="80" step="5" value="0" />
+      </label>
+      <label>산화디스프로슘 값<output id="nmg-p-out"></output>
+        <select id="nmg-p">
+          <option value="220">중국 안, 2026년 11월 말(약 220달러/kg)</option>
+          <option value="3800">로테르담 보세, 2026년 11월 말(약 3,800달러/kg)</option>
+          <option value="239">2025년 평균, 중국 본선 인도(239달러/kg)</option>
+        </select>
+      </label>
+    </div>
+    <svg class="nmg-svg" viewBox="0 0 620 210" role="img" aria-label="자석 등급 일곱 개를 최고 사용 온도 순으로 놓고, 막대 높이로 디스프로슘 함량을 표시. 고른 온도에 맞는 등급을 강조">
+      <g id="nmg-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>필요한 등급</span><strong id="nmg-grade"></strong></div>
+      <div><span>디스프로슘 함량(무게 %)</span><strong id="nmg-dy"></strong></div>
+      <div><span>모터 한 대의 디스프로슘</span><strong id="nmg-kg"></strong></div>
+      <div><span>디스프로슘 값(산화물 기준)</span><strong id="nmg-cost"></strong></div>
+      <div><span>NdPr 값(산화물 110달러/kg 가정)</span><strong id="nmg-ndpr"></strong></div>
+      <div><span>희토류 원료값 중 디스프로슘 몫</span><strong id="nmg-share"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(150°C, 1.8kg)은 SH 등급, 디스프로슘 약 4.2%, 모터 한 대에 약 76g이다. 중국 안 값이면 약 19달러로, NdPr 값(약 60달러)의 3분의 1쯤이다.</li>
+      <li>값을 "로테르담"으로 바꿔 보자. 같은 76g이 약 330달러가 되어 NdPr 값의 5배를 넘는다. 2025년 4월 중국 수출 허가제 이후 중국 밖에서 벌어진 일이다(20장).</li>
+      <li>입계 확산 절감을 60%로 올리면 디스프로슘이 약 30g으로 준다. 같은 온도를 견디면서 디스프로슘을 아끼는 기술이 왜 경쟁의 핵심인지 보인다.</li>
+      <li>온도를 80°C로 내리면 N 등급이 되어 디스프로슘이 거의 필요 없다. 냉각을 잘하는 모터 설계가 곧 디스프로슘 절약이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 등급별 최고 사용 온도(N 80 · M 100 · H 120 · SH 150 · UH 180 · EH 200 · AH 220°C)는 자석 판매사 표의 흔한 값이고, 디스프로슘 함량(N 0.5 미만 · M 1.4 · H 2.8 · SH 4.2 · UH 6.5 · EH 8.5~11%)은 미국 에너지부 공급망 평가의 등급 표를 옮긴 2차 자료다(희토류 합계 30% 가정). N은 0.3%, EH는 범위의 가운데 9.75%로 놓았고, 그 표에 없는 AH의 11%는 이 책의 가정이다. 입계 확산의 절감률은 회사 · 등급마다 다르다(16장). 산화디스프로슘 → 디스프로슘 금속 0.871배, NdPr 산화물 → 금속 0.857배. 중국 안 값은 1kg 1,585위안을 1달러 7.1위안으로 환산했고(환율은 가정), 로테르담 값은 보도된 3,400~4,200달러의 가운데다. 완성 자석 기준이며 가공 손실은 넣지 않았다(22장 계산기는 넣는다).</p>
+</div>
+<style is:global>
+  #nmg-sim .nmg-svg { width: 100%; height: auto; }
+  #nmg-sim .nmg-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #nmg-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('nmg-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const T = $('nmg-t') as HTMLInputElement, M = $('nmg-m') as HTMLInputElement, G = $('nmg-g') as HTMLInputElement, Pr = $('nmg-p') as HTMLSelectElement;
+    const GR: [string, number, number][] = [['N', 80, 0.3], ['M', 100, 1.4], ['H', 120, 2.8], ['SH', 150, 4.2], ['UH', 180, 6.5], ['EH', 200, 9.75], ['AH', 220, 11]];
+    const NDPR = 110, RE = 30;
+    function upd() {
+      const t = +T.value, m = +M.value, g = +G.value / 100, p = +Pr.value;
+      const idx = GR.findIndex((x) => x[1] >= t);
+      const [name, tmax, dy0] = GR[idx];
+      const dy = dy0 * (1 - g);
+      const dyKg = (m * dy) / 100, dyOx = dyKg / 0.871, cost = dyOx * p;
+      const ndprKg = (m * (RE - dy0)) / 100, ndprCost = (ndprKg / 0.857) * NDPR;
+      $('nmg-t-out').textContent = `${t}°C`;
+      $('nmg-m-out').textContent = `${m.toFixed(1)}kg`;
+      $('nmg-g-out').textContent = `${Math.round(g * 100)}%`;
+      $('nmg-p-out').textContent = '';
+      $('nmg-grade').textContent = `${name} (최고 ${tmax}°C)`;
+      $('nmg-dy').textContent = `${dy.toFixed(1)}%`;
+      $('nmg-kg').textContent = `${Math.round(dyKg * 1000)}g`;
+      $('nmg-cost').textContent = `약 ${cost >= 100 ? Math.round(cost / 10) * 10 : cost.toFixed(1)}달러`;
+      $('nmg-ndpr').textContent = `약 ${Math.round(ndprCost)}달러`;
+      $('nmg-share').textContent = `${Math.round((cost / (cost + ndprCost)) * 100)}%`;
+      const dr = $('nmg-draw'); dr.innerHTML = '';
+      const X0 = 50, X1 = 600, Y0 = 170, H = 140;
+      const sx = (v: number) => X0 + ((v - 60) / (230 - 60)) * (X1 - X0);
+      const sy = (v: number) => Y0 - (v / 12) * H;
+      [0, 4, 8, 12].forEach((v) => {
+        dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'var(--line)', 'stroke-dasharray': '2 3' }));
+        dr.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, `${v}%`));
+      });
+      GR.forEach(([n, tm, d], i) => {
+        const x = sx(tm) - 16;
+        const on = i === idx;
+        dr.appendChild(el('rect', { x, y: sy(d), width: 32, height: Y0 - sy(d), fill: on ? 'var(--accent)' : 'var(--ink-2)', opacity: on ? 0.9 : 0.35 }));
+        dr.appendChild(el('text', { x: x + 16, y: sy(d) - 5, 'text-anchor': 'middle' }, `${n} ${d}%`));
+        dr.appendChild(el('text', { x: x + 16, y: Y0 + 16, 'text-anchor': 'middle' }, `${tm}°C`));
+      });
+      dr.appendChild(el('line', { x1: sx(t), x2: sx(t), y1: 20, y2: Y0, stroke: 'var(--qday)', 'stroke-width': 2 }));
+      dr.appendChild(el('text', { x: sx(t) + 4, y: 26 }, `고른 온도 ${t}°C`));
+      dr.appendChild(el('text', { x: X0, y: 204 }, '막대 = 등급별 디스프로슘 함량(입계 확산 전), 아래 = 최고 사용 온도'));
+    }
+    [T, M, G, Pr].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>
