@@ -1,0 +1,99 @@
+---
+// 은 책 12장: 태양전지 와트당 은 사용량(mg/W)과 한 해 설치량으로 태양광이 쓰는 은, 은 1톤이 만드는 MW, 모듈 값 가운데 은의 몫을 계산한다.
+---
+<div class="sim" id="agv-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>태양전지 1W에 든 은</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>셀 종류<output id="agv-c-out"></output>
+        <span class="agv-btns" id="agv-c">
+          <button type="button" data-v="10">PERC 약 10mg</button>
+          <button type="button" data-v="13" class="on">TOPCon 약 13mg</button>
+          <button type="button" data-v="22">이종접합 약 22mg</button>
+          <button type="button" data-v="1.1">구리 도금 TOPCon(시험 설비) 1.1mg</button>
+        </span>
+      </label>
+      <label>와트당 은(mg/W)<output id="agv-m-out"></output>
+        <input id="agv-m" type="range" min="0.5" max="30" step="0.1" value="13" />
+      </label>
+      <label>한 해 설치(GW)<output id="agv-gw-out"></output>
+        <input id="agv-gw" type="range" min="100" max="1200" step="10" value="660" />
+      </label>
+      <label>은값(달러/온스)<output id="agv-p-out"></output>
+        <input id="agv-p" type="range" min="15" max="125" step="0.1" value="47.4" />
+      </label>
+      <label>모듈 값(달러/W)<output id="agv-mp-out"></output>
+        <input id="agv-mp" type="range" min="0.06" max="0.4" step="0.002" value="0.108" />
+      </label>
+    </div>
+    <svg class="agv-svg" viewBox="0 0 620 150" role="img" aria-label="태양광이 쓰는 은을 세계 광산 생산과 2025년 태양광 은 수요에 견준 막대">
+      <g id="agv-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>1GW에 드는 은</span><strong id="agv-pergw"></strong></div>
+      <div><span>은 1톤으로 만드는 태양전지</span><strong id="agv-mw"></strong></div>
+      <div><span>한 해 태양광이 쓰는 은</span><strong id="agv-tot"></strong></div>
+      <div><span>2025년 세계 광산 생산(2만 6천 t) 대비</span><strong id="agv-share"></strong></div>
+      <div><span>1W 속 은의 값</span><strong id="agv-cw"></strong></div>
+      <div><span>모듈 값 가운데 은의 몫</span><strong id="agv-ms"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(TOPCon 13mg/W, 660GW)에서 태양광이 쓰는 은은 약 8,600톤, 세계 광산 생산의 3분의 1이다. 실제 2025년 태양광 은 수요는 약 5,800톤이었다. 셀마다 은을 덜 쓰고(평균이 13mg보다 낮다), 설치와 생산 시점이 다르기 때문이다.</li>
+      <li>은값을 2026년 1월 수준(약 92달러)으로 올리자. 은이 모듈 값의 3분의 1을 넘는다. 2025~2026년 셀 회사들이 은을 서둘러 줄이고 구리로 바꾼 까닭이다.</li>
+      <li>"구리 도금 TOPCon"을 고르자. 1.1mg/W면 같은 은 1톤으로 900MW 넘게 만든다. 2026년 시험 설비의 값이라 양산과는 거리가 있다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">셀별 은 사용량은 Solar Power World(2026-03)의 대략값(PERC 약 10, TOPCon 약 13, 이종접합 약 22mg/W)과 프라운호퍼 ISE의 2026년 시험 설비 값(1.1mg/Wp)이다. 1GW × 1mg/W = 1톤이다. 설치 기본값 660GW는 2025년 세계 신규 설치 추정(655~692GW, 「태양광」 1장)의 가운데쯤이다. 은값 기본값은 2026년 11월 월평균(세계은행), 모듈 값 기본값은 2026년 8월 중국 본선 인도 값 와트당 0.108달러(OPIS, 「태양광」 인용)다. 2025년 태양광 은 수요 1억 8,660만 온스(약 5,800톤)는 실버 인스티튜트 수치다. 제조 손실과 재고는 무시했다.</p>
+</div>
+<style is:global>
+  #agv-sim .agv-svg { width: 100%; height: auto; }
+  #agv-sim .agv-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #agv-sim .agv-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #agv-sim .agv-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #agv-sim .agv-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('agv-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const mE = $('agv-m') as HTMLInputElement, gwE = $('agv-gw') as HTMLInputElement, pE = $('agv-p') as HTMLInputElement, mpE = $('agv-mp') as HTMLInputElement;
+    const MINE = 26000, PV25 = 186.6e6 / 32150.7;
+    const fmt = (n: number, d = 0) => n.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d });
+    function upd() {
+      const mg = +mE.value, gw = +gwE.value, p = +pE.value, mp = +mpE.value;
+      $('agv-c-out').textContent = '';
+      $('agv-m-out').textContent = `${fmt(mg, 1)}mg/W`;
+      $('agv-gw-out').textContent = `${gw}GW`;
+      $('agv-p-out').textContent = `${fmt(p, 1)}달러`;
+      $('agv-mp-out').textContent = `${fmt(mp, 3)}달러`;
+      document.querySelectorAll<HTMLButtonElement>('#agv-c button').forEach((b) => b.classList.toggle('on', Math.abs(+b.dataset.v! - mg) < 0.05));
+      const tot = mg * gw;
+      $('agv-pergw').textContent = `${fmt(mg, 1)}t`;
+      const mw = 1000 / mg;
+      $('agv-mw').textContent = mw >= 1000 ? `${fmt(mw / 1000, 2)}GW` : `${fmt(mw)}MW`;
+      const oz = tot * 32150.7; $('agv-tot').textContent = `${fmt(tot)}t (약 ${oz >= 1e8 ? `${Math.floor(oz / 1e8)}억 ${fmt(Math.round((oz % 1e8) / 1e6) * 100)}만` : `${fmt(Math.round(oz / 1e4))}만`} 온스)`;
+      $('agv-share').textContent = `${fmt(tot / MINE * 100, 1)}%`;
+      const cw = mg / 1000 * p / 31.1035;
+      $('agv-cw').textContent = `${fmt(cw * 100, 2)}센트`;
+      $('agv-ms').textContent = `${fmt(cw / mp * 100, 1)}%`;
+      const dr = $('agv-draw'); dr.innerHTML = '';
+      const rows: [string, number, string][] = [['이 설정의 태양광 은', tot, 'var(--accent)'], ['2025년 실제 태양광 은', PV25, 'var(--qday)'], ['2025년 세계 광산', MINE, 'var(--surface-2)']];
+      const X0 = 150, X1 = 600, VMAX = 36000;
+      rows.forEach(([lab, v, c], k) => {
+        const y = 10 + k * 40, w = Math.min(v, VMAX) / VMAX * (X1 - X0);
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 17, 'text-anchor': 'end' }, lab));
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(2, w), height: 24, fill: c, stroke: 'var(--line)' }));
+        dr.appendChild(el('text', { x: Math.min(X0 + w + 6, X1 - 4), y: y + 17, 'text-anchor': X0 + w > X1 - 70 ? 'end' : 'start' }, `${fmt(v)}t${v > VMAX ? '(잘림)' : ''}`));
+      });
+      dr.appendChild(el('text', { x: X0, y: 143 }, '단위: 톤(은 함량)'));
+    }
+    document.querySelectorAll<HTMLButtonElement>('#agv-c button').forEach((b) => b.addEventListener('click', () => { mE.value = b.dataset.v!; upd(); }));
+    [mE, gwE, pE, mpE].forEach((z) => z.addEventListener('input', upd));
+    upd();
+  }
+</script>

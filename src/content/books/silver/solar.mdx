@@ -1,0 +1,102 @@
+---
+title: "태양전지: 와트당 몇 밀리그램"
+part: p3
+order: 12
+question: "태양전지는 은을 얼마나 쓰고, 은값이 오르자 무슨 일이 일어났나?"
+goals:
+  - "셀 구조별 와트당 은 사용량(mg/W)을 안다"
+  - "설치량 · mg/W · 은값으로 태양광 은 수요와 모듈 값 속 은의 몫을 계산한다"
+  - "은 절감과 구리 대체가 2025~2026년 수요를 줄인 과정을 본다"
+status: draft
+updated: 2026-12-11
+asOf: 2026-12-11
+---
+
+## 한 문장으로
+
+태양전지는 셀 표면의 가는 은 전극으로 전기를 모으는데, 와트당 10~22mg인 은이 2026년 초 값으로 모듈 값의 3분의 1을 넘보자 셀 회사들은 은을 깎고 구리로 바꾸기 시작했고, 태양광 은 수요는 2025년부터 줄었다.
+
+## 셀 위의 은
+
+실리콘 태양전지 앞면의 가는 선(<Term en="Finger" tip="핑거. 태양전지 표면에 인쇄한 머리카락 굵기의 은 전극 선. 빛이 만든 전류를 모아 굵은 버스바로 보낸다">핑거</Term>)과 그 선을 잇는 굵은 선(버스바)이 빛이 만든 전류를 모은다. 이 전극은 은 페이스트를 스크린 인쇄한 뒤 구워서 만든다(11장의 페이스트와 같다). 전극이 굵으면 저항이 줄지만 빛을 가리고, 가늘면 빛은 덜 가리지만 저항이 커진다. 그 사이에서 은의 양이 정해진다.
+
+셀 구조에 따라 은이 다르게 든다. 2026년 Solar Power World가 업계 추정을 인용해 정리한 대략값은 다음과 같다.[^spw] <Claim level="press" />
+
+| 셀 구조 | 와트당 은 | 은 1톤으로 만드는 셀 |
+|---|---|---|
+| PERC | 약 10mg | 약 100MW |
+| <Term en="TOPCon" tip="터널 산화막 패시베이션 접촉 셀. 얇은 산화막과 도핑한 다결정 실리콘 층으로 표면 손실을 줄인 실리콘 태양전지. 약 700℃에서 전극을 굽는다">TOPCon</Term> | 약 13mg | 약 77MW |
+| <Term en="Heterojunction" tip="이종접합 셀(HJT). 결정 실리콘 양면에 비정질 실리콘 박막을 입힌 고효율 태양전지. 약 200℃의 낮은 온도로 만들어 저온 경화 은 페이스트를 쓴다">이종접합(HJT)</Term> | 약 22mg | 약 45MW |
+
+1GW에 1mg/W면 은 1톤이다. 그러니 와트당 mg 숫자가 곧 GW당 톤이다. 효율이 높은 차세대 셀(TOPCon · 이종접합)이 오히려 은을 더 쓴다. 이종접합은 앞뒤 양면 전극 모두에 은 페이스트를 쓰고[^spw] <Claim level="press" />, 낮은 온도 공정이라 높은 온도로 굽는 보통 은 페이스트 대신 저온 경화 은 페이스트나 구리 도금이 필요하다(「태양광」). 시장의 주류가 PERC에서 TOPCon으로 옮겨 간 것은 셀당 은을 늘리는 방향이었다.
+
+## 계산기
+
+와트당 은, 한 해 설치량, 은값, 모듈 값을 바꿔 태양광이 쓰는 은과 모듈 값 속 은의 몫을 보자. 설치 기본값 660GW는 2025년 세계 신규 설치 추정(655~692GW)의 가운데쯤이다.[^solar] <Claim level="press" />
+
+<AgPvSilver />
+
+기본값(TOPCon 13mg/W, 660GW)에서 태양광 은은 약 8,600톤이 나온다. 실제 2025년 태양광 은 수요는 1억 8,660만 온스, 약 5,800톤이었다.[^pvmag] <Claim level="press" /> 5,800톤을 660GW로 나누면 와트당 약 8.8mg이다. 반면 국제 태양광 기술 로드맵(ITRPV)은 2024년 출하된 모듈 703GW의 셀이 은 약 8,617톤, 그해 세계 은 공급의 27.6%를 썼다고 추정했다(와트당 약 12.3mg).[^spw] <Claim level="press" /> 같은 2024년을 두고 실버 인스티튜트의 태양광 수요(2025년 값 1억 8,660만 온스가 6% 감소였으므로 약 6,200톤)와 2,400톤 넘게 차이가 난다. 집계마다 대상(출하 · 설치 · 생산)과 방법이 다르다. 계산기는 크기를 가늠하는 도구이지 수요 예측이 아니다.
+
+## 값이 바꾼 것
+
+2026년 11월 월평균 은값(온스당 47.4달러)과 13mg/W로 계산하면 1W 속 은은 약 2센트어치다. 모듈 값을 와트당 0.108달러(2026년 8월 중국 본선 인도, OPIS)로 잡으면 약 18%다.[^solar] <Claim level="press" /> 은값이 2026년 1월 월평균 92달러였을 때는 같은 계산으로 3분의 1을 넘었다.
+
+셀 회사들의 대응은 두 갈래였다.
+
+- 덜 쓰기(<Term en="Thrifting" tip="절감. 같은 제품을 만들면서 비싼 재료의 양을 줄이는 일. 태양전지에서는 전극을 가늘게 하고 페이스트 배합을 바꿔 셀당 은을 줄이는 것">절감</Term>): 전극을 더 가늘게, 버스바를 더 많고 가늘게, 페이스트 배합을 바꿔 셀당 은을 줄인다.
+- 바꾸기(대체): 은 대신 구리를 쓴다. 은을 입힌 구리 분말 페이스트, 구리 도금 전극 등이다. 중국 롱지는 2026년 2분기부터 은 대신 비귀금속을 쓰기 시작한다고 밝혔다.[^spw] <Claim level="press" />
+
+pv magazine은 실버 인스티튜트의 분석을 인용해, 치열한 경쟁과 원자재 값 상승 속에서 모듈 회사들이 절감과 대체 금속화를 서둘렀다고 적었다. 그 결과 2025년 태양광 은 수요는 6% 줄었고, 2026년에는 19% 더 줄어 약 1억 5,100만 온스가 될 것으로 보았다.[^pvmag] <Claim level="press" /> 메탈스 포커스는 11월에 2026년 태양광 은 수요가 약 20% 줄 것으로 보았다.[^kitco] <Claim level="press" /> 설치량이 크게 줄지 않았는데도 은 수요가 줄었다는 것이 핵심이다.
+
+## 구리로 가는 길
+
+구리로의 전환은 실험실과 공장 양쪽에서 진행 중이다.
+
+- 프라운호퍼 ISE는 2026년 4월, 레이저 패터닝과 니켈 · 구리 · 은 전기 도금을 합친 공정으로 TOPCon 셀의 은 사용량을 평균 와트당 10~12mg에서 1.1mg까지 줄였다고 발표했다. 시험 설비(파일럿)의 묶음 생산 결과다.[^ise] <Claim level="press" />
+- 같은 연구소는 2025년 4월, 앞면에 은-구리 페이스트, 뒷면에 순수 구리 페이스트를 인쇄해 은을 산업 표준의 10분의 1(와트당 1.4mg)만 쓰는 이종접합 셀을 실험실에서 만들었다.[^pvtech] <Claim level="press" />
+- 중국 아이코는 후면 전극 모듈에서 은 페이스트 납땜 대신 자체 구리 전기 도금 연결을 쓴다. ITRPV는 모든 셀 구조에서 셀당 은이 줄어들 것으로 본다.[^spw] <Claim level="press" />
+
+구리는 은과 달리 부식되고, 전압과 습기 아래에서 실리콘 속으로 퍼져 들어갈 수 있어 흔히 니켈 같은 확산 방지층을 깐다. 약 700℃에서 굽는 TOPCon이 약 200℃의 이종접합보다 산화 위험이 크다. 양산 규모의 구리 금속화는 아직 2~3년의 역사밖에 없다는 평가도 있다.[^spw] <Claim level="press" /> 그래서 전환은 값이 비쌀 때 빨라지고, 값이 내리면 느려질 수 있다. 은값이 2026년 11월 47달러대로 내려온 것이 전환 속도를 얼마나 늦출지는 지켜볼 일이다.
+
+<Box kind="check">
+
+2025 · 2026년 세계 셀 생산의 구조별 몫(PERC · TOPCon · 이종접합 · 후면 전극)과 실제 평균 mg/W 추세는 ITRPV 원문으로 확인하지 못했다(부록 D).
+
+</Box>
+
+<Box kind="silver">
+
+열두째 줄: 태양전지라면. 은 1톤은 TOPCon(13mg/W) 약 77MW, PERC(10mg/W) 100MW, 이종접합(22mg/W) 약 45MW다. 구리 도금 TOPCon 시험 셀(1.1mg/W)이면 약 909MW다. 77MW는 한국 가정 지붕 태양광(3kW 가정) 약 2만 6천 집 분이다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 와트당 mg이 곧 GW당 톤이다. PERC 약 10, TOPCon 약 13, 이종접합 약 22mg/W.
+2. 은값 47달러에 13mg/W면 은은 모듈 값의 약 18%, 92달러면 3분의 1이 넘는다.
+3. 절감과 구리 대체로 태양광 은 수요는 2025년 6%, 2026년 약 20% 줄 것으로 보인다.
+4. 시험 설비와 실험실은 와트당 1.1~1.4mg까지 내려왔다. 전환 속도는 은값을 따른다.
+
+</Box>
+
+<Quiz
+  q="와트당 은 13mg인 셀 1GW에 드는 은은?"
+  choices={['1.3톤', '13톤', '130톤', '1,300톤']}
+  answer={1}
+  why="1GW × 13mg/W = 13 × 10⁹mg = 13톤이다."
+/>
+
+<Quiz
+  q="2025~2026년 태양광 은 수요가 줄어든 주된 까닭은?"
+  choices={['태양광 설치가 절반으로 줄었다', '은값 상승에 셀 회사들이 은을 깎고 구리로 바꿨다', '태양전지에서 은이 필요 없어졌다', '중국이 은 수출을 막았다']}
+  answer={1}
+  why="설치량은 크게 줄지 않았고, 절감과 대체 금속화가 셀당 은을 줄였다."
+/>
+
+[^spw]: Solar Power World, "Solar panels are trying to use less silver. Is that wise?"(2026-03-16, 셀별 은 사용량, ITRPV 2024년 추정, 구리의 위험, 롱지 · 아이코). https://www.solarpowerworldonline.com/2026/03/solar-panels-are-trying-to-use-less-silver-is-that-wise/
+[^solar]: 「태양광」 1 · 20장의 인용: 2025년 세계 신규 설치(BloombergNEF 655 · SolarPower Europe 664 · IEA-PVPS 692GW), 모듈 값(OPIS 2026-08, 와트당 0.108달러). https://loong-kid.github.io/industry-books/solar/
+[^pvmag]: pv magazine, "Silver demand from PV industry expected to drop 19% this year"(2026-04-15). https://www.pv-magazine.com/2026/04/15/silver-demand-from-pv-industry-expected-to-drop-19-this-year/
+[^kitco]: Kitco, "Silver market remains resilient despite price volatility and weakening industrial demand – Metals Focus"(2026-11-13). https://www.kitco.com/news/article/2026-11-13/silver-market-remains-resilient-despite-price-volatility-and-weakening
+[^ise]: 프라운호퍼 ISE, "Silver Consumption in TOPCon Solar Cells Reduced by Factor 10"(2026-04-08). https://www.ise.fraunhofer.de/en/press-media/news/2026/silver-consumption-in-topcon-solar-cells-reduced-by-factor-ten.html
+[^pvtech]: PV Tech, "Fraunhofer ISE unveils new HJT cell using one-tenth of silver"(2025-04-28). https://www.pv-tech.org/fraunhofer-ise-unveils-new-hjt-cell-using-one-tenth-of-silver

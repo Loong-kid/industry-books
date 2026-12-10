@@ -1,0 +1,102 @@
+---
+// 은 책 5장: 은을 주로 캐는 광산인지, 납 · 아연 · 구리 · 금 광산의 부산물인지에 따라 은 1톤에 깨야 할 돌과 함께 나오는 주 금속을 계산한다.
+---
+<div class="sim" id="agr-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>은 1톤에 깨야 할 돌</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>광산 종류<output id="agr-h-out"></output>
+        <select id="agr-h">
+          <option value="pri">은이 주인 광산(1차 은)</option>
+          <option value="pbzn" selected>납 · 아연 광산</option>
+          <option value="cu">구리 광산</option>
+          <option value="au">금 광산</option>
+        </select>
+      </label>
+      <label>은 품위(g/t)<output id="agr-g-out"></output>
+        <input id="agr-g" type="range" min="0" max="300" step="1" value="178" />
+      </label>
+      <label>은 회수율<output id="agr-r-out"></output>
+        <input id="agr-r" type="range" min="30" max="95" step="1" value="75" />
+      </label>
+      <label>얻을 은(t)<output id="agr-t-out"></output>
+        <input id="agr-t" type="range" min="1" max="100" step="1" value="1" />
+      </label>
+    </div>
+    <svg class="agr-svg" viewBox="0 0 620 200" role="img" aria-label="깨야 할 광석, 같은 은이 든 평균 지각, 함께 나오는 주 금속, 얻는 은의 무게를 로그 막대로 비교">
+      <g id="agr-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>깨야 할 광석</span><strong id="agr-ore"></strong></div>
+      <div><span>평균 지각(0.08g/t) 대비 농집</span><strong id="agr-enr"></strong></div>
+      <div><span>함께 나오는 주 금속</span><strong id="agr-co"></strong></div>
+      <div><span>주 금속 ÷ 은(무게)</span><strong id="agr-ratio"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"납 · 아연 광산"의 기본값(은 60g/t, 회수 75%)에서 은 1톤에 광석 약 2만 2천 톤을 깬다. 그 돌에서 납과 아연이 약 1,500톤 나온다. 무게로는 은이 덤이다.</li>
+      <li>"구리 광산"으로 바꾸자. 은 4g/t에서는 광석이 38만 톤을 넘고, 구리가 2천 톤 넘게 함께 나온다. 큰 구리 광산 하나가 은도 많이 내는 까닭이다.</li>
+      <li>"은이 주인 광산"은 250g/t로 깰 돌이 약 4,700톤으로 줄어든다. 품위 막대를 왼쪽 끝(1g/t)과 오른쪽 끝(1,000g/t)으로 옮겨 돌의 무게가 몇 자리씩 바뀌는지 보자.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">광산 종류별 기본 품위와 회수율, 주 금속의 품위와 회수율은 설명을 위한 가정이다. 1차 은 250g/t · 85%, 납 · 아연 은 60g/t · 75%와 납+아연 8% · 85%, 구리 은 4g/t · 65%와 구리 0.6% · 88%, 금 은 3g/t · 50%와 금 1g/t · 90%. 실제 광산은 이보다 훨씬 넓게 퍼져 있다. 평균 지각의 은 0.08ppm(g/t)은 위키백과 "Silver"를 따랐다. 막대는 로그 눈금이다.</p>
+</div>
+<style is:global>
+  #agr-sim .agr-svg { width: 100%; height: auto; }
+  #agr-sim .agr-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #agr-sim select { margin-top: 0.3rem; font: inherit; padding: 0.2rem 0.4rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('agr-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    // [은 g/t, 은 회수율 %, 주 금속 이름, 주 금속 품위(질량 분율), 주 금속 회수율, 단위]
+    const H: Record<string, [number, number, string, number, number]> = {
+      pri: [250, 85, '', 0, 0],
+      pbzn: [60, 75, '납+아연', 0.08, 0.85],
+      cu: [4, 65, '구리', 0.006, 0.88],
+      au: [3, 50, '금', 1e-6, 0.9],
+    };
+    const hE = $('agr-h') as HTMLSelectElement, gE = $('agr-g') as HTMLInputElement, rE = $('agr-r') as HTMLInputElement, tE = $('agr-t') as HTMLInputElement;
+    const g = () => Math.pow(10, +gE.value / 100);
+    const toSlider = (v: number) => Math.round(Math.log10(v) * 100);
+    const fmt = (n: number, d = 0) => n.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d });
+    const ton = (n: number) => n >= 1e8 ? `${fmt(n / 1e8, 2)}억 t` : n >= 1e4 ? `${fmt(n / 1e4, 1)}만 t` : n >= 1 ? `${fmt(n)}t` : `${fmt(n * 1000)}kg`;
+    function setHost() { const h = H[hE.value]; gE.value = String(toSlider(h[0])); rE.value = String(h[1]); upd(); }
+    function upd() {
+      const h = H[hE.value], gr = g(), rec = +rE.value / 100, t = +tE.value;
+      $('agr-h-out').textContent = '';
+      $('agr-g-out').textContent = `${fmt(gr, gr < 10 ? 1 : 0)}g/t`;
+      $('agr-r-out').textContent = `${rec * 100}%`;
+      $('agr-t-out').textContent = `${t}t`;
+      const ore = t * 1e6 / (gr * rec);
+      const crust = t * 1e6 / 0.08;
+      $('agr-ore').textContent = ton(ore);
+      $('agr-enr').textContent = `${fmt(gr / 0.08)}배`;
+      const co = h[2] ? ore * h[3] * h[4] : 0;
+      $('agr-co').textContent = h[2] ? `${h[2]} ${ton(co)}` : '없음(은이 주인)';
+      $('agr-ratio').textContent = h[2] ? (co / t >= 1 ? `${fmt(co / t, co / t < 10 ? 1 : 0)}배` : `${fmt(co / t, 2)}배(은이 더 무겁다)`) : '—';
+      const dr = $('agr-draw'); dr.innerHTML = '';
+      const rows: [string, number][] = [['깨야 할 광석', ore], ['같은 은이 든 평균 지각', crust], ...(h[2] ? [[`함께 나오는 ${h[2]}`, co] as [string, number]] : []), ['얻는 은', t]];
+      const X0 = 170, X1 = 600, LMIN = -1, LMAX = 10;
+      const sx = (v: number) => X0 + (Math.log10(Math.max(v, 0.1)) - LMIN) / (LMAX - LMIN) * (X1 - X0);
+      for (let e = 0; e <= 10; e += 2) {
+        dr.appendChild(el('line', { x1: sx(10 ** e), x2: sx(10 ** e), y1: 8, y2: 170, stroke: 'var(--line)', 'stroke-dasharray': '2 3' }));
+        dr.appendChild(el('text', { x: sx(10 ** e), y: 186, 'text-anchor': 'middle' }, e === 0 ? '1t' : e < 4 ? `${10 ** e}t` : e < 8 ? `${10 ** (e - 4)}만 t` : `${10 ** (e - 8)}억 t`));
+      }
+      rows.forEach(([lab, v], k) => {
+        const y = 14 + k * 40;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 17, 'text-anchor': 'end' }, lab));
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(2, sx(v) - X0), height: 24, fill: k === 0 ? 'var(--accent)' : lab === '얻는 은' ? 'var(--qday)' : 'var(--surface-2)', stroke: 'var(--line)' }));
+        dr.appendChild(el('text', { x: Math.min(sx(v) + 6, X1 - 4), y: y + 17, 'text-anchor': sx(v) > X1 - 60 ? 'end' : 'start' }, ton(v)));
+      });
+    }
+    hE.addEventListener('change', setHost);
+    [gE, rE, tE].forEach((z) => z.addEventListener('input', upd));
+    setHost();
+  }
+</script>
