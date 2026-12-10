@@ -1,0 +1,116 @@
+---
+// 우라늄 책 19장(5장에서도 씀): 연료 집합체 한 다발을 거꾸로 따라가 천연 우라늄 · 정광 · 광석 · SWU · 돈 · 전기를 계산한다.
+// 광산을 고르면 광석 톤수가 수백 배 달라지는 것을 로그 막대로 보여 준다.
+---
+<div class="sim" id="uac-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>연료 집합체 한 다발의 우라늄 계산서</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>광산(광석 품위, U3O8)<output id="uac-g-out"></output>
+        <select id="uac-g">
+          <option value="15.87">캐나다 시가레이크(15.87%)</option>
+          <option value="6.48">캐나다 맥아더리버(6.48%)</option>
+          <option value="2.37">캐나다 애로, 개발 중(2.37%)</option>
+          <option value="0.04">저품위 노천 광산(0.04%, 가정)</option>
+        </select>
+      </label>
+      <label>집합체 한 다발의 우라늄<output id="uac-m-out"></output>
+        <input id="uac-m" type="range" min="300" max="600" step="10" value="460" />
+      </label>
+      <label>농축도<output id="uac-p-out"></output>
+        <input id="uac-p" type="range" min="3" max="6" step="0.1" value="4.5" />
+      </label>
+      <label>꼬리 농도<output id="uac-t-out"></output>
+        <input id="uac-t" type="range" min="0.15" max="0.35" step="0.01" value="0.25" />
+      </label>
+      <label>정광 값(달러/lb)<output id="uac-u-out"></output>
+        <input id="uac-u" type="range" min="20" max="200" step="0.01" value="89.78" />
+      </label>
+      <label>연소도(GWd/tU)<output id="uac-b-out"></output>
+        <input id="uac-b" type="range" min="30" max="65" step="1" value="50" />
+      </label>
+    </div>
+    <svg class="uac-svg" viewBox="0 0 620 200" role="img" aria-label="집합체 우라늄부터 천연 우라늄 · 정광 · 감손 우라늄 · 광석까지 무게를 로그 눈금 가로 막대로 표시">
+      <g id="uac-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>농축 일</span><strong id="uac-swu"></strong></div>
+      <div><span>연료비(정광 · 변환 · 농축 · 성형)</span><strong id="uac-cost"></strong></div>
+      <div><span>만드는 전기</span><strong id="uac-e"></strong></div>
+      <div><span>전기 1MWh당 연료비</span><strong id="uac-mwh"></strong></div>
+      <div><span>한 해 쓰는 가구 수(월 300kWh 가정)</span><strong id="uac-hh"></strong></div>
+      <div><span>연료비 중 정광 몫</span><strong id="uac-us"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(시가레이크, 460kgU, 4.5%, 꼬리 0.25%)에서 천연 우라늄 약 4.24톤, 정광 약 5.0톤(1만 1,025lb), 농축 일 약 3,160SWU, 광석 약 33톤이다.</li>
+      <li>광산을 "저품위 노천"으로 바꿔 보자. 같은 한 다발에 광석이 약 1만 3,000톤이다. 품위 차이 400배가 그대로 광석 톤수가 된다(5장).</li>
+      <li>꼬리를 0.15%로 내리면 천연 우라늄이 약 3.57톤으로 줄고 SWU는 약 4,050으로 는다. 11장의 저울질이다.</li>
+      <li>정광 값을 두 배(약 180달러)로 올려 보자. 연료비는 약 48% 오르지만 전기 1MWh당 약 16달러다. 원전이 연료 값에 둔감한 까닭이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 천연 우라늄 U-235 0.711%, 공급량 F = P × (p − t) ÷ (0.711% − t), SWU는 11장 식. 정광 = F ÷ 0.848(U3O8 속 우라늄), 광석 = 정광 ÷ (품위 × 정련 회수율 95%, 가정). 값: 변환 65달러/kgU · SWU 200달러(2026년 8월 말 현물로 전해진 값, 2차 출처), 성형 350달러/kgU(가정). 전기 = 연소도 × 우라늄 × 24 × 열효율 34%(가정). 시가레이크 · 맥아더리버 · 애로 품위는 매장량 기준 공개 값(6장 각주), 저품위 노천 0.04%는 이 책의 가정이다. 현장 용출(카자흐스탄)은 광석을 캐지 않으므로 이 막대가 맞지 않는다(7장).</p>
+</div>
+<style is:global>
+  #uac-sim .uac-svg { width: 100%; height: auto; }
+  #uac-sim .uac-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #uac-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('uac-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const inp = (id: string) => $(id) as HTMLInputElement;
+    const G = $('uac-g') as HTMLSelectElement, M = inp('uac-m'), Pp = inp('uac-p'), Tt = inp('uac-t'), U = inp('uac-u'), Bu = inp('uac-b');
+    const XF = 0.00711, CONV = 65, SWU = 200, FAB = 350, REC = 0.95, EFF = 0.34;
+    const V = (x: number) => (2 * x - 1) * Math.log(x / (1 - x));
+    const kg = (v: number) => (v >= 1000 ? `${(v / 1000).toLocaleString(undefined, { maximumFractionDigits: v >= 1e5 ? 0 : 2 })}톤` : `${Math.round(v)}kg`);
+    function upd() {
+      const g = +G.value / 100, P = +M.value, xp = +Pp.value / 100, xt = +Tt.value / 100, u = +U.value, bu = +Bu.value;
+      const F = (P * (xp - xt)) / (XF - xt), Tl = F - P;
+      const S = P * V(xp) + Tl * V(xt) - F * V(XF);
+      const u3o8 = F / 0.848, lb = u3o8 * 2.20462, ore = u3o8 / (g * REC);
+      const cU = lb * u, cC = F * CONV, cS = S * SWU, cF = P * FAB, cost = cU + cC + cS + cF;
+      const mwh = bu * (P / 1000) * 24 * EFF * 1000;
+      $('uac-g-out').textContent = '';
+      $('uac-m-out').textContent = `${P}kg`;
+      $('uac-p-out').textContent = `${(+Pp.value).toFixed(1)}%`;
+      $('uac-t-out').textContent = `${(+Tt.value).toFixed(2)}%`;
+      $('uac-u-out').textContent = `${u.toFixed(2)}달러`;
+      $('uac-b-out').textContent = `${bu}`;
+      $('uac-swu').textContent = `${Math.round(S).toLocaleString()}SWU`;
+      $('uac-cost').textContent = `약 ${(cost / 1e6).toFixed(2)}백만 달러`;
+      $('uac-e').textContent = `약 ${Math.round(mwh / 1000)}GWh`;
+      $('uac-mwh').textContent = `${(cost / mwh).toFixed(1)}달러`;
+      $('uac-hh').textContent = `약 ${(Math.round(mwh / 3.6 / 100) * 100).toLocaleString()}가구`;
+      $('uac-us').textContent = `${Math.round((cU / cost) * 100)}%`;
+      const rows: [string, number, string][] = [
+        ['집합체 우라늄', P, 'var(--qday)'],
+        ['천연 우라늄', F, 'var(--accent)'],
+        ['정광(U3O8)', u3o8, 'var(--accent)'],
+        ['감손 우라늄', Tl, 'var(--ink-2)'],
+        ['광석', ore, 'var(--ink)'],
+      ];
+      const dr = $('uac-draw'); dr.innerHTML = '';
+      const X0 = 100, X1 = 520, L0 = 2, L1 = 8;
+      const sx = (v: number) => ((Math.log10(Math.max(v, 100)) - L0) / (L1 - L0)) * (X1 - X0);
+      [2, 3, 4, 5, 6, 7, 8].forEach((e) => {
+        const x = X0 + ((e - L0) / (L1 - L0)) * (X1 - X0);
+        dr.appendChild(el('line', { x1: x, x2: x, y1: 8, y2: 182, stroke: 'var(--line)', 'stroke-dasharray': '2 3' }));
+        dr.appendChild(el('text', { x, y: 196, 'text-anchor': 'middle' }, ['100kg', '1톤', '10톤', '100톤', '1천 톤', '1만 톤', '10만 톤'][e - 2]));
+      });
+      rows.forEach(([n, v, col], i) => {
+        const y = 12 + i * 34;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 16, 'text-anchor': 'end' }, n));
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(2, sx(v)), height: 22, fill: col, opacity: 0.85 }));
+        dr.appendChild(el('text', { x: X0 + sx(v) + 6, y: y + 16 }, kg(v)));
+      });
+    }
+    [G, M, Pp, Tt, U, Bu].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

@@ -30,6 +30,7 @@
 | 광물과 금속 | [코발트](https://loong-kid.github.io/industry-books/cobalt/) | 구리와 니켈의 부산물, 31만 톤과 쿼터 9만 6,600톤 |
 | 광물과 금속 | [크로뮴](https://loong-kid.github.io/industry-books/chromium/) | 녹슬지 않는 강철의 10.5%, 5,100만 톤과 남아공의 전기 요금 |
 | 광물과 금속 | [인](https://loong-kid.github.io/industry-books/phosphorus/) | 대체재 없는 비료의 원소, 2억 5,000만 톤과 LFP 배터리 |
+| 광물과 금속 | [우라늄](https://loong-kid.github.io/industry-books/uranium/) | 땅속 2.7ppm에서 원전 연료까지, 세 나라의 광산과 네 회사의 원심분리기 |
 | 드론 | [드론](https://loong-kid.github.io/industry-books/drone/) | 하늘을 나는 스마트폰에서 전쟁의 소모품까지 |
 
 ## 만들기

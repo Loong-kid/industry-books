@@ -1,0 +1,109 @@
+---
+// 우라늄 책 11장: 정광 · 변환 · SWU 값에 따라 농축 우라늄 1kg의 원가가 가장 낮은 꼬리 농도를 찾는다.
+// 원가 = 공급 배수 × (정광 kgU 값 + 변환) + SWU 수 × SWU 값. 꼬리 0.10~0.40%를 훑어 곡선을 그린다.
+---
+<div class="sim" id="uto-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>우라늄을 더 넣을까, 원심분리기를 더 돌릴까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <div class="uto-pre" id="uto-pre"></div>
+      <label>정광 값(달러/lb U3O8)<output id="uto-u-out"></output>
+        <input id="uto-u" type="range" min="10" max="200" step="0.01" value="89.78" />
+      </label>
+      <label>변환 값(달러/kgU)<output id="uto-c-out"></output>
+        <input id="uto-c" type="range" min="5" max="120" step="1" value="65" />
+      </label>
+      <label>농축 값(달러/SWU)<output id="uto-w-out"></output>
+        <input id="uto-w" type="range" min="40" max="300" step="1" value="200" />
+      </label>
+      <label>만들 농축도<output id="uto-p-out"></output>
+        <input id="uto-p" type="range" min="3" max="6" step="0.1" value="4.5" />
+      </label>
+    </div>
+    <svg class="uto-svg" viewBox="0 0 620 230" role="img" aria-label="꼬리 농도에 따른 농축 우라늄 1kg의 원가 곡선과 최저점 표시">
+      <g id="uto-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>원가가 가장 낮은 꼬리</span><strong id="uto-t"></strong></div>
+      <div><span>그때 농축 우라늄 1kg 원가</span><strong id="uto-cost"></strong></div>
+      <div><span>천연 우라늄 · SWU(1kg당)</span><strong id="uto-fs"></strong></div>
+      <div><span>꼬리 0.25%로 고정했을 때보다</span><strong id="uto-sv"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(2026년 11월 말 정광 89.78달러, 변환 65달러, SWU 200달러)에서 최적 꼬리는 약 0.19%다. 0.25%로 돌릴 때보다 1kg당 약 80달러 싸다.</li>
+      <li>정광 값을 30달러로 내려 보자. 최적 꼬리가 약 0.26%로 0.25%를 넘는다. "우라늄 싸고 SWU 비쌈" 프리셋이면 약 0.28%다. 우라늄이 싸면 우라늄을 더 넣고 원심분리기를 덜 돌린다. 이것이 <strong>오버피딩</strong>이다.</li>
+      <li>SWU 값을 300달러로 올려 보자. 최적 꼬리가 약 0.23%로 올라간다. 농축 능력이 귀하면 우라늄으로 메운다.</li>
+      <li>정광 값을 136달러(2007년 정점)로 올려 보자. 최적 꼬리가 약 0.15%로 내려간다. 남는 원심분리기로 우라늄을 아끼는 <strong>언더피딩</strong>이고, 그만큼 시장에 정광이 덜 나온다(13장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 천연 우라늄 U-235 0.711%, 정광 1lb U3O8 = 우라늄 0.3846kg(1kgU 값 = lb 값 × 2.6). 공급 배수 F/P = (p − t) ÷ (0.711% − t), SWU = V(p) + (F/P − 1)V(t) − (F/P)V(0.711%), V(x) = (2x − 1)ln(x/(1 − x)). 변환 · 농축 손실, 운송, 이자는 넣지 않았다. 기본값 중 정광은 카메코 2026년 11월 말 현물, 변환 65달러 · SWU 200달러는 2026년 8월 말 현물로 전해진 값(2차 출처)이다. 실제 전력회사는 장기 계약 값으로 산다.</p>
+</div>
+<style is:global>
+  #uto-sim .uto-svg { width: 100%; height: auto; }
+  #uto-sim .uto-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #uto-sim .uto-pre { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  #uto-sim .uto-pre button { font: inherit; font-size: 0.85rem; padding: 0.25rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('uto-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const inp = (id: string) => $(id) as HTMLInputElement;
+    const U = inp('uto-u'), C = inp('uto-c'), W = inp('uto-w'), P = inp('uto-p');
+    const XF = 0.00711;
+    const V = (x: number) => (2 * x - 1) * Math.log(x / (1 - x));
+    const unit = (xp: number, xt: number) => { const f = (xp - xt) / (XF - xt); const s = V(xp) + (f - 1) * V(xt) - f * V(XF); return [f, s]; };
+    const PRE: [string, number, number, number][] = [
+      ['2026년 말 현물', 89.78, 65, 200],
+      ['우라늄 싸고 SWU 비쌈(가정)', 30, 15, 150],
+      ['2007년 정점형(가정)', 136, 10, 140],
+    ];
+    const box = $('uto-pre');
+    PRE.forEach(([n, u, c, w]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { U.value = String(u); C.value = String(c); W.value = String(w); upd(); }); box.appendChild(b); });
+    function upd() {
+      const u = +U.value, c = +C.value, w = +W.value, xp = +P.value / 100;
+      $('uto-u-out').textContent = `${u.toFixed(2)}달러`;
+      $('uto-c-out').textContent = `${c}달러`;
+      $('uto-w-out').textContent = `${w}달러`;
+      $('uto-p-out').textContent = `${(+P.value).toFixed(1)}%`;
+      const feed = u * 2.6 + c;
+      const pts: [number, number][] = [];
+      for (let t = 100; t <= 400; t += 2) { const xt = t / 1e5; const [f, s] = unit(xp, xt); pts.push([xt, f * feed + s * w]); }
+      let best = pts[0]; pts.forEach((q) => { if (q[1] < best[1]) best = q; });
+      const [bf, bs] = unit(xp, best[0]);
+      const [f25, s25] = unit(xp, 0.0025); const c25 = f25 * feed + s25 * w;
+      $('uto-t').textContent = `${(best[0] * 100).toFixed(2)}%`;
+      $('uto-cost').textContent = `${Math.round(best[1]).toLocaleString()}달러`;
+      $('uto-fs').textContent = `${bf.toFixed(2)}kg · ${bs.toFixed(2)}SWU`;
+      $('uto-sv').textContent = `${Math.round(c25 - best[1]).toLocaleString()}달러 쌈`;
+      const dr = $('uto-draw'); dr.innerHTML = '';
+      const X0 = 60, X1 = 600, T = 20, B = 190;
+      const ys = pts.map((q) => q[1]);
+      const lo = Math.min(...ys), hi = Math.max(...ys);
+      const ymin = Math.floor((lo * 0.97) / 100) * 100, ymax = Math.ceil((hi * 1.01) / 100) * 100;
+      const sx = (x: number) => X0 + ((x - 0.001) / 0.003) * (X1 - X0);
+      const sy = (v: number) => B - ((v - ymin) / (ymax - ymin)) * (B - T);
+      const st = Math.max(100, Math.round((ymax - ymin) / 4 / 100) * 100);
+      for (let v = ymin; v <= ymax + 1e-6; v += st) {
+        dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'var(--line)', 'stroke-dasharray': '2 3' }));
+        dr.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, `${v.toLocaleString()}`));
+      }
+      [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4].forEach((t) => dr.appendChild(el('text', { x: sx(t / 100), y: B + 15, 'text-anchor': 'middle' }, `${t.toFixed(2)}%`)));
+      dr.appendChild(el('text', { x: (X0 + X1) / 2, y: B + 32, 'text-anchor': 'middle' }, '꼬리 농도(감손 우라늄에 남기는 U-235)'));
+      dr.appendChild(el('text', { x: 8, y: 12 }, '농축 우라늄 1kg 원가(달러)'));
+      let d = ''; pts.forEach(([x, v], k) => { d += `${k ? 'L' : 'M'}${sx(x).toFixed(1)},${sy(v).toFixed(1)}`; });
+      dr.appendChild(el('path', { d, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2 }));
+      dr.appendChild(el('line', { x1: sx(0.0025), x2: sx(0.0025), y1: T, y2: B, stroke: 'var(--ink-2)', 'stroke-dasharray': '4 3' }));
+      dr.appendChild(el('text', { x: sx(0.0025) + 4, y: T + 10 }, '0.25% 관행'));
+      dr.appendChild(el('circle', { cx: sx(best[0]), cy: sy(best[1]), r: 5, fill: 'var(--qday)' }));
+      dr.appendChild(el('text', { x: sx(best[0]), y: sy(best[1]) - 9, 'text-anchor': 'middle' }, '최저'));
+    }
+    [U, C, W, P].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>
