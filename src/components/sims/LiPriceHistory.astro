@@ -1,0 +1,89 @@
+---
+// 리튬 책 14장: 2011~2025년 미국 배터리급 탄산리튬 연평균 값(USGS)과 중국 현물 시세의 큰 점을 한 그래프에 놓고, 1kWh(LFP)와 계산서 1톤의 값이 해마다 얼마였는지 본다.
+---
+<div class="sim" id="lph-sim">
+  <div class="sim-head">
+    <span class="tag">그래프</span>
+    <h4>탄산리튬 값의 역사: 두 번의 폭등과 두 번의 폭락</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>볼 해<output id="lph-y-out"></output>
+        <input id="lph-y" type="range" min="2011" max="2025" step="1" value="2025" />
+      </label>
+      <label>세로축<output id="lph-s-out"></output>
+        <select id="lph-s">
+          <option value="lin" selected>보통 눈금</option>
+          <option value="log">로그(10배 간격)</option>
+        </select>
+      </label>
+      <label>중국 위안 시세 환산 환율(위안/달러, 가정)<output id="lph-x-out"></output>
+        <input id="lph-x" type="range" min="6.4" max="7.4" step="0.05" value="7.1" />
+      </label>
+    </div>
+    <svg class="lph-svg" viewBox="0 0 620 260" role="img" aria-label="2011년부터 2025년까지 미국 탄산리튬 연평균 값의 꺾은선과 중국 현물 시세 점">
+      <g id="lph-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>그해 미국 연평균(계약)</span><strong id="lph-p"></strong></div>
+      <div><span>2025년 값의 몇 배</span><strong id="lph-r"></strong></div>
+      <div><span>LFP 1kWh 속 탄산리튬 457g의 값</span><strong id="lph-k"></strong></div>
+      <div><span>2026년 12월 9일 중국 현물(환산)</span><strong id="lph-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>2016~2018년을 보자. 첫 번째 폭등이다. 전기차 기대로 값이 3년 만에 두 배 반이 되었고, 호주 광산이 잇따라 문을 열며 2020년에 다시 내려앉았다.</li>
+      <li>2022년으로 옮겨 보자. 연평균 6만 8,100달러, 2020년의 약 8배다. 같은 해 11월 중국 현물은 톤당 60만 위안(약 8만 4천 달러)을 찍었다(사각 점).</li>
+      <li>2025년은 9,000달러다. 2022년의 약 8분의 1이다. LFP 1kWh 속 리튬 값은 31달러에서 4달러로 줄었다.</li>
+      <li>세로축을 로그로 바꾸면 2011~2015년 바닥(5천~7천 달러)과 2025년(9천 달러)이 크게 다르지 않다는 것이 보인다. 10년 동안 생산은 9배가 되었는데 값은 거의 제자리로 돌아왔다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">2011~2015년은 미국 지질조사국 광물 요약 2016(2015년은 2018년판 수정값), 2016~2018년은 광물 요약 2021, 2019~2023년은 광물 요약 2024(명목), 2024~2025년은 광물 요약 2026(실질)의 미국 배터리급 탄산리튬 연평균(고정 계약 위주, 벤치마크 미네랄 인텔리전스 등)이다. 판마다 과거 값이 조금씩 수정되어 같은 해라도 판에 따라 다르다. 사각 점은 중국 배터리급 현물(부가세 포함 위안/t)을 이 책이 가정 환율로 바꾼 것이다: 2022년 11월 약 60만 위안(차이신), 2026년 5월 약 20만 위안(미스틸), 2026년 12월 9일 8만 7,050위안(SMM).</p>
+</div>
+<style is:global>
+  #lph-sim .lph-svg { width: 100%; height: auto; }
+  #lph-sim .lph-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #lph-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('lph-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const P: [number, number][] = [
+      [2011, 5180], [2012, 6060], [2013, 6800], [2014, 6690], [2015, 6500],
+      [2016, 8650], [2017, 15000], [2018, 17000], [2019, 12100], [2020, 8600],
+      [2021, 12600], [2022, 68100], [2023, 46000], [2024, 11800], [2025, 9000],
+    ];
+    const CN: [number, number, string][] = [[2022.87, 600000, '2022.11'], [2026.37, 200000, '2026.5'], [2026.94, 87050, '2026.12']];
+    const P25 = 9000, KWH = 0.4574;
+    const Y = $('lph-y') as HTMLInputElement, S = $('lph-s') as HTMLSelectElement, X = $('lph-x') as HTMLInputElement;
+    const fmt = (n: number) => Math.round(n).toLocaleString('ko-KR');
+    function upd() {
+      const yr = +Y.value, lg = S.value === 'log', fx = +X.value;
+      const p = P.find((q) => q[0] === yr)![1];
+      $('lph-y-out').textContent = `${yr}년`;
+      $('lph-s-out').textContent = lg ? '로그' : '보통';
+      $('lph-x-out').textContent = fx.toFixed(2);
+      $('lph-p').textContent = `${fmt(p)}달러/t`;
+      $('lph-r').textContent = `${(p / P25).toFixed(1)}배`;
+      $('lph-k').textContent = `약 ${(p * KWH / 1000).toFixed(1)}달러`;
+      $('lph-c').textContent = `약 ${fmt(87050 / fx)}달러/t`;
+      const dr = $('lph-draw'); dr.innerHTML = '';
+      const X0 = 56, X1 = 600, T = 15, B = 220;
+      const lo = lg ? Math.log10(3000) : 0, hi = lg ? Math.log10(100000) : 90000;
+      const sy = (v: number) => B - ((lg ? Math.log10(v) : v) - lo) / (hi - lo) * (B - T);
+      const sx = (y: number) => X0 + (y - 2011) / 16.2 * (X1 - X0);
+      const ticks = lg ? [3000, 5000, 10000, 20000, 50000, 100000] : [0, 20000, 40000, 60000, 80000];
+      ticks.forEach((t) => { const y = sy(t); dr.appendChild(el('line', { x1: X0, x2: X1, y1: y, y2: y, stroke: 'var(--line)', 'stroke-width': 0.5 })); dr.appendChild(el('text', { x: X0 - 6, y: y + 4, 'text-anchor': 'end' }, t >= 10000 ? `${t / 10000}만` : fmt(t))); });
+      [2011, 2014, 2017, 2020, 2023, 2026].forEach((y) => dr.appendChild(el('text', { x: sx(y), y: B + 16, 'text-anchor': 'middle' }, String(y))));
+      dr.appendChild(el('polyline', { points: P.map(([y, v]) => `${sx(y)},${sy(v)}`).join(' '), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2 }));
+      P.forEach(([y, v]) => dr.appendChild(el('circle', { cx: sx(y), cy: sy(v), r: y === yr ? 5 : 2.5, fill: y === yr ? 'var(--qday)' : 'var(--accent)' })));
+      CN.forEach(([y, c, lb]) => { const v = c / fx; dr.appendChild(el('rect', { x: sx(y) - 3.5, y: sy(v) - 3.5, width: 7, height: 7, fill: 'var(--qday)' })); dr.appendChild(el('text', { x: sx(y), y: sy(v) - 8, 'text-anchor': 'middle' }, `중국 ${lb}`)); });
+      dr.appendChild(el('text', { x: sx(yr) + 8, y: sy(p) + 14 }, `${fmt(p)}달러`));
+      dr.appendChild(el('text', { x: X0, y: 252 }, '단위: 달러/t(배터리급 탄산리튬). 선 = 미국 연평균, 사각 = 중국 현물 환산'));
+    }
+    [Y, S, X].forEach((z) => z.addEventListener('input', upd));
+    upd();
+  }
+</script>

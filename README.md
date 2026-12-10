@@ -35,6 +35,7 @@
 | 광물과 금속 | [몰리브데넘](https://loong-kid.github.io/industry-books/molybdenum/) | 구리 광산의 덤으로 나와 강철을 단단하게 만드는 금속, 광산에서 반도체 배선까지 |
 | 광물과 금속 | [텅스텐](https://loong-kid.github.io/industry-books/tungsten/) | 가장 높은 녹는점과 금만큼 무거운 금속, 상동 광산에서 초경 공구 · 탄약 · 반도체까지 |
 | 광물과 금속 | [세륨](https://loong-kid.github.io/industry-books/cerium/) | 가장 흔한 희토류, 라이터 돌과 가스등에서 유리 · 반도체 연마와 배기가스 촉매까지 |
+| 광물과 금속 | [리튬](https://loong-kid.github.io/industry-books/lithium/) | 가장 가벼운 금속, 소금 사막과 돌산에서 배터리 양극재까지 |
 | 드론 | [드론](https://loong-kid.github.io/industry-books/drone/) | 하늘을 나는 스마트폰에서 전쟁의 소모품까지 |
 
 ## 만들기

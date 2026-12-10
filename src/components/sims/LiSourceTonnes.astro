@@ -1,0 +1,96 @@
+---
+// 리튬 책 4 · 5 · 6장: 염수 · 스포듀민 정광 · 원광 · 바닷물 가운데 원료를 고르고 품위와 회수율을 바꿔, 탄산리튬 1톤에 원료가 몇 톤 드는지 계산한다.
+---
+<div class="sim" id="lsr-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>탄산리튬 1톤에 염수와 돌은 몇 톤 드나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>원료<output id="lsr-k-out"></output>
+        <select id="lsr-k">
+          <option value="atacama" selected>아타카마 염수(리튬 2,700ppm)</option>
+          <option value="brine">보통 염수(리튬 200ppm)</option>
+          <option value="sc6">스포듀민 정광 SC6(산화리튬 6%)</option>
+          <option value="ore">그린부시스 원광(산화리튬 2.4%)</option>
+          <option value="sea">바닷물(리튬 0.17ppm)</option>
+        </select>
+      </label>
+      <label>품위<output id="lsr-g-out"></output>
+        <input id="lsr-g" type="range" min="0" max="100" step="1" value="50" />
+      </label>
+      <label>회수율(가정)<output id="lsr-r-out"></output>
+        <input id="lsr-r" type="range" min="20" max="95" step="5" value="50" />
+      </label>
+    </div>
+    <svg class="lsr-svg" viewBox="0 0 620 110" role="img" aria-label="탄산리튬 1톤에 필요한 원료 톤수를 로그 눈금 막대로 나타낸 그림">
+      <g id="lsr-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>원료 속 리튬 비율</span><strong id="lsr-f"></strong></div>
+      <div><span>탄산리튬 1t 속 리튬</span><strong>187.9kg</strong></div>
+      <div><span>회수율 100%일 때 원료</span><strong id="lsr-t0"></strong></div>
+      <div><span>지금 회수율에서 원료</span><strong id="lsr-t"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>아타카마 염수는 리튬이 2,700ppm으로 진하다. 모두 회수해도 염수 70톤, 회수율 50%면 139톤이다. 대부분은 햇볕이 말려 버리는 물이다(5장).</li>
+      <li>보통 염수(200ppm)로 바꿔 보자. 같은 1톤에 염수가 열 배 넘게 든다. 염호의 경제성은 농도와 증발량이 가른다.</li>
+      <li>스포듀민 정광 SC6를 골라 회수율을 85%로 두면 약 7.9톤이다. 업계가 "탄산리튬 1톤에 정광 8톤 안팎"이라고 말하는 근거다(6장).</li>
+      <li>바닷물을 골라 보자. 회수율 100%에서도 110만 톤이다. 바다 속 리튬은 2,300억 톤으로 많지만 너무 묽다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 필요 원료(t) = 0.1879 ÷ (원료 속 리튬 무게 비율 × 회수율). 0.1879는 탄산리튬(Li2CO3) 속 리튬의 무게 비율이다. 산화리튬 → 리튬은 × 0.4645. ppm은 무게 기준으로 보았다(염수 밀도 차이 무시). 회수율은 이 책의 가정이며 실제는 공정 · 광상마다 크게 다르다. 원광은 선광으로 정광을 만든 뒤 화학 처리를 거치므로 두 단계 손실이 곱해진다.</p>
+</div>
+<style is:global>
+  #lsr-sim .lsr-svg { width: 100%; height: auto; }
+  #lsr-sim .lsr-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #lsr-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('lsr-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const LI_IN_LCE = 0.18785, LI_IN_LI2O = 0.46454;
+    // [이름, 단위, 품위 최소, 최대, 기본, 기본 회수율, ppm이면 true]
+    const K: Record<string, [string, string, number, number, number, number, boolean]> = {
+      atacama: ['아타카마 염수', 'ppm', 500, 3000, 2700, 50, true],
+      brine: ['보통 염수', 'ppm', 100, 1500, 200, 50, true],
+      sc6: ['스포듀민 정광', '%', 3, 7.5, 6, 85, false],
+      ore: ['원광', '%', 0.5, 4, 2.4, 60, false],
+      sea: ['바닷물', 'ppm', 0.1, 0.3, 0.17, 100, true],
+    };
+    const Ks = $('lsr-k') as HTMLSelectElement, G = $('lsr-g') as HTMLInputElement, R = $('lsr-r') as HTMLInputElement;
+    const fmt = (n: number, d = 0) => n.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d });
+    const grade = () => { const k = K[Ks.value]; return k[2] + (+G.value / 100) * (k[3] - k[2]); };
+    function setDefault() { const k = K[Ks.value]; G.value = String(Math.round((k[4] - k[2]) / (k[3] - k[2]) * 100)); R.value = String(k[5]); }
+    Ks.addEventListener('change', () => { setDefault(); upd(); });
+    function upd() {
+      const k = K[Ks.value]; const g = grade(); const r = +R.value / 100;
+      const f = k[6] ? g * 1e-6 : g / 100 * LI_IN_LI2O;
+      $('lsr-k-out').textContent = k[0];
+      $('lsr-g-out').textContent = k[6] ? `리튬 ${fmt(g, g < 1 ? 2 : 0)}ppm` : `산화리튬 ${fmt(g, 1)}%`;
+      $('lsr-r-out').textContent = `${Math.round(r * 100)}%`;
+      $('lsr-f').textContent = f < 0.001 ? `${fmt(f * 1e6, f < 1e-5 ? 2 : 0)}ppm` : `${fmt(f * 100, 2)}%`;
+      const t0 = LI_IN_LCE / f, t = t0 / r;
+      $('lsr-t0').textContent = `${fmt(t0, t0 < 100 ? 1 : 0)}t`;
+      $('lsr-t').textContent = `${fmt(t, t < 100 ? 1 : 0)}t`;
+      const dr = $('lsr-draw'); dr.innerHTML = '';
+      const X0 = 40, X1 = 590, lo = 0, hi = 7;
+      const sx = (v: number) => X0 + (Math.log10(Math.max(1, v)) - lo) / (hi - lo) * (X1 - X0);
+      [1, 10, 100, 1000, 1e4, 1e5, 1e6, 1e7].forEach((v) => {
+        dr.appendChild(el('line', { x1: sx(v), x2: sx(v), y1: 20, y2: 80, stroke: 'var(--line)', 'stroke-width': 0.5 }));
+        dr.appendChild(el('text', { x: sx(v), y: 96, 'text-anchor': 'middle' }, v >= 1e4 ? `${v / 1e4}만` : String(v)));
+      });
+      dr.appendChild(el('rect', { x: X0, y: 28, width: sx(t0) - X0, height: 18, fill: 'var(--surface-2)', stroke: 'var(--line)' }));
+      dr.appendChild(el('text', { x: sx(t0) + 6, y: 41 }, '회수율 100%'));
+      dr.appendChild(el('rect', { x: X0, y: 52, width: sx(t) - X0, height: 18, fill: 'var(--accent)' }));
+      dr.appendChild(el('text', { x: Math.min(sx(t) + 6, 520), y: 65 }, `${fmt(t, t < 100 ? 1 : 0)}t`));
+      dr.appendChild(el('text', { x: X0, y: 14 }, '원료 톤수(로그 눈금, 탄산리튬 1t 기준)'));
+    }
+    [G, R].forEach((z) => z.addEventListener('input', upd));
+    setDefault(); upd();
+  }
+</script>

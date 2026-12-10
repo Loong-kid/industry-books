@@ -1,0 +1,97 @@
+---
+title: "60만 위안에서 8만 위안까지"
+part: p4
+order: 14
+question: "탄산리튬 값은 왜 몇 년마다 열 배씩 오르내리나?"
+goals:
+  - "2011~2026년 값의 큰 흐름(두 번의 폭등과 폭락)을 안다"
+  - "계약가 · 현물가 · 선물가의 차이를 안다"
+  - "값이 배터리 1kWh 원가에 미치는 크기를 계산한다"
+status: draft
+updated: 2026-12-10
+asOf: 2026-12-10
+---
+
+## 한 문장으로
+
+리튬 값은 수요가 해마다 20~30%씩 크는데 공급은 수년 늦게 따라오는 구조 때문에, 모자라면 열 배 오르고 남으면 열 분의 일로 떨어진다.
+
+## 그래프
+
+<LiPriceHistory />
+
+## 두 번의 폭등
+
+| 시기 | 무슨 일 | 숫자 |
+|---|---|---|
+| 2011~2015 | 바닥 | 미국 연평균 5,180~6,800달러/t |
+| 2016~2018 | 첫 폭등. 전기차 기대 | 2018년 1만 7,000달러 |
+| 2019~2020 | 호주 광산 증설로 폭락 | 2020년 8,600달러 |
+| 2021~2022 | 두 번째 폭등 | 2022년 연평균 6만 8,100달러, 중국 현물 11월 약 60만 위안 |
+| 2023~2025 | 폭락 | 2023년 중국 수입 현물 1월 7만 6천 → 11월 2만 3천 달러, 2025년 미국 연평균 9,000달러 |
+| 2026 | 반등과 재하락 | 중국 현물 1월 약 12만 → 5월 약 20만 → 12월 8만 7천 위안 |
+
+미국 연평균은 미국 지질조사국의 해당 연도 요약이다.[^usgs16][^usgs21][^usgs24][^usgs26] <Claim level="official" /> 2022년 최고점은 평가 기관마다 조금씩 다르다. 차이신은 11월 11일 배터리급 현물이 톤당 60만 5천 위안(약 8만 3,700달러)이었다고 보도했고, S&P 글로벌 플래츠는 같은 날 59만 위안을 기록했다.[^cx] <Claim level="press" /> 미국 지질조사국은 2023년 중국 탄산리튬 현물(운임 · 보험 포함)이 1월 약 7만 6천 달러에서 11월 약 2만 3천 달러로 내려갔다고 적는다.[^usgs24] <Claim level="official" />
+
+2026년은 다시 크게 흔들렸다. 미스틸은 배터리급 현물이 연초 12만 위안에서 5월 중순 약 20만 위안까지 올랐다고 평가했고[^mys] <Claim level="press" />, 11월 26일에는 8만 5천 위안으로 내려왔다.[^ech] <Claim level="press" /> 12월 9일 SMM 평균은 배터리급 8만 7,050위안, 공업급 8만 4,050위안이었다.[^wv] <Claim level="press" />
+
+<Box kind="check">
+
+2026년 상반기 반등의 원인(CATL 젠샤워 광산 중단 장기화, 짐바브웨 정광 수출 금지, ESS 수요 등)과 하반기 재하락의 원인은 언론 해설마다 다르고, 이 책은 원인별 기여를 확인하지 못했다. 2026년 시세는 미스틸 · SMM의 일간 평가를 재인용한 언론 기사에서 가져왔다(부록 D).
+
+</Box>
+
+## 세 가지 값
+
+- 계약가. 장기 공급 계약의 값. 미국 지질조사국의 미국 연평균은 고정 계약 위주다. 현물보다 늦게, 덜 움직인다.
+- 현물가. 중국 내수 배터리급 탄산리튬의 그날 값(부가세 포함 위안/t). 시장이 가장 많이 보는 숫자다.
+- 선물가. 중국 광저우 선물 거래소(GFEX)에 탄산리튬 선물이 있다. 2026년 12월 9일 2027년 1월물(LC2701)은 8만 5,380위안이었다.[^wv] <Claim level="press" />
+
+## 왜 이렇게 흔들리나
+
+1. 공급의 시차. 염호는 연못을 짓고 1년 넘게 말려야 하고(5장), 광산은 결정에서 생산까지 수년이 걸린다(13장). 값이 올라도 공급은 늦게 온다.
+2. 작은 시장. 2025년 소비 26만 3천 톤은 탄산리튬으로 약 140만 톤이다. 구리(「구리」)에 비하면 아주 작아, 광산 하나가 서고 도는 것이 값을 흔든다.
+3. 재고의 채찍 효과. 양극재 · 셀 회사가 값이 오를 때 사재기하고 내릴 때 재고를 털어 변동을 키운다(12장).
+4. 고원가 공급의 문. 값이 오르면 레피돌라이트 같은 고원가 광산이 열리고, 내리면 닫힌다. 그 문턱 근처에서 값이 오래 머문다.
+
+## 1kWh에 얼마인가
+
+LFP 1kWh에 탄산리튬 457g(이론, 10장)이 들어간다. 2022년 미국 연평균 6만 8,100달러에서는 kWh당 약 31달러, 2025년 9,000달러에서는 약 4달러다. 중국 현물로는 2022년 11월 60만 위안에서 kWh당 약 274위안, 2026년 12월 8만 7천 위안에서 약 40위안이다. 셀 값이 kWh당 수십 달러까지 내려온 지금, 리튬 값의 오르내림은 셀 원가를 크게 흔든다(「ESS」 21장).
+
+<Box kind="lithium">
+
+열넷째 줄: 1톤의 값. 2025년 미국 연평균으로 9,000달러, 2026년 12월 9일 중국 현물로 8만 7,050위안이다. 같은 1톤이 2022년에는 6만 8,100달러(미국 연평균), 중국 현물로 60만 위안이었다. 4년 사이 7분의 1 안팎이 되었다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 리튬 값은 2016~2018년과 2021~2022년 두 번 폭등했고, 2019~2020년과 2023~2025년 두 번 폭락했다. 2026년에는 20만 위안까지 반등했다가 8만 위안대로 내려왔다.
+2. 계약가는 늦고 현물가는 빠르다. 중국 광저우에 선물 시장이 있다.
+3. 공급 시차 · 작은 시장 · 재고 · 고원가 공급의 문이 변동을 만든다.
+4. LFP 1kWh 속 리튬 값은 2022년 약 31달러에서 2025년 약 4달러가 되었다.
+
+</Box>
+
+<Quiz
+  q="2022년 11월 중국 배터리급 탄산리튬 현물 최고값은 대략?"
+  choices={['6만 위안', '20만 위안', '60만 위안', '600만 위안']}
+  answer={2}
+  why="차이신 보도로 60만 5천 위안, 플래츠 평가로 59만 위안이다."
+/>
+
+<Quiz
+  q="LFP 1kWh에 탄산리튬 457g이 들 때, 탄산리튬이 9,000달러/t이면 kWh당 리튬 값은?"
+  choices={['약 0.4달러', '약 4달러', '약 41달러', '약 410달러']}
+  answer={1}
+  why="0.457t × 9,000달러 ÷ 1,000 = 약 4.1달러다."
+/>
+
+[^usgs16]: U.S. Geological Survey, Mineral Commodity Summaries 2016, "Lithium"(2011~2015년 미국 연평균). https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/mineral-pubs/lithium/mcs-2016-lithi.pdf
+[^usgs21]: U.S. Geological Survey, Mineral Commodity Summaries 2021, "Lithium"(2016~2018년). https://pubs.usgs.gov/periodicals/mcs2021/mcs2021-lithium.pdf
+[^usgs24]: U.S. Geological Survey, Mineral Commodity Summaries 2024, "Lithium"(2019~2023년 명목, 2023년 중국 현물 · 스포듀민 하락). https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-lithium.pdf
+[^usgs26]: U.S. Geological Survey, Mineral Commodity Summaries 2026, "Lithium"(2024 · 2025년, 2025년 중국 현물 · 수산화리튬 · 스포듀민). https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf
+[^cx]: Caixin Global, "Lithium price climbs to record on tight supply"(2022-11-12, 60만 5천 위안). https://www.caixinglobal.com/2022-11-12/lithium-price-climbs-to-record-on-tight-supply-101963906.html
+[^mys]: Mysteel Global, 리튬 시황 페이지(2026년 연초 12만 → 5월 중순 약 20만 위안). https://www.mysteel.net/h/lithium/
+[^ech]: ECHEMI, "Lithium Carbonate Probes Bottom Again in November, Can the 80,000 Yuan Per Ton Level Hold?"(2026-12-02). https://www.echemi.com/cms/3336706.html
+[^wv]: Wisevoter(SMM 인용), "Lithium Carbonate Spot Prices Hold Steady"(2026-12-09, 배터리급 8만 7,050 · 공업급 8만 4,050위안, LC2701 8만 5,380위안). https://wisevoter.com/world/2026/12/09/lithium-carbonate-spot-prices-hold-steady

@@ -1,0 +1,108 @@
+---
+// 리튬 책 10장: 양극재 종류 · 용량 · 전압 · 여유분을 바꿔 1kWh와 한 팩에 드는 리튬 · 탄산리튬 환산량 · 수산화리튬을 계산한다.
+---
+<div class="sim" id="lpk-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>배터리 1kWh에 리튬은 얼마나 드나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>양극재<output id="lpk-c-out"></output>
+        <select id="lpk-c">
+          <option value="LFP" selected>LFP(리튬인산철)</option>
+          <option value="NCM811">NCM811(고니켈)</option>
+          <option value="NCM622">NCM622</option>
+          <option value="NCA">NCA</option>
+          <option value="LCO">LCO(휴대폰)</option>
+        </select>
+      </label>
+      <label>양극재 용량(mAh/g)<output id="lpk-q-out"></output>
+        <input id="lpk-q" type="range" min="130" max="230" step="5" value="160" />
+      </label>
+      <label>평균 전압(V)<output id="lpk-v-out"></output>
+        <input id="lpk-v" type="range" min="3.0" max="4.0" step="0.05" value="3.2" />
+      </label>
+      <label>설계 여유 · 공정 손실(가정)<output id="lpk-x-out"></output>
+        <input id="lpk-x" type="range" min="0" max="60" step="5" value="0" />
+      </label>
+      <label>배터리 팩 크기(kWh)<output id="lpk-p-out"></output>
+        <input id="lpk-p" type="range" min="10" max="120" step="5" value="60" />
+      </label>
+    </div>
+    <svg class="lpk-svg" viewBox="0 0 620 120" role="img" aria-label="kWh당 양극재 무게와 그 속 리튬의 비율을 나타낸 막대">
+      <g id="lpk-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>kWh당 양극재</span><strong id="lpk-cat"></strong></div>
+      <div><span>kWh당 리튬(금속)</span><strong id="lpk-li"></strong></div>
+      <div><span>kWh당 탄산리튬 환산(LCE)</span><strong id="lpk-lce"></strong></div>
+      <div><span>kWh당 수산화리튬(일수화물)</span><strong id="lpk-oh"></strong></div>
+      <div><span>팩 하나의 탄산리튬 환산</span><strong id="lpk-pack"></strong></div>
+      <div><span>탄산리튬 1톤으로 만드는 팩</span><strong id="lpk-n"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>LFP 기본값에서 kWh당 리튬은 86g, 탄산리튬으로 457g이다. 60kWh 팩 하나에 약 27kg이고, 탄산리튬 1톤으로 팩 36개를 만든다.</li>
+      <li>NCM811로 바꿔 보자. 양극재 속 리튬 비율은 LFP(4.4%)보다 높지만(7.1%) 전압과 용량이 커서 같은 에너지에 양극재가 덜 든다. 결과는 kWh당 리튬 96g으로 LFP와 비슷하다. 전지 종류를 바꿔도 리튬은 크게 줄지 않는다.</li>
+      <li>여유분을 30%로 올려 보자. 실제 셀은 이론값보다 양극재를 더 넣고, 공장에서 버려지는 몫도 있다. 업계가 흔히 쓰는 "1GWh에 LFP 2,500톤"은 여유분 약 28%에 해당한다(「인」 11장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. kWh당 양극재(kg) = 1000 ÷ (용량 mAh/g × 평균 전압 V) × (1 + 여유분). 리튬 무게 비율은 화학식에서 계산했다(LiFePO4 4.40%, NCM811 7.13%, NCM622 7.16%, NCA 7.22%, LiCoO2 7.09%). 탄산리튬 환산 = 리튬 × 5.323, 수산화리튬 일수화물 = 리튬 × 6.046. 기본 용량 · 전압은 「코발트」 책과 같은 가정이다. 음극 · 전해질 속 리튬과 첫 충전 때 잃는 리튬은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #lpk-sim .lpk-svg { width: 100%; height: auto; }
+  #lpk-sim .lpk-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #lpk-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('lpk-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    // [리튬 무게 비율, 기본 용량 mAh/g, 기본 전압 V]
+    const CH: Record<string, [number, number, number]> = {
+      LFP: [0.04399, 160, 3.2],
+      NCM811: [0.07134, 200, 3.7],
+      NCM622: [0.0716, 180, 3.7],
+      NCA: [0.07223, 200, 3.7],
+      LCO: [0.07091, 175, 3.85],
+    };
+    const LCE = 5.3233, OH = 6.0464;
+    const C = $('lpk-c') as HTMLSelectElement, Q = $('lpk-q') as HTMLInputElement, V = $('lpk-v') as HTMLInputElement, X = $('lpk-x') as HTMLInputElement, Pk = $('lpk-p') as HTMLInputElement;
+    const fmt = (n: number, d = 0) => n.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d });
+    C.addEventListener('change', () => { const c = CH[C.value]; Q.value = String(c[1]); V.value = String(c[2]); upd(); });
+    function upd() {
+      const [w] = CH[C.value];
+      const q = +Q.value, v = +V.value, x = +X.value / 100, pk = +Pk.value;
+      $('lpk-c-out').textContent = C.value;
+      $('lpk-q-out').textContent = `${q}`;
+      $('lpk-v-out').textContent = `${v.toFixed(2)}V`;
+      $('lpk-x-out').textContent = `${Math.round(x * 100)}%`;
+      $('lpk-p-out').textContent = `${pk}kWh`;
+      const cat = 1000 / (q * v) * (1 + x);
+      const li = cat * w;
+      const lce = li * LCE, oh = li * OH;
+      $('lpk-cat').textContent = `${fmt(cat, 2)}kg`;
+      $('lpk-li').textContent = `${fmt(li * 1000)}g`;
+      $('lpk-lce').textContent = `${fmt(lce * 1000)}g`;
+      $('lpk-oh').textContent = `${fmt(oh * 1000)}g`;
+      $('lpk-pack').textContent = `${fmt(lce * pk, 1)}kg`;
+      $('lpk-n').textContent = `약 ${fmt(1000 / (lce * pk))}개`;
+      const dr = $('lpk-draw'); dr.innerHTML = '';
+      const X0 = 110, W = 480, max = 3.2;
+      const bw = (kg: number) => Math.min(W, kg / max * W);
+      dr.appendChild(el('text', { x: X0 - 8, y: 34, 'text-anchor': 'end' }, '양극재'));
+      dr.appendChild(el('rect', { x: X0, y: 20, width: bw(cat), height: 20, fill: 'var(--surface-2)', stroke: 'var(--line)' }));
+      dr.appendChild(el('text', { x: X0 + bw(cat) + 6, y: 34 }, `${fmt(cat, 2)}kg`));
+      dr.appendChild(el('text', { x: X0 - 8, y: 70, 'text-anchor': 'end' }, '탄산리튬 환산'));
+      dr.appendChild(el('rect', { x: X0, y: 56, width: bw(lce), height: 20, fill: 'var(--accent)' }));
+      dr.appendChild(el('text', { x: X0 + bw(lce) + 6, y: 70 }, `${fmt(lce, 3)}kg`));
+      dr.appendChild(el('text', { x: X0 - 8, y: 104, 'text-anchor': 'end' }, '리튬'));
+      dr.appendChild(el('rect', { x: X0, y: 90, width: Math.max(1, bw(li)), height: 20, fill: 'var(--qday)' }));
+      dr.appendChild(el('text', { x: X0 + bw(li) + 6, y: 104 }, `${fmt(li, 3)}kg`));
+    }
+    [Q, V, X, Pk].forEach((z) => z.addEventListener('input', upd));
+    upd();
+  }
+</script>
