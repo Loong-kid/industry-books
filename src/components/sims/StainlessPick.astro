@@ -1,0 +1,125 @@
+---
+// 크로뮴 책 10장: 강종과 쓰는 곳을 골라 PREN(공식 저항 지수)이 요구값을 넘는지, 합금 원소 값은 얼마인지 본다.
+---
+<div class="sim" id="csg-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>어느 스테인리스를 쓸까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>강종<output id="csg-g-out"></output>
+        <span class="csg-btns" id="csg-g">
+          <button type="button" data-g="430">430</button>
+          <button type="button" data-g="201">201</button>
+          <button type="button" data-g="304" class="on">304</button>
+          <button type="button" data-g="316">316</button>
+          <button type="button" data-g="2205">2205</button>
+          <button type="button" data-g="2507">2507</button>
+        </span>
+      </label>
+      <label>쓰는 곳(요구 PREN은 가정)<output id="csg-e-out"></output>
+        <span class="csg-btns" id="csg-e">
+          <button type="button" data-e="dry">실내 건조</button>
+          <button type="button" data-e="kitchen" class="on">주방</button>
+          <button type="button" data-e="urban">도시 바깥</button>
+          <button type="button" data-e="coast">바닷가</button>
+          <button type="button" data-e="sea">바닷물 속</button>
+        </span>
+      </label>
+      <label>크로뮴 값(함유 Cr)<output id="csg-cr-out"></output>
+        <input id="csg-cr" type="range" min="80" max="350" step="1" value="152" />
+      </label>
+      <label>니켈 값(가정)<output id="csg-ni-out"></output>
+        <input id="csg-ni" type="range" min="8000" max="40000" step="500" value="15000" />
+      </label>
+    </div>
+    <svg class="csg-svg" viewBox="0 0 620 230" role="img" aria-label="강종별 PREN 가로 막대와 고른 환경의 요구값 세로선">
+      <g id="csg-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>PREN</span><strong id="csg-pren"></strong></div>
+      <div><span>판정</span><strong id="csg-ok"></strong></div>
+      <div><span>1톤 속 크로뮴</span><strong id="csg-crkg"></strong></div>
+      <div><span>1톤의 합금 원소 값(Cr · Ni · Mo · Mn)</span><strong id="csg-usd"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(304, 주방)은 PREN 약 18.8로 통과한다. 1톤에 크로뮴 180kg, 합금 원소 값은 약 1,830달러이고 그중 니켈이 1,200달러다.</li>
+      <li>"바닷가"를 누르면 304는 모자란다. 316을 누르면 몰리브데넘 2.1%가 PREN을 약 24.7로 올려 통과한다. 대신 합금 원소 값이 약 3,200달러로 뛴다.</li>
+      <li>"바닷물 속"은 2507만 넘는다. 크로뮴 25%에 몰리브데넘 · 질소를 더한 슈퍼 듀플렉스다.</li>
+      <li>430은 니켈이 없어 가장 싸지만 주방 요구값 18에 못 미친다. 니켈 값을 4만 달러로 올려 보면 강종 사이 값 차이가 얼마나 벌어지는지 보인다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. PREN = Cr + 3.3 × Mo + 16 × N(무게 %). 강종 조성은 대표값(430: Cr 17, Mn 0.5 / 201: Cr 16.5, Ni 4.5, Mn 6.5, N 0.15 / 304: Cr 18, Ni 8, Mn 1.5, N 0.05 / 316: Cr 17, Ni 11, Mo 2.1, Mn 1.5, N 0.05 / 2205: Cr 22.5, Ni 5.5, Mo 3.1, Mn 1.5, N 0.17 / 2507: Cr 25, Ni 7, Mo 3.8, Mn 1, N 0.27)이며 규격 범위와 다를 수 있다. 쓰는 곳별 요구 PREN(실내 건조 10.5, 주방 18, 도시 바깥 20, 바닷가 24, 바닷물 속 40)은 이 책이 정한 가정으로, 실제 선택은 온도 · 염화물 농도 · 틈새 구조에 따라 다르다. 합금 원소 값은 원료 값만 더한 것이며 몰리브데넘 4만 5천 달러/톤, 망간 2천 달러/톤으로 놓았다. 크로뮴은 2026년 4분기 유럽 벤치마크 152센트/파운드가 기본값이다.</p>
+</div>
+<style is:global>
+  #csg-sim .csg-svg { width: 100%; height: auto; }
+  #csg-sim .csg-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #csg-sim .csg-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #csg-sim .csg-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #csg-sim .csg-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('csg-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    // [계열, Cr, Ni, Mo, Mn, N]
+    const G: Record<string, [string, number, number, number, number, number]> = {
+      '430': ['페라이트', 17, 0, 0, 0.5, 0],
+      '201': ['오스테나이트(200계열)', 16.5, 4.5, 0, 6.5, 0.15],
+      '304': ['오스테나이트', 18, 8, 0, 1.5, 0.05],
+      '316': ['오스테나이트', 17, 11, 2.1, 1.5, 0.05],
+      '2205': ['듀플렉스', 22.5, 5.5, 3.1, 1.5, 0.17],
+      '2507': ['슈퍼 듀플렉스', 25, 7, 3.8, 1, 0.27],
+    };
+    const ENV: Record<string, [string, number]> = {
+      dry: ['실내 건조', 10.5], kitchen: ['주방', 18], urban: ['도시 바깥', 20], coast: ['바닷가', 24], sea: ['바닷물 속', 40],
+    };
+    const MO = 45000, MN = 2000;
+    const CR = $('csg-cr') as HTMLInputElement, NI = $('csg-ni') as HTMLInputElement;
+    let g = '304', env = 'kitchen';
+    const pren = (k: string) => { const [, cr, , mo, , n] = G[k]; return cr + 3.3 * mo + 16 * n; };
+    function upd() {
+      const crT = (+CR.value / 100) * 2204.62, niT = +NI.value; // 달러/톤
+      const [fam, cr, ni, mo, mn] = G[g];
+      const p = pren(g), need = ENV[env][1];
+      const usd = (cr * crT + ni * niT + mo * MO + mn * MN) / 100;
+      $('csg-g-out').textContent = `${g} · ${fam}`;
+      $('csg-e-out').textContent = `${ENV[env][0]} · 요구 ${need}`;
+      $('csg-cr-out').textContent = `${CR.value}센트/파운드`;
+      $('csg-ni-out').textContent = `${niT.toLocaleString('ko-KR')}달러/톤`;
+      $('csg-pren').textContent = p.toFixed(1);
+      $('csg-ok').textContent = p >= need ? '통과' : `모자람(${(need - p).toFixed(1)} 부족)`;
+      $('csg-crkg').textContent = `${Math.round(cr * 10)}kg`;
+      $('csg-usd').textContent = `약 ${(Math.round(usd / 10) * 10).toLocaleString('ko-KR')}달러`;
+      const dr = $('csg-draw'); dr.innerHTML = '';
+      const X0 = 70, X1 = 560, MAX = 45;
+      const sx = (v: number) => X0 + (v / MAX) * (X1 - X0);
+      [0, 10, 20, 30, 40].forEach((t) => {
+        dr.appendChild(el('line', { x1: sx(t), y1: 8, x2: sx(t), y2: 206, stroke: 'var(--line)', 'stroke-width': 1 }));
+        dr.appendChild(el('text', { x: sx(t), y: 222, 'text-anchor': 'middle' }, String(t)));
+      });
+      Object.keys(G).forEach((k, i) => {
+        const y = 12 + i * 32, v = pren(k), sel = k === g, ok = v >= need;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 15, 'text-anchor': 'end', style: sel ? 'font-weight:700' : '' }, k));
+        dr.appendChild(el('rect', { x: X0, y, width: sx(v) - X0, height: 22, fill: ok ? 'var(--accent)' : 'var(--ink-2)', opacity: sel ? 0.95 : 0.4 }));
+        dr.appendChild(el('text', { x: sx(v) + 5, y: y + 15 }, v.toFixed(1)));
+      });
+      const nx = sx(need);
+      dr.appendChild(el('line', { x1: nx, y1: 4, x2: nx, y2: 206, stroke: 'var(--ink)', 'stroke-width': 2, 'stroke-dasharray': '5 3' }));
+      dr.appendChild(el('text', { x: nx + 4, y: 206 }, `요구 ${need}`));
+    }
+    document.querySelectorAll<HTMLButtonElement>('#csg-g button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#csg-g button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); g = b.dataset.g!; upd();
+    }));
+    document.querySelectorAll<HTMLButtonElement>('#csg-e button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#csg-e button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); env = b.dataset.e!; upd();
+    }));
+    [CR, NI].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

@@ -1,0 +1,134 @@
+---
+// 크로뮴 책 8장: 전기 요금 · 전력 원단위 · 광석 값 · 품위를 바꿔 페로크롬 1톤의 원가와 함유 크로뮴 파운드당 원가를 계산한다.
+---
+<div class="sim" id="cfc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>페로크롬 1톤의 원가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>프리셋<output id="cfc-pre-out"></output>
+        <span class="cfc-btns" id="cfc-pre">
+          <button type="button" data-p="sa25" class="on">남아공 2025 말</button>
+          <button type="button" data-p="sa26">남아공 2026 할인</button>
+          <button type="button" data-p="own">남아공 자체 광산</button>
+          <button type="button" data-p="cn">중국 수입 광석</button>
+        </span>
+      </label>
+      <label>전기 요금(가정)<output id="cfc-e-out"></output>
+        <input id="cfc-e" type="range" min="10" max="150" step="1" value="75" />
+      </label>
+      <label>페로크롬 1톤당 전력<output id="cfc-m-out"></output>
+        <input id="cfc-m" type="range" min="2.5" max="4.5" step="0.1" value="3.5" />
+      </label>
+      <label>광석 값(가정)<output id="cfc-o-out"></output>
+        <input id="cfc-o" type="range" min="20" max="500" step="10" value="290" />
+      </label>
+      <label>광석 품위(산화크로뮴)<output id="cfc-g-out"></output>
+        <input id="cfc-g" type="range" min="36" max="50" step="1" value="42" />
+      </label>
+      <label>회수율(가정)<output id="cfc-r-out"></output>
+        <input id="cfc-r" type="range" min="60" max="95" step="1" value="80" />
+      </label>
+      <label>합금 속 크로뮴<output id="cfc-c-out"></output>
+        <input id="cfc-c" type="range" min="48" max="70" step="1" value="52" />
+      </label>
+      <label>그 밖의 원가(환원제 · 전극 · 인건비 · 운송, 가정)<output id="cfc-x-out"></output>
+        <input id="cfc-x" type="range" min="100" max="800" step="10" value="300" />
+      </label>
+    </div>
+    <svg class="cfc-svg" viewBox="0 0 620 150" role="img" aria-label="페로크롬 1톤 원가를 광석 · 전기 · 그 밖의 원가로 나눈 가로 막대와, 함유 크로뮴 파운드당 원가를 중국 현물 · 유럽 벤치마크와 비교한 막대">
+      <g id="cfc-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>페로크롬 1톤 원가</span><strong id="cfc-t"></strong></div>
+      <div><span>함유 크로뮴 1파운드당</span><strong id="cfc-lb"></strong></div>
+      <div><span>원가 속 전기 몫</span><strong id="cfc-sh"></strong></div>
+      <div><span>필요한 광석</span><strong id="cfc-ore"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(남아공 2025 말, 광석을 시장 값 290달러로 계산)에서 원가는 함유 크로뮴 파운드당 약 106센트다. 중국 현물(약 97센트)보다 비싸다.</li>
+      <li>"남아공 2026 할인"을 누르면 전기가 75달러에서 34달러로 내려가 약 94센트가 된다. 할인 요금이 중국 값과 겨룰 선까지 끌어내린 셈이다.</li>
+      <li>"남아공 자체 광산"은 광석을 시장 값 대신 채굴 원가(가정 60달러)로 넣는다. 원가가 약 61센트로 내려가고 전기 몫이 약 38%로 오른다. 광석을 팔 수 있는데 녹이는 것이 이득인지는 광석 시장 값과 비교해야 한다.</li>
+      <li>광석 품위를 42%에서 48%로 올리면 필요한 광석이 약 2.26톤에서 약 1.98톤으로 준다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 필요한 광석(톤) = 합금 속 크로뮴 ÷ (품위 × 0.684 × 회수율). 원가 = 광석 × 광석 값 + 전력 × 전기 요금 + 그 밖의 원가. 남아공 요금은 1.35랜드/kWh(2025년 말)와 0.62랜드/kWh(2026년 6월 할인)를 18랜드/달러로 바꾼 값이다(환율은 가정). 중국 전기 요금 60달러/MWh, 자체 광산 채굴 원가 60달러/톤, 그 밖의 원가 300달러/톤은 이 책의 가정이다. 중국 현물은 고탄소 페로크롬(크로뮴 50%) 7,575위안/톤(2026-10-26, SMM)을 7.1위안/달러로 바꾼 값, 유럽 벤치마크는 2026년 4분기 152센트/파운드다.</p>
+</div>
+<style is:global>
+  #cfc-sim .cfc-svg { width: 100%; height: auto; }
+  #cfc-sim .cfc-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #cfc-sim .cfc-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #cfc-sim .cfc-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #cfc-sim .cfc-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('cfc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const inp = (id: string) => $(id) as HTMLInputElement;
+    const E = inp('cfc-e'), M = inp('cfc-m'), O = inp('cfc-o'), G = inp('cfc-g'), R = inp('cfc-r'), C = inp('cfc-c'), X = inp('cfc-x');
+    // [이름, 전기 $/MWh, 광석 $/t]
+    const PRE: Record<string, [string, number, number]> = {
+      sa25: ['남아공 2025 말', 75, 290],
+      sa26: ['남아공 2026 할인', 34, 290],
+      own: ['남아공 자체 광산', 75, 60],
+      cn: ['중국 수입 광석', 60, 290],
+    };
+    const CN = (7575 / 7.1) / (0.5 * 2204.62) * 100; // 센트/파운드
+    const EU = 152;
+    let pre = 'sa25';
+    function upd() {
+      const e = +E.value, m = +M.value, o = +O.value, g = +G.value / 100, r = +R.value / 100, c = +C.value / 100, x = +X.value;
+      const ore = (c * 1000) / (g * 0.684 * r) / 1000; // 톤
+      const co = ore * o, ce = m * e, tot = co + ce + x;
+      const lbc = (tot / (c * 2204.62)) * 100;
+      $('cfc-pre-out').textContent = PRE[pre][0];
+      $('cfc-e-out').textContent = `${e}달러/MWh`;
+      $('cfc-m-out').textContent = `${m.toFixed(1)}MWh`;
+      $('cfc-o-out').textContent = `${o}달러/톤`;
+      $('cfc-g-out').textContent = `${G.value}%`;
+      $('cfc-r-out').textContent = `${R.value}%`;
+      $('cfc-c-out').textContent = `${C.value}%`;
+      $('cfc-x-out').textContent = `${x}달러/톤`;
+      $('cfc-t').textContent = `약 ${Math.round(tot).toLocaleString('ko-KR')}달러`;
+      $('cfc-lb').textContent = `약 ${Math.round(lbc)}센트`;
+      $('cfc-sh').textContent = `${Math.round((ce / tot) * 100)}%`;
+      $('cfc-ore').textContent = `${ore.toFixed(2)}톤`;
+      const dr = $('cfc-draw'); dr.innerHTML = '';
+      // 1) 원가 구성 막대
+      const X0 = 120, X1 = 520, MAXT = 2000;
+      const sx = (v: number) => (v / MAXT) * (X1 - X0);
+      dr.appendChild(el('text', { x: X0 - 8, y: 36, 'text-anchor': 'end' }, '1톤 원가'));
+      let cx = X0;
+      ([['광석', co, 'var(--ink-2)'], ['전기', ce, 'var(--accent)'], ['그 밖', x, 'var(--qday)']] as [string, number, string][]).forEach(([n, v, col]) => {
+        const w = Math.max(1, Math.min(sx(v), X1 + 80 - cx));
+        dr.appendChild(el('rect', { x: cx, y: 20, width: w, height: 24, fill: col, opacity: 0.85 }));
+        if (w > 44) dr.appendChild(el('text', { x: cx + 4, y: 58 }, `${n} ${Math.round(v)}`));
+        cx += w;
+      });
+      dr.appendChild(el('text', { x: Math.min(cx + 6, 590), y: 36 }, `$${Math.round(tot)}`));
+      // 2) 센트/파운드 비교
+      const Y = 80, MAXC = 200;
+      const px = (v: number) => X0 + (Math.min(v, MAXC) / MAXC) * (X1 - X0);
+      dr.appendChild(el('text', { x: X0 - 8, y: Y + 30, 'text-anchor': 'end' }, '센트/파운드 Cr'));
+      dr.appendChild(el('rect', { x: X0, y: Y + 16, width: Math.max(2, px(lbc) - X0), height: 22, fill: 'var(--accent)', opacity: 0.85 }));
+      dr.appendChild(el('text', { x: px(lbc) + 4, y: Y + 12 }, `${Math.round(lbc)}`));
+      ([['중국 현물', CN], ['유럽 벤치마크', EU]] as [string, number][]).forEach(([n, v], i) => {
+        const xx = px(v);
+        dr.appendChild(el('line', { x1: xx, y1: Y + 8, x2: xx, y2: Y + 46, stroke: 'var(--ink)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }));
+        dr.appendChild(el('text', { x: xx, y: Y + 60 + i * 0, 'text-anchor': i === 0 ? 'end' : 'start', dx: i === 0 ? -3 : 3 }, `${n} ${Math.round(v)}`));
+      });
+    }
+    document.querySelectorAll<HTMLButtonElement>('#cfc-pre button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#cfc-pre button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); pre = b.dataset.p!;
+      E.value = String(PRE[pre][1]); O.value = String(PRE[pre][2]); upd();
+    }));
+    [E, M, O, G, R, C, X].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

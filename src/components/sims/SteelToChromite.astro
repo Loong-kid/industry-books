@@ -1,0 +1,129 @@
+---
+// 크로뮴 책 19장: 스테인리스 양 · 크로뮴 함량 · 스크랩 몫을 넣어 페로크롬 · 광석 · 전기 · 값을 거슬러 계산한다(로그 막대).
+---
+<div class="sim" id="cst-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>스테인리스에서 광산까지</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>스테인리스 양<output id="cst-t-out"></output>
+        <span class="cst-btns" id="cst-t">
+          <button type="button" data-t="1" class="on">1톤</button>
+          <button type="button" data-t="1000">1천 톤</button>
+          <button type="button" data-t="64200000">세계 2025년(6,420만 톤)</button>
+        </span>
+      </label>
+      <label>강종 크로뮴 함량<output id="cst-cr-out"></output>
+        <input id="cst-cr" type="range" min="10.5" max="27" step="0.5" value="18" />
+      </label>
+      <label>스크랩에서 오는 크로뮴 몫(가정)<output id="cst-s-out"></output>
+        <input id="cst-s" type="range" min="0" max="90" step="1" value="0" />
+      </label>
+      <label>광석 품위(산화크로뮴)<output id="cst-g-out"></output>
+        <input id="cst-g" type="range" min="36" max="50" step="1" value="42" />
+      </label>
+      <label>회수율(가정)<output id="cst-r-out"></output>
+        <input id="cst-r" type="range" min="60" max="95" step="1" value="80" />
+      </label>
+      <label>페로크롬 속 크로뮴<output id="cst-f-out"></output>
+        <input id="cst-f" type="range" min="48" max="70" step="1" value="52" />
+      </label>
+      <label>페로크롬 1톤당 전력<output id="cst-m-out"></output>
+        <input id="cst-m" type="range" min="2.5" max="4.5" step="0.1" value="3.5" />
+      </label>
+      <label>크로뮴 값(함유 Cr)<output id="cst-p-out"></output>
+        <input id="cst-p" type="range" min="80" max="350" step="1" value="152" />
+      </label>
+    </div>
+    <svg class="cst-svg" viewBox="0 0 620 220" role="img" aria-label="스테인리스 속 크로뮴에서 새 크로뮴 · 페로크롬 · 광석까지의 무게를 로그 눈금 가로 막대로 표시">
+      <g id="cst-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>새로 캐야 할 크로뮴</span><strong id="cst-new"></strong></div>
+      <div><span>캐야 할 광석</span><strong id="cst-ore"></strong></div>
+      <div><span>제련 전기</span><strong id="cst-mwh"></strong></div>
+      <div><span>크로뮴 값(전체)</span><strong id="cst-usd"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(304 1톤, 스크랩 0%)은 크로뮴 180kg, 페로크롬 약 346kg, 광석 약 783kg, 전기 약 1.21MWh, 값 약 603달러다. 19장 계산서와 같다.</li>
+      <li>스크랩 몫을 37%로 올리면 새 크로뮴이 약 113kg, 광석이 약 493kg으로 준다(17장).</li>
+      <li>"세계 2025년"을 누르면 스테인리스 6,420만 톤 속 크로뮴이 약 1,160만 톤으로 나온다. 스크랩을 0으로 두면 광석이 약 5,000만 톤으로, USGS가 집계한 2025년 세계 생산 5,100만 톤과 거의 같다. 실제로는 스크랩이 크로뮴의 상당 부분을 채우고 광석 일부는 다른 쓰임으로 가므로, 이 일치는 우연에 가깝다.</li>
+      <li>강종 크로뮴을 11%(410 계열 수준)로 내리면 모든 무게가 18분의 11로 준다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 크로뮴 = 스테인리스 × 함량. 새 크로뮴 = 크로뮴 × (1 − 스크랩 몫). 페로크롬 = 새 크로뮴 ÷ 페로크롬 속 크로뮴. 광석 = 새 크로뮴 ÷ (품위 × 0.684 × 회수율). 전기 = 페로크롬 × 1톤당 전력. 값 = 크로뮴 전체 kg × 2.2046 × 센트/파운드 ÷ 100(스크랩 속 크로뮴도 값이 있으므로 전체로 셌다). 광석 값은 290달러/톤(USGS 2025 평균)으로 놓았다. 스크랩 몫은 가정이며, 세계 스테인리스 원료의 재생 원료 비율은 약 48%(2019, 탄소강 스크랩 포함)다.</p>
+</div>
+<style is:global>
+  #cst-sim .cst-svg { width: 100%; height: auto; }
+  #cst-sim .cst-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #cst-sim .cst-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #cst-sim .cst-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #cst-sim .cst-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('cst-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const inp = (id: string) => $(id) as HTMLInputElement;
+    const CR = inp('cst-cr'), S = inp('cst-s'), G = inp('cst-g'), R = inp('cst-r'), F = inp('cst-f'), M = inp('cst-m'), P = inp('cst-p');
+    let tons = 1;
+    const ORE_USD = 290;
+    const w = (kg: number) => {
+      if (kg >= 1e7) return `${Math.round(kg / 1e7).toLocaleString('ko-KR')}만 톤`;
+      if (kg >= 1000) return `${Math.round(kg / 1000).toLocaleString('ko-KR')}톤`;
+      return `${Math.round(kg)}kg`;
+    };
+    const money = (d: number) => (d >= 1e8 ? `약 ${(d / 1e8).toFixed(1)}억 달러` : d >= 1e4 ? `약 ${Math.round(d / 1e4).toLocaleString('ko-KR')}만 달러` : `약 ${Math.round(d).toLocaleString('ko-KR')}달러`);
+    const energy = (mwh: number) => (mwh >= 1e6 ? `${(mwh / 1e6).toFixed(1)}TWh` : mwh >= 1000 ? `${(mwh / 1000).toFixed(1)}GWh` : `${mwh.toFixed(2)}MWh`);
+    function upd() {
+      const cr = +CR.value / 100, s = +S.value / 100, g = +G.value / 100, r = +R.value / 100, f = +F.value / 100, m = +M.value, p = +P.value;
+      const steel = tons * 1000; // kg
+      const crKg = steel * cr, nw = crKg * (1 - s), fe = nw / f, ore = nw / (g * 0.684 * r), mwh = (fe / 1000) * m;
+      $('cst-cr-out').textContent = `${(+CR.value).toFixed(1)}%`;
+      $('cst-s-out').textContent = `${S.value}%`;
+      $('cst-g-out').textContent = `${G.value}%`;
+      $('cst-r-out').textContent = `${R.value}%`;
+      $('cst-f-out').textContent = `${F.value}%`;
+      $('cst-m-out').textContent = `${m.toFixed(1)}MWh`;
+      $('cst-p-out').textContent = `${P.value}센트/파운드`;
+      $('cst-t-out').textContent = tons === 1 ? '1톤' : tons === 1000 ? '1천 톤' : '6,420만 톤';
+      $('cst-new').textContent = w(nw);
+      $('cst-ore').textContent = `${w(ore)} (광석 값 ${money((ore / 1000) * ORE_USD)})`;
+      $('cst-mwh').textContent = energy(mwh);
+      $('cst-usd').textContent = money(crKg * 2.20462 * p / 100);
+      const dr = $('cst-draw'); dr.innerHTML = '';
+      const rows: [string, number, string][] = [
+        ['스테인리스', steel, 'var(--ink-2)'],
+        ['크로뮴', crKg, 'var(--accent)'],
+        ['새 크로뮴', nw, 'var(--accent)'],
+        ['페로크롬', fe, 'var(--qday)'],
+        ['광석', ore, 'var(--ink)'],
+      ];
+      const lo = Math.floor(Math.log10(Math.max(1, Math.min(...rows.map((x) => Math.max(x[1], 1)))))) ;
+      const L0 = Math.max(0, lo - 1), L1 = L0 + 5;
+      const X0 = 100, X1 = 500;
+      const xa = (kg: number) => X0 + ((Math.log10(Math.max(kg, 10 ** L0)) - L0) / (L1 - L0)) * (X1 - X0);
+      for (let k = L0; k <= L1; k++) {
+        const x = xa(10 ** k);
+        dr.appendChild(el('line', { x1: x, y1: 18, x2: x, y2: 200, stroke: 'var(--line)', 'stroke-width': 1 }));
+        dr.appendChild(el('text', { x, y: 214, 'text-anchor': 'middle' }, w(10 ** k)));
+      }
+      rows.forEach(([name, kg, col], i) => {
+        const y = 24 + i * 35, x = xa(kg);
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 16, 'text-anchor': 'end' }, name));
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(2, x - X0), height: 24, fill: col, opacity: 0.85 }));
+        dr.appendChild(el('text', { x: x + 6, y: y + 16 }, w(kg)));
+      });
+    }
+    document.querySelectorAll<HTMLButtonElement>('#cst-t button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#cst-t button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); tons = +b.dataset.t!; upd();
+    }));
+    [CR, S, G, R, F, M, P].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>
