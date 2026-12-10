@@ -69,7 +69,7 @@
     const $ = (id: string) => document.getElementById(id)!;
     const NS = 'http://www.w3.org/2000/svg';
     const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
-    const PER: Record<string, number> = { NCM111: 0.344, NCM523: 0.194, NCM622: 0.183, NCM811: 0.082, NCA: 0.124, LFP: 0 };
+    const PER: Record<string, number> = { NCM111: 0.3439, NCM523: 0.1941, NCM622: 0.1826, NCM811: 0.0819, NCA: 0.1243, LFP: 0 };
     // [이름, 중간재 이름, 중간재 코발트 비율, 함께 나온 금속, 비율]
     const SRC: Record<string, [string, string, number, string, number]> = {
       drc: ['콩고 보통 광산', '수산화코발트', 0.3, '구리', 10],

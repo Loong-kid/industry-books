@@ -70,8 +70,8 @@
     const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
     // [코발트 무게 비율, 기본 용량 mAh/g, 기본 전압 V]
     const C: Record<string, [number, number, number]> = {
-      LCO: [0.602, 175, 3.85], NCM111: [0.204, 160, 3.7], NCM523: [0.122, 170, 3.7], NCM622: [0.122, 180, 3.7],
-      NCM811: [0.061, 200, 3.7], NCA: [0.092, 200, 3.7], LFP: [0, 160, 3.2],
+      LCO: [0.6021, 175, 3.85], NCM111: [0.2036, 160, 3.7], NCM523: [0.1221, 170, 3.7], NCM622: [0.1216, 180, 3.7],
+      NCM811: [0.0606, 200, 3.7], NCA: [0.092, 200, 3.7], LFP: [0, 160, 3.2],
     };
     const CAP = $('ccc-cap') as HTMLInputElement, V = $('ccc-v') as HTMLInputElement, P = $('ccc-p') as HTMLInputElement;
     let chem = 'NCM811', wh = 75000;
