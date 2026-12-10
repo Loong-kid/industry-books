@@ -1,0 +1,139 @@
+---
+// 코발트 책 19장: 배터리 팩 크기 · 양극 화학 · 공급원을 골라 팩 속 코발트를 광산까지 거슬러 계산한다(로그 막대).
+---
+<div class="sim" id="cpm-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>배터리 한 팩의 코발트 계산서</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>팩 크기<output id="cpm-kwh-out"></output>
+        <input id="cpm-kwh" type="range" min="10" max="120" step="5" value="75" />
+      </label>
+      <label>양극 화학<output id="cpm-chem-out"></output>
+        <span class="cpm-btns" id="cpm-chem">
+          <button type="button" data-k="NCM111">NCM111</button>
+          <button type="button" data-k="NCM523">NCM523</button>
+          <button type="button" data-k="NCM622">NCM622</button>
+          <button type="button" data-k="NCM811" class="on">NCM811</button>
+          <button type="button" data-k="NCA">NCA</button>
+          <button type="button" data-k="LFP">LFP</button>
+        </span>
+      </label>
+      <label>코발트가 나온 곳<output id="cpm-src-out"></output>
+        <span class="cpm-btns" id="cpm-src">
+          <button type="button" data-s="drc" class="on">콩고 보통 광산</button>
+          <button type="button" data-s="kfm">콩고 KFM</button>
+          <button type="button" data-s="idn">인도네시아 MHP</button>
+        </span>
+      </label>
+      <label>광석 코발트 품위(가정)<output id="cpm-g-out"></output>
+        <input id="cpm-g" type="range" min="0.05" max="1.5" step="0.05" value="0.3" />
+      </label>
+      <label>회수율(가정)<output id="cpm-r-out"></output>
+        <input id="cpm-r" type="range" min="40" max="95" step="5" value="70" />
+      </label>
+      <label>코발트 금속 값<output id="cpm-p-out"></output>
+        <input id="cpm-p" type="range" min="5" max="40" step="0.5" value="18" />
+      </label>
+    </div>
+    <svg class="cpm-svg" viewBox="0 0 620 220" role="img" aria-label="팩 속 코발트에서 황산염 · 중간재 · 함께 나온 구리나 니켈 · 광석까지의 무게를 로그 눈금 가로 막대로 표시">
+      <g id="cpm-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>팩 속 코발트</span><strong id="cpm-co"></strong></div>
+      <div><span>그 코발트 값</span><strong id="cpm-usd"></strong></div>
+      <div><span>콩고 2026년 쿼터(9만 6,600톤)로 채우는 팩</span><strong id="cpm-q"></strong></div>
+      <div><span>캐야 할 광석</span><strong id="cpm-ore"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(75kWh NCM811, 콩고 보통 광산)에서 코발트 약 6.1kg 뒤에 구리 약 61kg, 광석 약 2.9톤이 있다.</li>
+      <li>콩고 KFM을 누르면 구리가 약 16kg으로 준다. 코발트가 많은 광산이라 같은 코발트에 끌려 나오는 구리가 적다.</li>
+      <li>인도네시아 MHP를 누르면 중간재가 수산화코발트 20kg에서 MHP 약 200kg으로 늘고, 함께 나온 니켈이 약 61kg이다.</li>
+      <li>NCM111로 바꾸면 쿼터로 채우는 팩 수가 약 1,570만에서 약 370만으로 준다. LFP를 누르면 계산서가 통째로 사라진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. kWh당 코발트(kg)는 11장 계산(NCM111 0.344, 523 0.194, 622 0.183, 811 0.082, NCA 0.124, LFP 0)을 썼다. 황산코발트 7수화물은 코발트 21.0%, 콩고 수산화코발트 중간재는 코발트 30%, 인도네시아 MHP는 코발트 3%(보고서 범위 1~5%의 가운데)로 놓았다. 함께 나온 금속은 콩고 보통 광산 구리 : 코발트 10 : 1, KFM 2.6 : 1, 인도네시아 니켈 : 코발트 10 : 1(범위 8~12 : 1)이다. 광석 품위와 회수율은 이 책의 가정이며 광산마다 크게 다르다. 값 = 코발트 kg × 2.2046 × 파운드당 달러.</p>
+</div>
+<style is:global>
+  #cpm-sim .cpm-svg { width: 100%; height: auto; }
+  #cpm-sim .cpm-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #cpm-sim .cpm-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #cpm-sim .cpm-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #cpm-sim .cpm-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('cpm-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const PER: Record<string, number> = { NCM111: 0.344, NCM523: 0.194, NCM622: 0.183, NCM811: 0.082, NCA: 0.124, LFP: 0 };
+    // [이름, 중간재 이름, 중간재 코발트 비율, 함께 나온 금속, 비율]
+    const SRC: Record<string, [string, string, number, string, number]> = {
+      drc: ['콩고 보통 광산', '수산화코발트', 0.3, '구리', 10],
+      kfm: ['콩고 KFM', '수산화코발트', 0.3, '구리', 2.6],
+      idn: ['인도네시아 MHP', 'MHP', 0.03, '니켈', 10],
+    };
+    const KWH = $('cpm-kwh') as HTMLInputElement, G = $('cpm-g') as HTMLInputElement, R = $('cpm-r') as HTMLInputElement, P = $('cpm-p') as HTMLInputElement;
+    let chem = 'NCM811', src = 'drc';
+    const w = (kg: number) => (kg >= 1000 ? `${(kg / 1000).toFixed(kg >= 10000 ? 0 : 1)}톤` : kg >= 10 ? `${Math.round(kg)}kg` : kg >= 1 ? `${kg.toFixed(1)}kg` : `${Math.round(kg * 1000)}g`);
+    const man = (n: number) => (n >= 1e8 ? `약 ${(n / 1e8).toFixed(1)}억` : n >= 1e4 ? `약 ${Math.round(n / 1e4).toLocaleString('ko-KR')}만` : `약 ${Math.round(n).toLocaleString('ko-KR')}`);
+    function upd() {
+      const kwh = +KWH.value, g = +G.value / 100, r = +R.value / 100, p = +P.value;
+      const [sname, iname, icon, cname, ratio] = SRC[src];
+      const co = PER[chem] * kwh;
+      $('cpm-kwh-out').textContent = `${kwh}kWh`;
+      $('cpm-chem-out').textContent = chem;
+      $('cpm-src-out').textContent = sname;
+      $('cpm-g-out').textContent = `${(+G.value).toFixed(2)}%`;
+      $('cpm-r-out').textContent = `${R.value}%`;
+      $('cpm-p-out').textContent = `$${p.toFixed(1)}/lb`;
+      const dr = $('cpm-draw'); dr.innerHTML = '';
+      if (co <= 0) {
+        $('cpm-co').textContent = '0';
+        $('cpm-usd').textContent = '0';
+        $('cpm-q').textContent = '해당 없음';
+        $('cpm-ore').textContent = '0';
+        dr.appendChild(el('text', { x: 310, y: 110, 'text-anchor': 'middle', style: 'font-size:14px' }, 'LFP에는 코발트가 없다 — 계산서가 비었다'));
+        return;
+      }
+      const ore = co / (g * r);
+      $('cpm-co').textContent = w(co);
+      $('cpm-usd').textContent = `약 ${Math.round(co * 2.20462 * p).toLocaleString('ko-KR')}달러`;
+      $('cpm-q').textContent = `${man(96600000 / co)} 팩`;
+      $('cpm-ore').textContent = w(ore);
+      const rows: [string, number, string][] = [
+        ['코발트', co, 'var(--accent)'],
+        ['황산코발트', co / 0.21, 'var(--accent)'],
+        [iname, co / icon, 'var(--ink-2)'],
+        [`함께 나온 ${cname}`, co * ratio, 'var(--qday)'],
+        ['광석', ore, 'var(--ink)'],
+      ];
+      const X0 = 110, X1 = 500, L0 = -1, L1 = 5; // 0.1kg ~ 100톤
+      const xa = (kg: number) => X0 + ((Math.log10(Math.max(kg, 0.1)) - L0) / (L1 - L0)) * (X1 - X0);
+      [0.1, 1, 10, 100, 1000, 10000, 100000].forEach((t) => {
+        const x = xa(t);
+        dr.appendChild(el('line', { x1: x, y1: 18, x2: x, y2: 200, stroke: 'var(--line)', 'stroke-width': 1 }));
+        dr.appendChild(el('text', { x, y: 214, 'text-anchor': 'middle' }, w(t)));
+      });
+      rows.forEach(([name, kg, col], i) => {
+        const y = 24 + i * 35, x = xa(kg);
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 16, 'text-anchor': 'end' }, name));
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(2, x - X0), height: 24, fill: col, opacity: 0.85 }));
+        dr.appendChild(el('text', { x: x + 6, y: y + 16 }, w(kg)));
+      });
+    }
+    document.querySelectorAll<HTMLButtonElement>('#cpm-chem button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#cpm-chem button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); chem = b.dataset.k!; upd();
+    }));
+    document.querySelectorAll<HTMLButtonElement>('#cpm-src button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#cpm-src button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); src = b.dataset.s!; upd();
+    }));
+    [KWH, G, R, P].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

@@ -27,6 +27,7 @@
 | 광물과 금속 | [알루미늄](https://loong-kid.github.io/industry-books/aluminum/) | 고체가 된 전기, 은보다 비쌌던 금속에서 캔까지 |
 | 광물과 금속 | [금](https://loong-kid.github.io/industry-books/gold/) | 녹슬지 않는 돈, 3,300톤의 광산과 22만 톤의 장부 |
 | 광물과 금속 | [티타늄](https://loong-kid.github.io/industry-books/titanium/) | 흔한데 비싼 금속, 흰 가루 980만 톤과 금속 37만 톤 |
+| 광물과 금속 | [코발트](https://loong-kid.github.io/industry-books/cobalt/) | 구리와 니켈의 부산물, 31만 톤과 쿼터 9만 6,600톤 |
 | 드론 | [드론](https://loong-kid.github.io/industry-books/drone/) | 하늘을 나는 스마트폰에서 전쟁의 소모품까지 |
 
 ## 만들기

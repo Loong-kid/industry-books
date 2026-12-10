@@ -1,0 +1,79 @@
+---
+// 코발트 책 13장: 부품 온도를 바꾸며 영구자석 종류별 쓸 수 있는지 · 같은 일을 하는 데 필요한 부피를 비교한다.
+---
+<div class="sim" id="cmg-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>뜨거운 곳에는 어떤 자석을 쓸까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>자석이 놓일 온도<output id="cmg-t-out"></output>
+        <input id="cmg-t" type="range" min="20" max="550" step="5" value="100" />
+      </label>
+    </div>
+    <svg class="cmg-svg" viewBox="0 0 620 240" role="img" aria-label="자석 종류별로 고른 온도에서의 세기(최대 에너지곱)를 가로 막대로 비교하고, 사용 온도를 넘은 자석은 흐리게 표시">
+      <g id="cmg-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>이 온도에서 쓸 수 있는 가장 센 자석</span><strong id="cmg-best"></strong></div>
+      <div><span>상온 네오디뮴 대비 필요한 부피</span><strong id="cmg-vol"></strong></div>
+      <div><span>코발트가 들어가나</span><strong id="cmg-co"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값 100°C에서는 코발트 · 디스프로슘을 넣은 고온용 네오디뮴이 가장 세다. 코발트 없는 보통 네오디뮴은 80°C를 넘으면 빠진다.</li>
+      <li>150°C로 올리면 아직 쓸 수 있는 고온용 네오디뮴보다 Sm2Co17이 더 세진다. 200°C를 넘으면 고온용 네오디뮴은 아예 빠진다. 미사일 · 항공 전동기의 구간이다.</li>
+      <li>360°C를 넘기면 사마륨-코발트도 빠지고 알니코만 남는다. 알니코도 코발트를 품지만, 상온 네오디뮴의 8분의 1 정도로 약해 같은 일에 부피가 9배쯤 든다.</li>
+      <li>80°C를 넘으면 쓸 수 있는 가장 센 자석에는 늘 코발트가 들어간다는 점을 확인해 보자. 525°C를 넘기면 쓸 자석이 없다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 자석별 상온 최대 에너지곱(MGOe) · 최고 사용 온도(°C) · 퀴리 온도(°C)는 이 책이 고른 대표값 가정이다: 페라이트 4 · 250 · 450, 알니코 5.5 · 525 · 860(코발트 포함), 네오디뮴 N42(코발트 없음) 42 · 80 · 310, 고온용 네오디뮴(디스프로슘 · 코발트 첨가) 35 · 200 · 370, SmCo5 20 · 250 · 720, Sm2Co17 30 · 350 · 800. 실제 값은 등급 · 형상 · 자기 회로에 따라 크게 다르며, 문헌의 사마륨-코발트 사용 온도는 250~550°C로 넓다. 온도에 따른 세기 감소는 °C당 네오디뮴 0.24%(고온용 0.18%), 사마륨-코발트 0.07%, 알니코 0.04%, 페라이트 0.4%의 직선으로 근사했다. 필요한 부피는 같은 자기 에너지를 내는 데 세기에 반비례한다고 놓았다.</p>
+</div>
+<style is:global>
+  #cmg-sim .cmg-svg { width: 100%; height: auto; }
+  #cmg-sim .cmg-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('cmg-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const T = $('cmg-t') as HTMLInputElement;
+    // [이름, 상온 MGOe, 최고 사용 온도, 퀴리 온도, °C당 감소율, 코발트, 색]
+    const M: [string, number, number, number, number, boolean, string][] = [
+      ['페라이트', 4, 250, 450, 0.004, false, 'var(--ink-2)'],
+      ['알니코', 5.5, 525, 860, 0.0004, true, 'var(--qday)'],
+      ['네오디뮴 N42', 42, 80, 310, 0.0024, false, 'var(--ink-2)'],
+      ['고온용 네오디뮴', 35, 200, 370, 0.0018, true, 'var(--accent)'],
+      ['SmCo5', 20, 250, 720, 0.0007, true, 'var(--accent)'],
+      ['Sm2Co17', 30, 350, 800, 0.0007, true, 'var(--accent)'],
+    ];
+    function upd() {
+      const t = +T.value;
+      $('cmg-t-out').textContent = `${t}°C`;
+      const rows = M.map(([name, bh, tmax, tc, k, co, col]) => {
+        const v = Math.max(0, bh * (1 - k * (t - 20)));
+        const why = t > tmax ? `사용 온도 초과(${tmax}°C까지, 퀴리 ${tc}°C)` : '';
+        return { name, v, why, co, col };
+      });
+      const ok = rows.filter((r) => !r.why);
+      const best = ok.slice().sort((a, b) => b.v - a.v)[0];
+      $('cmg-best').textContent = best ? `${best.name}(${best.v.toFixed(1)}MGOe)` : '없음';
+      $('cmg-vol').textContent = best ? `약 ${(42 / best.v).toFixed(1)}배` : '-';
+      $('cmg-co').textContent = best ? (best.co ? '들어간다' : '없다') : '-';
+      const dr = $('cmg-draw'); dr.innerHTML = '';
+      const X0 = 120, X1 = 400;
+      dr.appendChild(el('text', { x: X0, y: 12 }, `${t}°C에서의 세기(최대 에너지곱, MGOe)`));
+      rows.forEach((r, i) => {
+        const y = 22 + i * 35, off = !!r.why;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 16, 'text-anchor': 'end', style: off ? 'opacity:0.45' : r === best ? 'font-weight:700' : '' }, r.name));
+        const w = Math.max(2, (r.v / 42) * (X1 - X0));
+        dr.appendChild(el('rect', { x: X0, y, width: w, height: 24, fill: r.col, opacity: off ? 0.15 : 0.85, stroke: r === best ? 'var(--ink)' : 'none', 'stroke-width': 1.5 }));
+        dr.appendChild(el('text', { x: X0 + w + 6, y: y + 16, style: off ? 'opacity:0.6' : '' }, off ? r.why : `${r.v.toFixed(1)}${r.co ? ' · 코발트' : ''}`));
+      });
+    }
+    T.addEventListener('input', upd);
+    upd();
+  }
+</script>

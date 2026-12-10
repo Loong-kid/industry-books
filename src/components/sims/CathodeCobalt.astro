@@ -1,0 +1,119 @@
+---
+// 코발트 책 11장: 양극 화학 · 용량 · 전압 · 배터리 크기로 kWh당 코발트와 팩 속 코발트 · 값을 계산한다.
+---
+<div class="sim" id="ccc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>양극을 바꾸면 코발트가 얼마나 바뀌나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>양극 화학<output id="ccc-chem-out"></output>
+        <span class="ccc-btns" id="ccc-chem">
+          <button type="button" data-k="LCO">LCO</button>
+          <button type="button" data-k="NCM111">NCM111</button>
+          <button type="button" data-k="NCM523">NCM523</button>
+          <button type="button" data-k="NCM622">NCM622</button>
+          <button type="button" data-k="NCM811" class="on">NCM811</button>
+          <button type="button" data-k="NCA">NCA</button>
+          <button type="button" data-k="LFP">LFP</button>
+        </span>
+      </label>
+      <label>양극 용량<output id="ccc-cap-out"></output>
+        <input id="ccc-cap" type="range" min="120" max="230" step="5" value="200" />
+      </label>
+      <label>평균 전압<output id="ccc-v-out"></output>
+        <input id="ccc-v" type="range" min="3" max="4.2" step="0.05" value="3.7" />
+      </label>
+      <label>배터리 크기<output id="ccc-pack-out"></output>
+        <span class="ccc-btns" id="ccc-pack">
+          <button type="button" data-wh="17">휴대폰 17Wh</button>
+          <button type="button" data-wh="60">노트북 60Wh</button>
+          <button type="button" data-wh="75000" class="on">전기차 75kWh</button>
+          <button type="button" data-wh="100000">전기차 100kWh</button>
+        </span>
+      </label>
+      <label>코발트 금속 값<output id="ccc-p-out"></output>
+        <input id="ccc-p" type="range" min="5" max="40" step="0.5" value="18" />
+      </label>
+    </div>
+    <svg class="ccc-svg" viewBox="0 0 620 250" role="img" aria-label="양극 화학별 kWh당 코발트 무게를 가로 막대로 비교하고 고른 화학을 강조">
+      <g id="ccc-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>양극재 속 코발트 무게 비율</span><strong id="ccc-w"></strong></div>
+      <div><span>kWh당 양극재 · 코발트</span><strong id="ccc-perkwh"></strong></div>
+      <div><span>이 배터리의 코발트</span><strong id="ccc-co"></strong></div>
+      <div><span>그 코발트 값</span><strong id="ccc-usd"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(NCM811, 75kWh)에서 팩 속 코발트는 약 6.1kg이다. NCM111을 누르면 약 26kg으로 네 배가 된다.</li>
+      <li>LCO를 누르고 배터리 크기를 휴대폰으로 바꾸면 약 15g이 나온다. 전기차 NCM811 팩 하나가 휴대폰 약 400대분이다.</li>
+      <li>NCM811에서 용량을 200에서 220mAh/g로 올리면 같은 에너지에 양극재가 덜 들어 코발트도 약 9% 준다.</li>
+      <li>LFP를 누르면 코발트는 0이다. 대신 전압이 낮아 kWh당 양극재 무게는 가장 무겁다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. kWh당 양극재(kg) = 1000 ÷ (용량 mAh/g × 평균 전압 V), kWh당 코발트 = 그 값 × 코발트 무게 비율. 무게 비율은 화학식에서 계산했다(LiCoO2 60.2%, NCM111 20.4%, NCM523 · 622 12.2%, NCM811 6.1%, NCA(Ni 0.8 · Co 0.15 · Al 0.05) 9.2%, LFP 0). 화학별 기본 용량 · 전압(LCO 175 · 3.85, NCM111 160, 523 170, 622 180, 811 · NCA 200, 모두 3.7V, LFP 160 · 3.2V)은 이 책의 대표값 가정이며, 음극 · 전해질 · 도핑 코발트와 셀 설계 여유는 넣지 않았다. 값 = 코발트 kg × 2.2046 × 파운드당 달러.</p>
+</div>
+<style is:global>
+  #ccc-sim .ccc-svg { width: 100%; height: auto; }
+  #ccc-sim .ccc-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #ccc-sim .ccc-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #ccc-sim .ccc-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #ccc-sim .ccc-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('ccc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    // [코발트 무게 비율, 기본 용량 mAh/g, 기본 전압 V]
+    const C: Record<string, [number, number, number]> = {
+      LCO: [0.602, 175, 3.85], NCM111: [0.204, 160, 3.7], NCM523: [0.122, 170, 3.7], NCM622: [0.122, 180, 3.7],
+      NCM811: [0.061, 200, 3.7], NCA: [0.092, 200, 3.7], LFP: [0, 160, 3.2],
+    };
+    const CAP = $('ccc-cap') as HTMLInputElement, V = $('ccc-v') as HTMLInputElement, P = $('ccc-p') as HTMLInputElement;
+    let chem = 'NCM811', wh = 75000;
+    const mass = (kg: number) => (kg >= 10 ? `${kg.toFixed(1)}kg` : kg >= 1 ? `${kg.toFixed(2)}kg` : kg > 0 ? `${(kg * 1000).toFixed(kg < 0.01 ? 2 : 1)}g` : '0');
+    const usd = (x: number) => (x >= 100 ? `약 ${Math.round(x).toLocaleString('ko-KR')}달러` : x >= 1 ? `약 ${x.toFixed(1)}달러` : x > 0 ? `약 ${Math.round(x * 100)}센트` : '0');
+    function upd() {
+      const cap = +CAP.value, v = +V.value, p = +P.value;
+      const w = C[chem][0];
+      const cath = 1000 / (cap * v), co = cath * w, pack = co * (wh / 1000);
+      $('ccc-chem-out').textContent = chem;
+      $('ccc-cap-out').textContent = `${cap}mAh/g`;
+      $('ccc-v-out').textContent = `${v.toFixed(2)}V`;
+      $('ccc-pack-out').textContent = wh >= 1000 ? `${wh / 1000}kWh` : `${wh}Wh`;
+      $('ccc-p-out').textContent = `$${p.toFixed(1)}/lb(톤당 약 ${(Math.round((p * 2204.6) / 100) * 100).toLocaleString('ko-KR')}달러)`;
+      $('ccc-w').textContent = `${(w * 100).toFixed(1)}%`;
+      $('ccc-perkwh').textContent = `${cath.toFixed(2)}kg · ${co > 0 ? co.toFixed(3) + 'kg' : '0'}`;
+      $('ccc-co').textContent = mass(pack);
+      $('ccc-usd').textContent = usd(pack * 2.20462 * p);
+      const dr = $('ccc-draw'); dr.innerHTML = '';
+      const X0 = 90, X1 = 470;
+      const keys = Object.keys(C);
+      const val = (k: string) => (k === chem ? co : (1000 / (C[k][1] * C[k][2])) * C[k][0]);
+      const mx = Math.max(...keys.map(val), 0.001);
+      dr.appendChild(el('text', { x: X0, y: 12 }, 'kWh당 코발트(kg) · 고른 화학은 슬라이더 값, 나머지는 기본값'));
+      keys.forEach((k, i) => {
+        const y = 22 + i * 32, x = val(k), on = k === chem;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 16, 'text-anchor': 'end', style: on ? 'font-weight:700' : '' }, k));
+        const bw = x > 0 ? Math.max(2, (x / mx) * (X1 - X0)) : 0;
+        if (bw > 0) dr.appendChild(el('rect', { x: X0, y, width: bw, height: 22, fill: on ? 'var(--accent)' : 'var(--ink-2)', opacity: on ? 0.9 : 0.35 }));
+        const tail = x > 0 ? `${x.toFixed(3)}kg · 75kWh 팩 ${(x * 75).toFixed(1)}kg` : '0 · 코발트 없음';
+        dr.appendChild(el('text', { x: X0 + bw + 6, y: y + 16 }, tail));
+      });
+    }
+    document.querySelectorAll<HTMLButtonElement>('#ccc-chem button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#ccc-chem button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); chem = b.dataset.k!; CAP.value = String(C[chem][1]); V.value = String(C[chem][2]); upd();
+    }));
+    document.querySelectorAll<HTMLButtonElement>('#ccc-pack button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#ccc-pack button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); wh = +b.dataset.wh!; upd();
+    }));
+    [CAP, V, P].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>
