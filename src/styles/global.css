@@ -124,6 +124,10 @@ img, svg { max-width: 100%; }
 .shelf-group { margin-top: 3rem; }
 .shelf-group > h2 { font-size: 1rem; color: var(--ink-3); letter-spacing: .02em; margin: 0; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
 .shelf-group .book-grid { margin-top: 1.25rem; }
+.shelf-sub { margin-top: 2rem; }
+.shelf-sub-title { font-size: .9rem; color: var(--ink-3); font-weight: 600; margin: 0; padding-left: .6rem; border-left: 3px solid var(--line); }
+.book-card .elem { display: inline-block; font-size: .78rem; color: var(--ink-3); letter-spacing: .02em; margin-bottom: .35rem; font-variant-numeric: tabular-nums; }
+.book-card .elem b { color: var(--ink-2); font-weight: 600; }
 .book-card.soon { opacity: .55; pointer-events: none; }
 
 /* ---------- 책 표지 ---------- */

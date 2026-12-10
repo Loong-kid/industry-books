@@ -5,6 +5,17 @@ import { books } from '../data/books';
 const base = import.meta.env.BASE_URL;
 const all = await getCollection('chapters');
 const shelves = [...new Set(books.map((b) => b.shelf))];
+// 칸 안에서는 원자번호 순(번호 없는 책이 앞), 소분류가 있는 책은 칸 안에 따로 묶는다
+const inShelf = (sh: string) => books
+  .map((b, i) => ({ b, i }))
+  .filter(({ b }) => b.shelf === sh)
+  .sort((x, y) => (x.b.z ?? 0) - (y.b.z ?? 0) || x.i - y.i)
+  .map(({ b }) => b);
+const groupsOf = (sh: string) => {
+  const list = inShelf(sh);
+  const subs = [...new Set(list.filter((b) => b.sub).map((b) => b.sub as string))];
+  return { main: list.filter((b) => !b.sub), subs: subs.map((name) => ({ name, list: list.filter((b) => b.sub === name) })) };
+};
 const stats = Object.fromEntries(books.map((b) => {
   const chs = all.filter((c) => c.id.startsWith(b.id + '/') && c.data.order < 100);
   return [b.id, { total: chs.length, written: chs.filter((c) => c.data.status !== 'outline').length }];
@@ -17,19 +28,28 @@ const stats = Object.fromEntries(books.map((b) => {
       산업 하나를 책 한 권으로 정리한다. 원리부터 가치사슬, 기업, 숫자까지 순서대로 쌓고,
       모든 숫자에는 출처와 기준일을 단다. 공부하면서 계속 고쳐 쓰는 책이다.
     </p>
-    {shelves.map((sh) => (
-      <section class="shelf-group">
-        <h2>{sh}</h2>
-        <div class="book-grid">
-          {books.filter((b) => b.shelf === sh).map((b) => (
-            <a class="book-card" href={`${base}${b.id}/`}>
-              <h3>{b.title}</h3>
-              <p class="sub">{b.subtitle}</p>
-              <p class="meta">{stats[b.id].total}장 중 {stats[b.id].written}장 집필 · {b.status}</p>
-            </a>
+    {shelves.map((sh) => {
+      const g = groupsOf(sh);
+      const card = (b: (typeof books)[number]) => (
+        <a class="book-card" href={`${base}${b.id}/`}>
+          {b.z && <span class="elem"><b>{b.z}</b> {b.sym}</span>}
+          <h3>{b.title}</h3>
+          <p class="sub">{b.subtitle}</p>
+          <p class="meta">{stats[b.id].total}장 중 {stats[b.id].written}장 집필 · {b.status}</p>
+        </a>
+      );
+      return (
+        <section class="shelf-group">
+          <h2>{sh}</h2>
+          {g.main.length > 0 && <div class="book-grid">{g.main.map(card)}</div>}
+          {g.subs.map((sg) => (
+            <div class="shelf-sub">
+              <h3 class="shelf-sub-title">{sg.name}</h3>
+              <div class="book-grid">{sg.list.map(card)}</div>
+            </div>
           ))}
-        </div>
-      </section>
-    ))}
+        </section>
+      );
+    })}
   </main>
 </Base>

@@ -17,6 +17,9 @@ export interface KeyNumber {
 export interface Book {
   id: string;
   shelf: string;     // 서가 첫 화면에서 묶는 칸 (예: '핵공학')
+  z?: number;        // 원소 책이면 원자번호. 서가에서 이 순서로 놓는다
+  sym?: string;      // 원소 기호
+  sub?: string;      // 서가 칸 안의 소분류 (예: '희토류')
   title: string;
   subtitle: string;
   lede: string;
@@ -641,6 +644,8 @@ export const books: Book[] = [
   {
     id: 'copper',
     shelf: '광물과 금속',
+    z: 29,
+    sym: 'Cu',
     title: '구리',
     subtitle: '전기가 지나가는 금속, 1만 년과 다음 10년',
     lede:
@@ -678,6 +683,8 @@ export const books: Book[] = [
   {
     id: 'aluminum',
     shelf: '광물과 금속',
+    z: 13,
+    sym: 'Al',
     title: '알루미늄',
     subtitle: '고체가 된 전기, 은보다 비쌌던 금속에서 캔까지',
     lede:
@@ -715,6 +722,8 @@ export const books: Book[] = [
   {
     id: 'gold',
     shelf: '광물과 금속',
+    z: 79,
+    sym: 'Au',
     title: '금',
     subtitle: '녹슬지 않는 돈, 3,300톤의 광산과 22만 톤의 장부',
     lede:
@@ -751,6 +760,8 @@ export const books: Book[] = [
   {
     id: 'titanium',
     shelf: '광물과 금속',
+    z: 22,
+    sym: 'Ti',
     title: '티타늄',
     subtitle: '흔한데 비싼 금속, 흰 가루 980만 톤과 금속 37만 톤',
     lede:
@@ -787,6 +798,8 @@ export const books: Book[] = [
   {
     id: 'cobalt',
     shelf: '광물과 금속',
+    z: 27,
+    sym: 'Co',
     title: '코발트',
     subtitle: '구리와 니켈의 부산물, 31만 톤과 쿼터 9만 6,600톤',
     lede:
@@ -823,6 +836,8 @@ export const books: Book[] = [
   {
     id: 'chromium',
     shelf: '광물과 금속',
+    z: 24,
+    sym: 'Cr',
     title: '크로뮴',
     subtitle: '녹슬지 않는 강철의 10.5%, 5,100만 톤과 남아공의 전기 요금',
     lede:
@@ -859,6 +874,8 @@ export const books: Book[] = [
   {
     id: 'phosphorus',
     shelf: '광물과 금속',
+    z: 15,
+    sym: 'P',
     title: '인',
     subtitle: '대체재 없는 비료의 원소, 2억 5,000만 톤과 LFP 배터리',
     lede:
@@ -895,6 +912,8 @@ export const books: Book[] = [
   {
     id: 'uranium',
     shelf: '광물과 금속',
+    z: 92,
+    sym: 'U',
     title: '우라늄',
     subtitle: '땅속 2.7ppm에서 원전 연료까지, 세 나라의 광산과 네 회사의 원심분리기',
     lede:
@@ -931,6 +950,9 @@ export const books: Book[] = [
   {
     id: 'neodymium',
     shelf: '광물과 금속',
+    z: 60,
+    sym: 'Nd',
+    sub: '희토류',
     title: '네오디뮴',
     subtitle: '희토류 열일곱 쌍둥이 중 하나가 전기 모터의 심장이 되기까지, 분리 공장과 자석 공장의 지도',
     lede:
@@ -967,6 +989,8 @@ export const books: Book[] = [
   {
     id: 'molybdenum',
     shelf: '광물과 금속',
+    z: 42,
+    sym: 'Mo',
     title: '몰리브데넘',
     subtitle: '구리 광산의 덤으로 나와 강철을 단단하게 만드는 금속, 광산에서 반도체 배선까지',
     lede:
@@ -1003,6 +1027,8 @@ export const books: Book[] = [
   {
     id: 'tungsten',
     shelf: '광물과 금속',
+    z: 74,
+    sym: 'W',
     title: '텅스텐',
     subtitle: '가장 높은 녹는점과 금만큼 무거운 금속, 상동 광산에서 초경 공구 · 탄약 · 반도체까지',
     lede:
