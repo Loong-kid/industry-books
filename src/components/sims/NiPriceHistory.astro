@@ -1,0 +1,110 @@
+---
+// 니켈 책 15장: LME 니켈 현금 연평균(미국 지질조사국) 2008~2025년과 몇 개의 날짜 값을 그리고, 해를 고르면 값과 그해의 일을 보여 준다.
+---
+<div class="sim" id="nkp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>LME 니켈 값의 18년</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>해<output id="nkp-y-out"></output>
+        <input id="nkp-y" type="range" min="2008" max="2025" step="1" value="2022" />
+      </label>
+      <label>니켈 양(t)<output id="nkp-t-out"></output>
+        <input id="nkp-t" type="range" min="1" max="100" step="1" value="1" />
+      </label>
+    </div>
+    <svg class="nkp-svg" viewBox="0 0 620 260" role="img" aria-label="LME 니켈 현금 연평균 막대그래프와 날짜별 값 점">
+      <g id="nkp-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>그해 연평균(톤당)</span><strong id="nkp-avg"></strong></div>
+      <div><span>전년 대비</span><strong id="nkp-chg"></strong></div>
+      <div><span>고른 양의 값</span><strong id="nkp-val"></strong></div>
+      <div><span>18년 중 최저(2016년) 대비</span><strong id="nkp-min"></strong></div>
+      <div><span>그해의 일</span><strong id="nkp-note"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>2016년을 골라 보자. 연평균 9,594달러로 이 그래프의 바닥이다. 2014년 인도네시아가 광석 수출을 처음 막았지만 값은 오르지 않았다. 그 사이 필리핀이 세계 1위 공급국이었고, 2017년 인도네시아는 금지를 다시 풀었다.</li>
+      <li>2022년은 연평균 2만 5,815달러다. 그 안에 3월 8일 장중 10만 1,365달러라는 점이 있다. 이 값은 거래소가 취소했으므로 연평균의 일부가 아니다(16장).</li>
+      <li>2023년부터 세 해를 차례로 보자. 인도네시아 공급이 늘며 2만 1,495, 1만 6,812, 1만 5,000달러로 내려간다. 2026년 12월 10일 값(점)도 1만 5천 달러대에 머문다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">막대는 미국 지질조사국 광물 요약(2013 · 2016 · 2018 · 2021 · 2024 · 2025 · 2026년판)의 LME 현금 연평균이다. 각 해는 가장 늦은 판의 수정값을 썼고 2025년은 추정이다. 명목 달러이며 물가는 반영하지 않았다. 점은 날짜 값이다. 2007년 4월 5일 5만 2,300달러(위키백과), 2022년 3월 8일 장중 10만 1,365달러(LME 3개월물, S&P 글로벌, 뒤에 취소), 2026년 12월 10일 약 1만 5,310달러(트레이딩 이코노믹스). 세로축은 6만 달러에서 잘랐다.</p>
+</div>
+<style is:global>
+  #nkp-sim .nkp-svg { width: 100%; height: auto; }
+  #nkp-sim .nkp-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #nkp-sim #nkp-note { font-size: 0.95rem; line-height: 1.45; font-weight: 600; }
+</style>
+<script>
+  const root = document.getElementById('nkp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const D: Record<number, number> = {
+      2008: 21104, 2009: 14649, 2010: 21804, 2011: 22890, 2012: 17533, 2013: 15018, 2014: 16865, 2015: 11831, 2016: 9594,
+      2017: 10403, 2018: 13114, 2019: 13903, 2020: 13772, 2021: 18476, 2022: 25815, 2023: 21495, 2024: 16812, 2025: 15000,
+    };
+    const NOTE: Record<number, string> = {
+      2008: '금융 위기. 2007년 봄 고점(5만 달러대)에서 추락',
+      2009: '위기의 바닥',
+      2010: '중국 수요로 반등',
+      2011: '18년 중 두 번째로 높은 해',
+      2012: '중국 니켈선철(NPI) 확산',
+      2013: '공급 과잉 지속',
+      2014: '1월 인도네시아 첫 광석 수출 금지',
+      2015: 'LME 재고 쌓이며 하락',
+      2016: '18년 중 최저',
+      2017: '인도네시아 수출 금지 완화(1.7% 미만 광석)',
+      2018: '배터리 기대로 반등',
+      2019: '9월 인도네시아 2020년 금지 앞당겨 발표',
+      2020: '1월 광석 수출 전면 금지 시행, 코로나19',
+      2021: '전기차 수요 기대',
+      2022: '러시아의 우크라이나 침공, 3월 8일 LME 거래 정지 · 취소',
+      2023: '인도네시아 공급 급증, 과잉 17만 t',
+      2024: '과잉 18만 2천 t, 10월 BHP 서호주 니켈 중단',
+      2025: '추정. 1~9월 과잉 18만 9천 t',
+    };
+    const PTS: [number, number, string][] = [[2007.26, 52300, '2007-04'], [2022.18, 101365, '2022-03-08 장중'], [2026.94, 15310, '2026-12-10']];
+    const Y = $('nkp-y') as HTMLInputElement, T = $('nkp-t') as HTMLInputElement;
+    const fmt = (n: number, d = 0) => n.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d });
+    function upd() {
+      const y = +Y.value, t = +T.value;
+      $('nkp-y-out').textContent = `${y}년`;
+      $('nkp-t-out').textContent = `${t}t`;
+      const v = D[y];
+      $('nkp-avg').textContent = `${fmt(v)}달러`;
+      const pv = D[y - 1];
+      $('nkp-chg').textContent = pv ? `${v >= pv ? '+' : ''}${fmt((v / pv - 1) * 100, 1)}%` : '자료 없음(2007년)';
+      $('nkp-val').textContent = `${fmt(v * t)}달러`;
+      $('nkp-min').textContent = `${fmt(v / 9594, 2)}배`;
+      $('nkp-note').textContent = NOTE[y];
+      const dr = $('nkp-draw'); dr.innerHTML = '';
+      const X0 = 56, X1 = 600, Y0 = 220, H = 190, YMAX = 60000;
+      const xs = (yr: number) => X0 + (yr - 2006.5) / (2027.5 - 2006.5) * (X1 - X0);
+      const ys = (p: number) => Y0 - Math.min(p, YMAX) / YMAX * H;
+      [0, 20000, 40000, 60000].forEach((g) => {
+        dr.appendChild(el('line', { x1: X0, x2: X1, y1: ys(g), y2: ys(g), stroke: 'var(--line)' }));
+        dr.appendChild(el('text', { x: X0 - 6, y: ys(g) + 4, 'text-anchor': 'end' }, g === 0 ? '0' : `${g / 1000}k`));
+      });
+      const bwid = (X1 - X0) / 21 * 0.7;
+      Object.keys(D).forEach((k) => {
+        const yr = +k, p = D[yr];
+        dr.appendChild(el('rect', { x: xs(yr) - bwid / 2, y: ys(p), width: bwid, height: Y0 - ys(p), fill: yr === y ? 'var(--accent)' : 'var(--surface-2)', stroke: 'var(--line)' }));
+        if (yr % 2 === 0) dr.appendChild(el('text', { x: xs(yr), y: Y0 + 14, 'text-anchor': 'middle' }, String(yr)));
+      });
+      PTS.forEach(([yr, p, lab]) => {
+        const cy = ys(p);
+        dr.appendChild(el('circle', { cx: xs(yr), cy: p > YMAX ? ys(YMAX) + 4 : cy, r: 4, fill: 'var(--qday)' }));
+        const txt = p > YMAX ? `${lab} ${fmt(p)}(위로 잘림)` : `${lab} ${fmt(p)}`;
+        dr.appendChild(el('text', { x: xs(yr) + (yr > 2025 ? -6 : 8), y: (p > YMAX ? ys(YMAX) + 8 : cy) - 6, 'text-anchor': yr > 2025 ? 'end' : 'start' }, txt));
+      });
+      dr.appendChild(el('text', { x: X0, y: 252 }, '단위: 달러/t, 명목. 막대는 연평균, 점은 날짜 값'));
+    }
+    [Y, T].forEach((z) => z.addEventListener('input', upd));
+    upd();
+  }
+</script>

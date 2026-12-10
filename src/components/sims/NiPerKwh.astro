@@ -1,0 +1,107 @@
+---
+// 니켈 책 11장: 양극재 종류 · 용량 · 전압 · 여유분을 바꿔 1kWh와 한 팩에 드는 니켈 · 황산니켈을 계산하고 304 스테인리스와 견준다.
+---
+<div class="sim" id="nkk-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>배터리 1kWh에 니켈은 얼마나 드나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>양극재<output id="nkk-c-out"></output>
+        <select id="nkk-c">
+          <option value="NCM111">NCM111</option>
+          <option value="NCM523">NCM523</option>
+          <option value="NCM622">NCM622</option>
+          <option value="NCM811" selected>NCM811(고니켈)</option>
+          <option value="NCA">NCA</option>
+          <option value="LFP">LFP(리튬인산철)</option>
+        </select>
+      </label>
+      <label>양극재 용량(mAh/g)<output id="nkk-q-out"></output>
+        <input id="nkk-q" type="range" min="130" max="230" step="5" value="200" />
+      </label>
+      <label>평균 전압(V)<output id="nkk-v-out"></output>
+        <input id="nkk-v" type="range" min="3.0" max="4.0" step="0.05" value="3.7" />
+      </label>
+      <label>설계 여유 · 공정 손실(가정)<output id="nkk-x-out"></output>
+        <input id="nkk-x" type="range" min="0" max="60" step="5" value="0" />
+      </label>
+      <label>배터리 팩 크기(kWh)<output id="nkk-p-out"></output>
+        <input id="nkk-p" type="range" min="10" max="120" step="5" value="60" />
+      </label>
+    </div>
+    <svg class="nkk-svg" viewBox="0 0 620 120" role="img" aria-label="kWh당 양극재 무게와 그 속 니켈, 황산니켈 환산을 나타낸 막대">
+      <g id="nkk-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>kWh당 양극재</span><strong id="nkk-cat"></strong></div>
+      <div><span>kWh당 니켈</span><strong id="nkk-ni"></strong></div>
+      <div><span>kWh당 황산니켈(6수화물)</span><strong id="nkk-sul"></strong></div>
+      <div><span>팩 하나의 니켈</span><strong id="nkk-pack"></strong></div>
+      <div><span>그 니켈로 만드는 304 스테인리스</span><strong id="nkk-ss"></strong></div>
+      <div><span>니켈 1톤으로 만드는 배터리</span><strong id="nkk-n"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>NCM811 기본값에서 kWh당 니켈은 652g이다. 60kWh 팩 하나에 약 39kg, 304 스테인리스로 치면 약 490kg 분량이다.</li>
+      <li>NCM111로 바꿔 보자. 니켈 비율이 3분의 1로 낮아 kWh당 니켈은 343g으로 줄어든다. 그 대신 코발트가 늘어난다(「코발트」 11장). 니켈을 늘린 역사는 코발트를 덜어 낸 역사다.</li>
+      <li>LFP를 골라 보자. 니켈이 0이 된다. 배터리 니켈 수요의 가장 큰 변수는 kWh당 숫자보다 LFP의 몫이다(12 · 18장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. kWh당 양극재(kg) = 1000 ÷ (용량 mAh/g × 평균 전압 V) × (1 + 여유분). 니켈 무게 비율은 화학식에서 계산했다(NCM111 20.28%, NCM523 30.39%, NCM622 36.33%, NCM811 48.27%, NCA 48.87%, LFP 0). 황산니켈 6수화물 = 니켈 ÷ 0.2233. 304 스테인리스 니켈 8%. 기본 용량 · 전압은 「코발트」 · 「리튬」 책과 같은 가정이다.</p>
+</div>
+<style is:global>
+  #nkk-sim .nkk-svg { width: 100%; height: auto; }
+  #nkk-sim .nkk-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #nkk-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('nkk-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    // [니켈 무게 비율, 기본 용량 mAh/g, 기본 전압 V]
+    const CH: Record<string, [number, number, number]> = {
+      NCM111: [0.2028, 160, 3.7],
+      NCM523: [0.3039, 170, 3.7],
+      NCM622: [0.3633, 180, 3.7],
+      NCM811: [0.4827, 200, 3.7],
+      NCA: [0.4887, 200, 3.7],
+      LFP: [0, 160, 3.2],
+    };
+    const SUL = 0.2233, SS = 0.08;
+    const C = $('nkk-c') as HTMLSelectElement, Q = $('nkk-q') as HTMLInputElement, V = $('nkk-v') as HTMLInputElement, X = $('nkk-x') as HTMLInputElement, Pk = $('nkk-p') as HTMLInputElement;
+    const fmt = (n: number, d = 0) => n.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d });
+    C.addEventListener('change', () => { const c = CH[C.value]; Q.value = String(c[1]); V.value = String(c[2]); upd(); });
+    function upd() {
+      const [w] = CH[C.value];
+      const q = +Q.value, v = +V.value, x = +X.value / 100, pk = +Pk.value;
+      $('nkk-c-out').textContent = C.value;
+      $('nkk-q-out').textContent = `${q}`;
+      $('nkk-v-out').textContent = `${v.toFixed(2)}V`;
+      $('nkk-x-out').textContent = `${Math.round(x * 100)}%`;
+      $('nkk-p-out').textContent = `${pk}kWh`;
+      const cat = 1000 / (q * v) * (1 + x);
+      const ni = cat * w, sul = ni / SUL;
+      $('nkk-cat').textContent = `${fmt(cat, 2)}kg`;
+      $('nkk-ni').textContent = `${fmt(ni * 1000)}g`;
+      $('nkk-sul').textContent = `${fmt(sul, 2)}kg`;
+      $('nkk-pack').textContent = `${fmt(ni * pk, 1)}kg`;
+      $('nkk-ss').textContent = `${fmt(ni * pk / SS)}kg`;
+      $('nkk-n').textContent = ni > 0 ? `${fmt(1000 / ni / 1000, 2)}MWh(팩 약 ${fmt(1000 / (ni * pk))}개)` : '니켈을 쓰지 않음';
+      const dr = $('nkk-draw'); dr.innerHTML = '';
+      const X0 = 110, W = 440, max = 3.4;
+      const bw = (kg: number) => Math.min(W, kg / max * W);
+      const rows: [string, number, string][] = [['양극재', cat, 'var(--surface-2)'], ['황산니켈', sul, 'var(--accent)'], ['니켈', ni, 'var(--qday)']];
+      rows.forEach(([lab, kg, fill], i) => {
+        const y = 20 + i * 36;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 14, 'text-anchor': 'end' }, lab));
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(1, bw(kg)), height: 20, fill, stroke: 'var(--line)' }));
+        dr.appendChild(el('text', { x: X0 + bw(kg) + 6, y: y + 14 }, `${fmt(kg, 3)}kg`));
+      });
+    }
+    [Q, V, X, Pk].forEach((z) => z.addEventListener('input', upd));
+    upd();
+  }
+</script>

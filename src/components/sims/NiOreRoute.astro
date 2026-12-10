@@ -1,0 +1,120 @@
+---
+// 니켈 책 7장 · 20장: 광석 종류 · 품위 · 수분 · 회수율을 바꿔 니켈 몇 톤에 파야 할 흙과 중간재 무게, 스테인리스 · 배터리로 바꾼 양을 계산한다.
+---
+<div class="sim" id="nkr-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>니켈을 얻으려면 흙을 얼마나 파야 하나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>광석<output id="nkr-o-out"></output>
+        <select id="nkr-o">
+          <option value="sap" selected>사프롤라이트(전기로용 라테라이트)</option>
+          <option value="lim">리모나이트(고압 산침출용 라테라이트)</option>
+          <option value="sul">황화물 광석</option>
+          <option value="nod">바다 밑 단괴</option>
+        </select>
+      </label>
+      <label>니켈 품위(건조 기준, %)<output id="nkr-g-out"></output>
+        <input id="nkr-g" type="range" min="0.5" max="3.0" step="0.05" value="1.8" />
+      </label>
+      <label>광석 수분(가정, %)<output id="nkr-m-out"></output>
+        <input id="nkr-m" type="range" min="0" max="45" step="1" value="30" />
+      </label>
+      <label>회수율(가정, %)<output id="nkr-r-out"></output>
+        <input id="nkr-r" type="range" min="50" max="98" step="1" value="90" />
+      </label>
+      <label>만들 중간재<output id="nkr-p-out"></output>
+        <select id="nkr-p">
+          <option value="npi" selected>니켈선철(NPI, 니켈 10%)</option>
+          <option value="fen">페로니켈(니켈 20%)</option>
+          <option value="mat">니켈 매트(니켈 75%)</option>
+          <option value="mhp">MHP(니켈 38%, 가정)</option>
+          <option value="sul">황산니켈 6수화물(니켈 22.3%)</option>
+          <option value="cl1">1급 니켈(99.8%)</option>
+        </select>
+      </label>
+      <label>얻을 니켈(t)<output id="nkr-t-out"></output>
+        <input id="nkr-t" type="range" min="1" max="100" step="1" value="1" />
+      </label>
+    </div>
+    <svg class="nkr-svg" viewBox="0 0 620 130" role="img" aria-label="파야 할 젖은 광석, 중간재, 니켈의 무게를 로그 눈금 막대로 비교">
+      <g id="nkr-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>파야 할 광석(젖은 상태)</span><strong id="nkr-wet"></strong></div>
+      <div><span>그 가운데 마른 광석</span><strong id="nkr-dry"></strong></div>
+      <div><span>중간재 무게</span><strong id="nkr-prod"></strong></div>
+      <div><span>304 스테인리스로 만들면(니켈 8%)</span><strong id="nkr-ss"></strong></div>
+      <div><span>NCM811 배터리로 만들면(이론)</span><strong id="nkr-kwh"></strong></div>
+      <div><span>60kWh 팩으로는</span><strong id="nkr-pack"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(사프롤라이트 1.8%, 수분 30%, 회수 90%)에서 니켈 1톤에 젖은 흙 약 88톤을 판다. 그것은 니켈선철 10톤, 304 스테인리스 12.5톤이 된다.</li>
+      <li>리모나이트로 바꿔 보자. 품위가 1.2%로 낮아 같은 니켈에 젖은 흙이 140톤 남짓 든다. 대신 고압 산침출은 이 낮은 품위의 흙에서 배터리용 원료(MHP)를 만든다.</li>
+      <li>황화물 광석(2%)은 수분이 거의 없어 파는 양이 줄지만, 이런 광상은 드물어지고 있다. 바다 밑 단괴(1.3%)는 품위는 라테라이트와 비슷하지만 구리 · 코발트 · 망가니즈가 함께 나온다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 젖은 광석(t) = 니켈 ÷ (품위 × (1 − 수분) × 회수율). 광석 종류마다 기본 품위 · 수분 · 회수율을 넣었지만 모두 이 책의 가정이다(부록 D). 단괴 품위 1.25~1.5%, 황화물 2.02%(포세이돈 광상)는 문헌값이다. 중간재 니켈 함량 가운데 NPI 4~13% · 페로니켈 약 20% · 매트 70~75% · 1급 99.8%는 문헌 범위에서 고른 값, MHP 38%는 가정이다. 황산니켈 6수화물 22.3%는 화학식(NiSO4·6H2O, 262.84)에서 계산했다. 배터리는 NCM811 이론값 kWh당 니켈 0.652kg(11장)이다.</p>
+</div>
+<style is:global>
+  #nkr-sim .nkr-svg { width: 100%; height: auto; }
+  #nkr-sim .nkr-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #nkr-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('nkr-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    // [이름, 기본 품위 %, 기본 수분 %, 기본 회수율 %]
+    const ORE: Record<string, [string, number, number, number]> = {
+      sap: ['사프롤라이트', 1.8, 30, 90],
+      lim: ['리모나이트', 1.2, 35, 90],
+      sul: ['황화물', 2.0, 0, 80],
+      nod: ['단괴', 1.3, 0, 85],
+    };
+    // [이름, 니켈 함량]
+    const PR: Record<string, [string, number]> = {
+      npi: ['NPI', 0.10], fen: ['페로니켈', 0.20], mat: ['매트', 0.75], mhp: ['MHP', 0.38], sul: ['황산니켈', 0.2233], cl1: ['1급 니켈', 0.998],
+    };
+    const O = $('nkr-o') as HTMLSelectElement, G = $('nkr-g') as HTMLInputElement, M = $('nkr-m') as HTMLInputElement, Rr = $('nkr-r') as HTMLInputElement, P = $('nkr-p') as HTMLSelectElement, T = $('nkr-t') as HTMLInputElement;
+    const fmt = (n: number, d = 0) => n.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d });
+    const t3 = (n: number) => n >= 100 ? fmt(n) : n >= 10 ? fmt(n, 1) : fmt(n, 2);
+    O.addEventListener('change', () => { const o = ORE[O.value]; G.value = String(o[1]); M.value = String(o[2]); Rr.value = String(o[3]); upd(); });
+    function upd() {
+      const g = +G.value / 100, m = +M.value / 100, r = +Rr.value / 100, t = +T.value;
+      const [pn, pc] = PR[P.value];
+      $('nkr-o-out').textContent = ORE[O.value][0];
+      $('nkr-g-out').textContent = `${(+G.value).toFixed(2)}%`;
+      $('nkr-m-out').textContent = `${M.value}%`;
+      $('nkr-r-out').textContent = `${Rr.value}%`;
+      $('nkr-p-out').textContent = pn;
+      $('nkr-t-out').textContent = `${t}t`;
+      const dry = t / (g * r), wet = dry / (1 - m), prod = t / pc;
+      const kwh = t * 1000 / 0.652;
+      $('nkr-wet').textContent = `${t3(wet)}t`;
+      $('nkr-dry').textContent = `${t3(dry)}t`;
+      $('nkr-prod').textContent = `${t3(prod)}t`;
+      $('nkr-ss').textContent = `${t3(t / 0.08)}t`;
+      $('nkr-kwh').textContent = kwh >= 1000 ? `${fmt(kwh / 1000, 2)}MWh` : `${fmt(kwh)}kWh`;
+      $('nkr-pack').textContent = `약 ${fmt(kwh / 60)}개`;
+      const dr = $('nkr-draw'); dr.innerHTML = '';
+      const X0 = 120, W = 420, lo = Math.log10(0.5), hi = Math.log10(Math.max(500, wet * 1.2));
+      const bw = (v: number) => Math.max(2, (Math.log10(Math.max(v, 0.5)) - lo) / (hi - lo) * W);
+      const rows: [string, number, string][] = [['젖은 광석', wet, 'var(--surface-2)'], [pn, prod, 'var(--accent)'], ['니켈', t, 'var(--qday)']];
+      rows.forEach(([lab, v, fill], i) => {
+        const y = 16 + i * 36;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 14, 'text-anchor': 'end' }, lab));
+        dr.appendChild(el('rect', { x: X0, y, width: bw(v), height: 20, fill, stroke: 'var(--line)' }));
+        dr.appendChild(el('text', { x: X0 + bw(v) + 6, y: y + 14 }, `${t3(v)}t`));
+      });
+      dr.appendChild(el('text', { x: X0, y: 126 }, '막대 길이는 로그 눈금'));
+    }
+    [G, M, Rr, T].forEach((z) => z.addEventListener('input', upd));
+    P.addEventListener('change', upd);
+    upd();
+  }
+</script>
