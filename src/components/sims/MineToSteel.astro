@@ -1,0 +1,115 @@
+---
+// 몰리브데넘 책 1 · 20장: 반암 구리 광산 하루치 광석에서 몰리브데넘 정광 · 산화물 · 페로몰리브데넘 · 강철까지 따라간다.
+---
+<div class="sim" id="mts-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>구리 광산 하루의 몰리브데넘 계산서</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>하루 처리 광석<output id="mts-o-out"></output>
+        <input id="mts-o" type="range" min="20000" max="250000" step="5000" value="150000" />
+      </label>
+      <label>몰리브데넘 품위<output id="mts-g-out"></output>
+        <input id="mts-g" type="range" min="0.005" max="0.1" step="0.005" value="0.02" />
+      </label>
+      <label>몰리브데넘 회수율(선광)<output id="mts-r-out"></output>
+        <input id="mts-r" type="range" min="40" max="90" step="5" value="70" />
+      </label>
+      <label>어디에 쓰나<output id="mts-u-out"></output>
+        <select id="mts-u">
+          <option value="2.1">스테인리스 316(몰리브데넘 약 2.1%)</option>
+          <option value="3.1">듀플렉스 2205(약 3.1%)</option>
+          <option value="0.2">용접용 구조강(약 0.2%)</option>
+          <option value="5">고속도 공구강 M2(약 5%)</option>
+          <option value="9">니켈 초합금 인코넬 625(약 9%)</option>
+        </select>
+      </label>
+      <label>산화몰리브데넘 값<output id="mts-p-out"></output>
+        <select id="mts-p">
+          <option value="33">2026년 10월 말(약 33달러/lb)</option>
+          <option value="23.1">2025년 평균(약 23.1달러/lb)</option>
+          <option value="31.8">2005년 평균(약 31.8달러/lb)</option>
+          <option value="6.5">2016년 평균(약 6.5달러/lb)</option>
+        </select>
+      </label>
+    </div>
+    <svg class="mts-svg" viewBox="0 0 620 300" role="img" aria-label="광석 · 함께 나오는 구리 · 몰리브데넘 정광 · 산화몰리브데넘 · 페로몰리브데넘 · 몰리브데넘 함량 · 배소에서 나오는 이산화황 · 강철의 하루 무게를 로그 눈금 가로 막대로 표시">
+      <g id="mts-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>하루 몰리브데넘(함량)</span><strong id="mts-mo"></strong></div>
+      <div><span>한 해 몰리브데넘</span><strong id="mts-yr"></strong></div>
+      <div><span>하루 몰리브데넘 값</span><strong id="mts-usd"></strong></div>
+      <div><span>이 몰리브데넘으로 만드는 강철(하루)</span><strong id="mts-st"></strong></div>
+      <div><span>세계 생산(2025년 26만 t) 중 몫</span><strong id="mts-sh"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(하루 15만 t, 품위 0.02%, 회수율 70%)이면 하루 약 21t, 한 해 약 7,700t의 몰리브데넘이 나온다. 세계 생산의 약 3%다.</li>
+      <li>같은 광석에서 구리는 하루 약 790t이 나온다(구리 0.6%, 회수율 88% 가정). 무게로 구리가 약 38배다. 이 광산은 구리 광산이다.</li>
+      <li>"어디에 쓰나"를 바꿔 보자. 같은 21t이 스테인리스 316 약 1,000t도, 용접용 구조강 약 1만 t도, 인코넬 625 약 230t도 된다. 쓰는 곳에 따라 몰리브데넘 1t이 만드는 합금의 양이 45배 다르다.</li>
+      <li>값을 2016년 평균으로 바꾸면 하루 몰리브데넘 값이 다섯 분의 1로 준다. 그래도 광석은 구리 때문에 캐므로 몰리브데넘 생산은 그대로다(7장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 광석 처리량 · 품위 · 회수율은 큰 반암 구리 광산을 흉내 낸 이 책의 가정이다(반암 광상의 몰리브데넘 품위는 대개 0.01~0.25%, 5장). 몰리브데넘 정광은 이황화몰리브데넘 85~92%(몰리브데넘 약 51~55%)의 가운데인 53%, 산화몰리브데넘(배소 산화물)은 최소 57%, 페로몰리브데넘은 60~75%의 가운데쯤인 65%로 놓았다(국제몰리브데넘협회, 9~11장). 이산화황은 MoS₂의 황이 전부 SO₂가 된다고 보고 몰리브데넘 1t당 1.34t으로 계산했다(10장). 함께 나오는 구리는 구리 품위 0.6%, 회수율 88% 가정. 강종의 몰리브데넘 함량은 대표값이다(316 · 2205는 「크로뮴」 책 계산기와 같은 값, 용접용 구조강 0.1~0.3%의 가운데, M2 5%, 인코넬 625 8~10%의 가운데, 12~14장). 값은 미국 지질조사국 연평균(2025 · 2005 · 2016년)과 2026년 10월 말 SMM 부산 시세(17장)이며, 1kg = 2.2046lb로 환산했다. 정광 판매 시 제련 · 배소 공제는 넣지 않았다.</p>
+</div>
+<style is:global>
+  #mts-sim .mts-svg { width: 100%; height: auto; }
+  #mts-sim .mts-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #mts-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('mts-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const O = $('mts-o') as HTMLInputElement, G = $('mts-g') as HTMLInputElement, Rr = $('mts-r') as HTMLInputElement, U = $('mts-u') as HTMLSelectElement, P = $('mts-p') as HTMLSelectElement;
+    const CONC = 0.53, TMO = 0.57, FEMO = 0.65, SO2 = (2 * 64.07) / 95.95, CU_G = 0.6, CU_R = 0.88, LB = 2.20462, WORLD = 260000;
+    const t = (v: number) => (v >= 10000 ? `${(v / 10000).toFixed(v >= 100000 ? 0 : 1)}만 t` : v >= 100 ? `${Math.round(v).toLocaleString('ko-KR')}t` : v >= 1 ? `${v.toFixed(1)}t` : `${Math.round(v * 1000)}kg`);
+    function upd() {
+      const ore = +O.value, g = +G.value, r = +Rr.value / 100, pct = +U.value, p = +P.value;
+      const mo = ore * (g / 100) * r;
+      const cu = ore * (CU_G / 100) * CU_R;
+      const usd = mo * 1000 * p * LB;
+      const steel = mo / (pct / 100);
+      $('mts-o-out').textContent = `${(ore / 10000).toFixed(1)}만 t`;
+      $('mts-g-out').textContent = `${g.toFixed(3)}%`;
+      $('mts-r-out').textContent = `${Math.round(r * 100)}%`;
+      $('mts-u-out').textContent = '';
+      $('mts-p-out').textContent = '';
+      $('mts-mo').textContent = t(mo);
+      $('mts-yr').textContent = t(mo * 365);
+      $('mts-usd').textContent = usd >= 1e6 ? `약 ${(usd / 1e6).toFixed(1)}백만 달러` : `약 ${Math.round(usd / 1000)}천 달러`;
+      $('mts-st').textContent = t(steel);
+      $('mts-sh').textContent = `${((mo * 365) / WORLD * 100).toFixed(1)}%`;
+      const rows: [string, number, string][] = [
+        ['광석', ore, 'var(--ink)'],
+        ['함께 나온 구리', cu, 'var(--ink-2)'],
+        ['몰리브데넘 정광', mo / CONC, 'var(--qday)'],
+        ['산화몰리브데넘', mo / TMO, 'var(--qday)'],
+        ['페로몰리브데넘', mo / FEMO, 'var(--qday)'],
+        ['몰리브데넘 함량', mo, 'var(--accent)'],
+        ['배소 이산화황', mo * SO2, 'var(--ink-2)'],
+        ['강철', steel, 'var(--accent)'],
+      ];
+      const dr = $('mts-draw'); dr.innerHTML = '';
+      const X0 = 110, X1 = 520, L0 = -1, L1 = 6;
+      const sx = (v: number) => ((Math.log10(Math.max(v, 0.1)) - L0) / (L1 - L0)) * (X1 - X0);
+      [-1, 0, 1, 2, 3, 4, 5, 6].forEach((e) => {
+        const x = X0 + ((e - L0) / (L1 - L0)) * (X1 - X0);
+        dr.appendChild(el('line', { x1: x, x2: x, y1: 6, y2: 276, stroke: 'var(--line)', 'stroke-dasharray': '2 3' }));
+        dr.appendChild(el('text', { x, y: 292, 'text-anchor': 'middle' }, ['100kg', '1t', '10t', '100t', '1천t', '1만t', '10만t', '100만t'][e + 1]));
+      });
+      rows.forEach(([n, v, col], i) => {
+        const y = 8 + i * 33;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 16, 'text-anchor': 'end' }, n));
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(2, sx(v)), height: 22, fill: col, opacity: 0.85 }));
+        dr.appendChild(el('text', { x: X0 + sx(v) + 6, y: y + 16 }, t(v)));
+      });
+    }
+    [O, G, Rr, U, P].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

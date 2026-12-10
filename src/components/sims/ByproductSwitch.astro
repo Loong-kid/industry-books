@@ -1,0 +1,96 @@
+---
+// 몰리브데넘 책 7장: 반암 구리 광산의 매출에서 몰리브데넘이 차지하는 몫과, 몰리브데넘 값이 공급을 움직이지 못하는 이유.
+---
+<div class="sim" id="mbp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>구리 광산에게 몰리브데넘은 얼마짜리 덤인가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>구리 품위<output id="mbp-cg-out"></output>
+        <input id="mbp-cg" type="range" min="0.3" max="1.2" step="0.05" value="0.6" />
+      </label>
+      <label>몰리브데넘 품위<output id="mbp-mg-out"></output>
+        <input id="mbp-mg" type="range" min="0.005" max="0.06" step="0.005" value="0.02" />
+      </label>
+      <label>구리 값(톤당)<output id="mbp-cp-out"></output>
+        <input id="mbp-cp" type="range" min="6000" max="15000" step="500" value="13000" />
+      </label>
+      <label>몰리브데넘 값(파운드당)<output id="mbp-mp-out"></output>
+        <input id="mbp-mp" type="range" min="5" max="50" step="1" value="33" />
+      </label>
+    </div>
+    <svg class="mbp-svg" viewBox="0 0 620 230" role="img" aria-label="위쪽 막대는 구리와 몰리브데넘의 한 해 매출 비율, 아래 그래프는 몰리브데넘 값이 5~50달러/lb로 움직일 때 몰리브데넘 매출 몫이 어떻게 바뀌는지를 선으로 표시">
+      <g id="mbp-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>한 해 구리</span><strong id="mbp-cu"></strong></div>
+      <div><span>한 해 몰리브데넘</span><strong id="mbp-mo"></strong></div>
+      <div><span>구리 매출</span><strong id="mbp-cur"></strong></div>
+      <div><span>몰리브데넘 매출</span><strong id="mbp-mor"></strong></div>
+      <div><span>매출 중 몰리브데넘 몫</span><strong id="mbp-sh"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(구리 0.6%, 몰리브데넘 0.02%, 구리 1만 3,000달러, 몰리브데넘 33달러/lb)에서 몰리브데넘은 매출의 약 13%다. 고마운 덤이지만 광산의 주인은 구리다.</li>
+      <li>몰리브데넘 값을 5달러로 내려 보자(2016년 수준). 몫이 2%대로 줄어든다. 그래도 광산은 구리 때문에 계속 돌고, 몰리브데넘은 같은 양이 나온다.</li>
+      <li>몰리브데넘 값을 50달러로 올려도 생산량 칸은 그대로다. 광석 처리량은 구리가 정한다. 값이 올라 늘어나는 것은 기존 광산이 몰리브데넘 회로를 고치거나 새로 다는 정도다(7장).</li>
+      <li>몰리브데넘 품위를 0.05%로 올리면 몫이 30% 가까이 된다. 칠레 · 페루의 일부 광산처럼 몰리브데넘이 "덤 이상"인 곳도 있다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 하루 광석 15만 t, 한 해 365일, 회수율 구리 88% · 몰리브데넘 70%는 큰 반암 구리 광산을 흉내 낸 이 책의 가정이다. 매출은 금속 함량 × 값으로, 제련 · 배소 공제와 운송비, 금 · 은 같은 다른 부산물은 넣지 않았다. 구리 값 기본값은 2026년 10~11월 LME 수준(「구리」 17장), 몰리브데넘 값 기본값은 2026년 10월 말 SMM 부산 시세(17장)다. 1kg = 2.2046lb.</p>
+</div>
+<style is:global>
+  #mbp-sim .mbp-svg { width: 100%; height: auto; }
+  #mbp-sim .mbp-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('mbp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const CG = $('mbp-cg') as HTMLInputElement, MG = $('mbp-mg') as HTMLInputElement, CP = $('mbp-cp') as HTMLInputElement, MP = $('mbp-mp') as HTMLInputElement;
+    const ORE = 150000 * 365, RCU = 0.88, RMO = 0.7, LB = 2.20462;
+    const usd = (v: number) => (v >= 1e9 ? `약 ${(v / 1e9).toFixed(2)}십억 달러` : `약 ${Math.round(v / 1e6).toLocaleString('ko-KR')}백만 달러`);
+    const tt = (v: number) => (v >= 10000 ? `약 ${(v / 10000).toFixed(1)}만 t` : `약 ${Math.round(v).toLocaleString('ko-KR')}t`);
+    function upd() {
+      const cg = +CG.value, mg = +MG.value, cp = +CP.value, mp = +MP.value;
+      const cu = ORE * (cg / 100) * RCU, mo = ORE * (mg / 100) * RMO;
+      const cuR = cu * cp, moR = mo * 1000 * mp * LB;
+      const share = (p: number) => { const m = mo * 1000 * p * LB; return m / (m + cuR); };
+      $('mbp-cg-out').textContent = `${cg.toFixed(2)}%`;
+      $('mbp-mg-out').textContent = `${mg.toFixed(3)}%`;
+      $('mbp-cp-out').textContent = `${cp.toLocaleString('ko-KR')}달러`;
+      $('mbp-mp-out').textContent = `${mp}달러`;
+      $('mbp-cu').textContent = tt(cu);
+      $('mbp-mo').textContent = tt(mo);
+      $('mbp-cur').textContent = usd(cuR);
+      $('mbp-mor').textContent = usd(moR);
+      $('mbp-sh').textContent = `${(share(mp) * 100).toFixed(1)}%`;
+      const dr = $('mbp-draw'); dr.innerHTML = '';
+      const X0 = 60, X1 = 600, W = X1 - X0;
+      const s = share(mp);
+      dr.appendChild(el('text', { x: X0, y: 14 }, '한 해 매출'));
+      dr.appendChild(el('rect', { x: X0, y: 20, width: W * (1 - s), height: 24, fill: 'var(--ink-2)', opacity: 0.6 }));
+      dr.appendChild(el('rect', { x: X0 + W * (1 - s), y: 20, width: Math.max(2, W * s), height: 24, fill: 'var(--accent)', opacity: 0.9 }));
+      dr.appendChild(el('text', { x: X0 + 8, y: 37, style: 'fill: var(--bg)' }, `구리 ${((1 - s) * 100).toFixed(0)}%`));
+      dr.appendChild(el('text', { x: X1, y: 60, 'text-anchor': 'end' }, `몰리브데넘 ${(s * 100).toFixed(1)}%`));
+      const B = 200, H = 110, maxS = Math.max(share(50), 0.1) * 1.1;
+      const px = (p: number) => X0 + ((p - 5) / 45) * W;
+      const py = (v: number) => B - (v / maxS) * H;
+      [0, maxS / 2, maxS].forEach((v) => {
+        dr.appendChild(el('line', { x1: X0, x2: X1, y1: py(v), y2: py(v), stroke: 'var(--line)', 'stroke-dasharray': '2 3' }));
+        dr.appendChild(el('text', { x: X0 - 6, y: py(v) + 4, 'text-anchor': 'end' }, `${Math.round(v * 100)}%`));
+      });
+      let d = '';
+      for (let p = 5; p <= 50; p += 1) d += `${p === 5 ? 'M' : 'L'}${px(p).toFixed(1)} ${py(share(p)).toFixed(1)} `;
+      dr.appendChild(el('path', { d, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2 }));
+      dr.appendChild(el('circle', { cx: px(mp), cy: py(s), r: 5, fill: 'var(--qday)' }));
+      [5, 15, 25, 35, 50].forEach((p) => dr.appendChild(el('text', { x: px(p), y: B + 14, 'text-anchor': 'middle' }, `${p}`)));
+      dr.appendChild(el('text', { x: X0, y: 226 }, '아래 선: 몰리브데넘 값(달러/lb, 가로)에 따른 매출 몫(세로). 생산량은 값과 상관없이 그대로'));
+    }
+    [CG, MG, CP, MP].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

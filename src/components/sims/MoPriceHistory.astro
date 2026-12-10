@@ -1,0 +1,98 @@
+---
+// 몰리브데넘 책 17장: 미국 지질조사국(USGS) 광물 요약 각 판의 미국 산화몰리브데넘 연평균 값(1999~2025)을 명목 · 실질, kg · lb로 그린다.
+// 실질은 미국 CPI(2026-10 달러). 2026년 10월 말 시세(SMM 부산)를 점으로 덧붙인다(연평균 아님).
+---
+<div class="sim" id="mph-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>몰리브데넘 값 27년</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>달러<output id="mph-r-out"></output>
+        <select id="mph-r">
+          <option value="nom">그해 달러(명목)</option>
+          <option value="real">2026년 10월 달러(실질)</option>
+        </select>
+      </label>
+      <label>단위<output id="mph-u-out"></output>
+        <select id="mph-u">
+          <option value="kg">달러/kg(몰리브데넘 함량)</option>
+          <option value="lb">달러/lb(업계 관행)</option>
+        </select>
+      </label>
+    </div>
+    <svg class="mph-svg" viewBox="0 0 620 250" role="img" aria-label="1999년부터 2025년까지 해마다 미국 산화몰리브데넘 연평균 값을 세로 막대로, 2026년 10월 말 시세를 점으로 표시">
+      <g id="mph-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>연평균 정점</span><strong id="mph-max"></strong></div>
+      <div><span>연평균 바닥</span><strong id="mph-min"></strong></div>
+      <div><span>2025년 평균</span><strong id="mph-last"></strong></div>
+      <div><span>2026년 10월 말 시세</span><strong id="mph-now"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>명목으로 보면 2005년(kg당 약 70달러)이 정점이고, 2001년(약 5달러)과 2016년(약 14달러)이 바닥이다. 4년 사이 13배가 됐다(17장).</li>
+      <li>실질로 바꾸면 2005년은 오늘 돈 약 121달러다. 2026년 10월 말 시세(약 73달러)는 명목으로는 2005년 평균을 넘지만, 실질로는 그 60% 남짓이다.</li>
+      <li>2009년(금융 위기)과 2015~2016년(원자재 바닥)에 값이 반 토막 났다. 구리 부산물 공급은 값이 떨어져도 줄지 않는다(7장).</li>
+      <li>단위를 달러/lb로 바꾸면 업계 기사의 숫자와 바로 비교할 수 있다. 2025년 평균은 약 23달러/lb다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">자료: 미국 지질조사국 광물 요약(Mineral Commodity Summaries) 몰리브데넘 장 2004 · 2007 · 2008 · 2010 · 2012 · 2015 · 2018 · 2021 · 2025 · 2026년판의 미국 산화몰리브데넘(몰리브데넘 57%) 연평균 값, 몰리브데넘 함량 kg 기준. 해마다 가장 최근 판의 값을 썼다(판마다 지난 값을 고친다). 2025년은 추정치. 실질 값은 미국 소비자물가지수로 2026년 10월 달러(337.476, FRED CPIAUCSL)로 바꿨다. 1999~2014년은 미국 노동통계국 CPI-U 월값의 연평균, 2015~2025년은 FRED CPIAUCSL 연평균을 썼다. 2026년 10월 말 점은 SMM의 부산 산화몰리브데넘 시세(평균 32.88달러/lb)로, 연평균이 아니라 한 시점이다. 1kg = 2.2046lb.</p>
+</div>
+<style is:global>
+  #mph-sim .mph-svg { width: 100%; height: auto; }
+  #mph-sim .mph-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #mph-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('mph-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const R = $('mph-r') as HTMLSelectElement, U = $('mph-u') as HTMLSelectElement;
+    const Y0 = 1999;
+    const P = [5.9, 5.64, 5.2, 8.27, 11.75, 36.73, 70.11, 54.62, 66.79, 62.99, 25.84, 34.83, 34.34, 28.09, 22.85, 25.84, 15.1, 14.4, 18.06, 27.04, 26.5, 19.19, 35.62, 41.72, 54.32, 47.72, 51];
+    const CPI = [166.575, 172.2, 177.067, 179.875, 183.958, 188.883, 195.292, 201.592, 207.342, 215.303, 214.537, 218.056, 224.939, 229.594, 232.957, 236.736, 237.002, 240.005, 245.121, 251.1, 255.653, 258.856, 270.973, 292.626, 304.703, 313.698, 321.962];
+    const NOW = 337.476, LB = 2.20462, NOWKG = 32.88 * LB;
+    function upd() {
+      const real = R.value === 'real', lb = U.value === 'lb';
+      const conv = (x: number) => (lb ? x / LB : x);
+      const v = P.map((x, i) => conv(real ? (x * NOW) / CPI[i] : x));
+      const now = conv(NOWKG);
+      const mx = Math.max(...v), mn = Math.min(...v), iMx = v.indexOf(mx), iMn = v.indexOf(mn), last = v[v.length - 1];
+      const u = lb ? '/lb' : '/kg';
+      const f = (x: number) => `${x >= 20 ? Math.round(x) : x.toFixed(1)}달러${u}`;
+      $('mph-r-out').textContent = '';
+      $('mph-u-out').textContent = '';
+      $('mph-max').textContent = `${Y0 + iMx}년 ${f(mx)}`;
+      $('mph-min').textContent = `${Y0 + iMn}년 ${f(mn)}`;
+      $('mph-last').textContent = f(last);
+      $('mph-now').textContent = f(now);
+      const dr = $('mph-draw'); dr.innerHTML = '';
+      const X0 = 50, X1 = 605, B = 200, H = 175;
+      const top = Math.max(mx, now) * 1.12;
+      const step = top / 4;
+      for (let k = 0; k <= 4; k++) {
+        const y = B - (k * step * H) / top;
+        dr.appendChild(el('line', { x1: X0, x2: X1, y1: y, y2: y, stroke: 'var(--line)', 'stroke-dasharray': '2 3' }));
+        dr.appendChild(el('text', { x: X0 - 6, y: y + 4, 'text-anchor': 'end' }, String(Math.round(k * step))));
+      }
+      const n = v.length + 1;
+      const bw = (X1 - X0) / n;
+      v.forEach((x, i) => {
+        const h = (x * H) / top, xx = X0 + i * bw + 2;
+        dr.appendChild(el('rect', { x: xx, y: B - h, width: bw - 4, height: h, fill: 'var(--accent)', opacity: 0.85 }));
+        if (i % 3 === 0 || i === v.length - 1) dr.appendChild(el('text', { x: xx + (bw - 4) / 2, y: B + 14, 'text-anchor': 'middle' }, String(Y0 + i).slice(i === 0 ? 0 : 2).replace(/^(\d\d)$/, "'$1")));
+        if (i === iMx) dr.appendChild(el('text', { x: xx + (bw - 4) / 2, y: B - h - 5, 'text-anchor': 'middle' }, String(Math.round(x))));
+      });
+      const cx = X0 + v.length * bw + bw / 2, cy = B - (now * H) / top;
+      dr.appendChild(el('circle', { cx, cy, r: 5, fill: 'var(--qday)' }));
+      dr.appendChild(el('text', { x: cx, y: cy - 9, 'text-anchor': 'end' }, `2026.10 ${Math.round(now)}`));
+      dr.appendChild(el('text', { x: X0, y: 236 }, `막대 = 연평균(1999~2025), 점 = 2026년 10월 말 시세, 단위 달러${u}`));
+    }
+    [R, U].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>
