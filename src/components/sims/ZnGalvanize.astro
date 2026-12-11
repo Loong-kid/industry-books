@@ -1,0 +1,105 @@
+---
+// 아연 책 12장: 강재 두께와 도금 두께로 강재 1톤에 붙는 아연의 양 · 값, 가정한 부식 속도로 버티는 햇수를 계산한다.
+---
+<div class="sim" id="zng-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>강재 1톤에 붙는 아연</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>강재 예<output id="zng-k-out"></output>
+        <span class="zng-btns" id="zng-k">
+          <button type="button" data-t="0.7" data-c="10">얇은 강판 0.7mm · 한 면 10µm</button>
+          <button type="button" data-t="0.5" data-c="20" class="on">지붕 · 벽 강판 0.5mm · 20µm</button>
+          <button type="button" data-t="8" data-c="85">형강 · 철골 8mm · 85µm</button>
+        </span>
+      </label>
+      <label>강재 두께(mm)<output id="zng-t-out"></output>
+        <input id="zng-t" type="range" min="0.3" max="25" step="0.1" value="0.5" />
+      </label>
+      <label>도금 두께(한 면, µm)<output id="zng-c-out"></output>
+        <input id="zng-c" type="range" min="5" max="200" step="1" value="20" />
+      </label>
+      <label>강재 양(t)<output id="zng-q-out"></output>
+        <input id="zng-q" type="range" min="1" max="1000" step="1" value="1" />
+      </label>
+      <label>아연값(달러/톤)<output id="zng-p-out"></output>
+        <input id="zng-p" type="range" min="1500" max="5000" step="5" value="3735" />
+      </label>
+      <label>가정한 부식 속도(µm/년)<output id="zng-r-out"></output>
+        <input id="zng-r" type="range" min="0.2" max="10" step="0.1" value="1" />
+      </label>
+    </div>
+    <svg class="zng-svg" viewBox="0 0 620 150" role="img" aria-label="강재 1톤에 붙는 아연 킬로그램을 세 강재 예와 견준 막대">
+      <g id="zng-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>강재 1톤의 겉넓이(양면)</span><strong id="zng-area"></strong></div>
+      <div><span>1m² 한 면의 아연</span><strong id="zng-gm2"></strong></div>
+      <div><span>강재 1톤에 붙는 아연</span><strong id="zng-kg"></strong></div>
+      <div><span>고른 양 전체의 아연</span><strong id="zng-tot"></strong></div>
+      <div><span>강재 1톤에 든 아연의 값</span><strong id="zng-usd"></strong></div>
+      <div><span>가정한 속도로 도금이 다 닳는 햇수</span><strong id="zng-yr"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(0.5mm 강판, 한 면 20µm)이면 강재 1톤의 겉넓이는 약 510m², 붙는 아연은 약 73kg이다. 얇은 판일수록 1톤의 겉넓이가 넓어 아연이 많이 든다.</li>
+      <li>"형강 · 철골"을 누르자. 두께 6mm를 넘는 강재에 국제 표준이 요구하는 최소 도금 85µm다. 판이 두꺼워 1톤의 겉넓이는 약 32m²로 줄고, 아연은 약 19kg이다.</li>
+      <li>부식 속도를 바꿔 보자. 같은 85µm라도 1년에 1µm씩 닳는 곳이면 85년, 4µm씩 닳는 곳이면 21년이다. 부식 속도는 이 계산기의 가정값이고, 실제는 바닷가 · 공장 지대 · 시골에 따라 다르다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">계산: 강재 1톤의 양면 넓이 = 2 × 1,000kg ÷ (7,850kg/m³ × 두께). 모서리와 구멍은 뺐다. 아연 무게 = 넓이 × 도금 두께 × 아연 밀도 7.14g/cm³(1µm 한 면 = 7.14g/m²). 실제 도금은 녹은 아연과 철의 합금층을 포함하고, 도금 공장은 드로스 · 재로 아연을 더 잃는다. 강재 예의 두께와 도금 두께는 계산을 위한 예이고, 85µm만 표준(BS EN ISO 1461, 6mm 넘는 강재의 최소값)이다. 부식 속도는 사용자가 정하는 가정값이다.</p>
+</div>
+<style is:global>
+  #zng-sim .zng-svg { width: 100%; height: auto; }
+  #zng-sim .zng-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #zng-sim .zng-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #zng-sim .zng-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #zng-sim .zng-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('zng-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const tE = $('zng-t') as HTMLInputElement, cE = $('zng-c') as HTMLInputElement, qE = $('zng-q') as HTMLInputElement, pE = $('zng-p') as HTMLInputElement, rE = $('zng-r') as HTMLInputElement;
+    const area = (mm: number) => 2000 / (7850 * mm / 1000);
+    const kgPerT = (mm: number, um: number) => area(mm) * um * 7.14 / 1000;
+    const n0 = (v: number) => Math.round(v).toLocaleString('ko-KR');
+    const n1 = (v: number) => v.toLocaleString('ko-KR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+    function upd() {
+      const mm = +tE.value, um = +cE.value, q = +qE.value, p = +pE.value, r = +rE.value;
+      $('zng-t-out').textContent = `${mm}mm`;
+      $('zng-c-out').textContent = `${um}µm`;
+      $('zng-q-out').textContent = `${q.toLocaleString('ko-KR')}t`;
+      $('zng-p-out').textContent = `${p.toLocaleString('ko-KR')}달러`;
+      $('zng-r-out').textContent = `${r}µm/년`;
+      const a = area(mm), kg = kgPerT(mm, um);
+      $('zng-area').textContent = `${n0(a)}m²`;
+      $('zng-gm2').textContent = `${n0(um * 7.14)}g`;
+      $('zng-kg').textContent = `${n1(kg)}kg (강재 무게의 ${n1(kg / 10)}%)`;
+      const tot = kg * q / 1000;
+      $('zng-tot').textContent = tot >= 1 ? `${n1(tot)}t` : `${n0(tot * 1000)}kg`;
+      $('zng-usd').textContent = `${n0(kg / 1000 * p)}달러`;
+      $('zng-yr').textContent = `약 ${n0(um / r)}년`;
+      const dr = $('zng-draw'); dr.innerHTML = '';
+      const rows: [string, number][] = [['지금 고른 값', kg], ['강판 0.7mm · 10µm', kgPerT(0.7, 10)], ['지붕 강판 0.5mm · 20µm', kgPerT(0.5, 20)], ['형강 8mm · 85µm', kgPerT(8, 85)]];
+      const mx = Math.max(...rows.map((x) => x[1]), 1);
+      const X0 = 170, X1 = 560;
+      rows.forEach(([lb, v], k) => {
+        const y = 14 + k * 33;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 14, 'text-anchor': 'end' }, lb));
+        const w = Math.max(2, (v / mx) * (X1 - X0));
+        dr.appendChild(el('rect', { x: X0, y, width: w, height: 20, rx: 3, fill: k === 0 ? 'var(--accent)' : 'var(--surface-2)', stroke: 'var(--line)' }));
+        dr.appendChild(el('text', { x: X0 + w + 6, y: y + 14 }, `${n1(v)}kg`));
+      });
+    }
+    document.querySelectorAll<HTMLButtonElement>('#zng-k button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#zng-k button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); tE.value = b.dataset.t!; cE.value = b.dataset.c!; upd();
+    }));
+    [tE, cE, qE, pE, rE].forEach((z) => z.addEventListener('input', () => { document.querySelectorAll('#zng-k button').forEach((x) => x.classList.remove('on')); upd(); }));
+    upd();
+  }
+</script>

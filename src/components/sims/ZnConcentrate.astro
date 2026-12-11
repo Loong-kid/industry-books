@@ -1,0 +1,114 @@
+---
+// 아연 책 5장: 아연 정광 1톤의 값을 광산과 제련소가 나누는 계산. 품위 · 페이어블(지불 비율) · 최소 공제 · 회수율 · 제련 수수료(TC) · 아연값.
+---
+<div class="sim" id="znc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>아연 정광 1톤, 광산과 제련소의 몫</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>제련 수수료(TC) 예<output id="znc-k-out"></output>
+        <span class="znc-btns" id="znc-k">
+          <button type="button" data-v="274">2023년 기준값 274달러</button>
+          <button type="button" data-v="85" class="on">2026년 기준값 85달러</button>
+          <button type="button" data-v="-150">2026년 10월 현물 −150달러</button>
+        </span>
+      </label>
+      <label>제련 수수료(달러/정광 톤)<output id="znc-tc-out"></output>
+        <input id="znc-tc" type="range" min="-250" max="350" step="1" value="85" />
+      </label>
+      <label>정광 품위(아연 %)<output id="znc-g-out"></output>
+        <input id="znc-g" type="range" min="40" max="60" step="0.5" value="50" />
+      </label>
+      <label>페이어블(지불 비율, %)<output id="znc-pay-out"></output>
+        <input id="znc-pay" type="range" min="80" max="90" step="0.5" value="85" />
+      </label>
+      <label>최소 공제(%포인트)<output id="znc-md-out"></output>
+        <input id="znc-md" type="range" min="0" max="10" step="0.5" value="8" />
+      </label>
+      <label>제련 회수율(%)<output id="znc-rec-out"></output>
+        <input id="znc-rec" type="range" min="90" max="99" step="0.5" value="97" />
+      </label>
+      <label>아연값(달러/톤)<output id="znc-p-out"></output>
+        <input id="znc-p" type="range" min="1500" max="5000" step="5" value="3735" />
+      </label>
+    </div>
+    <svg class="znc-svg" viewBox="0 0 620 120" role="img" aria-label="정광 1톤 속 아연 값을 광산 몫과 제련소 몫으로 나눈 띠">
+      <g id="znc-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>정광 1톤 속 아연</span><strong id="znc-cont"></strong></div>
+      <div><span>값을 쳐 주는 아연</span><strong id="znc-paid"></strong></div>
+      <div><span>광산이 받는 돈</span><strong id="znc-mine"></strong></div>
+      <div><span>제련소가 회수해 파는 아연</span><strong id="znc-sell"></strong></div>
+      <div><span>제련소 몫(비용 전): 공짜 금속 + 수수료</span><strong id="znc-sm"></strong></div>
+      <div><span>아연 1톤을 만드는 데 드는 정광</span><strong id="znc-per"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(품위 50%, 85% 지불, 최소 공제 8%포인트)에서 광산이 값을 받는 아연은 42.5%가 아니라 42%다. 50%에서 8을 뺀 쪽이 더 적어서다. 제련소는 48.5%를 회수하니 6.5%포인트, 65kg이 "공짜 금속"이다.</li>
+      <li>"2023년 기준값"을 누르자. 제련소 몫이 정광 1톤에 약 517달러로, 2026년 기준값(약 328달러)보다 크다.</li>
+      <li>"2026년 10월 현물"을 누르자. 수수료가 음수라 제련소가 오히려 광산에 웃돈을 준다. 제련소 몫은 공짜 금속 약 243달러에서 150달러를 뺀 약 93달러로 줄고, 여기서 전기 · 인건비 · 시약을 대야 한다(18장).</li>
+      <li>아연값을 올려 보자. 공짜 금속의 값이 함께 오른다. 수수료가 음수여도 제련소가 정광을 사는 까닭 가운데 하나다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">계산: 값을 쳐 주는 아연 = min(품위 × 페이어블, 품위 − 최소 공제). 광산이 받는 돈 = 값을 쳐 주는 아연 × 아연값 − 제련 수수료. 제련소 몫 = 품위 × 회수율 × 아연값 − 광산이 받는 돈. 실제 계약에는 아연값에 따라 수수료가 오르내리는 조항(에스컬레이터), 은 · 게르마늄 같은 부산물 지불, 불순물 벌금, 운임, 황산 매출, 지역 프리미엄이 붙지만 여기서는 뺐다. 85% 지불과 97% 회수는 Fastmarkets(2018) 기사의 업계 관행 설명, 최소 공제 8%포인트는 계약 예시에서 흔히 쓰는 값이다.</p>
+</div>
+<style is:global>
+  #znc-sim .znc-svg { width: 100%; height: auto; }
+  #znc-sim .znc-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #znc-sim .znc-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #znc-sim .znc-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #znc-sim .znc-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('znc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['tc', 'g', 'pay', 'md', 'rec', 'p'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => { E[k] = $(`znc-${k}`) as HTMLInputElement; });
+    const n0 = (v: number) => Math.round(v).toLocaleString('ko-KR');
+    const n1 = (v: number) => v.toLocaleString('ko-KR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+    const usd = (v: number) => `${v < 0 ? '−' : ''}${n0(Math.abs(v))}달러`;
+    function upd() {
+      const tc = +E.tc.value, g = +E.g.value, pay = +E.pay.value, md = +E.md.value, rec = +E.rec.value, p = +E.p.value;
+      $('znc-tc-out').textContent = usd(tc);
+      $('znc-g-out').textContent = `${g}%`;
+      $('znc-pay-out').textContent = `${pay}%`;
+      $('znc-md-out').textContent = `${md}%p`;
+      $('znc-rec-out').textContent = `${rec}%`;
+      $('znc-p-out').textContent = `${p.toLocaleString('ko-KR')}달러`;
+      const paid = Math.min(g * pay / 100, g - md);
+      const sold = g * rec / 100;
+      const mine = paid / 100 * p - tc;
+      const total = sold / 100 * p;
+      const sm = total - mine;
+      const free = (sold - paid) / 100 * p;
+      $('znc-cont').textContent = `${n0(g * 10)}kg (${usd(g / 100 * p)})`;
+      $('znc-paid').textContent = `${n0(paid * 10)}kg (${n1(paid)}%, ${g * pay / 100 <= g - md ? '페이어블이' : '최소 공제가'} 정함)`;
+      $('znc-mine').textContent = usd(mine);
+      $('znc-sell').textContent = `${n0(sold * 10)}kg (${usd(total)})`;
+      $('znc-sm').textContent = `${usd(sm)} = ${usd(free)} + ${usd(tc)}`;
+      $('znc-per').textContent = `${n1(100 / sold)}t`;
+      const dr = $('znc-draw'); dr.innerHTML = '';
+      const X0 = 20, X1 = 600, W = X1 - X0;
+      const fm = Math.max(0, Math.min(1, mine / total));
+      dr.appendChild(el('rect', { x: X0, y: 30, width: W * fm, height: 34, fill: 'var(--accent)' }));
+      dr.appendChild(el('rect', { x: X0 + W * fm, y: 30, width: W * (1 - fm), height: 34, fill: 'var(--qday)' }));
+      dr.appendChild(el('rect', { x: X0, y: 30, width: W, height: 34, fill: 'none', stroke: 'var(--line)' }));
+      dr.appendChild(el('text', { x: X0, y: 20 }, `회수해 파는 아연 값 ${usd(total)} = 100%`));
+      dr.appendChild(el('text', { x: X0, y: 84 }, `광산 ${n1(fm * 100)}%`));
+      dr.appendChild(el('text', { x: X1, y: 84, 'text-anchor': 'end' }, `제련소(비용 전) ${n1((1 - fm) * 100)}%`));
+      dr.appendChild(el('text', { x: X0, y: 104 }, tc < 0 ? '수수료가 음수: 제련소가 광산에 웃돈을 얹어 정광을 산다' : '수수료가 양수: 광산이 제련소에 가공비를 치른다'));
+    }
+    document.querySelectorAll<HTMLButtonElement>('#znc-k button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#znc-k button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); E.tc.value = b.dataset.v!; upd();
+    }));
+    ids.forEach((k) => E[k].addEventListener('input', () => { if (k === 'tc') document.querySelectorAll('#znc-k button').forEach((x) => x.classList.remove('on')); upd(); }));
+    upd();
+  }
+</script>
