@@ -1,0 +1,143 @@
+---
+// 주석 책 13장: 땜납 조성에 따라 녹는 온도, 땜납 1kg의 금속값, 주석 1톤으로 만드는 땜납 양을 본다.
+// 주석-납 액상선은 납 녹는점 327.5도, 공정점(주석 61.9%, 183도), 주석 녹는점 231.93도를 잇는 직선 근사다.
+---
+<div class="sim" id="sns-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>땜납 1kg: 녹는 온도와 금속값</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>땜납 고르기<output id="sns-k-out"></output>
+        <span class="sns-btns" id="sns-k">
+          <button type="button" data-k="sp63" class="on">주석 63 · 납 37</button>
+          <button type="button" data-k="sp60">주석 60 · 납 40</button>
+          <button type="button" data-k="sac305">SAC305</button>
+          <button type="button" data-k="sncu">주석 · 구리 0.7</button>
+          <button type="button" data-k="snag">주석 · 은 3.5</button>
+          <button type="button" data-k="sn">순수 주석</button>
+          <button type="button" data-k="free">주석 · 납 직접</button>
+        </span>
+      </label>
+      <label>주석 · 납 땜납의 주석 비율(%, "직접"일 때)<output id="sns-x-out"></output>
+        <input id="sns-x" type="range" min="5" max="100" step="0.1" value="61.9" />
+      </label>
+      <label>주석값(달러/톤)<output id="sns-psn-out"></output>
+        <input id="sns-psn" type="range" min="10000" max="80000" step="1" value="44151" />
+      </label>
+      <label>납값(달러/톤)<output id="sns-ppb-out"></output>
+        <input id="sns-ppb" type="range" min="1000" max="4000" step="1" value="1837" />
+      </label>
+      <label>은값(달러/트로이온스)<output id="sns-pag-out"></output>
+        <input id="sns-pag" type="range" min="10" max="120" step="0.1" value="47.4" />
+      </label>
+      <label>기기 하나에 든 주석(g)<output id="sns-dev-out"></output>
+        <input id="sns-dev" type="range" min="0.1" max="20" step="0.1" value="2" />
+      </label>
+    </div>
+    <svg class="sns-svg" viewBox="0 0 620 260" role="img" aria-label="주석-납 땜납의 주석 비율에 따른 다 녹는 온도 선과 고른 땜납의 위치">
+      <g id="sns-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>조성(무게 %)</span><strong id="sns-comp"></strong></div>
+      <div><span>녹는 온도</span><strong id="sns-melt"></strong></div>
+      <div><span>유럽 RoHS(납 0.1% 이하)</span><strong id="sns-rohs"></strong></div>
+      <div><span>땜납 1kg의 금속값</span><strong id="sns-cost"></strong></div>
+      <div><span>주석 1톤으로 만드는 땜납</span><strong id="sns-t"></strong></div>
+      <div><span>주석 1톤이면 기기 몇 대 분</span><strong id="sns-n"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값 "주석 63 · 납 37"은 공정점 바로 옆이라 183도 한 온도에서 녹는다. 땜납 1kg의 금속값은 약 28.5달러이고, 그 가운데 주석이 97%쯤이다.</li>
+      <li>"SAC305"를 누르자. 녹는 온도가 217~220도로 30도 넘게 오르고, 금속값은 약 88달러로 세 배가 된다. 은 3%가 주석보다 더 비싸다. 납을 빼는 값은 온도와 돈으로 치렀다(13장).</li>
+      <li>"주석 · 납 직접"으로 바꾸고 주석 비율을 61.9%에서 양쪽으로 움직이자. 어느 쪽으로 가도 다 녹는 온도가 올라간다. 공정점이 가장 낮은 골짜기다.</li>
+      <li>기기 하나의 주석을 2g으로 두면 주석 1톤은 기기 50만 대 분이다. 위키백과 「Tin mining」에 따르면 아이패드 하나에는 주석 1~3g이 7,000개쯤의 땜납 점에 들어간다(13장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">계산: 주석-납 땜납의 "다 녹는 온도(액상선)"는 납 녹는점 327.5도, 공정점(주석 61.9%, 183도), 주석 녹는점 231.93도를 직선으로 이은 근사다(주석 60% 땜납에서 187도로, 위키백과의 188도와 1도 안쪽). 공정 조성이 아닌 땜납은 다 녹기 전 반쯤 녹은 구간을 지난다. 무연 땜납의 녹는 온도는 위키백과 「Solder」 · 「Tin-silver-copper」(SAC305 217~220도, 주석 · 구리 0.7% 공정 227도, 주석 · 은 3.5% 221도). 금속값은 세계은행 2026년 11월 월평균(주석 44,151달러, 납 1,837달러, 구리 13,109달러/톤, 은 47.4달러/온스)으로 셈한 원료 금속값이며, 플럭스 · 가공 · 분말화 · 볼 성형 비용은 뺐다. 구리값은 고정했다.</p>
+</div>
+<style is:global>
+  #sns-sim .sns-svg { width: 100%; height: auto; }
+  #sns-sim .sns-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #sns-sim .sns-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #sns-sim .sns-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #sns-sim .sns-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('sns-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    type Alloy = { name: string; sn: number; pb: number; ag: number; cu: number; melt: string; lo: number; hi: number };
+    const A: Record<string, Alloy> = {
+      sp63: { name: '주석 63 · 납 37', sn: 63, pb: 37, ag: 0, cu: 0, melt: '183도(공정점 부근, 한 온도)', lo: 183, hi: 183 },
+      sp60: { name: '주석 60 · 납 40', sn: 60, pb: 40, ag: 0, cu: 0, melt: '183~188도', lo: 183, hi: 188 },
+      sac305: { name: 'SAC305', sn: 96.5, pb: 0, ag: 3, cu: 0.5, melt: '217~220도', lo: 217, hi: 220 },
+      sncu: { name: '주석 · 구리 0.7', sn: 99.3, pb: 0, ag: 0, cu: 0.7, melt: '227도(공정점)', lo: 227, hi: 227 },
+      snag: { name: '주석 · 은 3.5', sn: 96.5, pb: 0, ag: 3.5, cu: 0, melt: '221도(공정점)', lo: 221, hi: 221 },
+      sn: { name: '순수 주석', sn: 100, pb: 0, ag: 0, cu: 0, melt: '231.93도', lo: 231.93, hi: 231.93 },
+    };
+    const TPB = 327.5, TSN = 231.93, XE = 61.9, TE = 183, OZ = 31.1035, PCU = 13109;
+    const liq = (x: number) => x <= XE ? TPB - (TPB - TE) * x / XE : TE + (TSN - TE) * (x - XE) / (100 - XE);
+    let key = 'sp63';
+    const ids = ['x', 'psn', 'ppb', 'pag', 'dev'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => { E[k] = $(`sns-${k}`) as HTMLInputElement; });
+    const n0 = (v: number) => Math.round(v).toLocaleString('ko-KR');
+    const n1 = (v: number) => v.toLocaleString('ko-KR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+    function cur(): Alloy {
+      if (key !== 'free') return A[key];
+      const x = +E.x.value, t = liq(x);
+      const melt = Math.abs(x - XE) < 0.05 ? '183도(공정점, 한 온도)' : `183도부터 녹기 시작해 약 ${n0(t)}도에 다 녹음(직선 근사)`;
+      return { name: `주석 ${n1(x)} · 납 ${n1(100 - x)}`, sn: x, pb: 100 - x, ag: 0, cu: 0, melt, lo: 183, hi: t };
+    }
+    function upd() {
+      const psn = +E.psn.value, ppb = +E.ppb.value, pag = +E.pag.value, dev = +E.dev.value;
+      $('sns-x-out').textContent = `${n1(+E.x.value)}%`;
+      $('sns-psn-out').textContent = `${n0(psn)}달러`;
+      $('sns-ppb-out').textContent = `${n0(ppb)}달러`;
+      $('sns-pag-out').textContent = `${pag.toFixed(1)}달러`;
+      $('sns-dev-out').textContent = `${dev.toFixed(1)}g`;
+      const a = cur();
+      $('sns-k-out').textContent = a.name;
+      const parts = [`주석 ${n1(a.sn)}`]; if (a.pb) parts.push(`납 ${n1(a.pb)}`); if (a.ag) parts.push(`은 ${n1(a.ag)}`); if (a.cu) parts.push(`구리 ${n1(a.cu)}`);
+      $('sns-comp').textContent = parts.join(' · ');
+      $('sns-melt').textContent = a.melt;
+      $('sns-rohs').textContent = a.pb > 0.1 ? '해당 안 됨(납이 든 땜납)' : '맞음(무연)';
+      const cSn = a.sn / 100 * psn / 1000, cPb = a.pb / 100 * ppb / 1000, cAg = a.ag / 100 * 1000 / OZ * pag, cCu = a.cu / 100 * PCU / 1000;
+      const c = cSn + cPb + cAg + cCu;
+      $('sns-cost').textContent = `${n1(c)}달러 (주석 ${n1(cSn)}${cPb ? ` · 납 ${n1(cPb)}` : ''}${cAg ? ` · 은 ${n1(cAg)}` : ''}${cCu ? ` · 구리 ${n1(cCu)}` : ''})`;
+      $('sns-t').textContent = `${(100 / a.sn).toLocaleString('ko-KR', { maximumFractionDigits: 3, minimumFractionDigits: 3 })}톤`;
+      $('sns-n').textContent = `${n0(1e6 / dev)}대`;
+      const dr = $('sns-draw'); dr.innerHTML = '';
+      const X0 = 50, X1 = 600, Y0 = 225, Y1 = 20, T0 = 150, T1 = 340;
+      const X = (x: number) => X0 + (X1 - X0) * x / 100, Y = (t: number) => Y0 - (Y0 - Y1) * (t - T0) / (T1 - T0);
+      for (let t = 150; t <= 340; t += 50) { dr.appendChild(el('line', { x1: X0, x2: X1, y1: Y(t), y2: Y(t), stroke: 'var(--line)' })); dr.appendChild(el('text', { x: X0 - 6, y: Y(t) + 4, 'text-anchor': 'end' }, `${t}`)); }
+      for (let x = 0; x <= 100; x += 20) dr.appendChild(el('text', { x: X(x), y: Y0 + 16, 'text-anchor': 'middle' }, `${x}%`));
+      dr.appendChild(el('text', { x: X0, y: 12 }, '다 녹는 온도(도)'));
+      dr.appendChild(el('text', { x: X1, y: Y0 + 32, 'text-anchor': 'end' }, '땜납 속 주석(무게 %)'));
+      dr.appendChild(el('polyline', { points: `${X(0)},${Y(TPB)} ${X(XE)},${Y(TE)} ${X(100)},${Y(TSN)}`, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2 }));
+      dr.appendChild(el('line', { x1: X(0), x2: X(100), y1: Y(TE), y2: Y(TE), stroke: 'var(--ink-2)', 'stroke-dasharray': '4 3' }));
+      dr.appendChild(el('text', { x: X(XE) + 4, y: Y(TE) + 14 }, '공정점 61.9% · 183도'));
+      dr.appendChild(el('text', { x: X(2), y: Y(TPB) - 6 }, '납 327.5'));
+      dr.appendChild(el('text', { x: X(100), y: Y(TSN) - 8, 'text-anchor': 'end' }, '주석 231.93'));
+      Object.entries(A).forEach(([k, b]) => {
+        if (b.pb > 0) return;
+        dr.appendChild(el('circle', { cx: X(b.sn), cy: Y(b.hi), r: 3, fill: 'var(--ink-2)' }));
+      });
+      const hx = X(a.sn), hy = Y(a.hi);
+      dr.appendChild(el('circle', { cx: hx, cy: hy, r: 6, fill: 'var(--qday)' }));
+      dr.appendChild(el('text', { x: hx - 8, y: hy - 10, 'text-anchor': 'end' }, a.name));
+    }
+    document.querySelectorAll<HTMLButtonElement>('#sns-k button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#sns-k button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); key = b.dataset.k!; upd();
+    }));
+    ids.forEach((k) => E[k].addEventListener('input', () => {
+      if (k === 'x') { key = 'free'; document.querySelectorAll('#sns-k button').forEach((x) => x.classList.toggle('on', (x as HTMLButtonElement).dataset.k === 'free')); }
+      upd();
+    }));
+    upd();
+  }
+</script>
