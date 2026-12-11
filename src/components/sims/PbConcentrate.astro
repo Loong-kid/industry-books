@@ -1,0 +1,130 @@
+---
+// 납 책 6장: 은이 섞인 납 정광 1톤의 값을 광산과 제련소가 나누는 계산. 품위 · 은 함량 · 페이어블 · 회수율 · 제련 수수료(TC) · 납값 · 은값.
+---
+<div class="sim" id="pbc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>납 정광 1톤, 납 값과 은 값의 나눔</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>제련 수수료(TC) 예<output id="pbc-k-out"></output>
+        <span class="pbc-btns" id="pbc-k">
+          <button type="button" data-v="-185" class="on">2026년 1월 은 적은 정광 −185달러</button>
+          <button type="button" data-v="-285">8월 은 많은 정광 −285달러</button>
+          <button type="button" data-v="-305">10월 은 많은 정광 −305달러</button>
+        </span>
+      </label>
+      <label>제련 수수료(달러/정광 톤)<output id="pbc-tc-out"></output>
+        <input id="pbc-tc" type="range" min="-400" max="200" step="5" value="-185" />
+      </label>
+      <label>정광 품위(납 %)<output id="pbc-g-out"></output>
+        <input id="pbc-g" type="range" min="40" max="75" step="1" value="60" />
+      </label>
+      <label>은 함량(g/정광 톤, 가정)<output id="pbc-ag-out"></output>
+        <input id="pbc-ag" type="range" min="0" max="3000" step="50" value="500" />
+      </label>
+      <label>납 페이어블(%)<output id="pbc-pp-out"></output>
+        <input id="pbc-pp" type="range" min="90" max="97" step="0.5" value="95" />
+      </label>
+      <label>은 페이어블(%, 가정)<output id="pbc-pa-out"></output>
+        <input id="pbc-pa" type="range" min="80" max="97" step="0.5" value="95" />
+      </label>
+      <label>제련 회수율(납 · 은 같게, %, 가정)<output id="pbc-rec-out"></output>
+        <input id="pbc-rec" type="range" min="90" max="99.5" step="0.5" value="97" />
+      </label>
+      <label>납값(달러/톤)<output id="pbc-p-out"></output>
+        <input id="pbc-p" type="range" min="1000" max="3000" step="1" value="1837" />
+      </label>
+      <label>은값(달러/트로이온스)<output id="pbc-s-out"></output>
+        <input id="pbc-s" type="range" min="10" max="120" step="0.1" value="47.4" />
+      </label>
+    </div>
+    <svg class="pbc-svg" viewBox="0 0 620 130" role="img" aria-label="광산이 받는 돈을 납 값, 은 값, 제련 수수료로 나눈 띠">
+      <g id="pbc-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>정광 1톤 속 납 · 은</span><strong id="pbc-cont"></strong></div>
+      <div><span>광산이 받는 돈</span><strong id="pbc-mine"></strong></div>
+      <div><span>그 가운데 은의 몫</span><strong id="pbc-agsh"></strong></div>
+      <div><span>제련소가 회수해 파는 금속</span><strong id="pbc-sell"></strong></div>
+      <div><span>제련소 몫(금속만, 비용 전): 공짜 금속 + 수수료</span><strong id="pbc-sm"></strong></div>
+      <div><span>제련소 몫이 0이 되는 수수료</span><strong id="pbc-be"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(납 60%, 은 500g/t, 수수료 −185달러)에서 광산이 받는 돈은 약 1,956달러이고, 그 가운데 약 37%가 은 값이다. 납 정광은 "은이 든 납"이자 "납이 든 은"이다.</li>
+      <li>은 함량을 0으로 내리자. 은 몫이 사라지고 광산이 받는 돈은 납 값과 수수료만 남는다. 다시 2,000g/t로 올려 보자. 은 몫이 납 몫을 훌쩍 넘는다.</li>
+      <li>수수료 단추를 차례로 눌러 보자. 수수료가 음수면 제련소가 광산에 웃돈을 얹어 정광을 산다. 금속만 따진 제련소 몫은 공짜 금속에 수수료를 더한 값이라, 회수율과 페이어블의 차이가 2%포인트일 때는 금방 음수가 된다.</li>
+      <li>은값을 100달러로 올리자. 공짜 은의 값이 커져 제련소 몫이 0이 되는 수수료가 더 깊은 음수로 내려간다. 은값이 오른 2026년에 은 많은 정광의 수수료가 더 깊이 내려간 까닭을 이 셈으로 볼 수 있다(6 · 17장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">계산: 광산이 받는 돈 = 품위 × 납 페이어블 × 납값 + 은 함량 × 은 페이어블 × 은값 − 제련 수수료. 제련소가 회수해 파는 금속 = 품위 × 회수율 × 납값 + 은 함량 × 회수율 × 은값. 제련소 몫 = 회수해 파는 금속 − 광산이 받는 돈 = 공짜 금속 값 + 수수료. 1트로이온스 = 31.1035g. 수수료 단추는 Fastmarkets의 중국 도착(cif) 현물 평가 범위의 가운데 값이다(2026년 1월 30일 은 적은 정광 −170~−200, 8월 28일 은 많은 정광 −240~−330, 10월 30일 은 많은 정광 −260~−350달러). 납 페이어블 95%는 Fastmarkets(2018)의 업계 관행 설명, 납값은 세계은행 2026년 11월 월평균, 은값은 같은 달 세계은행 월평균이다. 은 함량, 은 페이어블, 회수율은 공개 원문을 찾지 못한 가정값이라 직접 바꿔 보는 것이 좋다. 실제 계약에는 은의 최소 공제(g/t), 금 · 구리 · 비스무트 같은 다른 부산물 지불, 불순물 벌금, 운임, 황산 매출, 상하이와 런던의 값 차이가 붙지만 여기서는 뺐다.</p>
+</div>
+<style is:global>
+  #pbc-sim .pbc-svg { width: 100%; height: auto; }
+  #pbc-sim .pbc-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #pbc-sim .pbc-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #pbc-sim .pbc-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #pbc-sim .pbc-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('pbc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['tc', 'g', 'ag', 'pp', 'pa', 'rec', 'p', 's'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => { E[k] = $(`pbc-${k}`) as HTMLInputElement; });
+    const OZ = 31.1035;
+    const n0 = (v: number) => Math.round(v).toLocaleString('ko-KR');
+    const n1 = (v: number) => v.toLocaleString('ko-KR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+    const usd = (v: number) => `${v < 0 ? '−' : ''}${n0(Math.abs(v))}달러`;
+    function upd() {
+      const tc = +E.tc.value, g = +E.g.value, ag = +E.ag.value, pp = +E.pp.value, pa = +E.pa.value, rec = +E.rec.value, p = +E.p.value, s = +E.s.value;
+      $('pbc-tc-out').textContent = usd(tc);
+      $('pbc-g-out').textContent = `${g}%`;
+      $('pbc-ag-out').textContent = `${n0(ag)}g/t`;
+      $('pbc-pp-out').textContent = `${pp}%`;
+      $('pbc-pa-out').textContent = `${pa}%`;
+      $('pbc-rec-out').textContent = `${rec}%`;
+      $('pbc-p-out').textContent = `${p.toLocaleString('ko-KR')}달러`;
+      $('pbc-s-out').textContent = `${s.toFixed(1)}달러`;
+      const oz = ag / OZ;
+      const pbPaid = g / 100 * pp / 100 * p;
+      const agPaid = oz * pa / 100 * s;
+      const mine = pbPaid + agPaid - tc;
+      const pbSell = g / 100 * rec / 100 * p;
+      const agSell = oz * rec / 100 * s;
+      const sell = pbSell + agSell;
+      const free = sell - (pbPaid + agPaid);
+      const sm = free + tc;
+      $('pbc-cont').textContent = `납 ${n0(g * 10)}kg (${usd(g / 100 * p)}) · 은 ${n1(oz)}온스 (${usd(oz * s)})`;
+      $('pbc-mine').textContent = `${usd(mine)} = 납 ${usd(pbPaid)} + 은 ${usd(agPaid)} ${tc < 0 ? '+ 웃돈' : '− 수수료'} ${usd(Math.abs(tc))}`;
+      $('pbc-agsh').textContent = mine > 0 ? `${n1(agPaid / mine * 100)}%` : '—';
+      $('pbc-sell').textContent = `${usd(sell)} (납 ${usd(pbSell)} + 은 ${usd(agSell)})`;
+      $('pbc-sm').textContent = `${usd(sm)} = ${usd(free)} + ${usd(tc)}`;
+      $('pbc-be').textContent = usd(-free);
+      const dr = $('pbc-draw'); dr.innerHTML = '';
+      const X0 = 20, X1 = 600, W = X1 - X0;
+      const parts: [number, string, string][] = [[pbPaid, 'var(--accent)', '납'], [agPaid, 'var(--ink-2)', '은'], [Math.max(0, -tc), 'var(--qday)', '웃돈']];
+      const tot = parts.reduce((a, b) => a + b[0], 0) || 1;
+      let x = X0;
+      parts.forEach(([v, c, lb]) => {
+        const w = W * v / tot; if (w <= 0) return;
+        dr.appendChild(el('rect', { x, y: 30, width: w, height: 34, fill: c }));
+        if (w > 40) dr.appendChild(el('text', { x: x + w / 2, y: 84, 'text-anchor': 'middle' }, `${lb} ${n1(v / tot * 100)}%`));
+        x += w;
+      });
+      dr.appendChild(el('rect', { x: X0, y: 30, width: W, height: 34, fill: 'none', stroke: 'var(--line)' }));
+      dr.appendChild(el('text', { x: X0, y: 20 }, tc > 0 ? `광산이 받는 돈 ${usd(mine)} (수수료 ${usd(tc)}를 뺀 뒤)` : `광산이 받는 돈 ${usd(mine)} = 100%`));
+      dr.appendChild(el('text', { x: X0, y: 112 }, sm < 0 ? '금속만 보면 제련소가 정광 1톤마다 손해: 다른 부산물 · 값 차이 · 황산으로 메워야 한다' : '금속만 보아도 제련소 몫이 남는다'));
+    }
+    document.querySelectorAll<HTMLButtonElement>('#pbc-k button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#pbc-k button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); E.tc.value = b.dataset.v!; upd();
+    }));
+    ids.forEach((k) => E[k].addEventListener('input', () => { if (k === 'tc') document.querySelectorAll('#pbc-k button').forEach((x) => x.classList.remove('on')); upd(); }));
+    upd();
+  }
+</script>

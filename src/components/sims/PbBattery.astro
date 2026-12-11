@@ -1,0 +1,107 @@
+---
+// 납 책 11장: 자동차 납축전지 하나에 반응하는 납(이론값)과 실제로 든 납, 그리고 폐전지 더미에서 되살리는 납. 패러데이 상수와 전지 반응식으로 셈한다.
+---
+<div class="sim" id="pbb-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>자동차 배터리 하나의 납, 폐배터리 더미의 납</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>배터리 전압<output id="pbb-v-out"></output>
+        <span class="pbb-btns" id="pbb-v">
+          <button type="button" data-v="6">6V(셀 3개)</button>
+          <button type="button" data-v="12" class="on">12V(셀 6개)</button>
+          <button type="button" data-v="24">24V(셀 12개)</button>
+        </span>
+      </label>
+      <label>용량(Ah)<output id="pbb-ah-out"></output>
+        <input id="pbb-ah" type="range" min="20" max="200" step="5" value="60" />
+      </label>
+      <label>배터리 하나에 든 납(kg)<output id="pbb-kg-out"></output>
+        <input id="pbb-kg" type="range" min="5" max="40" step="0.5" value="11.5" />
+      </label>
+      <label>폐배터리 수(백만 개)<output id="pbb-n-out"></output>
+        <input id="pbb-n" type="range" min="1" max="200" step="1" value="23" />
+      </label>
+      <label>되살리는 비율(%)<output id="pbb-r-out"></output>
+        <input id="pbb-r" type="range" min="50" max="100" step="1" value="99" />
+      </label>
+    </div>
+    <svg class="pbb-svg" viewBox="0 0 620 120" role="img" aria-label="배터리 하나에 든 납 가운데 정격 용량만큼 반응하는 납의 몫을 보여 주는 띠">
+      <g id="pbb-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>정격 용량을 다 쓸 때 반응하는 납(음극 납 + 양극 이산화납 속 납)</span><strong id="pbb-th"></strong></div>
+      <div><span>같이 반응하는 황산</span><strong id="pbb-acid"></strong></div>
+      <div><span>배터리 속 납 가운데 반응하는 몫</span><strong id="pbb-use"></strong></div>
+      <div><span>배터리에 담긴 전기에너지</span><strong id="pbb-e"></strong></div>
+      <div><span>폐배터리 더미에서 되살리는 납</span><strong id="pbb-rec"></strong></div>
+      <div><span>납 1톤이면 이 배터리 몇 개</span><strong id="pbb-per"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(12V, 60Ah)에서 정격 용량을 다 쓸 때 반응하는 납은 약 2.8kg이다. 자동차 배터리 하나에 든 납 9~14kg의 4분의 1쯤이다. 나머지 납은 판의 뼈대(그리드)와 연결 막대, 그리고 반응하지 않고 남는 활물질이다.</li>
+      <li>배터리 하나에 든 납을 9kg과 14kg으로 바꿔 보자. 납 1톤이 배터리 71~111개가 된다.</li>
+      <li>폐배터리 수 23백만 개는 미국이 2025년 1~8월에 내보낸 폐 자동차 배터리 수다. 11.5kg씩이면 약 26만 톤, 같은 해 미국 광산이 캔 납(약 27만 톤)과 맞먹는다(9장).</li>
+      <li>되살리는 비율을 99%에서 76%로 내려 보자. 1970년 미국 수준이다. 수만 톤이 땅과 물로 새어 나가는 셈이다(9 · 15장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">계산: 납축전지의 반응은 Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O이고, 납 원자 하나가 반응할 때 전자 2개가 오간다. 패러데이 상수(96,485C/mol)로 셈하면 1Ah는 전자 0.0373몰이므로, 셀 하나가 1Ah를 낼 때 음극에서 납 3.87g, 양극에서 이산화납 속 납 3.87g, 황산 3.66g이 반응한다. 셀 수 = 전압 ÷ 2. 에너지 = 전압 × 용량. 정격 용량은 보통 정해진 시간(예: 20시간)에 걸쳐 방전할 때의 값이라, 빠르게 방전하면 실제로 꺼낼 수 있는 용량이 줄어든다. 배터리 하나에 든 납 9~14kg은 국제연납아연연구그룹 「세계 납 팩트북 2026」, 폐배터리 수출 2,300만 개와 1970년 76% · 최근 99%의 재활용률은 미국 지질조사국과 미국 배터리협회(BCI) 자료다.</p>
+</div>
+<style is:global>
+  #pbb-sim .pbb-svg { width: 100%; height: auto; }
+  #pbb-sim .pbb-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #pbb-sim .pbb-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #pbb-sim .pbb-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #pbb-sim .pbb-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('pbb-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['ah', 'kg', 'n', 'r'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => { E[k] = $(`pbb-${k}`) as HTMLInputElement; });
+    let volt = 12;
+    const F = 96485, PB = 207.2, ACID = 98.079;
+    const molPerAh = 3600 / F / 2; // 납 몰 / Ah / 셀
+    const n1 = (v: number) => v.toLocaleString('ko-KR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+    const n0 = (v: number) => Math.round(v).toLocaleString('ko-KR');
+    function upd() {
+      const ah = +E.ah.value, kg = +E.kg.value, n = +E.n.value, r = +E.r.value;
+      const cells = volt / 2;
+      $('pbb-v-out').textContent = `${volt}V`;
+      $('pbb-ah-out').textContent = `${ah}Ah`;
+      $('pbb-kg-out').textContent = `${n1(kg)}kg`;
+      $('pbb-n-out').textContent = `${n}백만 개`;
+      $('pbb-r-out').textContent = `${r}%`;
+      const pbKg = cells * ah * molPerAh * 2 * PB / 1000;
+      const acidKg = cells * ah * molPerAh * 2 * ACID / 1000;
+      const use = Math.min(1, pbKg / kg);
+      const rec = n * 1e6 * kg * r / 100 / 1000;
+      $('pbb-th').textContent = `${n1(pbKg)}kg`;
+      $('pbb-acid').textContent = `${n1(acidKg)}kg`;
+      $('pbb-use').textContent = pbKg > kg ? '든 납보다 많음: 납 양을 늘려야 한다' : `${n1(use * 100)}%`;
+      $('pbb-e').textContent = `${n0(volt * ah)}Wh (${n1(volt * ah / 1000)}kWh)`;
+      $('pbb-rec').textContent = rec >= 1e4 ? `${n1(rec / 1e4)}만 톤` : `${n0(rec)}톤`;
+      $('pbb-per').textContent = `${n0(1000 / kg)}개`;
+      const dr = $('pbb-draw'); dr.innerHTML = '';
+      const X0 = 20, X1 = 600, W = X1 - X0;
+      dr.appendChild(el('rect', { x: X0, y: 30, width: W * use, height: 34, fill: 'var(--accent)' }));
+      dr.appendChild(el('rect', { x: X0 + W * use, y: 30, width: W * (1 - use), height: 34, fill: 'var(--qday)' }));
+      dr.appendChild(el('rect', { x: X0, y: 30, width: W, height: 34, fill: 'none', stroke: 'var(--line)' }));
+      dr.appendChild(el('text', { x: X0, y: 20 }, `배터리 하나의 납 ${n1(kg)}kg = 100%`));
+      dr.appendChild(el('text', { x: X0, y: 84 }, `정격 용량만큼 반응 ${n1(use * 100)}%`));
+      dr.appendChild(el('text', { x: X1, y: 84, 'text-anchor': 'end' }, `그리드 · 연결 막대 · 남는 활물질 ${n1((1 - use) * 100)}%`));
+      dr.appendChild(el('text', { x: X0, y: 106 }, `셀 ${cells}개 × ${ah}Ah × 셀당 1Ah에 납 7.73g(음극 3.87g + 양극 3.87g)`));
+    }
+    document.querySelectorAll<HTMLButtonElement>('#pbb-v button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#pbb-v button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); volt = +b.dataset.v!; upd();
+    }));
+    ids.forEach((k) => E[k].addEventListener('input', upd));
+    upd();
+  }
+</script>
