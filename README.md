@@ -41,6 +41,7 @@
 | 광물과 금속 | [아연](https://loong-kid.github.io/industry-books/zinc/) | 녹슬지 않게 대신 녹는 금속 |
 | 광물과 금속 | [납](https://loong-kid.github.io/industry-books/lead/) | 배터리를 돌고 도는 무거운 금속 |
 | 광물과 금속 | [주석](https://loong-kid.github.io/industry-books/tin/) | 청동에서 칩의 땜납까지 |
+| 광물과 금속 | [안티모니](https://loong-kid.github.io/industry-books/antimony/) | 불을 끄고 탄약을 단단하게 하는 반금속 |
 | 드론 | [드론](https://loong-kid.github.io/industry-books/drone/) | 하늘을 나는 스마트폰에서 전쟁의 소모품까지 |
 
 ## 만들기
