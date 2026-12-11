@@ -1,0 +1,117 @@
+---
+// 안티모니 책 17장: 1948~2025년 미국 안티모니 금속 연평균 가격(명목 · 2025년 달러 실질). USGS 역사 통계 · 광물 요약 + 미국 CPI.
+---
+<div class="sim" id="sbp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>안티모니값 78년: 명목과 실질</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>보기<output id="sbp-mode-out"></output>
+        <span class="sbp-btns" id="sbp-mode">
+          <button type="button" data-m="nom" class="on">명목(달러/톤)</button>
+          <button type="button" data-m="real">실질(2025년 달러/톤)</button>
+        </span>
+      </label>
+      <label>해 고르기<output id="sbp-y-out"></output>
+        <input id="sbp-y" type="range" min="0" max="77" step="1" value="77" />
+      </label>
+      <label>안티모니 양(t)<output id="sbp-t-out"></output>
+        <input id="sbp-t" type="range" min="1" max="1000" step="1" value="1" />
+      </label>
+    </div>
+    <svg class="sbp-svg" viewBox="0 0 620 285" role="img" aria-label="1948년부터 2025년까지 안티모니 연평균 가격 선 그래프와 주요 해 표시">
+      <g id="sbp-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>고른 해의 값</span><strong id="sbp-v"></strong></div>
+      <div><span>파운드당(명목)</span><strong id="sbp-lb"></strong></div>
+      <div><span>전 기간 최고(이 보기 기준)</span><strong id="sbp-max"></strong></div>
+      <div><span>고른 해에서 2025년까지</span><strong id="sbp-ch"></strong></div>
+      <div><span>고른 해 값을 다시 넘은 첫 해</span><strong id="sbp-be"></strong></div>
+      <div><span>고른 양의 값(명목)</span><strong id="sbp-val"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>1970년을 고르자. 파운드당 144.2센트, 톤당 약 3,179달러로 1년 전의 2.5배가 됐다가 1971년 절반으로 내려왔다. "실질"로 바꾸면 2025년 달러로 약 2만 6,352달러다. 이 실질값을 다시 넘은 해는 55년 뒤인 2025년이다.</li>
+      <li>2001년을 고르자. 명목 톤당 약 1,433달러, 실질 약 2,606달러로 78년 가운데 가장 싸다. 2025년 명목 약 5만 5,116달러는 그 38배다(16 · 17장).</li>
+      <li>2011년을 고르자. 명목 약 1만 4,330달러로 그때까지의 최고였고, 이 값을 다시 넘은 것은 중국이 수출 허가제를 도입한 2024년이다(16장).</li>
+      <li>2025년은 명목 · 실질 모두 78년 가운데 가장 비싸다. 다만 이것은 연평균이고, 2026년 값은 이 그래프에 없다. 로테르담 값은 2026년 11월 초 톤당 1만 7,200~1만 8,000달러로 2025년 최고의 3분의 1 아래로 내려왔다(18장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">자료: 1948~1998년은 미국 지질조사국(USGS) 역사 통계(뉴욕 딜러 가격, 99% 넘는 금속, 미국 항구 운임 · 보험 포함 기준, 센트/파운드), 1999~2025년은 USGS 「광물 요약」 각 해 판의 연평균 금속 가격(가장 나중 판의 값을 썼다). 2020년 무렵부터 가격 출처가 플래츠에서 아거스(Argus, 99.65% 넘는 금속)로 바뀌어 앞뒤 계열이 완전히 같지는 않다. 1999년은 역사 통계(77센트)와 광물 요약(63센트)이 달라 광물 요약을 따랐다. 톤당 값 = 센트/파운드 × 22.0462. 실질은 미국 소비자물가지수(CPIAUCSL, FRED) 연평균으로 2025년 달러로 바꿨다(2025년은 발표된 11개월 평균). 연평균이라 한 해 안의 최고 · 최저와 다르다.</p>
+</div>
+<style is:global>
+  #sbp-sim .sbp-svg { width: 100%; height: auto; }
+  #sbp-sim .sbp-svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #sbp-sim .sbp-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #sbp-sim .sbp-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #sbp-sim .sbp-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('sbp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const D: { nom: number[]; real: number[] } = {"nom":[809,853,648,974,970,847,672,710,772,774,699,690,690,747,833,767,930,1010,1010,1010,1010,1268,3179,1570,1301,1510,4008,3893,3642,3924,3858,4321,3325,2987,2363,2013,3333,2890,2687,2438,2291,2079,1803,1808,1742,1695,3918,5022,3230,2156,1587,1389,1455,1433,1940,2381,2866,3549,5247,5666,6173,5203,8841,14330,12456,10207,9370,7209,7385,8774,8554,8598,5886,11707,13625,12103,22575,55116],"real":[10834,11537,8673,12079,11756,10182,8058,8530,9137,8862,7791,7622,7509,8047,8869,8063,9651,10311,10012,9741,9344,11126,26352,12484,10017,10945,26166,23289,20596,20843,19039,19167,12993,10577,7882,6508,10326,8648,7888,6910,6235,5400,4444,4274,3997,3778,8510,10611,6629,4324,3135,2684,2721,2606,3473,4166,4885,5852,8381,8798,9233,7807,13052,20512,17468,14108,12744,9793,9907,11525,10968,10828,7321,13909,14990,12789,23170,55116]};
+    const N = D.nom.length, Y0 = 1948;
+    const label = (i: number) => `${Y0 + i}년`;
+    const EV: [number, string, number][] = [
+      [1970, '1970', 0], [1974, '1974', 1], [1979, '1979', 0], [1995, '1995', 1], [2001, '2001 바닥', 0],
+      [2011, '2011', 1], [2020, '2020', 0], [2024, '2024 수출 허가제', 1], [2025, '2025', 2],
+    ];
+    const YM: Record<string, [number, number, string]> = { nom: [60000, 10000, '달러/톤'], real: [60000, 10000, '2025년 달러/톤'] };
+    let mode: 'nom' | 'real' = 'nom';
+    const yE = $('sbp-y') as HTMLInputElement, tE = $('sbp-t') as HTMLInputElement;
+    const n0 = (v: number) => Math.round(v).toLocaleString('ko-KR');
+    function upd() {
+      const S = D[mode], i = +yE.value, t = +tE.value;
+      $('sbp-y-out').textContent = label(i);
+      $('sbp-t-out').textContent = `${t}t`;
+      $('sbp-v').textContent = `${n0(S[i])}달러`;
+      $('sbp-lb').textContent = `${(D.nom[i] / 22.0462 / 100).toLocaleString('ko-KR', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}달러`;
+      let mi = 0; S.forEach((v, k) => { if (v > S[mi]) mi = k; });
+      $('sbp-max').textContent = `${n0(S[mi])}달러 (${label(mi)})`;
+      const r = S[N - 1] / S[i];
+      $('sbp-ch').textContent = i === N - 1 ? '같은 해' : (r >= 3 ? `${r.toFixed(1)}배` : `${r >= 1 ? '+' : ''}${((r - 1) * 100).toFixed(0)}%`);
+      let be = -1; for (let k = i + 1; k < N; k++) if (S[k] > S[i]) { be = k; break; }
+      $('sbp-be').textContent = i === N - 1 ? '—' : be < 0 ? '아직 없음' : `${label(be)} (${be - i}년 뒤)`;
+      const usd = D.nom[i] * t;
+      $('sbp-val').textContent = usd >= 1e5 ? `${(usd / 1e4).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}만 달러` : `${n0(usd)}달러`;
+      const dr = $('sbp-draw'); dr.innerHTML = '';
+      const X0 = 52, X1 = 605, T = 18, B = 215;
+      const [ymax, step] = YM[mode];
+      const sx = (k: number) => X0 + (k / (N - 1)) * (X1 - X0);
+      const sy = (v: number) => B - (Math.min(v, ymax) / ymax) * (B - T);
+      for (let v = 0; v <= ymax; v += step) {
+        dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'var(--line)', 'stroke-dasharray': v ? '2 3' : '' }));
+        dr.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, `${v}`));
+      }
+      for (let y = 1950; y <= 2020; y += 10) dr.appendChild(el('text', { x: sx(y - Y0), y: B + 14, 'text-anchor': 'middle' }, `${y}`));
+      if (i < N - 1) dr.appendChild(el('line', { x1: sx(i), x2: X1, y1: sy(S[i]), y2: sy(S[i]), stroke: 'var(--qday)', 'stroke-dasharray': '4 3', 'stroke-width': 1 }));
+      let d = '';
+      S.forEach((v, k) => { d += `${k ? 'L' : 'M'}${sx(k).toFixed(1)},${sy(v).toFixed(1)}`; });
+      dr.appendChild(el('path', { d, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 1.8 }));
+      EV.forEach(([y, tx, row]) => {
+        const k = y - Y0; if (k < 0 || k >= N) return;
+        const x = sx(k), yy = sy(S[k]);
+        dr.appendChild(el('circle', { cx: x, cy: yy, r: 3, fill: 'var(--ink)' }));
+        const ly = B + 30 + row * 14;
+        dr.appendChild(el('line', { x1: x, x2: x, y1: yy + 4, y2: ly - 10, stroke: 'var(--line)', 'stroke-dasharray': '1 2' }));
+        dr.appendChild(el('text', { x, y: ly, 'text-anchor': x > X1 - 25 ? 'end' : x < X0 + 25 ? 'start' : 'middle' }, tx));
+      });
+      const xi = sx(i);
+      dr.appendChild(el('line', { x1: xi, x2: xi, y1: T, y2: B, stroke: 'var(--ink-2)', 'stroke-width': 1 }));
+      dr.appendChild(el('circle', { cx: xi, cy: sy(S[i]), r: 4.5, fill: 'var(--qday)' }));
+      dr.appendChild(el('text', { x: 8, y: 12 }, YM[mode][2]));
+    }
+    document.querySelectorAll<HTMLButtonElement>('#sbp-mode button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#sbp-mode button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); mode = b.dataset.m as 'nom' | 'real'; $('sbp-mode-out').textContent = b.textContent; upd();
+    }));
+    $('sbp-mode-out').textContent = '명목(달러/톤)';
+    [yE, tE].forEach((z) => z.addEventListener('input', upd));
+    upd();
+  }
+</script>

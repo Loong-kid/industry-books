@@ -1,0 +1,98 @@
+---
+// 안티모니 책 5 · 20장: 광석 품위 · 회수율 · 정광 품위로 안티모니 1톤에 드는 광석 · 정광, 휘안석 · 삼산화안티모니 환산, 광석 1톤의 금속값을 계산한다.
+---
+<div class="sim" id="sbo-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>안티모니 1톤의 길: 광석에서 삼산화안티모니까지</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>광상 고르기<output id="sbo-k-out"></output>
+        <span class="sbo-btns" id="sbo-k">
+          <button type="button" data-k="stib" class="on">아이다호 스티브나이트(0.42%)</button>
+          <button type="button" data-k="sary">러시아 사릴라흐 · 센타찬(14%)</button>
+          <button type="button" data-k="vein">휘안석 60% 맥(약 43%)</button>
+        </span>
+      </label>
+      <label>광석 품위(안티모니 %)<output id="sbo-g-out"></output><input id="sbo-g" type="range" min="0.1" max="45" step="0.01" value="0.42" /></label>
+      <label>선광 회수율(%)<output id="sbo-r-out"></output><input id="sbo-r" type="range" min="40" max="95" step="1" value="70" /></label>
+      <label>정광 품위(안티모니 %)<output id="sbo-c-out"></output><input id="sbo-c" type="range" min="30" max="71" step="1" value="55" /></label>
+      <label>금속값(달러/톤)<output id="sbo-p-out"></output><input id="sbo-p" type="range" min="5000" max="65000" step="100" value="17600" /></label>
+      <label>삼산화안티모니값(달러/kg)<output id="sbo-a-out"></output><input id="sbo-a" type="range" min="5" max="70" step="0.1" value="21.3" /></label>
+    </div>
+    <svg class="sbo-svg" viewBox="0 0 620 110" role="img" aria-label="광석에서 정광, 금속, 삼산화안티모니까지 무게가 줄어드는 단계 막대">
+      <g id="sbo-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>안티모니 1톤에 드는 광석</span><strong id="sbo-ore"></strong></div>
+      <div><span>정광</span><strong id="sbo-con"></strong></div>
+      <div><span>순수한 휘안석으로 치면</span><strong id="sbo-stb"></strong></div>
+      <div><span>휘안석의 황을 다 태우면 이산화황</span><strong id="sbo-so2"></strong></div>
+      <div><span>삼산화안티모니로 바꾸면</span><strong id="sbo-ato"></strong></div>
+      <div><span>광석 1톤에 든 안티모니의 금속값</span><strong id="sbo-vo"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 아이다호 스티브나이트 금 광산의 매장 광석(안티모니 0.42%)이다. 회수율 70%면 안티모니 1톤에 광석 약 340톤이 들고, 광석 1톤에 든 안티모니의 금속값은 약 52달러뿐이다. 이 광산이 "금 광산"인 까닭이다(5 · 9장).</li>
+      <li>"러시아 사릴라흐 · 센타찬"을 누르자. 평균 품위 14%면 광석 약 10톤으로 1톤이 나오고, 광석 1톤의 안티모니 값은 1,700달러를 넘는다. 고품위 맥 광상이 왜 귀한지 보인다(5장).</li>
+      <li>품위와 상관없이 안티모니 1톤은 순수한 휘안석 약 1.39톤에 들어 있고, 휘안석의 황을 다 태우면 이산화황 약 0.79톤이 나온다. 삼산화안티모니로는 약 1.2톤이 된다(6장).</li>
+      <li>2026년 11월 4일 유럽 값으로는 삼산화안티모니 1kg(€18~20, 약 21달러)이 금속 1kg(약 17.6달러)보다 비쌌다. 금속 1톤을 삼산화안티모니로 바꾸면 값이 약 2만 5천 달러가 된다(12 · 18장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">화학 환산(이 책의 계산): 휘안석(Sb₂S₃)의 안티모니는 243.52 ÷ 339.70 = 71.7%, 삼산화안티모니(Sb₂O₃)는 243.52 ÷ 291.52 = 83.5%, 휘안석 속 황을 모두 이산화황으로 태우면 안티모니 1톤당 SO₂ 0.789톤. 광상 품위: 스티브나이트 0.42%는 미국 지질조사국(USGS) 「광물 요약 2025」가 인용한 회사 매장량, 사릴라흐 · 센타찬 평균 14%와 휘안석 60% 맥(미국 몬태나)은 USGS 전문보고서 1802-C. 휘안석 60% 맥의 안티모니 약 43%는 60% × 71.7%의 어림이다. 선광 회수율 70%는 가정이다. 정광 품위 55%는 상하이유색금속망(SMM)이 값을 매기는 황화 정광 기준(안티모니 55% 넘게). 금속값 1만 7,600달러는 패스트마켓 로테르담 금속(2026-11-04, 1만 7,200~1만 8,000달러)의 가운데 값, 삼산화안티모니 21.3달러/kg은 같은 날 €18~20(20.22~22.47달러)의 가운데 값이다. 광석 1톤의 금속값은 회수된 안티모니에 금속값을 곱한 것으로, 광산이 실제로 받는 정광 값은 이보다 적다.</p>
+</div>
+<style is:global>
+  #sbo-sim .sbo-svg { width: 100%; height: auto; }
+  #sbo-sim .sbo-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #sbo-sim .sbo-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #sbo-sim .sbo-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #sbo-sim .sbo-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('sbo-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const SB_STB = 243.52 / 339.70, SB_ATO = 243.52 / 291.52, SO2 = (96.18 / 243.52) * (64.06 / 32.06);
+    const K: Record<string, [string, number]> = { stib: ['스티브나이트 0.42%', 0.42], sary: ['사릴라흐 · 센타찬 14%', 14], vein: ['휘안석 60% 맥 약 43%', 43] };
+    const E: Record<string, HTMLInputElement> = {};
+    ['g', 'r', 'c', 'p', 'a'].forEach((k) => { E[k] = $(`sbo-${k}`) as HTMLInputElement; });
+    const n0 = (v: number) => Math.round(v).toLocaleString('ko-KR');
+    const n2 = (v: number) => v.toLocaleString('ko-KR', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+    const nt = (v: number) => v >= 100 ? `${n0(v)}톤` : v >= 10 ? `${v.toLocaleString('ko-KR', { maximumFractionDigits: 1 })}톤` : `${n2(v)}톤`;
+    function upd() {
+      const g = +E.g.value, r = +E.r.value, c = +E.c.value, p = +E.p.value, a = +E.a.value;
+      $('sbo-g-out').textContent = `${n2(g)}%`;
+      $('sbo-r-out').textContent = `${r}%`;
+      $('sbo-c-out').textContent = `${c}%`;
+      $('sbo-p-out').textContent = `${n0(p)}달러`;
+      $('sbo-a-out').textContent = `${a.toLocaleString('ko-KR', { maximumFractionDigits: 1, minimumFractionDigits: 1 })}달러`;
+      const ore = 1 / ((g / 100) * (r / 100)), con = 1 / (c / 100), stb = 1 / SB_STB, ato = 1 / SB_ATO;
+      $('sbo-ore').textContent = nt(ore);
+      $('sbo-con').textContent = nt(con);
+      $('sbo-stb').textContent = nt(stb);
+      $('sbo-so2').textContent = nt(SO2);
+      $('sbo-ato').textContent = `${n2(ato)}톤 (약 ${n0(ato * 1000 * a)}달러)`;
+      $('sbo-vo').textContent = `${n0((g / 100) * (r / 100) * p)}달러`;
+      const dr = $('sbo-draw'); dr.innerHTML = '';
+      const items: [string, number][] = [['광석', ore], ['정광', con], ['금속', 1], ['삼산화안티모니', ato]];
+      const X0 = 130, X1 = 600, lg = (v: number) => Math.log10(Math.max(v, 0.5) / 0.5) / Math.log10(2000 / 0.5);
+      items.forEach(([n, v], i) => {
+        const y = 6 + i * 26, w = Math.max(3, lg(v) * (X1 - X0));
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 14, 'text-anchor': 'end' }, n));
+        dr.appendChild(el('rect', { x: X0, y, width: w, height: 18, fill: i === 2 ? 'var(--qday)' : 'var(--accent)', opacity: i === 2 ? 1 : 0.8 }));
+        dr.appendChild(el('text', { x: Math.min(X0 + w + 6, X1 - 4), y: y + 14, 'text-anchor': X0 + w + 60 > X1 ? 'end' : 'start' }, nt(v)));
+      });
+    }
+    document.querySelectorAll<HTMLButtonElement>('#sbo-k button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#sbo-k button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on');
+      const [lb, g] = K[b.dataset.k!];
+      E.g.value = String(g); $('sbo-k-out').textContent = lb; upd();
+    }));
+    ['g', 'r', 'c', 'p', 'a'].forEach((k) => E[k].addEventListener('input', () => { if (k === 'g') { document.querySelectorAll('#sbo-k button').forEach((x) => x.classList.remove('on')); $('sbo-k-out').textContent = '직접 바꿈'; } upd(); }));
+    $('sbo-k-out').textContent = K.stib[0];
+    upd();
+  }
+</script>

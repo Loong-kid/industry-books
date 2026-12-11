@@ -1,0 +1,114 @@
+---
+// 안티모니 책 16장: 나라별 광산 생산을 바꿔 세계 안티모니 광산 공급이 얼마나 흔들리는지 본다. 기준은 USGS 2025년 추정.
+---
+<div class="sim" id="sbs-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>안티모니 광산 공급 충격: 세 나라가 85%</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>상황 고르기<output id="sbs-k-out"></output>
+        <span class="sbs-btns" id="sbs-k">
+          <button type="button" data-k="base" class="on">2025년 기준</button>
+          <button type="button" data-k="cn19">중국이 2019년 수준</button>
+          <button type="button" data-k="tj0">타지키스탄 멈춤</button>
+          <button type="button" data-k="west">서방 새 광산</button>
+        </span>
+      </label>
+      <label>중국(t)<output id="sbs-cn-out"></output><input id="sbs-cn" type="range" min="0" max="100000" step="500" value="40000" /></label>
+      <label>러시아(t)<output id="sbs-ru-out"></output><input id="sbs-ru" type="range" min="0" max="60000" step="500" value="32000" /></label>
+      <label>타지키스탄(t)<output id="sbs-tj-out"></output><input id="sbs-tj" type="range" min="0" max="40000" step="500" value="22000" /></label>
+      <label>볼리비아(t)<output id="sbs-bo-out"></output><input id="sbs-bo" type="range" min="0" max="15000" step="100" value="5000" /></label>
+      <label>미얀마(t)<output id="sbs-mm-out"></output><input id="sbs-mm" type="range" min="0" max="15000" step="100" value="4500" /></label>
+      <label>튀르키예(t)<output id="sbs-tr-out"></output><input id="sbs-tr" type="range" min="0" max="15000" step="100" value="3000" /></label>
+      <label>오스트레일리아(t)<output id="sbs-au-out"></output><input id="sbs-au" type="range" min="0" max="15000" step="100" value="1300" /></label>
+      <label>미국(t)<output id="sbs-us-out"></output><input id="sbs-us" type="range" min="0" max="15000" step="100" value="0" /></label>
+      <label>그 밖의 나라(t)<output id="sbs-ot-out"></output><input id="sbs-ot" type="range" min="0" max="15000" step="10" value="2920" /></label>
+      <label>세계 안티모니 쓰임(1차 + 재생, t/년)<output id="sbs-dm-out"></output><input id="sbs-dm" type="range" min="120000" max="240000" step="1000" value="179000" /></label>
+    </div>
+    <svg class="sbs-svg" viewBox="0 0 620 120" role="img" aria-label="나라별 안티모니 광산 생산을 쌓은 띠와 2025년 기준선">
+      <g id="sbs-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>세계 광산 생산</span><strong id="sbs-tot"></strong></div>
+      <div><span>2025년(11만 720톤)보다</span><strong id="sbs-d"></strong></div>
+      <div><span>그 차이는 세계 쓰임의 며칠 치</span><strong id="sbs-days"></strong></div>
+      <div><span>중국 · 러시아 · 타지키스탄의 몫</span><strong id="sbs-three"></strong></div>
+      <div><span>중국의 몫</span><strong id="sbs-cns"></strong></div>
+      <div><span>광산 안티모니 1톤 가운데 미국 · 오스트레일리아</span><strong id="sbs-wst"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기준에서 중국 · 러시아 · 타지키스탄 세 나라가 9만 4천 톤, 세계 광산의 약 85%다. 세 나라 가운데 둘은 서방과 사이가 나쁘거나 중국에 광석을 넘기는 나라다(7 · 8장).</li>
+      <li>"중국이 2019년 수준"을 누르자. 2021년판 광물 요약은 2019년 중국 광산을 8만 9천 톤으로 적었다. 그 수준이면 세계 광산은 4만 9천 톤, 약 44% 는다. 중국 광산이 그만큼 줄었다는 뜻이다(7장).</li>
+      <li>"타지키스탄 멈춤"을 누르자. 2만 2천 톤, 세계 쓰임의 45일 치쯤이 사라진다. 중국은 타지키스탄 광석을 들여와 녹인다(8장).</li>
+      <li>"서방 새 광산"을 누르자. 아이다호 스티브나이트가 첫 4년 평균(약 8,600톤)으로 돌고, 오스트레일리아 힐그로브가 목표(약 4,900톤)대로 더해지면 1만 3,500톤쯤 는다. 중국 광산의 3분의 1쯤이다. 스티브나이트 첫 생산 목표는 2029년 말 무렵이다(9장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">기준값: 미국 지질조사국 「광물 요약 2026: 안티모니」의 2025년 추정 광산 생산(안티모니 함량, 톤). 그 밖의 나라는 카자흐스탄 800, 키르기스스탄 700, 멕시코 600, 파키스탄 260, 베트남 220, 라오스 200, 이란 90, 과테말라 50톤의 합이다. 미국은 2025년 광산 생산을 공개하지 않아(W) 0으로 두었다. 나라별 합은 11만 720톤이고 같은 자료의 세계 합계는 반올림해 11만 톤이다. 중국 2019년 8만 9천 톤은 「광물 요약 2021」. 스티브나이트 첫 4년 3만 4,500톤(연 약 8,600톤)은 2020년 타당성 조사(USGS 「광물 연보 2022」 인용), 힐그로브 연 약 4,900톤은 크럭스 인베스터(2026-11-30) 보도로, 둘 다 계획값이다. 세계 쓰임 17만 9천 톤은 1차와 재생을 합친 2022년 추정(프로젝트 블루, 「광물 연보 2022」 인용)이라 광산 생산보다 크다. 광산 통계는 판마다 크게 고쳐진다(7장).</p>
+</div>
+<style is:global>
+  #sbs-sim .sbs-svg { width: 100%; height: auto; }
+  #sbs-sim .sbs-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #sbs-sim .sbs-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #sbs-sim .sbs-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #sbs-sim .sbs-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('sbs-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const C: [string, string][] = [['cn', '중국'], ['ru', '러시아'], ['tj', '타지크'], ['bo', '볼리비아'], ['mm', '미얀마'], ['tr', '튀르키예'], ['au', '호주'], ['us', '미국'], ['ot', '그 밖']];
+    const BASE: Record<string, number> = { cn: 40000, ru: 32000, tj: 22000, bo: 5000, mm: 4500, tr: 3000, au: 1300, us: 0, ot: 2920 };
+    const B0 = 110720;
+    const SC: Record<string, [string, Record<string, number>]> = {
+      base: ['2025년 기준', {}],
+      cn19: ['중국 8만 9천 톤', { cn: 89000 }],
+      tj0: ['타지키스탄 0', { tj: 0 }],
+      west: ['미국 8,600 + 호주 4,900 더함', { us: 8600, au: 6200 }],
+    };
+    const E: Record<string, HTMLInputElement> = {};
+    [...C.map((c) => c[0]), 'dm'].forEach((k) => { E[k] = $(`sbs-${k}`) as HTMLInputElement; });
+    const n0 = (v: number) => Math.round(v).toLocaleString('ko-KR');
+    const n1 = (v: number) => v.toLocaleString('ko-KR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+    const COL = ['var(--accent)', 'var(--qday)', 'var(--ink-2)', 'color-mix(in srgb, var(--accent) 55%, var(--bg))', 'color-mix(in srgb, var(--qday) 55%, var(--bg))', 'color-mix(in srgb, var(--ink-2) 55%, var(--bg))', '#b5523b', '#5b7f4a', 'var(--line)'];
+    function upd() {
+      const v: Record<string, number> = {};
+      C.forEach(([k]) => { v[k] = +E[k].value; $(`sbs-${k}-out`).textContent = `${n0(v[k])}t`; });
+      const dm = +E.dm.value; $('sbs-dm-out').textContent = `${n0(dm)}t`;
+      const tot = C.reduce((a, [k]) => a + v[k], 0);
+      const d = tot - B0;
+      $('sbs-tot').textContent = `${n0(tot)}톤`;
+      $('sbs-d').textContent = `${d >= 0 ? '+' : '−'}${n0(Math.abs(d))}톤 (${d >= 0 ? '+' : '−'}${n1(Math.abs(d) / B0 * 100)}%)`;
+      $('sbs-days').textContent = `${n1(Math.abs(d) / (dm / 365))}일 치 ${d >= 0 ? '늘어남' : '줄어듦'}`;
+      $('sbs-three').textContent = tot > 0 ? `${n1((v.cn + v.ru + v.tj) / tot * 100)}%` : '—';
+      $('sbs-cns').textContent = tot > 0 ? `${n1(v.cn / tot * 100)}%` : '—';
+      $('sbs-wst').textContent = tot > 0 ? `${n0((v.us + v.au) / tot * 1000)}kg` : '—';
+      const dr = $('sbs-draw'); dr.innerHTML = '';
+      const X0 = 20, X1 = 600, MAX = 180000, W = (X1 - X0) / MAX;
+      let x = X0;
+      C.forEach(([k, n], i) => {
+        const w = v[k] * W; if (w <= 0) return;
+        dr.appendChild(el('rect', { x, y: 30, width: w, height: 36, fill: COL[i] }));
+        if (w > 34) dr.appendChild(el('text', { x: x + w / 2, y: 84, 'text-anchor': 'middle' }, n));
+        x += w;
+      });
+      const bx = X0 + B0 * W;
+      dr.appendChild(el('line', { x1: bx, x2: bx, y1: 22, y2: 74, stroke: 'var(--ink)', 'stroke-dasharray': '4 3' }));
+      dr.appendChild(el('text', { x: bx, y: 16, 'text-anchor': 'middle' }, '2025년 11만 720톤'));
+      dr.appendChild(el('text', { x: X0, y: 108 }, `세계 광산 ${n0(tot)}톤 · 막대 끝 18만 톤`));
+    }
+    document.querySelectorAll<HTMLButtonElement>('#sbs-k button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#sbs-k button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on');
+      const [lb, ch] = SC[b.dataset.k!];
+      C.forEach(([k]) => { E[k].value = String(ch[k] ?? BASE[k]); });
+      $('sbs-k-out').textContent = lb; upd();
+    }));
+    [...C.map((c) => c[0]), 'dm'].forEach((k) => E[k].addEventListener('input', () => { if (k !== 'dm') { document.querySelectorAll('#sbs-k button').forEach((x) => x.classList.remove('on')); $('sbs-k-out').textContent = '직접 바꿈'; } upd(); }));
+    $('sbs-k-out').textContent = SC.base[0];
+    upd();
+  }
+</script>
