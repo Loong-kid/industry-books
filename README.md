@@ -39,6 +39,7 @@
 | 광물과 금속 | [니켈](https://loong-kid.github.io/industry-books/nickel/) | 열대의 붉은 흙에서 스테인리스와 배터리까지 |
 | 광물과 금속 | [은](https://loong-kid.github.io/industry-books/silver/) | 은본위의 돈에서 태양전지의 선까지 |
 | 광물과 금속 | [아연](https://loong-kid.github.io/industry-books/zinc/) | 녹슬지 않게 대신 녹는 금속 |
+| 광물과 금속 | [납](https://loong-kid.github.io/industry-books/lead/) | 배터리를 돌고 도는 무거운 금속 |
 | 드론 | [드론](https://loong-kid.github.io/industry-books/drone/) | 하늘을 나는 스마트폰에서 전쟁의 소모품까지 |
 
 ## 만들기
