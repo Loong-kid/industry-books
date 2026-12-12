@@ -33,7 +33,7 @@
       <div><span>몸에 원래 있는 양(35 μg)을 채우는 근무일</span><strong id="bex-35"></strong></div>
     </div>
     <ol class="sim-try">
-      <li>"지금 허용 한도"에서 하루 흡입량은 2 μg이다(공기 10m³ × 0.2). 몸에 원래 있는 양 35 μg을 약 18일 근무로 채운다.</li>
+      <li>"지금 허용 한도"에서 하루 흡입량은 2 μg이다(공기 10m³ × 0.2). 몸에 원래 있는 양 35 μg을 약 17.5일 근무로 채운다.</li>
       <li>"2017년 전 한도"를 누르자. 같은 근무로 하루 20 μg, 20년이면 약 96mg이다. 미국 노동부는 한도를 10분의 1로 낮춰 한 해 약 94명을 구할 것으로 보았다(13장).</li>
       <li>"광산 측정 최고"(2.1 μg/m³)를 누르자. 스포 마운틴 광산 · 선광장 연구에서 잰 범위의 위쪽 끝으로, 지금 한도의 약 10배다.</li>
       <li>"일반 대기"를 누르자. 0.03 ng/m³로, 같은 공기를 하루 8시간 마셔도 1 μg을 들이마시는 데 3,000일이 넘게 걸린다.</li>
@@ -67,11 +67,11 @@
       const twa = c * h / 8, day = c * h * b;
       $('bex-twa').textContent = conc(twa);
       const r = twa / 0.2;
-      $('bex-r').textContent = r >= 1 ? `${sig(r)}배${r > 1 ? '(넘음)' : ''}` : `${sig(r * 100)}%`;
+      $('bex-r').textContent = Math.abs(r - 1) < 0.001 ? '1배(딱 한도)' : r > 1 ? `${sig(r)}배(넘음)` : `${sig(r * 100)}%`;
       $('bex-day').textContent = mass(day);
       $('bex-yr').textContent = `${mass(day * d)} · ${mass(day * d * y)}`;
       const n = 35 / day;
-      $('bex-35').textContent = n < 1 ? '하루 안' : n > 1e6 ? '100만 일 넘게' : `약 ${Math.round(n).toLocaleString('ko-KR')}일`;
+      $('bex-35').textContent = n < 1 ? '하루 안' : n > 1e6 ? '100만 일 넘게' : n < 100 ? `약 ${(Math.round(n * 10) / 10).toLocaleString('ko-KR')}일` : `약 ${Math.round(n).toLocaleString('ko-KR')}일`;
       const dr = $('bex-draw'); dr.innerHTML = '';
       const X0 = 40, X1 = 600, L0 = -5, L1 = 1.3;
       const sx = (v: number) => X0 + ((Math.log10(Math.max(v, 1e-5)) - L0) / (L1 - L0)) * (X1 - X0);
@@ -79,13 +79,13 @@
         dr.appendChild(el('line', { x1: sx(10 ** p), x2: sx(10 ** p), y1: 30, y2: 120, stroke: 'var(--line)', 'stroke-dasharray': '2 3' }));
         dr.appendChild(el('text', { x: sx(10 ** p), y: 136, 'text-anchor': 'middle' }, p >= -2 ? `${10 ** p}` : `1e${p}`));
       }
-      dr.appendChild(el('rect', { x: X0, y: 62, width: Math.max(1, sx(twa) - X0), height: 26, fill: twa > 0.2 ? 'var(--qday)' : 'var(--accent)' }));
+      dr.appendChild(el('rect', { x: X0, y: 62, width: Math.max(1, sx(twa) - X0), height: 26, fill: twa > 0.2001 ? 'var(--qday)' : 'var(--accent)' }));
       dr.appendChild(el('text', { x: X0 + 4, y: 54 }, `8시간 평균 ${conc(twa)}`));
       const LIM: [number, string, number][] = [[0.2, '허용 한도 0.2', 0], [0.5, '권고 상한 0.5', 1], [2.0, '단시간 · 옛 한도 2.0', 2]];
       LIM.forEach(([v, t, row]) => {
         const x = sx(v);
         dr.appendChild(el('line', { x1: x, x2: x, y1: 26, y2: 120, stroke: 'var(--ink)', 'stroke-width': 1.2 }));
-        dr.appendChild(el('text', { x: x + (row === 0 ? -4 : 4), y: row === 2 ? 168 : 152, 'text-anchor': row === 0 ? 'end' : 'start', fill: 'var(--ink)' }, t));
+        dr.appendChild(el('text', { x: x + (row === 1 ? 4 : -4), y: row === 2 ? 168 : 152, 'text-anchor': row === 1 ? 'start' : 'end', fill: 'var(--ink)' }, t));
       });
       dr.appendChild(el('text', { x: 8, y: 14 }, 'μg/m³(로그 눈금)'));
     }
