@@ -252,7 +252,11 @@ article.chapter { max-width: var(--measure); padding: 2.5rem 0 6rem; min-width: 
 .box.summary { background: var(--surface); border-color: var(--line); }
 .box.summary ol { margin: 0; padding-left: 1.3rem; }
 
-.term { border-bottom: 1px dotted var(--ink-3); cursor: help; }
+.term { border-bottom: 1px dotted var(--ink-3); }
+.term[data-tip] { cursor: help; }
+.term[data-tip]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.term-pop { position: absolute; z-index: 60; max-width: min(22rem, calc(100vw - 16px)); padding: .55rem .8rem; background: var(--ink); color: var(--bg); font: 400 .88rem/1.6 var(--sans); border-radius: 8px; box-shadow: 0 6px 20px rgb(0 0 0 / .18); pointer-events: none; }
+.term-pop[hidden] { display: none; }
 
 /* 퀴즈 */
 .quiz { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 1.1rem 1.3rem; margin: 1.25rem 0; }

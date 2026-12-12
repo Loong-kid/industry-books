@@ -1,6 +1,45 @@
 ---
 // 용어 첫 등장: <Term en="Superposition" tip="짧은 풀이">중첩</Term>
+// 풀이는 마우스를 올리거나(데스크톱) 탭하면(휴대폰) 말풍선으로 뜬다. 말풍선은 아래 스크립트가 페이지에 하나만 만든다.
 interface Props { en?: string; tip?: string }
 const { en, tip } = Astro.props;
 ---
-<span class="term" title={tip}><slot />{en && <>({en})</>}</span>
+<span class="term" data-tip={tip} tabindex={tip ? 0 : undefined}><slot />{en && <>({en})</>}</span>
+
+<script>
+  const pop = document.createElement('div');
+  pop.className = 'term-pop';
+  pop.setAttribute('role', 'tooltip');
+  pop.hidden = true;
+  document.body.appendChild(pop);
+  let cur: HTMLElement | null = null;
+  const canHover = matchMedia('(hover: hover)').matches;
+
+  function show(t: HTMLElement) {
+    cur = t;
+    pop.textContent = t.dataset.tip || '';
+    pop.hidden = false;
+    const r = t.getBoundingClientRect();
+    const w = pop.offsetWidth, h = pop.offsetHeight;
+    const x = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8));
+    let y = r.top - h - 8;
+    if (y < 8) y = r.bottom + 8;
+    pop.style.left = `${x + scrollX}px`;
+    pop.style.top = `${y + scrollY}px`;
+  }
+  function hide() { cur = null; pop.hidden = true; }
+  const termOf = (e: Event) => (e.target as Element | null)?.closest?.('.term[data-tip]') as HTMLElement | null;
+
+  document.addEventListener('mouseover', (e) => { const t = termOf(e); if (t) { if (t !== cur) show(t); } else if (cur) hide(); });
+  document.addEventListener('focusin', (e) => { const t = termOf(e); if (t) show(t); });
+  document.addEventListener('focusout', (e) => { if (termOf(e) === cur) hide(); });
+  document.addEventListener('click', (e) => {
+    const t = termOf(e);
+    if (!t) { if (cur) hide(); return; }
+    if (canHover) return;
+    if (t === cur) hide(); else show(t);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  addEventListener('scroll', () => { if (cur && !canHover) show(cur); }, { passive: true });
+  addEventListener('resize', hide);
+</script>
