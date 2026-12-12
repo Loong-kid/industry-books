@@ -1,0 +1,92 @@
+---
+title: "칩의 바닥: 반도체 웨이퍼"
+part: p4
+order: 15
+question: "반도체 웨이퍼 시장은 얼마나 크고, 누가 만들며, 규소 몇 톤이 드나?"
+goals:
+  - "반도체 웨이퍼의 면적 · 매출 통계를 읽는다"
+  - "300mm 웨이퍼 한 장의 무게와 값을 계산한다"
+  - "웨이퍼 다섯 회사의 과점 구조를 안다"
+status: draft
+updated: 2026-12-12
+asOf: 2026-12-12
+---
+
+## 한 문장으로
+
+2025년 세계 반도체 웨이퍼 출하는 129억 7,300만 제곱인치, 매출은 114억 달러였고, 그 규소를 모두 합쳐도 1만 5천 톤이 안 돼 중국 폴리실리콘 생산의 1%도 안 되지만, 순도와 결정 품질의 문턱이 높아 다섯 회사가 시장의 90% 넘게를 쥐고 있다.
+
+## 면적으로 세는 시장
+
+웨이퍼는 무게가 아니라 면적으로 센다. 국제반도체장비재료협회(SEMI)에 따르면 2025년 규소 웨이퍼 출하 면적은 129억 7,300만 제곱인치로 5.8% 늘었고, 매출은 114억 달러로 1.2% 줄었다.[^semi] <Claim level="official" /> 매출을 면적으로 나누면 제곱인치당 약 0.88달러다(이 책의 계산).
+
+## 300mm 웨이퍼 한 장
+
+지름 300mm 웨이퍼의 넓이는 약 109.6제곱인치다. 두께 0.75mm로 잡으면[^wmono] <Claim level="peer" /> 무게는 약 123.5g이다(규소 밀도 2.33g/cm³, 이 책의 계산). 평균값(제곱인치당 0.88달러)으로 치면 장당 약 96달러다(이 책의 계산). 실제 값은 연마 웨이퍼 · 에피 웨이퍼 · SOI처럼 종류와 계약에 따라 크게 다르다.
+
+웨이퍼 지름은 처리량을 늘리고 비용을 줄이려 점점 커졌다. 200mm에서 300mm로의 전환은 2000년 초에 시작됐고, 칩 하나당 값을 30~40% 낮췄다.[^wwafer] <Claim level="peer" /> 450mm는 2018년 도입을 목표로 했지만 2016년 멈췄다.[^wcz] <Claim level="peer" /> 450mm 잉곳은 무게가 1톤에 이르고 식는 데 2~4배 오래 걸리며, 노광 비용이 크다 보니 칩당 원가가 10~20%밖에 안 준다는 주장이 있었다.[^wwafer] <Claim level="peer" />
+
+## 다섯 회사
+
+| 회사 | 나라 | 비고 |
+|---|---|---|
+| 신에쓰화학(신에쓰 한도타이) | 일본 | 반도체 규소 세계 1위 |
+| 섬코(SUMCO) | 일본 | 2013년 세계 2위 |
+| SK실트론 | 한국 | 세계 3위로 보도 |
+| 글로벌웨이퍼스 | 대만 | |
+| 실트로닉 | 독일 | |
+
+이 다섯 회사가 세계 시장의 90% 넘게를 차지한다.[^newdaily] <Claim level="press" /> 신에쓰화학은 반도체 규소에서 세계 점유율 1위다.[^wshin] <Claim level="peer" /> 섬코는 미쓰비시 머티리얼과 스미토모 금속의 합작으로 1999년 세워졌고, 2013년 기준 세계 2위였다.[^wsumco] <Claim level="peer" /> SK실트론은 세계 3위로, 2026년 매각 협상이 진행 중이다(19장).[^newsis] <Claim level="press" />
+
+웨이퍼 회사들은 반도체용 폴리실리콘을 사서 쓴다. 반도체용 폴리실리콘 공급자로는 바커(독일), 도쿠야마(일본, 세계 3위), OCI(4위) 등이 꼽힌다.[^newdaily] <Claim level="press" /> [^wacpoly] <Claim level="official" /> 바커는 2025년 반도체용 초고순도 능력을 50% 넘게 늘렸다.[^wacpoly] <Claim level="official" />
+
+## 규소 몇 톤인가
+
+2025년 전체 출하 면적을 두께 0.75mm 규소로 바꾸면 약 1만 4,600톤이다(이 책의 계산). 실제로는 200mm 이하 웨이퍼의 두께가 다르고, 잉곳을 자르고 갈면서 잃는 규소가 더해지므로 폴리실리콘 사용량은 이보다 많다. 그래도 2024년 중국 폴리실리콘 생산(184만 톤)[^smmge] <Claim level="press" />의 1%가 안 된다. 반도체는 규소 무게로는 작은 시장이지만, 12N 순도와 결정 결함 관리가 요구되는 별도의 리그다.[^itif] <Claim level="press" />
+
+<Box kind="silicon">
+
+열다섯째 줄: 칩. 규소 1톤을 300mm · 0.75mm 웨이퍼로 바꾸면 약 8,100장, 평균값으로 약 78만 달러다(절단 · 연마 손실을 무시한 이 책의 계산). 같은 1톤의 금속 규소(2025년 약 2,866달러)의 약 270배다. 세계 반도체 웨이퍼 한 해 치 규소는 약 1만 4,600톤이다.
+
+</Box>
+
+<Box kind="check">
+
+웨이퍼 회사별 점유율 숫자, 반도체용 폴리실리콘의 세계 생산량, 300mm 웨이퍼의 종류별 실제 값, 잉곳에서 웨이퍼까지의 규소 손실 비율은 확인하지 못했다. 섬코 2위는 2013년 기준이다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 2025년 반도체 웨이퍼 출하는 129억 7,300만 제곱인치, 매출 114억 달러였다.
+2. 300mm 웨이퍼 한 장은 약 123.5g, 평균값으로 약 96달러다(이 책의 계산).
+3. 신에쓰 · 섬코 · SK실트론 · 글로벌웨이퍼스 · 실트로닉이 90% 넘게를 차지한다.
+4. 한 해 반도체 웨이퍼의 규소는 약 1만 5천 톤으로 폴리실리콘 생산의 1%가 안 된다.
+
+</Box>
+
+<Quiz
+  q="SEMI 기준 2025년 세계 규소 웨이퍼 매출은?"
+  choices={["약 1억 달러", "약 11억 달러", "약 114억 달러", "약 1,140억 달러"]}
+  answer={2}
+  why="SEMI는 2025년 출하 129억 7,300만 제곱인치(5.8% 증가), 매출 114억 달러(1.2% 감소)로 발표했다."
+/>
+
+<Quiz
+  q="200mm에서 300mm 웨이퍼로 바꾸며 칩 하나당 값은 대략 얼마나 낮아졌나?"
+  choices={["1~2%", "30~40%", "80~90%", "변화 없음"]}
+  answer={1}
+  why="위키백과는 2000년 초 시작된 300mm 전환이 칩당 값을 30~40% 낮췄다고 적는다. 450mm는 이득이 10~20%뿐이라는 주장 속에 멈췄다."
+/>
+
+[^semi]: SEMI, 「SEMI Reports 2025 Annual Worldwide Silicon Wafer Shipments and Revenue Results」(2026-02-10, AAP 게재본). [링크](https://www.aap.com.au/aapreleases/cision20260210ae83978)
+[^wmono]: 위키백과, 「Monocrystalline silicon」. [링크](https://en.wikipedia.org/wiki/Monocrystalline_silicon)
+[^wwafer]: 위키백과, 「Wafer (electronics)」. [링크](https://en.wikipedia.org/wiki/Wafer_(electronics))
+[^wcz]: 위키백과, 「Czochralski method」. [링크](https://en.wikipedia.org/wiki/Czochralski_method)
+[^newdaily]: 뉴데일리, 「반도체 슈퍼사이클 올라탄 OCI … 폴리실리콘 생산능력 확대 승부수」(2026-09-03). [링크](https://biz.newdaily.co.kr/site/data/html/2026/09/03/2026090300166.html)
+[^wshin]: 위키백과, 「Shin-Etsu Chemical」. [링크](https://en.wikipedia.org/wiki/Shin-Etsu_Chemical)
+[^wsumco]: 위키백과, 「Sumco」. [링크](https://en.wikipedia.org/wiki/Sumco)
+[^newsis]: 뉴시스, 「“반도체 초호황이 변수로” 최태원號 SK, ‘실트론’ 매각 재검토 여부 주목」(2026-06-03). [링크](https://www.newsis.com/view/NISX20260603_0003654489)
+[^wacpoly]: 바커 케미, 「Annual Report 2025: Polysilicon」. [링크](https://reports.wacker.com/2025/annual-report/management-report/segments/polysilicon.html)
+[^smmge]: SMM, 「Ge Honglin: China ranks among the top in terms of polysilicon capacity and production globally, but there are still five major contradictions in the crystalline silicon industry」(2025-07-01, 거훙린 중국 비철금속공업협회장 발표). [링크](https://news.metal.com/en/newscontent/103403328)
+[^itif]: ITIF, 「China Plans to Dominate a Key Semiconductor Material」(2025-09-08). [링크](https://itif.org/publications/2025/09/08/china-plans-to-dominate-a-key-semiconductor-material/)

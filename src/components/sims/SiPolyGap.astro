@@ -1,0 +1,88 @@
+---
+// 규소 책 12 · 17장: 중국 폴리실리콘값, 중국 밖 값, 미국 최저 수입가를 와트당 값으로 바꾸고, 100MW 태양광 한 곳의 폴리실리콘 값 차이와 모듈값 속 폴리실리콘 몫을 계산한다.
+---
+<div class="sim" id="spg-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>폴리실리콘 값의 세 층: 중국 · 중국 밖 · 미국 최저 수입가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>중국 n형 값(위안/kg, 부가세 13% 포함)<output id="spg-cn-out"></output><input id="spg-cn" type="range" min="25" max="300" step="0.5" value="43" /></label>
+      <label>환율(위안/달러)<output id="spg-fx-out"></output><input id="spg-fx" type="range" min="6.3" max="7.5" step="0.01" value="6.71" /></label>
+      <label>중국 밖 값(달러/kg)<output id="spg-nc-out"></output><input id="spg-nc" type="range" min="8" max="40" step="0.1" value="19.2" /></label>
+      <label>미국 최저 수입가(달러/kg)<output id="spg-mip-out"></output><input id="spg-mip" type="range" min="10" max="40" step="0.5" value="21" /></label>
+      <label>웨이퍼 원단위(g/W)<output id="spg-g-out"></output><input id="spg-g" type="range" min="1.2" max="3" step="0.01" value="1.68" /></label>
+      <label>모듈값(달러/W)<output id="spg-m-out"></output><input id="spg-m" type="range" min="0.06" max="0.4" step="0.001" value="0.101" /></label>
+      <label>태양광 발전소 크기(MW)<output id="spg-mw-out"></output><input id="spg-mw" type="range" min="10" max="1000" step="10" value="100" /></label>
+    </div>
+    <svg class="spg-svg" viewBox="0 0 620 100" role="img" aria-label="폴리실리콘 세 가격층의 와트당 값 막대">
+      <g id="spg-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>중국 값(부가세 빼고, 달러/kg)</span><strong id="spg-cnd"></strong></div>
+      <div><span>와트당 폴리실리콘값: 중국</span><strong id="spg-wcn"></strong></div>
+      <div><span>와트당: 중국 밖 · 미국 최저 수입가</span><strong id="spg-wnc"></strong></div>
+      <div><span>발전소에 드는 폴리실리콘</span><strong id="spg-t"></strong></div>
+      <div><span>그 폴리실리콘 값: 중국 → 미국 최저가</span><strong id="spg-v"></strong></div>
+      <div><span>모듈값 속 폴리실리콘 몫(중국 값)</span><strong id="spg-sh"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 2026년 12월 초 중국 n형 로드 실리콘 4만 3천 위안/톤(43위안/kg)이다. 부가세를 빼고 달러로 바꾸면 kg당 약 5.7달러, 1.68g/W를 곱하면 와트당 1센트가 안 된다(12장).</li>
+      <li>같은 발전소를 중국 밖 폴리실리콘(kg당 약 19.2달러)으로 지으면 폴리실리콘 값이 3배 넘게 뛴다. 미국 최저 수입가 21달러로는 약 3.7배다(17장).</li>
+      <li>중국 값을 235위안으로 올려 보자. 품귀가 끝나 가던 2023년 2월의 중국 값이다. 그때 값이면 폴리실리콘만으로 와트당 5센트가 넘는다(12장).</li>
+      <li>모듈값을 0.25달러로 올리면 비싼 폴리실리콘의 몫이 작아진다. 미국 시장에서 폴리실리콘 웃돈이 모듈 한 장의 값을 크게 바꾸지 않는 까닭이다(17장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">기본값의 출처: 중국 n형 로드 실리콘 4만 3천 위안/톤은 중국 비철금속공업협회 실리콘 분회의 2026년 12월 첫 주 조사(PV Tech 보도), 환율 6.71은 OPIS가 같은 시기 40.1위안을 5.98달러로 적은 비율, 중국 밖 19.2달러는 OPIS 「Global Polysilicon Marker」(2026-11-24, 19.234달러), 미국 최저 수입가 21달러는 2026년 8월 6일 서명 · 12월 4일 시행된 232조 포고문, 1.68g/W는 국제 태양광 로드맵(ITRPV) 17판의 2026년 TOPCon M10 값이다. 모듈값 0.101달러는 2026년 12월 초 중국 TOPCon 발전소용 0.65~0.72위안/W의 가운데(0.685위안)를 같은 환율로 바꾼 값이고, 중국 안 값이라 미국 도착값과 다르다. 와트당 값은 폴리실리콘 값 × 원단위로만 셈했고 잉곳 · 웨이퍼 · 셀 가공비는 넣지 않았다.</p>
+</div>
+<style is:global>
+  #spg-sim .spg-svg { width: 100%; height: auto; }
+  #spg-sim .spg-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('spg-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const E: Record<string, HTMLInputElement> = {};
+    ['cn', 'fx', 'nc', 'mip', 'g', 'm', 'mw'].forEach((k) => { E[k] = $(`spg-${k}`) as HTMLInputElement; });
+    const f1 = (v: number) => v.toLocaleString('ko-KR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+    const f2 = (v: number) => v.toLocaleString('ko-KR', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+    const n0 = (v: number) => Math.round(v).toLocaleString('ko-KR');
+    const usd = (v: number) => v >= 1e6 ? `${f2(v / 1e6)}백만 달러` : `${n0(v)}달러`;
+    const cent = (v: number) => `${f2(v * 100)}센트`;
+    function upd() {
+      const cn = +E.cn.value, fx = +E.fx.value, nc = +E.nc.value, mip = +E.mip.value, g = +E.g.value, m = +E.m.value, mw = +E.mw.value;
+      $('spg-cn-out').textContent = `${f1(cn)}위안`;
+      $('spg-fx-out').textContent = f2(fx);
+      $('spg-nc-out').textContent = `${f1(nc)}달러`;
+      $('spg-mip-out').textContent = `${f1(mip)}달러`;
+      $('spg-g-out').textContent = `${f2(g)}g/W`;
+      $('spg-m-out').textContent = `${m.toLocaleString('ko-KR', { maximumFractionDigits: 3, minimumFractionDigits: 3 })}달러`;
+      $('spg-mw-out').textContent = `${mw}MW`;
+      const cnd = cn / 1.13 / fx;
+      const w = [cnd, nc, mip].map((p) => (p * g) / 1000);
+      const tons = (mw * 1e6 * g) / 1e6;
+      $('spg-cnd').textContent = `${f2(cnd)}달러`;
+      $('spg-wcn').textContent = cent(w[0]);
+      $('spg-wnc').textContent = `${cent(w[1])} · ${cent(w[2])}`;
+      $('spg-t').textContent = `${n0(tons)}톤`;
+      const vcn = tons * 1000 * cnd, vmip = tons * 1000 * mip;
+      $('spg-v').textContent = `${usd(vcn)} → ${usd(vmip)} (${f1(vmip / vcn)}배)`;
+      $('spg-sh').textContent = `${f1((w[0] / m) * 100)}% (최저 수입가면 ${f1((w[2] / m) * 100)}%)`;
+      const dr = $('spg-draw'); dr.innerHTML = '';
+      const items: [string, number][] = [['중국', w[0]], ['중국 밖', w[1]], ['미국 최저가', w[2]]];
+      const X0 = 100, X1 = 540, MAX = Math.max(0.06, ...w);
+      items.forEach(([n, v], i) => {
+        const yy = 6 + i * 30, wd = Math.max(2, (v / MAX) * (X1 - X0));
+        dr.appendChild(el('text', { x: X0 - 8, y: yy + 14, 'text-anchor': 'end' }, n));
+        dr.appendChild(el('rect', { x: X0, y: yy, width: wd, height: 18, fill: i === 0 ? 'var(--accent)' : 'var(--qday)', opacity: 0.85 }));
+        dr.appendChild(el('text', { x: X0 + wd + 6, y: yy + 14 }, `${cent(v)}/W`));
+      });
+    }
+    ['cn', 'fx', 'nc', 'mip', 'g', 'm', 'mw'].forEach((k) => E[k].addEventListener('input', upd));
+    upd();
+  }
+</script>

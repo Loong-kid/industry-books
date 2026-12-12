@@ -1,0 +1,101 @@
+---
+title: "전기로: 산소를 떼어 내는 값"
+part: p2
+order: 5
+question: "석영에서 금속 규소 1톤을 뽑는 데 전기와 탄소는 얼마나 들고, CO₂는 얼마나 나오나?"
+goals:
+  - "탄소열 환원의 반응과 전기로의 구조를 안다"
+  - "금속 규소 1톤의 전기 · 탄소 · CO₂를 계산한다"
+  - "규소 산업이 왜 싼 전기를 찾아가는지 이해한다"
+status: draft
+updated: 2026-12-12
+asOf: 2026-12-12
+---
+
+## 한 문장으로
+
+금속 규소는 석영과 탄소를 거대한 전기로에 넣고 아주 높은 온도로 달궈 산소를 일산화탄소로 떼어 내 만드는데, 1톤에 전기 10MWh 남짓이 들어 원가의 큰 몫이 전기이고, 탄소가 CO₂가 되어 나온다.
+
+## 반응식 두 줄
+
+순도 96~99%의 규소는 석영이나 모래를 아주 순수한 탄소로 환원해 만든다. 반응은 <Term en="Submerged arc furnace" tip="잠호식 전기로. 탄소 전극 끝을 원료 더미 속에 묻고 아크와 저항열로 원료를 녹이는 대형 전기로. 규소 · 페로실리콘 · 페로크롬 같은 합금철을 만든다">전기 아크로</Term>에서 일어난다.[^wsi] <Claim level="peer" />
+
+- SiO₂ + 2C → Si + 2CO
+- 2SiC + SiO₂ → 3Si + 2CO
+
+탄화규소(SiC)가 쌓이지 않도록 이산화규소를 조금 넉넉하게 넣는다.[^wsi] <Claim level="peer" /> 탄소는 석탄 · 코크스 · 목탄을 쓰고, 나무 조각을 섞어 원료 더미 속 가스가 잘 돌게 한다.[^wsi] <Claim level="peer" /> 철 없이 만들면 금속 규소, 고철이나 밀스케일 같은 철을 함께 넣으면 페로실리콘이 된다(6장).[^wfesi] <Claim level="peer" />
+
+## 전기로 하나의 하루
+
+노르웨이 과학기술대(NTNU)의 규소 공정 개관은 전기로를 이렇게 그린다.[^ntnu] <Claim level="peer" />
+
+| 항목 | 값 |
+|---|---|
+| 전기로 크기 | 약 5MW의 작은 것부터 약 45MW까지, 하루 24시간 가동 |
+| 큰 전기로의 노 지름 | 10m 넘게, 원료 높이 3~4m, 노는 약 한 달에 한 바퀴 돎 |
+| 전극 | 탄소 전극 셋, 지름 약 1.5m, 150~300V · 5만~10만 A |
+| 35MW 전기로 한 시간 | 석영 약 7,500kg + 반응 탄소 약 2,800kg → 규소 3톤 남짓 + 실리카 약 1톤 |
+| 전력 원단위 | 잘 운영한 중대형 전기로에서 규소 1톤에 약 10.5MWh 이상 |
+| 전극 소모 | 미리 구운 전극 기준 규소 1톤에 50~100kg |
+
+중국 비철금속공업협회장은 2025년 발표에서 33,000kVA급 전기로의 전력 원단위가 금속 규소 1톤에 10,500kWh까지 내려왔다고 밝혔다.[^smmge] <Claim level="press" /> 두 숫자가 같다.
+
+## 1톤의 원료 · 전기 · CO₂
+
+반응식만으로 규소 1톤에 이산화규소 2.14톤과 탄소 0.86톤이 든다(이 책의 계산). NTNU의 35MW 예를 나누면 실제로는 석영 약 2.4~2.5톤, 반응 탄소 약 0.9톤이다.[^ntnu] <Claim level="peer" /> 탄소는 일산화탄소가 되어 나가고, 전기로 위에서 공기와 만나 타면서 CO₂가 된다. 규소 1톤에 2몰의 탄소가 나가므로 공정 CO₂만 약 3.1톤이다(2 × 44.01 ÷ 28.09, 이 책의 계산). 목탄 · 나무 조각은 생물 기원이라 이 몫의 일부를 줄여 셀 수 있다.
+
+여기에 전기 몫이 더해진다. 같은 10.5MWh라도 석탄 전기면 수 톤, 수력이면 거의 0이다. 아래 계산기로 전기를 바꿔 보자.
+
+<SiChain />
+
+## 전기를 따라가는 산업
+
+전기가 원가의 큰 몫이니 규소 공장은 싼 전기를 찾아간다. 2025년 금속 규소 생산 상위는 중국(400만 톤), 브라질(18만 톤), 노르웨이(13만 톤)였다.[^mcs26] <Claim level="official" /> 중국 안에서는 전기가 싼 곳으로 몰렸다. ITIF는 신장의 전기값이 kWh당 0.03달러까지 내려가 중국 중부(0.06달러)의 절반이라고 적었다.[^itif] <Claim level="press" /> 중국 금속 규소는 2026년 상반기 신장이 65%를 맡았고,[^smmh1] <Claim level="press" /> 쓰촨 · 윈난은 건기에 생산이 줄어든다.[^smmh1] <Claim level="press" /> 쓰촨은 2026년 상반기 생산이 1년 전보다 약 40% 줄었다.[^smmh1] <Claim level="press" />
+
+## 부산물: 실리카흄
+
+전기로에서 나온 일산화규소 증기가 위에서 산화되면 지름 평균 150nm의 아주 고운 비정질 이산화규소 가루가 생긴다. 이것이 <Term en="Silica fume" tip="실리카흄(마이크로실리카). 규소 · 페로실리콘 전기로에서 나오는 아주 고운 비정질 이산화규소 가루. 고강도 콘크리트 혼화재로 쓴다">실리카흄</Term>이다.[^wfume] <Claim level="peer" /> 1960년대 말(유럽) · 1970년대 중반(미국)까지는 그냥 공기 중으로 내보냈지만, 환경 규제가 강해지며 모으기 시작했고 고강도 콘크리트의 혼화재가 됐다.[^wfume] <Claim level="peer" /> NTNU 예의 "규소 3톤에 실리카 1톤"을 그대로 나누면 규소 1톤에 실리카 약 0.3톤이다(이 책의 계산).[^ntnu] <Claim level="peer" />
+
+<Box kind="silicon">
+
+다섯째 줄: 전기와 탄소. 금속 규소 1톤에 전기 약 10.5MWh, 반응 탄소 약 0.9톤(이론 0.86톤), 전극 50~100kg이 들고, 공정 CO₂ 약 3.1톤과 실리카흄 약 0.3톤이 나온다. 전력의 탄소를 석탄 수준(MWh당 0.9톤, 가정)으로 잡으면 CO₂는 모두 약 12.6톤, 수력이면 약 3.3톤이다.
+
+</Box>
+
+<Box kind="check">
+
+전기 몫의 CO₂는 이 책이 가정한 전력 탄소 계수(석탄 0.9 · 수력 0.02톤 CO₂/MWh)에 따라 크게 바뀐다. 업계가 보고하는 금속 규소 1톤당 직접 배출(검색 요약에 4.7~5톤으로 나옴)은 원문을 확인하지 못해 쓰지 않았다(부록 D).
+
+</Box>
+
+<Box kind="summary">
+
+1. 금속 규소는 전기 아크로에서 석영을 탄소로 환원해 만든다(SiO₂ + 2C → Si + 2CO).
+2. 규소 1톤에 석영 약 2.5톤, 탄소 약 0.9톤, 전기 약 10.5MWh가 든다.
+3. 공정에서만 CO₂가 약 3.1톤 나오고, 전기의 탄소가 그 위에 얹힌다.
+4. 전기가 원가의 큰 몫이라 생산은 신장 같은 싼 전기 지역으로 몰린다.
+
+</Box>
+
+<Quiz
+  q="NTNU 개관이 든 잘 운영한 중대형 규소 전기로의 전력 원단위는?"
+  choices={["규소 1톤에 약 1MWh", "약 10.5MWh 이상", "약 55MWh", "약 100MWh"]}
+  answer={1}
+  why="NTNU 자료는 규소 1톤에 약 10.5MWh 이상이라고 적고, 중국 비철금속공업협회도 대형 전기로가 10,500kWh까지 내려왔다고 밝혔다. 55MWh는 폴리실리콘 쪽 숫자다."
+/>
+
+<Quiz
+  q="규소 전기로에 나무 조각을 섞는 까닭은?"
+  choices={["철을 보태려고", "원료 더미 속 가스가 잘 돌게 하려고", "실리카흄을 늘리려고", "녹는점을 올리려고"]}
+  answer={1}
+  why="위키백과는 나무 조각을 넣는 까닭을 가스 순환이라고 적는다. 탄소원 구실도 함께 한다."
+/>
+
+[^wsi]: 위키백과, 「Silicon」. [링크](https://en.wikipedia.org/wiki/Silicon)
+[^wfesi]: 위키백과, 「Ferrosilicon」. [링크](https://en.wikipedia.org/wiki/Ferrosilicon)
+[^ntnu]: 노르웨이 과학기술대(NTNU), 『Silicon for the Chemical and Solar Industry XIII』, 64쪽(전기로 공정 개관). [링크](https://ntnu.no/trykk/publikasjoner/Silicon%20for%20the%20chemical%20and%20solar%20industry%20XIII/HTML/files/assets/basic-html/page-72.html)
+[^smmge]: SMM, 「Ge Honglin: China ranks among the top in terms of polysilicon capacity and production globally, but there are still five major contradictions in the crystalline silicon industry」(2025-07-01, 거훙린 중국 비철금속공업협회장 발표). [링크](https://news.metal.com/en/newscontent/103403328)
+[^mcs26]: 미국 지질조사국, 「Mineral Commodity Summaries 2026: Silicon」(2026-02). [PDF](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-silicon.pdf)
+[^itif]: ITIF, 「China Plans to Dominate a Key Semiconductor Material」(2025-09-08). [링크](https://itif.org/publications/2025/09/08/china-plans-to-dominate-a-key-semiconductor-material/)
+[^smmh1]: SMM, 「2026 H1 Silicon Metal Market Review and Outlook: Cost Support, Demand Pressure, and Narrowing Price Fluctuation Range」(2026-07-09). [링크](https://news.metal.com/en/newscontent/103996134-review-and-outlook-of-the-silicon-metal-market-in-h1-2026-cost-support-and-demand-suppression-narrow-price-fluctuations)
+[^wfume]: 위키백과, 「Silica fume」. [링크](https://en.wikipedia.org/wiki/Silica_fume)

@@ -1,0 +1,106 @@
+---
+// 규소 책 5 · 20장: 금속 규소 1톤에 드는 석영 · 탄소 · 전기 · CO₂와, 그 1톤을 폴리실리콘 · 단결정 · 태양광 웨이퍼까지 끌고 갈 때 늘어나는 전기와 와트를 계산한다.
+---
+<div class="sim" id="sic-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>규소 1톤의 길: 석영에서 태양광 웨이퍼까지</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>전기 고르기<output id="sic-k-out"></output>
+        <span class="sic-btns" id="sic-k">
+          <button type="button" data-k="coal" class="on">석탄 많은 전기(0.9)</button>
+          <button type="button" data-k="mix">섞인 전기(0.5)</button>
+          <button type="button" data-k="hydro">수력(0.02)</button>
+        </span>
+      </label>
+      <label>전력의 탄소(톤 CO₂/MWh)<output id="sic-c-out"></output><input id="sic-c" type="range" min="0" max="1.1" step="0.01" value="0.9" /></label>
+      <label>석영 투입(톤/금속 규소 1톤)<output id="sic-q-out"></output><input id="sic-q" type="range" min="2.14" max="3.2" step="0.01" value="2.5" /></label>
+      <label>전기로 전력(MWh/톤)<output id="sic-e-out"></output><input id="sic-e" type="range" min="9" max="14" step="0.1" value="10.5" /></label>
+      <label>폴리실리콘 전력(kWh/kg)<output id="sic-p-out"></output><input id="sic-p" type="range" min="13" max="80" step="1" value="55" /></label>
+      <label>금속 규소 → 폴리실리콘 수율(%)<output id="sic-y-out"></output><input id="sic-y" type="range" min="70" max="98" step="1" value="90" /></label>
+      <label>태양광 웨이퍼 원단위(g/W)<output id="sic-w-out"></output><input id="sic-w" type="range" min="1.2" max="3" step="0.01" value="1.68" /></label>
+    </div>
+    <svg class="sic-svg" viewBox="0 0 620 120" role="img" aria-label="금속 규소, 폴리실리콘, 단결정 잉곳 단계별 전력 막대">
+      <g id="sic-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>석영(이론 최소 2.14톤)</span><strong id="sic-qo"></strong></div>
+      <div><span>환원에 드는 탄소(이론)</span><strong id="sic-co"></strong></div>
+      <div><span>금속 규소 1톤의 전기</span><strong id="sic-eo"></strong></div>
+      <div><span>금속 규소 1톤의 CO₂(공정 + 전기)</span><strong id="sic-co2"></strong></div>
+      <div><span>폴리실리콘으로 바꾸면</span><strong id="sic-po"></strong></div>
+      <div><span>단결정 잉곳까지 전기 합계</span><strong id="sic-et"></strong></div>
+      <div><span>태양광 웨이퍼로 치면</span><strong id="sic-wo"></strong></div>
+      <div><span>전체 CO₂(공정 + 전기)</span><strong id="sic-ct"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값에서 금속 규소 1톤은 석영 2.5톤과 전기 10.5MWh를 먹는다. 환원에 쓴 탄소가 CO₂가 되어 나오는 몫만 약 3.1톤이고, 석탄 많은 전기라면 전기 몫이 9톤을 넘는다(4 · 5장).</li>
+      <li>같은 규소를 폴리실리콘으로 바꾸면 금속 규소를 만들 때의 다섯 배 가까운 전기가 더 든다. 중국 평균 55kWh/kg이면 약 50MWh다. 13~14kWh/kg로 내리면 입상(FBR) 폴리실리콘 쪽 숫자다(11장).</li>
+      <li>"수력"을 누르자. 전기가 같아도 CO₂는 공정 몫 3톤 남짓만 남는다. 노르웨이 · 말레이시아 사라왁 수력 공장들이 "저탄소"를 파는 까닭이다(7 · 19장).</li>
+      <li>원단위를 1.68g/W에서 1.39g/W(국제 태양광 로드맵의 2036년 예측)로 내리자. 같은 규소로 만드는 와트가 20% 넘게 는다(14장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">이론값(이 책의 계산): SiO₂ + 2C → Si + 2CO에서 규소 1톤에 석영 60.08 ÷ 28.09 = 2.14톤, 탄소 2 × 12.01 ÷ 28.09 = 0.86톤, CO가 연소해 생기는 CO₂ 2 × 44.01 ÷ 28.09 = 3.13톤. 석영 2.5톤은 노르웨이 과학기술대 자료의 35MW 전기로 예(시간당 석영 7.5톤 → 규소 3톤 남짓)를 이 책이 나눈 값이다. 전기로 10.5MWh/톤은 중국 비철금속공업협회가 밝힌 대형(33,000kVA) 전기로 수준이다. 폴리실리콘 55kWh/kg은 2024년 중국 개량 지멘스법 평균, 단결정 잉곳 20kWh/kg은 같은 발표의 초크랄스키 평균, 1.68g/W는 국제 태양광 로드맵(ITRPV) 17판의 2026년 TOPCon M10 웨이퍼 값이다. 금속 규소 → 폴리실리콘 수율 90%, 전력의 탄소 계수(석탄 0.9 · 섞인 0.5 · 수력 0.02톤 CO₂/MWh)는 가정이다. 잉곳 전력은 폴리실리콘 무게에 곱했다. 전극 · 원료 운송 · 수소 · 염산 제조의 배출은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #sic-sim .sic-svg { width: 100%; height: auto; }
+  #sic-sim .sic-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+  #sic-sim .sic-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #sic-sim .sic-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #sic-sim .sic-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('sic-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const C_TH = (2 * 12.011) / 28.086, CO2_TH = (2 * 44.01) / 28.086, CZ = 20;
+    const K: Record<string, [string, number]> = { coal: ['석탄 많은 전기', 0.9], mix: ['섞인 전기', 0.5], hydro: ['수력', 0.02] };
+    const E: Record<string, HTMLInputElement> = {};
+    ['c', 'q', 'e', 'p', 'y', 'w'].forEach((k) => { E[k] = $(`sic-${k}`) as HTMLInputElement; });
+    const f1 = (v: number) => v.toLocaleString('ko-KR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+    const f2 = (v: number) => v.toLocaleString('ko-KR', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+    const n0 = (v: number) => Math.round(v).toLocaleString('ko-KR');
+    function upd() {
+      const c = +E.c.value, q = +E.q.value, e = +E.e.value, p = +E.p.value, y = +E.y.value, w = +E.w.value;
+      $('sic-c-out').textContent = f2(c);
+      $('sic-q-out').textContent = `${f2(q)}톤`;
+      $('sic-e-out').textContent = `${f1(e)}MWh`;
+      $('sic-p-out').textContent = `${p}kWh/kg`;
+      $('sic-y-out').textContent = `${y}%`;
+      $('sic-w-out').textContent = `${f2(w)}g/W`;
+      const poly = y / 100, eP = poly * p, eC = poly * CZ, eT = e + eP + eC;
+      const co2M = CO2_TH + e * c, co2T = CO2_TH + eT * c;
+      const watt = (poly * 1e6) / w;
+      $('sic-qo').textContent = `${f2(q)}톤`;
+      $('sic-co').textContent = `${f2(C_TH)}톤`;
+      $('sic-eo').textContent = `${f1(e)}MWh`;
+      $('sic-co2').textContent = `${f1(co2M)}톤 (공정 ${f1(CO2_TH)} + 전기 ${f1(e * c)})`;
+      $('sic-po').textContent = `${f2(poly)}톤, 전기 ${n0(eP)}MWh 더`;
+      $('sic-et').textContent = `${n0(eT)}MWh`;
+      $('sic-wo').textContent = `약 ${n0(watt / 1000)}kW`;
+      $('sic-ct').textContent = `${f1(co2T)}톤`;
+      const dr = $('sic-draw'); dr.innerHTML = '';
+      const items: [string, number][] = [['금속 규소', e], ['폴리실리콘', eP], ['단결정 잉곳', eC], ['합계', eT]];
+      const X0 = 100, X1 = 560, MAX = Math.max(80, eT);
+      items.forEach(([n, v], i) => {
+        const yy = 6 + i * 27, wd = Math.max(2, (v / MAX) * (X1 - X0));
+        dr.appendChild(el('text', { x: X0 - 8, y: yy + 14, 'text-anchor': 'end' }, n));
+        dr.appendChild(el('rect', { x: X0, y: yy, width: wd, height: 18, fill: i === 3 ? 'var(--qday)' : 'var(--accent)', opacity: i === 3 ? 1 : 0.8 }));
+        dr.appendChild(el('text', { x: X0 + wd + 6, y: yy + 14 }, `${f1(v)}MWh`));
+      });
+    }
+    document.querySelectorAll<HTMLButtonElement>('#sic-k button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#sic-k button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on');
+      const [lb, v] = K[b.dataset.k!];
+      E.c.value = String(v); $('sic-k-out').textContent = lb; upd();
+    }));
+    ['c', 'q', 'e', 'p', 'y', 'w'].forEach((k) => E[k].addEventListener('input', () => { if (k === 'c') { document.querySelectorAll('#sic-k button').forEach((x) => x.classList.remove('on')); $('sic-k-out').textContent = '직접 바꿈'; } upd(); }));
+    $('sic-k-out').textContent = K.coal[0];
+    upd();
+  }
+</script>
