@@ -16,7 +16,7 @@
           <button type="button" data-p="amb">일반 대기</button>
         </span>
       </label>
-      <label>공기 중 농도(μg/m³)<output id="bex-c-out"></output><input id="bex-c" type="range" min="-5" max="1" step="0.01" value="-0.69897" /></label>
+      <label>공기 중 농도(μg/m³)<output id="bex-c-out"></output><input id="bex-c" type="range" min="-5" max="1" step="any" value="-0.69897" /></label>
       <label>하루 노출 시간(시간)<output id="bex-h-out"></output><input id="bex-h" type="range" min="1" max="12" step="0.5" value="8" /></label>
       <label>호흡량(m³/시간, 가정)<output id="bex-b-out"></output><input id="bex-b" type="range" min="0.5" max="3" step="0.05" value="1.25" /></label>
       <label>한 해 근무일<output id="bex-d-out"></output><input id="bex-d" type="range" min="50" max="300" step="5" value="240" /></label>
@@ -80,12 +80,12 @@
         dr.appendChild(el('text', { x: sx(10 ** p), y: 136, 'text-anchor': 'middle' }, p >= -2 ? `${10 ** p}` : `1e${p}`));
       }
       dr.appendChild(el('rect', { x: X0, y: 62, width: Math.max(1, sx(twa) - X0), height: 26, fill: twa > 0.2 ? 'var(--qday)' : 'var(--accent)' }));
-      dr.appendChild(el('text', { x: Math.min(sx(twa) + 6, X1 - 70), y: 56 }, `8시간 평균 ${conc(twa)}`));
+      dr.appendChild(el('text', { x: X0 + 4, y: 54 }, `8시간 평균 ${conc(twa)}`));
       const LIM: [number, string, number][] = [[0.2, '허용 한도 0.2', 0], [0.5, '권고 상한 0.5', 1], [2.0, '단시간 · 옛 한도 2.0', 2]];
       LIM.forEach(([v, t, row]) => {
         const x = sx(v);
         dr.appendChild(el('line', { x1: x, x2: x, y1: 26, y2: 120, stroke: 'var(--ink)', 'stroke-width': 1.2 }));
-        dr.appendChild(el('text', { x: x + (row === 2 ? -4 : 4), y: 152 + row * 13, 'text-anchor': row === 2 ? 'end' : 'start', fill: 'var(--ink)' }, t));
+        dr.appendChild(el('text', { x: x + (row === 0 ? -4 : 4), y: row === 2 ? 168 : 152, 'text-anchor': row === 0 ? 'end' : 'start', fill: 'var(--ink)' }, t));
       });
       dr.appendChild(el('text', { x: 8, y: 14 }, 'μg/m³(로그 눈금)'));
     }
