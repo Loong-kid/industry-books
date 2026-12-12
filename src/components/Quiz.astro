@@ -1,12 +1,29 @@
 ---
 // <Quiz q="질문" choices={['가', '나', '다', '라']} answer={1} why="해설" />
+// 정답 자리 편향 방지: 원문 순서와 상관없이, 질문 글자로 정한 자리에 정답을 놓고 나머지를 섞어 보여 준다.
+// 빌드할 때마다 같은 결과다. 선택지가 모두 숫자로 시작하면 작은 수부터 정렬한다.
 interface Props { q: string; choices: string[]; answer: number; why: string }
 const { q, choices, answer, why } = Astro.props;
+function hash(s: string) { let h = 2166136261 >>> 0; for (const ch of s) { h ^= ch.codePointAt(0)!; h = Math.imul(h, 16777619) >>> 0; } return h; }
+function mulberry32(a: number) { return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const nums = choices.map((c) => { const m = c.match(/^\s*(?:약\s*)?(-?[\d,]*\.?\d+)/); return m ? parseFloat(m[1].replace(/,/g, '')) : NaN; });
+let order: number[];
+if (nums.every(Number.isFinite) && new Set(nums).size === nums.length) {
+  order = choices.map((_, i) => i).sort((x, y) => nums[x] - nums[y]);
+} else {
+  const r = mulberry32(hash(q));
+  const rest = choices.map((_, i) => i).filter((i) => i !== answer);
+  for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
+  rest.splice(hash(q + '#') % choices.length, 0, answer);
+  order = rest;
+}
+const shown = order.map((i) => choices[i]);
+const ans = order.indexOf(answer);
 ---
-<div class="quiz" data-answer={answer}>
+<div class="quiz" data-answer={ans}>
   <p class="qq">{q}</p>
   <ol>
-    {choices.map((c, i) => <li><button type="button" data-i={i}>{String.fromCharCode(9312 + i)} {c}</button></li>)}
+    {shown.map((c, i) => <li><button type="button" data-i={i}>{String.fromCharCode(9312 + i)} {c}</button></li>)}
   </ol>
   <p class="why">{why}</p>
 </div>
