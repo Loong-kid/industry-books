@@ -32,7 +32,7 @@ const stack = book.stack;
       <a class="btn ghost" href={bySlug('open-questions')}>확인할 것들</a>
     </div>
 
-    <h2 class="section-title">숫자로 보는 지금</h2>
+    <h2 class="section-title">{book.keyNumbersTitle ?? '숫자로 보는 지금'}</h2>
     <div class="numbers">
       {book.keyNumbers.map((k) => (
         <div class="num-card">

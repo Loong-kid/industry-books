@@ -26,6 +26,7 @@ export interface Book {
   status: string;
   started: string;
   parts: Part[];
+  keyNumbersTitle?: string;
   keyNumbers: KeyNumber[];
   stackTitle: string;                                   // 표지 지도 제목
   stack: { layer: string; who: string; to: string }[];  // 위에서 아래로 쌓는 층, to = 장 slug
@@ -1720,6 +1721,45 @@ export const books: Book[] = [
       { value: '113', unit: '억원', label: '토모큐브의 2025년 매출(전년 대비 +90%), 매출총이익률 65.8%, 해외 비중 75.9%. 2025년 4분기에 처음 분기 영업 흑자(21장).', source: '토모큐브 2026년 주주서한', asOf: '2026-03', level: 'press' },
       { value: '약 120', unit: '억 달러', label: '2025년 세계 현미경 시장(전자현미경 포함) 추정. 정의에 따라 약 88억~120억 달러(20장).', source: 'Grand View Research · MarketsandMarkets', asOf: '2025', level: 'press' },
     ],
+  },
+  {
+    id: 'christianity',
+    shelf: '종교',
+    title: '그리스도교의 역사와 분파',
+    subtitle: '예수의 첫 공동체에서 가톨릭·정교회·개신교와 한국 교회까지',
+    lede:
+      '한국에서 기독교와 천주교를 따로 부를 때, 두 말은 각각 무엇을 가리키나. 예수 운동과 로마 제국의 공의회에서 시작해 동방 교회들의 분화, 로마와 콘스탄티노폴리스의 결별, 유럽의 종교개혁을 시간순으로 따라간다. 마지막에는 가톨릭, 정교회, 개신교의 권위와 예배를 비교하고, 각 전통이 한국에 들어온 길을 살핀다.',
+    status: '전 장 초고 · 다듬는 중',
+    started: '2026-12-12',
+    parts: [
+      { id: 'p1', label: 'I', title: '공통의 뿌리', blurb: '그리스도교의 큰 지도, 예수 운동, 로마 제국과 신경' },
+      { id: 'p2', label: 'II', title: '동방과 서방의 갈림길', blurb: '에페소와 칼케돈, 동서 교회의 분열, 오늘의 정교회' },
+      { id: 'p3', label: 'III', title: '서방의 종교개혁', blurb: '중세 교회에서 루터교·개혁교회·장로교·재세례파·성공회로' },
+      { id: 'p4', label: 'IV', title: '개혁 이후와 세계 교회', blurb: '가톨릭 개혁, 침례교·복음주의·오순절, 세계 선교와 일치 운동' },
+      { id: 'p5', label: 'V', title: '한국과 오늘의 교회', blurb: '조선 천주교, 번역과 개신교 선교, 가톨릭·정교회·개신교 비교' },
+      { id: 'ap', label: '부록', title: '찾아보기', blurb: '분파 비교표, 역사 연표, 용어집, 확인할 것들' },
+    ],
+    keyNumbersTitle: '역사를 가른 네 해',
+    keyNumbers: [
+      { value: '325년', label: '니케아 공의회가 성부와 성자의 관계를 논의했다.', source: '가톨릭·정교회 니케아 기념 공동 선언', asOf: '2025-11', level: 'official' },
+      { value: '1054년', label: '로마 사절단과 콘스탄티노폴리스 측의 파문이 오랜 동서 분열의 상징이 됐다.', source: '가톨릭·정교회 공동 선언', asOf: '1965-12', level: 'official' },
+      { value: '1534년', label: '잉글랜드 수장령이 왕과 로마의 교회 관할 문제를 법으로 정리했다.', source: '영국 의회 수장령 사료', asOf: '1534', level: 'official' },
+      { value: '1784년', label: '이승훈이 베이징에서 세례를 받은 뒤 조선에서 초기 천주교 공동체가 형성됐다.', source: '한국학중앙연구원 한국민족문화대백과사전', asOf: '2026-12', level: 'official' },
+    ],
+    stackTitle: '분파를 역순으로 따라가기',
+    stack: [
+      { layer: '한국', who: '조선 천주교와 개항기 개신교, 서로 다른 전래의 길', to: 'korea-catholic' },
+      { layer: '개혁 이후', who: '가톨릭 개혁, 침례교, 복음주의, 오순절 운동', to: 'protestant-diversity' },
+      { layer: '서방 종교개혁', who: '루터교·개혁교회·장로교·재세례파·성공회', to: 'luther' },
+      { layer: '동서의 분열', who: '로마의 가톨릭과 비잔티움 전통의 정교회', to: 'east-west' },
+      { layer: '고대의 동방 교회들', who: '아시리아 동방교회와 오리엔트 정교회가 형성된 배경', to: 'ancient-eastern-churches' },
+      { layer: '공통의 뿌리', who: '유대 사회의 예수 운동과 초기 교회', to: 'origins' },
+    ],
+    thread: {
+      title: '누가 함께 성찬에 참여할 수 있는가',
+      text:
+        '초기 공동체에서 누가 같은 식탁에 앉을 수 있는지 묻고, 공의회에서 무엇을 공동의 신앙으로 고백했는지 살핀다. 동서 분열과 종교개혁을 지나며 성찬을 집례하는 이의 권한, 빵과 포도주의 의미, 참여 기준이 어떻게 달라졌는지 따라간다. 마지막 장에서 권위·세례·성찬을 같은 표에 놓고 비교한다.',
+    },
   },
 ];
 
