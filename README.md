@@ -44,6 +44,7 @@
 | 광물과 금속 | [안티모니](https://loong-kid.github.io/industry-books/antimony/) | 불을 끄고 탄약을 단단하게 하는 반금속 |
 | 광물과 금속 | [규소](https://loong-kid.github.io/industry-books/silicon/) | 모래에서 칩까지, 가장 흔하고 가장 순수한 원소 |
 | 광물과 금속 | [철](https://loong-kid.github.io/industry-books/iron/) | 광석 1.37톤과 석탄 0.78톤에서 강철 1톤까지, 고로 · 고철 · 수소의 계산서 |
+| 광물과 금속 | [베릴륨](https://loong-kid.github.io/industry-books/beryllium/) | 한 해 430톤, 가장 가볍고 가장 단단하고 가장 위험한 금속. 돌 11톤에서 1kg까지 |
 | 드론 | [드론](https://loong-kid.github.io/industry-books/drone/) | 하늘을 나는 스마트폰에서 전쟁의 소모품까지 |
 
 ## 만들기
