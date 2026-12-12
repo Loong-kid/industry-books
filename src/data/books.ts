@@ -11,7 +11,7 @@ export interface KeyNumber {
   label: string;
   source: string;  // 짧은 출처
   asOf: string;    // 기준일
-  level: 'peer' | 'preprint' | 'press' | 'official';
+  level: 'peer' | 'preprint' | 'press' | 'official' | 'reference';
 }
 
 export interface Book {
@@ -1761,6 +1761,45 @@ export const books: Book[] = [
         '초기 공동체에서 누가 같은 식탁에 앉을 수 있는지 묻고, 공의회에서 무엇을 공동의 신앙으로 고백했는지 살핀다. 동서 분열과 종교개혁을 지나며 성찬을 집례하는 이의 권한, 빵과 포도주의 의미, 참여 기준이 어떻게 달라졌는지 따라간다. 마지막 장에서 권위·세례·성찬을 같은 표에 놓고 비교한다.',
     },
   },
+  {
+    id: 'islam',
+    shelf: '종교',
+    title: '이슬람교의 역사',
+    subtitle: '메카의 첫 공동체에서 여러 대륙의 무슬림 사회까지',
+    lede:
+      '무함마드가 메카에서 선포한 신앙은 어떻게 인도네시아의 항구와 말리의 학문 도시에서도 뿌리내렸나. 히즈라와 꾸란, 초기 승계와 수니파·시아파·이바디파의 형성, 칼리파 왕조와 오스만·사파비·무굴의 통치, 식민 시대와 국민국가를 차례로 살핀다. 마지막에는 오늘의 종파·법학파·수피 전통을 비교하고, 한국의 무슬림 공동체가 형성된 길을 돌아본다.',
+    status: '전 장 초고 · 다듬는 중',
+    started: '2026-12-12',
+    parts: [
+      { id: 'p1', label: 'I', title: '아라비아의 첫 공동체', blurb: '큰 지도, 무함마드의 선포, 히즈라와 꾸란' },
+      { id: 'p2', label: 'II', title: '초기 칼리파와 이슬람의 제도', blurb: '승계와 카르발라, 우마이야와 아바스, 법학과 예배' },
+      { id: 'p3', label: 'III', title: '여러 중심과 확산의 길', blurb: '코르도바·카이로·바그다드, 아프리카 교역, 육로와 인도양' },
+      { id: 'p4', label: 'IV', title: '제국에서 국민국가로', blurb: '오스만·사파비·무굴, 식민 압력과 개혁, 칼리파제 폐지' },
+      { id: 'p5', label: 'V', title: '오늘의 이슬람을 읽는 법', blurb: '수니파·시아파·이바디파, 한국의 무슬림, 권위와 신앙의 비교' },
+      { id: 'ap', label: '부록', title: '찾아보기', blurb: '분파와 법학파 비교표, 연표, 용어집, 확인할 것들' },
+    ],
+    keyNumbersTitle: '이슬람사의 주요 분기점',
+    keyNumbers: [
+      { value: '622년', label: '무함마드와 초기 무슬림이 메디나로 옮긴 히즈라. 이슬람력은 그해를 기원으로 삼았다.', source: 'OpenStax 세계사', asOf: '2026-12', level: 'reference' },
+      { value: '680년', label: '카르발라에서 무함마드의 외손자 후사인이 죽었다. 시아파 신앙의 중요한 기억이 됐다.', source: 'OpenStax 세계사 · Encyclopaedia Iranica', asOf: '2026-12', level: 'reference' },
+      { value: '1258년', label: '몽골군이 바그다드를 함락하고 바그다드의 아바스 칼리파 정권이 무너졌다.', source: '메트로폴리탄 미술관 아바스 왕조 해설', asOf: '2026-12', level: 'reference' },
+      { value: '1924년', label: '튀르키예 대국민의회가 오스만 칼리파제를 폐지했다.', source: '튀르키예 대국민의회 기록', asOf: '1924-03', level: 'official' },
+    ],
+    stackTitle: '역사의 흐름',
+    stack: [
+      { layer: '메카·메디나', who: '무함마드의 선포, 히즈라, 새 공동체와 꾸란의 전승', to: 'medina-and-quran' },
+      { layer: '승계와 분파', who: '초기 칼리파, 알리 가문의 권위, 카르발라와 시아파', to: 'succession' },
+      { layer: '여러 통치 중심', who: '다마스쿠스와 바그다드를 지나 코르도바·카이로로', to: 'regional-centers' },
+      { layer: '교역과 확산', who: '중앙아시아의 도시와 인도양의 항구, 수마트라와 말라카', to: 'asia' },
+      { layer: '제국과 국민국가', who: '오스만·사파비·무굴과 식민 통치 이후의 여러 국가', to: 'modern-states' },
+      { layer: '오늘의 무슬림', who: '종파와 법학파, 수피 전통, 공동체별 차이', to: 'comparison' },
+    ],
+    thread: {
+      title: '누가 이끌고, 누가 해석하는가',
+      text:
+        '메디나에서 누가 공동체의 약속을 정했는지부터 묻는다. 무함마드 이후에는 칼리파와 이맘의 권위, 아바스 이후에는 술탄과 학자의 관계를 살핀다. 교역로와 항구에서는 상인과 지역 공동체의 역할이 더해진다. 마지막 장에서 통치·신앙 해석·공동체의 실천을 같은 질문 아래 비교한다.',
+    },
+  },
 ];
 
 export const levelText: Record<KeyNumber['level'], string> = {
@@ -1768,6 +1807,7 @@ export const levelText: Record<KeyNumber['level'], string> = {
   preprint: '프리프린트',
   press: '회사 발표',
   official: '공식 문서',
+  reference: '기관 해설',
 };
 
 export function getBook(id: string) {
