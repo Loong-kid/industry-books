@@ -1,0 +1,99 @@
+---
+// 철 책 8 · 20장: 강철 1톤의 네 가지 길(고로-전로 · 가스 직접환원-전기로 · 수소 직접환원-전기로 · 고철 전기로)의 원료 · 전기 · CO2 · 탄소 값.
+---
+<div class="sim" id="fch-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>강철 1톤 계산서: 네 가지 길</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>길<output id="fch-r-out"></output>
+        <span class="fch-btns" id="fch-r">
+          <button type="button" data-r="0" class="on">고로-전로</button>
+          <button type="button" data-r="1">가스 직접환원-전기로</button>
+          <button type="button" data-r="2">수소 직접환원-전기로</button>
+          <button type="button" data-r="3">고철 전기로</button>
+        </span>
+      </label>
+      <label>광석 품위(철 %)<output id="fch-g-out"></output><input id="fch-g" type="range" min="55" max="68" step="0.5" value="62" /></label>
+      <label>전력의 탄소(g CO₂/kWh)<output id="fch-k-out"></output><input id="fch-k" type="range" min="0" max="1000" step="10" value="450" /></label>
+      <label>수전해 효율(저위발열량 %)<output id="fch-f-out"></output><input id="fch-f" type="range" min="50" max="80" step="1" value="63" /></label>
+      <label>탄소 값(유로/톤 CO₂)<output id="fch-p-out"></output><input id="fch-p" type="range" min="0" max="150" step="0.01" value="75.36" /></label>
+    </div>
+    <svg viewBox="0 0 620 190" role="img" aria-label="네 가지 제강 경로의 강철 1톤당 CO2 배출을 견준 가로 막대">
+      <g id="fch-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>철광석(이 품위)</span><strong id="fch-ore"></strong></div>
+      <div><span>석탄 · 고철 · 수소</span><strong id="fch-in"></strong></div>
+      <div><span>전기(전력망에서)</span><strong id="fch-el"></strong></div>
+      <div><span>CO₂</span><strong id="fch-co"></strong></div>
+      <div><span>탄소 값(무상 할당 차감 전)</span><strong id="fch-cc"></strong></div>
+      <div><span>고로-전로보다</span><strong id="fch-d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(품위 62%, 450g)에서 길을 하나씩 눌러 보자. CO₂가 2.34 · 1.47 · 약 1.56 · 0.69톤이다. 수소 길이 가스 길보다 나쁘다. 전기 약 3.5MWh가 평범한 전력망에서 오기 때문이다(14장).</li>
+      <li>전력의 탄소를 0으로 내리자. 수소 길은 CO₂가 거의 0이 되어 네 길 가운데 가장 깨끗해진다. 고철 전기로도 약 0.49톤으로 내려가지만 0은 아니다(이 책의 가정한 직접 배출).</li>
+      <li>전력의 탄소를 800g으로 올리자. 수소 길이 약 2.77톤으로 고로-전로(2.34톤)보다 많아진다.</li>
+      <li>고로-전로에서 품위를 65%로 올리자. 광석이 1,370kg에서 약 1,307kg으로 준다(7장). 줄어든 무게는 대부분 맥석이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">CO₂ 기준값은 세계철강협회의 2024년 공정별 평균(고로-전로 2.34톤, 직접환원-전기로 1.47톤, 고철 전기로 0.69톤)이다. 이 책은 그 평균이 전력 450g/kWh에서 나왔다고 가정하고, 가스 직접환원-전기로는 전기 0.64MWh(세계철강협회 전기로 평균), 고철 전기로는 0.44MWh를 빼고 더해 전력 탄소에 따라 움직이게 했다. 고로-전로는 전기를 대부분 공정 가스로 자체 발전한다고 보고 2.34톤으로 고정했다. 수소 길: 철 1톤을 수소로만 환원(수소 54.2kg, 반응식 최소)하고, 수소 1kg의 저위발열량 33.3kWh를 수전해 효율로 나눈 전기에 녹이는 전기 0.6MWh를 더했다. 가열 · 손실, 전극 · 석회의 직접 배출은 뺐다. 광석: 고로-전로는 강철 1톤에 광석 속 철 849kg(1,370kg × 62%), 직접환원 두 길은 철 1톤을 모두 광석에서 얻는다고 가정했다. 석탄 780kg · 고철 125kg은 세계철강협회 대표값, 고철 전기로의 고철 1.1톤은 이 책의 가정이다. 탄소 값 기본값은 2026년 1분기 CBAM 인증서 값(75.36유로)이다.</p>
+</div>
+<style is:global>
+  #fch .fch-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #fch .fch-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #fch .fch-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  #fch svg { width: 100%; height: auto; }
+  #fch svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('fch-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const gE = $('fch-g') as HTMLInputElement, kE = $('fch-k') as HTMLInputElement, fE = $('fch-f') as HTMLInputElement, pE = $('fch-p') as HTMLInputElement;
+    const NAMES = ['고로-전로', '가스 직접환원-전기로', '수소 직접환원-전기로', '고철 전기로'];
+    let r = 0;
+    const f2 = (v: number) => v.toLocaleString('ko-KR', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+    const n0 = (v: number) => Math.round(v).toLocaleString('ko-KR');
+    function calc(route: number, g: number, k: number, eff: number) {
+      const t = k / 1e6 * 1000;
+      if (route === 0) return { ore: 0.8494 / g, inp: '석탄 780kg · 고철 125kg', el: 0, co: 2.34 };
+      if (route === 1) { const el = 0.64; return { ore: 1 / g, inp: '천연가스(환원 가스)', el, co: (1.47 - el * 0.45) + el * t }; }
+      if (route === 2) { const el = 54.2 * 33.3 / eff / 1000 + 0.6; return { ore: 1 / g, inp: '수소 54.2kg', el, co: el * t }; }
+      const el = 0.44; return { ore: 0, inp: '고철 약 1.1톤', el, co: (0.69 - el * 0.45) + el * t };
+    }
+    function upd() {
+      const g = +gE.value / 100, k = +kE.value, eff = +fE.value / 100, p = +pE.value;
+      $('fch-g-out').textContent = `${(+gE.value).toFixed(1)}%`; $('fch-k-out').textContent = `${k}g`; $('fch-f-out').textContent = `${fE.value}%`; $('fch-p-out').textContent = `${p.toFixed(2)}유로`;
+      const all = [0, 1, 2, 3].map((q) => calc(q, g, k, eff)), c = all[r];
+      $('fch-ore').textContent = c.ore ? `${n0(c.ore * 1000)}kg` : '없음(고철)';
+      $('fch-in').textContent = c.inp;
+      $('fch-el').textContent = c.el ? `${f2(c.el)}MWh` : '대부분 자체 발전';
+      $('fch-co').textContent = `${f2(c.co)}톤`;
+      $('fch-cc').textContent = `${n0(c.co * p)}유로`;
+      const d = c.co - all[0].co;
+      $('fch-d').textContent = r === 0 ? '기준' : `${d <= 0 ? '−' : '+'}${f2(Math.abs(d))}톤 · ${d <= 0 ? '−' : '+'}${n0(Math.abs(d) * p)}유로`;
+      const dr = $('fch-draw'); dr.innerHTML = '';
+      const X0 = 150, X1 = 560, mx = Math.max(3, ...all.map((a) => a.co)) * 1.05;
+      const sx = (x: number) => X0 + (x / mx) * (X1 - X0);
+      all.forEach((a, q) => {
+        const y = 22 + q * 36;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 15, 'text-anchor': 'end' }, NAMES[q]));
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(1, sx(a.co) - X0), height: 22, fill: q === r ? 'var(--accent)' : 'var(--line)' }));
+        dr.appendChild(el('text', { x: sx(a.co) + 6, y: y + 15 }, `${f2(a.co)}t`));
+      });
+      dr.appendChild(el('text', { x: 8, y: 12 }, '강철 1톤당 CO₂(톤)'));
+    }
+    document.querySelectorAll<HTMLButtonElement>('#fch-r button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#fch-r button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); r = +(b.dataset.r as string); $('fch-r-out').textContent = b.textContent; upd();
+    }));
+    $('fch-r-out').textContent = NAMES[0];
+    [gE, kE, fE, pE].forEach((z) => z.addEventListener('input', upd));
+    upd();
+  }
+</script>

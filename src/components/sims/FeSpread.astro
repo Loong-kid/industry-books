@@ -1,0 +1,110 @@
+---
+// 철 책 18장: 고로-전로와 고철 전기로의 강철 1톤당 메탈 스프레드 · 이익 비교. 원료 사용량은 세계철강협회 대표값, 전환 비용은 이 책의 가정.
+---
+<div class="sim" id="fsp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>열연 1톤의 스프레드: 고로 대 전기로</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>미리 정한 값<output id="fsp-pre-out"></output>
+        <span class="fsp-btns" id="fsp-pre">
+          <button type="button" data-p="cn" class="on">중국 수출(FOB)</button>
+          <button type="button" data-p="us">미국(뉴코어)</button>
+          <button type="button" data-p="hi">2021년 광석 고점</button>
+        </span>
+      </label>
+      <label>열연값(달러/톤)<output id="fsp-h-out"></output><input id="fsp-h" type="range" min="300" max="1800" step="5" value="480" /></label>
+      <label>철광석(달러/톤)<output id="fsp-o-out"></output><input id="fsp-o" type="range" min="30" max="250" step="0.1" value="90.6" /></label>
+      <label>원료탄(달러/톤)<output id="fsp-c-out"></output><input id="fsp-c" type="range" min="100" max="500" step="0.1" value="262.6" /></label>
+      <label>고철(달러/톤)<output id="fsp-s-out"></output><input id="fsp-s" type="range" min="150" max="600" step="1" value="319" /></label>
+      <label>전기(달러/kWh)<output id="fsp-e-out"></output><input id="fsp-e" type="range" min="0.02" max="0.2" step="0.005" value="0.08" /></label>
+      <label>고로 전환 비용(달러/톤, 가정)<output id="fsp-kb-out"></output><input id="fsp-kb" type="range" min="50" max="400" step="5" value="150" /></label>
+      <label>전기로 전환 비용(달러/톤, 가정)<output id="fsp-ke-out"></output><input id="fsp-ke" type="range" min="50" max="400" step="5" value="120" /></label>
+    </div>
+    <svg viewBox="0 0 620 200" role="img" aria-label="고로-전로와 고철 전기로의 강철 1톤당 원료값, 전환 비용, 남는 이익을 쌓은 가로 막대">
+      <g id="fsp-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>고로 원료값(광석 1.37t + 석탄 0.78t)</span><strong id="fsp-br"></strong></div>
+      <div><span>고로 스프레드 · 전환 비용 뺀 이익</span><strong id="fsp-bm"></strong></div>
+      <div><span>전기로 원료값(고철 1.1t) · 전기값(440kWh)</span><strong id="fsp-er"></strong></div>
+      <div><span>전기로 스프레드 · 전기 · 전환 비용 뺀 이익</span><strong id="fsp-em"></strong></div>
+      <div><span>고로 손익분기 광석값</span><strong id="fsp-be"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"중국 수출"에서 고로 스프레드는 약 151달러다. 전환 비용 가정 150달러를 빼면 거의 0이다. 이때 손익분기 광석값이 약 91달러로, 2026년 11월 값(90.6달러)과 거의 같다.</li>
+      <li>"미국"을 누르자. 같은 원료값에 열연값만 약 1,505달러가 되면서 전기로 스프레드가 약 1,150달러가 된다. 관세 담장 안의 값이다(16장).</li>
+      <li>"2021년 광석 고점"을 누르자. 광석 214.4달러면 광석값만 약 294달러다. 열연값이 그대로면 고로 이익이 먼저 무너진다.</li>
+      <li>고철값을 450달러로 올려 보자. 전기로 원료값이 약 495달러가 되어, 중국 수출 값에서는 전기로가 고로보다 불리해진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">원료 사용량: 고로-전로 강철 1톤에 철광석 1,370kg · 석탄 780kg(세계철강협회 대표값, 고철 125kg은 뺐다), 고철 전기로는 고철 1.1톤(수율 약 91%, 이 책의 가정) · 전기 440kWh. 기본값: 중국 수출 열연 480달러(SMM, 2026-12-02, 479~484달러 FOB의 가운데), 미국 열연 1,505달러(뉴코어 쇼트톤당 1,365달러, 2026-12-07 환산), 철광석 90.6달러(세계은행, 2026-11), 원료탄 262.6달러(호주 FOB, 2026-11 초), 고철 319달러(미국 지질조사국, 2025년 평균), 2021년 광석 고점 214.4달러(세계은행, 2021-06). 석탄 전부를 원료탄 값으로 친 상한이다. 전기값과 전환 비용(인건비 · 에너지 · 수리 · 감가상각)은 이 책의 가정이며 회사 · 나라마다 크게 다르다.</p>
+</div>
+<style is:global>
+  #fsp .fsp-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #fsp .fsp-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #fsp .fsp-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  #fsp svg { width: 100%; height: auto; }
+  #fsp svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('fsp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['h', 'o', 'c', 's', 'e', 'kb', 'ke'];
+    const inp: Record<string, HTMLInputElement> = {}; ids.forEach((k) => { inp[k] = $('fsp-' + k) as HTMLInputElement; });
+    const PRE: Record<string, Record<string, number>> = { cn: { h: 480, o: 90.6, c: 262.6, s: 319 }, us: { h: 1505, o: 90.6, c: 262.6, s: 319 }, hi: { h: 480, o: 214.4, c: 262.6, s: 319 } };
+    const n0 = (v: number) => Math.round(v).toLocaleString('ko-KR');
+    const sg = (v: number) => `${v < 0 ? '−' : ''}${n0(Math.abs(v))}`;
+    function upd() {
+      const v: Record<string, number> = {}; ids.forEach((k) => { v[k] = +inp[k].value; });
+      $('fsp-h-out').textContent = `${n0(v.h)}`; $('fsp-o-out').textContent = v.o.toFixed(1); $('fsp-c-out').textContent = v.c.toFixed(1);
+      $('fsp-s-out').textContent = `${n0(v.s)}`; $('fsp-e-out').textContent = v.e.toFixed(3); $('fsp-kb-out').textContent = `${n0(v.kb)}`; $('fsp-ke-out').textContent = `${n0(v.ke)}`;
+      const bo = 1.37 * v.o, bc = 0.78 * v.c, br = bo + bc, bs = v.h - br, bm = bs - v.kb;
+      const es = 1.1 * v.s, ee = 440 * v.e, ers = v.h - es, em = ers - ee - v.ke;
+      $('fsp-br').textContent = `${n0(br)}달러(광석 ${n0(bo)} + 석탄 ${n0(bc)})`;
+      $('fsp-bm').textContent = `${sg(bs)} · ${sg(bm)}달러`;
+      $('fsp-er').textContent = `${n0(es)} · ${n0(ee)}달러`;
+      $('fsp-em').textContent = `${sg(ers)} · ${sg(em)}달러`;
+      const be = (v.h - bc - v.kb) / 1.37;
+      $('fsp-be').textContent = be > 0 ? `${be.toFixed(1)}달러/톤` : '없음(광석이 공짜여도 손실)';
+      const dr = $('fsp-draw'); dr.innerHTML = '';
+      const X0 = 92, X1 = 600, mx = Math.max(v.h, br + v.kb, es + ee + v.ke) * 1.05;
+      const sx = (x: number) => X0 + (x / mx) * (X1 - X0);
+      const bar = (y: number, name: string, parts: [number, string, string][], margin: number) => {
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 16, 'text-anchor': 'end' }, name));
+        let acc = 0;
+        parts.forEach(([w, col, lab]) => {
+          const x = sx(acc), wd = sx(acc + w) - x;
+          dr.appendChild(el('rect', { x, y, width: Math.max(0, wd), height: 24, fill: col, stroke: 'var(--bg)' }));
+          if (wd > 34) dr.appendChild(el('text', { x: x + wd / 2, y: y + 16, 'text-anchor': 'middle', fill: 'var(--bg)' }, lab));
+          acc += w;
+        });
+        if (margin > 0) {
+          const x = sx(acc), wd = sx(acc + margin) - x;
+          dr.appendChild(el('rect', { x, y, width: wd, height: 24, fill: 'none', stroke: 'var(--accent)', 'stroke-dasharray': '3 2' }));
+          if (wd > 34) dr.appendChild(el('text', { x: x + wd / 2, y: y + 16, 'text-anchor': 'middle' }, '이익'));
+        }
+      };
+      bar(30, '고로-전로', [[bo, 'var(--accent)', '광석'], [bc, 'var(--ink-2)', '석탄'], [v.kb, 'var(--line)', '전환']], bm);
+      bar(90, '고철 전기로', [[es, 'var(--accent)', '고철'], [ee, 'var(--ink-2)', '전기'], [v.ke, 'var(--line)', '전환']], em);
+      const xh = sx(v.h);
+      dr.appendChild(el('line', { x1: xh, x2: xh, y1: 18, y2: 128, stroke: 'var(--qday)', 'stroke-width': 2 }));
+      dr.appendChild(el('text', { x: Math.min(xh, X1 - 4), y: 146, 'text-anchor': xh > X1 - 60 ? 'end' : 'middle' }, `열연값 ${n0(v.h)}달러`));
+      for (let t = 0; t <= mx; t += mx > 1200 ? 400 : 200) dr.appendChild(el('text', { x: sx(t), y: 176, 'text-anchor': 'middle' }, `${t}`));
+      dr.appendChild(el('text', { x: 8, y: 12 }, '강철 1톤당 달러'));
+    }
+    document.querySelectorAll<HTMLButtonElement>('#fsp-pre button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#fsp-pre button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); const p = PRE[b.dataset.p as string]; for (const k in p) inp[k].value = String(p[k]);
+      $('fsp-pre-out').textContent = b.textContent; upd();
+    }));
+    $('fsp-pre-out').textContent = '중국 수출(FOB)';
+    ids.forEach((k) => inp[k].addEventListener('input', upd));
+    upd();
+  }
+</script>

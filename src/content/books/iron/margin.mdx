@@ -1,0 +1,80 @@
+---
+title: "제철소는 얼마를 남기나"
+part: p5
+order: 18
+question: "열연 코일 1톤을 팔면 원료값을 빼고 얼마가 남고, 고로와 전기로는 무엇이 다른가?"
+goals:
+  - "메탈 스프레드(강철값 − 원료값)의 뜻과 계산법을 안다"
+  - "중국 수출 시장과 미국 시장에서 스프레드가 얼마나 다른지 계산한다"
+  - "고로와 전기로가 경기에 다르게 반응하는 이유를 이해한다"
+status: draft
+updated: 2026-12-12
+asOf: 2026-12-12
+---
+
+제철소의 수익성은 한 줄로 요약된다. 강철을 판 값에서 원료값을 뺀 것, 곧 <Term en="metal spread" tip="메탈 스프레드. 강철 제품값에서 그 강철을 만드는 데 든 원료(광석 · 석탄 또는 고철)값을 뺀 것. 여기서 인건비 · 에너지 · 감가상각 등을 내고 남은 것이 이익이다">메탈 스프레드</Term>다. 여기서 인건비, 에너지, 수리비, 감가상각, 이자를 내고 남는 것이 이익이다. 원료값은 세계 공통에 가깝지만 강철값은 담장(16장)마다 다르다. 그래서 스프레드도 지역마다 다르다.
+
+## 고로의 스프레드: 중국 수출 시장
+
+고로-전로는 강철 1톤에 철광석 1,370kg, 석탄 780kg을 쓴다.[^sfacts] <Claim level="official" /> 2026년 11월 광석값 톤당 90.6달러,[^wb] <Claim level="official" /> 11월 초 호주산 원료탄 262.6달러[^coal] <Claim level="press" />로 치면 원료값이 약 329달러다(17장, 이 책의 계산).
+
+같은 때 중국 수출 열연은 톤당 479~484달러(FOB)였다.[^smmexp] <Claim level="press" /> 가운데 480달러로 치면 스프레드는 약 151달러다(이 책의 계산). 이 151달러로 나머지 모든 비용을 내야 한다. 중국 국내 열연값은 톤당 3,200위안 안팎이었다.[^cnhrc] <Claim level="press" />
+
+## 전기로의 스프레드: 미국 시장
+
+미국 뉴코어의 열연값은 쇼트톤당 1,365달러, 미터톤으로 약 1,505달러다.[^nucor] <Claim level="press" /> 고철 전기로는 강철 1톤에 고철을 약 1.1톤 넣는다(이 책의 가정, 수율 약 91%). 미국 고철(중량 고철) 값은 2025년 평균 톤당 319달러였다.[^mcsscrap] <Claim level="official" /> 고철값이 약 351달러이니 스프레드는 약 1,150달러다(이 책의 계산). 중국 수출 고로의 7배가 넘는다.
+
+물론 이 비교는 공정하지 않다. 미국 값은 50% 관세 담장 안의 값이고(16장), 고철값은 2025년 평균이며, 미국 제철소는 인건비와 전기값도 다르다. 그래도 방향은 분명하다. 2026년 말 세계 철강 이익의 상당 부분은 담장 안에 있다.
+
+<FeSpread />
+
+## 고로와 전기로는 다르게 흔들린다
+
+고로는 한번 불을 붙이면 다음 대수리까지 여러 해를 쉬지 않고 돈다. 멈췄다 다시 켜기 어렵고 비싸다. 그래서 경기가 나빠도 쉽게 생산을 줄이지 못하고, 스프레드가 얇아져도 버티며 돌린다. 고정비가 크니 가동률이 떨어지면 단위 원가가 확 오른다.
+
+전기로는 다르다. 전기를 끊으면 멈추고 켜면 돈다. 원가의 대부분이 고철과 전기라는 변동비다. 강철값이 떨어지면 고철값도 대개 함께 떨어져 스프레드가 상대적으로 덜 흔들린다. 미국 조강의 71.3%가 전기로에서 나오는 이유 가운데 하나다(9장).[^wsif] <Claim level="official" />
+
+## 원료값이 오를 때 누가 웃나
+
+광석값이 오르면 광산사가 웃고 고로 제철소는 운다. 강철값이 따라 오르지 않으면 스프레드가 줄어든다. 2021년처럼 광석값이 200달러를 넘으면(17장) 광석값만으로 원료값이 300달러 가까이 올라간다(1.37톤 × 214.4달러 ≈ 294달러, 이 책의 계산). 반대로 광석값이 떨어질 때는 제철소의 숨통이 트인다. 2026년의 90달러 안팎 광석값은 중국 제철소에게는 그나마 다행인 셈이다.
+
+<Box kind="check" title="전환 비용과 값의 기준">
+전환 비용(인건비 · 에너지 · 수리 · 감가상각 등)은 회사와 나라마다 달라 이 책은 계산기에서 가정값으로만 다룬다. 중국 수출 열연값은 FOB 값이라 국내값(위안화)과 바로 견주기 어렵다. 미국 고철값은 2025년 평균이라 2026년 12월 값과 다를 수 있다. 부록 D에 올렸다.
+</Box>
+
+<Box kind="iron">
+
+열여덟째 줄: 마진. 강철 1톤을 중국 수출 열연(480달러)으로 팔면 원료값(광석 124 + 석탄 205 = 329달러)을 빼고 약 151달러가 남는다. 같은 1톤을 미국 고철 전기로로 만들어 뉴코어 값(1,505달러)에 팔면 고철값(1.1톤 × 319달러 = 351달러)을 빼고 약 1,150달러가 남는다. 전력 440kWh에 kWh당 0.08달러를 가정해도 전기값은 35달러다(모두 이 책의 계산, 전기값은 가정).
+
+</Box>
+
+<Box kind="summary">
+1. 메탈 스프레드 = 강철값 − 원료값. 여기서 나머지 비용을 내고 남은 것이 이익이다.
+2. 2026년 11월 값으로 고로 원료값은 약 329달러, 중국 수출 열연(480달러)이면 스프레드 약 151달러다.
+3. 미국 뉴코어 열연(약 1,505달러)을 고철 전기로로 만들면 스프레드가 약 1,150달러로, 관세 담장 안의 값이다.
+4. 고로는 고정비가 커 쉽게 멈추지 못하고, 전기로는 변동비 위주라 경기에 따라 켜고 끈다.
+5. 광석값이 오르면 광산사가, 내리면 고로 제철소가 웃는다.
+</Box>
+
+<Quiz
+  q="고로 제철소가 스프레드가 얇아져도 쉽게 생산을 멈추지 않는 이유는?"
+  choices={["정부가 금지해서", "한번 멈추면 다시 켜기 어렵고 비싸며 고정비가 커서", "원료값이 고정돼서", "전기를 쓰지 않아서"]}
+  answer={1}
+  why="고로는 여러 해를 연속 가동하는 설비다. 멈췄다 재가동하는 비용이 크고, 고정비 비중이 높아 가동률이 떨어지면 단위 원가가 오른다."
+/>
+
+<Quiz
+  q="미국 전기로의 스프레드가 중국 수출 고로보다 훨씬 큰 가장 큰 이유는?"
+  choices={["고철이 공짜라서", "미국 강철값이 관세 담장 안에서 높게 형성돼서", "미국 전기가 공짜라서", "중국 광석이 비싸서"]}
+  answer={1}
+  why="원료값 차이보다 판매값 차이가 훨씬 크다. 미국 열연은 약 1,505달러, 중국 수출 열연은 약 480달러다."
+/>
+
+[^sfacts]: 세계철강협회, 「#steelFacts」(2026년 6월 갱신판). [PDF](https://worldsteel.org/wp-content/uploads/SteelFacts_update-June-2026.pdf)
+[^wb]: 세계은행, 「Commodity Price Data(Pink Sheet) 월간 자료」(2026-12 갱신). [XLSX](https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx)
+[^coal]: GMK Center, 「Global coking coal prices fall in early November」(2026-11-12, Kallanish 인용). [링크](https://gmk.center/en/news/global-coking-coal-prices-fall-in-early-november/)
+[^smmexp]: SMM, 「China Sheets & Plates Export Daily Review - 20261202」(2026-12-02). [링크](https://news.metal.com/en/newscontent/O4N2T6XEBE52LHMQEVNLHSILBUVJVZ7ITWKJ6DI-smm-steel-china-sheets-plates-export-daily-review---20261202)
+[^cnhrc]: Mysteel, 「Daily: China's spot steel prices largely stable」(2026-12-02). [링크](https://www.mysteel.net/analysis/5151390-daily-chinas-spot-steel-prices-largely-stable)
+[^nucor]: GMK Center, 「Nucor raised its hot-rolled coil price by USD 20/t again」(2026-12-08). [링크](https://gmk.center/en/news/nucor-raised-its-hot-rolled-coil-price-by-20-t-again/)
+[^mcsscrap]: 미국 지질조사국, 「Mineral Commodity Summaries 2026: Iron and Steel Scrap」(2026-02). [PDF](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-iron-steel-scrap.pdf)
+[^wsif]: 세계철강협회(worldsteel), 『World Steel in Figures 2026』(2026-06, 자료 확정 6월 8일). [PDF](https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf)
