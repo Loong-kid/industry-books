@@ -51,7 +51,7 @@
     const f1 = (v: number) => v.toLocaleString('ko-KR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
     const f2 = (v: number) => v.toLocaleString('ko-KR', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
     const n0 = (v: number) => Math.round(v).toLocaleString('ko-KR');
-    const usd = (v: number) => v >= 1e6 ? `${f2(v / 1e6)}백만 달러` : `${n0(v)}달러`;
+    const usd = (v: number) => v >= 1e8 ? `${f2(v / 1e8)}억 달러` : v >= 1e4 ? `${f1(v / 1e4)}만 달러` : `${n0(v)}달러`;
     const cent = (v: number) => `${f2(v * 100)}센트`;
     function upd() {
       const cn = +E.cn.value, fx = +E.fx.value, nc = +E.nc.value, mip = +E.mip.value, g = +E.g.value, m = +E.m.value, mw = +E.mw.value;
