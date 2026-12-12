@@ -19,8 +19,9 @@
 //  copper  — 책 전체를 관통하는 사례 "2035년 구리 장부" 에 이 장이 보태는 칸 (구리 책)
 //  drone   — 책 전체를 관통하는 사례 "드론 한 대 계산서" 에 이 장이 보태는 칸 (드론 책)
 //  aluminum — 책 전체를 관통하는 사례 "알루미늄 1톤 계산서" 에 이 장이 보태는 칸 (알루미늄 책)
+//  cathode — 책 전체를 관통하는 사례 "75kWh 팩 양극재 계산서" 에 이 장이 보태는 칸 (양극재 책)
 //  cell    — 책 전체를 관통하는 사례 "살아 있는 세포 계산서" 에 이 장이 보태는 칸 (홀로토모그래피 책)
-interface Props { kind: 'qday' | 'lock' | 'plant' | 'reactor' | 'grid' | 'ess' | 'solar' | 'lng' | 'pnp' | 'matrix' | 'compound' | 'mine' | 'copper' | 'aluminum' | 'drone' | 'galois' | 'sets' | 'gold' | 'titanium' | 'cobalt' | 'chromium' | 'phosphorus' | 'uranium' | 'neodymium' | 'molybdenum' | 'tungsten' | 'cerium' | 'lithium' | 'nickel' | 'silver' | 'zinc' | 'lead' | 'tin' | 'antimony' | 'silicon' | 'iron' | 'beryllium' | 'cell' | 'money' | 'check' | 'note' | 'summary'; title?: string }
+interface Props { kind: 'qday' | 'lock' | 'plant' | 'reactor' | 'grid' | 'ess' | 'solar' | 'lng' | 'pnp' | 'matrix' | 'compound' | 'mine' | 'copper' | 'aluminum' | 'drone' | 'galois' | 'sets' | 'gold' | 'titanium' | 'cobalt' | 'chromium' | 'phosphorus' | 'uranium' | 'neodymium' | 'molybdenum' | 'tungsten' | 'cerium' | 'lithium' | 'nickel' | 'silver' | 'zinc' | 'lead' | 'tin' | 'antimony' | 'silicon' | 'iron' | 'beryllium' | 'cell' | 'cathode' | 'money' | 'check' | 'note' | 'summary'; title?: string }
 const { kind, title } = Astro.props;
 const defaults = {
   qday: 'Q-Day 계산서',
@@ -61,6 +62,7 @@ const defaults = {
   iron: '철 1톤 계산서',
   beryllium: '베릴륨 1kg 계산서',
   cell: '살아 있는 세포 계산서',
+  cathode: '75kWh 팩 양극재 계산서',
   money: '돈의 흐름',
   check: '확인 필요',
   note: '짚고 가기',
@@ -104,6 +106,7 @@ const icons = {
   iron: 'M3 8h13l4-2v5h-5l-2 3v3h3v3H7v-3h3v-3L7 11H3z',
   beryllium: 'M8 3h8l4 4v10l-4 4H8l-4-4V7zM8 3v18M16 3v18',
   cell: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8z',
+  cathode: 'M3 5h18M3 9.5h18M3 14h18M3 18.5h18M7.5 7.3h.01M12 11.8h.01M16.5 16.3h.01',
   drone: 'M2 3h7v2H2zM15 3h7v2h-7zM2 19h7v2H2zM15 19h7v2h-7zM9 9h6v6H9zM5 5h1.2v14H5zM17.8 5H19v14h-1.2zM6 11.4h12v1.2H6z',
   money: 'M3 17l6-6 4 4 8-8M15 7h6v6',
   check: 'M12 8v5m0 3.5v.5M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
