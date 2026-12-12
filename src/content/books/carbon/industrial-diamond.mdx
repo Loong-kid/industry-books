@@ -1,0 +1,47 @@
+---
+title: "공업용 다이아몬드, 절삭에서 방열까지"
+part: p4
+order: 13
+question: "왜 분말 다이아몬드가 대량으로 쓰이고, 강철을 깎는 데는 다른 공구를 쓰기도 하는가?"
+goals: ["연마 입자·PCD·CVD 막·단결정 공구를 구분한다","경도와 화학적 마모가 다르게 작용하는 상황을 본다","다이아몬드를 방열·광학 재료로 쓸 때의 제약을 읽는다"]
+status: draft
+updated: 2026-12-13
+asOf: 2026-12-13
+---
+
+2025년 세계 공업용 다이아몬드 제조량은 150억 ct를 넘었다고 USGS는 추정한다. 공업용 공급의 대부분은 합성 재료이며, 여기에는 가루와 작은 입자가 많이 들어간다. 150억 ct는 질량으로 약 3,000톤이다. 보석용 큰 결정의 개수나 가치와는 형태부터 다르다.[^mcsD][^gia4] <Claim level="official" />
+
+## 입자 하나를 어떤 공구에 넣나
+
+| 제품 형태 | 어떻게 작동하나 | 규격에서 볼 것 |
+| --- | --- | --- |
+| 연마 입자·분말 | 숫돌·톱날·연마액 등에 넣어 표면을 깎음 | 입도 분포, 충격 파쇄, 입자 유지 |
+| 다결정 다이아몬드 PCD | 여럿의 결정 입자를 치밀한 층으로 만들어 공구에 결합 | 결합 상태, 열과 마모, 공구 날 형상 |
+| CVD 다이아몬드 막 | 공구 표면에 경질 다이아몬드 층을 성장시킴 | 기판 접착, 막 두께, 가공 재료와의 마찰 |
+| 단결정 공구·판 | 날끝을 정밀하게 만들거나 열과 빛을 통과시킴 | 결정 방향, 표면 마감, 내부 결함 |
+
+전동 톱날에서는 다이아몬드 입자가 결합재 안에 매달려 마찰 중에 드러난다. 결합재가 너무 빨리 닳으면 입자가 제 역할을 하기 전에 빠져나가고, 너무 천천히 닳으면 무뎌진 입자가 계속 앞에 남을 수 있다. 공구의 수명은 다이아몬드 입자 경도와 결합재·냉각·가공 재료가 같이 결정한다.[^mcsD][^diamondtool]
+
+## 강철에는 왜 입방정 질화붕소를 쓰나
+
+철계 재료를 높은 접촉 온도에서 자르면 다이아몬드가 가공물과 반응하거나 탄소가 이동하면서 화학적 마모가 빨라질 수 있다. 이 때문에 경화강 같은 재료에는 <Term en="Cubic boron nitride" tip="경도가 높고 철계 가공에서 활용되는 입방정 결정의 질화붕소">CBN</Term> 공구가 선택되는 경우가 있다. 다이아몬드는 알루미늄 합금, 고규소 재료, 복합재, 세라믹 등의 가공에서 특히 많이 고려된다. 어떤 공구가 나은지는 소재 이름과 함께 절삭 온도, 공구 채움재와 공정 조건에 달려 있다.[^mcsD][^diamondtool]
+
+## 열을 빼는 판재의 실제 조건
+
+높은 열전도도 때문에 다이아몬드 판을 열확산판으로 검토할 수 있다. 그러나 칩과 다이아몬드를 붙이는 계면의 열저항이 크면 재료 내부가 열을 잘 보내도 전체 방열은 기대만큼 개선되지 않는다. 판재의 면적, 평탄도, 표면 처리와 접합 비용까지 양산 조건에 들어간다. 광학 창이나 전자·센서 응용에서도 요구되는 순도와 결함 기준이 연마 입자와 다르다.[^diamondfilm][^giaid]
+
+<Box kind="summary">
+
+1. 합성 공업용 대량 통계에는 작은 입자와 분말이 들어간다.
+2. 입도와 결합재가 공구 마모와 수명을 바꾼다.
+3. PCD, CVD 막, 단결정 판재는 각기 다른 제품이다.
+4. 철계 재료의 가공에서는 화학적 마모에 따라 CBN이 유리할 수 있다.
+5. 다이아몬드의 높은 열전도도는 계면과 제품 형상까지 보아야 활용할 수 있다.
+
+</Box>
+
+[^mcsD]: [USGS, Mineral Commodity Summaries 2026, Diamond (Industrial)](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026_ver.1.2.pdf#page=78) · 2025년 추정치, 2026년판.
+[^gia4]: [GIA, Diamond Quality Factors](https://www.gia.edu/diamond-quality-factor) · 다이아몬드 4C와 측정 단위.
+[^diamondtool]: [CVD diamond processing tools: A review](https://www.sciencedirect.com/science/article/pii/S2090123224004156) · 공구·코팅의 마모와 적용 소재.
+[^diamondfilm]: [Applications of diamond films: a review](https://www.tandfonline.com/doi/full/10.1080/26941112.2024.2410160) · 방열·광학·전자 응용.
+[^giaid]: [GIA, Laboratory-Grown Diamonds: An Update on Identification and Products Evaluated at GIA](https://www.gia.edu/gems-gemology/summer-2024-gia-update-on-laboratory-grown-diamonds) · HPHT·CVD의 생성 특징과 감별.

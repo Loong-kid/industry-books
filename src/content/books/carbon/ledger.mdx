@@ -1,0 +1,61 @@
+---
+title: "원광 1톤 계산서, 41kg과 0.163캐럿"
+part: p5
+order: 20
+question: "같은 원광 1톤에서 양쪽의 제품량과 가치를 어떻게 끝까지 추적하는가?"
+goals: ["흑연에서 품위·탄소 회수율·제품 순도를 같은 장부에 놓는다","다이아몬드에서 원광·회수 원석·보석 후보·연마석의 캐럿을 잇는다","실제 광산에 이 계산을 사용할 때 필요한 추가 자료를 정리한다"]
+status: draft
+updated: 2026-12-13
+asOf: 2026-12-13
+---
+
+흑연 광산이 정광을 팔면 첫 공장의 수지가 끝난다. 배터리 회사가 쓰는 분말까지 볼 때는 구형화와 정제, 코팅이 뒤따른다. 다이아몬드 광산이 원석을 팔면 원석 등급과 거래 가치까지가 그 장부다. 그 돌이 보석이 되기까지는 선별과 연마가 별도 단계다. 여기서는 두 광산의 원광 1톤씩을 출발점으로 두고, 각 경로의 자료가 어느 시점에서 측정되는지 비교한다.[^assume][^gman][^mineD][^gia4]
+
+<CarbonLedger />
+
+## 흑연 원광 1톤의 장부
+
+| 시점 | 계산 | 남는 양 |
+| --- | --- | ---: |
+| 원광 함유 탄소 | 1,000kg × 8% TGC | 80kg |
+| 선광 회수 탄소 | 80kg × 90% | 72kg |
+| 정광 전체 무게 | 72kg ÷ 95% | 약 75.8kg |
+| 규격 구형 분획의 탄소 | 72kg × 60% | 43.2kg |
+| 정제 뒤의 탄소 | 43.2kg × 95% | 41.04kg |
+| 코팅 전 정제품 전체 | 41.04kg ÷ 99.95% | 약 41.1kg |
+
+설명용 설정에서 선광 뒤 미회수 탄소는 8kg이다. 구형 규격 밖으로 간 탄소는 28.8kg, 정제 과정에서 이 제품에 남지 않은 탄소는 2.16kg이다. 여기에 제품이 가진 41.04kg을 더하면 원광의 80kg으로 돌아간다. 규격 밖 분획이 모두 폐기됐다고 가정하지 않는다. 판매 가능한 가치나 사내 재투입은 실제 공장 자료를 받아 별도 항목으로 적는다. 코팅한 뒤의 추가 질량도 이 계산의 범위 밖이다.[^assume][^round][^gman]
+
+## 다이아몬드 원광 1톤의 장부
+
+| 시점 | 계산 | 남는 양 |
+| --- | --- | ---: |
+| 원광의 다이아몬드 | 0.8 ct/t × 원광 1t | 0.800 ct |
+| 공장의 원석 회수 | 0.800 ct × 85% | 0.680 ct |
+| 회수 원석의 질량 | 0.680 ct × 0.2g/ct | 0.136g |
+| 보석 후보 | 0.680 ct × 60% | 0.408 ct |
+| 보석 후보에서 연마된 질량 | 0.408 ct × 40% | 약 0.163 ct |
+
+원석 중 보석 후보 밖의 질량은 0.272 ct이고, 보석 후보에서 연마 과정에 남지 않은 양은 0.2448 ct다. 모두 한 돌로 회수된다는 뜻은 아니다. 품질별 원석 판매가, 최소 회수 크기, 보석 후보의 상품성에 따라 수익은 달라진다.[^assume][^mineD][^gia4]
+
+## 판매 가치로 연결하려면
+
+정광을 파는 광산의 수입은 정광 톤에 판매 조건을 적용해 계산한다. 일관 공장은 음극재 판매액을 쓰되 내부에서 옮긴 정광 가치를 바깥 매출로 한 번 더 더할 수 없다. 다이아몬드는 회수 원석 캐럿에 품질별 가격을 대조하고, 연마업체가 원석을 사는 비용과 가공·유통 비용을 붙인다. 두 장부 모두 광석 1톤당 매출에서 폐석 제거, 전력·물·소모품, 운송, 정제, 폐기물·복구 비용까지 빼면 광산이나 공장의 경제성이 왜 제품마다 달라지는지 보인다.[^daily][^gman][^kpnotes][^mineD]
+
+<Box kind="summary">
+
+1. 원광 1톤의 가정값은 설명용이며 특정 광산을 대표하지 않는다.
+2. 흑연은 함유 탄소와 제품 전체 중량을 분리해 기록한다.
+3. 가정한 흑연 경로에서 약 41.1kg의 코팅 전 정제품이 남는다.
+4. 가정한 다이아몬드 경로는 0.680 ct의 원석과 약 0.163 ct의 연마석을 구별한다.
+5. 시장 가격을 적용할 때는 실제 판매 제품과 공정 비용의 범위를 먼저 일치시킨다.
+
+</Box>
+
+[^assume]: [이 책의 비교 계산](../ledger/) · 설명용 원광 조건과 질량수지. 실측 광산 평균 아님.
+[^gman]: [아르곤 국립연구소, Material and Energy Flows in the Production of Cathode and Anode Materials for Lithium Ion Batteries](https://publications.anl.gov/anlpubs/2015/10/121442.pdf) · 천연·인조흑연 제조 공정.
+[^mineD]: [Gahcho Kué 타당성조사 기술보고서, 미국 SEC 공개본](https://www.sec.gov/Archives/edgar/data/1004530/000127956914000858/ex992.pdf) · 자원 추정과 밀도 선별·회수 공정 사례.
+[^gia4]: [GIA, Diamond Quality Factors](https://www.gia.edu/diamond-quality-factor) · 다이아몬드 4C와 측정 단위.
+[^round]: [Increasing the yields of natural flake graphite spheronization with the NARA Hybridization System](https://www.sciencedirect.com/science/article/pii/S092188312500336X) · 흑연 구형화 연구, 한 공정 사례.
+[^daily]: [USGS, World Minerals Outlook, Graphite](https://pubs.usgs.gov/publication/sir20265081/full) · 광산 및 가공 생산능력 전망.
+[^kpnotes]: [킴벌리 프로세스, Public Statistics Area](https://kimberleyprocessstatistics.org/public_statistics) · 공개 통계와 원석 집계 범위.

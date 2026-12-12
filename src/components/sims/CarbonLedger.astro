@@ -1,0 +1,100 @@
+---
+const graphiteInputs = [
+  { key: 'grade', label: '흑연 탄소 품위(TGC)', min: 1, max: 20, step: 0.5, value: 8, unit: '%' },
+  { key: 'flotation', label: '선광 탄소 회수율', min: 40, max: 100, step: 1, value: 90, unit: '%' },
+  { key: 'sphere', label: '구형 분획에 남는 탄소', min: 20, max: 100, step: 1, value: 60, unit: '%' },
+];
+
+const diamondInputs = [
+  { key: 'diamond-grade', label: '다이아몬드 원광 품위', min: 0.1, max: 3, step: 0.1, value: 0.8, unit: 'ct/t' },
+  { key: 'diamond-recovery', label: '공장 원석 회수율', min: 40, max: 100, step: 1, value: 85, unit: '%' },
+  { key: 'gem', label: '보석 후보로 분류된 원석의 질량 비중', min: 10, max: 100, step: 1, value: 60, unit: '%' },
+  { key: 'polish', label: '보석 후보의 연마 수율', min: 10, max: 80, step: 1, value: 40, unit: '%' },
+];
+
+const graphiteOutputs = [
+  { key: 'ore-carbon', label: '원광의 흑연 탄소', value: '80 kg' },
+  { key: 'concentrate', label: '선광 정광 전체 무게', value: '75.79 kg' },
+  { key: 'battery', label: '코팅 전 정제품 전체 무게', value: '41.06 kg' },
+];
+const diamondOutputs = [
+  { key: 'rough', label: '회수 원석', value: '0.680 ct' },
+  { key: 'candidates', label: '보석 후보', value: '0.408 ct' },
+  { key: 'polished', label: '연마석 합계', value: '0.163 ct' },
+];
+---
+
+<div class="sim carbon-ledger" data-carbon-ledger>
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>원광 1톤에서 제품까지</h4>
+  </div>
+  <div class="sim-body">
+    {[
+      { title: '흑연', inputs: graphiteInputs, outputs: graphiteOutputs },
+      { title: '다이아몬드', inputs: diamondInputs, outputs: diamondOutputs },
+    ].map(({ title, inputs, outputs }) => (
+      <fieldset>
+        <legend>{title}</legend>
+        <div class="sim-controls">
+          {inputs.map(({ key, label, min, max, step, value, unit }) => (
+            <label>
+              {label}
+              <output data-input-value={key}>{value}{unit === '%' ? unit : ' ' + unit}</output>
+              <input data-input={key} data-unit={unit} type="range" {min} {max} {step} {value} />
+            </label>
+          ))}
+        </div>
+        <div class="sim-out">
+          {outputs.map(({ key, label, value }) => (
+            <div><span>{label}</span><strong data-result={key}>{value}</strong></div>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+    <ol class="sim-try">
+      <li>흑연 구형화에서 남는 탄소만 줄여 보자. 광산에서 나온 정광은 같지만 코팅 전 제품이 줄어든다.</li>
+      <li>다이아몬드 연마 수율만 올려 보자. 같은 원석으로 연마석 합계가 달라진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모델. 흑연의 정광 품위 95%, 정제 탄소 보전율 95%, 코팅 전 제품 품위 99.95%는 고정했다. 원광은 각 경로에서 1톤이다. 코팅 추가 질량, 광산별 실측값, 등급별 판매가와 처리 비용은 반영하지 않았다.</p>
+</div>
+
+<style>
+  fieldset { min-inline-size: 0; border: 0; margin: 0 0 1.5rem; padding: 0; }
+  legend { color: var(--ink); font-weight: 700; margin-bottom: .6rem; padding: 0; }
+  fieldset .sim-out { margin-bottom: 0; }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-carbon-ledger]')) {
+    const read = (key: string) => root.querySelector<HTMLInputElement>('[data-input="' + key + '"]')!.valueAsNumber;
+    const show = (key: string, value: number, digits: number, unit: string) => {
+      root.querySelector<HTMLElement>('[data-result="' + key + '"]')!.textContent =
+        value.toLocaleString('ko-KR', { minimumFractionDigits: digits, maximumFractionDigits: digits }) + ' ' + unit;
+    };
+
+    const update = () => {
+      for (const input of root.querySelectorAll<HTMLInputElement>('[data-input]')) {
+        const output = root.querySelector<HTMLOutputElement>('[data-input-value="' + input.dataset.input + '"]')!;
+        output.value = input.value + (input.dataset.unit === '%' ? '%' : ' ' + input.dataset.unit);
+      }
+
+      const oreCarbon = 1000 * read('grade') / 100;
+      const concentrateCarbon = oreCarbon * read('flotation') / 100;
+      const productCarbon = concentrateCarbon * read('sphere') / 100 * 0.95;
+      show('ore-carbon', oreCarbon, 0, 'kg');
+      show('concentrate', concentrateCarbon / 0.95, 2, 'kg');
+      show('battery', productCarbon / 0.9995, 2, 'kg');
+
+      const rough = read('diamond-grade') * read('diamond-recovery') / 100;
+      const candidates = rough * read('gem') / 100;
+      show('rough', rough, 3, 'ct');
+      show('candidates', candidates, 3, 'ct');
+      show('polished', candidates * read('polish') / 100, 3, 'ct');
+    };
+
+    root.addEventListener('input', update);
+    update();
+  }
+</script>

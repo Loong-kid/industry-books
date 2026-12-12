@@ -1,0 +1,33 @@
+---
+title: "통계와 보고서의 분모 맞추기"
+part: ap
+order: 103
+label: C
+question: "탄소 재료의 세계 생산과 톤당·캐럿당 가격을 보고 어떤 질문을 먼저 해야 하는가?"
+goals: ["천연 채굴과 합성·가공 통계를 분리해 적는다","산업 자료와 거래가격에서 단위·범위·기준일을 가져오는 법을 익힌다"]
+status: draft
+updated: 2026-12-13
+asOf: 2026-12-13
+---
+
+| 자료 | 읽을 항목 | 같이 적을 정보 |
+| --- | --- | --- |
+| USGS 천연 흑연 | 채굴 톤수, 매장량, 수입 신고 단가 | 보고 연도와 추정 여부, 광산 생산인지 정광 상업 거래인지 |
+| IEA 흑연 전망 | 천연·인조 구분, 배터리급 공급, 시나리오 | 채굴과 정제의 범위, 실적 또는 가정된 미래 시나리오 |
+| KP 천연 원석 | 생산 캐럿, 신고 생산 가치, 원석 수출입 | 참여국과 통계 연도, 개별 돌의 품질 대신 집계된 구성 |
+| USGS 공업용 다이아몬드 | 천연 광산분, 합성 제조, 미국 재활용량 | 공업용 분말·입자·돌의 구분, 미국 또는 세계 범위 |
+| 기업 기술보고서 | 원광 등급, 공장 회수, 설비 능력 | 시험 규모와 표본, 컷오프와 계약 기준, 생산의 실측 여부 |
+| 감정 보고서 | 기원, 크기·무게, 색, 투명도, 커트 | 감정 기관, 발급일, 평가 체계, 원석인지 연마석인지 |
+
+예를 들어 천연 흑연 원광의 **8% TGC**와 정광의 **95% 순도**를 비교할 때는 탄소가 몇 kg 회수됐는지도 같이 계산한다. 다이아몬드의 **달러/ct**는 원석 생산 가치의 혼합 평균인지, 연마석 소매 견적인지 살피고 같은 범위끼리 비교한다. 매장량 표의 단위도 광석 톤, 함유 탄소 톤, 기준 크기 이상 다이아몬드 캐럿 중 무엇인지 표시한다.[^assume][^mcsG][^iea][^kpnotes][^mcsD][^gia4]
+
+전망에서는 발표된 공장과 실제로 고객에게 출하하는 공장을 구분한다. 자금 조달·인허가·가동과 고객 승인이 지나간 위치를 적고, 같은 제품 등급의 판매를 비교하면 시장 점유율이 무엇을 설명할 수 있는지 좁힐 수 있다.[^daily][^mineD][^iea]
+
+[^assume]: [이 책의 비교 계산](../ledger/) · 설명용 원광 조건과 질량수지. 실측 광산 평균 아님.
+[^mcsG]: [USGS, Mineral Commodity Summaries 2026, Graphite (Natural)](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026_ver.1.2.pdf#page=96) · 2025년 추정치, 2026년판.
+[^iea]: [IEA, Global Critical Minerals Outlook 2026, Graphite](https://iea.blob.core.windows.net/assets/19c60aa0-ee07-4a20-a138-33c967ac5008/GlobalCriticalMineralsOutlook2026.pdf#page=164) · 2025년 실적과 2026년 시나리오, 164~173쪽.
+[^kpnotes]: [킴벌리 프로세스, Public Statistics Area](https://kimberleyprocessstatistics.org/public_statistics) · 공개 통계와 원석 집계 범위.
+[^mcsD]: [USGS, Mineral Commodity Summaries 2026, Diamond (Industrial)](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026_ver.1.2.pdf#page=78) · 2025년 추정치, 2026년판.
+[^gia4]: [GIA, Diamond Quality Factors](https://www.gia.edu/diamond-quality-factor) · 다이아몬드 4C와 측정 단위.
+[^daily]: [USGS, World Minerals Outlook, Graphite](https://pubs.usgs.gov/publication/sir20265081/full) · 광산 및 가공 생산능력 전망.
+[^mineD]: [Gahcho Kué 타당성조사 기술보고서, 미국 SEC 공개본](https://www.sec.gov/Archives/edgar/data/1004530/000127956914000858/ex992.pdf) · 자원 추정과 밀도 선별·회수 공정 사례.

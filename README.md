@@ -45,6 +45,7 @@
 | 광물과 금속 | [규소](https://loong-kid.github.io/industry-books/silicon/) | 모래에서 칩까지, 가장 흔하고 가장 순수한 원소 |
 | 광물과 금속 | [철](https://loong-kid.github.io/industry-books/iron/) | 광석 1.37톤과 석탄 0.78톤에서 강철 1톤까지, 고로 · 고철 · 수소의 계산서 |
 | 광물과 금속 | [베릴륨](https://loong-kid.github.io/industry-books/beryllium/) | 한 해 430톤, 가장 가볍고 가장 단단하고 가장 위험한 금속. 돌 11톤에서 1kg까지 |
+| 광물과 금속 | [탄소(C)](https://loong-kid.github.io/industry-books/carbon/) | 흑연과 다이아몬드, 광석 한 톤에서 두 산업까지 |
 | 드론 | [드론](https://loong-kid.github.io/industry-books/drone/) | 하늘을 나는 스마트폰에서 전쟁의 소모품까지 |
 | 종교 | [그리스도교의 역사와 분파](https://loong-kid.github.io/industry-books/christianity/) | 예수의 첫 공동체에서 가톨릭·정교회·개신교와 한국 교회까지 |
 | 종교 | [이슬람교의 역사](https://loong-kid.github.io/industry-books/islam/) | 메카의 첫 공동체에서 여러 대륙의 무슬림 사회까지 |

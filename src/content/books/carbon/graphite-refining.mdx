@@ -1,0 +1,45 @@
+---
+title: "정광에서 음극 분말로, 입자·순도·표면"
+part: p3
+order: 8
+question: "탄소가 95%인 정광을 사 와도 배터리 회사가 바로 사용할 수 없는 이유는 무엇인가?"
+goals: ["구형화·정제·코팅의 목적과 제품 사양을 구분한다","흑연 탄소의 수율과 정제품 총무게를 계산한다","정제법과 원료 승인에서 따져야 할 병목을 본다"]
+status: draft
+updated: 2026-12-13
+asOf: 2026-12-13
+---
+
+정광은 흑연을 많이 포함한 광산 제품이다. 음극재 공장의 구매자는 배터리 전극으로 바른 뒤 어떤 성능이 나오는지를 본다. 불순물이 적다는 이유만으로 가루의 포장 밀도와 전극 공정성이 정해지지 않고, 가루가 둥글다는 이유만으로 충전 수명과 초기 효율이 정해지지도 않는다. 배터리용 재료를 만들려면 입자 모양, 남은 불순물, 표면 반응을 각각 관리한다.[^gman][^rsc][^iea]
+
+## 구형화와 분급
+
+판처럼 납작한 플레이크를 기계적으로 다듬어 둥근 입자로 만들고 규격에 맞게 분급한다. 입자가 비슷한 크기와 적절한 모양을 가지면 일정한 질량을 고르게 전극에 싣는 데 도움이 된다. 지나치게 큰 입자나 미세 분말, 판의 모서리에서 떨어져 나간 부분은 같은 배치의 주제품으로 모두 들어가지 않는다. 시험에서 보고된 구형화 수율은 투입물의 입도 분포와 어떤 기준으로 제품을 분리했는지에 따라 달라진다.[^round][^gman]
+
+## 순도와 표면의 두 사양
+
+광산에서 남아 온 광물과 미량 금속을 줄이는 일은 정제의 몫이다. 열을 쓰는 방식과 화학적 정제 방식은 원광의 불순물 종류, 요구 순도, 전력과 시약, 폐수·잔류물 처리에 따라 장단점이 달라진다. 구매 규격에서는 탄소 총순도와 함께 특정 금속, 수분, 회분, 자성 이물 등을 개별적으로 제한할 수 있다. 같은 총순도라도 어떤 불순물이 남았는지가 달라지기 때문이다.[^gman][^iea][^rsc]
+
+코팅은 불순물을 빼는 공정과 역할이 다르다. 흑연 표면을 탄소계 층으로 제어해 전해액과 만나 형성하는 계면과 전극 가공성을 조정한다. 코팅 뒤에는 별도의 탄소가 더해지므로, 정제 전후의 원료 탄소 수지와 최종 코팅 제품 중량을 그대로 동일시하지 않는다.[^rsc][^gman]
+
+## 정광에서 남는 탄소를 세어 본다
+
+[선광 장](../graphite-mining/) 가정에서 원광 1톤의 탄소 80kg 가운데 72kg이 정광에 남았다. 구형 제품 분획에 이 탄소의 60%가 남고, 정제 중 그 탄소의 95%가 보전된다고 두면, 코팅 전 제품의 함유 탄소는 약 41.0kg이다. 가정한 탄소 순도 99.95%를 적용하면 코팅 전 제품 총질량은 약 41.1kg이다. 원광 탄소의 약 51.3%가 이 제품에 들어간 셈이다. 각 비율은 교육용 가정이며, 잘려 나온 미분의 판매나 사내 재투입은 별도 흐름으로 기록한다.[^assume]
+
+광산과 음극재 공장을 연결해 평가할 때는 **정광 처리 용량 → 규격에 든 정제품 수율 → 코팅 후 물성 → 고객 승인 → 실제 출하**를 차례로 확인한다. 건물과 설비가 준비된 때와 새 공급처가 전지에 양산 채택되어 반복 출하하는 때가 서로 다를 수 있다.[^iea][^poscochain]
+
+<Box kind="summary">
+
+1. 음극재 규격은 탄소 순도 한 숫자로 정해지지 않는다.
+2. 구형화와 분급은 입자 모양과 크기를 조절하면서 미분을 만든다.
+3. 정제는 불순물을, 표면 코팅은 계면과 가공성을 주로 다룬다.
+4. 가정한 원광 1톤에서 코팅 전 약 41kg의 정제품을 얻는다.
+5. 정광 시설 능력과 고객 승인된 음극재의 출하량을 구분한다.
+
+</Box>
+
+[^gman]: [아르곤 국립연구소, Material and Energy Flows in the Production of Cathode and Anode Materials for Lithium Ion Batteries](https://publications.anl.gov/anlpubs/2015/10/121442.pdf) · 천연·인조흑연 제조 공정.
+[^rsc]: [The success story of graphite as a lithium-ion anode material](https://pubs.rsc.org/en/content/articlehtml/2020/se/d0se00175a) · 흑연 음극의 층간 삽입, 372 mAh/g, 계면과 급속 충전.
+[^iea]: [IEA, Global Critical Minerals Outlook 2026, Graphite](https://iea.blob.core.windows.net/assets/19c60aa0-ee07-4a20-a138-33c967ac5008/GlobalCriticalMineralsOutlook2026.pdf#page=164) · 2025년 실적과 2026년 시나리오, 164~173쪽.
+[^round]: [Increasing the yields of natural flake graphite spheronization with the NARA Hybridization System](https://www.sciencedirect.com/science/article/pii/S092188312500336X) · 흑연 구형화 연구, 한 공정 사례.
+[^assume]: [이 책의 비교 계산](../ledger/) · 설명용 원광 조건과 질량수지. 실측 광산 평균 아님.
+[^poscochain]: [포스코그룹 뉴스룸, POSCO FUTURE M’s Anode Material Competitiveness through Technology and Supply Chain Synergies](https://newsroom.posco.com/en/posco-future-ms-anode-material-competitiveness-through-technology-and-supply-chain-synergies-expert-perspective/) · 천연·인조 음극재 공급망 회사 설명.
