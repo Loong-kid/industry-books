@@ -1,0 +1,96 @@
+---
+title: "시세판이 없는 금속의 값"
+part: p4
+order: 15
+question: "거래소 시세가 없는 베릴륨의 값은 어떻게 추정하고, 2023년에 왜 두 배로 뛰었나?"
+goals:
+  - "미국 지질조사국 단가가 수입 통관 자료로 만든 추정치임을 안다"
+  - "2002~2025년 명목 · 실질 가격 흐름을 읽는다"
+  - "2023년 급등을 수입 구성 변화와 함께 해석한다"
+status: draft
+updated: 2026-12-12
+asOf: 2026-12-12
+---
+
+구리 · 알루미늄 · 니켈은 런던금속거래소 시세판에 매일 값이 뜬다. 베릴륨은 그런 시세판이 없다. 한 해 430톤, 파는 회사가 손에 꼽히는 시장에서 값은 회사와 고객 사이 계약으로 정해지고 공개되지 않는다.
+
+## 통관 자료로 만든 값
+
+그래서 이 책은 미국 지질조사국의 구리-베릴륨 모합금 연평균 단가를 쓴다. 미국으로 들어온 모합금의 통관 무게와 신고 가격으로 계산하고, 베릴륨 함량을 4%로 가정해 베릴륨 1kg 값으로 환산한 뒤 유효숫자 둘로 반올림한 값이다.[^mcs] <Claim level="official" />
+
+이 값에는 한계가 셋 있다.
+
+1. 모합금 속 구리 값까지 들어 있다. 베릴륨 4%에 구리 96%다.
+2. 수입품의 값이라, 어느 나라에서 어떤 제품이 들어왔느냐에 따라 흔들린다.
+3. 실제 함량이 4%가 아니면 환산값이 틀어진다.
+
+2001년 미국 시장의 진공 주조 베릴륨 덩어리는 1kg당 약 745달러였다.[^wbe] <Claim level="peer" /> 금속 덩어리 값과 모합금 환산 단가는 서로 다른 물건의 값이다.
+
+## 24년의 흐름
+
+<BePriceHistory />
+
+계산기의 명목 값은 미국 지질조사국 여러 판에서 모았다.[^mcsold] <Claim level="official" /> 2014년까지는 1파운드당 달러로 실려 있어 2.20462를 곱해 1kg당으로 바꿨다. 실질 값은 미국 소비자물가지수로 2025년 달러로 바꾼 이 책의 계산이다.[^fred] <Claim level="official" /> 2025년 물가지수는 11개월 평균이다.
+
+| 연도 | 명목(달러/kg) | 실질(2025년 달러/kg) |
+|---|---|---|
+| 2002 | 271 | 485 |
+| 2005 | 218 | 359 |
+| 2010 | 503 | 743 |
+| 2017 | 640 | 841 |
+| 2022 | 660 | 726 |
+| 2023 | 1,400 | 1,479 |
+| 2025 | 1,600 | 1,600 |
+
+## 세 구간
+
+첫 구간(2002~2009년)은 1kg당 200~350달러대였다. 실질로는 2005년 359달러가 바닥이다. 둘째 구간(2010~2022년)은 450~680달러대로 한 단계 올라 머물렀다. 셋째 구간은 2023년에 시작한다. 단가가 660달러에서 1,400달러로 한 해에 두 배 넘게 뛰었고, 2025년 1,600달러까지 올랐다.[^mcs] <Claim level="official" />
+
+## 2023년에 무슨 일이
+
+미국 지질조사국 2024년판은 2023년 미국의 베릴륨 수입이 36% 줄었고, 그 이유가 카자흐스탄산 구리-베릴륨 모합금 수입의 큰 감소라고 적었다.[^mcs24] <Claim level="official" /> 미국의 베릴륨 수입량은 2021년 49톤에서 2025년 10톤까지 줄었다.[^mcs] <Claim level="official" />
+
+단가가 수입품으로 계산되니, 값싼 카자흐스탄산 모합금이 빠지면 남은 수입품의 평균 단가가 오를 수 있다. 실제로 시장 가격이 두 배가 되었는지, 수입 구성이 바뀌어 평균이 올라간 것인지는 이 숫자만으로 가를 수 없다. 이 책은 둘 다 일부씩 작용했을 것으로 본다.
+
+<Box kind="check" title="2023년 단가 급등의 원인">
+미국 지질조사국 단가가 2022년 660달러에서 2023년 1,400달러로 뛴 것이 실제 계약 가격의 상승인지, 수입 구성 변화의 착시인지 공개 자료로 가리지 못했다. 부록 D에 올렸다.
+</Box>
+
+## 값의 크기
+
+2025년 단가 1kg당 1,600달러로 따지면 미국 겉보기 소비 230톤은 약 3억 6,000만 달러다.[^mcs] <Claim level="official" /> 같은 해 미국 생산자 구리 음극의 평균 값은 1파운드당 490센트, 1kg당 약 10.8달러였다.[^mcscu] <Claim level="official" /> 베릴륨 1kg 단가는 구리 1kg의 약 150배다(이 책의 계산).
+
+<Box kind="beryllium">
+
+열다섯째 줄: 가격. 베릴륨 1kg의 모합금 환산 단가는 2002년 271달러에서 2025년 1,600달러로 명목 약 5.9배, 실질 약 3.3배가 되었다. 실질 바닥은 2005년 359달러였다. 2023년 한 해의 상승폭(약 2.1배)이 앞선 20년의 실질 상승폭보다 컸고, 그해 카자흐스탄산 모합금 수입이 크게 줄었다(모두 이 책의 계산).
+
+</Box>
+
+<Box kind="summary">
+1. 베릴륨은 거래소 시세가 없다. 이 책은 미국 지질조사국의 모합금 수입 단가를 쓴다.
+2. 그 단가는 통관 자료와 함량 4% 가정으로 만든 추정치라 수입 구성에 따라 흔들린다.
+3. 2002~2009년 200~350달러, 2010~2022년 450~680달러, 2023년 이후 1,400~1,600달러다.
+4. 2023년 급등은 카자흐스탄산 모합금 수입 급감과 겹친다. 원인은 확인하지 못했다.
+5. 24년 동안 명목 약 5.9배, 실질 약 3.3배 올랐다.
+</Box>
+
+<Quiz
+  q="이 책이 쓰는 베릴륨 가격은 무엇인가?"
+  choices={["런던금속거래소 시세", "미국 지질조사국이 모합금 수입 통관 자료로 추정한 단가", "머티리온의 공시 가격", "중국 현물 시세"]}
+  answer={1}
+  why="베릴륨은 거래소 시세가 없다. 미국 지질조사국이 모합금 수입의 무게와 신고 가격으로 계산하고 함량 4%로 환산한다."
+/>
+
+<Quiz
+  q="미국 지질조사국이 2023년 미국 베릴륨 수입 감소의 이유로 꼽은 것은?"
+  choices={["중국산 금속 수입 감소", "카자흐스탄산 구리-베릴륨 모합금 수입의 큰 감소", "브라질 녹주석 수입 중단", "일본산 산화물 수입 감소"]}
+  answer={1}
+  why="2024년판은 2023년 수입이 36% 줄었고, 그 이유가 카자흐스탄산 모합금 수입의 큰 감소라고 적었다."
+/>
+
+[^mcs]: 미국 지질조사국, 「Mineral Commodity Summaries 2026: Beryllium」(2026-02). [PDF](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-beryllium.pdf)
+[^wbe]: 위키백과, 「Beryllium」. [링크](https://en.wikipedia.org/wiki/Beryllium)
+[^mcsold]: 미국 지질조사국, 「Mineral Commodity Summaries: Beryllium」 2004 · 2007 · 2010 · 2013 · 2017 · 2020 · 2022 · 2023 · 2024 · 2025 · 2026년 판(구리-베릴륨 모합금 연평균 단가, 같은 해가 여러 판에 나오면 나중 판). [2004](https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/mineral-pubs/beryllium/berylmcs04.pdf) · [2007](https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/mineral-pubs/beryllium/berylmcs07.pdf) · [2010](https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/mineral-pubs/beryllium/mcs-2010-beryl.pdf) · [2013](https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/mineral-pubs/beryllium/mcs-2013-beryl.pdf) · [2017](https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/mineral-pubs/beryllium/mcs-2017-beryl.pdf) · [2020](https://pubs.usgs.gov/periodicals/mcs2020/mcs2020-beryllium.pdf) · [2022](https://pubs.usgs.gov/periodicals/mcs2022/mcs2022-beryllium.pdf) · [2023](https://pubs.usgs.gov/periodicals/mcs2023/mcs2023-beryllium.pdf) · [2024](https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-beryllium.pdf) · [2025](https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-beryllium.pdf) · [2026](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-beryllium.pdf)
+[^fred]: 미국 세인트루이스 연준, 「Consumer Price Index for All Urban Consumers(CPIAUCSL)」. [링크](https://fred.stlouisfed.org/series/CPIAUCSL)
+[^mcs24]: 미국 지질조사국, 「Mineral Commodity Summaries 2024: Beryllium」(2024-01). [PDF](https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-beryllium.pdf)
+[^mcscu]: 미국 지질조사국, 「Mineral Commodity Summaries 2026: Copper」(2026-02). [PDF](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf)

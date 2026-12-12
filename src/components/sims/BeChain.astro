@@ -1,0 +1,112 @@
+---
+// 베릴륨 책 20장: 광석 품위 · 회수율 · 박토비 · 제품 형태로 베릴륨 1kg 뒤의 돌 · 중간재 · 제품 무게와 값을 계산한다.
+---
+<div class="sim" id="bch-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>베릴륨 1kg 계산서: 광석에서 제품까지</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>원료<output id="bch-o-out"></output>
+        <span class="bch-btns" id="bch-o">
+          <button type="button" data-o="spor" class="on">스포 마운틴 광석</button>
+          <button type="button" data-o="spor11">스포 마운틴 2011년</button>
+          <button type="button" data-o="beryl">녹주석 정광</button>
+        </span>
+      </label>
+      <label>제품<output id="bch-p-out"></output>
+        <span class="bch-btns" id="bch-p">
+          <button type="button" data-p="0" class="on">금속</button>
+          <button type="button" data-p="1">4% 모합금</button>
+          <button type="button" data-p="2">2% 구리-베릴륨</button>
+          <button type="button" data-p="3">산화베릴륨</button>
+        </span>
+      </label>
+      <label>광석 품위(Be %)<output id="bch-g-out"></output><input id="bch-g" type="range" min="-1" max="0.7" step="0.005" value="-0.6073" /></label>
+      <label>회수율(%, 가정)<output id="bch-r-out"></output><input id="bch-r" type="range" min="50" max="98" step="0.5" value="87.5" /></label>
+      <label>박토비(덮개 암석 ÷ 광석)<output id="bch-s-out"></output><input id="bch-s" type="range" min="0" max="40" step="0.5" value="23" /></label>
+      <label>단가(베릴륨 1kg당 달러)<output id="bch-v-out"></output><input id="bch-v" type="range" min="200" max="3000" step="10" value="1600" /></label>
+    </div>
+    <svg viewBox="0 0 620 200" role="img" aria-label="베릴륨 1kg에 드는 돌, 광석, 수산화베릴륨, 제품 무게를 로그 눈금으로 견준 가로 막대">
+      <g id="bch-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>캐야 할 광석</span><strong id="bch-ore"></strong></div>
+      <div><span>덮개 암석 · 움직이는 돌 합계</span><strong id="bch-rock"></strong></div>
+      <div><span>중간재: 수산화베릴륨</span><strong id="bch-hy"></strong></div>
+      <div><span>환원에 드는 마그네슘 · 남는 플루오린화마그네슘</span><strong id="bch-mg"></strong></div>
+      <div><span>제품 무게</span><strong id="bch-prod"></strong></div>
+      <div><span>베릴륨 값 · 돌 1톤당 베릴륨 값</span><strong id="bch-val"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(스포 마운틴 0.247%, 회수율 87.5%, 박토비 23)에서 광석 약 463kg, 돌 합계 약 11.1톤이다(4 · 5장).</li>
+      <li>"녹주석 정광"을 누르자. 미국 지질조사국이 생산 환산에 쓰는 함량 4%를 넣었다. 광석이 약 29kg으로 줄고, 손으로 골라낸 정광이라 박토비는 0으로 두었다.</li>
+      <li>제품을 "2% 구리-베릴륨"으로 바꾸자. 같은 1kg이 합금 50kg이 된다(8장). 돌 11톤에서 합금 50kg이다.</li>
+      <li>단가를 660달러(2022년)로 내리자. 돌 1톤당 베릴륨 값이 약 60달러로, 1,600달러일 때의 절반이 안 된다(15장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">스포 마운틴 품위: 0.247%(머티리온 2020년 말 매장량), 0.265%(미국 지질조사국, 2011년 말). 회수율 87.5%는 머티리온 과거 공시의 87~88%에서 잡은 이 책의 가정이다. 박토비 23 대 1은 미국 지질조사국 PP1802-E(2017)가 인용한 값이다. 녹주석 정광 4%는 미국 지질조사국이 광산 생산을 베릴륨 함량으로 환산할 때 쓰는 가정이고, 공업용 녹주석은 최대 약 5%다. 중간재 · 마그네슘 · 플루오린화마그네슘은 반응식과 원자량으로 계산했고(정련 손실은 뺐다) 마그네슘 환원은 금속을 만들 때만 든다. 산화베릴륨은 베릴륨 36.0%다. 단가 기본값은 미국 지질조사국 2025년 모합금 연평균 단가다.</p>
+</div>
+<style is:global>
+  #bch .bch-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #bch .bch-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #bch .bch-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  #bch svg { width: 100%; height: auto; }
+  #bch svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('bch-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['g', 'r', 's', 'v'];
+    const inp: Record<string, HTMLInputElement> = {}; ids.forEach((k) => { inp[k] = $('bch-' + k) as HTMLInputElement; });
+    const ORE: Record<string, Record<string, number>> = { spor: { g: 0.247, r: 87.5, s: 23 }, spor11: { g: 0.265, r: 87.5, s: 23 }, beryl: { g: 4, r: 87.5, s: 0 } };
+    const PNAME = ['금속', '4% 모합금', '2% 구리-베릴륨', '산화베릴륨'];
+    const PMASS = [1, 25, 50, 2.775];
+    let p = 0;
+    const kg = (v: number) => v >= 1000 ? `${(v / 1000).toLocaleString('ko-KR', { maximumFractionDigits: 1, minimumFractionDigits: 1 })}톤` : v >= 10 ? `${Math.round(v).toLocaleString('ko-KR')}kg` : `${v.toFixed(2)}kg`;
+    const n0 = (v: number) => Math.round(v).toLocaleString('ko-KR');
+    function upd() {
+      const g = Math.pow(10, +inp.g.value), r = +inp.r.value, s = +inp.s.value, v = +inp.v.value;
+      $('bch-g-out').textContent = `${g < 1 ? g.toFixed(3) : g.toFixed(2)}%`; $('bch-r-out').textContent = `${r}%`; $('bch-s-out').textContent = `${s}`; $('bch-v-out').textContent = `${n0(v)}달러`;
+      const ore = 1 / (g / 100 * r / 100), ob = ore * s, rock = ore + ob;
+      $('bch-ore').textContent = kg(ore);
+      $('bch-rock').textContent = `${kg(ob)} · ${kg(rock)}`;
+      $('bch-hy').textContent = '4.77kg';
+      $('bch-mg').textContent = p === 0 ? '2.70kg · 6.91kg' : '필요 없음(이 제품)';
+      $('bch-prod').textContent = `${kg(PMASS[p])}(${PNAME[p]})`;
+      $('bch-val').textContent = `${n0(v)}달러 · 돌 1톤당 약 ${n0(v / (rock / 1000))}달러`;
+      const dr = $('bch-draw'); dr.innerHTML = '';
+      const X0 = 150, X1 = 560, L0 = 0, L1 = 5;
+      const sx = (m: number) => X0 + ((Math.log10(Math.max(m, 1)) - L0) / (L1 - L0)) * (X1 - X0);
+      const rows: [string, number, string][] = [['움직이는 돌', rock, 'var(--ink-2)'], ['광석', ore, 'var(--accent)'], ['수산화베릴륨', 4.774, 'var(--line)'], [PNAME[p], PMASS[p], 'var(--qday)'], ['베릴륨', 1, 'var(--ink)']];
+      for (let q = 0; q <= 5; q++) {
+        dr.appendChild(el('line', { x1: sx(10 ** q), x2: sx(10 ** q), y1: 18, y2: 176, stroke: 'var(--line)', 'stroke-dasharray': '2 3' }));
+        dr.appendChild(el('text', { x: sx(10 ** q), y: 190, 'text-anchor': 'middle' }, q < 3 ? `${10 ** q}kg` : `${10 ** (q - 3)}t`.replace('1t', '1톤').replace('10t', '10톤').replace('100t', '100톤')));
+      }
+      rows.forEach(([name, m, col], q) => {
+        const y = 22 + q * 31;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 14, 'text-anchor': 'end' }, name));
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(2, sx(m) - X0), height: 20, fill: col }));
+        dr.appendChild(el('text', { x: Math.min(sx(m) + 6, X1 + 2), y: y + 14 }, kg(m)));
+      });
+      dr.appendChild(el('text', { x: 8, y: 12 }, '베릴륨 1kg당 무게(로그 눈금)'));
+    }
+    document.querySelectorAll<HTMLButtonElement>('#bch-o button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#bch-o button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); const o = ORE[b.dataset.o as string];
+      inp.g.value = String(Math.log10(o.g)); inp.r.value = String(o.r); inp.s.value = String(o.s);
+      $('bch-o-out').textContent = b.textContent; upd();
+    }));
+    document.querySelectorAll<HTMLButtonElement>('#bch-p button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#bch-p button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); p = +(b.dataset.p as string); $('bch-p-out').textContent = b.textContent; upd();
+    }));
+    $('bch-o-out').textContent = '스포 마운틴 광석'; $('bch-p-out').textContent = '금속';
+    ids.forEach((k) => inp[k].addEventListener('input', upd));
+    upd();
+  }
+</script>

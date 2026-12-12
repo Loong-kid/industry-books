@@ -1,0 +1,93 @@
+---
+// 베릴륨 책 15장: 2002~2025년 미국 지질조사국 구리-베릴륨 모합금 연평균 단가(베릴륨 1kg당, 명목 · 2025년 달러 실질).
+---
+<div class="sim" id="bph-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>베릴륨 단가 24년: 해마다 짚어 보기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>보기<output id="bph-mode-out"></output>
+        <span class="bph-btns" id="bph-mode">
+          <button type="button" data-m="nom" class="on">명목(달러/kg)</button>
+          <button type="button" data-m="real">실질(2025년 달러/kg)</button>
+        </span>
+      </label>
+      <label>해 고르기<output id="bph-i-out"></output>
+        <input id="bph-i" type="range" min="0" max="23" step="1" value="23" />
+      </label>
+    </div>
+    <svg viewBox="0 0 620 270" role="img" aria-label="2002년부터 2025년까지 베릴륨 1kg당 구리-베릴륨 모합금 단가 막대 그래프. 2023년에 두 배 넘게 뛴다">
+      <g id="bph-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>고른 해 단가(이 보기)</span><strong id="bph-p"></strong></div>
+      <div><span>4% 모합금 25kg 속 베릴륨 1kg 값</span><strong id="bph-c"></strong></div>
+      <div><span>전년 대비</span><strong id="bph-y"></strong></div>
+      <div><span>24년 최고 · 최저(이 보기)</span><strong id="bph-mm"></strong></div>
+      <div><span>고른 해에서 2025년까지</span><strong id="bph-ch"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"실질"로 바꾸고 2005년을 고르자. 2025년 달러로 약 359달러, 24년 가운데 가장 싸다.</li>
+      <li>2023년을 고르자. 전년보다 약 112% 올랐다. 그해 미국 지질조사국은 카자흐스탄산 모합금 수입이 크게 줄었다고 적었다(15장).</li>
+      <li>"명목"에서 2002년을 고르자. 2025년까지 약 5.9배다. "실질"로 바꾸면 약 3.3배로 줄어든다.</li>
+      <li>2010~2022년을 차례로 넘겨 보자. 13년 동안 명목 450~680달러 사이에 머물렀다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">자료: 미국 지질조사국 「Mineral Commodity Summaries: Beryllium」 여러 판의 구리-베릴륨 모합금 연평균 단가(같은 해가 여러 판에 나오면 나중 판). 미국으로 들어온 모합금의 통관 무게와 신고 가격으로 계산하고 베릴륨 함량을 4%로 가정한 추정치로, 유효숫자 둘로 반올림되어 있다. 2014년까지는 파운드당 달러라 2.20462를 곱했다. 실질은 미국 소비자물가지수(CPIAUCSL, FRED) 연평균으로 2025년 달러로 바꿨고, 2025년은 11개월 평균이다. 수입품의 값이라 수입 구성이 바뀌면 시장 가격이 그대로여도 움직일 수 있다.</p>
+</div>
+<style is:global>
+  #bph .bph-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #bph .bph-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #bph .bph-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  #bph svg { width: 100%; height: auto; }
+  #bph svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('bph-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const D: { nom: number[]; real: number[] } = {"nom":[271,249,276,218,282,317,351,340,503,448,450,459,474,490,510,640,590,620,620,680,660,1400,1500,1600],"real":[485,436,470,359,450,492,525,510,743,641,631,634,645,666,684,841,757,781,771,808,726,1479,1540,1600]};
+    const N = D.nom.length, Y0 = 2002;
+    let mode: 'nom' | 'real' = 'nom';
+    const iE = $('bph-i') as HTMLInputElement;
+    const n0 = (v: number) => Math.round(v).toLocaleString('ko-KR');
+    function upd() {
+      const S = mode === 'nom' ? D.nom : D.real, i = +iE.value;
+      $('bph-i-out').textContent = `${Y0 + i}년`;
+      $('bph-p').textContent = `${n0(S[i])}달러/kg`;
+      $('bph-c').textContent = `약 ${n0(S[i])}달러`;
+      $('bph-y').textContent = i === 0 ? '자료 시작' : `${S[i] >= S[i - 1] ? '+' : ''}${((S[i] / S[i - 1] - 1) * 100).toFixed(0)}%`;
+      let mx = 0, mn = 0; S.forEach((v, k) => { if (v > S[mx]) mx = k; if (v < S[mn]) mn = k; });
+      $('bph-mm').textContent = `${n0(S[mx])}(${Y0 + mx}) · ${n0(S[mn])}(${Y0 + mn})`;
+      const r = S[N - 1] / S[i];
+      $('bph-ch').textContent = i === N - 1 ? '같은 해' : `${r.toFixed(1)}배`;
+      const dr = $('bph-draw'); dr.innerHTML = '';
+      const X0 = 48, X1 = 604, T = 22, B = 226, ymax = 1800, step = 300;
+      const bw = (X1 - X0) / N;
+      const sy = (v: number) => B - (v / ymax) * (B - T);
+      for (let v = 0; v <= ymax; v += step) {
+        dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'var(--line)', 'stroke-dasharray': v ? '2 3' : '' }));
+        dr.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, n0(v)));
+      }
+      S.forEach((v, k) => {
+        const x = X0 + k * bw + 1.5;
+        dr.appendChild(el('rect', { x, y: sy(v), width: bw - 3, height: B - sy(v), fill: k === i ? 'var(--qday)' : 'var(--accent)', opacity: k === i ? 1 : 0.8 }));
+        if ((Y0 + k) % 4 === 2 || k === N - 1) dr.appendChild(el('text', { x: x + (bw - 3) / 2, y: B + 14, 'text-anchor': 'middle' }, `${Y0 + k}`));
+      });
+      const xi = X0 + i * bw + bw / 2;
+      dr.appendChild(el('text', { x: Math.max(X0 + 30, Math.min(X1 - 30, xi)), y: sy(S[i]) - 6, 'text-anchor': 'middle', fill: 'var(--ink)' }, n0(S[i])));
+      dr.appendChild(el('text', { x: 8, y: 12 }, mode === 'nom' ? '베릴륨 1kg당 달러(명목)' : '베릴륨 1kg당 2025년 달러(실질)'));
+    }
+    document.querySelectorAll<HTMLButtonElement>('#bph-mode button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#bph-mode button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); mode = b.dataset.m as 'nom' | 'real'; $('bph-mode-out').textContent = b.textContent; upd();
+    }));
+    $('bph-mode-out').textContent = '명목(달러/kg)';
+    iE.addEventListener('input', upd);
+    upd();
+  }
+</script>
