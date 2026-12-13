@@ -42,7 +42,7 @@
       <li>지금 나이를 70세로 올리고 기울기를 25% 줄여 보자. 평생 느리게 늙었다고 보는 계산이라, 지금 나이의 위험도 함께 낮아진다.</li>
     </ol>
   </div>
-  <p class="sim-assume">모형: 한 해 사망 위험 = 바깥 위험 + a · e^(기울기 × 나이). 기울기 0.085(사망률 두 배 시간 약 8년, 위키백과), a는 2024년 한국 생명표 기대수명 83.7년에 맞춘 이 책의 값(약 0.0000369), 바깥 위험 기본값 연 0.02%는 이 책의 가정이다. 기울기 줄이기는 평생 그 속도였던 것으로 계산한다(부록 A의 평생 방식). 되감기는 되감는 나이부터 몸의 나이를 그만큼 낮추고 그 뒤 같은 속도로 다시 늙는다. 노화 멈춤은 그 나이의 위험이 평생 이어진다. 이 모형은 100세 넘는 생존을 실제보다 크게 잡는다. 남은 해는 0.1년 간격 수치 적분이고, 노화가 멈춘 뒤의 꼬리는 식으로 더했다.</p>
+  <p class="sim-assume">모형: 한 해 사망 위험 = 바깥 위험 + a · e^(기울기 × 나이). 기울기 0.085(사망률 두 배 시간 약 8년, 위키백과), a는 2024년 한국 생명표 기대수명 83.7년에 맞춘 이 책의 값(약 0.0000369), 바깥 위험 기본값 연 0.02%는 이 책의 가정이다. 기울기 줄이기는 평생 그 속도였던 것으로 계산한다(부록 A의 평생 방식). 되감기는 되감는 나이부터 몸의 나이를 그만큼 낮추고 그 뒤 같은 속도로 다시 늙는다. 노화 멈춤은 그 나이의 위험이 평생 이어진다. 이 모형은 100세 넘는 생존을 실제보다 크게 잡는다. 남은 해는 0.05년 간격 수치 적분이고, 노화가 멈춘 뒤의 꼬리는 식으로 더했다.</p>
 </div>
 <style is:global>
   #blt .blt-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
@@ -59,19 +59,19 @@
     const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
     const A = 3.692e-5, B0 = 0.085;
     const nf = (v: number, d = 0) => v.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
-    const pct = (p: number) => p >= 0.1 ? `${nf(p * 100, 1)}%` : p >= 0.001 ? `${nf(p * 100, 2)}%` : p > 0 ? `${(p * 100).toExponential(1)}%` : '0%';
+    const pct = (p: number) => { const v = p * 100; if (v >= 10) return `${nf(v, 1)}%`; if (v >= 1e-6) return `${Number(v.toPrecision(2))}%`; return v > 0 ? '0.000001% 미만' : '0%'; };
     const ids = ['age', 'sl', 'rx', 'rn', 'st', 'lam'];
     const I: Record<string, HTMLInputElement> = {};
     ids.forEach((k) => { I[k] = $('blt-' + k) as HTMLInputElement; });
     type Sc = { b: number; rx: number; rn: number; st: number; lam: number };
     function run(age: number, s: Sc) {
-      const dt = 0.1; let x = age, S = 1, e = 0, med = -1, p100 = age >= 100 ? 1 : -1, p122 = age >= 122 ? 1 : -1;
+      const dt = 0.05; let x = age, S = 1, e = 0, med = -1, p100 = age >= 100 ? 1 : -1, p122 = age >= 122 ? 1 : -1;
       const pts: number[][] = [[x, 1]];
       const bio = (x: number) => { let v = Math.min(x, s.st); if (s.rn > 0 && x >= s.rx) v = Math.max(0, v - s.rn); return v; };
       const mu = (x: number) => s.lam + A * Math.exp(s.b * bio(x));
       while (x < 600 && S > 1e-9) {
-        const m = mu(x + dt / 2), S2 = S * Math.exp(-m * dt);
-        e += (S + S2) / 2 * dt;
+        const m = mu(x), S2 = S * Math.exp(-m * dt);
+        e += S * dt;
         if (med < 0 && S2 <= 0.5) med = x + dt * (S - 0.5) / (S - S2);
         x += dt; S = S2;
         if (p100 < 0 && x >= 100 - 1e-9) p100 = S;
@@ -103,7 +103,7 @@
       $('blt-p').textContent = `${pct(r.p100)} · ${pct(r.p122)}`;
       $('blt-mu').textContent = pct(r.mu0);
       const dr = $('blt-draw'); dr.innerHTML = '';
-      const X0 = 46, X1 = 604, T = 22, Bt = 214, xmax = 150;
+      const X0 = 46, X1 = 604, T = 34, Bt = 214, xmax = 150;
       const sx = (v: number) => X0 + (v - age) / (xmax - age) * (X1 - X0);
       const sy = (p: number) => Bt - p * (Bt - T);
       for (let p = 0; p <= 1.0001; p += 0.25) {
@@ -111,11 +111,12 @@
         dr.appendChild(el('text', { x: X0 - 6, y: sy(p) + 4, 'text-anchor': 'end' }, `${Math.round(p * 100)}%`));
       }
       for (let v = Math.ceil(age / 10) * 10; v <= xmax; v += 10) {
+        if (v - age < 4) continue;
         dr.appendChild(el('text', { x: sx(v), y: Bt + 14, 'text-anchor': 'middle' }, `${v}`));
       }
       [100, 122].forEach((v) => { if (v > age) {
         dr.appendChild(el('line', { x1: sx(v), x2: sx(v), y1: T, y2: Bt, stroke: 'var(--ink-2)', 'stroke-dasharray': '3 3', opacity: 0.6 }));
-        dr.appendChild(el('text', { x: sx(v) + 3, y: T + 10 }, `${v}세`));
+        dr.appendChild(el('text', { x: sx(v) + 3, y: T + 12 }, `${v}세`));
       } });
       const path = (pts: number[][]) => pts.filter((q) => q[0] <= xmax).map((q, k) => `${k ? 'L' : 'M'}${sx(q[0]).toFixed(1)},${sy(q[1]).toFixed(1)}`).join('');
       dr.appendChild(el('path', { d: path(r0.pts), fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 1.5, opacity: 0.6 }));

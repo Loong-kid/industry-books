@@ -52,7 +52,7 @@
     const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
     const A = 3.692e-5, B0 = 0.085;
     const nf = (v: number, d = 0) => v.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
-    const pct = (p: number) => p >= 0.1 ? `${nf(p * 100, 1)}%` : p >= 0.001 ? `${nf(p * 100, 2)}%` : p > 0 ? `${(p * 100).toExponential(1)}%` : '0%';
+    const pct = (p: number) => { const v = p * 100; if (v >= 10) return `${nf(v, 1)}%`; if (v >= 1e-6) return `${Number(v.toPrecision(2))}%`; return v > 0 ? '0.000001% 미만' : '0%'; };
     const LAM = 0.0002;
     let za = 1.959964, zb = 0.841621;
     const hrE = $('bts-hr') as HTMLInputElement, agE = $('bts-age') as HTMLInputElement, yE = $('bts-y') as HTMLInputElement;
@@ -78,14 +78,14 @@
       const g = e30(Math.max(30, age), hr);
       $('bts-g').textContent = `${nf(g, 1)}년(${g - E0 >= 0 ? '+' : ''}${nf(g - E0, 1)}년)`;
       const dg = $('bts-draw'); dg.innerHTML = '';
-      const X0 = 56, X1 = 604, T = 22, Bt = 204, h0 = 0.5, h1 = 0.98, lmin = 2, lmax = 7;
+      const X0 = 72, X1 = 604, T = 34, Bt = 204, h0 = 0.5, h1 = 0.98, lmin = 2, lmax = 7;
       const sx = (h: number) => X0 + (h - h0) / (h1 - h0) * (X1 - X0);
       const sy = (v: number) => Bt - (Math.log10(Math.max(v, 100)) - lmin) / (lmax - lmin) * (Bt - T);
       for (let L = lmin; L <= lmax; L++) {
         dg.appendChild(el('line', { x1: X0, x2: X1, y1: sy(10 ** L), y2: sy(10 ** L), stroke: 'var(--line)', 'stroke-dasharray': L > lmin ? '2 3' : '' }));
         dg.appendChild(el('text', { x: X0 - 6, y: sy(10 ** L) + 4, 'text-anchor': 'end' }, L >= 4 ? `${nf(10 ** (L - 4))}만` : nf(10 ** L)));
       }
-      for (let h = 0.5; h <= 0.98 + 1e-9; h += 0.1) dg.appendChild(el('text', { x: sx(h), y: Bt + 14, 'text-anchor': 'middle' }, nf(h, 1)));
+      for (let h = 0.6; h <= 0.98 + 1e-9; h += 0.1) dg.appendChild(el('text', { x: sx(h), y: Bt + 14, 'text-anchor': 'middle' }, nf(h, 1)));
       let dP = '', dN = '';
       for (let h = h0; h <= h1 + 1e-9; h += 0.005) {
         const dd = deaths(h), nn = dd / pdie(age, y, h);
