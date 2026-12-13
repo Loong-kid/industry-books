@@ -1,0 +1,61 @@
+---
+title: "축삭의 구슬마다 도파민이 나올까"
+part: p1
+order: 3
+question: "활동전위가 축삭을 지나갔는데도 방출이 일어나지 않을 수 있는 이유는 무엇일까?"
+goals: ["소포의 농축과 막 융합을 나눈다.","도파민 방출 지점의 구조와 주변 확산을 연결한다."]
+status: draft
+updated: 2026-12-13
+asOf: 2026-12-13
+---
+
+카페 알림에 중뇌 세포 하나가 짧게 발화했다고 하자. 축삭 끝까지 전기 신호가 도달했다. 이제 그곳에 도파민이 얼마나 쌓일지 알아내려면 소포가 얼마나 차 있는지, 방출 준비가 된 곳이 얼마나 많은지, 방출된 뒤 얼마나 빨리 사라지는지 알아야 한다.
+
+## 소포 안에 산성 환경을 만드는 이유
+
+세포질에 흩어진 분자를 작은 막주머니 안에 모으려면 에너지가 든다. 소포막의 양성자 펌프가 ATP를 써서 수소 이온을 안으로 옮긴다. 생겨난 전기화학적 기울기를 <Term en="vesicular monoamine transporter 2" tip="소포막의 양성자 기울기를 이용해 모노아민을 안으로 옮기는 단백질">VMAT2</Term>가 이용한다. 수소 이온이 나오는 과정과 모노아민이 들어가는 과정이 결합돼 있다.[^dsyn]
+
+이 구조에서는 합성 효소가 정상이어도 저장에 문제가 생길 수 있다. 1장에서 동물의 움직임을 줄인 레세르핀은 소포 모노아민 운반을 방해한다. 세포질에 남은 분자는 대사되기 쉽다. ‘만들었는데 왜 내보낼 수 없는가’라는 질문의 답이 여기에 있다.[^dorg][^dsyn]
+
+## 전기 신호와 분자 신호 사이
+
+활동전위가 도착하면 전압에 반응하는 칼슘 통로가 열린다. 통로 주변에서 칼슘 농도가 빠르게 올라가고 준비된 소포의 칼슘 감지 단백질이 반응한다. 두 막을 가까이 당기는 SNARE 단백질 복합체가 관여한 융합이 일어나면 소포 속 분자가 바깥으로 나온다. 축삭 안의 전류와 축삭 밖의 도파민 사이에는 이 확률적인 사건이 끼어 있다.[^dvol_1]
+
+현미경으로 보면 선조체 도파민 축삭에 구슬처럼 부푼 부분이 많다. 이를 팽대부라고 한다. 소포가 모여 있는 팽대부가 있다고 해서 모두가 똑같이 빠른 방출을 맡지는 않는다. 2018년 류 연구진은 생쥐에서 RIM 등 방출 장치를 조직하는 단백질이 도파민 팽대부 가운데 약 30%에서 함께 모여 있고 빠른 방출에 중요하다는 결과를 냈다. <Claim level="peer" />[^dves]
+
+## 분자는 한 지점에서 나와 넓게 퍼질 수 있다
+
+고전적인 시냅스 그림에서는 맞은편 세포막의 수용체가 방출 지점과 마주 본다. 도파민은 그보다 떨어진 곳의 수용체에도 닿는다. 이처럼 세포 사이 공간을 따라 퍼져 영향을 주는 방식을 <Term en="volume transmission" tip="분자가 세포외 공간을 통해 이동해 방출 지점에서 떨어진 수용체에도 영향을 주는 전달">용적 전달</Term>이라고 한다.[^dms_1]
+
+잉크 한 방울이 물컵 전체에 퍼지는 비유는 출발점만 설명한다. 뇌 조직에는 세포막이 촘촘하며 이동 중인 분자를 흡수하는 운반체도 많다. 가까운 곳에서 짧고 높은 농도를 본 수용체와 멀리서 완만한 변화를 본 수용체가 같은 경험을 했다고 할 수 없다.
+
+2026년에는 생쥐에서 넓게 퍼지는 전달과 국소 전달의 역할을 행동 수준에서 구별한 연구가 나왔다. [24장](../frontier/)에서 넓은 영역의 센서 신호가 줄어도 일부 학습이 남은 이유를 다시 검토한다.[^dvp]
+
+<Box kind="summary">
+
+1. 소포막 펌프가 ATP로 양성자 기울기를 만든다.
+2. VMAT2는 이 기울기를 이용한다.
+3. 칼슘 유입과 소포 융합이 전기 신호를 분자 방출로 잇는다.
+4. 축삭 팽대부 수와 빠른 방출 지점 수는 다를 수 있다.
+5. 국소 방출과 넓은 확산은 한 사건 안에서 함께 일어날 수 있다.
+
+</Box>
+
+<Quiz
+  q="세포질 도파민은 있는데 소포 안으로 모이지 않는다. 먼저 살필 것은?"
+  choices={["VMAT2와 양성자 기울기","DAT와 세포막 전압","D2 수용체와 결합률","MAO와 산화 생성물"]}
+  answer={0}
+  why="VMAT2가 소포막을 가로질러 운반한다. DAT는 세포 밖에서 세포질로 회수한다."
+/>
+
+[^dsyn]: [Dopamine synthesis and transport: current and novel therapeutics for parkinsonisms](https://pmc.ncbi.nlm.nih.gov/articles/PMC11346439/) (2026-12-13 확인).
+
+[^dorg]: [Four pioneers of L-dopa treatment: Arvid Carlsson, Oleh Hornykiewicz, George Cotzias, and Melvin Yahr](https://pubmed.ncbi.nlm.nih.gov/25488030/) (2026-12-13 확인).
+
+[^dvol_1]: [Mechanisms and regulation of dopamine release](https://pubmed.ncbi.nlm.nih.gov/30769276/) (2026-12-13 확인).
+
+[^dves]: [Dopamine Secretion Is Mediated by Sparse Active Zone-like Release Sites](https://pubmed.ncbi.nlm.nih.gov/29398114/) (2026-12-13 확인).
+
+[^dms_1]: [Spatial and temporal scales of dopamine transmission](https://pmc.ncbi.nlm.nih.gov/articles/PMC8220193/) (2026-12-13 확인).
+
+[^dvp]: [Distinct forms of dopamine transmission control locomotion and learning](https://pubmed.ncbi.nlm.nih.gov/42539181/) (2026-12-13 확인).

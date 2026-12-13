@@ -1,0 +1,33 @@
+---
+const rows = [
+  ['흑질선조체 경로','흑질 치밀부','등쪽 선조체','동작의 시작과 학습','movement'],
+  ['중뇌변연 경로','배쪽피개부','측좌핵 등','기대와 접근 행동','wanting'],
+  ['중뇌피질 경로','배쪽피개부','전전두피질 등','작업기억과 선택','working'],
+  ['결절누두 경로','시상하부 활꼴핵','정중융기 → 뇌하수체 문맥','프로락틴 분비 조절','endocrine'],
+];
+---
+<figure class="da-map">
+  <figcaption>출발지에서 표적까지 <small>각 경로를 누르면 해당 장으로 이동한다.</small></figcaption>
+  {rows.map(([name,from,to,role,link])=>(
+    <a href={'../'+link+'/'}>
+      <b>{name}</b>
+      <div><span>{from}</span><i aria-hidden="true">⟶</i><span>{to}</span></div>
+      <small>{role} ↗</small>
+    </a>
+  ))}
+  <p>대표 투사를 고른 개념도다. 두 번째와 세 번째는 출발 영역이 같은 병렬 경로다. 네 번째는 정중융기부터 혈관을 거쳐 뇌하수체 전엽에 닿는다.</p>
+</figure>
+<style>
+.da-map {margin:1.6rem 0; border:1px solid var(--line);background:var(--surface);border-radius:.65rem;overflow:hidden;font-size:.92rem;line-height:1.55;word-break:keep-all}
+figcaption,.da-map p {padding:.9rem 1rem;margin:0}
+figcaption {font-weight:700;color:var(--ink)}
+.da-map a {display:grid;grid-template-columns:1fr 2.5fr 1.1fr;align-items:center;gap:.7rem;color:var(--ink);border-top:1px solid var(--line);text-decoration:none;padding:1rem}
+.da-map a:hover,.da-map a:focus-visible,figcaption {background:var(--surface-2)}
+.da-map div {display:grid;grid-template-columns:1fr auto 1.15fr;align-items:center;gap:.5rem;text-align:center}
+.da-map i,.da-map b {color:var(--accent);font-style:normal}
+.da-map i {font-size:1.4rem}
+.da-map small,.da-map p {color:var(--ink-2);font-size:.82rem;font-weight:400}
+.da-map p {border-top:1px solid var(--line)}
+figcaption small {display:block}
+@media(max-width:800px){.da-map a {grid-template-columns:auto 1fr;gap:.4rem}.da-map div {grid-row:2;grid-column:1/-1}.da-map small{text-align:right}}
+</style>

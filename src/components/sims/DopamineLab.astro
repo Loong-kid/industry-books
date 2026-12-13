@@ -1,0 +1,144 @@
+---
+interface Props {mode:'decay'|'binding'|'td'|'protein'}
+const {mode}=Astro.props;
+type Slider=[string,number,number,number,number,string];
+type Model={title:string; fields:Slider[]; cards:string[]; names:string[]; tip:string; note:string}
+const models:Record<Props['mode'],Model>={
+  decay:{
+    title:'두 번째 방출 전, 바깥에 얼마나 남았나',
+    fields:[['반으로 줄어드는 시간',1,8,1,2,'칸'],['두 방출 사이 간격',1,12,1,4,'칸'],['두 번째 방출량',0,100,5,60,'단위']],
+    cards:['두 번째 직전','두 번째 직후'],names:['기저선 위의 양'],
+    tip:'두 번째 방출을 60으로 유지하고 간격을 1칸으로 줄여 보자. 첫 방출보다 적은데도 꼭대기는 어떻게 되는가?',
+    note:'첫 방출은 100단위다. T칸마다 남은 몫이 절반이 되는 지수 감소를 가정한다. 시간과 양은 임의 단위이며 운반체 포화와 자가수용체는 제외했다.',
+  },
+  binding:{
+    title:'수용체의 자리가 절반 찼을 때',
+    fields:[['자유 분자의 농도',0,20,.5,4,''],['해리상수 Kd',1,10,1,4,'']],
+    cards:['점유율','비어 있는 비율'],names:['농도에 따른 점유율','선택한 농도'],
+    tip:'농도와 Kd를 같은 값으로 맞춰 보자. 농도를 두 배로 높이면 점유율도 두 배가 될까?',
+    note:'단일 결합 자리의 평형 모형이다. 점유율은 농도 ÷ (농도 + Kd)다. 농도와 Kd는 같은 가상 단위를 쓴다. 효능과 실제 투약량은 알 수 없다.',
+  },
+  td:{
+    title:'반복 주문에서 두 상태의 가치는 어떻게 바뀌나',
+    fields:[['학습률 α',0,1,.05,.5,''],['할인율 γ',0,1,.05,.9,''],['완료한 주문',1,20,1,3,'회']],
+    cards:['접수 가치','준비 완료 가치'],names:['접수','준비 완료'],
+    tip:'학습률을 1로 맞추고 주문을 한 번, 두 번으로 바꿔 보자. 어느 상태가 먼저 8점에 도달하는가?',
+    note:'매 주문에 8점을 받는다. 접수 가치를 먼저 고친 다음 준비 완료 가치를 고친다. 선은 주문이 끝날 때의 추정값을 잇는다. 도파민 농도가 아니다.',
+  },
+  protein:{
+    title:'생기는 속도와 사라지는 속도가 다르면',
+    fields:[['한 칸 뒤 남는 비율',0,100,5,80,'%'],['반복 횟수',1,20,1,3,'회'],['마지막 사건 뒤 시간',0,16,1,2,'칸']],
+    cards:['마지막 사건 직후','이후 남은 양'],names:['반복 구간','추가 생성이 없는 구간'],
+    tip:'남는 비율을 80%로 두고 반복 횟수를 늘려 보자. 100%일 때와 어떻게 다른가?',
+    note:'매 사건마다 가상의 단백질 1단위가 더해진다. 사건 사이와 중단 뒤 모두 같은 비율로 남는다. 실제 ΔFosB의 반감기, 사람의 회복 기간과 무관한 계산이다.',
+  },
+};
+const model=models[mode];
+---
+<div class="sim" data-dopamine={mode}>
+  <div class="sim-head"><span class="tag">계산기</span><h4>{model.title}</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      {model.fields.map(([name,min,max,step,value,unit])=><label>{name}<output>{value}{unit}</output>
+        <input type="range" aria-label={name} data-unit={unit} {min} {max} {step} {value}/>
+      </label>)}
+    </div>
+    <div class="sim-out" aria-live="polite">{model.cards.map(name=><div><span>{name}</span><strong>—</strong></div>)}</div>
+    <div class="chart" aria-hidden="true">
+      <div class="legend">{model.names.map(n=><span>{n}</span>)}</div>
+      <svg viewBox="0 0 340 145">
+        {[10,37,64,91,118].map(y=><line x1="36" x2="329" y1={y} y2={y} stroke="var(--line)"/>)}
+        <text x="31" y="14" text-anchor="end"></text><text x="31" y="121" text-anchor="end">0</text>
+        <text x="36" y="137">0</text><text x="329" y="137" text-anchor="end"></text>
+        <text x="183" y="137" text-anchor="middle">{mode==='td'?'주문 횟수':mode==='binding'?'자유 분자의 농도':'경과 시간(칸)'}</text>
+        <polyline class="one"/><polyline class="two"/><circle r="4" class="one"/><circle r="4" class="two"/>
+      </svg>
+    </div>
+    <ol class="sim-try"><li>{model.tip}</li></ol>
+    <button type="button" data-reset>처음 값</button>
+  </div>
+  <p class="sim-assume">{model.note}</p>
+</div>
+<style>
+  .chart{width:100%;max-width:34rem;margin:auto}
+  .legend{display:flex;justify-content:center;gap:1.25rem;flex-wrap:wrap;font-size:.82rem;color:var(--ink-2)}
+  .legend span::before{content:'';display:inline-block;width:1.2rem;margin-right:.35rem;vertical-align:middle;border-top:3px solid var(--accent)}
+  .legend span+span::before{border-top:3px dashed var(--ink-2)}
+  svg{display:block;width:100%;margin-top:.6rem}
+  text{font:10px system-ui;fill:var(--ink-2)}
+  .one{color:var(--accent)}.two{color:var(--ink-2)}
+  polyline{stroke:currentColor;fill:none;stroke-width:2.25;stroke-linejoin:round}
+  polyline.two{stroke-dasharray:5 3}
+  circle{fill:currentColor}
+  button{align-self:flex-start;justify-self:start;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:.4rem;color:var(--ink);font:inherit;font-size:.85rem;padding:.4rem .85rem}
+  button:hover{border-color:var(--accent)}
+</style>
+<script>
+  type Point=[number,number];
+  for(const root of document.querySelectorAll<HTMLElement>('[data-dopamine]')){
+    const mode=root.dataset.dopamine;
+    const fields=Array.from(root.querySelectorAll('input'));
+    const readings=root.querySelectorAll('output');
+    const results=root.querySelectorAll('.sim-out strong');
+    const axes=root.querySelectorAll('svg text');
+    const curves=root.querySelectorAll('polyline');
+    const dots=root.querySelectorAll('circle');
+    const fmt=(n:number)=>String(Number(n.toFixed(2)));
+    function draw(){
+      const [a,b,c]=fields.map((el,i)=>{
+        readings[i].value=el.value+el.dataset.unit;
+        el.setAttribute('aria-valuetext',readings[i].value);
+        return el.valueAsNumber;
+      });
+      const series:Point[][]=[[],[]];
+      let xmax:number,ymax:number,labels:string[];
+      if(mode==='decay'){
+        xmax=20;ymax=200;
+        const left=100*2**(-b/a);
+        labels=[fmt(left),fmt(left+c)];
+        for(let t=0;t<=xmax;t+=.125){
+          if(t===b)series[0].push([t,left]);
+          series[0].push([t,100*2**(-t/a)+(t>=b?c*2**(-(t-b)/a):0)]);
+        }
+      }else if(mode==='binding'){
+        xmax=20;ymax=100;
+        const bound=(x:number)=>100*x/(x+b);
+        labels=[fmt(bound(a))+'%',fmt(100-bound(a))+'%'];
+        for(let t=0;t<=xmax;t+=.125)series[0].push([t,bound(t)]);
+        series[1]=[[a,0],[a,bound(a)]];
+      }else if(mode==='td'){
+        xmax=c;ymax=8;
+        let order=0,ready=0;
+        for(let i=0;i<=c;i++){
+          series[0].push([i,order]);series[1].push([i,ready]);
+          if(i<c){order+=a*(b*ready-order);ready+=a*(8-ready)}
+        }
+        labels=[fmt(order)+'점',fmt(ready)+'점'];
+      }else{
+        xmax=b+c;
+        let x=0;
+        series[0].push([0,x]);
+        for(let i=1;i<=b;i++){x=x*a/100+1;series[0].push([i,x])}
+        ymax=Math.ceil(x);
+        for(let t=0;t<=c;t++)series[1].push([b+t,x*(a/100)**t]);
+        labels=[fmt(x),fmt(x*(a/100)**c)];
+      }
+      axes[0].textContent=String(ymax);
+      axes[3].textContent=String(xmax);
+      series.forEach((s,i)=>{
+        results[i].textContent=labels[i];
+        const coords=s.map(([x,y])=>[36+293*x/xmax,118-108*y/ymax]);
+        curves[i].setAttribute('points',coords.map(pair=>pair.join(',')).join(' '));
+        const last=coords[coords.length-1];
+        dots[i].style.display=last?'':'none';
+        if(last){dots[i].setAttribute('cx',String(last[0]));dots[i].setAttribute('cy',String(last[1]))}
+      });
+    }
+    root.addEventListener('input',draw);
+    root.querySelector('[data-reset]')?.addEventListener('click',()=>{
+      fields.forEach(f=>f.value=f.defaultValue);
+      draw();
+    });
+    draw();
+  }
+</script>

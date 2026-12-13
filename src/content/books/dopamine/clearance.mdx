@@ -1,0 +1,64 @@
+---
+title: "방출량이 같아도 농도는 달라진다"
+part: p1
+order: 4
+question: "도파민이 많이 검출됐다면 신경세포가 더 많이 내보낸 것일까?"
+goals: ["재흡수와 대사의 장소를 구분한다.","선조체와 전전두피질에서 제거 경로가 다른 이유를 설명한다."]
+status: draft
+updated: 2026-12-13
+asOf: 2026-12-13
+---
+
+세면대에 물이 고이면 수도꼭지와 배수구를 모두 살펴본다. 도파민 측정값도 비슷하다. 센서 주변의 분자는 방출되거나 다른 곳에서 확산돼 들어오고, 운반체를 거쳐 세포 안으로 들어가거나 이웃 공간으로 퍼져 나간다. 물과 다른 점은 회수한 분자를 같은 세포가 다시 쓸 수 있다는 것이다.
+
+## 두 막을 가로지르는 두 운반체
+
+<Term en="dopamine transporter" tip="세포막에서 세포외 도파민을 세포질로 회수하는 운반체">DAT</Term>는 축삭의 세포막에 있다. 나트륨과 염화 이온의 이동에 도파민 수송을 결합한다. 회수한 도파민을 소포에 담는 다음 단계에서 VMAT2가 등장한다. 둘을 통틀어 재흡수라고 부르면 약물이 어느 막에서 작용했는지가 사라진다.[^dsyn]
+
+|단백질|가로지르는 막|도파민의 도착지|기울기의 원천|
+|---|---|---|---|
+|DAT|뉴런의 세포막|세포질|세포막 양쪽의 이온 분포와 전압|
+|VMAT2|저장 소포의 막|소포 내부|양성자 펌프가 만든 기울기|
+
+저농도에서는 주변 농도가 높을수록 운반체와 만날 기회가 늘어난다. 그러나 일할 수 있는 운반체가 대부분 사용 중이면 농도가 두 배가 돼도 같은 시간에 회수하는 양은 두 배가 되기 어렵다. 다음 장의 지수 감소 모형이 모든 상황에 맞지 않는 이유다.[^dvol]
+
+## 같은 운반체가 두 물질을 옮긴다
+
+선조체에서는 DAT가 빠른 회수의 큰 몫을 맡는다. 전전두피질처럼 DAT가 상대적으로 적은 곳에서는 노르아드레날린 운반체 NET가 도파민도 상당량 옮길 수 있다. 모론 연구진은 운반체가 결여된 생쥐의 부위별 조직을 비교해 이 차이를 보였다. <Claim level="peer" />[^ddat]
+
+따라서 ‘노르아드레날린 운반체에 작용한다’는 설명과 ‘전전두피질의 도파민 신호에 영향을 줄 수 있다’는 설명은 양립한다. 운반체의 이름은 주로 알려진 기질을 가리킨다. 그 이름 하나로 모든 뇌 영역에서 나타날 효과를 예측하기 어렵다.
+
+## DOPAC과 HVA가 말해 주는 것
+
+세포질의 도파민이 미토콘드리아 바깥막의 모노아민 산화효소(MAO)를 만나면 아민기가 있던 쪽에 알데하이드가 생긴다. 생성물 DOPAL은 반응성이 크다. 알데하이드 탈수소효소가 이를 산으로 바꾸면 DOPAC이 된다. 카테콜-O-메틸전달효소(COMT)가 메틸기를 붙이는 경로를 거쳐 호모바닐산(HVA)으로 이어진다. 메틸화가 먼저 일어나 3-MT를 거치는 길도 있다.[^dsyn][^dsyn_1][^dox2]
+
+대사산물은 분자가 거쳐 간 길의 흔적이다. 한 시점의 HVA 양에는 이전에 생성된 양과 그 뒤 제거된 양이 모두 들어간다. 뇌척수액이나 소변의 대사산물 수치에서 알림이 울린 순간 특정 측좌핵 시냅스의 방출량을 역산할 수 없다. 특히 신장은 [자체 도파민](../endocrine/)도 만든다.[^dkid]
+
+<Box kind="summary">
+
+1. 측정 농도는 유입과 제거의 차이로 바뀐다.
+2. DAT는 세포막, VMAT2는 소포막에서 일한다.
+3. 일부 피질에서는 NET도 도파민을 회수한다.
+4. MAO와 COMT는 서로 다른 화학 변화를 맡는다.
+5. 대사산물 하나로 특정 순간의 국소 방출량을 복원하기 어렵다.
+
+</Box>
+
+<Quiz
+  q="피질에서 NET에 영향을 주자 도파민도 달라졌다. 가능한 설명은?"
+  choices={["NET도 도파민을 회수한다","NET가 도파민을 합성한다","NET가 D2 수용체로 변한다","NET도 소포를 산성화한다"]}
+  answer={0}
+  why="기질의 범위는 단백질 이름보다 넓다. 소포의 산성화는 양성자 펌프의 일이다."
+/>
+
+[^dsyn]: [Dopamine synthesis and transport: current and novel therapeutics for parkinsonisms](https://pmc.ncbi.nlm.nih.gov/articles/PMC11346439/) (2026-12-13 확인).
+
+[^dvol]: [Striatal dopamine neurotransmission: regulation of release and uptake](https://pubmed.ncbi.nlm.nih.gov/27141430/) (2026-12-13 확인).
+
+[^ddat]: [Dopamine uptake through the norepinephrine transporter in brain regions with low levels of the dopamine transporter: evidence from knock-out mouse lines](https://pubmed.ncbi.nlm.nih.gov/11784783/) (2026-12-13 확인).
+
+[^dsyn_1]: [Dopamine Metabolism as a Chemically Constrained Network: Structural Regulation, Redox Liability and Dopaminergic Vulnerability in Parkinson’s Disease](https://pmc.ncbi.nlm.nih.gov/articles/PMC13706940/) (2026-12-13 확인).
+
+[^dox2]: [The Role of Protein Damage Inflicted by Dopamine Metabolites in Parkinson’s Disease: Evidence, Tools, and Outlook](https://pmc.ncbi.nlm.nih.gov/articles/PMC10225972/) (2026-12-13 확인).
+
+[^dkid]: [Dopamine and Renal Function and Blood Pressure Regulation](https://pmc.ncbi.nlm.nih.gov/articles/PMC6342207/) (2026-12-13 확인).

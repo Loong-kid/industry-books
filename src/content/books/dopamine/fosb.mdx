@@ -1,0 +1,71 @@
+---
+title: "ΔFosB는 무엇을 오래 기억하는가"
+part: p7
+order: 32
+question: "ΔFosB가 여러 주 남는다는 관찰을 사람의 6~8주 회복 일정으로 읽어도 될까?"
+goals: ["수용체에서 핵으로 이어지는 신호와 단백질 안정성을 구별한다.","반복 축적과 행동의 회복을 다른 시간축에 놓는다."]
+status: draft
+updated: 2026-12-13
+asOf: 2026-12-13
+---
+
+짧은 신호의 흔적이 오래 남는 가장 간단한 원리는 새로 생기는 속도와 사라지는 속도가 다르다는 것이다. 매일 같은 양의 단백질이 생겨도 다음 날까지 남은 분량이 있으면 새 단백질이 그 위에 더해진다. 그런데 이렇게 축적되는 단백질이 하나 발견됐다고 해서 사람에게 공통된 ‘중독 종료일’을 정할 수 있을까.
+
+## 세포막에서 핵까지
+
+[7장](../receptors/)의 D1 계열 신호가 cAMP와 PKA에 영향을 주면 일부 효과는 이온 통로나 시냅스 단백질에 나타난다. 다른 신호는 핵의 전사 조절에 이른다. 그중 CREB는 DNA의 특정 서열 주변에서 유전자 발현을 조절하는 단백질이다. 인산화와 함께 작용하는 다른 단백질들이 전사를 바꾼다.[^dphos][^dnel_1]
+
+이 경로를 ‘도파민 → cAMP → PKA → CREB → ΔFosB → 중독’으로 외우면 두 가지가 빠진다. CREB에는 칼슘을 비롯한 다른 입력도 닿는다. 또 CREB와 ΔFosB는 여러 조건에서 서로 다른 시간 경과와 표적 유전자를 가진 조절자다. 모든 세포에 같은 직렬 순서가 적용되지 않는다.[^dnel][^dnel_1]
+
+## 델타가 붙은 단백질
+
+FOSB 유전자에서 나온 RNA는 서로 다르게 이어질 수 있다. 짧아진 단백질 형태인 <Term en="DeltaFosB" tip="FOSB의 선택적 RNA 이어붙이기로 생기며 안정적인 형태가 반복 자극 뒤 축적될 수 있는 전사인자">ΔFosB</Term>는 Jun 계열 단백질과 짝을 이뤄 AP-1 전사인자 복합체로 작용할 수 있다. 표적 유전자와 세포의 상태에 따라 발현을 늘리거나 줄인다.[^dnel]
+
+일반적인 Fos 계열 단백질 상당수는 자극 직후 빠르게 늘었다가 줄어든다. ΔFosB의 일부 형태는 긴 단백질에 있던 분해 관련 부분이 빠지고 단백질 인산화도 안정성에 기여한다. 반복 노출이 끝난 뒤에도 설치류의 일부 뇌 영역에서 여러 주 동안 검출될 수 있다. <Claim level="peer" />[^dfos][^dnel]
+
+## 축적을 손으로 계산하기
+
+하루라는 실제 단위도 떼어 두고 같은 간격을 한 칸으로 놓자. 사건마다 1단위가 생기고 다음 사건까지 80%가 남는다면 첫 사건 뒤 1, 두 번째 뒤 1.8, 세 번째 뒤 2.44가 된다. 단순히 남은 부분에 새 몫을 더한 계산이다.[^model]
+
+<DopamineLab mode="protein" />
+
+이 가정에서는 매번 더해도 무한정 쌓이지 않는다. 현재량이 5라면 다음 칸에 4가 남고 다시 1을 더해 5로 돌아온다. 생성을 멈추면 양이 연속적으로 줄어든다. 정확히 어느 날 스위치처럼 0으로 바뀌지 않는다.
+
+## 6~8주라는 숫자를 검토하는 법
+
+반감기는 양이 절반이 되는 시간이고 검출 기간은 장비가 신호를 구별하는 기간이다. 행동 회복은 무엇을 다시 할 수 있게 됐는지로 정한다. 셋의 단위가 모두 주일 수 있지만 서로 바꿀 수 없다.
+
+<Box kind="check" title="사람에게 공통된 회복 기간은 확인되지 않았다">
+동물의 특정 조건에서 관찰한 잔존 기간으로 사람의 영상 시청, 성행동, 음식 섭취 뒤 측좌핵 ΔFosB가 6~8주에 초기화된다고 결론 내릴 수 없다. 사람의 사후 뇌 조직에서 단백질을 비교하는 연구도 같은 사람의 활동 전후를 매주 추적한 자료와 다르다. [부록 D](../open-questions/)에서 어떤 자료가 이 판단을 바꿀지 적었다.[^dnel][^dfos2_1]
+</Box>
+
+분자 농도가 원래대로 돌아와도 그동안 바뀐 시냅스와 배운 단서가 남을 수 있다. 반대로 분자 흔적이 남은 동안에도 다른 선택을 배우고 기능을 되찾을 수 있다.
+
+<Box kind="summary">
+
+1. CREB와 ΔFosB는 전사 조절에 관여한다.
+2. ΔFosB는 FOSB에서 나온 짧은 단백질 형태다.
+3. 분해와 생성 속도의 차이로 반복 축적이 가능하다.
+4. 반감기, 검출 기간, 행동 회복은 각각 다르다.
+5. 사람에게 일률적인 6~8주 초기화 일정은 입증되지 않았다.
+
+</Box>
+
+<Quiz
+  q="매번 1이 더해지고 다음까지 80%가 남는다. 반복 시 가까워지는 값은?"
+  choices={["5","1","4","8"]}
+  answer={0}
+  why="5에서 80%인 4가 남고 1이 더해지면 다시 5다."
+/>
+
+[^dphos]: [Mechanisms for the Modulation of Dopamine D1 Receptor Signaling in Striatal Neurons](https://pmc.ncbi.nlm.nih.gov/articles/PMC3140648/) (2026-12-13 확인).
+
+[^dnel_1]: [Transcriptional Mechanisms of Drug Addiction](https://pmc.ncbi.nlm.nih.gov/articles/PMC3569166/) (2026-12-13 확인).
+
+[^dnel]: [Transcriptional mechanisms of addiction: role of ΔFosB](https://pmc.ncbi.nlm.nih.gov/articles/PMC2607320/) (2026-12-13 확인).
+
+[^dfos]: [Regulation of ΔFosB Stability by Phosphorylation](https://pmc.ncbi.nlm.nih.gov/articles/PMC6674239/) (2026-12-13 확인).
+
+[^model]: 이 책의 교육용 가정과 산술 예시(2026-12-13). 본문에 표시한 조건을 사용했다.
+
+[^dfos2_1]: [Differential Expression of FosB Proteins and Potential Target Genes in Select Brain Regions of Addiction and Depression Patients](https://pubmed.ncbi.nlm.nih.gov/27494187/) (2026-12-13 확인).
