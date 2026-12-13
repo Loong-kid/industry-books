@@ -1,0 +1,235 @@
+---
+interface Props { mode: 'episode' | 'criterion' | 'savings' | 'span' | 'practice' }
+const {mode}=Astro.props
+const title={episode:'여행 가방에 넣은 물건',criterion:'같은 기억으로 다르게 대답하기',savings:'다시 배울 때 얼마나 절약했나',span:'차례를 유지하고 뒤집기',practice:'책을 덮고 다시 꺼내기'}
+---
+<figure class="memlab" data-memory-lab={mode}>
+  <figcaption>{title[mode]} <span>기억 실습</span></figcaption>
+  <div class="labbody">
+    {mode==='criterion' && <>
+      <div class="legend"><b>본 항목</b>과 <em>새 항목</em> 각각 100개의 익숙함 분포</div>
+      <div class="bins">{[1,2,3,4,5].map((n,i)=><div class="bin">
+        <div class="bars">{[[4,10,20,36,30],[30,36,20,10,4]].map(row=><span style={'height:'+row[i]*2.4+'px'}>{row[i]}</span>)}</div>
+        {n}점<small></small>
+      </div>)}</div>
+      <label>‘봤다’고 답할 최소 점수 <output></output><input type="range" min="1" max="6" value="4" /></label>
+    </>}
+    {mode==='savings' && <>
+      <label>처음 익힌 횟수 <output></output><input type="range" min="1" max="40" value="20" /></label>
+      <label>같은 기준까지 다시 익힌 횟수 <output></output><input type="range" min="0" max="40" value="8" /></label>
+    </>}
+    {mode==='span' && <div class="settings">
+      <label>순서 <select><option>그대로</option><option>거꾸로</option></select></label>
+      <label>길이 <select>{[3,4,5,6,7,8,9].map(n=><option selected={n===5}>{n}</option>)}</select></label>
+    </div>}
+    <div class="stage" aria-live="polite"></div>
+    <div class="buttons"></div>
+    <small class="foot">{{
+      episode:'이 책을 위해 만든 단어 과제다. 답은 현재 화면에서만 처리하며 저장하거나 전송하지 않는다. 다시 하면 이전 목록의 영향이 남는다.',
+      span:'숫자가 하나씩 나타난다. 스스로 넘기므로 연습 시간의 영향을 받는다. 임상 검사나 능력 평가용 규준은 없다.',
+      practice:'책에 나온 개념을 묻는 연습이다. 정답을 공개한 뒤 스스로 비교한다. 새로고침하면 진행 기록이 사라진다.',
+      criterion:'가상의 분포를 이용한 계산이다. 기준을 옮겨도 각 막대의 높이가 그대로인지 확인한다. 6점은 전부 새 항목으로 답하는 조건이다.',
+      savings:'동일한 자료와 학습 완료 기준을 가정한 예시다. 처음보다 재학습이 오래 걸릴 때 값의 부호를 확인한다.'
+    }[mode]}</small>
+    <noscript>실습에는 자바스크립트가 필요하다. 아래 본문에서 같은 원리를 읽을 수 있다.</noscript>
+  </div>
+</figure>
+<style is:global>
+.memlab{margin:1.6rem 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface);color:var(--ink);line-height:1.65;font-size:.96rem}
+.memlab figcaption{display:flex;align-items:center;justify-content:space-between;background:var(--surface-2);font-size:1rem;font-weight:700;color:var(--ink);padding:.8rem 1rem;margin:0;gap:.5rem}
+.memlab figcaption span{font-size:.74rem;color:var(--accent);flex-shrink:0}
+.memlab .labbody{padding:1rem}
+.memlab .stage{margin:.7rem 0;white-space:pre-line;overflow-wrap:anywhere;word-break:keep-all}
+.memlab .focusword{text-align:center;font-size:1.65rem;font-weight:700;padding:1.4rem .25rem;background:var(--surface-2);border-radius:8px;margin:.6rem 0}
+.memlab .buttons,.memlab .settings{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.memlab button,.memlab select,.memlab textarea{font:inherit;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:.5rem .75rem;font-size:.9rem}
+.memlab button,.memlab select{cursor:pointer}
+.memlab button:first-child{background:var(--accent);color:var(--surface);border-color:var(--accent);font-weight:700}
+.memlab button:hover{border-color:var(--accent);text-decoration:underline}
+.memlab button:focus-visible,.memlab input:focus-visible,.memlab textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.memlab textarea{box-sizing:border-box;display:block;width:100%;min-height:5rem;resize:vertical;margin:.6rem 0}
+.memlab small{display:block;font-size:.81rem;color:var(--ink-2);line-height:1.6}
+.memlab .foot{border-top:1px solid var(--line);margin-top:1rem;padding-top:.8rem}
+.memlab label{display:block;margin:.45rem 0}
+.memlab output{float:right;font-weight:700;color:var(--accent)}
+.memlab input{display:block;width:100%;accent-color:var(--accent);margin:.7rem 0 1rem}
+.memlab .bins{display:grid;grid-template-columns:repeat(5,1fr);gap:.25rem;text-align:center;margin:1rem 0;font-size:.82rem}
+.memlab .bin{border-radius:.4rem;padding:.6rem 0 .35rem;background:var(--surface-2)}
+.memlab .bin.yes{box-shadow:inset 0 0 0 2px var(--accent)}
+.memlab .bars{height:119px;display:flex;justify-content:center;gap:3px;align-items:end;margin-bottom:.3rem}
+.memlab .bars span{width:38%;max-width:28px;line-height:1;position:relative;top:0;background:var(--accent);color:var(--ink);border-radius:3px 3px 0 0;text-indent:0;font-size:0}
+.memlab .bars span::before{content:attr(data-n);position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-size:.75rem;white-space:nowrap;word-break:normal;font-variant-numeric:tabular-nums}
+.memlab .bars span+span{background:repeating-linear-gradient(-45deg,#b27342 0 3px,#e2ba90 3px 6px)}
+.memlab .legend b{color:var(--accent)}
+.memlab .legend em{color:var(--ink);font-style:normal;border-bottom:3px dashed #b27342}
+.memlab .result{font-size:1.07rem;color:var(--accent);font-weight:700;margin-bottom:.5rem}
+.memlab .recap{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:.45rem;margin-top:1rem}
+.memlab .recap div{border-radius:.35rem;padding:.5rem;background:var(--surface-2)}
+</style>
+<script>
+  function pick<T>(a:T[]){
+    const r=[...a]
+    for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}
+    return r
+  }
+  function setup(root:HTMLElement){
+    const mode=root.dataset.memoryLab
+    const stage=root.querySelector<HTMLElement>('.stage')!
+    const buttons=root.querySelector<HTMLElement>('.buttons')!
+    function clear(msg:string){
+      stage.textContent=msg
+      buttons.replaceChildren()
+    }
+    function show(value:string,cl='focusword'){
+      const el=document.createElement('div');el.className=cl;el.textContent=value;stage.append(el);return el
+    }
+    function action(label:string,fn:()=>void){
+      const btn=document.createElement('button')
+      btn.type='button';btn.textContent=label;btn.onclick=()=>{fn();if(!btn.isConnected) (stage.querySelector('textarea')??buttons.querySelector('button'))?.focus({preventScroll:true})}
+      buttons.append(btn)
+    }
+    function entry(label:string){
+      const box=document.createElement('textarea')
+      box.placeholder=label;box.setAttribute('aria-label',label);box.autocomplete='off';box.spellcheck=false
+      stage.append(box);return box
+    }
+    if(mode==='savings'||mode==='criterion'){
+      const sliders=root.querySelectorAll('input')
+      const outputs=root.querySelectorAll('output')
+      const bins=root.querySelectorAll<HTMLElement>('.bin')
+      root.querySelectorAll<HTMLElement>('.bars span').forEach(el=>el.dataset.n=el.textContent!)
+      function calc(){
+        const [a,b]=Array.from(sliders,(s,i)=>{outputs[i].value=s.value+(mode==='savings'?'회':'점');return s.valueAsNumber})
+        stage.replaceChildren()
+        if(mode==='savings'){
+          show('절약률 '+Number(((a-b)/a*100).toFixed(1))+'%','result')
+          stage.append('('+a+' − '+b+') ÷ '+a+' × 100. '+(b>a?'이번에는 더 많은 반복이 필요했다.':'같은 기준에 도달하는 데 '+(a-b)+'회를 덜 썼다.'))
+        }else{
+          let hit=0,fa=0
+          bins.forEach((el,i)=>{
+            const yes=i+1>=a
+            el.classList.toggle('yes',yes);el.querySelector('small')!.textContent=yes?'봤다':'새롭다'
+            if(yes){const bars=el.querySelectorAll('span');hit+=Number(bars[0].dataset.n);fa+=Number(bars[1].dataset.n)}
+          })
+          show('적중률 '+hit+'%  ·  오경보율 '+fa+'%','result')
+          stage.append('놓친 항목 '+(100-hit)+'개, 옳게 거부한 항목 '+(100-fa)+'개. 전체 정답률은 '+((hit+100-fa)/2)+'%다.')
+        }
+      }
+      root.addEventListener('input',calc);action('처음 값',()=>{sliders.forEach(s=>s.value=s.defaultValue);calc()});calc()
+      return
+    }
+    if(mode==='span'){
+      const [order,size]=root.querySelectorAll('select')
+      function init(){
+        clear('제시 순서대로 숫자를 읽고 마지막에 한 번만 답한다.')
+        action('시작',()=>{
+          const rev=order.selectedIndex===1
+          const digits=Array.from({length:Number(size.value)},()=>Math.floor(Math.random()*10))
+          const key=(rev?[...digits].reverse():digits).join('')
+          order.disabled=size.disabled=true
+          let n=0
+          function next(){
+            if(n<digits.length){
+              clear((n+1)+' / '+digits.length);show(String(digits[n++]))
+              action(n===digits.length?'답 입력':'다음',next);return
+            }
+            clear(rev?'거꾸로 적는다.':'본 순서대로 적는다.')
+            const box=entry('숫자만 입력');box.inputMode='numeric'
+            action('확인',()=>{
+              const v=box.value.replace(/\s/g,'')
+              clear(v===key?'순서까지 일치했다.':'순서를 비교해 보자.')
+              show('제시  '+digits.join(' ')+'\n정답  '+key.split('').join(' ')+'\n내 답  '+v.split('').join(' '),'result')
+              order.disabled=size.disabled=false;action('다시 설정',init)
+            })
+          }
+          next()
+        })
+      }
+      init();return
+    }
+    if(mode==='practice'){
+      const cards=pick([
+        ['어제 본 얼굴이다. 어디서 만났는지는 모른다. 어떤 두 경험이 갈렸나?','친숙성은 남았지만 만난 맥락의 회상이 어려웠다.'],
+        ['봤다는 답을 더 쉽게 하면 적중과 오경보가 어떻게 변하나?','같은 증거를 두고 기준을 낮추면 둘 다 늘거나 유지된다.'],
+        ['비슷한 두 주차 위치를 구별하는 계산과 단서 하나에서 장면을 되살리는 계산은?','앞은 패턴 분리, 뒤는 패턴 완성이다.'],
+        ['조건반응이 소거된 후 장소를 바꾸자 돌아왔다. 어떤 설명을 지지하나?','이전 학습이 남아 있고 새 안전 학습의 인출이 맥락에 의존할 가능성이 있다.'],
+        ['인출 연습과 재독 효과를 비교할 때 마지막 검사를 왜 늦출까?','연습 직후의 유창함과 지연 뒤 혼자 꺼내는 능력이 다를 수 있다.'],
+        ['새 비밀번호가 자꾸 옛 번호를 떠올리지 못하게 한다. 간섭 방향은?','나중에 배운 정보가 이전 정보의 인출을 방해하는 역행간섭이다.']
+      ])
+      let i=0
+      const revisit:string[]=[]
+      function draw(){
+        if(i===cards.length){
+          clear('한 바퀴를 마쳤다.')
+          show(revisit.length?'다시 볼 질문 '+revisit.length+'개':'다음에는 단서를 바꿔 설명해 보자.','result')
+          stage.append(revisit.join('\n\n'));action('다시 섞기',()=>setup(root));return
+        }
+        const [q,answer]=cards[i]
+        clear('질문 '+(i+1)+' / '+cards.length)
+        show(q,'result')
+        const box=entry('먼저 내 말로 답한다.')
+        action('해설과 비교',()=>{
+          const response=box.value
+          clear(q+'\n\n내 답  '+(response||'답을 쓰지 않았다.'))
+          show(answer,'result')
+          action('다시 볼 질문',()=>{revisit.push(q);i++;draw()})
+          action('설명할 수 있다',()=>{i++;draw()})
+        })
+      }
+      draw();return
+    }
+    function init(){
+      clear('두 사람이 짐을 싼다. 물건 이름과 어느 가방에 들어갔는지 함께 기억해 보자. 모두 본 다음에는 아무 단서 없이 먼저 떠올린다.')
+      action('짐 꾸리기 시작',start)
+    }
+    function start(){
+      const pool=pick('연필 수첩 장갑 양말 비누 칫솔 거울 모자 안경 시계 지도 우산 카메라 지갑 열쇠 나침반 손수건 수건 물병 빗 책 반지 충전기 인형 가위 라디오 목도리 초콜릿 주사위 편지'.split(' '))
+      const old=pool.slice(0,10),source=pick([0,1,0,1,0,1,0,1,0,1])
+      const bags=['나의 가방','친구의 가방']
+      const probes=pick(pool.slice(0,20))
+      const responses=new Map<string,number>()
+      let j=0
+      function study(){
+        if(j===old.length){
+          clear('본 물건을 순서와 관계없이 적는다. 같은 이름은 한 번만 센다.')
+          const box=entry('띄어쓰기나 쉼표로 구분')
+          action('목록에서 알아보기',()=>{
+            const recalled=new Set(box.value.trim().normalize().split(/[\s,，·]+/).filter(Boolean))
+            function test(){
+              const word=probes[responses.size]
+              if(word){
+                clear('알아보기  '+(responses.size+1)+' / '+probes.length);show(word)
+                ;[...bags,'봤지만 가방은 모른다','처음 본다'].forEach((s,k)=>action(s,()=>{responses.set(word,k);test()}))
+                return
+              }
+              const recognized=old.filter(w=>responses.get(w)!==3)
+              const hits=old.filter(w=>recalled.has(w))
+              const wrong=probes.filter(w=>!old.includes(w)&&responses.get(w)!==3)
+              const rightBag=recognized.filter(w=>responses.get(w)===source[old.indexOf(w)])
+              clear('자유회상은 입력한 낱말과 정확히 일치할 때만 센다. 비슷한 표현과 오타는 아래 목록에서 대조한다.')
+              show('자유회상 '+hits.length+' / 10  ·  알아본 물건 '+recognized.length+' / 10\n새 물건을 봤다고 한 수 '+wrong.length+' / 10\n'+(recognized.length?'알아본 물건 중 가방까지 맞힌 수 '+rightBag.length+' / '+recognized.length:'알아본 물건이 없어 출처 비율은 계산하지 않는다.'),'result')
+              stage.append('새 물건 오경보  '+(wrong.join(', ')||'없음')+'\n목록에 없는 입력  '+([...recalled].filter(w=>!old.includes(w)).join(', ')||'없음'))
+              const grid=show('','recap')
+              old.forEach((w,i)=>{
+                const div=document.createElement('div')
+                const r=responses.get(w)!
+                div.textContent=(i+1)+'. '+w+' · '+bags[source[i]]
+                const detail=document.createElement('small')
+                detail.textContent=(recalled.has(w)?'회상 성공':'회상 누락')+' / '+(r===3?'놓침':r===2?'가방 모름':r===source[i]?'가방 일치':'가방 혼동')
+                div.append(detail);grid.append(div)
+              })
+              action('새 목록으로',init)
+            }
+            test()
+          });return
+        }
+        clear('물건 '+(j+1)+' / '+old.length+'  ·  '+bags[source[j]])
+        show(old[j++])
+        action(j===old.length?'목록 가리기':'다음 물건',study)
+      }
+      study()
+    }
+    init()
+  }
+  document.querySelectorAll<HTMLElement>('[data-memory-lab]').forEach(setup)
+</script>
