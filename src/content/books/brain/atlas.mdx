@@ -1,0 +1,61 @@
+---
+title: "뇌신경 대조표와 단면 실습"
+part: ap
+order: 101
+label: A
+question: "같은 통로에 모이는 뇌신경은 무엇이고 MRI로 어디까지 볼 수 있을까?"
+goals: ["뇌신경 번호를 머리뼈 통로에 대응시킨다","십자선의 같은 점을 다른 단면에서 확인한다"]
+status: draft
+updated: 2026-12-14
+asOf: 2026-12-14
+---
+
+## 뇌신경을 통로별로 복습하기
+
+아래의 높이는 뇌 표면과 연결되는 대략적인 위치다. 핵이 분포하는 전체 범위나 자극을 처음 받아들이는 위치와는 다를 수 있다. 특히 삼차신경과 더부신경은 한 높이로 설명하기 어렵다.[^bacn][^baskull][^bafossa_1][^bafossa_2]
+
+| 번호와 이름 | 뇌 쪽 표지 | 주된 머리뼈 통로 | 대표 기능 |
+|---|---|---|---|
+| I 후각 | 전두엽 바닥 후각망울 | 벌집뼈 체판 | 냄새 |
+| II 시각(시신경) | 사이뇌 아래 시신경교차 | 시신경관 | 시각 |
+| III 눈돌림 | 중뇌 배쪽 | 위눈확틈새 | 대부분의 안구 운동, 눈꺼풀 올림, 동공 수축 |
+| IV 도르래 | 중뇌 등쪽 | 위눈확틈새 | 위빗근 |
+| V 삼차 | 다리뇌 가쪽 | V1 위눈확틈새, V2 원형구멍, V3 타원구멍 | 얼굴 감각, V3의 씹기 운동 |
+| VI 갓돌림 | 다리뇌 아래 안쪽 | 위눈확틈새 | 가쪽곧은근 |
+| VII 얼굴 | 소뇌다리뇌각 | 속귀길에서 얼굴신경관으로, 주줄기는 붓꼭지구멍으로 | 표정, 혀 앞부분 미각, 눈물과 침 |
+| VIII 속귀 | 소뇌다리뇌각 | 속귀길 | 청각과 평형 |
+| IX 혀인두 | 올리브 뒤 위쪽 | 목정맥구멍 | 혀 뒤쪽 감각과 미각, 인두 일부 |
+| X 미주 | 올리브 뒤 | 목정맥구멍 | 인두와 후두, 내장 조절 |
+| XI 더부 | 주로 위쪽 목척수 | 척수뿌리가 큰구멍으로 들어와 목정맥구멍으로 나간다 | 목빗근과 등세모근 |
+| XII 혀밑 | 피라미드와 올리브 사이 | 혀밑신경관 | 혀 운동 대부분 |
+
+**출구를 역으로 읽어 보자.** 목정맥구멍 부근에서 삼킴과 목소리와 어깨 올리기가 함께 흔들릴 수 있다. 혀 자체의 움직임까지 달라졌다면 바로 옆의 혀밑신경관이나 더 안쪽의 뇌줄기도 살펴야 한다. [19장](../nerves/)에서 같은 방식으로 눈 주위 통로를 비교할 수 있다.
+
+## 표준 뇌에서 여섯 번 이동하기
+
+<BrainAtlas />
+
+각 행을 시작할 때 목록에서 먼저 위치를 고른다. 십자선을 옮긴 뒤 다른 면의 모양이 어떻게 바뀔지 먼저 예상하고 확인해 보자. 영상 속 작은 핵과 신경을 직접 식별하려는 실습은 아니다.[^bamni]
+
+| 출발점 | 움직일 방향 | 확인할 구조 |
+|---|---|---|
+| 뇌량 몸통 | X를 정중선에서 조금씩 바깥으로 | 긴 활 아래의 가쪽뇌실이 더 잘 보인다 |
+| 가쪽뇌실 앞뿔 | Y를 뒤로 | 꼬리핵 머리 옆에서 시상 위의 몸통으로 넘어간다 |
+| 속섬유막 뒤다리 | Z를 위로 | 핵 사이 백질이 방사관으로 펼쳐진다 |
+| 해마 부근 | Y를 앞으로 | 관상면에서 해마 머리와 위쪽 편도체의 관계를 추정한다 |
+| 다리뇌 | 정중시상면에서 소뇌 방향으로 누른다 | 다리뇌와 소뇌 사이 넷째뇌실을 지난다 |
+| 소뇌 반구 | X를 0으로 | 가쪽의 잎 모양에서 가운데 벌레로 옮겨온다 |
+
+## 표본과 표시 방법
+
+맥길대 ICBM 152 비선형 비대칭 2009c 표준 공간의 [TemplateFlow T1 영상](https://github.com/templateflow/tpl-MNI152NLin2009cAsym)을 사용한다. 뇌만 남긴 1 mm 등방성 볼륨이다. 화면은 원자료의 밝기를 회색조로 조절하고 가로세로 거리를 같은 비율로 표시한다. 미리 고른 위치는 이 책의 길잡이 좌표다. 병변 위치, 핵 경계, 정상 범위를 표시하는 주석은 포함하지 않았다.[^bamni]
+
+[^bacn]: [Magnetic resonance imaging of the cranial nerves in congenital, traumatic, and vascular diseases: a pictorial essay](https://pmc.ncbi.nlm.nih.gov/articles/PMC8177680/) (2026-12-14 확인).
+
+[^baskull]: [Anatomy, Head and Neck, Skull Foramen](https://www.ncbi.nlm.nih.gov/books/NBK546621/) (2026-12-14 확인).
+
+[^bafossa_1]: [Cranial Nerve Foramina: Part II – A Review of the Anatomy and Pathology of Cranial Nerve Foramina of the Posterior Cranial Fossa](https://pmc.ncbi.nlm.nih.gov/articles/PMC6005399/) (2026-12-14 확인).
+
+[^bafossa_2]: [Cranial Nerve Foramina Part I: A Review of the Anatomy and Pathology of Cranial Nerve Foramina of the Anterior and Middle Fossa](https://pmc.ncbi.nlm.nih.gov/articles/PMC5889149/) (2026-12-14 확인).
+
+[^bamni]: [ICBM152 nonlinear atlases (version 2009) | McConnell Brain Imaging Centre - McGill University](https://www.mcgill.ca/bic/icbm152-152-nonlinear-atlases-version-2009) (2026-12-14 확인).

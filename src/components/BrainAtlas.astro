@@ -1,0 +1,157 @@
+---
+const stops = {
+  callosum: ['뇌량 몸통', 0, -6, 26, '시상면에서 검은 뇌실 위로 길게 휘는 밝은 띠를 따라가자. 관상면에서는 양쪽 반구를 가로지른다.'],
+  ventricle: ['가쪽뇌실 앞뿔', 5, 15, 12, '축상면의 양쪽 앞뿔을 찾는다. 밝은 백질과 달리 뇌척수액은 이 영상에서 어둡다.'],
+  insula: ['섬엽 부근', 38, 4, 1, '가쪽고랑 안의 접힌 피질을 찾는다. 바깥쪽 덮개와 안쪽의 깊은 회백질을 비교한다.'],
+  temporal: ['해마 부근', -25, -23, -15, '관상면에서 측두엽 안쪽을 찾는다. Y를 앞뒤로 움직이면서 가쪽뇌실 아래뿔과의 관계를 보자.'],
+  capsule: ['속섬유막 뒤다리', 22, -14, 6, '축상면에서 시상과 렌즈핵 사이의 밝은 띠를 찾고 관상면에서 위로 퍼지는 모양을 본다.'],
+  thalamus: ['시상', -12, -18, 8, '안쪽의 좁은 셋째뇌실과 바깥쪽의 흰 속섬유막 사이를 비교한다.'],
+  midbrain: ['중뇌', 0, -24, -11, '시상면에서 다리뇌 위를 찾고 축상면에서 양쪽 대뇌다리와 뒤쪽 지붕판를 구분한다.'],
+  pons: ['다리뇌', 0, -26, -32, '시상면에서 뇌줄기 앞쪽의 볼록한 부분이다. 뒤로 넷째뇌실을 사이에 두고 소뇌가 보인다.'],
+  medulla: ['숨뇌', 0, -38, -52, '다리뇌 아래로 가늘어지는 뇌줄기다. Z를 올려 넷째뇌실의 아래끝이 열리는 모습을 확인한다.'],
+  cerebellum: ['소뇌 반구', -25, -59, -35, '시상면의 잔주름에 주목하자. X를 0으로 옮겨 정중선의 소뇌벌레와 비교한다.'],
+  occipital: ['뒤통수엽 안쪽', 10, -88, 4, '안쪽 표면의 깊은 고랑을 앞뒤로 더듬어 본다. 피질의 시야 경계는 이 구조 영상만으로 보이지 않는다.'],
+} as const;
+interface Props { focus?: keyof typeof stops }
+const {focus='callosum'}=Astro.props;
+const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/brain/';
+const axes=[['X · 좌우',-88,88],['Y · 앞뒤',-116,84],['Z · 위아래',-78,98]] as const;
+const planes=[['축상면','R','L','A','P'],['관상면','R','L','S','I'],['시상면','A','P','S','I']];
+---
+<figure class="atlas" data-volume={base+'mni152.nii.gz'}>
+  <figcaption>표준 뇌 MRI 탐색기 <span>ICBM 152 · T1</span></figcaption>
+  <div class="bar">
+    <select aria-label="관찰 위치">{Object.entries(stops).map(([key,[name,x,y,z,desc]])=><option value={key} data-point={[x,y,z].join(',')} data-note={desc} selected={key===focus}>{name}</option>)}</select>
+    <button type="button" data-mark aria-pressed="true">십자선 숨김</button>
+    <button type="button" data-home>처음 위치</button>
+  </div>
+  <div class="scans">
+    {planes.map(([name,l,r,t,b],i)=><div class="plane">
+      <div class="cap">{name}<output></output></div>
+      <div class="view">
+        <canvas width={i===2?201:177} height={i===0?201:177} aria-label={name+' 단면. 아래 좌표 슬라이더로도 조절할 수 있다.'}></canvas>
+        <b class="left">{l}</b><b class="right">{r}</b><b class="top">{t}</b><b class="bottom">{b}</b>
+        <i class="cross" hidden></i>
+      </div>
+    </div>)}
+  </div>
+  <div class="axes">{axes.map(([name,min,max],i)=><label>{name}<output></output><input type="range" aria-label={name} {min} {max} value={stops[focus][i+1]} /></label>)}</div>
+  <div class="info" aria-live="polite">표준 영상 불러오는 중…</div>
+  <div class="credit">
+    단면을 누르거나 좌표를 움직여 같은 점을 찾는다. R·L은 대상의 오른쪽·왼쪽, A·P는 앞·뒤, S·I는 위·아래다. 좌표는 mm 단위의 대표 위치이며 경계 판정용이 아니다.
+    <br/>
+    <a href="https://www.mcgill.ca/bic/icbm152-152-nonlinear-atlases-version-2009">ICBM 152, 2009c Asym</a> · <a href="https://github.com/templateflow/tpl-MNI152NLin2009cAsym">TemplateFlow</a> · <a href={base+'LICENSE.txt'}>자료 이용 조건</a>
+    <br/>© 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.
+  </div>
+</figure>
+<style>
+  .atlas{margin:1.6rem 0;border:1px solid var(--line);background:var(--surface);border-radius:.7rem;overflow:hidden;font-size:.9rem;line-height:1.55}
+  figcaption,.bar,.axes{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.75rem 1rem;flex-wrap:wrap}
+  figcaption{color:var(--ink);font-weight:700;background:var(--surface-2);margin:0}
+  figcaption span,.credit{font-size:.77rem;color:var(--ink-2);font-weight:400}
+  .bar{justify-content:flex-start}
+  select,button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:.35rem;color:var(--ink);background:var(--surface);padding:.38rem .55rem;font-size:.83rem}
+  select{margin-right:auto;font-weight:600}
+  button:hover,select:hover{border-color:var(--accent)}
+  .scans{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#233243}
+  .plane{background:#090f18;padding:.4rem .45rem .5rem;display:flex;flex-direction:column}
+  .cap{display:flex;justify-content:space-between;color:#e8edf5;font-size:.76rem;padding:0 .2rem .4rem}
+  .cap output{color:#92e8dc;font-variant-numeric:tabular-nums}
+  .view{position:relative;margin:auto 0}
+  canvas{cursor:crosshair;display:block;width:100%;height:auto}
+  .view b{position:absolute;font:600 .68rem monospace;color:#d1dbe6;pointer-events:none;text-shadow:0 1px 2px #000}
+  .left,.right{top:48%}.left{left:0}.right{right:0}.top,.bottom{left:49%}.top{top:0}.bottom{bottom:0}
+  .cross{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .cross::after,.cross::before{content:'';position:absolute;background:#40efcf;opacity:.88}
+  .cross::before{width:1px;left:var(--px);top:0;bottom:0;mask:linear-gradient(black calc(var(--py) - 4px),transparent calc(var(--py) - 4px),transparent calc(var(--py) + 4px),black calc(var(--py) + 4px))}
+  .cross::after{height:1px;top:var(--py);left:0;right:0;mask:linear-gradient(90deg,black calc(var(--px) - 4px),transparent calc(var(--px) - 4px),transparent calc(var(--px) + 4px),black calc(var(--px) + 4px))}
+  label{flex:1 1 7rem;font-size:.81rem;color:var(--ink-2)}
+  label output{float:right;color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
+  input{width:100%;accent-color:var(--accent);display:block;margin:.55rem 0 0;cursor:pointer}
+  .info{margin:0 1rem .9rem;word-break:keep-all}
+  .credit{border-top:1px solid var(--line);padding:.75rem 1rem;line-height:1.6}
+  @media(max-width:600px){
+    .scans{grid-template-columns:1fr 1fr}
+    .plane:first-child{grid-column:1/-1}
+    .plane:first-child .view{width:65%;max-width:220px;align-self:center}
+    .bar,.axes{gap:.4rem;padding:.7rem}
+    .bar select,.bar button{font-size:.75rem;padding:.35rem}
+    .axes{display:grid;grid-template-columns:1fr;gap:.65rem}
+    label{display:grid;grid-template-columns:4.5rem 1fr 2.2rem;align-items:center;gap:.25rem}
+    input{grid-column:2;grid-row:1;margin:0}
+    label output{text-align:right;grid-column:3}
+  }
+</style>
+<script>
+  // TemplateFlow 2009c Asym res-01. Coordinates increase to the right, anterior and superior.
+  async function readVolume(url:string){
+    const response=await fetch(url);
+    if(!response.ok)throw Error('Missing volume');
+    const file=await response.arrayBuffer();
+    const data=new Uint8Array(file)[0]===31
+      ?await new Response(new Blob([file]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():file;
+    const header=new DataView(data);
+    if(data.byteLength!==17060394 || header.getInt16(70,true)!==4 || header.getFloat32(108,true)!==352)throw Error('Wrong volume');
+    return new Int16Array(data,352);
+  }
+  for(const el of document.querySelectorAll<HTMLElement>('[data-volume]')){
+    const fields=[...el.querySelectorAll('input')], outputs=el.querySelectorAll('label output');
+    const notes=el.querySelector<HTMLElement>('.info')!;
+    const select=el.querySelector('select')!,home=select.value;
+    const toggle=el.querySelector<HTMLButtonElement>('[data-mark]')!;
+    let show=true,vox:Int16Array|undefined;
+    const bounds=[88,84,98],strides=[1,193,193*229];
+    const planes=[[0,1,2],[0,2,1],[1,2,0]].map(([u,v,w],i)=>{
+      const panel=el.querySelectorAll('.plane')[i];
+      const canvas=panel.querySelector('canvas')!,line=panel.querySelector<HTMLElement>('.cross')!;
+      const context=canvas.getContext('2d')!,image=context.createImageData(canvas.width,canvas.height);
+      const caption=panel.querySelector('output')!;
+      let previous=NaN;
+      canvas.addEventListener('click',ev=>{
+        const box=canvas.getBoundingClientRect();
+        fields[u].valueAsNumber=bounds[u]-Math.floor((ev.clientX-box.left)*canvas.width/box.width);
+        fields[v].valueAsNumber=bounds[v]-Math.floor((ev.clientY-box.top)*canvas.height/box.height);
+        render();
+      });
+      return (xyz:number[])=>{
+        line.hidden=!vox||!show;
+        line.style.setProperty('--px',100*(bounds[u]-xyz[u]+.5)/canvas.width+'%');
+        line.style.setProperty('--py',100*(bounds[v]-xyz[v]+.5)/canvas.height+'%');
+        caption.value='XYZ'[w]+' '+xyz[w];
+        if(!vox||previous===xyz[w])return;
+        previous=xyz[w];
+        const start=184+216*193+176*193*229-(bounds[w]-xyz[w])*strides[w];
+        let k=0;
+        for(let j=0;j<canvas.height;j++){
+          let offset=start-j*strides[v];
+          for(let x=0;x<canvas.width;x++,offset-=strides[u]){
+            const intensity=vox[offset];
+            const shade=Math.max(0,(intensity-3300)/25);
+            image.data[k++]=shade+8;image.data[k++]=shade+11;image.data[k++]=shade+16;image.data[k++]=255;
+          }
+        }
+        context.putImageData(image,0,0);
+      };
+    });
+    function render(){
+      const xyz=fields.map((field,i)=>{outputs[i].value=field.value;return field.valueAsNumber});
+      planes.forEach(draw=>draw(xyz));
+      if(vox)notes.textContent=select.selectedOptions[0].dataset.point===xyz.join(',')?select.selectedOptions[0].dataset.note!:'자유 탐색 중이다. 목록에서 다른 구조를 고르거나 처음 위치를 눌러 돌아갈 수 있다.';
+    }
+    function jump(){
+      select.selectedOptions[0].dataset.point!.split(',').forEach((n,i)=>fields[i].value=n);
+      render();
+    }
+    toggle.addEventListener('click',()=>{show=!show;toggle.setAttribute('aria-pressed',String(show));toggle.textContent=show?'십자선 숨김':'십자선 표시';render()});
+    select.addEventListener('change',jump);
+    el.querySelector('[data-home]')!.addEventListener('click',()=>{select.value=home;show=true;toggle.textContent='십자선 숨김';toggle.setAttribute('aria-pressed','true');jump()});
+    el.addEventListener('input',e=>{if(e.target instanceof HTMLInputElement)render()});
+    jump();
+    const observer=new IntersectionObserver(entries=>{
+      if(!entries.some(e=>e.isIntersecting))return;
+      observer.disconnect();
+      readVolume(el.dataset.volume!).then(v=>{vox=v;render()}).catch(()=>{notes.textContent='영상을 불러오지 못했다. 최신 브라우저에서 페이지를 다시 열면 재시도한다.'});
+    },{rootMargin:'400px'});
+    observer.observe(el);
+  }
+</script>

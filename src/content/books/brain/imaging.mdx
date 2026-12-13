@@ -1,0 +1,71 @@
+---
+title: "같은 뇌가 검사마다 다르게 보일 때"
+part: p6
+order: 29
+question: "확산강조영상이 깨끗하면 뇌경색을 배제해도 될까?"
+goals: ["CT와 MRI의 밝기를 구분해 읽는다","확산강조영상과 ADC 지도를 비교하고 음성의 한계를 안다"]
+status: draft
+updated: 2026-12-14
+asOf: 2026-12-14
+---
+
+탐색기에서 검게 보이던 뇌실이 다른 책의 MRI에서는 흰색이다. 두 장 모두 정상 영상을 썼을 수 있다. 한 장의 밝기를 해석하기 전에 어떤 물리량에 민감하도록 얻은 영상인지 확인해야 한다. 검사 이름을 가린 채 색깔로만 병변을 찾으면 정상 뇌척수액도 이상처럼 보인다.[^bamri][^baflair]
+
+## CT에서는 뼈와 공기를 먼저 찾는다
+
+CT는 여러 방향에서 측정한 엑스선 감쇠를 바탕으로 단면을 재구성한다. 일반적인 비조영 뇌 CT에서 뼈는 밝고 공기는 검다. 뇌척수액은 뇌조직보다 어둡고 회백질은 백질보다 조금 밝다. 급성 출혈은 흔히 밝게 보이지만 석회도 밝다. 같은 자료라도 어느 감쇠 구간을 화면의 검정부터 흰색 사이에 배정했는지에 따라 뼈나 뇌조직의 세부가 달라진다.[^bact_1][^bahemo_2]
+
+## MRI에서는 물과 백질을 기준으로 삼는다
+
+| 영상 | 먼저 확인할 정상 표지 | 주의할 해석 |
+|---|---|---|
+| T1 강조 | 뇌척수액은 어둡고 백질은 회백질보다 밝다 | 부피와 형태를 비교하기 좋다 |
+| T2 강조 | 뇌척수액이 밝고 백질은 회백질보다 어둡다 | 수분이 늘어난 여러 상태에서 밝아질 수 있다 |
+| FLAIR | 뇌척수액의 밝은 신호를 억제한다 | 뇌실 곁의 밝은 병변이 두드러진다 |
+| DWI와 ADC | 확산에 민감한 영상과 겉보기확산계수 지도를 짝지어 본다 | DWI가 밝고 ADC가 낮으면 확산 제한을 지지한다 |
+| T2∗ 강조·SWI | 자화율 차이에 민감하다 | 혈액 분해산물과 정맥, 석회 등이 어두워질 수 있다 |
+
+DWI에는 T2 성분도 섞인다. 물이 많은 병변에서 DWI가 밝더라도 ADC가 낮지 않으면 T2 신호가 비쳐 보이는 효과를 고려한다. 실제로 확산이 제한되더라도 허혈 외에 다른 원인이 있다. 여러 영상에서 같은 좌표를 비교하는 이유다.[^baflair]
+
+## 보이지 않았다는 관찰의 한계
+
+2017년 에들로 연구진은 급성 허혈뇌졸중 환자 3,236명이 포함된 연구들을 통합했다. 임상적으로 뇌졸중으로 판단된 사람 중 DWI가 음성인 비율의 통합 추정치는 6.8%였다. 95% 신뢰구간은 4.9~9.3%였다. 뒤순환에서는 앞순환보다 음성과의 연관성이 컸다. <Claim level="peer" />[^badwi]
+
+분모에 주의하자. 뇌졸중 환자 중 영상이 음성인 비율을 구한 연구다. 검사 결과가 음성인 모든 사람 가운데 뇌졸중일 확률을 구하려면 진료 환경과 검사 전 가능성 등 추가 정보가 필요하다. 작은 뇌줄기 병변과 이른 촬영 시점도 고려한다.
+
+<Box kind="note" title="갑자기 증상이 생겼다면">
+
+갑자기 한쪽 얼굴이나 팔다리에 힘이 빠지거나, 말하기·시야·균형에 이상이 생기거나, 전에 없던 극심한 두통이 나타나면 국내에서는 즉시 119에 연락한다. 증상이 사라져도 응급 평가가 필요하다. 영상이나 이 책의 사례와 맞춰 보느라 기다리지 않는다.[^bafast][^bafast2]
+
+</Box>
+
+<Box kind="summary">
+
+1. CT는 엑스선 감쇠를 반영한다
+2. T1과 T2에서 뇌척수액의 밝기가 바뀐다
+3. FLAIR는 뇌척수액 신호를 억제한다
+4. DWI는 ADC와 함께 해석한다
+5. DWI 음성만으로 급성 허혈뇌졸중을 배제할 수 없다
+
+</Box>
+
+<Quiz
+  q="DWI에서 밝은 부분이 실제 확산 제한을 보이는지 판단하는 데 가장 직접적인 보조 단서는?"
+  choices={["같은 곳의 낮은 ADC","반대편의 낮은 ADC","같은 곳의 높은 ADC","정중선의 높은 T1 신호"]}
+  answer={0}
+  why="DWI가 밝고 같은 자리 ADC가 낮은 조합은 확산 제한을 지지한다."
+/>
+
+[^bamri]: [Selecting Neuroimaging Techniques: A Review for the Clinician](https://pmc.ncbi.nlm.nih.gov/articles/PMC3869600/) (2026-12-14 확인).
+
+[^baflair]: [Non-Contrast MRI Sequences for Ischemic Stroke: A Concise Overview for Clinical Radiologists](https://pmc.ncbi.nlm.nih.gov/articles/PMC11608002/) (2026-12-14 확인).
+
+[^bact_1]: [Overview of Imaging Modalities in Stroke](https://pmc.ncbi.nlm.nih.gov/articles/PMC11418094/) (2026-12-14 확인).
+
+[^bahemo_2]: [Imaging of Intracranial Hemorrhage](https://pmc.ncbi.nlm.nih.gov/articles/PMC5307932/) (2026-12-14 확인).
+
+[^badwi]: [Diagnosis of DWI-negative acute ischemic stroke: A meta-analysis](https://pubmed.ncbi.nlm.nih.gov/28615423/) (2026-12-14 확인).
+
+[^bafast]: [뇌졸중에 대해서 | 국가건강정보포털 | 질병관리청](https://health.kdca.go.kr/healthinfo/biz/health/ccvdInfo/ccvcdInfo/cbvcacdInfoMain.do) (2026-12-14 확인).
+
+[^bafast2]: [Transient Ischemic Attack (TIA) | American Stroke Association](https://www.stroke.org/en/about-Stroke/types-of-Stroke/tia-transient-ischemic-attack) (2026-12-14 확인).

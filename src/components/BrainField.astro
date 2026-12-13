@@ -1,0 +1,49 @@
+---
+const rows = [
+  ['왼쪽 시신경','all','none','왼눈 전체의 입력이 끊긴다. 오른눈의 단안 시야는 남는다.'],
+  ['시신경교차 중앙','left','right','두 눈의 코쪽 망막에서 건너가는 섬유가 영향을 받는다. 양쪽 귀 방향의 시야가 빠진다.'],
+  ['왼쪽 시각로','right','right','두 눈에서 모인 오른쪽 반시야 신호가 함께 끊긴다.'],
+  ['왼쪽 측두엽 아래쪽 시각부챗살','upper','upper','오른쪽 위 사분면에 해당하는 섬유가 마이어고리를 지난다.'],
+  ['왼쪽 두정엽 위쪽 시각부챗살','lower','lower','오른쪽 아래 사분면에 해당하는 섬유가 영향을 받는다.'],
+  ['왼쪽 새발톱고랑 아래벽','upper','upper','측두엽의 아래쪽 다발과 같은 시야가 빠질 수 있다. 시야 모양만으로 두 위치를 가르기 어렵다.'],
+];
+---
+<figure class="fields">
+  <figcaption>어디를 지날 때 시야가 바뀔까</figcaption>
+  <select aria-label="시각 경로에서 영향을 받는 위치">{rows.map(([name,l,r,note],i)=><option data-l={l} data-r={r} data-note={note} selected={i===2}>{name}</option>)}</select>
+  <div class="eyes">{['왼눈','오른눈'].map(name=><div><span data-loss="right"></span>{name}</div>)}</div>
+  <div class="desc" aria-live="polite">{rows[2][3]}</div>
+  <small>당사자가 정면을 바라볼 때의 시야다. 밝은 부분은 보존, 빗금은 결손이다. 고른 구간이 모두 손상됐다고 가정한 그림으로, 실제 결손의 모양과 범위는 다양하다.</small>
+</figure>
+<style>
+.fields{margin:1.8rem 0;padding:1rem;border:1px solid var(--line);border-radius:.75rem}
+figcaption{font-weight:700;margin:0 0 .75rem;color:var(--ink)}
+select{width:100%;padding:.55rem .3rem;color:var(--ink);border:1px solid var(--line);background:var(--surface);font:inherit;font-size:.9rem;border-radius:.3rem}
+.eyes{display:flex;justify-content:center;gap:10%;font-size:.85rem;text-align:center;margin:1.2rem 0}
+.eyes>div{width:min(38%,10rem)}
+span{display:block;aspect-ratio:1;border-radius:100%;border:1px solid #75978f;overflow:hidden;position:relative;background:#d9efe7;margin:0 auto .5rem}
+span:before,span:after{content:'';position:absolute;inset:0}
+span:before{background:repeating-linear-gradient(130deg,#213e52 0 6px,#49677b 6px 8px)}
+span:after{background:radial-gradient(circle,#ee7136 0 3%,transparent 4%),linear-gradient(#779b9e,#779b9e) center / 1px 100% no-repeat,linear-gradient(#779b9e,#779b9e) center / 100% 1px no-repeat}
+[data-loss=none]:before{display:none}
+[data-loss=right]:before{left:50%}
+[data-loss=left]:before{right:50%}
+[data-loss=upper]:before{left:50%;bottom:50%}
+[data-loss=lower]:before{left:50%;top:50%}
+.desc{font-size:.96rem;line-height:1.7}
+small{display:block;line-height:1.65;color:var(--ink-2);margin-top:.8rem}
+</style>
+<script>
+  for(const el of document.querySelectorAll('.fields')){
+    const sel=el.querySelector('select')!;
+    const eyes=el.querySelectorAll('span');
+    function sync(){
+      const {l,r,note}=sel.selectedOptions[0].dataset;
+      eyes[0].dataset.loss=l;
+      eyes[1].dataset.loss=r;
+      el.querySelector('.desc')!.textContent=note!;
+    }
+    sel.addEventListener('change',sync);
+    sync();
+  }
+</script>

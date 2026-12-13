@@ -1,0 +1,61 @@
+---
+title: "백질을 세 방향으로 분류하기"
+part: p5
+order: 21
+question: "뇌 영상에서 색실처럼 뻗은 선은 실제 축삭 한 가닥일까?"
+goals: ["연합·맞교차·투사섬유를 양끝으로 분류한다","확산 추적이 잘못된 경로를 만드는 이유를 이해한다"]
+status: draft
+updated: 2026-12-14
+asOf: 2026-12-14
+---
+
+전두엽 백질에 작은 점 하나를 찍었다고 하자. 바로 옆 이랑, 같은 반구의 뒤통수엽, 반대편 전두엽, 뇌줄기까지 모두 그 점을 지나는 경로의 목적지가 될 수 있다. 영상에서 희게 보인다는 정보만으로는 부족하다. 양끝을 어디에 두는가에 따라 백질을 분류해 보자.[^bawm]
+
+## 목적지를 기준으로 한 세 갈래
+
+**연합섬유**는 같은 반구의 피질 사이를 잇는다. 고랑 바닥 바로 밑으로 돌아 이웃 이랑에 닿는 짧은 U섬유와 여러 엽을 건너가는 긴 다발이 있다. **맞교차섬유**는 뇌량이나 앞맞교차처럼 양쪽 반구를 잇는다. **투사섬유**는 피질과 시상·뇌줄기·척수 등 서로 다른 높이의 구조를 연결한다. 올라오는 감각과 내려가는 운동이 모두 여기에 속한다.
+
+## 같은 반구에서 멀리 가는 길
+
+| 다발 | 찾아갈 때 쓸 지형 | 대략적인 연결 |
+|---|---|---|
+| 위세로다발 SLF | 가쪽고랑보다 위쪽의 깊은 백질 | 전두엽과 두정엽 |
+| 활꼴다발 AF | 가쪽고랑 뒤끝을 돌아 내려가는 굽이 | 전두엽과 뒤쪽 측두 영역 |
+| 갈고리다발 UF | 섬문턱 근처를 낚싯바늘처럼 돈다 | 앞측두엽과 눈확전두 영역 |
+| 아래세로다발 ILF | 측두엽 아래쪽을 앞뒤로 달린다 | 뒤통수엽과 측두엽 |
+| 아래전두뒤통수다발 IFOF | 섬엽 깊은 쪽의 좁은 구간을 지난다 | 전두엽과 뒤쪽 피질 |
+
+다발을 분리한 사체 해부와 확산 영상에서 붙인 명칭은 완전히 일치하지 않는다. 활꼴다발을 위세로다발의 일부로 넣는 분류도 있다. 논문에서 약어가 같아도 실제로 어디를 출발점과 도착점으로 지정했는지 확인한다.[^bawm_2][^balang]
+
+## 선 하나가 잘못 갈아타는 순간
+
+확산 MRI는 물 분자의 이동이 방향에 따라 다른 정도를 측정한다. 추적 알고리즘은 한 부피 요소에서 얻은 방향을 따라 짧게 전진한 뒤 다음 요소에서 진행 방향을 다시 고른다. 두 다발이 한 칸에서 만나 나란히 달리다가 갈라지면 들어온 섬유가 어느 출구로 나갈지 자료만으로 결정하기 어렵다.
+
+2017년 마이어하인 연구진은 정답 경로를 알고 있는 모의 자료를 국제 연구팀에 제공했다. 20개 연구집단의 제출물 96개를 비교하자 실제 다발 상당수를 찾아내면서 존재하지 않는 다발도 많이 그렸다. 여러 팀에서 공통으로 나온 오류도 있었다. <Claim level="peer" />[^badti]
+
+선의 개수를 축삭 수로 읽거나 색깔을 신호의 진행 방향으로 읽을 수 없는 이유다. 두 피질 사이에 굵은 띠가 보일수록 어떤 조건으로 선을 남겼는지, 다른 해부 자료에서도 같은 길이 관찰되는지를 함께 묻는다.
+
+<Box kind="summary">
+
+1. 같은 반구 안은 연합섬유다
+2. 맞교차섬유는 양쪽 반구를 잇는다
+3. 투사섬유는 올라가기도 내려가기도 한다
+4. 긴 다발의 분류에는 차이가 있다
+5. 확산 추적선은 국소 방향에서 계산한 후보 경로다
+
+</Box>
+
+<Quiz
+  q="가까운 두 이랑 아래를 잇는 짧은 U섬유의 분류는?"
+  choices={["연합섬유","투사섬유","맞교차섬유","피질척수로"]}
+  answer={0}
+  why="같은 반구의 피질 사이를 잇는지 확인한다. 다발의 길이가 기준은 아니다."
+/>
+
+[^bawm]: [Diffusion Tensor Imaging of Cerebral White Matter: A Pictorial Review of Physics, Fiber Tract Anatomy, and Tumor Imaging Patterns](https://pmc.ncbi.nlm.nih.gov/articles/PMC8158568/) (2026-12-14 확인).
+
+[^bawm_2]: [The Nomenclature of Human White Matter Association Pathways: Proposal for a Systematic Taxonomic Anatomical Classification](https://pmc.ncbi.nlm.nih.gov/articles/PMC6232419/) (2026-12-14 확인).
+
+[^balang]: [A narrative review of the anatomy and function of the white matter tracts in language production and comprehension](https://pmc.ncbi.nlm.nih.gov/articles/PMC10083342/) (2026-12-14 확인).
+
+[^badti]: [The challenge of mapping the human connectome based on diffusion tractography](https://pubmed.ncbi.nlm.nih.gov/29116093/) (2026-12-14 확인).
