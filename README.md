@@ -49,6 +49,7 @@
 | 드론 | [드론](https://loong-kid.github.io/industry-books/drone/) | 하늘을 나는 스마트폰에서 전쟁의 소모품까지 |
 | 종교 | [그리스도교의 역사와 분파](https://loong-kid.github.io/industry-books/christianity/) | 예수의 첫 공동체에서 가톨릭·정교회·개신교와 한국 교회까지 |
 | 종교 | [이슬람교의 역사](https://loong-kid.github.io/industry-books/islam/) | 메카의 첫 공동체에서 여러 대륙의 무슬림 사회까지 |
+| 의학과 생명과학 | [신경과학](https://loong-kid.github.io/industry-books/neuroscience/) | 뉴런의 전압에서 기억과 수면, 뇌의 노화까지 |
 
 ## 만들기
 

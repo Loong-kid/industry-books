@@ -1,0 +1,67 @@
+---
+title: "로봇 팔에 촉각을 돌려주자 시간이 줄었다"
+part: p6
+order: 28
+question: "전극 수를 늘리는 일과 손끝의 감각을 돌려주는 일 중 무엇이 컵 잡기를 더 바꿀까?"
+goals: ["피질 안·경막 위·혈관 안 전극을 비교한다.","감각 되먹임과 장기 사용 성과를 읽는다."]
+status: draft
+updated: 2026-12-13
+asOf: 2026-12-13
+---
+
+로봇 손이 컵까지 무사히 갔다. 손가락이 컵 표면에 닿았는지, 아직 헛돌고 있는지는 화면을 유심히 봐야 안다. 사용자에게 가장 어려운 구간이 컵까지 가는 도중이 아니라 닿은 다음이라면 무엇을 고쳐야 할까.
+
+2021년 플레셔 연구진은 사지마비 참여자의 운동피질에서 명령을 읽고 체감각피질 자극으로 로봇 손의 접촉 신호를 돌려줬다. 상지 과제 수행 시간 중앙값이 **20.9초에서 10.2초**로 줄었다. 단축분의 상당 부분은 물체를 붙잡으려 애쓰던 시간에서 나왔다. <Claim level="peer" />[^hand]
+
+## 전극이 놓이는 자리를 비교하면
+
+|연구·플랫폼|신호를 읽는 자리|공개 근거에서 읽을 수 있는 것|
+|---|---|---|
+|BrainGate|운동피질 안의 미세전극 배열|커서와 로봇 팔을 제어한 사람 대상 연구|
+|Neuralink|피질 안으로 들어가는 유연한 전극 실|초기 플랫폼 기술 보고와 N1·R1 시험 등록|
+|Clinatec의 WIMAGINE|두개골 일부를 대신하는 장치에서 경막 위 신호를 기록|외골격과 모의 동작을 제어한 개념 증명|
+|Synchron의 Stentrode|운동피질 가까운 뇌 정맥 안|중증 마비 참여자의 소규모 안전성·실현 가능성 평가|
+
+피질 안 전극은 가까운 뉴런의 빠른 신호를 얻을 수 있지만 시간에 따라 관측되는 세포와 신호 품질이 달라질 수 있다. 경막 위 전극은 넓은 세포 집단의 신호를 받는다. 혈관 내 전극은 혈관이 지나는 자리가 관측 가능한 위치를 제한한다. 수술 방식과 기록 범위, 장기 부담이 서로 다르다.[^br][^nt][^cli][^sync]
+
+## 서로 다른 피험자와 서로 다른 질문
+
+BrainGate의 2006년 사람 대상 기기 제어 보고와 2012년 두 참여자의 로봇 팔 뻗기·쥐기 연구는 별개의 보고다. 후자에서는 한 참여자가 로봇 팔로 음료를 입에 가져갔다. 이 장면은 컵을 쥐려는 의도를 읽을 수 있다는 증거다. 방 안의 임의 물체를 감독 없이 항상 다룬다는 검증까지 포함하지 않는다.[^br][^gate]
+
+2019년 프랑스 외골격 연구에서는 지지 장치가 있는 환경에서 동작을 시험했다. SWITCH 연구는 혈관 내 장치를 이식한 네 참여자를 평가했다. Neuralink의 UAE-PRIME 등록은 무엇을 시험할 계획인지 보여 준다. 시험 등록, 기술 사양, 완료한 과제와 일상생활에서의 독립성은 각각 다른 자료에서 확인해야 한다.[^cli][^sync][^link]
+
+## 어제 맞던 해독기가 오늘 틀리는 이유
+
+전극과 조직의 상대 위치, 뉴런 활동, 사용자의 전략이 달라지면 어제 학습한 신호 분포와 오늘의 분포가 어긋난다. 정확도가 떨어진 원인이 기기의 변화인지 사용자가 새 전략을 익혔기 때문인지 한 번의 기록만으로는 가리기 어렵다. 재보정에 든 시간과 도움 없이 켠 날의 비율이 장기 성능의 일부다.[^bci2]
+
+2024년 근위축성측삭경화증(ALS) 참여자 한 명의 발화 시도에서 말을 복원한 연구는 추가 훈련 뒤 수술 후 8.4개월에 걸쳐 단어 정확도 97.5%를 보고했다. <Claim level="peer" /> 특정 참여자의 발화 시도, 어휘와 언어 모형이 있는 조건의 결과다. 말하려고 하지 않은 생각까지 자동으로 읽었다는 증거와는 거리가 있다.[^voice]
+
+앞의 촉각 실험도 같은 기준으로 읽을 수 있다. 손이 닿았다는 정보는 돌아왔지만 눈을 감고 팔꿈치의 각도까지 아는 고유수용감각 전체가 복구된 것은 아니다. 사용자의 어느 불확실성이 줄었는지를 묻는 편이 전극 숫자만 비교하는 것보다 유익하다.
+
+<Box kind="summary">
+
+1. 접촉 신호는 잡는 데 걸린 시간을 줄일 수 있다.
+2. 기록 위치에 따라 공간 범위와 부담이 달라진다.
+3. 임상시험 등록은 계획의 근거다.
+4. 장기 사용에는 신호 변화와 재보정 문제가 있다.
+5. 발화 시도 해독과 자유로운 생각 해독은 다른 과제다.
+
+</Box>
+
+[^hand]: [A brain-computer interface that evokes tactile sensations improves robotic arm control](https://pubmed.ncbi.nlm.nih.gov/34016775/) (2026-12-13 확인).
+
+[^br]: [Neuronal ensemble control of prosthetic devices by a human with tetraplegia](https://pubmed.ncbi.nlm.nih.gov/16838014/) (2026-12-13 확인).
+
+[^nt]: [An Integrated Brain-Machine Interface Platform With Thousands of Channels](https://pubmed.ncbi.nlm.nih.gov/31642810/) (2026-12-13 확인).
+
+[^cli]: [An exoskeleton controlled by an epidural wireless brain-machine interface in a tetraplegic patient: a proof-of-concept demonstration](https://pubmed.ncbi.nlm.nih.gov/31587955/) (2026-12-13 확인).
+
+[^sync]: [Assessment of Safety of a Fully Implanted Endovascular Brain-Computer Interface for Severe Paralysis in 4 Patients: The Stentrode With Thought-Controlled Digital Switch (SWITCH) Study](https://pubmed.ncbi.nlm.nih.gov/36622685/) (2026-12-13 확인).
+
+[^gate]: [Reach and grasp by people with tetraplegia using a neurally controlled robotic arm](https://pubmed.ncbi.nlm.nih.gov/22596161/) (2026-12-13 확인).
+
+[^link]: [ClinicalTrials.gov, Neuralink UAE-PRIME 임상시험 등록](https://clinicaltrials.gov/study/NCT06992596) (2026-12-13 확인).
+
+[^bci2]: [Measuring instability in chronic human intracortical neural recordings towards stable, long-term brain-computer interfaces](https://pubmed.ncbi.nlm.nih.gov/38496552/) (2026-12-13 확인).
+
+[^voice]: [An Accurate and Rapidly Calibrating Speech Neuroprosthesis](https://pubmed.ncbi.nlm.nih.gov/39141853/) (2026-12-13 확인).

@@ -1,0 +1,60 @@
+---
+title: "시냅스가 끝없이 강해지지 않는 이유"
+part: p4
+order: 19
+question: "칼슘이 들어왔는데 왜 어떤 시냅스에서는 다음 반응이 오히려 작아질까?"
+goals: ["장기저하와 초가소성을 구별한다.","회로가 반응의 차이를 유지하는 방식을 계산한다."]
+status: draft
+updated: 2026-12-13
+asOf: 2026-12-13
+---
+
+카페에서 첫날에는 들리는 소리마다 고개를 들었다. 며칠이 지나자 주문 완료를 알리는 음만 골라 듣는다. 제대로 배우려면 필요한 연결의 영향은 커지고 다른 입력과의 차이는 유지돼야 한다.
+
+함께 활동할 때마다 모든 연결이 강화되기만 한다면 자주 발화하는 세포는 다음에도 더 쉽게 발화한다. 결국 관계없는 입력까지 강해질 수 있다. 회로가 이 문제를 푸는 방법에는 특정 연결을 약하게 하는 일, 다음번에 강해질 조건을 바꾸는 일, 여러 연결의 크기를 함께 조절하는 일이 있다.
+
+## 칼슘의 양과 시간이 다르면
+
+두덱과 베어는 1992년 해마 CA1에서 낮은 빈도로 반복한 입력의 전달 효율이 오래 줄어드는 현상을 보고했다. 이를 <Term en="long-term depression" tip="검사 입력에 대한 시냅스 반응의 감소가 오래 남는 현상">장기저하</Term>(LTD)라고 한다. 피곤해진 말단이 준비된 소포를 잠시 소진하는 단기 변화와 구별한다.[^ltd]
+
+대표적인 CA1 모형에서는 크고 빠른 국소 칼슘 상승이 CaMKII 같은 인산화효소의 작용에 유리하다. 비교적 완만하고 지속적인 상승은 칼시뉴린 등 탈인산화효소가 관여하는 경로를 우세하게 만들 수 있다. AMPA 수용체가 시냅스에서 빠져나가 내부로 회수되면 같은 글루탐산에도 반응이 작아진다. 대사형 글루탐산 수용체를 통해 생기는 LTD도 있다.[^ltp][^ltp2]
+
+막에 있는 수용체는 옆으로 이동하고 세포 안팎을 오간다. 시냅스후 골격 단백질과 보조 단백질이 수용체를 붙잡아 둘 수 있는 자리도 변한다. 달걀판에 달걀을 채우는 그림은 수용체 수와 자리 수를 구분하는 데 유용하다. 실제로는 판의 크기도 결합 시간도 바뀐다.
+
+## 어느 쪽이 먼저 발화했나
+
+배양한 해마 뉴런 연구에서는 앞 세포가 발화한 직후 뒤 세포가 발화하는 경우와 순서를 바꾼 경우 변화 방향이 달랐다. 스파이크 시간 의존 가소성(STDP)이다. 간격, 반복 주기, 가지 위치와 회로에 따라 규칙이 달라져 모든 뇌 영역에 동일한 시간표를 붙일 수 없다.[^std]
+
+## 규칙을 바꾸는 것과 값을 바꾸는 것
+
+비넨스톡·쿠퍼·먼로의 BCM 모형은 과거에 자주 반응한 세포에서 더 큰 반응이 있어야 강화가 일어나도록 경계를 움직인다. 물리학자 리언 쿠퍼가 참여한 이 모형에서 중요한 점은 과거 이력이 **다음 변화의 문턱**을 바꾼다는 것이다. 가소성이 생길 조건이 바뀌는 현상을 초가소성이라 한다.[^bc]
+
+시냅스 스케일링은 이미 가진 값에 작용한다. 입력 세기의 상대값이 2, 4, 8이었다고 하자. 모두 절반으로 조절하면 1, 2, 4가 돼 가장 센 입력과 약한 입력의 비는 그대로다. 반면 일괄적으로 2씩 빼면 0, 2, 6이 된다. 상대 차이를 보존하며 전체 흥분성을 낮출 수 있다는 점이 곱셈 모형의 매력이다. 실제 세포에서는 국소 조절과 비례에서 벗어나는 변화도 관찰된다.[^scale][^model]
+
+이 과정들이 작동한다고 해서 카페 소리에 익숙해진 행동만 보고 특정 LTD가 생겼다고 결론내릴 수는 없다. 쥐의 회피 학습 뒤 해마에서 전기적으로 유도한 LTP와 닮은 변화가 나타나고 같은 경로에서 추가로 유도할 수 있는 강화가 줄어든 실험은 이 간격을 좁혔다. 학습으로 먼저 차지한 만큼 추가로 강화할 여지가 줄어든다는 예측을 시험한 것이다.[^bino]
+
+<Box kind="summary">
+
+1. LTD는 같은 입력의 효과가 오래 줄어드는 현상이다.
+2. 칼슘 변화의 시간과 위치가 중요하다.
+3. 발화 순서도 가소성에 영향을 준다.
+4. 초가소성은 다음 변화의 조건을 바꾼다.
+5. 비례 스케일링은 입력의 상대적인 세기를 보존한다.
+
+</Box>
+
+[^ltd]: [Homosynaptic long-term depression in area CA1 of hippocampus and effects of N-methyl-D-aspartate receptor blockade](https://pubmed.ncbi.nlm.nih.gov/1350090/) (2026-12-13 확인).
+
+[^ltp]: [AMPARs and Synaptic Plasticity: The Last 25 Years](https://pmc.ncbi.nlm.nih.gov/articles/PMC4195488/) (2026-12-13 확인).
+
+[^ltp2]: [Mechanism underlying hippocampal long-term potentiation and depression based on competition between endocytosis and exocytosis of AMPA receptors](https://pmc.ncbi.nlm.nih.gov/articles/PMC7477194/) (2026-12-13 확인).
+
+[^std]: [Synaptic modifications in cultured hippocampal neurons: dependence on spike timing, synaptic strength, and postsynaptic cell type](https://pubmed.ncbi.nlm.nih.gov/9852584/) (2026-12-13 확인).
+
+[^bc]: [Theory for the development of neuron selectivity: orientation specificity and binocular interaction in visual cortex](https://pubmed.ncbi.nlm.nih.gov/7054394/) (2026-12-13 확인).
+
+[^scale]: [The Self-Tuning Neuron: Synaptic Scaling of Excitatory Synapses](https://pmc.ncbi.nlm.nih.gov/articles/PMC2834419/) (2026-12-13 확인).
+
+[^model]: 이 책의 교육용 가정과 산술 예시(2026-12-13). 본문에 표시한 조건을 사용했다.
+
+[^bino]: [Learning induces long-term potentiation in the hippocampus](https://pubmed.ncbi.nlm.nih.gov/16931756/) (2026-12-13 확인).

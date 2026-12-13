@@ -1,0 +1,87 @@
+---
+interface Props { mode: 'brain' | 'wave' | 'circuit' }
+const { mode } = Astro.props;
+const waves = [
+  ['눈 감은 각성','알파 리듬'],['N1','느린 혼합파'],['N2','K복합파와 방추파'],['N3','크고 느린 파'],['REM','낮은 진폭의 혼합파']
+];
+const curve = (i:number) => {
+  const sin = (f:number,t:number) => Math.sin(2*Math.PI*t*f);
+  const bell = (t:number, center:number,w:number) => Math.exp(-(((t-center)/w)**2));
+  return Array.from({length:601},(_,x)=>{
+    const t=x/150;
+    const fine=1.4*sin(19,t)+sin(23.4,t)+1.6*sin(6.8,t);
+    const y=[
+      6*sin(10,t)+fine,
+      5*sin(5.1,t)+3*sin(3.7,t)+fine,
+      21*bell(t,1,.11)-15*bell(t,1.23,.19)+11*bell(t,2.8,.44)*sin(13,t)+fine,
+      16*sin(1.35,t)+5*sin(2.7,t)+fine,
+      3*sin(5,t)+2*sin(11,t)+fine
+    ][i];
+    return (x?'L':'M')+(x/2+10)+' '+(26-y).toFixed(1);
+  }).join(' ');
+};
+---
+<figure class="neuro">
+  {mode === 'brain' && <>
+    <div class="head">대뇌의 왼쪽 바깥면</div>
+    <svg viewBox="0 0 360 245" role="img" aria-label="왼쪽이 얼굴 쪽이다. 중심고랑 앞은 전두엽, 뒤는 두정엽이다. 귀 위에 측두엽, 뒤통수에 후두엽, 뒤아래에 소뇌가 있다.">
+      <g stroke="#505b65" stroke-width="1.4" stroke-linejoin="round">
+        <path d="M184 140Q180 175 199 193L207 232L231 229L225 189L217 152Z" fill="#c1cbd2"/>
+        <path d="M220 159Q258 125 305 157Q328 180 306 196Q274 218 233 199Q211 187 220 159" fill="#d7c5ea"/>
+        <path d="M187 27C143 15 108 25 84 40C52 44 16 87 18 121Q15 151 54 156L85 153Q130 118 168 125C162 94 141 82 166 58Q184 51 187 27" fill="#f5cb99"/>
+        <path d="M187 27Q246 26 288 70L270 116L240 129Q205 132 168 125C162 94 141 82 166 58Q184 51 187 27" fill="#a4d8cf"/>
+        <path d="M288 70Q342 97 339 145Q331 180 281 167L240 129L270 116Z" fill="#abbfeb"/>
+        <path d="M85 153Q130 118 168 125Q205 132 240 129L281 167Q247 176 205 175Q162 199 116 185Q88 182 85 153" fill="#f2b8b4"/>
+      </g>
+      <g fill="none" stroke="#4c5159" stroke-width="1.4" opacity=".53" stroke-linecap="round">
+        <path d="M33 119Q52 100 63 115T103 115M70 59Q96 66 102 49T144 39M112 76Q143 69 134 51M191 51Q231 57 245 50M226 111Q251 109 261 82M131 166Q153 144 185 155T225 150M319 145Q297 154 295 128"/>
+        <path d="M236 182Q281 191 307 175M240 189Q277 199 308 183M247 196Q280 205 302 192"/>
+      </g>
+      <path d="M187 27Q184 51 166 58C141 82 162 94 168 125" fill="none" stroke="#32445b" stroke-width="3"/>
+      <path d="M179 42L158 13H137" fill="none" stroke="currentColor"/>
+      <g font-size="15" font-weight="700" fill="#1f3042" text-anchor="middle">
+        <text x="89" y="95">전두엽</text><text x="220" y="87">두정엽</text>
+        <text x="302" y="121" font-size="13">후두엽</text><text x="163" y="148">측두엽</text>
+        <text x="267" y="188" stroke="#d7c5ea" stroke-width="3" paint-order="stroke">소뇌</text>
+      </g>
+      <g fill="currentColor" font-size="13"><text x="83" y="17">중심고랑</text><text x="9" y="208">앞 · 얼굴</text><text x="145" y="220">뇌간 →</text><text x="275" y="230">뒤 · 후두부</text></g>
+    </svg>
+    <figcaption>겉에서 보이는 위치를 단순화했다. 시상과 시상하부는 깊은 중앙에, 해마는 양쪽 측두엽 안쪽에 있어 이 그림에는 보이지 않는다.</figcaption>
+  </>}
+  {mode === 'circuit' && <>
+    <div class="head">해마의 삼중시냅스 회로</div>
+    <svg viewBox="0 0 330 302" role="img" aria-label="내후각피질에서 치상회로, 치상회에서 CA3로, CA3에서 CA1로 이어지는 주 경로와 내후각피질에서 CA1로 이어지는 직접 경로">
+      <g fill="none" stroke="var(--accent)" stroke-width="1.6">
+        <path d="M91 44V240M85 81L91 87L97 81M85 156L91 162L97 156M85 231L91 237L97 231"/>
+        <path d="M162 27H294V257H163" stroke-dasharray="5 4"/><path d="M170 251L163 257L170 263"/>
+      </g>
+      {['내후각피질','치상회 과립세포','CA3 피라미드세포','CA1 피라미드세포'].map((s,i)=><g>
+        <rect x="20" y={12+75*i} width="142" height="34" rx="7" fill="var(--accent-soft)" />
+        <text x="91" y={34+75*i} font-size="14" fill="var(--ink)" font-weight="600" text-anchor="middle">{s}</text>
+      </g>)}
+      {['① 관통경로','② 이끼섬유','③ 샤퍼곁가지'].map((s,i)=><text x="106" y={71+i*75} font-size="14" fill="currentColor">{s}</text>)}
+      <text x="280" y="145" font-size="13" text-anchor="end" fill="var(--accent)">직접 입력</text>
+      <text x="91" y="293" font-size="13" text-anchor="middle" fill="currentColor">↓ 해마이행부 등</text>
+    </svg>
+    <figcaption>실선은 세 접점을 차례로 지나는 경로다. 점선은 치상회와 CA3를 거치지 않는 입력이다. 억제성 사이뉴런과 되돌이 연결은 생략했다.</figcaption>
+  </>}
+  {mode === 'wave' && <>
+    <div class="head">수면 단계에 따른 두피 뇌파</div>
+    {waves.map(([label,desc],i)=><div class="row">
+      <div><b>{label}</b> · {desc}</div>
+      <svg viewBox="0 0 320 54" aria-hidden="true">
+        <path d="M10 26H310M85 3V49M160 3V49M235 3V49" fill="none" stroke="var(--line)" />
+        <path d={curve(i)} fill="none" stroke="var(--accent)" stroke-width="1.2"/>
+      </svg>
+    </div>)}
+    <figcaption>같은 가로 길이에서 파형의 모양을 비교하기 위한 합성 예시다. 실제 환자 기록이나 수면 단계 판독용 자료로 사용할 수 없다.</figcaption>
+  </>}
+</figure>
+<style>
+  .neuro {margin:1.8rem 0;background:var(--surface);border-radius:var(--radius);border:1px solid var(--line);color:var(--ink-2);overflow:hidden;}
+  .head {padding:.75rem 1rem;font-weight:700;font-size:.94rem;background:var(--surface-2);color:var(--ink)}
+  svg {display:block;max-width:510px;width:100%;margin:.8rem auto;}
+  .row {padding:.5rem 1rem 0;font-size:.86rem;border-top:1px solid var(--line);}
+  .row svg {margin:.1rem auto;max-width:490px}
+  figcaption {padding:.75rem 1rem;font-size:.83rem;border-top:1px solid var(--line);}
+</style>

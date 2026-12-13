@@ -1,0 +1,75 @@
+---
+title: "연결도를 보존하면 나의 기억도 남을까"
+part: p6
+order: 31
+question: "뇌의 모든 접점을 기록한 뒤 컴퓨터에서 재생한다면 어제의 종소리를 알아들을까?"
+goals: ["구조 연결도와 기능 모형의 간극을 설명한다.","뇌 보존과 마음 복제에 필요한 증거를 각각 정의한다."]
+status: draft
+updated: 2026-12-13
+asOf: 2026-12-13
+---
+
+같은 길로 카페에 들어간 두 사람을 생각하자. 한 사람은 어제도 그곳에서 주스를 마셨고 다른 사람은 처음 왔다. 둘 다 종소리에 고개를 돌린다. 첫 사람만 어제 창가에서 나눈 대화를 떠올린다. 고개가 돌아가는 장면을 흉내 낸 기계가 대화까지 기억한다고 인정하려면 무엇을 더 보여 줘야 할까.
+
+신경계의 구성 요소와 연결을 체계적으로 기록한 지도를 <Term en="connectome" tip="설정한 범위와 해상도에서 신경계의 연결을 기록한 지도">커넥톰</Term>이라 한다. 사람의 뇌 영역 사이 백질 다발을 그린 지도와 전자현미경에서 개별 시냅스를 추적한 지도는 같은 이름으로 불려도 담고 있는 정보가 다르다.
+
+## 선충에서 연결과 반응을 따로 재다
+
+예쁜꼬마선충의 성체 자웅동체에는 통상 302개의 뉴런을 센다. 화이트 연구진의 1986년 연구는 연속 절편 전자현미경 사진에서 가느다란 돌기를 따라가며 연결을 기록했다. 2019년 연구는 두 성의 전신 연결도를 비교했다. 화학 시냅스와 간극연접을 구분하고, 어떤 개체와 발달 단계에서 얻은 자료인지 표시해야 한다.[^white][^worm][^worm3]
+
+연결이 있다고 해서 상류 세포를 활성화했을 때 하류 반응의 크기와 부호가 곧바로 정해지지 않는다. 다른 세포를 경유해 돌아오는 신호와 시냅스 밖으로 퍼지는 조절물질도 있다. 2023년 선충의 신호 전파 지도는 실제로 한 세포의 변화가 다른 세포에 어떻게 전달되는지 측정해 구조 지도에서 출발한 예측과 비교했다. <Claim level="peer" />[^worm3]
+
+OpenWorm이 신경계 외에 몸의 역학과 주변 환경까지 모델링하는 이유도 여기에 있다. 모터가 바퀴를 돌리는 로봇에서 회피 행동이 나타난다고 하자. 센서가 무엇을 측정했고 입력을 어떻게 변환했는지, 몸이 바뀌어도 처음 보는 상황에서 원래 동물과 같은 오류를 내는지 확인해야 한다.[^open]
+
+## 초파리의 전체 지도와 생쥐의 부분 지도
+
+2024년 발표된 성체 암컷 초파리 한 개체의 뇌 지도에는 뉴런 139,255개와 약 5천만 개의 화학 시냅스가 담겼다. 2025년 MICrONS 연구는 생쥐 시각피질 일부에서 살아 있을 때의 시각 반응 기록과 전자현미경으로 추적한 미세구조를 대응시켰다. 전자는 넓은 범위에서 어떤 경로가 존재하는지 묻기 좋고, 후자는 반응이 닮은 세포끼리 실제로 어떻게 연결됐는지 묻기 좋다.[^fly][^mouse]
+
+## 같은 연결선으로 다른 기억을 만드는 사고실험
+
+[시냅스 장](../synapse/)에서 평균 반응은 N × p × q였다. 두 신경망의 접점 수 N을 모두 같게 두고 한쪽의 방출 확률 p만 낮춘다. 다른 쪽에서는 AMPA 수용체를 바꿔 q를 낮춘다. 두 망의 첫 반응을 같게 맞추더라도 연속 입력에 대한 반응은 달라질 수 있다. 구조에서 일부 기능을 추론할 수 있어도 무엇을 얼마나 정확히 복원해야 같은 기억이 돌아오는지는 별도 문제다.[^hdl]
+
+반대로 살아 있는 세포의 발달을 보는 뇌 오가노이드에는 세포들이 스스로 조직을 이루고 회로를 형성하는 과정이 있다. 혈관과 면역세포, 성숙도, 신체와 감각 경험의 재현에는 한계가 있다. 특정 환자에게서 유래한 세포로 조직을 만들더라도 그 사람이 겪은 카페의 경험까지 이어지지는 않는다.[^org]
+
+## 보존의 성공 기준을 네 단계로 나누면
+
+|검증 목표|확인할 증거|
+|---|---|
+|구조가 남았는가|여러 부위에서 막과 시냅스를 구분하고 돌기를 추적할 수 있다|
+|기능을 예측하는가|기록에 쓰지 않은 자극에 대한 반응을 맞힌다|
+|개별 경험이 남았는가|그 개체만 배운 사건과 새 사건을 구별한다|
+|당사자가 이어지는가|행동 유사성과 주관적 연속성 사이에 어떤 기준을 둘지 합의해야 한다|
+
+넥톰(Nectome)은 뇌 조직의 미세구조를 보존하는 연구를 소개한다. <Claim level="press" />[^nect] 알데히드 안정화 냉동보존을 다룬 동물 연구에서 평가한 것은 전자현미경으로 살핀 조직의 상태다. <Claim level="peer" /> 살아 있는 뇌의 기능 회복이나 사람의 자전적 기억을 컴퓨터에서 재생하는 일은 별도의 검증이 필요하다.[^freeze]
+
+첫 장의 종소리로 돌아가자. 소리를 검출한 장치, 손을 움직이는 장치, 내가 어느 자리에 있었는지 맞히는 장치가 모두 생겨도 어제의 나와 오늘의 내가 이어진다는 물음은 남는다. 그 질문을 미뤄 두더라도 지금 검증할 수 있는 목표가 있다. 더 오래 스스로 기억하고 움직이며 자신의 선택을 표현할 수 있는 시간을 실제로 늘렸는가 하는 것이다.
+
+<Box kind="summary">
+
+1. 커넥톰에는 해상도와 개체 정보가 필요하다.
+2. 구조 연결과 실제 신호 전파는 별도로 측정할 수 있다.
+3. 접점 수가 같아도 방출과 수용 효과가 다를 수 있다.
+4. 오가노이드는 개인의 경험을 물려받지 않는다.
+5. 구조 보존과 기억 복원, 주관적 연속성은 각각 다른 증거를 요구한다.
+
+</Box>
+
+[^white]: [The structure of the nervous system of the nematode Caenorhabditis elegans](https://pubmed.ncbi.nlm.nih.gov/22462104/) (2026-12-13 확인).
+
+[^worm]: [Whole-animal connectomes of both Caenorhabditis elegans sexes](https://pubmed.ncbi.nlm.nih.gov/31270481/) (2026-12-13 확인).
+
+[^worm3]: [Neural signal propagation atlas of Caenorhabditis elegans](https://www.nature.com/articles/s41586-023-06683-4) (2026-12-13 확인).
+
+[^open]: [Modeling Approach - OpenWorm Documentation](https://docs.openworm.org/modeling/) (2026-12-13 확인).
+
+[^fly]: [Neuronal wiring diagram of an adult brain](https://www.nature.com/articles/s41586-024-07558-y) (2026-12-13 확인).
+
+[^mouse]: [Functional connectomics spanning multiple areas of mouse visual cortex](https://www.nature.com/articles/s41586-025-08790-w) (2026-12-13 확인).
+
+[^hdl]: [What are memories made of? A survey of neuroscientists on the structural basis of long-term memory](https://pubmed.ncbi.nlm.nih.gov/40554587/) (2026-12-13 확인).
+
+[^org]: [Brain organoids: building higher-order complexity and neural circuitry models](https://pubmed.ncbi.nlm.nih.gov/40221251/) (2026-12-13 확인).
+
+[^nect]: [Nectome: Research](https://nectome.com/research/) (2026-12-13 확인).
+
+[^freeze]: [Aldehyde-stabilized cryopreservation](https://pubmed.ncbi.nlm.nih.gov/26408851/) (2026-12-13 확인).

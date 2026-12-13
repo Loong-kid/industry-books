@@ -1841,6 +1841,45 @@ export const books: Book[] = [
         '설명용으로 흑연 원광 1톤과 다이아몬드 원광 1톤을 놓는다. 흑연은 탄소 품위와 선광·구형화·정제 수율을 기록하고, 다이아몬드는 캐럿 품위와 공장 회수·보석 후보·연마 수율을 기록한다. 마지막 장에서 수율을 바꿔 비교하고, 광산에서 판매 가치로 넘어갈 때 필요한 자료를 살핀다.',
     },
   },
+  {
+    id: 'neuroscience',
+    shelf: '의학과 생명과학',
+    title: '신경과학',
+    subtitle: '뉴런의 전압에서 기억과 수면, 뇌의 노화까지',
+    lede: '처음에는 주스를 받았을 때 반응하던 뉴런이 왜 나중에는 주문 알림에 먼저 반응할까. 하루 뒤에도 그 가게가 생각나고 수십 년 뒤에도 그날을 기억하려면 무엇이 남아야 할까. 세포에서 시작해 행동과 질병, 뇌를 읽는 기술로 이어지는 실험을 따라간다.',
+    status: '전 장 초고 완성 · 다듬는 중',
+    started: '2026-12-13',
+    parts: [
+      { id: 'p1', label: 'I', title: '뉴런의 전기', blurb: '뇌 지도에서 출발해 가지돌기, 막전위, 발화와 소포 방출까지' },
+      { id: 'p2', label: 'II', title: '신경화학과 감각', blurb: '수용체와 역행 신호, 소리와 빛, 미각과 통증' },
+      { id: 'p3', label: 'III', title: '움직임과 선택', blurb: '기저핵과 소뇌, 보상예측오차, 습관, 자율신경과 마취' },
+      { id: 'p4', label: 'IV', title: '기억의 회로와 분자', blurb: 'H.M.과 해마에서 장기강화, 장기저하, 단백질 교체까지' },
+      { id: 'p5', label: 'V', title: '회상과 수면, 의식', blurb: '기억의 갱신, 생체시계의 온도 보상, 기면증과 뇌파' },
+      { id: 'p6', label: 'VI', title: '뇌를 읽고 기능을 지키는 일', blurb: '꿈과 발화 해독, 신경 보철, 노화와 치매, 연결도와 기억 보존' },
+      { id: 'ap', label: '부록', title: '연구 장부', blurb: '수용체 대조표, 실험 연표, 용어와 열린 질문' },
+    ],
+    keyNumbersTitle: '실험에서 나온 네 숫자',
+    keyNumbers: [
+      { value: '24.18', unit: '시간', label: '조명을 엄격히 통제해 추정한 사람의 평균 내인성 주기', source: 'Czeisler 외, Science', asOf: '1999-06', level: 'peer' },
+      { value: '60 / 241', unit: '명', label: '지시에 행동 반응이 없던 집단에서 과제 관련 뇌 반응을 보인 참여자', source: 'Bodien 외, NEJM', asOf: '2024-08', level: 'peer' },
+      { value: '10.2', unit: '초', label: '촉각을 돌려준 로봇 팔 과제의 수행 시간 중앙값. 비교 조건은 20.9초였다.', source: 'Flesher 외, Science', asOf: '2021-05', level: 'peer' },
+      { value: '139,255', unit: '개', label: '성체 암컷 초파리 한 개체의 뇌 연결도에서 재구성한 뉴런 수', source: 'Dorkenwald 외, Nature', asOf: '2024-10', level: 'peer' },
+    ],
+    stackTitle: '질문으로 찾아 읽기',
+    stack: [
+      { layer: '막전위', who: '몇 개의 이온이 움직여야 전압이 달라질까', to: 'voltage' },
+      { layer: '도파민', who: '나오지 않은 주스에도 왜 뉴런이 반응할까', to: 'reward' },
+      { layer: '기억', who: '단백질이 바뀌는데 기억은 어떻게 남을까', to: 'persistence' },
+      { layer: '수면', who: '왜 온도가 올라가도 생체시계는 하루에 가까울까', to: 'clock' },
+      { layer: '신경 보철', who: '로봇 손에 촉각을 돌려주면 무엇이 달라질까', to: 'implants' },
+      { layer: '노화', who: '치매 치료제의 효과를 어떻게 비교해야 할까', to: 'alzheimers' },
+      { layer: '기억 보존', who: '신경 연결도를 복사하면 경험도 따라올까', to: 'connectome' },
+    ],
+    thread: {
+      title: '종소리와 주스 한 모금',
+      text: '카페의 주문 알림을 듣고 손을 뻗어 컵을 쥔다. 뜻밖의 신맛을 배우고, 다음 날 같은 소리에 어제를 떠올린다. 이 장면에서 듣기, 기대하기, 움직이기, 기억하기가 따로 달라지는 경우를 찾아 각 기능에 필요한 회로를 좁혀 간다.',
+    },
+  },
 ];
 
 export const levelText: Record<KeyNumber['level'], string> = {

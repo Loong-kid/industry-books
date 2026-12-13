@@ -1,0 +1,92 @@
+---
+interface Props { mode: 'voltage' | 'reward' }
+const voltage = Astro.props.mode === 'voltage';
+const fields = voltage ? [
+  { name: '바깥 칼륨 농도', min: 1, max: 50, step: 1, value: 5, unit: ' mM' },
+  { name: '칼륨 / 나트륨 투과도 비', min: 1, max: 100, step: 1, value: 40, unit: '배' },
+] : [
+  { name: '기대했던 보상', min: 0, max: 10, step: .01, value: 8, unit: '점' },
+  { name: '실제 보상', min: 0, max: 10, step: 1, value: 0, unit: '점' },
+  { name: '학습률', min: 0, max: 1, step: .05, value: .25, unit: '' },
+];
+const cards = voltage ? [['칼륨 평형전위', '−89.1 mV'], ['두 이온 막전위', '−74.6 mV']] : [['결과 시점 예측오차', '−8점'], ['다음 기대값', '6점']];
+---
+<div class="sim" data-neurolab={Astro.props.mode}>
+  <div class="sim-head"><span class="tag">계산기</span>
+    <h4>{voltage ? '같은 막에 칼륨과 나트륨이 흐를 때' : '종이 울린 뒤 주스가 나오지 않았다면'}</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      {fields.map(({name,min,max,step,value,unit}) => (
+        <label>{name}<output>{value}{unit}</output>
+          <input type="range" aria-label={name} data-unit={unit} {min} {max} {step} {value} />
+        </label>
+      ))}
+    </div>
+    <div class="sim-out" aria-live="polite">{cards.map(([label,start])=><div><span>{label}</span><strong>{start}</strong></div>)}</div>
+    <div class="bar" aria-hidden="true"><span></span></div>
+    <div class="axis" aria-hidden="true"><span>{voltage?'−120 mV':'−10점'}</span><span>0</span><span>{voltage?'+120 mV':'+10점'}</span></div>
+    <div class="explain" aria-live="polite">{voltage?'두 이온 막전위는 칼륨 평형전위보다 높다.':'기대보다 적게 받았다. 다음 기대값은 6점이다.'}</div>
+    <ol class="sim-try">{voltage ? <>
+      <li>바깥 칼륨을 5에서 50으로 바꾸면 두 전압은 각각 얼마나 이동하는가?</li>
+      <li>투과도 비만 1로 맞추면 어떤 값이 그대로 남는가?</li>
+    </> : <>
+      <li>실제 보상을 기대값과 맞춘 뒤 학습률을 바꿔 보자.</li>
+      <li>실제 보상을 0으로 놓고 아래 버튼으로 누락을 반복해 보자.</li>
+    </>}</ol>
+    <div class="actions">
+      {!voltage && <button type="button" data-next>같은 결과로 한 번 더</button>}
+      <button type="button" data-reset>처음 값</button>
+    </div>
+  </div>
+  <p class="sim-assume">{voltage ?
+    '교육용 근사 모형. 37°C에서 세포 안 K⁺ 140, Na⁺ 15, 바깥 Na⁺ 145 mM로 고정했다. r은 투과도 비다. 막전위는 61.54 × log₁₀((r × 바깥 K⁺ + 145) / (r × 140 + 15)) mV다. 다른 이온과 펌프 전류는 제외했다. 막대는 두 이온 막전위다.' :
+    '교육용 단일 시행 모형. 오차 = 실제 − 기대, 다음 기대 = 기대 + 학습률 × 오차. 막대는 결과 시점의 오차다. 도파민 농도나 발화량으로 환산할 수 없으며 단서 시점으로의 이동은 모델링하지 않는다.'}</p>
+</div>
+<style>
+  .bar { background: var(--surface-2); position:relative; height:.75rem; border-radius:4px; }
+  .bar::after {content:'';position:absolute;left:50%;height:140%;top:-20%;border-left:1px solid var(--ink);}
+  .bar span {position:absolute;background:var(--accent);height:100%;border-radius:3px;}
+  .axis,.actions {display:flex;gap:.7rem;flex-wrap:wrap;}
+  .axis {justify-content:space-between;font-size:.77rem;margin-top:-.8rem;color:var(--ink-2);}
+  .explain {font-size:.9rem;color:var(--accent);font-weight:600}
+  button {background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;cursor:pointer;padding:.45rem .85rem;font:inherit;font-size:.85rem;}
+  button:hover {border-color:var(--accent)}
+</style>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-neurolab]')) {
+    const volts = root.dataset.neurolab === 'voltage';
+    const inputs = Array.from(root.querySelectorAll('input'));
+    const labels = root.querySelectorAll('output');
+    const cards = root.querySelectorAll('strong');
+    const bar = root.querySelector<HTMLElement>('.bar span')!;
+    const fmt = (v:number) => (+v.toFixed(2)).toString().replace('-', '−');
+    let next = 0;
+    const render = () => {
+      const [a,b,c] = inputs.map((el,i) => {
+        labels[i].value = fmt(el.valueAsNumber) + el.dataset.unit;
+        return el.valueAsNumber;
+      });
+      const first = volts ? 61.54 * Math.log10(a/140) : b-a;
+      next = volts ? 61.54 * Math.log10((a*b+145)/(140*b+15)) : a+c*first;
+      [first,next].forEach((v,i)=>cards[i].textContent = volts ? v.toFixed(1).replace('-','−') + ' mV' : fmt(v)+'점');
+      const width = volts ? next/120*50 : first*5;
+      bar.style.left = (50+Math.min(0,width))+'%';
+      bar.style.width = Math.abs(width)+'%';
+      const result = first < 0 ? '기대보다 적게 받았다.' : first > 0 ? '기대보다 많이 받았다.' : '예상한 만큼 받았다.';
+      root.querySelector('.explain')!.textContent = volts ?
+        '두 이온 막전위는 칼륨 평형전위보다 ' + (next-first).toFixed(1) + ' mV 높다.' :
+        result+' 다음 기대값은 '+fmt(next)+'점이다.';
+    };
+    root.addEventListener('input',render);
+    root.querySelector('[data-next]')?.addEventListener('click',()=>{
+      inputs[0].value = next.toFixed(2);
+      render();
+    });
+    root.querySelector('[data-reset]')!.addEventListener('click',()=>{
+      inputs.forEach(el=>el.value=el.defaultValue);
+      render();
+    });
+    render();
+  }
+</script>

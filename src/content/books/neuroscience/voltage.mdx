@@ -1,0 +1,62 @@
+---
+title: "막전위가 바뀌려면 이온 몇 개가 움직일까"
+part: p1
+order: 3
+question: "칼륨이 거의 그대로 남아 있는데도 세포 안쪽이 음전하를 띨 수 있을까?"
+goals: ["네른스트 식과 두 이온의 골드만 식을 비교한다.","전압 변화에 필요한 전하를 세포 부피로 나눠 본다."]
+status: draft
+updated: 2026-12-13
+asOf: 2026-12-13
+---
+
+물통 두 개를 이어 놓으면 수면 높이가 같아진다. 칼륨이 많이 든 세포 안과 적게 든 바깥을 채널로 이으면 사정이 다르다. 칼륨 하나가 나갈 때마다 양전하 하나가 함께 옮겨 간다. 안에 남은 음전하는 다음 칼륨이 빠져나가기 어렵게 만든다.
+
+농도 차가 미는 힘과 전기력이 균형을 이루면 양방향 이동의 차이가 사라진다. 이때 안쪽에서 바깥쪽 전위를 뺀 값이 그 이온의 <Term en="equilibrium potential" tip="특정 이온의 순전류가 사라지는 막전위">평형전위</Term>다. 두 용액 전체의 농도는 여전히 다르다.[^pur]
+
+## 칼륨만 통과시켰을 때
+
+체온을 37°C로 두면 전하가 +1인 이온의 네른스트 식은 약 61.54 mV에 바깥 농도를 안쪽 농도로 나눈 값의 상용로그를 곱한 꼴이다. 예제에서 안은 140 mM, 밖은 5 mM로 놓는다. 칼륨 평형전위는 약 −89.1 mV다. 바깥 농도를 열 배로 놓으면 로그가 1만큼 올라 −27.5 mV가 된다. 염화 이온은 전하 부호가 반대라 식의 부호도 뒤집힌다.[^pur][^model]
+
+## 실제로 얼마나 빠져나가는가
+
+지름 50 μm인 매끈한 구형 세포를 가정한다. 단위 면적당 전기용량을 1 μF/cm²로 놓으면 면적은 약 7,854 μm², 전기용량은 78.54 pF다. 0에서 −80 mV로 갈 때 필요한 전하량의 크기는 전기용량과 전압 차의 곱인 6.28 pC다. 이 값을 기본전하(약 1.602 × 10⁻¹⁹ C)로 나누면 약 3,920만 개다.[^cal][^model]
+
+많아 보이지만 구의 부피는 약 65.45 pL다. 칼륨만 움직인다고 놓고 전하량을 패러데이 상수(약 96,485 C/mol)와 부피로 나누면 농도 감소는 **약 0.001 mM**다. 시작이 100 mM라면 99.999 mM쯤 남는다. 처음에 둔 농도를 거의 그대로 쓰고 전압을 계산해도 되는 이유다. 가느다란 축삭에서는 부피 대비 표면적이 커져 같은 근사가 더 빨리 흔들린다.[^model]
+
+## 나트륨도 통과시키면
+
+나트륨은 바깥에 많아 안쪽으로 들어오려 한다. 휴지 상태에서 칼륨이 바깥으로 운반하는 양전하와 나트륨이 안으로 운반하는 양전하가 균형을 이룰 수 있다. 각 이온의 순전류가 따로 사라질 필요는 없다. 아래 계산은 칼륨과 나트륨에 대한 골드만 식을 쓴다.
+
+<NeuroLab mode="voltage" />
+
+두 투과도가 같아도 두 평형전위를 산술평균하면 안 된다. 농도를 투과도로 가중해 더한 다음 비를 구하고 마지막에 로그를 취한다. 전도도를 상수로 가정해 전류를 더하는 별도의 선형 모델과 순서가 다르다.[^pur]
+
+## 농도를 지키는 데 드는 에너지
+
+나트륨·칼륨 ATP분해효소는 ATP 하나를 쓰면서 나트륨 세 개를 내보내고 칼륨 두 개를 들인다. 순전하도 옮기지만 더 긴 시간에 걸쳐 농도 차를 지키는 역할이 크다. 뇌 전체 에너지 중 펌프가 쓰는 몫을 한 비율로 고정하면 회백질과 백질, 발화율과 시냅스 활동의 차이를 놓친다.[^pur][^energy]
+
+이온이 드나드는 구멍의 모양도 중요하다. 위버 생쥐의 GIRK2 변이는 칼륨 채널의 선택성을 떨어뜨려 나트륨까지 통과시킬 수 있다. 반면 정상 회로에서도 많은 뉴런이 동시에 발화하면 주변 칼륨이 일시적으로 늘어난다. 성상교세포는 이온을 흡수하고 다른 곳으로 분산시킨다. 혈관 내피의 밀착연접과 선택적 운반이 혈액과 뇌 사이 교환을 조절하는 일과, 뇌 안에서 일어나는 이 **공간 완충**은 서로 다른 규모의 조절이다.[^weaver][^glia][^blood]
+
+<Box kind="summary">
+
+1. 평형전위에서는 특정 이온의 순전류가 사라진다.
+2. 막전압은 전체 이온의 극히 일부가 옮겨도 달라진다.
+3. 세포가 작아질수록 표면적과 부피의 비가 커진다.
+4. 골드만 식에서는 농도에 투과도를 먼저 곱한다.
+5. 펌프와 성상교세포가 농도 차를 유지하는 데 기여한다.
+
+</Box>
+
+[^pur]: [Purves 외, Neuroscience 제2판 (2001), NCBI Bookshelf](https://www.ncbi.nlm.nih.gov/books/NBK10799/) (2026-12-13 확인).
+
+[^model]: 이 책의 교육용 가정과 산술 예시(2026-12-13). 본문에 표시한 조건을 사용했다.
+
+[^cal]: [Unique membrane properties and enhanced signal processing in human neocortical neurons](https://pubmed.ncbi.nlm.nih.gov/27710767/) (2026-12-13 확인).
+
+[^energy]: [Updated energy budgets for neural computation in the neocortex and cerebellum](https://pubmed.ncbi.nlm.nih.gov/22434069/) (2026-12-13 확인).
+
+[^weaver]: [The weaver mutation changes the ion selectivity of the affected inwardly rectifying potassium channel GIRK2](https://pubmed.ncbi.nlm.nih.gov/8706831/) (2026-12-13 확인).
+
+[^glia]: [The Neuroglial Potassium Cycle during Neurotransmission: Role of Kir4.1 Channels](https://pmc.ncbi.nlm.nih.gov/articles/PMC4380507/) (2026-12-13 확인).
+
+[^blood]: [Blood–Brain Barrier: Structure, Function, Diseases, and Drug Delivery Systems](https://pmc.ncbi.nlm.nih.gov/articles/PMC13045230/) (2026-12-13 확인).
