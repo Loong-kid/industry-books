@@ -1,0 +1,131 @@
+---
+// 불로장생 책 21장: 회춘 치료가 나오는 시점과 되감기 속도의 개선으로 수명 탈출 속도 도달 시점과 생존 확률을 계산한다.
+---
+<div class="sim" id="bes-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>수명 탈출 속도: 되감기가 노화를 따라잡는 날</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>미리 정한 값<output id="bes-pre-out"></output>
+        <span class="bes-btns" id="bes-pre">
+          <button type="button" data-p="base" class="on">기본(20년 뒤 시작)</button>
+          <button type="button" data-p="early">10년 뒤 시작</button>
+          <button type="button" data-p="late">40년 뒤 시작</button>
+          <button type="button" data-p="slow">개선이 느림</button>
+          <button type="button" data-p="cap">상한 0.9</button>
+        </span>
+      </label>
+      <label>지금 나이<output id="bes-age-out"></output><input id="bes-age" type="range" min="20" max="80" step="1" value="30" /></label>
+      <label>치료가 처음 나오기까지<output id="bes-st-out"></output><input id="bes-st" type="range" min="0" max="60" step="1" value="20" /></label>
+      <label>처음 되감기 속도(한 해에 몇 년)<output id="bes-r0-out"></output><input id="bes-r0" type="range" min="0" max="1" step="0.01" value="0.1" /></label>
+      <label>되감기 속도의 해마다 개선<output id="bes-dr-out"></output><input id="bes-dr" type="range" min="0" max="0.1" step="0.001" value="0.02" /></label>
+      <label>되감기 속도의 상한<output id="bes-mx-out"></output><input id="bes-mx" type="range" min="0.2" max="2" step="0.05" value="1.5" /></label>
+    </div>
+    <svg viewBox="0 0 620 250" role="img" aria-label="지금부터 150년 동안 살아 있을 확률과 몸의 나이. 몸의 나이가 꺾이는 곳이 탈출 속도다">
+      <g id="bes-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>탈출 속도(되감기 한 해 1년 이상)</span><strong id="bes-lev"></strong></div>
+      <div><span>그때까지 살아 있을 확률</span><strong id="bes-plev"></strong></div>
+      <div><span>50년 · 100년 뒤 살아 있을 확률</span><strong id="bes-p"></strong></div>
+      <div><span>남은 해의 평균(3,000년까지 계산)</span><strong id="bes-e"></strong></div>
+      <div><span>치료가 없을 때 남은 해</span><strong id="bes-e0"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값에서 탈출 속도는 65년 뒤, 95세에 온다. 100년 뒤 살아 있을 확률은 약 43%다.</li>
+      <li>"10년 뒤 시작"과 "40년 뒤 시작"을 번갈아 누르자. 100년 뒤 생존 확률이 약 68%에서 약 3%로 떨어진다.</li>
+      <li>"개선이 느림"(해마다 0.01)을 누르자. 탈출 속도가 110년 뒤로 밀리고 100년 뒤 생존 확률은 약 7%다.</li>
+      <li>"상한 0.9"를 누르자. 되감기가 한 해 1년에 못 미치면 탈출 속도는 오지 않는다. 그래도 남은 해는 크게 는다.</li>
+      <li>기본값에서 지금 나이를 60세로 올리자. 같은 기술이 와도 대부분 그 전에 죽는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">모형: 이 책의 곰페르츠-메이컴 모형(기울기 0.085, a 약 0.0000369, 바깥 위험 연 0.02%). 몸의 나이는 한 해에 1에서 되감기 속도를 뺀 만큼 오르고(속도가 1을 넘으면 내려간다) 20세 아래로는 내려가지 않는다. 되감기 속도는 치료가 나온 해의 처음 값에서 해마다 같은 만큼 오르고 상한에서 멈춘다. 탈출 속도는 되감기 속도가 한 해 1년에 이른 때로 정의했다. 모든 값은 이 책의 가정이며 예측이 아니다. 남은 해의 평균은 3,000년에서 잘라 계산했다.</p>
+</div>
+<style is:global>
+  #bes .bes-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #bes .bes-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #bes .bes-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  #bes svg { width: 100%; height: auto; }
+  #bes svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('bes-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const A = 3.692e-5, B0 = 0.085;
+    const nf = (v: number, d = 0) => v.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const pct = (p: number) => p >= 0.1 ? `${nf(p * 100, 1)}%` : p >= 0.001 ? `${nf(p * 100, 2)}%` : p > 0 ? `${(p * 100).toExponential(1)}%` : '0%';
+    const ids = ['age', 'st', 'r0', 'dr', 'mx'];
+    const I: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => { I[k] = $('bes-' + k) as HTMLInputElement; });
+    const LAM = 0.0002;
+    function run(age: number, st: number, r0: number, dr: number, mx: number, on: boolean) {
+      const dt = 0.05; let bio = age, S = 1, e = 0, t = 0, lev = -1, plev = 0, p50 = -1, p100 = -1;
+      const pts: number[][] = [[0, 1, age]];
+      while (S > 1e-7 && t < 3000) {
+        const r = !on || t < st ? 0 : Math.min(mx, r0 + dr * (t - st));
+        if (lev < 0 && r >= 1 - 1e-9) { lev = t; plev = S; }
+        const mu = LAM + A * Math.exp(B0 * bio), S2 = S * Math.exp(-mu * dt);
+        e += (S + S2) / 2 * dt; S = S2; bio = Math.max(20, bio + (1 - r) * dt); t += dt;
+        if (p50 < 0 && t >= 50 - 1e-9) p50 = S;
+        if (p100 < 0 && t >= 100 - 1e-9) p100 = S;
+        if (t <= 150.01 && Math.abs(t - Math.round(t)) < 1e-6) pts.push([t, S, bio]);
+      }
+      return { e, lev, plev, p50: Math.max(0, p50), p100: Math.max(0, p100), pts };
+    }
+    const P: Record<string, number[]> = {
+      base: [20, 0.1, 0.02, 1.5], early: [10, 0.1, 0.02, 1.5], late: [40, 0.1, 0.02, 1.5], slow: [20, 0.1, 0.01, 1.5], cap: [20, 0.1, 0.02, 0.9],
+    };
+    function upd() {
+      const age = +I.age.value, st = +I.st.value, r0 = +I.r0.value, dr = +I.dr.value, mx = +I.mx.value;
+      $('bes-age-out').textContent = `${age}세`;
+      $('bes-st-out').textContent = st ? `${st}년 뒤` : '지금';
+      $('bes-r0-out').textContent = `${nf(r0, 2)}년`;
+      $('bes-dr-out').textContent = `해마다 +${nf(dr, 3)}년`;
+      $('bes-mx-out').textContent = `${nf(mx, 2)}년`;
+      const r = run(age, st, r0, dr, mx, true), r0r = run(age, st, r0, dr, mx, false);
+      $('bes-lev').textContent = r.lev >= 0 ? `${nf(r.lev, 0)}년 뒤(${nf(age + r.lev, 0)}세)` : '오지 않음';
+      $('bes-plev').textContent = r.lev >= 0 ? pct(r.plev) : '-';
+      $('bes-p').textContent = `${pct(r.p50)} · ${pct(r.p100)}`;
+      $('bes-e').textContent = `${nf(r.e, r.e < 1000 ? 1 : 0)}년`;
+      $('bes-e0').textContent = `${nf(r0r.e, 1)}년`;
+      const dg = $('bes-draw'); dg.innerHTML = '';
+      const X0 = 46, X1 = 574, T = 22, Bt = 214, tmax = 150, bmax = 150;
+      const sx = (v: number) => X0 + v / tmax * (X1 - X0);
+      const sy = (p: number) => Bt - p * (Bt - T);
+      const sb = (b: number) => Bt - Math.min(b, bmax) / bmax * (Bt - T);
+      for (let p = 0; p <= 1.0001; p += 0.25) {
+        dg.appendChild(el('line', { x1: X0, x2: X1, y1: sy(p), y2: sy(p), stroke: 'var(--line)', 'stroke-dasharray': p ? '2 3' : '' }));
+        dg.appendChild(el('text', { x: X0 - 6, y: sy(p) + 4, 'text-anchor': 'end' }, `${Math.round(p * 100)}%`));
+        dg.appendChild(el('text', { x: X1 + 6, y: sy(p) + 4 }, `${Math.round(p * bmax)}세`));
+      }
+      for (let v = 0; v <= tmax; v += 25) dg.appendChild(el('text', { x: sx(v), y: Bt + 14, 'text-anchor': 'middle' }, `${v}년`));
+      if (st <= tmax) {
+        dg.appendChild(el('line', { x1: sx(st), x2: sx(st), y1: T, y2: Bt, stroke: 'var(--ink-2)', 'stroke-dasharray': '3 3', opacity: 0.6 }));
+        dg.appendChild(el('text', { x: sx(st) + 3, y: Bt - 6 }, '치료 시작'));
+      }
+      if (r.lev >= 0 && r.lev <= tmax) {
+        dg.appendChild(el('line', { x1: sx(r.lev), x2: sx(r.lev), y1: T, y2: Bt, stroke: 'var(--qday)', 'stroke-dasharray': '4 3' }));
+        dg.appendChild(el('text', { x: sx(r.lev) + 3, y: T + 10, fill: 'var(--qday)' }, '탈출 속도'));
+      }
+      const pathS = (pts: number[][]) => pts.map((q, k) => `${k ? 'L' : 'M'}${sx(q[0]).toFixed(1)},${sy(q[1]).toFixed(1)}`).join('');
+      const pathB = (pts: number[][]) => pts.map((q, k) => `${k ? 'L' : 'M'}${sx(q[0]).toFixed(1)},${sb(q[2]).toFixed(1)}`).join('');
+      dg.appendChild(el('path', { d: pathS(r0r.pts), fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 1.5, opacity: 0.6 }));
+      dg.appendChild(el('path', { d: pathB(r.pts), fill: 'none', stroke: 'var(--qday)', 'stroke-width': 1.5, 'stroke-dasharray': '5 3' }));
+      dg.appendChild(el('path', { d: pathS(r.pts), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.2 }));
+      dg.appendChild(el('text', { x: 8, y: 12 }, '실선: 살아 있을 확률(왼쪽, 회색 = 치료 없음) · 점선: 몸의 나이(오른쪽)'));
+    }
+    function setPre(k: string) { const v = P[k]; I.st.value = String(v[0]); I.r0.value = String(v[1]); I.dr.value = String(v[2]); I.mx.value = String(v[3]); }
+    document.querySelectorAll<HTMLButtonElement>('#bes-pre button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#bes-pre button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); $('bes-pre-out').textContent = b.textContent; setPre(b.dataset.p!); upd();
+    }));
+    $('bes-pre-out').textContent = '기본(20년 뒤 시작)';
+    ids.forEach((k) => I[k].addEventListener('input', () => { if (k !== 'age') { document.querySelectorAll('#bes-pre button').forEach((x) => x.classList.remove('on')); $('bes-pre-out').textContent = '직접 조정'; } upd(); }));
+    upd();
+  }
+</script>

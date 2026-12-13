@@ -1,0 +1,109 @@
+---
+// 불로장생 책 17장: 생존 비교 임상시험에 필요한 사망 수(쇤펠트 근사)와 참가자 수를 이 책의 사망 모형으로 계산한다.
+---
+<div class="sim" id="bts-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>수명 임상시험: 몇 명을 몇 년 지켜봐야 하나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>유의수준 · 검정력<output id="bts-z-out"></output>
+        <span class="bts-btns" id="bts-z">
+          <button type="button" data-a="1.959964" data-b="0.841621" class="on">5% · 80%</button>
+          <button type="button" data-a="1.959964" data-b="1.281552">5% · 90%</button>
+          <button type="button" data-a="2.575829" data-b="0.841621">1% · 80%</button>
+        </span>
+      </label>
+      <label>약의 사망 위험비(HR)<output id="bts-hr-out"></output><input id="bts-hr" type="range" min="0.5" max="0.98" step="0.01" value="0.9" /></label>
+      <label>참가자 나이<output id="bts-age-out"></output><input id="bts-age" type="range" min="40" max="90" step="1" value="70" /></label>
+      <label>추적 기간<output id="bts-y-out"></output><input id="bts-y" type="range" min="1" max="10" step="1" value="5" /></label>
+    </div>
+    <svg viewBox="0 0 620 240" role="img" aria-label="사망 위험비에 따라 필요한 참가자 수를 로그 눈금으로 그린 곡선과 고른 점">
+      <g id="bts-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>필요한 사망 수</span><strong id="bts-d"></strong></div>
+      <div><span>추적 기간 사망 비율(두 집단 평균)</span><strong id="bts-p"></strong></div>
+      <div><span>필요한 참가자 수(1대1 배정)</span><strong id="bts-n"></strong></div>
+      <div><span>그 나이부터 평생 이 효과면 서른 살의 남은 해</span><strong id="bts-g"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(위험비 0.9, 70세, 5년)에서 사망 약 2,830건, 참가자 약 3만 5,000명이 필요하다.</li>
+      <li>위험비를 0.8로 내리자. 필요한 사망 수가 약 630건으로 4분의 1 아래로 준다. 효과가 클수록 증명은 싸다.</li>
+      <li>참가자 나이를 50세로 내리자. 사망이 드물어 참가자가 약 17만 5,000명으로 다섯 배쯤 된다.</li>
+      <li>위험비 0.9에서 남은 해의 변화는 1년이 채 안 된다. 작은 효과의 약이 가장 증명하기 어렵다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">필요한 사망 수는 쇤펠트 근사 d = 4(zα + zβ)² ÷ (ln HR)²(양측 검정, 1대1 배정)로 계산했다. 사망 비율은 이 책의 곰페르츠-메이컴 모형(기울기 0.085, a 약 0.0000369, 바깥 위험 연 0.02%)에서 대조군과 약 투여군(노화 위험에 HR을 곱함)의 추적 기간 사망 확률을 평균했다. 중도 탈락 · 복약 불이행 · 다른 원인 사망은 넣지 않아 실제 시험은 더 커진다. 서른 살의 남은 해는 그 나이부터 노화 위험에 HR을 평생 곱한 계산이다.</p>
+</div>
+<style is:global>
+  #bts .bts-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #bts .bts-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #bts .bts-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  #bts svg { width: 100%; height: auto; }
+  #bts svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('bts-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const A = 3.692e-5, B0 = 0.085;
+    const nf = (v: number, d = 0) => v.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const pct = (p: number) => p >= 0.1 ? `${nf(p * 100, 1)}%` : p >= 0.001 ? `${nf(p * 100, 2)}%` : p > 0 ? `${(p * 100).toExponential(1)}%` : '0%';
+    const LAM = 0.0002;
+    let za = 1.959964, zb = 0.841621;
+    const hrE = $('bts-hr') as HTMLInputElement, agE = $('bts-age') as HTMLInputElement, yE = $('bts-y') as HTMLInputElement;
+    const Hc = (x0: number, x1: number, k: number) => LAM * (x1 - x0) + k * A / B0 * (Math.exp(B0 * x1) - Math.exp(B0 * x0));
+    const deaths = (hr: number) => 4 * (za + zb) ** 2 / Math.log(hr) ** 2;
+    const pdie = (age: number, y: number, hr: number) => ((1 - Math.exp(-Hc(age, age + y, 1))) + (1 - Math.exp(-Hc(age, age + y, hr)))) / 2;
+    function e30(from: number, k: number) {
+      const dt = 0.05; let x = 30, S = 1, e = 0;
+      while (S > 1e-9 && x < 400) { const m = LAM + A * Math.exp(B0 * (x + dt / 2)) * (x >= from ? k : 1), S2 = S * Math.exp(-m * dt); e += (S + S2) / 2 * dt; S = S2; x += dt; }
+      return e;
+    }
+    const E0 = e30(1e9, 1);
+    const big = (v: number) => v >= 1e4 ? `${nf(Math.round(v / 1000) * 1000)}` : nf(Math.round(v / 10) * 10);
+    function upd() {
+      const hr = +hrE.value, age = +agE.value, y = +yE.value;
+      $('bts-hr-out').textContent = `${nf(hr, 2)}(위험 ${nf((1 - hr) * 100, 0)}% 감소)`;
+      $('bts-age-out').textContent = `${age}세`;
+      $('bts-y-out').textContent = `${y}년`;
+      const d = deaths(hr), p = pdie(age, y, hr), n = d / p;
+      $('bts-d').textContent = `약 ${big(d)}건`;
+      $('bts-p').textContent = pct(p);
+      $('bts-n').textContent = `약 ${big(n)}명`;
+      const g = e30(Math.max(30, age), hr);
+      $('bts-g').textContent = `${nf(g, 1)}년(${g - E0 >= 0 ? '+' : ''}${nf(g - E0, 1)}년)`;
+      const dg = $('bts-draw'); dg.innerHTML = '';
+      const X0 = 56, X1 = 604, T = 22, Bt = 204, h0 = 0.5, h1 = 0.98, lmin = 2, lmax = 7;
+      const sx = (h: number) => X0 + (h - h0) / (h1 - h0) * (X1 - X0);
+      const sy = (v: number) => Bt - (Math.log10(Math.max(v, 100)) - lmin) / (lmax - lmin) * (Bt - T);
+      for (let L = lmin; L <= lmax; L++) {
+        dg.appendChild(el('line', { x1: X0, x2: X1, y1: sy(10 ** L), y2: sy(10 ** L), stroke: 'var(--line)', 'stroke-dasharray': L > lmin ? '2 3' : '' }));
+        dg.appendChild(el('text', { x: X0 - 6, y: sy(10 ** L) + 4, 'text-anchor': 'end' }, L >= 4 ? `${nf(10 ** (L - 4))}만` : nf(10 ** L)));
+      }
+      for (let h = 0.5; h <= 0.98 + 1e-9; h += 0.1) dg.appendChild(el('text', { x: sx(h), y: Bt + 14, 'text-anchor': 'middle' }, nf(h, 1)));
+      let dP = '', dN = '';
+      for (let h = h0; h <= h1 + 1e-9; h += 0.005) {
+        const dd = deaths(h), nn = dd / pdie(age, y, h);
+        dP += `${dP ? 'L' : 'M'}${sx(h).toFixed(1)},${sy(dd).toFixed(1)}`;
+        dN += `${dN ? 'L' : 'M'}${sx(h).toFixed(1)},${sy(Math.min(nn, 1e7)).toFixed(1)}`;
+      }
+      dg.appendChild(el('path', { d: dP, fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 1.5, opacity: 0.7 }));
+      dg.appendChild(el('path', { d: dN, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.2 }));
+      dg.appendChild(el('circle', { cx: sx(hr), cy: sy(Math.min(n, 1e7)), r: 4.5, fill: 'var(--qday)' }));
+      dg.appendChild(el('circle', { cx: sx(hr), cy: sy(d), r: 3.5, fill: 'var(--ink-2)' }));
+      dg.appendChild(el('text', { x: 8, y: 12 }, '강조색: 참가자 수 · 회색: 사망 수(세로 로그 눈금, 가로: 위험비)'));
+    }
+    document.querySelectorAll<HTMLButtonElement>('#bts-z button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#bts-z button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); za = +b.dataset.a!; zb = +b.dataset.b!; $('bts-z-out').textContent = b.textContent; upd();
+    }));
+    $('bts-z-out').textContent = '5% · 80%';
+    [hrE, agE, yE].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>
