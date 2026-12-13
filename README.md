@@ -50,6 +50,7 @@
 | 종교 | [그리스도교의 역사와 분파](https://loong-kid.github.io/industry-books/christianity/) | 예수의 첫 공동체에서 가톨릭·정교회·개신교와 한국 교회까지 |
 | 종교 | [이슬람교의 역사](https://loong-kid.github.io/industry-books/islam/) | 메카의 첫 공동체에서 여러 대륙의 무슬림 사회까지 |
 | 의학과 생명과학 | [신경과학](https://loong-kid.github.io/industry-books/neuroscience/) | 뉴런의 전압에서 기억과 수면, 뇌의 노화까지 |
+| 불로장생 | [불로장생](https://loong-kid.github.io/industry-books/longevity/) | 늦추기 · 되돌리기 · 갈아 끼우기 · 몸을 넘어서기, 서른 살의 남은 해 54년에서 1,490년까지 |
 
 ## 만들기
 
