@@ -1917,6 +1917,44 @@ export const books: Book[] = [
       { value: '2026', label: '부분 재프로그래밍이 처음 사람에게 들어간 해. 라이프 바이오사이언스가 6월 녹내장 · 시신경병증 환자에게 ER-100을 투여했다(8장).', source: '회사 발표 · Longevity.Technology', asOf: '2026-06', level: 'press' },
     ],
   },
+  {
+    id: 'reprogramming',
+    shelf: '불로장생',
+    title: '세포 재프로그래밍',
+    subtitle: '야마나카 인자에서 시신경 임상까지, 세포는 하던 일을 지키며 젊어질 수 있을까',
+    lede:
+      '여든 살의 피부에서 얻은 세포로 어린 뉴런을 만들 수 있다. 그런데 여든 살의 눈이 다시 잘 보이게 하려면 이미 망막에 자리 잡고 뇌와 연결된 뉴런을 어떻게 해야 할까. 개구리 장세포의 핵에서 시작해 네 전사인자가 DNA를 읽는 방식, 세포의 정체성과 나이를 따로 재는 법을 배운다. 사람 피부세포에서 보고된 30년과 고령 생쥐의 남은 수명 109%를 원논문으로 돌아가 풀어 보고, 첫 환자 세 명의 시야검사에서 무엇을 알 수 있는지 따져 본다.',
+    status: '전 장 초고 완성 · 다듬는 중',
+    started: '2026-12-13',
+    parts: [
+      { id: 'p1', label: 'I', title: '세포의 운명을 바꾼 네 인자', blurb: '핵이식, 야마나카의 발견, OSKM이 DNA를 읽는 방식' },
+      { id: 'p2', label: 'II', title: '같은 출발점에서 갈라지는 길', blurb: '후성유전, 단일세포 분석, 만능성, 직접 전환과 세포 이식' },
+      { id: 'p3', label: 'III', title: '회춘을 어떻게 증명할까', blurb: '부분 재프로그래밍, 노화 시계, 피부세포 연구와 안전성' },
+      { id: 'p4', label: 'IV', title: '살아 있는 몸에서 생긴 일', blurb: '조로증과 자연 노화, 수명, 시신경과 장기 재생, 기억 보존' },
+      { id: 'p5', label: 'V', title: '환자에게 가는 길', blurb: '전달의 한계, ER-100 임상, 대체 기술, 기업과 건강수명' },
+      { id: 'ap', label: '부록', title: '연구 장부', blurb: '증거 대조표, 발견 연표, 용어 찾아보기와 열린 질문' },
+    ],
+    keyNumbersTitle: '같은 회춘이라는 말 아래 다른 네 숫자',
+    keyNumbers: [
+      { value: '24', unit: '개', label: '생쥐 체세포에서 네 인자를 좁혀 가기 전의 후보 유전자 수', source: 'Takahashi · Yamanaka, Cell', asOf: '2006-08', level: 'peer' },
+      { value: '353', unit: '곳', label: '호바스의 다조직 노화 시계가 읽는 DNA 메틸화 위치', source: 'Horvath, Genome Biology', asOf: '2013-10', level: 'peer' },
+      { value: '9.64', unit: '주', label: '124주령 생쥐 연구에서 두 집단의 남은 수명 중앙값 차이', source: 'Macip 외, Cellular Reprogramming', asOf: '2024', level: 'peer' },
+      { value: '3', unit: '명', label: 'ER-100 첫 56일 중간 발표에 포함된 개방각녹내장 참여자 수', source: 'Life Biosciences', asOf: '2026-10-08', level: 'press' },
+    ],
+    stackTitle: '질문으로 찾아 읽기',
+    stack: [
+      { layer: '야마나카 인자', who: 'OCT4와 SOX2는 왜 함께 등장할까', to: 'oskm' },
+      { layer: '세포의 정체성', who: '뉴런으로 바꿀 때 나이가 사라지면 왜 곤란할까', to: 'routes' },
+      { layer: '노화 시계', who: '피부세포가 30년 젊어졌다는 말은 어떻게 나왔을까', to: 'fibroblasts' },
+      { layer: '수명', who: '109%와 7.3%는 어떻게 같은 결과일까', to: 'lifespan' },
+      { layer: '기억', who: '학습 능력이 좋아지면 옛 기억도 보존되었을까', to: 'memory' },
+      { layer: '임상시험', who: '세 사람의 시야검사에서 무엇이 달라졌을까', to: 'er100' },
+    ],
+    thread: {
+      title: '눈에서 뇌까지 이어진 뉴런 한 개',
+      text: '망막의 신경절세포 하나를 따라간다. 나이 표지가 젊어지고, 끊긴 축삭이 자라고, 빛에 반응하고, 사람이 잃었던 시야를 되찾는 일 사이에는 어떤 증거가 더 필요할까. 각 단계에서 연구자가 실제로 측정한 것을 확인한다.',
+    },
+  },
 ];
 
 export const levelText: Record<KeyNumber['level'], string> = {

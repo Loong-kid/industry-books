@@ -1,0 +1,81 @@
+---
+title: "OCT4·SOX2·KLF4·c-MYC는 각각 무슨 일을 하나"
+part: p1
+order: 4
+question: "넷 중 셋만 쓰는 OSK가 등장했다면 c-MYC는 처음부터 왜 필요했을까?"
+goals: ["인자의 유전자명과 단백질 기능을 연결한다.","만능성 유지 회로와 외부에서 가한 자극을 구분한다."]
+status: draft
+updated: 2026-12-13
+asOf: 2026-12-13
+---
+
+야마나카 인자를 네 개의 유전자라고 부르기도 하고 네 개의 단백질이라고 부르기도 한다. DNA에서 해당 유전자를 읽어 전령 RNA를 만들고, 이 RNA를 번역하면 전사인자 단백질이 생긴다. 다른 유전자의 조절 부위에 직접 결합하는 쪽은 단백질이다.
+
+논문에 OCT4가 늘었다는 문장이 나오면 RNA가 늘었는지, 핵 안에 단백질이 많아졌는지, 실제 표적에 결합했는지 구별하자. 한 단계의 변화가 다음 단계를 보장하지는 않는다.[^rreview]
+
+## O와 S가 옆자리에 앉는 까닭
+
+OCT4는 사람의 POU5F1 유전자가 만드는 전사인자다. DNA의 서로 다른 부분을 인식할 수 있는 POU 계열 결합 영역을 지닌다. SOX2는 HMG 상자로 불리는 부위로 DNA의 좁은 홈에 결합하고 DNA를 굽힐 수 있다. 두 인자가 인식하는 짧은 서열이 적절한 위치 관계로 놓인 조절 부위에서는 서로의 결합을 도울 수 있다. <Claim level="peer" />[^rpi][^rbind2]
+
+배아줄기세포에서 OCT4와 SOX2는 NANOG와 함께 많은 조절 부위를 공유한다. 같은 부위를 여러 인자가 인식하는 구조에는 두 가지 이점이 있다. 동료 인자의 발현을 유지하면서, 다른 계통으로 분화할 때 필요한 유전자들이 언제 켜지는지에도 영향을 줄 수 있다. SOX2는 신경계 전구세포에서도 기능한다. SOX2 하나가 양성이라는 검사 결과로 만능성을 확정할 수 없는 이유다.[^rplu][^rreview]
+
+## K는 세포 바깥의 모양과 핵 안의 변화를 잇는다
+
+KLF4는 아연 이온이 구조를 지탱하는 징크 핑거 영역을 사용해 DNA를 인식한다. 섬유아세포가 상대적으로 흩어져 이동하는 성질을 줄이고 이웃과 서로 붙는 상피세포 같은 성질을 얻는 과정에 관여한다. 세포끼리 붙는 단백질과 핵 안의 유전자 조절이 함께 변한다. 세포 모양이 바뀐 중간 단계와 안정된 만능 상태는 구분해야 한다.[^rmet][^rpi]
+
+KLF4가 어떤 유전자를 조절하는지는 출발 세포와 결합 상대에 달려 있다. 원래 상피 성질을 갖고 있는 세포라면 섬유아세포에서 중요했던 변화의 일부가 이미 일어나 있을 수 있다. ‘K는 피부를 지운다’는 식으로 한 역할을 지정하면 다른 조직의 결과를 설명하기 어렵다.
+
+## M이 빠져도 되는 이유와 빠져도 남는 문제
+
+c-MYC는 MAX 등과 짝을 이뤄 DNA에 결합한다. 세포의 성장, 단백질 합성, 대사와 증식에 필요한 폭넓은 전사 프로그램에 영향을 준다. 이미 활동하는 유전자들의 출력과 세포가 상태를 바꾸는 데 필요한 자원까지 달라진다. 이런 작용은 만능성이 유지되는 조절 회로를 만드는 일과 일부 겹치지만 완전히 일치하지는 않는다.[^rreview][^rpi]
+
+나카가와 연구진은 외부에서 MYC를 추가하지 않아도 생쥐와 사람 섬유아세포로 iPS 세포를 얻을 수 있다고 보고했다. 추가한 MYC 유전자의 재활성화와 관련된 종양 위험은 그 경로를 쓰지 않으면 줄어든다. 그러나 세포 자체의 MYC 계통이 사라지는 것은 아니다. 무엇보다 **OSK만으로도 완전한 재프로그래밍이 가능했다**는 사실은 OSK가 자동으로 부분 상태에 멈춘다는 설명과 맞지 않는다. <Claim level="peer" />[^rmy][^rok]
+
+## 외부 인자와 내부 회로
+
+|구분|외부에서 주어진 전사인자|세포가 원래 가진 유전자에서 나온 전사인자|
+|---|---|---|
+|켜진 이유|연구에서 가한 외부 신호|세포 자신의 조절 부위와 내부 회로|
+|신호를 거둔 뒤 물을 것|외부 효과가 얼마나 남는가|새 상태를 스스로 유지하는가|
+|완전 재프로그래밍의 관심사|시작을 유도했는가|안정적인 만능성 회로가 자리 잡았는가|
+|부분 재프로그래밍의 관심사|변화가 필요한 범위에 머무는가|조직 고유의 조절 관계가 유지되거나 복귀하는가|
+
+결국 표지 단백질의 양이 같은 두 세포도 출처가 다르면 미래가 다를 수 있다. 외부 신호에 의존하는지, 스스로 새 상태를 유지하는지가 다음 장의 핵심이다.
+
+<Box kind="summary">
+
+1. DNA에 결합하는 것은 전사인자 단백질이다.
+2. OCT4와 SOX2는 특정 조절 부위에서 협력한다.
+3. KLF4는 세포 간 접착과 관련된 변화에도 관여한다.
+4. 외부 c-MYC를 생략해도 완전한 만능 상태에 이를 수 있다.
+5. 외부 인자가 사라진 뒤의 상태가 중요하다.
+
+</Box>
+
+<Quiz
+  q="c-MYC를 빼면 반드시 부분 재프로그래밍에 머물까?"
+  choices={["아니다. OSK로도 만능성에 도달한다","그렇다. MYC가 세포에서 사라진다","그렇다. 세포 증식이 완전히 멎는다","아니다. OSK는 세포의 나이만 바꾼다"]}
+  answer={0}
+  why="외부 MYC를 추가하지 않고도 iPS 세포를 얻은 연구가 있다. 인자 이름으로 도착 상태를 확정할 수 없다."
+/>
+
+<Quiz
+  q="SOX2가 검출된 세포를 곧바로 만능줄기세포로 분류할 수 없는 이유는?"
+  choices={["신경계 전구세포도 SOX2를 쓴다","SOX2는 세포질에서만 작용한다","SOX2가 있으면 OCT4가 사라진다","만능세포는 SOX2를 만들지 않는다"]}
+  answer={0}
+  why="세포 계통에 따라 SOX2와 함께 작동하는 조절 인자가 달라진다."
+/>
+
+[^rreview]: [Cellular trajectories and molecular mechanisms of iPSC reprogramming](https://pmc.ncbi.nlm.nih.gov/articles/PMC6252123/) (2026-12-13 확인).
+
+[^rpi]: [Pioneer transcription factors target partial DNA motifs on nucleosomes to initiate reprogramming](https://pubmed.ncbi.nlm.nih.gov/25892221/) (2026-12-13 확인).
+
+[^rbind2]: [Cooperative Binding of Transcription Factors Orchestrates Reprogramming](https://pubmed.ncbi.nlm.nih.gov/28111071/) (2026-12-13 확인).
+
+[^rplu]: [Core transcriptional regulatory circuitry in human embryonic stem cells](https://pubmed.ncbi.nlm.nih.gov/16153702/) (2026-12-13 확인).
+
+[^rmet]: [A mesenchymal-to-epithelial transition initiates and is required for the nuclear reprogramming of mouse fibroblasts](https://pubmed.ncbi.nlm.nih.gov/20621050/) (2026-12-13 확인).
+
+[^rmy]: [Generation of induced pluripotent stem cells without Myc from mouse and human fibroblasts](https://pubmed.ncbi.nlm.nih.gov/18059259/) (2026-12-13 확인).
+
+[^rok]: [Generation of germline-competent induced pluripotent stem cells](https://pubmed.ncbi.nlm.nih.gov/17554338/) (2026-12-13 확인).

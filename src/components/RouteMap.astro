@@ -1,0 +1,31 @@
+---
+const paths = [
+  ['완전 재프로그래밍 후 분화', '유도만능줄기세포', '뉴런', '공여자의 노화 특징 일부가 사라질 수 있다.'],
+  ['직접 전환', '만능성 단계를 건너뜀', '뉴런', '공여자의 연령과 관련된 발현 특징이 남을 수 있다.'],
+  ['부분 재프로그래밍', '일시적인 상태 변화', '다시 섬유아세포', '원래 기능을 되찾고 나이 지표도 바뀌었는지 따로 확인한다.'],
+];
+---
+<figure>
+  <figcaption>같은 고령자의 피부 섬유아세포에서 출발한 세 경로</figcaption>
+  <div class="paths">
+    {paths.map(([name,via,end,note])=><div class="path">
+      <b>{name}</b><span>{via}</span><strong>{end}</strong><small>{note}</small>
+    </div>)}
+  </div>
+</figure>
+<style>
+  figure {margin:1.6rem 0;padding:1rem;border:1px solid var(--line);border-radius:.7rem;background:var(--surface)}
+  figcaption {text-align:center;color:var(--ink);font-weight:700;font-size:.98rem;margin:0 0 1rem}
+  .paths {display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;word-break:keep-all}
+  .path {display:grid;grid-template-rows:subgrid;grid-row:span 4;gap:.55rem;text-align:center;font-size:.9rem;line-height:1.55}
+  b {border-top:2px solid var(--accent);color:var(--accent);padding-top:.6rem}
+  strong {background:var(--surface-2);border-radius:.25rem;padding:.5rem}
+  span::after {content:'↓';display:block;color:var(--accent)}
+  small {font-size:.84rem;color:var(--ink-2);text-align:left}
+  @media(max-width:680px) {
+    .paths {grid-template-columns:1fr}
+    .path {grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:.45rem;align-items:center}
+    b, small {grid-column:1/-1}
+    span::after {content:'→';display:inline;margin-left:.4em}
+  }
+</style>

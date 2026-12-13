@@ -1,0 +1,69 @@
+---
+title: "메틸기는 어디에 붙고 무엇이 달라지는가"
+part: p2
+order: 6
+question: "DNA 메틸화가 줄면 세포는 언제나 젊어지는가?"
+goals: ["DNA와 히스톤의 화학 변형을 구분한다.","노화의 원인과 결과를 가르는 논리를 읽는다."]
+status: draft
+updated: 2026-12-13
+asOf: 2026-12-13
+---
+
+두 그림에 모두 ‘메틸화 감소’라고 쓰여 있다. 하나는 특정 DNA 부위에 관한 그래프이고, 다른 하나는 히스톤 단백질의 표지를 보여 주는 현미경 사진이다. 두 관찰을 같은 숫자로 더할 수 있을까.
+
+메틸기라는 화학 구조는 같아도 무엇에, 어느 자리에, 어떤 맥락에서 붙어 있는지에 따라 읽어야 할 뜻이 다르다. 이 차이를 알아야 젊어지려면 메틸기를 없애야 한다는 직관이 왜 자주 틀리는지 이해할 수 있다.
+
+## DNA에 남는 표시
+
+DNA의 한 가닥에서 시토신 다음에 구아닌이 이어진 자리를 CpG라고 한다. 가운데 p는 두 염기를 잇는 인산 골격을 뜻한다. 시토신 고리에 메틸기가 붙으면 5-메틸시토신(5mC)이 된다. DNA 서열의 C는 그대로이지만 특정 단백질의 결합과 주변 염색질 상태가 달라질 수 있다.[^rdna]
+
+DNA 메틸전이효소인 DNMT 계열은 이 표지를 만드는 데 관여한다. 세포가 분열할 때 새 가닥으로 표지가 제대로 이어지지 않으면 세대를 거치며 희석될 수 있다. 분열이 드문 성숙 뉴런이라면 어떻게 바뀔까. TET 계열 효소는 5mC를 5-하이드록시메틸시토신(5hmC) 등으로 산화한다. 더 산화된 염기의 제거와 DNA 수선까지 이어지면 변형되지 않은 시토신으로 돌아갈 수 있다. 5hmC 자체도 오래 존재할 수 있다.[^rdna]
+
+## 히스톤 표기법을 한 번만 풀어 보자
+
+H3K9me3에서 H3는 히스톤 종류, K9는 아홉 번째 아미노산인 라이신, me3는 메틸기 세 개를 뜻한다. 이 표지는 흔히 조밀하고 전사에 덜 허용적인 영역과 관련된다. 반면 H3K27ac의 ac는 아세틸화다. 활발한 인핸서를 찾을 때 참고하는 표지다. 한 표지의 값만으로 모든 유전자의 켜짐과 꺼짐을 판정할 수는 없다.[^rhist][^rmet2][^rbind2]
+
+예컨대 오래된 세포에서 특정 DNA 부위는 메틸화가 늘고 다른 곳은 줄 수 있다. 젊은 집단의 분포에 가까워진다면 어떤 곳에서는 메틸화가 늘어야 하고 어떤 곳에서는 줄어야 한다. 전체량이 일정해도 패턴은 달라진다. 노화 시계가 많은 위치를 서로 다른 가중치로 읽는 이유다.[^rclock][^rgill]
+
+## 후성유전 변화가 노화의 시작인가
+
+2023년 양 연구진은 생쥐에서 DNA 손상 수선에 뒤따르는 후성유전 변화를 연구한 ICE 모형을 발표했다. 여러 노화 유사 변화가 나타났고 일부 변화가 재프로그래밍으로 완화됐다고 보고했다. 연구팀은 세포가 유전정보를 읽는 질서의 손실이 노화를 유발할 수 있다고 해석했다. <Claim level="peer" />[^rice]
+
+여기에는 두 번의 인과 추론이 들어간다. 손상과 수선 과정에는 염색질 변화 외의 반응도 있다. 또 OSK는 여러 경로를 동시에 바꾼다. 모형에서 노화와 닮은 현상을 일으키고 완화할 수 있었다는 사실로 자연 노화의 모든 경로가 같은 원인에서 시작한다고 결정할 수는 없다. 유전체 손상, 단백질 품질 관리, 미토콘드리아와 염증이 서로 주고받는 영향도 남는다.[^rh]
+
+망막 연구에서 TET 효소가 필요했다는 관찰은 이 논쟁을 한 단계 좁혀 준다. 특정 기능 회복에 어떤 경로가 필요했느냐는 질문이다. 그 경로만 작동시키면 모든 세포가 젊어진다는 주장과는 거리가 있다. <Claim level="peer" />[^rsaf2]
+
+<Box kind="summary">
+
+1. 메틸화는 어느 분자의 어느 위치인지 확인한다.
+2. 분열에 따른 희석과 효소에 의한 산화는 다르다.
+3. 히스톤의 메틸화와 DNA 메틸화는 별개의 표지다.
+4. 젊은 패턴으로 가는 변화에는 증가와 감소가 섞인다.
+5. 모형에서 원인을 보였어도 자연 노화 전체의 원인은 더 검토해야 한다.
+
+</Box>
+
+<Quiz
+  q="CpG의 메틸화 상태가 바뀌었다면 먼저 확인할 것은?"
+  choices={["해당 위치와 주변 조절 맥락","전체 메틸화 수준만의 차이","해당 유전자 단백질의 크기","그 세포에서 줄어든 분열 횟수"]}
+  answer={0}
+  why="같은 메틸화 변화라도 유전체의 어느 위치에 있는지에 따라 발현과의 관계가 달라진다."
+/>
+
+[^rdna]: [TET (Ten-eleven translocation) family proteins: structure, biological functions and applications](https://pubmed.ncbi.nlm.nih.gov/37563110/) (2026-12-13 확인).
+
+[^rhist]: [Facilitators and impediments of the pluripotency reprogramming factors' initial engagement with the genome](https://pubmed.ncbi.nlm.nih.gov/23159369/) (2026-12-13 확인).
+
+[^rmet2]: [The chromatin signatures of enhancers and their dynamic regulation](https://pubmed.ncbi.nlm.nih.gov/36602897/) (2026-12-13 확인).
+
+[^rbind2]: [Cooperative Binding of Transcription Factors Orchestrates Reprogramming](https://pubmed.ncbi.nlm.nih.gov/28111071/) (2026-12-13 확인).
+
+[^rclock]: [DNA methylation age of human tissues and cell types](https://pubmed.ncbi.nlm.nih.gov/24138928/) (2026-12-13 확인).
+
+[^rgill]: [Multi-omic rejuvenation of human cells by maturation phase transient reprogramming](https://elifesciences.org/articles/71624) (2026-12-13 확인).
+
+[^rice]: [Loss of epigenetic information as a cause of mammalian aging](https://pubmed.ncbi.nlm.nih.gov/36638792/) (2026-12-13 확인).
+
+[^rh]: [Hallmarks of aging: An expanding universe](https://pubmed.ncbi.nlm.nih.gov/36599349/) (2026-12-13 확인).
+
+[^rsaf2]: [Reprogramming to recover youthful epigenetic information and restore vision](https://pubmed.ncbi.nlm.nih.gov/33268865/) (2026-12-13 확인).
