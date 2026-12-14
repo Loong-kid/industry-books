@@ -1,0 +1,249 @@
+---
+interface Props { mode:'norm'|'switch'|'evidence'|'plan'|'cards'|'rule'|'bayes'|'forecast'|'journal' }
+const {mode}=Astro.props
+type Slider=[string,number,number,number,number,string]
+const specs:Record<Props['mode'],[string,Slider[],string,string]>={
+  journal:['나의 판단 기록지',[],'무엇을 언제까지 확인할지 정하고 확률과 근거를 적는다. 사건이 끝나기 전에는 미결로 둔다.','서버 전송과 자동 저장은 없다. 내려받은 JSON 파일은 평문이며 나중에 여기서 다시 열 수 있다. 불러온 기록은 현재 작성한 기록 뒤에 추가된다.'],
+  norm:['같은 점수, 다른 정밀도',[['관찰한 표준점수',70,130,1,115,'점'],['검사 신뢰도',0.6,0.98,0.01,0.9,'']],'점수를 고정한 채 신뢰도만 바꿔 본다. 백분위와 측정오차 중 어느 쪽이 움직일까?','평균 100, 표준편차 15인 정규분포와 일정한 측정오차를 가정한 교육용 근사다. 짙은 배경의 음영은 관찰점수 양쪽 한 표준측정오차 범위다.'],
+  switch:['책 표지의 모양과 수량을 번갈아 읽기',[],'위쪽 지시가 바뀌는 순간 직전 규칙으로 답하고 싶은지 관찰한다.','연습을 위한 12문항이다. 기기별 시간 차이와 적은 표본을 고려해 개인의 전환 능력을 채점하지 않는다.'],
+  evidence:['어느 매대의 줄이 더 길까',[['결정에 필요한 증거',2,6,1,3,'칸']],'문턱을 2칸에서 5칸으로 옮겨 보고 같은 단서에서 먼저 도달한 쪽을 확인한다.','같은 단서열을 쓰는 이산 누적 모형이다. 파란 선은 결정 전, 회색은 결정을 미뤘다면 이어졌을 구간이다.'],
+  plan:['책 꾸러미를 오른쪽 선반으로',[],'출발 선반과 도착 선반을 차례로 누른다. 맨 위만 움직이며 더 작은 꾸러미 위에 큰 것을 놓을 수 없다.','그대로 옮긴 세 꾸러미가 모두 오른쪽에 모이면 끝난다. 새로 시작하기 전 되돌리기로 다른 경로를 탐색할 수 있다.'],
+  cards:['입장권 뒷면을 확인할 기회',[],'각 표는 한 면에 글자, 반대 면에 숫자가 있다. 규칙 위반을 가려내는 데 꼭 필요한 표만 골라 확인한다.','A인 표는 뒷면 숫자가 짝수여야 한다. 아래 네 표에 위반이 있는지 확인하는 최소 선택을 묻는다.'],
+  rule:['세 수로 숨은 분류 규칙 찾기',[],'2, 4, 6은 통과했다. 예상과 다른 예를 고안하고 검사해 본다.','0부터 99까지의 정수만 쓴다. 아래 공개하는 것은 미리 정한 판정 규칙이며 유한한 예만으로 유일하게 결정되는 답은 아니다.'],
+  bayes:['오류 알림이 뜬 책 가운데 진짜 오류는',[['실제 오류가 있는 책의 비율',1,50,1,5,'%'],['오류가 있을 때 알림',0,100,5,90,'%'],['정상인데도 알림',0,100,5,10,'%']],'첫 값만 낮출 때 두 알림의 구성비가 어떻게 달라지는지 살핀다.','가상의 장서 10,000권에 비율을 그대로 적용한다. 막대에서 주황은 실제 오류인 알림, 청록은 정상인 알림이다.'],
+  forecast:['예측에 얼마만큼 확신을 걸었나',[['금요일 비가 온다',0,100,5,70,'%'],['토요일 예약이 마감된다',0,100,5,80,'%'],['일요일 재고가 남는다',0,100,5,40,'%']],'결과를 보기 전에 확률을 정한다. 공개한 뒤 빗나간 예측의 확신만 바꿔 점수의 변화를 본다.','결과가 미리 정해진 세 가지 가상 사건이다. 점수는 각 사건에서 확률과 결과의 차이를 제곱한 값의 평균이다.']
+}
+const [title,sliders,hint,note]=specs[mode]
+---
+<figure class="think-lab" data-think={mode}>
+  <figcaption>{title}</figcaption>
+  <div class="tl-body">
+    <p>{hint}</p>
+    {sliders.map(([s,min,max,step,value,u])=><label><span>{s}<output></output></span><input type="range" {min} {max} {step} {value} data-unit={u} /></label>)}
+    {mode==='cards'&& <strong>A이면 짝수다.</strong>}
+    {mode==='rule'&& <div class="tl-nums">{[2,4,6].map((n,i)=><input type="number" aria-label={['첫 수','둘째 수','셋째 수'][i]} min="0" max="99" step="1" value={n}/>)}</div>}
+    <div class="tl-stage"></div>
+    <div class="tl-keys"></div>
+    <div class="tl-answer" role="status"></div>
+    {mode==='rule'&& <ol></ol>}
+    <div class="tl-end"><small>{note}</small><button class="tl-reset" type="button" hidden={mode==='journal'}>처음으로</button></div>
+  </div>
+</figure>
+<style is:global>
+.think-lab{border:1px solid #828f9380;overflow:hidden;border-radius:14px;margin:1.7rem 0;font:normal .97rem/1.6 system-ui,sans-serif;word-break:keep-all}
+.think-lab figcaption{font-size:1.05rem;background:#18354a;color:white;padding:.85rem 1rem;font-weight:700;text-align:left;margin:0}
+.think-lab .tl-body{padding:1rem}.think-lab p{font-size:.94rem;margin:0 0 1rem}
+.think-lab label{display:block;margin-bottom:.6rem}.think-lab label span,.think-lab .tl-end{display:flex;gap:.7rem;justify-content:space-between;align-items:center}
+.think-lab output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.think-lab input[type=range]{width:100%;display:block;accent-color:#278491;height:1.45rem;cursor:pointer;margin:.25rem 0}
+.think-lab .tl-nums,.think-lab .tl-keys,.think-lab .tl-stage{display:flex;gap:.45rem;align-items:stretch}
+.think-lab .tl-keys{flex-wrap:wrap}
+.think-lab input[type=number]{min-width:0;flex:1;font:inherit;border-radius:6px;border:1px solid #87959c;background:#7ba7b31c;color:inherit;text-align:center;font-size:1.15rem;padding:.45rem}
+.think-lab button{font:inherit;background:#176470;color:#fff;border:1px solid transparent;border-radius:8px;padding:.52rem .7rem;cursor:pointer;line-height:1.5;min-height:43px}
+.think-lab button:hover{filter:brightness(1.12)}.think-lab button:disabled{opacity:.55;cursor:default}
+.think-lab button[aria-pressed=true]{background:#ffcf80;color:#10273a;box-shadow:inset 0 0 0 2px #683e14}
+.think-lab .tl-stage:not(:empty){margin:.75rem 0}
+.think-lab .tl-stage button{flex:1;min-width:0;padding:.35rem .1rem;background-color:#18354a;font-weight:700;font-size:1.1rem}
+.think-lab .tl-stage button[aria-pressed=true]{background-color:#ffcf80}
+.think-lab .tl-stage button span{display:block;font-size:.78rem}
+.think-lab .tl-stage svg{display:block;width:100%;background:#10273a;border-radius:9px}
+.think-lab .tl-answer{white-space:pre-line;background:#7496a31c;border-radius:8px;padding:.75rem;margin:.85rem 0;font-variant-numeric:tabular-nums}
+.think-lab .tl-reset{flex:none;font-size:.84rem;padding:.45rem;background:transparent;color:inherit;border-color:#78919a}
+.think-lab .tl-end small{font-size:.8rem;opacity:.83}
+.think-lab .tl-task{font-size:1rem;padding:.75rem;flex:1;text-align:center;color:#d9e8f3;background:#10273a;border-radius:8px}
+.think-lab .tl-task b{display:block;font-size:2.1rem;letter-spacing:.15em;color:#ffcf80}
+.think-lab .tl-stack{height:100px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;margin:0 .3rem .5rem;border-bottom:2px solid #73909d}
+.think-lab .tl-stack i{display:block;height:25px;color:#10273a;font:700 .88rem/25px system-ui;border-radius:3px}
+.think-lab ol:empty{display:none}.think-lab ol{font-size:.9rem;max-height:11rem;overflow:auto}
+.think-lab[data-think=journal] .tl-stage{display:block}
+.think-lab .tl-row{padding:.75rem;border:1px solid #8899a280;border-radius:9px;margin-bottom:.8rem}
+.think-lab .tl-row input,.think-lab .tl-row textarea,.think-lab .tl-row select{display:block;width:100%;box-sizing:border-box;min-width:0;margin:.25rem 0;border:1px solid #86949a;background:transparent;color:inherit;font:inherit;font-size:1rem;border-radius:6px;resize:vertical;padding:.45rem;text-align:left}
+.think-lab .tl-row option{color:#132739;background:white}
+</style>
+<script>
+function initThought(root:HTMLElement){
+  const fields=Array.from(root.querySelectorAll('input'))
+  const stage=root.querySelector<HTMLElement>('.tl-stage')!,bar=root.querySelector<HTMLElement>('.tl-keys')!,out=root.querySelector<HTMLElement>('.tl-answer')!
+  const reset=root.querySelector<HTMLButtonElement>('.tl-reset')!
+  if(root.dataset.think==='journal'){
+    const rows=()=>Array.from(stage.querySelectorAll('.tl-row')).map(row=>Array.from(row.querySelectorAll<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>('input,textarea,select'),f=>f.value))
+    const valid=(r:string[])=>r[0].trim()&&/^\d{1,3}$/.test(r[1])&&Number(r[1])<=100
+    function report(){
+      const all=rows().filter(r=>r[0].trim()||r[1]||r[2]||r[3]||r[4])
+      const done=all.filter(r=>valid(r)&&r[3]!=='')
+      const err=done.reduce((v,r)=>v+(Number(r[1])/100-Number(r[3]))**2,0)
+      out.textContent='채점 '+done.length+'건 · 미결 '+all.filter(r=>valid(r)&&!r[3]).length+'건 · 입력 확인 '+all.filter(r=>!valid(r)).length+'건\n'+(done.length?'브라이어 점수 '+(err/done.length).toFixed(4)+' · 낮을수록 실제 결과에 가깝다.':'사건과 0~100의 정수 확률, 실제 결과를 입력하면 채점한다.')
+    }
+    function add(data=['','','','','']){
+      const row=el('div','');row.className='tl-row'
+      row.append(el('strong','예측 '+(stage.childElementCount+1)))
+      ;['사건과 판정 기한','발생 확률 (%)','근거와 생각을 바꿀 단서','실제 결과','결과를 보고 배운 점'].forEach((title,i)=>{
+        const lab=el('label',title)
+        const f=document.createElement(i===3?'select':i===1?'input':'textarea') as HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement
+        if(f instanceof HTMLSelectElement)f.append(new Option('미결',''),new Option('발생','1'),new Option('발생하지 않음','0'))
+        if(f instanceof HTMLInputElement){f.type='number';f.min='0';f.max='100';f.step='1'}
+        if(f instanceof HTMLTextAreaElement){f.rows=2;f.maxLength=3000}
+        f.autocomplete='off';f.value=data[i];lab.append(f);row.append(lab)
+      })
+      stage.append(row)
+    }
+    button('예측 추가',()=>{add();stage.lastElementChild?.querySelector('textarea')?.focus()})
+    button('내려받기',()=>{
+      const records=rows().filter(r=>r.some(Boolean))
+      if(!records.length){out.textContent='내용을 먼저 입력한다.';return}
+      const url=URL.createObjectURL(new Blob([JSON.stringify({format:'book-predictions-1',records},null,2)],{type:'application/json'}))
+      const link=document.createElement('a');link.download='판단기록.json';link.href=url;link.click()
+      window.setTimeout(()=>URL.revokeObjectURL(url),30000)
+    })
+    const pick=document.createElement('input');pick.type='file';pick.accept='.json,application/json'
+    pick.onchange=async()=>{
+      const file=pick.files?.[0];if(!file)return
+      try{
+        const parsed=JSON.parse(await file.text())
+        if(parsed?.format!=='book-predictions-1'||!Array.isArray(parsed.records)||!parsed.records.length||!parsed.records.every((r:unknown)=>Array.isArray(r)&&r.length===5&&r.every(x=>typeof x==='string')&&['','0','1'].includes(r[3])))throw Error()
+        if(rows().every(r=>!r.some(Boolean)))stage.replaceChildren()
+        parsed.records.forEach((r:string[])=>add(r));report()
+      }catch{out.textContent='이 기록지에서 내려받은 JSON 파일인지 확인한다.'}
+      pick.value=''
+    }
+    button('파일 열기',()=>pick.click())
+    root.oninput=report;add();report();return
+  }
+  function el(tag:string,s:string){const d=document.createElement(tag);d.textContent=s;return d}
+  function button(name:string,fn:()=>void,box=bar){
+    const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=fn;box.append(b);return b
+  }
+  const ice='#73d7dc',gold='#ffcf80'
+  function chart(h:number,s:string,desc:string){
+    stage.innerHTML='<svg viewBox="0 0 440 '+h+'" role="img" aria-label="'+desc+'">'+s+'</svg>'
+  }
+  const label=(x:number,y:number,s:string,col='#d9e8f3')=>'<text x="'+x+'" y="'+y+'" font-size="17" fill="'+col+'">'+s+'</text>'
+  const line=(s:string,col:string,w=3)=>'<polyline points="'+s+'" fill="none" stroke="'+col+'" stroke-width="'+w+'"/>'
+  const rect=(x:number,y:number,w:number,h:number,col:string)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+col+'"/>'
+  function begin(){
+    stage.replaceChildren();bar.replaceChildren();out.textContent=''
+    fields.forEach(f=>f.value=f.defaultValue)
+    root.oninput=null
+    const mode=root.dataset.think
+    if(mode==='cards'){
+      const chosen=new Set<number>()
+      const check=button('선택 확인',()=>{
+        const why=['A 뒤의 홀수를 확인해야 한다.','K에는 제한이 없다.','짝수인 표의 글자는 무엇이든 된다.','홀수 뒤에 A가 있으면 규칙이 깨진다.']
+        const ok=chosen.size===2&&chosen.has(0)&&chosen.has(3)
+        out.textContent=(ok?'최소 선택을 찾았다.':'A와 7만 확인하면 충분하다.')+'\n'+why.join(' ')
+        check.disabled=true
+        stage.querySelectorAll('button').forEach((b,i)=>{b.disabled=true;b.append(el('span',i===0||i===3?'필수':'불필요'))})
+      })
+      check.disabled=true
+      ;['A','K','4','7'].forEach((s,i)=>{
+        const b=button(s,()=>{if(chosen.has(i))chosen.delete(i);else chosen.add(i);b.setAttribute('aria-pressed',String(chosen.has(i)));b.querySelector('span')!.textContent=chosen.has(i)?'선택':'대기';check.disabled=!chosen.size;out.textContent=chosen.size+'장 선택'},stage)
+        b.setAttribute('aria-pressed','false');b.append(el('span','대기'))
+      })
+      out.textContent='꼭 확인해야 할 표는 몇 장일까?';return
+    }
+    if(mode==='rule'){
+      const list=root.querySelector('ol')!;list.replaceChildren()
+      out.textContent='2, 4, 6 → 통과. 다른 세 수를 넣어 본다.'
+      button('검사',()=>{
+        if(fields.some(f=>!f.value||!f.validity.valid)){out.textContent='각 칸에 0부터 99까지 정수를 입력한다.';return}
+        const [a,b,c]=fields.map(f=>f.valueAsNumber)
+        out.textContent=[a,b,c].join(', ')+' → '+(a<b&&b<c?'통과':'탈락')
+        list.prepend(el('li',out.textContent));list.scrollTop=0
+      })
+      button('규칙 공개',()=>out.textContent='앞에서 뒤로 갈수록 수가 커지면 통과한다. 간격이 일정할 필요는 없다. 1, 2, 9와 1, 2, 2도 검사해 보자.')
+      return
+    }
+    if(mode==='plan'){
+      let stacks=[[3,2,1],[] as number[],[] as number[]],chosen=-1
+      const history:number[][][]=[]
+      const names=['왼쪽','가운데','오른쪽']
+      const undo=button('한 수 되돌리기',()=>{if(history.length){stacks=history.pop()!;chosen=-1;draw()}})
+      const keys=names.map((name,i)=>button(name,()=>{
+        if(chosen===i){chosen=-1;draw();return}
+        if(chosen<0){
+          if(!stacks[i].length){draw('빈 선반이다.');return}
+          chosen=i;draw();return
+        }
+        const from=stacks[chosen],to=stacks[i]
+        if(to.length&&from[from.length-1]>to[to.length-1]){draw('작은 꾸러미를 먼저 옮겨야 한다.');return}
+        history.push(stacks.map(r=>[...r]));to.push(from.pop()!);chosen=-1;draw()
+      },stage))
+      function draw(msg=''){
+        const won=stacks[2].length===3
+        keys.forEach((b,i)=>{
+          b.textContent=names[i];b.disabled=won;b.setAttribute('aria-pressed',String(i===chosen))
+          b.setAttribute('aria-label',names[i]+' 아래부터 '+(stacks[i].join(', ')||'비었음'))
+          const d=el('div','');d.className='tl-stack'
+          for(const n of [...stacks[i]].reverse()){
+            const p=el('i',String(n));p.style.width=(25+n*24)+'%';p.style.background=[ice,'#c9c0ff','#ffb280'][n-1];d.append(p)
+          }
+          b.prepend(d)
+        })
+        undo.disabled=!history.length
+        out.textContent=history.length+'회 이동 · '+(won?'정리 완료. 가장 적은 이동은 7회다.':msg||(chosen>=0?names[chosen]+'에서 어디로 옮길까?':'움직일 꾸러미의 선반을 고른다.'))
+      }
+      draw();return
+    }
+    if(mode==='switch'){
+      const sequence=[[0,0,1],[0,1,2],[1,0,2],[1,0,1],[0,1,1],[1,1,2],[0,0,2],[0,1,1],[1,1,1],[1,1,2],[0,0,1],[0,0,2]]
+      let i=0,changed=0,same=0
+      const act=(n:number)=>{
+        const [rule,shape,num]=sequence[i]
+        const right=n===(rule?num-1:shape)
+        if(i&&right){if(sequence[i-1][0]===rule)same++;else changed++}
+        i++
+        if(i===sequence.length){
+          stage.replaceChildren();bar.replaceChildren()
+          out.textContent='규칙 변경 직후 '+changed+' / 6 정답 · 유지 '+same+' / 5 정답\n첫 문항은 비교에서 뺐다. 순서와 문항이 고정돼 있어 연습할수록 익숙해진다.'
+          reset.focus({preventScroll:true});return
+        }
+        show(right?'직전 정답':'직전 오답')
+      }
+      const keys=[button('동그라미',()=>act(0)),button('네모',()=>act(1))]
+      function show(msg:string){
+        const [rule,shape,num]=sequence[i]
+        const d=el('div',rule?'수량을 고른다':'모양을 고른다');d.className='tl-task'
+        d.append(el('b',(shape?'■':'●').repeat(num)));stage.replaceChildren(d)
+        keys[0].textContent=rule?'한 개':'동그라미';keys[1].textContent=rule?'두 개':'네모'
+        out.textContent=(i+1)+' / 12 · '+msg
+      }
+      show('첫 문항은 연습');return
+    }
+    let revealed=false
+    if(mode==='forecast')button('결과 공개',()=>{revealed=true;draw()})
+    function draw(){
+      const vals=fields.map(f=>f.valueAsNumber)
+      root.querySelectorAll('output').forEach((o,i)=>o.value=String(vals[i])+fields[i].dataset.unit)
+      const [a,b,c]=vals
+      if(mode==='norm'){
+        const z=(a-100)/15,se=15*Math.sqrt(1-b),abs=Math.abs(z),k=1/(1+.2316419*abs)
+        const upper=Math.exp(-abs*abs/2)/Math.sqrt(2*Math.PI)*k*(.31938153+k*(-.356563782+k*(1.781477937+k*(-1.821255978+1.330274429*k))))
+        const pts=Array.from({length:201},(_,i)=>(20+2*i)+','+(143-120*Math.exp(-((i-100)**2)/1800)))
+        const x=220+4*(a-100)
+        chart(178,rect(x-se*4,12,8*se,131,'#355672')+line(pts.join(' '),ice)+line(x+',12 '+x+',144',gold)+line('20,144 420,144','#7893a7',1)+[70,85,100,115,130].map(t=>label(206+(t-100)*4,166,String(t))).join(''),'정규분포 위의 주황색 관찰점수와 측정오차 음영')
+        out.textContent='평균에서 '+z.toFixed(2)+' 표준편차 · 백분위 약 '+((z>=0?1-upper:upper)*100).toFixed(1)+'\n표준측정오차 '+se.toFixed(2)+'점 · 음영 '+(a-se).toFixed(1)+' ~ '+(a+se).toFixed(1)+'점'
+      }
+      if(mode==='evidence'){
+        const y=(v:number)=>109-13*v
+        const stream=[0,1,2,1,0,-1,0,-1,-2,-3,-2,-3,-4,-5,-4,-5,-6]
+        const n=stream.findIndex(v=>Math.abs(v)>=a)
+        const pts=stream.map((v,i)=>(24+24*i)+','+y(v))
+        chart(220,line('18,109 422,109','#547388',1)+[a,-a].map(v=>line('18,'+y(v)+' 422,'+y(v),gold,1.5)).join('')+line(pts.join(' '),'#71869a',3)+line(pts.slice(0,n+1).join(' '),ice,4)+label(14,20,'위 · 왼쪽 매대',gold)+label(291,211,'아래 · 오른쪽',gold),'단서를 차례로 더한 값이 위나 아래 경계에 닿는 순간 결정을 멈춘다.')
+        out.textContent=n+'번째 단서에서 '+(stream[n]>0?'왼쪽':'오른쪽')+'을 선택했다. 나중에 전부 세어 보니 오른쪽 줄이 길었다.'
+      }
+      if(mode==='bayes'){
+        const yes=a*b,no=(100-a)*c,total=yes+no,w=total?400*yes/total:0
+        chart(90,rect(20,32,400,28,'#526079')+rect(20,32,w,28,gold)+rect(20+w,32,total?400-w:0,28,ice)+label(20,24,'오류 '+yes,gold)+label(305,82,'정상 '+no,ice),'알림이 뜬 전체 책 중 실제 오류와 정상의 비중')
+        out.textContent='알림 '+total+'권 중 실제 오류 '+yes+'권\n'+(total?'알림을 받은 책의 오류 비율 '+(100*yes/total).toFixed(1)+'%':'알림이 한 건도 없어 비율을 계산할 수 없다.')
+      }
+      if(mode==='forecast'){
+        const losses=vals.map((v,i)=>(v/100-[1,0,1][i])**2)
+        out.textContent=revealed?'결과 · 비가 왔다 / 마감되지 않았다 / 재고가 남았다\n개별 오차 제곱 · '+losses.map(v=>v.toFixed(4)).join(' / ')+'\n브라이어 점수 '+(losses.reduce((n,x)=>n+x,0)/3).toFixed(4)+' · 모두 50%로 답하면 0.2500':'세 확률은 서로 다른 사건에 대한 예측이다. 합이 100%일 필요는 없다.'
+      }
+    }
+    root.oninput=draw;draw()
+  }
+  reset.onclick=begin;begin()
+}
+document.querySelectorAll<HTMLElement>('[data-think]').forEach(initThought)
+</script>
