@@ -1,0 +1,215 @@
+---
+// 2장: 한글 자모판 카이사르 + 단순 치환 빈도 분석 실습(FreqCrack의 한국어판).
+// 음절을 자모 28개(자음 14 · 모음 14)로 풀어 암호화한다. 된소리 · 겹받침 · 이중모음은 두 자모로 푼다(ㄲ=ㄱㄱ, ㄳ=ㄱㅅ, ㅘ=ㅗㅏ).
+// 자음은 자음끼리, 모음은 모음끼리만 바꾼다. 기준 빈도는 이 서가 본문 전체(약 211만 음절, 547만 자모)에서 센 값.
+---
+<div class="sim" id="hc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>한글 암호 풀기: 자모 빈도 분석</h4>
+  </div>
+  <div class="sim-body">
+    <p class="hc-h">① 자모 카이사르: 자음 · 모음을 각각 몇 칸 밀었을까</p>
+    <p class="hc-text" id="hc-c-cipher"></p>
+    <div class="sim-controls">
+      <label>되돌릴 칸 수<output id="hc-k-out"></output>
+        <input id="hc-k" type="range" min="0" max="13" step="1" value="0" />
+      </label>
+    </div>
+    <p class="hc-text hc-plain" id="hc-c-plain"></p>
+    <div class="hc-bars" id="hc-c-bars" aria-label="칸 수별 한국어다움 점수"></div>
+    <p class="hc-cap">막대 = 그 칸 수로 되돌렸을 때 자모 빈도가 보통 한국어와 얼마나 닮았나. 가장 높은 막대가 답이다.</p>
+
+    <p class="hc-h">② 단순 치환: 자모 대응표 맞히기</p>
+    <p class="hc-text" id="hc-s-cipher"></p>
+    <p class="hc-sub">자음</p>
+    <div class="hc-freq" id="hc-s-cons"></div>
+    <p class="hc-sub">모음</p>
+    <div class="hc-freq" id="hc-s-vow"></div>
+    <div class="hc-btns">
+      <button type="button" id="hc-auto">빈도 순서대로 자동 배정</button>
+      <button type="button" id="hc-clear">지우기</button>
+      <button type="button" id="hc-answer">정답 보기</button>
+    </div>
+    <p class="hc-text hc-plain hc-big" id="hc-s-plain"></p>
+    <div class="sim-out">
+      <div><span>대응표에서 맞힌 자모</span><strong id="hc-s-keyok"></strong></div>
+      <div><span>본문 자모 중 제대로 풀린 비율</span><strong id="hc-s-textok"></strong></div>
+      <div><span>통째로 맞게 풀린 음절</span><strong id="hc-s-sylok"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>①은 경우의 수가 14가지뿐이다. 막대 그래프가 이미 답을 가리킨다. 틀린 칸 수에서는 뜻 없는 음절이 되거나, 된소리 · 겹받침 자리가 음절로 조립되지 않아 낱자로 흩어진다.</li>
+      <li>②의 대응표는 자음 14! × 모음 14! ≈ 7.6 × 10²¹가지다. "빈도 순서대로 자동 배정"을 눌러 보자. 가장 흔한 ㅇ · ㅏ · ㄴ · ㄱ · ㅣ가 잡히면 본문이 듬성듬성 읽히기 시작한다.</li>
+      <li>한국어 문장은 거의 "~다."로 끝난다. 마침표 바로 앞 음절의 자모 두 개(자음 하나, 모음 하나)가 무엇인지 생각해 보자. 이렇게 "미리 아는 평문"이 3장 에니그마 해독의 출발점이기도 하다.</li>
+      <li>"~는", "~을", "~이다" 같은 조사 · 어미는 영어의 THE · AND처럼 자주 나오는 짧은 덩어리다. 반쯤 풀린 음절을 보고 틀린 칸을 고쳐 보자.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">음절을 초성 · 중성 · 종성으로 나눈 뒤 된소리(ㄲ=ㄱㄱ), 겹받침(ㄳ=ㄱㅅ), 이중모음(ㅘ=ㅗㅏ, ㅢ=ㅡㅣ)을 두 자모로 풀어 자음 14개 · 모음 14개(ㅐ · ㅔ · ㅒ · ㅖ는 한 자모로 둠)로 센다. 두벌식 자판의 낱자와 같다. 기준 빈도는 이 서가 책 본문 전체(약 211만 음절, 547만 자모)를 같은 방법으로 센 값이라 설명문 문체에 치우쳐 있다. 점수는 영어판과 같은 로그 가능도다. 암호는 자음을 자음끼리, 모음을 모음끼리만 바꿔 해독의 실마리를 남겼다. 띄어쓰기와 문장 부호도 그대로 두었다. 실제 옛 한글 암호는 이보다 훨씬 다양한 방식을 썼다.</p>
+</div>
+<style is:global>
+  #hc-sim .hc-h { margin: .4rem 0 -.3rem; font-weight: 700; font-size: .95rem; }
+  #hc-sim .hc-sub { margin: 0 0 -.5rem; font-size: .8rem; color: var(--ink-3); }
+  #hc-sim .hc-text { font-size: .9rem; line-height: 1.9; background: var(--bg); border-radius: 8px; padding: .6rem .8rem; margin: 0; word-break: keep-all; }
+  #hc-sim .hc-text .s { display: inline-block; margin-right: 1px; padding: 0 1px; border-radius: 3px; }
+  #hc-sim .hc-text .j { font-size: .78rem; letter-spacing: -.02em; color: var(--ink-2); background: color-mix(in srgb, var(--line) 45%, transparent); }
+  #hc-sim .hc-plain { color: var(--ink-2); }
+  #hc-sim .hc-plain b { color: var(--accent); font-weight: 700; }
+  #hc-sim .hc-plain i { color: var(--ink-3); font-style: normal; opacity: .55; }
+  #hc-sim .hc-big { font-size: 1rem; }
+  #hc-sim .hc-bars { display: grid; grid-template-columns: repeat(14, 1fr); gap: 3px; align-items: end; height: 70px; }
+  #hc-sim .hc-bars span { display: block; background: var(--line); border-radius: 2px 2px 0 0; position: relative; cursor: pointer; }
+  #hc-sim .hc-bars span.cur { background: var(--accent); }
+  #hc-sim .hc-bars span.best::after { content: '▲'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); font-size: 9px; color: var(--qday); }
+  #hc-sim .hc-cap { font-size: .78rem; color: var(--ink-3); margin: -.6rem 0 0; }
+  #hc-sim .hc-freq { display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px 4px; }
+  #hc-sim .hc-cell { display: grid; justify-items: center; gap: 2px; font-size: .72rem; color: var(--ink-3); }
+  #hc-sim .hc-cell .bar { width: 70%; height: 46px; display: flex; align-items: flex-end; background: var(--bg); border-radius: 3px; overflow: hidden; }
+  #hc-sim .hc-cell .bar i { display: block; width: 100%; background: var(--accent); opacity: .75; }
+  #hc-sim .hc-cell b { font-size: .95rem; color: var(--ink); }
+  #hc-sim .hc-cell select { width: 2.6rem; text-align: center; font: inherit; font-size: .9rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); padding: 1px 0; }
+  #hc-sim .hc-cell select.ok { border-color: var(--accent); }
+  #hc-sim .hc-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  #hc-sim .hc-btns button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  #hc-sim .hc-btns button:hover { border-color: var(--accent); }
+  @media (max-width: 560px) { #hc-sim .hc-freq { grid-template-columns: repeat(7, 1fr); } #hc-sim .hc-bars { grid-template-columns: repeat(14, 1fr); } }
+</style>
+<script>
+  const root = document.getElementById('hc-sim');
+  if (root) {
+    const CONS = 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'.split('');
+    const VOW = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅛㅜㅠㅡㅣ'.split('');
+    // 이 서가 본문 전체에서 센 자모 빈도(%, 전체 자모 대비). ㅒ는 0에 가까워 하한 0.01을 둔다.
+    const FC = [7.56, 9.075, 3.723, 6.332, 2.985, 2.74, 5.415, 11.393, 3.851, 1.026, 0.54, 1.007, 0.731, 2.333];
+    const FV = [9.275, 1.629, 0.474, 0.01, 4.11, 1.757, 1.878, 0.302, 5.224, 0.453, 3.449, 0.56, 5.456, 6.721];
+    const LOG: Record<string, number> = {};
+    CONS.forEach((c, i) => (LOG[c] = Math.log(FC[i] / 100)));
+    VOW.forEach((c, i) => (LOG[c] = Math.log(FV[i] / 100)));
+    const byFreq = (arr: string[], f: number[]) => arr.map((c, i) => [c, f[i]] as [string, number]).sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+    const REF_C = byFreq(CONS, FC), REF_V = byFreq(VOW, FV);
+
+    const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'.split('');
+    const JUNG = ['ㅏ', 'ㅐ', 'ㅑ', 'ㅒ', 'ㅓ', 'ㅔ', 'ㅕ', 'ㅖ', 'ㅗ', 'ㅘ', 'ㅙ', 'ㅚ', 'ㅛ', 'ㅜ', 'ㅝ', 'ㅞ', 'ㅟ', 'ㅠ', 'ㅡ', 'ㅢ', 'ㅣ'];
+    const JONG = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+    const SPLIT: Record<string, string> = { 'ㄲ': 'ㄱㄱ', 'ㄸ': 'ㄷㄷ', 'ㅃ': 'ㅂㅂ', 'ㅆ': 'ㅅㅅ', 'ㅉ': 'ㅈㅈ', 'ㄳ': 'ㄱㅅ', 'ㄵ': 'ㄴㅈ', 'ㄶ': 'ㄴㅎ', 'ㄺ': 'ㄹㄱ', 'ㄻ': 'ㄹㅁ', 'ㄼ': 'ㄹㅂ', 'ㄽ': 'ㄹㅅ', 'ㄾ': 'ㄹㅌ', 'ㄿ': 'ㄹㅍ', 'ㅀ': 'ㄹㅎ', 'ㅄ': 'ㅂㅅ', 'ㅘ': 'ㅗㅏ', 'ㅙ': 'ㅗㅐ', 'ㅚ': 'ㅗㅣ', 'ㅝ': 'ㅜㅓ', 'ㅞ': 'ㅜㅔ', 'ㅟ': 'ㅜㅣ', 'ㅢ': 'ㅡㅣ' };
+    const JOIN: Record<string, string> = {};
+    for (const k in SPLIT) JOIN[SPLIT[k]] = k;
+    const split = (x: string) => (SPLIT[x] ?? x).split('');
+
+    type Tok = { syl: true; p: string[][] } | { syl: false; ch: string };
+    function parse(s: string): Tok[] {
+      return [...s].map((ch) => {
+        const o = ch.charCodeAt(0) - 0xac00;
+        if (o >= 0 && o < 11172) return { syl: true, p: [split(CHO[Math.floor(o / 588)]), split(JUNG[Math.floor((o % 588) / 28)]), o % 28 ? split(JONG[o % 28]) : []] } as Tok;
+        return { syl: false, ch } as Tok;
+      });
+    }
+    function compose(p: string[][]): string | null {
+      const one = (arr: string[]) => (arr.length === 2 ? JOIN[arr.join('')] : arr[0]);
+      const ci = CHO.indexOf(one(p[0])), vi = JUNG.indexOf(one(p[1]));
+      const ti = p[2].length ? JONG.indexOf(one(p[2])) : 0;
+      if (ci < 0 || vi < 0 || ti < 0) return null;
+      return String.fromCharCode(0xac00 + ci * 588 + vi * 28 + ti);
+    }
+    const mapTok = (t: Tok[], f: (l: string) => string): Tok[] => t.map((x) => (x.syl ? { syl: true, p: x.p.map((g) => g.map(f)) } : x));
+    const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    // 음절 하나를 그린다: 조립되면 음절 글자, 안 되면 낱자 묶음
+    function render(t: Tok[], cls = ''): string {
+      return t.map((x) => {
+        if (!x.syl) return x.ch === ' ' ? ' ' : esc(x.ch);
+        const c = compose(x.p);
+        return c ? `<span class="s ${cls}">${c}</span>` : `<span class="s j">${x.p.flat().join('')}</span>`;
+      }).join('');
+    }
+    function renderCipher(t: Tok[]): string {
+      return t.map((x) => (x.syl ? `<span class="s j">${x.p.flat().join('')}</span>` : x.ch === ' ' ? ' ' : esc(x.ch))).join('');
+    }
+    const $ = (id: string) => document.getElementById(id)!;
+
+    // ① 자모 카이사르: 자음은 자음 14개 안에서, 모음은 모음 14개 안에서 같은 칸 수만큼 민다
+    const cPlain = '비밀 글쓰기의 기술은 글쓰기만큼 오래되었고, 그것을 깨는 기술도 그만큼 오래되었다.';
+    const SHIFT = 5;
+    const sh = (k: number) => (l: string) => { const a = CONS.includes(l) ? CONS : VOW; return a[(a.indexOf(l) + k + 140) % 14]; };
+    const cTok = mapTok(parse(cPlain), sh(SHIFT));
+    $('hc-c-cipher').innerHTML = renderCipher(cTok);
+    const scoreTok = (t: Tok[]) => { let s = 0; t.forEach((x) => { if (x.syl) x.p.flat().forEach((l) => (s += LOG[l])); }); return s; };
+    const scores = Array.from({ length: 14 }, (_, k) => scoreTok(mapTok(cTok, sh(-k))));
+    const best = scores.indexOf(Math.max(...scores));
+    const lo = Math.min(...scores), hi = Math.max(...scores);
+    const bars = $('hc-c-bars');
+    bars.innerHTML = scores.map((s, k) => `<span data-k="${k}" title="${k}칸" style="height:${8 + ((s - lo) / (hi - lo)) * 92}%" class="${k === best ? 'best' : ''}"></span>`).join('');
+    const kEl = $('hc-k') as HTMLInputElement;
+    function updC() {
+      const k = Number(kEl.value);
+      $('hc-k-out').textContent = `${k}칸`;
+      $('hc-c-plain').innerHTML = render(mapTok(cTok, sh(-k)));
+      bars.querySelectorAll('span').forEach((b) => b.classList.toggle('cur', Number((b as HTMLElement).dataset.k) === k));
+    }
+    kEl.addEventListener('input', updC);
+    bars.querySelectorAll('span').forEach((b) => b.addEventListener('click', () => { kEl.value = (b as HTMLElement).dataset.k!; updC(); }));
+    updC();
+
+    // ② 단순 치환: 자음은 자음끼리, 모음은 모음끼리 섞은 표
+    const sPlain = '옛날 서기들은 편지를 숨기려고 글자 하나하나를 다른 글자로 바꾸어 적었다. 바꾸는 표가 곧 열쇠였고, 그런 표는 바닷가 모래알보다 많았다. 그래도 끈기 있는 독자는 오후 한나절이면 편지를 읽어 냈다. 말은 아무렇게나 생기지 않았기 때문이다. 어떤 글자는 다른 글자보다 훨씬 자주 나오고, 그 횟수의 모양은 변장을 하고도 살아남는다.';
+    const KC = 'ㅎㅌㅂㅇㄷㅈㄴㅋㄱㅍㅁㄹㅊㅅ'.split(''); // 평문 ㄱ..ㅎ → 암호 자음
+    const KV = 'ㅜㅖㅗㅛㅣㅑㅠㅐㅓㅒㅡㅏㅕㅔ'.split(''); // 평문 ㅏ..ㅣ → 암호 모음
+    const enc = (l: string) => (CONS.includes(l) ? KC[CONS.indexOf(l)] : KV[VOW.indexOf(l)]);
+    const truth: Record<string, string> = {}; // 암호 자모 → 평문 자모
+    CONS.forEach((c, i) => (truth[KC[i]] = c));
+    VOW.forEach((v, i) => (truth[KV[i]] = v));
+    const sTok = mapTok(parse(sPlain), enc);
+    $('hc-s-cipher').innerHTML = renderCipher(sTok);
+    const counts: Record<string, number> = {};
+    [...CONS, ...VOW].forEach((c) => (counts[c] = 0));
+    sTok.forEach((x) => { if (x.syl) x.p.flat().forEach((l) => counts[l]++); });
+    const ordC = [...CONS].sort((a, b) => counts[b] - counts[a]);
+    const ordV = [...VOW].sort((a, b) => counts[b] - counts[a]);
+    const maxN = Math.max(...Object.values(counts));
+    const cell = (c: string, opts: string[]) => `<div class="hc-cell"><span class="bar"><i style="height:${(counts[c] / maxN) * 100}%"></i></span><b>${c}</b>${counts[c]}<select data-c="${c}" aria-label="${c}에 대응하는 평문 자모"><option value="">·</option>${opts.map((o) => `<option>${o}</option>`).join('')}</select></div>`;
+    $('hc-s-cons').innerHTML = ordC.map((c) => cell(c, CONS)).join('');
+    $('hc-s-vow').innerHTML = ordV.map((c) => cell(c, VOW)).join('');
+    const sels = Array.from(root.querySelectorAll<HTMLSelectElement>('.hc-cell select'));
+    const present = [...CONS, ...VOW].filter((c) => counts[c] > 0).length;
+    function updS() {
+      const guess: Record<string, string> = {};
+      let keyOk = 0;
+      sels.forEach((s) => {
+        const c = s.dataset.c!;
+        if (s.value) guess[c] = s.value;
+        const ok = s.value === truth[c];
+        s.classList.toggle('ok', ok);
+        if (ok && counts[c]) keyOk++;
+      });
+      let tot = 0, good = 0, sylTot = 0, sylOk = 0, html = '';
+      for (const x of sTok) {
+        if (!x.syl) { html += x.ch === ' ' ? ' ' : esc(x.ch); continue; }
+        sylTot++;
+        const letters = x.p.flat();
+        letters.forEach((l) => { tot++; if (guess[l] === truth[l]) good++; });
+        if (letters.every((l) => guess[l] === truth[l])) sylOk++;
+        if (letters.every((l) => guess[l])) {
+          const p = x.p.map((g) => g.map((l) => guess[l]));
+          const c = compose(p);
+          html += c ? `<b class="s">${c}</b>` : `<span class="s j">${p.flat().join('')}</span>`;
+        } else {
+          html += `<i class="s">${x.p.map((g) => g.map((l) => guess[l] || '·').join('')).join('')}</i>`;
+        }
+      }
+      $('hc-s-plain').innerHTML = html;
+      $('hc-s-keyok').textContent = `${keyOk} / ${present}`;
+      $('hc-s-textok').textContent = `${Math.round((good / tot) * 100)}%`;
+      $('hc-s-sylok').textContent = `${sylOk} / ${sylTot}`;
+    }
+    sels.forEach((s) => s.addEventListener('change', updS));
+    $('hc-auto').addEventListener('click', () => {
+      sels.forEach((s) => {
+        const c = s.dataset.c!;
+        if (!counts[c]) { s.value = ''; return; }
+        s.value = CONS.includes(c) ? REF_C[ordC.indexOf(c)] : REF_V[ordV.indexOf(c)];
+      });
+      updS();
+    });
+    $('hc-clear').addEventListener('click', () => { sels.forEach((s) => (s.value = '')); updS(); });
+    $('hc-answer').addEventListener('click', () => { sels.forEach((s) => (s.value = counts[s.dataset.c!] ? truth[s.dataset.c!] : '')); updS(); });
+    updS();
+  }
+</script>
