@@ -1,0 +1,214 @@
+---
+type Field = [string, number, number, number, number, string]
+type Spec = { title:string; task:string; fields:Field[]; note:string }
+const specs:Record<string,Spec> = {
+  gap:{title:'뇌 나이 보고서 두 장',task:'두 번째 추정값을 첫 번째와 같게 맞추고 두 차이를 비교한다.',fields:[
+    ['첫 촬영 때 실제 나이',30,85,69,1,'세'],['촬영 간격',1,10,1,1,'년'],['첫 추정 나이',30,95,72,1,'세'],['다음 추정 나이',30,95,69,1,'세']],
+    note:'가상의 예다. 실제 나이에 대한 예측의 차이를 계산한다. 질병이나 신경세포의 나이를 평가하지 않는다.'},
+  timing:{title:'같은 순간에 출발한 두 신호',task:'두 경로의 거리가 다르다. 두 신호가 동시에 도착하도록 속도를 바꿔 본다.',fields:[
+    ['경로 A의 속도',1,20,5,1,'m/s'],['경로 B의 속도',1,20,15,1,'m/s']],
+    note:'A는 10cm, B는 20cm다. 거리를 속도로 나눈 교육용 모형이며 시냅스에서 생기는 지연은 생략했다.'},
+  predict:{title:'양성 결과의 분모를 바꿔 보기',task:'민감도와 특이도는 그대로 두고 병리를 가진 비율만 낮춘다.',fields:[
+    ['비교 기준에서 병리가 있는 비율',0,100,10,1,'%'],['민감도',50,100,90,1,'%'],['특이도',50,100,90,1,'%']],
+    note:'가상 인구 10,000명이다. 양성과 음성만 있는 가정으로 실제 제품의 수치와 다르다.'},
+  decline:{title:'같은 시험을 점수와 비율로 읽기',task:'위약군은 그대로 두고 치료군의 변화를 0점까지 낮춰 본다. 어느 순간부터 회복일까?',fields:[
+    ['위약군의 변화',0,3,1.66,0.01,'점'],['치료군의 변화',-1,3,1.21,0.01,'점']],
+    note:'초기값은 본문의 Clarity AD 논문에서 보고한 조정 평균이다. 이후 조정은 가상 비교로, 두 시점 사이의 경과와 개인별 이득은 알 수 없다.'},
+  fraction:{title:'드문 위험과 흔한 위험',task:'노출이 절반으로 줄 때 전체 사건에서 차지하는 몫도 절반으로 줄어드는지 본다.',fields:[
+    ['노출된 사람 비율',0,100,40,1,'%'],['노출군의 상대위험',1,4,2,0.1,'배']],
+    note:'한 요인만 있는 가상 사회다. 인과관계를 가정하고 노출 비율 × (상대위험 − 1)을 그 값에 1을 더한 값으로 나눈다. 개인의 치매 위험은 계산하지 않는다.'},
+  mix:{title:'세포 안은 그대로, 섞인 비율만 다르게',task:'채혈 시점마다 A형 세포의 비율을 조정한다. 메틸화가 높은 쪽은 어느 세포일까?',fields:[
+    ['첫 검체의 A형 비율',0,100,70,1,'%'],['다음 검체의 A형 비율',0,100,30,1,'%']],
+    note:'가상의 한 위치에서 A형의 메틸화율은 80%, B형은 20%로 고정했다. 세포별 기여량이 같은 가중평균이며 실제 시계의 나이 환산식은 포함하지 않는다.'},
+  overlap:{title:'기억이 돌아왔을까, 모두 켜졌을까',task:'학습 때 활동한 10개가 회상 때 전부 켜지도록 한 뒤, 나머지 30개의 반응을 늘려 본다.',fields:[
+    ['학습 때 참여한 세포 중 다시 켜진 수',0,10,8,1,'개'],['나머지 세포 중 켜진 수',0,30,4,1,'개']],
+    note:'가상 세포 40개를 두 집단으로 나눴다. 색이 밝고 가운데 점이 있는 칸은 회상 때 활동했다. 실제 기억 검사 점수를 뜻하지 않는다.'},
+  verdict:{title:'연구 제목을 직접 고쳐 보자',task:'관찰한 결과만으로 쓸 수 있는 제목을 고른다.',fields:[],note:'모든 상황은 가상의 연구다. 다시 풀면 다른 선택지에 대한 해설도 볼 수 있다.'},
+  ledger:{title:'나의 논문 읽기 기록',task:'연구 제목이나 링크를 적고 논문에서 확인한 결과만 남긴다.',fields:[],note:'내용은 서버에 보내지 않으며 자동 저장하지 않는다. 내려받은 텍스트 파일은 일반 메모장에서 읽을 수 있다.'}
+}
+const { mode } = Astro.props as {mode:string}
+const {title,task,fields,note}=specs[mode]
+---
+<figure class="ag-lab" data-age-lab={mode}>
+  <figcaption>{title}</figcaption>
+  <div class="al-body">
+    <div>{task}</div>
+    {fields.map(([name,min,max,value,step,unit])=>
+      <label class="al-scale"><span>{name}</span><output>{value}{unit}</output>
+        <input type="range" min={min} max={max} value={value} step={step} data-unit={unit} aria-label={name} />
+      </label>
+    )}
+    {mode==='ledger'&&<div class="al-form">
+      <label>제목·출처·날짜<textarea rows="2" placeholder="제목 또는 링크" /></label>
+      <label>연구 대상<select>{['확인 전','배양 세포·조직','동물','사람의 사후 조직','사람의 관찰 연구','사람의 중재 연구','여러 연구의 종합'].map(t=><option>{t}</option>)}</select></label>
+      <label>직접 확인한 결과<select>{['확인 전','분자·세포 변화','영상·생리 변화','동물 행동','사람의 인지검사','일상 기능·임상 경과','안전성·내약성'].map(t=><option>{t}</option>)}</select></label>
+      {['무엇과 비교했나','무엇이 얼마나 달라졌나','추적 기간과 중단 뒤 변화','부작용과 빠진 참여자','내가 다시 쓴 제목과 남은 질문'].map(t=><label>{t}<textarea rows="2" /></label>)}
+      <button type="button" class="al-save">기록 내려받기 (.txt)</button>
+    </div>}
+    <div class="al-plot"></div>
+    <div class="al-out" aria-live="polite"></div>
+    <div class="al-end"><small>{note}</small>{mode!=='ledger'&&<button class="al-reset" type="button">처음으로</button>}</div>
+    <noscript>실습을 하려면 자바스크립트를 켜야 한다.</noscript>
+  </div>
+</figure>
+<style is:global>
+.ag-lab{margin:1.6rem 0;border:1px solid #83969688;border-radius:14px;overflow:hidden;background:#82957e09;font-family:system-ui,sans-serif;font-size:1rem;line-height:1.65;overflow-wrap:anywhere}
+.ag-lab figcaption{background:#183942;color:#fff;font-size:1.08rem;font-weight:700;text-align:left;margin:0;padding:.9rem 1.1rem}
+.ag-lab .al-body{padding:1.05rem;display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+.ag-lab .al-scale{display:grid;grid-template-columns:1fr auto;gap:.25rem .6rem;align-items:center}
+.ag-lab output{font-weight:bold;font-variant-numeric:tabular-nums}
+.ag-lab input[type=range]{grid-column:1/-1;width:100%;accent-color:#168980;height:24px;margin:0;cursor:pointer}
+.ag-lab .al-plot{background:#142e39;color:#eefafa;border-radius:10px;padding:1rem;font-size:.94rem;display:grid;gap:.8rem}
+.ag-lab .al-plot:empty{display:none}
+.ag-lab .al-bar{background:#304d57;height:13px;margin-top:.35rem;border-radius:5px;position:relative}
+.ag-lab .al-bar i{position:absolute;top:0;bottom:0;border-radius:4px}
+.ag-lab .al-bar b{position:absolute;height:23px;top:-5px;border-left:1px solid white}
+.ag-lab .al-plot{grid-template-columns:minmax(0,1fr)}
+.ag-lab .al-cells{display:grid;min-width:0;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.ag-lab .al-cells span{display:grid;place-items:center;border-radius:50%;width:100%;min-width:0;min-height:0;aspect-ratio:1;background:#36535c;color:#102532;font-size:.9rem;font-weight:800;line-height:1}
+.ag-lab .al-out{padding:.8rem .95rem;background:#6aa39a21;border-radius:10px;white-space:pre-line;font-weight:550;font-variant-numeric:tabular-nums}
+.ag-lab .al-end{display:flex;gap:.75rem;align-items:center}
+.ag-lab small{font-size:.86rem;line-height:1.6;opacity:.9}
+.ag-lab button{border:1px solid #749698;background:transparent;color:inherit;font:inherit;font-size:.94rem;padding:.55rem .8rem;border-radius:8px;cursor:pointer;text-align:left}
+.ag-lab .al-reset{flex:none}
+.ag-lab button:hover,.ag-lab button[aria-pressed=true],.ag-lab .al-save{background:#11746e;color:white}
+.ag-lab .al-form{display:grid;gap:.7rem}
+.ag-lab .al-form label{display:grid;gap:.3rem;min-width:0}
+.ag-lab .al-form :is(select,textarea){width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:.6rem .7rem;background:transparent;color:inherit;border-radius:8px;border:1px solid #899b9b;font:inherit;resize:vertical}
+.ag-lab option{color:#102532;background:white}
+.ag-lab .al-save{text-align:center}
+</style>
+<script>
+function setupAgeLab(root:HTMLElement){
+  const mode=root.dataset.ageLab
+  const plot=root.querySelector<HTMLElement>('.al-plot')!
+  const out=root.querySelector<HTMLElement>('.al-out')!
+  const reset=root.querySelector<HTMLButtonElement>('.al-reset')
+  if(mode==='ledger'){
+    const fields=Array.from(root.querySelectorAll<HTMLTextAreaElement|HTMLSelectElement>('textarea,select'))
+    const update=()=>{
+      const filled=fields.filter(f=>f.value.trim()&&f.value!=='확인 전').length
+      out.textContent=filled+' / '+fields.length+'칸 기록 · '+fields[1].value+' · '+fields[2].value
+    }
+    root.oninput=update
+    update()
+    root.querySelector<HTMLButtonElement>('.al-save')!.onclick=()=>{
+      if(!fields.some(f=>f.value.trim()&&f.value!=='확인 전')){out.textContent='내려받기 전에 내용을 적는다.';return}
+      const data=fields.map(f=>f.closest('label')!.firstChild!.textContent+'\n'+(f.value.trim()||'미기록')).join('\n\n')
+      const a=document.createElement('a')
+      a.href=URL.createObjectURL(new Blob(['\uFEFF뇌의 노화와 회춘 · 논문 읽기\n\n',data],{type:'text/plain;charset=utf-8'}))
+      a.download='회춘연구-기록.txt'
+      a.click()
+      window.setTimeout(()=>URL.revokeObjectURL(a.href),20000)
+    }
+    return
+  }
+  function div(label:string){
+    const el=document.createElement('div');el.textContent=label;plot.append(el);return el
+  }
+  if(mode==='verdict'){
+    const cases=[
+      ['운동한 집단에서 뇌 나이 차이가 대조군보다 줄었다. 기억은 재지 않았다.','운동으로 기억을 되찾았다','운동군의 영상 지표가 상대적으로 낮아졌다',1,'영상과 기억은 측정 대상이 다르다.'],
+      ['위약군과 치료군 모두 인지 기능이 떨어졌다. 치료군의 하락 폭이 더 작았다.','치료군에서 평균 하락 폭이 줄었다','치료로 이전의 인지 기능을 회복했다',0,'출발점과 비교하면 두 집단 모두 낮아졌다.'],
+      ['늙은 생쥐가 새 장소를 더 잘 기억했다. 개입 이전의 기억은 검사하지 않았다.','과거의 장소 기억까지 복원했다','생쥐의 새 장소 학습 성적이 개선됐다',1,'기존 경험이 보존됐는지는 그 내용을 다시 물어야 한다.']
+    ] as const
+    let pos=0,hits=0
+    function show(){
+      plot.replaceChildren()
+      const [q,a,b,key,reason]=cases[pos]
+      div((pos+1)+' / '+cases.length+' · '+q)
+      out.textContent='두 제목 중 하나를 선택한다.'
+      const opts=[a,b].map((label,i)=>{
+        const btn=document.createElement('button');btn.type='button';btn.textContent=label;plot.append(btn)
+        btn.onclick=()=>{
+          opts.forEach((v,j)=>{v.disabled=true;v.setAttribute('aria-pressed',String(j===key))})
+          if(i===key)hits++
+          out.textContent=(i===key?'맞았다. ':'다시 살펴보자. ')+reason+'\n가능한 제목은 “'+[a,b][key]+'”이다.'
+          if(pos+1===cases.length){out.textContent+='\n완료 · '+hits+' / '+cases.length;return}
+          const next=document.createElement('button')
+          next.type='button';next.textContent='다음 사례';next.onclick=()=>{pos++;show();plot.querySelector('button')?.focus()}
+          plot.append(next)
+        }
+        return btn
+      })
+    }
+    reset!.onclick=()=>{pos=0;hits=0;show()};show();return
+  }
+  const fields=Array.from(root.querySelectorAll<HTMLInputElement>('input[type=range]'))
+  const teal='#73dfce',gold='#ffcb83'
+  function bar(label:string,value:number,max:number,color:string,min=0){
+    const row=div(label)
+    const track=document.createElement('div');track.className='al-bar';row.append(track)
+    const fill=document.createElement('i')
+    const scale=100/(max-min)
+    fill.style.left=(Math.min(value,0)-min)*scale+'%'
+    fill.style.width=Math.abs(value)*scale+'%'
+    fill.style.backgroundColor=color;track.append(fill)
+    if(min<0){const zero=document.createElement('b');zero.style.left=-min*scale+'%';track.append(zero)}
+  }
+  function signed(n:number,digits=0){return (n>0?'+':'')+n.toFixed(digits)}
+  function draw(){
+    plot.replaceChildren()
+    const [a,b,c,d]=fields.map(f=>{
+      const val=Number(f.value)
+      const display=val.toFixed(f.step==='0.01'?2:f.step==='0.1'?1:0)+f.dataset.unit
+      f.parentElement!.querySelector('output')!.textContent=display
+      f.setAttribute('aria-valuetext',display)
+      return val
+    })
+    let result=''
+    if(mode==='gap'){
+      const x=c-a,y=d-a-b
+      div('추정 나이 − 실제 나이 · 흰 선은 차이 0')
+      const limit=Math.max(10,Math.abs(x),Math.abs(y))
+      bar('처음　'+c+' − '+a+' = '+signed(x)+'세',x,limit,teal,-limit)
+      bar('다음　'+d+' − '+(a+b)+' = '+signed(y)+'세',y,limit,gold,-limit)
+      result='추정 나이의 변화　'+signed(d-c)+'년\n뇌 나이 차이의 변화　'+signed(y-x)+'년'
+    }else if(mode==='timing'){
+      const x=100/a,y=200/b,m=Math.max(x,y)
+      bar('경로 A　'+x.toFixed(1)+' ms',x,m,teal)
+      bar('경로 B　'+y.toFixed(1)+' ms',y,m,gold)
+      result='도착 시점 차이　'+Math.abs(x-y).toFixed(1)+' ms\n'+(x===y?'두 신호가 함께 도착한다.':(x<y?'A':'B')+'가 먼저 도착한다.')
+    }else if(mode==='predict'){
+      const tp=a*b,fp=(100-a)*(100-c),all=tp+fp
+      div('검사 양성 '+all.toLocaleString('ko-KR')+'명 중')
+      bar('병리가 있는 양성　'+tp+'명',tp,all||1,teal)
+      bar('병리가 없는 양성　'+fp+'명',fp,all||1,gold)
+      result=all?'양성예측도　'+tp+' ÷ '+all+' = '+(100*tp/all).toFixed(1)+'%':'양성이 없어 양성예측도를 계산할 수 없다.'
+    }else if(mode==='decline'){
+      div('← 호전 · 흰 선은 출발점 · 악화 →')
+      bar('위약군　'+signed(a,2)+'점',a,3,gold,-1)
+      bar('치료군　'+signed(b,2)+'점',b,3,teal,-1)
+      result='치료군 − 위약군　'+signed(b-a,2)+'점\n'+(a===0?'위약군 악화가 없어 상대 감속률을 계산할 수 없다.':b<0?'치료군 평균은 출발점보다 좋아졌다.':b>a?'치료군의 악화 폭이 '+((b-a)/a*100).toFixed(1)+'% 더 크다.':'상대 감속률　'+((a-b)/a*100).toFixed(1)+'% · '+(b===0?'치료군은 출발점과 같다.':'치료군도 출발점보다 악화됐다.'))
+    }else if(mode==='fraction'){
+      const excess=a*(b-1),base=100+excess,p=100*excess/base
+      div('노출이 없을 때 사건 수를 100으로 둔 지수')
+      bar('현재　'+base.toFixed(1),base,400,gold)
+      bar('노출을 없앤 가정　100',100,400,teal)
+      result='인구집단 기여분율　'+p.toFixed(1)+'%'
+    }else if(mode==='mix'){
+      const x=20+.6*a,y=20+.6*b
+      bar('처음　A형 '+a+'% · 평균 '+x.toFixed(1)+'%',x,100,teal)
+      bar('다음　A형 '+b+'% · 평균 '+y.toFixed(1)+'%',y,100,gold)
+      result='검체 평균의 차이　'+signed(y-x,1)+'%p\n각 세포 유형 내부 변화　0%p'
+    }else if(mode==='overlap'){
+      function cells(n:number,count:number,col:string){
+        const holder=div('');holder.className='al-cells';holder.setAttribute('aria-hidden','true')
+        for(let i=0;i<n;i++){
+          const cell=document.createElement('span')
+          if(i<count){cell.style.background=col;cell.textContent='•'}
+          holder.append(cell)
+        }
+      }
+      div('학습에 참여했던 세포　'+a+' / 10');cells(10,a,teal)
+      div('나머지 세포　'+b+' / 30');cells(30,b,gold)
+      result='학습 집단의 재활성화율　'+a*10+'%\n'+(a+b?'회상 때 켜진 세포 중 학습 집단의 비율　'+(100*a/(a+b)).toFixed(1)+'%':'회상 때 켜진 세포가 없어 구성 비율을 계산할 수 없다.')
+    }
+    out.textContent=result
+  }
+  root.oninput=draw
+  reset!.onclick=()=>{fields.forEach(f=>f.value=f.defaultValue);draw()}
+  draw()
+}
+document.querySelectorAll<HTMLElement>('[data-age-lab]').forEach(setupAgeLab)
+</script>

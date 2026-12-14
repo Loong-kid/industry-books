@@ -1,0 +1,53 @@
+---
+title: "혈액 속 시계와 대뇌피질의 시계"
+part: p5
+order: 21
+question: "DNA의 나이가 젊어졌는데 기억은 그대로라면 어느 쪽을 믿어야 할까?"
+goals: ["후성유전 시계가 학습한 대상을 확인한다.","치료의 대리평가변수가 갖춰야 할 조건을 설명한다."]
+status: draft
+updated: 2026-12-15
+asOf: 2026-12-15
+---
+
+검사 회사에서 혈액을 분석한 뒤 생물학적 나이를 알려 준다고 한다. 은재는 MRI 결과와 나란히 놓을 생각이다. 같은 단위가 적혀 있으니 두 나이를 평균 내면 더 정확해질까.
+
+## 시계가 시간을 배우는 방법
+
+DNA 염기서열이 같아도 어떤 위치에 메틸기가 붙어 있는지는 달라질 수 있다. 여러 위치의 메틸화 상태에 가중치를 주어 연령 등을 예측하는 모형을 <Term en="epigenetic clock" tip="DNA 메틸화와 같은 후성유전 정보로 연령이나 노화 관련 특성을 추정하는 모형이다.">후성유전 시계</Term>라 한다. 달력 나이에 맞춘 모형과 건강 결과를 잘 예측하도록 만든 모형은 같은 검체에도 다른 답을 낼 수 있다.<Claim level="peer" />[^a74]
+
+대뇌피질을 대상으로 기존 시계의 오차를 조사한 연구는 고령층과 뇌 조직에 맞춰 보정하는 일이 중요하다고 지적했다. 혈액에서 잘 맞았던 시계가 신경세포와 아교세포의 나이를 똑같이 잘 읽을 근거는 없다.<Claim level="peer" />[^a73]
+
+## 한 종류의 세포도 젊어지지 않은 경우
+
+<AgeLab mode="mix" />
+
+실습에서는 같은 위치에 메틸기가 붙은 비율이 세포 종류별로 고정돼 있다. 두 집단의 구성만 바꿔도 혼합 검체의 값은 움직인다. 혈액에서 면역세포의 비율이 달라진 결과라면 이것 역시 생물학적으로 의미가 있을 수 있다. 다만 특정 뉴런 내부의 변화라고 부르려면 다른 검체와 증거가 필요하다.
+
+## 대신 재도 되는 결과인가
+
+<Term en="surrogate endpoint" tip="환자에게 중요한 결과에 미치는 치료 효과를 대신 평가하려는 지표다.">대리평가변수</Term>가 되려면 원래 건강한 사람이 좋은 숫자를 갖는다는 관련성만으로 부족하다. 여러 시험에서 개입으로 지표를 바꾼 정도가 기능에 미친 효과도 예측하는지 봐야 한다.
+
+2026년 체계적 문헌고찰에서는 시계와 임상 결과의 변화가 일관되게 동행하지 않았다. 시험 간 치료 효과를 비교한 대리 지표 검증도 찾지 못했다.<Claim level="peer" />[^a37] 은재는 두 나이를 평균 내는 대신 각각 무엇을 학습한 결과인지 따로 적는다. [세포의 시계와 초기화](../../reprogramming/clocks/)에서 분자 수준의 의미를 더 살펴볼 수 있다.
+
+<Box kind="summary">
+
+1. 시계마다 학습 목표가 다르다.
+2. 피질에서의 보정 성능을 확인한다.
+3. 세포 비율의 변화도 측정값을 움직인다.
+4. 건강 예측과 치료 효과 예측을 구분한다.
+5. 여러 시험의 임상 결과로 대리성을 검증한다.
+
+</Box>
+
+<Quiz
+  q="세포별 메틸화가 일정한데 혼합 검체의 평균값이 바뀌었다. 가능한 이유는?"
+  choices={["세포 종류의 비율이 변했다","모든 세포가 같은 양만큼 젊어졌다","신경세포가 새로 생겼음이 확인됐다","세포마다 메틸화가 같은 폭으로 줄었다"]}
+  answer={0}
+  why="집단별 값이 달라도 비율이 변하면 가중평균이 움직인다. 세포 내부의 변화는 가정에서 제외했다."
+/>
+
+[^a74]: [Biomarkers of aging for the identification and evaluation of longevity interventions](https://pubmed.ncbi.nlm.nih.gov/37657418/) (2026-12-15 확인).
+
+[^a73]: [Recalibrating the epigenetic clock: implications for assessing biological age in the human cortex](https://pubmed.ncbi.nlm.nih.gov/33300551/) (2026-12-15 확인).
+
+[^a37]: [Concordance between changes in epigenetic clocks and changes in clinical outcomes in geroscience intervention trials: A systematic review](https://pubmed.ncbi.nlm.nih.gov/42926120/) (2026-12-15 확인).

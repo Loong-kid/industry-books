@@ -1,0 +1,55 @@
+---
+title: "혈액 한 방울로 알 수 있는 것"
+part: p3
+order: 14
+question: "‘양성인 사람 중 91.7%’의 분모는 누구일까?"
+goals: ["민감도와 양성예측도를 구분한다.","검사의 사용 대상과 판정 보류를 확인한다."]
+status: draft
+updated: 2026-12-15
+asOf: 2026-12-15
+---
+
+합창단 단체 대화방에 ‘혈액으로 알츠하이머병을 알아낸다’는 기사가 올라왔다. 은재가 찾는 것은 기사 속 정확도 옆에서 생략된 주어다. 증상이 있어 전문 진료를 받던 사람들인가. 평소 불편이 없는 건강검진 참여자인가.
+
+## 혈액에서 무엇을 재는가
+
+미국 FDA가 2025년 허가한 루미펄스 혈장 검사는 특정 위치가 인산화된 타우인 p-tau217과 아밀로이드 베타 1-42의 비율을 쓴다. 대상은 증상이 있는 55세 이상 성인이다. 단독 진단이나 일반 인구 선별을 위한 허가가 아니다.<Claim level="official" />[^a17]
+
+인지 손상이 있는 성인의 혈장 검체 499개를 평가한 자료에서 양성 결과를 받은 사람 중 91.7%가 PET 또는 뇌척수액으로 확인한 아밀로이드 기준에 부합했다. 음성인 사람 중 97.3%는 비교 검사에서도 음성이었다. 결과가 확정되지 않은 비율은 20% 미만이었다.<Claim level="official" />[^a17]
+
+## 분모를 바꿔 보자
+
+<Term en="sensitivity" tip="비교 기준에서 해당 상태인 사람 중 검사 양성이 나온 비율이다.">민감도</Term>는 병리가 있는 사람부터 모은다. <Term en="positive predictive value" tip="검사에서 양성인 사람 중 비교 기준에서도 해당 상태인 비율이다.">양성예측도</Term>는 검사 양성인 사람부터 모은다. 병리가 드문 집단에서는 병리가 없는 다수의 일부만 잘못 골라도 양성 결과의 구성이 달라진다.
+
+<AgeLab mode="predict" />
+
+실습은 판정 보류가 없는 가상 검사다. 실제 연구의 보류자를 임의로 음성에 넣거나 위 비율에서 민감도를 역산하면 다른 질문에 답하게 된다. 전문 진료 지침도 선별에 쓸 때와 확증 검사를 대신할 때 요구하는 성능을 구분한다.<Claim level="peer" />[^a69]
+
+## 무엇을 병이라고 부를 것인가
+
+알츠하이머협회 기준은 검증된 핵심 생체지표로 질병을 생물학적으로 정의한다. 국제작업반은 임상에서 증상이 없는 사람에게 질병명을 붙일 때의 불확실성을 강조한다. 지금의 생활과 먼 미래의 예후를 묻는 사람에게 이 용어 차이는 작지 않다.<Claim level="peer" />[^a16][^a89]
+
+<Box kind="summary">
+
+1. 혈액검사마다 사용 대상이 다르다.
+2. 양성예측도는 검사 양성자가 분모다.
+3. 민감도는 기준상 병리가 있는 사람이 분모다.
+4. 판정 보류는 음성과 다르다.
+5. 생물학적 상태와 임상 경과를 따로 설명한다.
+
+</Box>
+
+<Quiz
+  q="같은 민감도와 특이도에서 병리가 더 드문 집단을 검사한다면 보통 어떻게 될까?"
+  choices={["양성예측도가 낮아진다","민감도가 함께 낮아진다","특이도가 함께 높아진다","양성예측도가 높아진다"]}
+  answer={0}
+  why="병리가 없는 사람의 비중이 커져 양성 중 거짓 양성의 몫이 커진다. 민감도와 특이도는 문제에서 고정했다."
+/>
+
+[^a17]: [FDA Clears First Blood Test Used in Diagnosing Alzheimer’s Disease · FDA](https://www.fda.gov/news-events/press-announcements/fda-clears-first-blood-test-used-diagnosing-alzheimers-disease) (2026-12-15 확인).
+
+[^a69]: [Alzheimer's Association Clinical Practice Guideline on the use of blood-based biomarkers in the diagnostic workup of suspected Alzheimer's disease within specialized care settings](https://pubmed.ncbi.nlm.nih.gov/40729527/) (2026-12-15 확인).
+
+[^a16]: [Revised criteria for diagnosis and staging of Alzheimer's disease: Alzheimer's Association Workgroup](https://pubmed.ncbi.nlm.nih.gov/38934362/) (2026-12-15 확인).
+
+[^a89]: [Alzheimer Disease as a Clinical-Biological Construct-An International Working Group Recommendation](https://pubmed.ncbi.nlm.nih.gov/39483064/) (2026-12-15 확인).
