@@ -54,6 +54,7 @@
 | 신경과학 | [도파민](https://loong-kid.github.io/industry-books/dopamine/) | 합성과 회수, 보상예측오차, 운동과 기억, 질환과 중독 |
 | 신경과학 | [기억](https://loong-kid.github.io/industry-books/memory/) | 경험은 어떻게 남고, 왜 다르게 떠오를까 |
 | 신경과학 | [의식과 자아](https://loong-kid.github.io/industry-books/consciousness/) | 무엇을 느끼고, 왜 그 경험을 내 것이라 여길까 |
+| 신경과학 | [수면과 꿈](https://loong-kid.github.io/industry-books/sleep/) | 잠든 뇌는 무엇을 하고, 꿈은 왜 아침이면 사라질까 |
 | 불로장생 | [불로장생](https://loong-kid.github.io/industry-books/longevity/) | 늦추기 · 되돌리기 · 갈아 끼우기 · 몸을 넘어서기, 서른 살의 남은 해 54년에서 1,490년까지 |
 | 불로장생 | [세포 재프로그래밍](https://loong-kid.github.io/industry-books/reprogramming/) | 야마나카 인자와 만능성, 노화 시계, 생쥐 수명 연구와 ER-100 시신경 임상 |
 
