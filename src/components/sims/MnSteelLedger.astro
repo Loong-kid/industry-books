@@ -1,0 +1,104 @@
+---
+// 망가니즈 책 20장: 강철 1톤의 망가니즈 계산서. 넣는 망가니즈 → 합금철 → 광석 → 전기 → 돈.
+---
+<div class="sim" id="msl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>강철 1톤의 망가니즈 계산서</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>합금철<output id="msl-a-out"></output>
+        <span class="msl-btns" id="msl-a">
+          <button type="button" data-a="0" class="on">실리코망간</button>
+          <button type="button" data-a="1">고탄소 페로망간</button>
+        </span>
+      </label>
+      <label>강철 1톤에 넣는 망가니즈(kg)<output id="msl-m-out"></output><input id="msl-m" type="range" min="5" max="20" step="0.5" value="10" /></label>
+      <label>광석 품위(망가니즈 %)<output id="msl-g-out"></output><input id="msl-g" type="range" min="20" max="50" step="0.5" value="37" /></label>
+      <label>광석 → 합금 회수율(%)<output id="msl-r-out"></output><input id="msl-r" type="range" min="60" max="95" step="1" value="80" /></label>
+      <label>광석값(달러/mtu)<output id="msl-p-out"></output><input id="msl-p" type="range" min="2" max="16" step="0.05" value="4.5" /></label>
+      <label>전기 요금(원/kWh)<output id="msl-e-out"></output><input id="msl-e" type="range" min="40" max="250" step="0.5" value="185.5" /></label>
+    </div>
+    <svg viewBox="0 0 620 150" role="img" aria-label="강철 1톤에 드는 망가니즈 · 합금철 · 광석의 무게를 견준 가로 막대">
+      <g id="msl-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>합금철</span><strong id="msl-alloy"></strong></div>
+      <div><span>광석</span><strong id="msl-ore"></strong></div>
+      <div><span>녹이는 전기</span><strong id="msl-kwh"></strong></div>
+      <div><span>광석값</span><strong id="msl-oc"></strong></div>
+      <div><span>전기값</span><strong id="msl-ec"></strong></div>
+      <div><span>광석 + 전기(1달러 1,440원)</span><strong id="msl-sum"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(실리코망간, 10kg, 37%, 80%, 4.5달러, 185.5원)에서 광석 약 34kg, 전기 약 65kWh, 광석 + 전기 약 14달러다.</li>
+      <li>전기 요금을 60원으로 내리자. 전기값이 3분의 1로 줄어 광석 + 전기가 약 8달러가 된다. 합금철 공장이 값싼 전기를 찾아가는 까닭이다(9장).</li>
+      <li>광석값을 14.7달러(2008년 평균)로 올리자. 광석값이 약 18달러가 되어 전기값을 넘는다.</li>
+      <li>고탄소 페로망간을 누르자. 합금이 약 12.8kg으로 줄고 전기는 약 35kWh로 준다. 대신 탄소가 1kg 가까이 따라 들어간다.</li>
+      <li>망가니즈를 20kg(자동차 고강도강 수준)으로 올리자. 모든 칸이 두 배가 된다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 합금철 무게 = 넣는 망가니즈 ÷ 합금의 망가니즈 함량(실리코망간 65%, 고탄소 페로망간 78%). 광석 = 넣는 망가니즈 ÷ 회수율 ÷ 품위. 전기는 합금 1톤당 실리코망간 4,200kWh, 고탄소 페로망간 2,700kWh(9장의 범위 가운데 값). 광석값 = 광석 속 망가니즈(kg) ÷ 10 × 달러/mtu로, 품위에 따른 mtu값 차이와 운반비는 넣지 않았다. 전기값만 원으로 셈하고 합계는 1달러 1,440원으로 바꿨다. 코크스 · 전극 · 규석 · 노동 · 제강의 망가니즈 손실은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #msl-sim .msl-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #msl-sim .msl-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #msl-sim .msl-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  #msl-sim svg { width: 100%; height: auto; }
+  #msl-sim svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('msl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const A = [
+      { name: '실리코망간', mn: 0.65, kwh: 4200 },
+      { name: '고탄소 페로망간', mn: 0.78, kwh: 2700 },
+    ];
+    const mE = $('msl-m') as HTMLInputElement, gE = $('msl-g') as HTMLInputElement, rE = $('msl-r') as HTMLInputElement, pE = $('msl-p') as HTMLInputElement, eE = $('msl-e') as HTMLInputElement;
+    let a = 0;
+    const f1 = (v: number) => v.toLocaleString('ko-KR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+    const n0 = (v: number) => Math.round(v).toLocaleString('ko-KR');
+    function upd() {
+      const m = +mE.value, g = +gE.value, r = +rE.value, p = +pE.value, e = +eE.value;
+      $('msl-a-out').textContent = A[a].name;
+      $('msl-m-out').textContent = `${m}kg`;
+      $('msl-g-out').textContent = `${g}%`;
+      $('msl-r-out').textContent = `${r}%`;
+      $('msl-p-out').textContent = `${p.toFixed(2)}달러`;
+      $('msl-e-out').textContent = `${e}원`;
+      const alloy = m / A[a].mn;
+      const oreMn = m / (r / 100);
+      const ore = oreMn / (g / 100);
+      const kwh = alloy * A[a].kwh / 1000;
+      const oc = oreMn / 10 * p;
+      const ec = kwh * e;
+      $('msl-alloy').textContent = `약 ${f1(alloy)}kg`;
+      $('msl-ore').textContent = `약 ${f1(ore)}kg(망가니즈 ${f1(oreMn)}kg)`;
+      $('msl-kwh').textContent = `약 ${f1(kwh)}kWh`;
+      $('msl-oc').textContent = `약 ${oc.toFixed(1)}달러`;
+      $('msl-ec').textContent = `약 ${n0(ec)}원(${(ec / 1440).toFixed(1)}달러)`;
+      $('msl-sum').textContent = `약 ${(oc + ec / 1440).toFixed(1)}달러`;
+      const dr = $('msl-draw'); dr.innerHTML = '';
+      const rows: [string, number][] = [['망가니즈', m], [A[a].name, alloy], ['광석', ore]];
+      const X0 = 110, X1 = 540, T = 16, H = 38;
+      const mx = Math.max(100, ore * 1.1);
+      rows.forEach(([lab, v], k) => {
+        const y = T + k * H;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 16, 'text-anchor': 'end' }, lab));
+        dr.appendChild(el('rect', { x: X0, y: y + 4, width: Math.max(1, (v / mx) * (X1 - X0)), height: 18, fill: k === 2 ? 'var(--qday)' : 'var(--accent)', opacity: 0.85 }));
+        dr.appendChild(el('text', { x: X0 + (v / mx) * (X1 - X0) + 6, y: y + 17, fill: 'var(--ink)' }, `${f1(v)}kg`));
+      });
+      dr.appendChild(el('text', { x: X0, y: T + 3 * H + 6 }, '강철 1톤(1,000kg) 기준'));
+    }
+    document.querySelectorAll<HTMLButtonElement>('#msl-a button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#msl-a button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); a = +(b.dataset.a ?? 0); upd();
+    }));
+    [mE, gE, rE, pE, eE].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

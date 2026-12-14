@@ -1,0 +1,104 @@
+---
+// 망가니즈 책 15장: 2006~2025년 망가니즈 광석 중국 도착(CIF) 연평균값, 달러/mtu(망가니즈 10kg). 명목 · 2025년 달러 실질.
+// 2006~2015년은 망가니즈 46~48% 광석, 2016년부터는 44% 광석 계열(미국 지질조사국, CRU · Ryan's Notes).
+---
+<div class="sim" id="mph-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>망가니즈 광석값 20년: 해마다 짚어 보기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>보기<output id="mph-mode-out"></output>
+        <span class="mph-btns" id="mph-mode">
+          <button type="button" data-m="nom" class="on">명목(달러/mtu)</button>
+          <button type="button" data-m="real">실질(2025년 달러/mtu)</button>
+        </span>
+      </label>
+      <label>해 고르기<output id="mph-i-out"></output>
+        <input id="mph-i" type="range" min="0" max="19" step="1" value="19" />
+      </label>
+      <label>광석 품위(%)<output id="mph-g-out"></output>
+        <input id="mph-g" type="range" min="30" max="50" step="0.5" value="44" />
+      </label>
+    </div>
+    <svg viewBox="0 0 620 270" role="img" aria-label="2006년부터 2025년까지 망가니즈 광석 중국 도착값 막대 그래프. 2008년에 가장 높고 2016년에 품위 기준이 바뀐다">
+      <g id="mph-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>고른 해 값(이 보기)</span><strong id="mph-p"></strong></div>
+      <div><span>이 품위의 광석 1톤 값</span><strong id="mph-t"></strong></div>
+      <div><span>강철 1톤의 광석값(망가니즈 12.5kg)</span><strong id="mph-s"></strong></div>
+      <div><span>전년 대비</span><strong id="mph-y"></strong></div>
+      <div><span>20년 최고 · 최저(이 보기)</span><strong id="mph-mm"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>2008년을 고르자. 명목 14.70달러, 2025년 달러로 약 22달러로 20년 가운데 가장 비싸다. 중국 · 인도의 수요가 몰리고 일본 제철소와 공급사의 연간 계약값이 몇 배로 오른 해다(15장).</li>
+      <li>2009년으로 넘기자. 금융 위기로 한 해 만에 60% 넘게 떨어진다.</li>
+      <li>2015년을 고르자. 명목 3.22달러로 20년 최저다. 중국 철강 경기가 꺾이고 남아공 공급이 늘어난 해다.</li>
+      <li>2025년에서 품위를 37%로 내리자. 광석 1톤 값이 약 198달러에서 약 167달러로 준다. mtu값은 그대로 두었지만 실제로는 품위가 낮으면 mtu값도 낮다.</li>
+      <li>"실질"로 바꾸고 2006년과 2025년을 견주자. 명목으로는 약 1.9배지만 실질로는 약 1.2배다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">자료: 미국 지질조사국 「Mineral Commodity Summaries: Manganese」 여러 판의 망가니즈 광석 중국 도착(CIF) 연평균값(같은 해가 여러 판에 나오면 나중 판). 2006~2015년은 망가니즈 46~48% 광석(Ryan's Notes · CRU), 2016~2025년은 44% 광석(CRU) 계열이라 2016년에서 기준이 바뀐다(점선). 2025년은 추정치. mtu는 망가니즈 10kg(광석 1톤 속 망가니즈 1%)이다. 실질은 미국 소비자물가지수(CPIAUCSL) 연평균으로 2025년 달러로 바꿨다(2025년은 근사). 광석 1톤 값 = mtu값 × 품위(%)로, 품위가 바뀌어도 mtu값이 같다고 가정한 교육용 근사다.</p>
+</div>
+<style is:global>
+  #mph-sim .mph-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #mph-sim .mph-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #mph-sim .mph-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  #mph-sim svg { width: 100%; height: auto; }
+  #mph-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('mph-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const D: { nom: number[]; real: number[] } = {
+      nom: [2.33, 6.05, 14.70, 5.61, 7.23, 5.72, 4.84, 5.29, 4.72, 3.22, 4.34, 5.97, 7.16, 5.63, 4.58, 5.27, 5.97, 4.80, 5.53, 4.50],
+      real: [3.72, 9.39, 21.97, 8.41, 10.67, 8.18, 6.78, 7.31, 6.42, 4.37, 5.82, 7.84, 9.18, 7.09, 5.69, 6.26, 6.56, 5.07, 5.67, 4.50],
+    };
+    const N = D.nom.length, Y0 = 2006, BREAK = 10;
+    let mode: 'nom' | 'real' = 'nom';
+    const iE = $('mph-i') as HTMLInputElement, gE = $('mph-g') as HTMLInputElement;
+    const f2 = (v: number) => v.toFixed(2);
+    function upd() {
+      const S = mode === 'nom' ? D.nom : D.real, i = +iE.value, g = +gE.value;
+      $('mph-i-out').textContent = `${Y0 + i}년${i < BREAK ? ' · 46~48% 계열' : ' · 44% 계열'}`;
+      $('mph-g-out').textContent = `${g}%`;
+      $('mph-p').textContent = `${f2(S[i])}달러/mtu`;
+      $('mph-t').textContent = `약 ${Math.round(S[i] * g)}달러`;
+      $('mph-s').textContent = `약 ${f2(S[i] * 1.25)}달러`;
+      $('mph-y').textContent = i === 0 ? '자료 시작' : `${S[i] >= S[i - 1] ? '+' : ''}${((S[i] / S[i - 1] - 1) * 100).toFixed(0)}%`;
+      let mx = 0, mn = 0; S.forEach((v, k) => { if (v > S[mx]) mx = k; if (v < S[mn]) mn = k; });
+      $('mph-mm').textContent = `${f2(S[mx])}(${Y0 + mx}) · ${f2(S[mn])}(${Y0 + mn})`;
+      const dr = $('mph-draw'); dr.innerHTML = '';
+      const X0 = 44, X1 = 604, T = 22, B = 226, ymax = mode === 'nom' ? 16 : 24, step = 4;
+      const bw = (X1 - X0) / N;
+      const sy = (v: number) => B - (v / ymax) * (B - T);
+      for (let v = 0; v <= ymax; v += step) {
+        dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'var(--line)', 'stroke-dasharray': v ? '2 3' : '' }));
+        dr.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, String(v)));
+      }
+      S.forEach((v, k) => {
+        const x = X0 + k * bw + 2;
+        dr.appendChild(el('rect', { x, y: sy(v), width: bw - 4, height: B - sy(v), fill: k === i ? 'var(--qday)' : 'var(--accent)', opacity: k === i ? 1 : 0.8 }));
+        if ((Y0 + k) % 3 === 0 || k === N - 1) dr.appendChild(el('text', { x: x + (bw - 4) / 2, y: B + 14, 'text-anchor': 'middle' }, `${Y0 + k}`));
+      });
+      const xb = X0 + BREAK * bw;
+      dr.appendChild(el('line', { x1: xb, x2: xb, y1: T, y2: B, stroke: 'var(--ink-2)', 'stroke-dasharray': '4 3' }));
+      dr.appendChild(el('text', { x: xb + 4, y: T + 10 }, '44% 계열로 바뀜'));
+      const xi = X0 + i * bw + bw / 2;
+      dr.appendChild(el('text', { x: Math.max(X0 + 20, Math.min(X1 - 20, xi)), y: sy(S[i]) - 6, 'text-anchor': 'middle', fill: 'var(--ink)' }, f2(S[i])));
+      dr.appendChild(el('text', { x: 8, y: 12 }, mode === 'nom' ? '달러/mtu(명목), 중국 도착' : '2025년 달러/mtu(실질), 중국 도착'));
+    }
+    document.querySelectorAll<HTMLButtonElement>('#mph-mode button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#mph-mode button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); mode = b.dataset.m as 'nom' | 'real'; $('mph-mode-out').textContent = b.textContent; upd();
+    }));
+    $('mph-mode-out').textContent = '명목(달러/mtu)';
+    iE.addEventListener('input', upd); gE.addEventListener('input', upd);
+    upd();
+  }
+</script>

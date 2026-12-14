@@ -1,0 +1,106 @@
+---
+// 망가니즈 책 12장: 배터리 팩 하나의 양극재 속 망가니즈(화학 조성별), 고순도 황산망가니즈 환산, 강철과 비교.
+// 양극재 무게는 「양극재」 책과 같은 방식(팩 에너지 ÷ 용량 × 평균 전압)으로 계산한다.
+---
+<div class="sim" id="mpc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>배터리 팩 하나의 망가니즈</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>양극 화학<output id="mpc-c-out"></output>
+        <span class="mpc-btns" id="mpc-c">
+          <button type="button" data-c="0">NCM811</button>
+          <button type="button" data-c="1">NCM622</button>
+          <button type="button" data-c="2" class="on">LMFP</button>
+          <button type="button" data-c="3">LMR</button>
+          <button type="button" data-c="4">LMO</button>
+          <button type="button" data-c="5">LFP</button>
+        </span>
+      </label>
+      <label>팩 에너지(kWh)<output id="mpc-e-out"></output><input id="mpc-e" type="range" min="20" max="150" step="1" value="75" /></label>
+      <label>차체 강철의 망가니즈 함량(%)<output id="mpc-s-out"></output><input id="mpc-s" type="range" min="0.5" max="2" step="0.1" value="1.2" /></label>
+    </div>
+    <svg viewBox="0 0 620 200" role="img" aria-label="양극 화학 여섯 가지의 팩 하나당 망가니즈 무게 가로 막대. 망가니즈산리튬이 가장 많고 인산철리튬은 0이다">
+      <g id="mpc-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>양극재</span><strong id="mpc-cat"></strong></div>
+      <div><span>그 속 망가니즈</span><strong id="mpc-mn"></strong></div>
+      <div><span>고순도 황산망가니즈로</span><strong id="mpc-ms"></strong></div>
+      <div><span>보통 강철 몇 톤어치(8.5kg/t)</span><strong id="mpc-st"></strong></div>
+      <div><span>차체 강철 0.9톤의 망가니즈 대비</span><strong id="mpc-car"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(LMFP, 75kWh)에서 시작하자. 망가니즈 약 27.8kg, 보통 강철 3톤 남짓에 드는 양이다.</li>
+      <li>NCM811을 누르자. 망가니즈가 약 5.7kg으로 줄어든다. 하이니켈로 갈수록 망가니즈는 준다.</li>
+      <li>LMR을 누르자. 약 33.2kg으로 차체 강철의 세 배가 넘는다. GM · LG에너지솔루션이 2028년 양산을 목표로 한 화학이다.</li>
+      <li>LMO를 누르자. 100kg이 넘지만 용량이 작아 오늘의 전기차에는 단독으로 거의 쓰지 않는다.</li>
+      <li>LFP를 누르자. 망가니즈가 0이다. 2020년대 LFP가 커질수록 배터리의 망가니즈 수요 몫은 기대만큼 크지 못했다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 양극재 무게 = 팩 에너지 ÷ (가역 용량 × 평균 전압)으로, 셀 · 팩의 여유분과 도전재 · 바인더는 넣지 않았다(「양극재」 책과 같은 방식). 가정한 조성 · 용량 · 전압: NCM811 LiNi₀.₈Mn₀.₁Co₀.₁O₂ 200mAh/g · 3.7V, NCM622 LiNi₀.₆Mn₀.₂Co₀.₂O₂ 175mAh/g · 3.7V, LMFP LiMn₀.₆Fe₀.₄PO₄ 155mAh/g · 3.65V, LMR Li₁.₂Mn₀.₆Ni₀.₂O₂ 250mAh/g · 3.5V, LMO LiMn₂O₄ 110mAh/g · 4.0V, LFP LiFePO₄ 160mAh/g · 3.2V. 망가니즈 무게비는 화학식으로 계산했다. 고순도 황산망가니즈(MnSO₄·H₂O)는 망가니즈 32.5%로 환산했다. 보통 강철 1톤의 망가니즈는 이 책의 기준값 8.5kg, 차체 강철은 0.9톤으로 가정했다.</p>
+</div>
+<style is:global>
+  #mpc-sim .mpc-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #mpc-sim .mpc-btns button { padding: 0.25rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #mpc-sim .mpc-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  #mpc-sim svg { width: 100%; height: auto; }
+  #mpc-sim svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('mpc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const Li = 6.94, Mn = 54.938, Ni = 58.693, Co = 58.933, Fe = 55.845, P = 30.974, O = 15.999;
+    // [이름, 용량 mAh/g, 전압 V, 몰질량, 망가니즈 몰수]
+    const C: [string, number, number, number, number][] = [
+      ['NCM811', 200, 3.7, Li + 0.8 * Ni + 0.1 * Mn + 0.1 * Co + 2 * O, 0.1],
+      ['NCM622', 175, 3.7, Li + 0.6 * Ni + 0.2 * Mn + 0.2 * Co + 2 * O, 0.2],
+      ['LMFP', 155, 3.65, Li + 0.6 * Mn + 0.4 * Fe + P + 4 * O, 0.6],
+      ['LMR', 250, 3.5, 1.2 * Li + 0.6 * Mn + 0.2 * Ni + 2 * O, 0.6],
+      ['LMO', 110, 4.0, Li + 2 * Mn + 4 * O, 2],
+      ['LFP', 160, 3.2, Li + Fe + P + 4 * O, 0],
+    ];
+    const eE = $('mpc-e') as HTMLInputElement, sE = $('mpc-s') as HTMLInputElement;
+    let c = 2;
+    const f1 = (v: number) => v.toLocaleString('ko-KR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+    const mnOf = (k: number, kwh: number) => { const [, cap, v, m, n] = C[k]; const cat = (kwh * 1000) / (cap * v / 1000) / 1000; return { cat, mn: cat * (n * Mn) / m }; };
+    function upd() {
+      const kwh = +eE.value, s = +sE.value;
+      $('mpc-e-out').textContent = `${kwh}kWh`;
+      $('mpc-s-out').textContent = `${s.toFixed(1)}%`;
+      $('mpc-c-out').textContent = C[c][0];
+      const r = mnOf(c, kwh);
+      const car = 900 * s / 100;
+      $('mpc-cat').textContent = `약 ${f1(r.cat)}kg`;
+      $('mpc-mn').textContent = `약 ${f1(r.mn)}kg`;
+      $('mpc-ms').textContent = `약 ${f1(r.mn / 0.325)}kg`;
+      $('mpc-st').textContent = `약 ${f1(r.mn / 8.5)}톤`;
+      $('mpc-car').textContent = r.mn === 0 ? '0배' : `${(r.mn / car).toFixed(1)}배(차체 ${f1(car)}kg)`;
+      const dr = $('mpc-draw'); dr.innerHTML = '';
+      const all = C.map((_, k) => mnOf(k, kwh).mn);
+      const X0 = 70, X1 = 560, rowH = 28, T = 14;
+      const mx = Math.max(...all, car) * 1.05;
+      const sx = (v: number) => X0 + (v / mx) * (X1 - X0);
+      all.forEach((v, k) => {
+        const y = T + k * rowH;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 14, 'text-anchor': 'end' }, C[k][0]));
+        dr.appendChild(el('rect', { x: X0, y: y + 3, width: Math.max(0.5, sx(v) - X0), height: 16, fill: k === c ? 'var(--qday)' : 'var(--accent)', opacity: k === c ? 1 : 0.7 }));
+        dr.appendChild(el('text', { x: Math.min(sx(v) + 5, X1 + 4), y: y + 15, fill: 'var(--ink)' }, `${f1(v)}kg`));
+      });
+      const xc = sx(car);
+      dr.appendChild(el('line', { x1: xc, x2: xc, y1: T, y2: T + rowH * 6, stroke: 'var(--ink-2)', 'stroke-dasharray': '4 3' }));
+      dr.appendChild(el('text', { x: xc + 4, y: T + rowH * 6 + 12 }, `차체 강철 ${f1(car)}kg`));
+    }
+    document.querySelectorAll<HTMLButtonElement>('#mpc-c button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#mpc-c button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); c = +(b.dataset.c ?? 0); upd();
+    }));
+    eE.addEventListener('input', upd); sE.addEventListener('input', upd);
+    upd();
+  }
+</script>
