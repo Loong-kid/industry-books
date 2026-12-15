@@ -1,0 +1,59 @@
+---
+title: "생쥐 수명 시험의 성적표를 해독한다"
+part: p6
+order: 26
+question: "서로 다른 연구소에서 같은 결과가 나오면 사람에게도 기대해도 될까?"
+goals: ["중앙수명과 상위 생존 연령을 구분한다.","연구소와 성별의 차이를 검토한다."]
+status: draft
+updated: 2026-12-15
+asOf: 2026-12-15
+---
+
+민서는 장수 후보들을 수명이 많이 늘어난 순서로 정렬한다. 맨 위 숫자는 암컷의 중앙수명이고 다음 줄은 수컷의 가장 오래 산 한 마리다. 세 번째 줄에는 약을 먹기 시작한 뒤 남은 시간만 적혀 있다. 순서를 정하기 전에 표부터 다시 그려야 한다.
+
+## 같은 질문을 여러 곳에서
+
+미국 국립노화연구소의 <Term en="Interventions Testing Program, ITP" tip="표준화한 여러 연구소에서 후보 물질이 생쥐의 수명과 건강에 미치는 영향을 비교하는 사업이다.">개입시험 프로그램</Term>은 유전적으로 다양한 UM-HET3 생쥐를 사용해 세 연구소에서 시험한다. 유전적으로 거의 동일한 한 계통이나 한 동물실에만 해당하는 결과를 줄이려는 구조다.<Claim level="official" />[^a273]
+
+같은 종 안의 재현성을 높여도 사람과의 차이는 남는다. 질환으로 죽는 양상, 평생 먹는 식사, 사육 중 감염 노출, 대사 속도와 약물 농도가 다르다. 연구소별 대조군의 원래 생존 기간과 개입을 시작한 나이도 확인한다.
+
+## 누가 절반을 지나고 누가 끝까지 남았나
+
+<Term en="median lifespan" tip="생존 비율이 절반에 이르는 나이다.">중앙수명</Term>은 집단 가운데를 본다. 90%가 죽은 시점의 연령은 오래 살아남은 쪽을 본다. 가장 오래 산 한 개체의 기록은 표본 크기와 우연의 영향을 특히 크게 받는다.
+
+서로 다른 시험의 대표적 결과를 같은 열에 적어 보자. 표의 감소나 증가는 각 시험 내부의 대조군을 기준으로 한다.<Claim level="peer" />[^a252][^a253][^a254]
+
+| 개입 | 비교한 통계량 | 수컷 | 암컷 |
+|---|---|---|---|
+| 라파마이신을 생후 600일부터 연구 | 90% 사망 시점 연령 | 9% 증가 | 14% 증가 |
+| 아카보스 | 중앙수명 | 22% 증가 | 5% 증가 |
+| 카나글리플로진 | 중앙수명 | 14% 증가 | 뚜렷한 연장 미확인 |
+
+<PaceLab mode="median" />
+
+아카보스는 장에서 탄수화물이 소화되는 속도를 늦추며 카나글리플로진은 콩팥에서 포도당이 다시 흡수되는 양을 줄인다. 두 약의 사람 대상 적응증과 노화 효과를 구분해야 한다. [다음 장](../translation/)에서는 사람의 심장과 신장에서 실제로 바뀐 결과를 찾는다.
+
+<Box kind="summary">
+
+1. 같은 조건을 여러 기관에서 시험한다.
+2. 다양한 생쥐에도 종의 경계가 있다.
+3. 중앙수명과 상위 생존 연령은 다르다.
+4. 성별 결과를 합치면 큰 차이를 놓칠 수 있다.
+5. 각 시험 내부의 대조군이 비교 기준이다.
+
+</Box>
+
+<Quiz
+  q="아카보스의 22%와 라파마이신의 14%를 순위로 놓기 전에 먼저 볼 것은?"
+  choices={["비교한 성별과 생존곡선의 위치","약을 먹기 시작한 날의 체중만 확인","두 집단에 쓴 약의 같은 무게 기준 가격","어떤 약이 사람에게 먼저 허가됐는가"]}
+  answer={0}
+  why="서로 다른 성별과 중앙값 및 상위 연령을 비교했다. 숫자의 크기만으로 동일한 질문에 답할 수 없다."
+/>
+
+[^a273]: [ITP · National Institute on Aging](https://www.nia.nih.gov/ResearchInformation/ScientificResources/InterventionsTestingProgram.htm) (2026-12-15 확인).
+
+[^a252]: [Rapamycin fed late in life extends lifespan in genetically heterogeneous mice](https://pubmed.ncbi.nlm.nih.gov/19587680/) (2026-12-15 확인).
+
+[^a253]: [Acarbose, 17-α-estradiol, and nordihydroguaiaretic acid extend mouse lifespan preferentially in males](https://pubmed.ncbi.nlm.nih.gov/24245565/) (2026-12-15 확인).
+
+[^a254]: [Canagliflozin extends life span in genetically heterogeneous male but not female mice](https://pubmed.ncbi.nlm.nih.gov/32990681/) (2026-12-15 확인).

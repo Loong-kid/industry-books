@@ -60,6 +60,7 @@
 | 신경과학 | [뇌의 노화와 회춘](https://loong-kid.github.io/industry-books/brain-aging/) | 오래된 기억을 지키며 새로 배우는 힘을 되찾을 수 있을까 |
 | 불로장생 | [불로장생](https://loong-kid.github.io/industry-books/longevity/) | 늦추기 · 되돌리기 · 갈아 끼우기 · 몸을 넘어서기, 서른 살의 남은 해 54년에서 1,490년까지 |
 | 불로장생 | [세포 재프로그래밍](https://loong-kid.github.io/industry-books/reprogramming/) | 야마나카 인자와 만능성, 노화 시계, 생쥐 수명 연구와 ER-100 시신경 임상 |
+| 불로장생 | [노화 늦추기](https://loong-kid.github.io/industry-books/slow-aging/) | 건강수명과 노화 시계, 운동과 열량 제한, 만성질환 예방과 노화 개입 임상시험 |
 
 ## 만들기
 
