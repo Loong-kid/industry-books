@@ -1,0 +1,109 @@
+---
+// 반도체 미세화의 역사 12장: 노드 이름과 실제 피치(게이트 피치 · 금속 피치의 기하평균)를 견준다.
+---
+<div class="sim" id="sng-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>노드 이름 대 실제 치수</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>공정<output id="sng-n-out"></output>
+        <span class="sng-btns" id="sng-n"></span>
+      </label>
+      <label>'정직한 이름'의 기준 비율(이름 ÷ 피치 기하평균)<output id="sng-r-out"></output><input id="sng-r" type="range" min="0.15" max="0.4" step="0.01" value="0.28" /></label>
+    </div>
+    <svg viewBox="0 0 620 220" role="img" aria-label="공정별 노드 이름과 피치 기하평균을 로그 눈금으로 견준 그래프">
+      <g id="sng-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>게이트 피치 × 금속 피치</span><strong id="sng-pp"></strong></div>
+      <div><span>피치 기하평균</span><strong id="sng-gm"></strong></div>
+      <div><span>이름 ÷ 기하평균</span><strong id="sng-ratio"></strong></div>
+      <div><span>기준 비율로 붙였다면</span><strong id="sng-honest"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>인텔 45nm와 32nm를 눌러 보자. 이름 ÷ 기하평균이 약 0.28로 같다. 이 시절 이름은 피치와 함께 움직였다.</li>
+      <li>TSMC 7 · 5 · 3nm를 차례로 누르자. 비율이 0.15 → 0.13 → 0.09로 떨어진다. 이름이 피치보다 빨리 줄었다.</li>
+      <li>인텔 10nm와 TSMC 7nm를 견주자. 기하평균이 약 44nm와 48nm로 인텔 10nm가 더 촘촘하다. 2021년 인텔이 10nm를 '인텔 7'로 바꾼 까닭이다.</li>
+      <li>기준 비율을 0.28에 두고 TSMC 3nm를 누르면 '정직한 이름'은 약 9nm다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 피치는 인텔 · TSMC 학회 발표와 위키칩 · 테크인사이츠 분석 보도의 대표값이며 변종마다 다르다. TSMC 2nm 피치는 공개되지 않아 3nm와 같다고 두었다(가정). 밀도는 피치 말고도 셀 높이(트랙 · 핀 수) · 설계 규칙에 따라 달라지므로 기하평균만으로 공정을 줄 세울 수는 없다.</p>
+</div>
+<style is:global>
+  #sng-sim .sng-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #sng-sim .sng-btns button { padding: 0.25rem 0.5rem; font: inherit; font-size: 0.82rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #sng-sim .sng-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  #sng-sim svg { width: 100%; height: auto; }
+  #sng-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('sng-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const P = [
+      { n: '인텔 65nm', y: 2005, name: 65, cpp: 220, mp: 210 },
+      { n: '인텔 45nm', y: 2007, name: 45, cpp: 160, mp: 160 },
+      { n: '인텔 32nm', y: 2009, name: 32, cpp: 112.5, mp: 112.5 },
+      { n: 'TSMC 28nm', y: 2011, name: 28, cpp: 117, mp: 90 },
+      { n: '인텔 22nm', y: 2011, name: 22, cpp: 90, mp: 80 },
+      { n: '인텔 14nm', y: 2014, name: 14, cpp: 70, mp: 52 },
+      { n: 'TSMC 16nm', y: 2015, name: 16, cpp: 90, mp: 64 },
+      { n: 'TSMC 10nm', y: 2017, name: 10, cpp: 66, mp: 44 },
+      { n: '인텔 10nm', y: 2018, name: 10, cpp: 54, mp: 36 },
+      { n: 'TSMC 7nm', y: 2018, name: 7, cpp: 57, mp: 40 },
+      { n: 'TSMC 5nm', y: 2020, name: 5, cpp: 51, mp: 28 },
+      { n: 'TSMC 3nm', y: 2022, name: 3, cpp: 48, mp: 23 },
+      { n: '인텔 4', y: 2023, name: 4, cpp: 50, mp: 30 },
+      { n: 'TSMC 2nm(가정)', y: 2025, name: 2, cpp: 48, mp: 23 },
+    ];
+    let k = 11;
+    const box = $('sng-n');
+    P.forEach((x, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = x.n; if (i === k) b.classList.add('on');
+      b.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); b.classList.add('on'); k = i; upd(); });
+      box.appendChild(b);
+    });
+    const rE = $('sng-r') as HTMLInputElement;
+    function upd() {
+      const r = +rE.value, x = P[k];
+      const gm = Math.sqrt(x.cpp * x.mp);
+      $('sng-n-out').textContent = `${x.n} (${x.y})`;
+      $('sng-r-out').textContent = r.toFixed(2);
+      $('sng-pp').textContent = `${x.cpp}nm × ${x.mp}nm`;
+      $('sng-gm').textContent = `약 ${gm.toFixed(1)}nm`;
+      $('sng-ratio').textContent = (x.name / gm).toFixed(2);
+      $('sng-honest').textContent = `약 ${(r * gm).toFixed(1)}nm (실제 이름 ${x.name}nm)`;
+      const dr = $('sng-draw'); dr.innerHTML = '';
+      const X0 = 44, X1 = 604, TOP = 10, B = 180;
+      const lo = Math.log10(1.5), hi = Math.log10(250);
+      const ys = (v: number) => B - ((Math.log10(v) - lo) / (hi - lo)) * (B - TOP);
+      const w = (X1 - X0) / P.length;
+      [2, 5, 10, 20, 50, 100, 200].forEach((v) => {
+        dr.appendChild(el('line', { x1: X0, x2: X1, y1: ys(v), y2: ys(v), stroke: 'var(--line)', 'stroke-width': 0.6 }));
+        dr.appendChild(el('text', { x: X0 - 4, y: ys(v) + 4, 'text-anchor': 'end' }, `${v}`));
+      });
+      P.forEach((p, i) => {
+        const cx = X0 + i * w + w / 2, g = Math.sqrt(p.cpp * p.mp);
+        dr.appendChild(el('line', { x1: cx, x2: cx, y1: ys(g), y2: ys(p.name), stroke: i === k ? 'var(--qday)' : 'var(--line)', 'stroke-width': i === k ? 2 : 1 }));
+        dr.appendChild(el('circle', { cx, cy: ys(g), r: i === k ? 5 : 3.5, fill: 'var(--accent)' }));
+        dr.appendChild(el('rect', { x: cx - 3.5, y: ys(p.name) - 3.5, width: 7, height: 7, fill: 'var(--qday)' }));
+        dr.appendChild(el('circle', { cx, cy: ys(r * g), r: 2.5, fill: 'none', stroke: 'var(--ink-2)' }));
+        dr.appendChild(el('text', { x: cx, y: B + 12, 'text-anchor': 'middle' }, `${p.y}`));
+      });
+      dr.appendChild(el('circle', { cx: X0 + 6, cy: B + 28, r: 4, fill: 'var(--accent)' }));
+      dr.appendChild(el('text', { x: X0 + 14, y: B + 32 }, '피치 기하평균'));
+      dr.appendChild(el('rect', { x: X0 + 102, y: B + 24, width: 7, height: 7, fill: 'var(--qday)' }));
+      dr.appendChild(el('text', { x: X0 + 114, y: B + 32 }, '노드 이름'));
+      dr.appendChild(el('circle', { cx: X0 + 182, cy: B + 28, r: 2.5, fill: 'none', stroke: 'var(--ink-2)' }));
+      dr.appendChild(el('text', { x: X0 + 190, y: B + 32 }, '기준 비율로 붙인 이름'));
+      dr.appendChild(el('text', { x: X1, y: B + 32, 'text-anchor': 'end' }, 'nm, 로그 눈금'));
+    }
+    rE.addEventListener('input', upd);
+    upd();
+  }
+</script>

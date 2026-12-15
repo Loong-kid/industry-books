@@ -1,0 +1,117 @@
+---
+title: "5nm와 3nm: SRAM이 멈추다"
+part: p3
+order: 15
+question: "EUV로 5nm에 들어간 뒤 3nm에서는 무엇이 막혔고, 왜 같은 '3nm'에 N3B · N3E 같은 변종이 생겼나?"
+goals:
+  - "TSMC N5 · N3의 성과와 한계를 숫자로 안다"
+  - "SRAM 셀이 3nm에서 거의 줄지 않은 까닭과 그 결과를 안다"
+  - "삼성이 3nm에서 먼저 GAA로 간 선택과 그 결과를 안다"
+status: draft
+updated: 2026-12-15
+asOf: 2026-12-15
+---
+
+5nm는 EUV가 본격적으로 쓰인 첫 큰 노드였고, 밀도가 앞 세대의 거의 두 배로 뛰었다. 3nm에서 그 속도가 꺾였다. 로직은 그럭저럭 줄었지만 칩의 큰 몫을 차지하는 SRAM 캐시가 거의 줄지 않았다. 이 장은 핀펫의 마지막 두 세대와, 그 끝에서 갈라진 TSMC와 삼성의 길을 본다.
+
+## N5: EUV가 연 큰 걸음(2020)
+
+TSMC는 2020년 상반기 N5 양산을 시작했다. 그해 가을 애플 A14(트랜지스터 118억 개)와 M1(160억 개)이 N5로 나왔다. TSMC는 N7 대비 로직 밀도 1.84배, 같은 전력에서 속도 15% 향상 또는 같은 속도에서 전력 30% 절감을 내세웠다. 위키칩은 최대 로직 밀도를 약 171.3MTr/mm²로 계산했다.[^wikichip-n5] <Claim level="press" /> EUV를 10개 넘는 층에 써서 SAQP의 짐을 덜었다(14장).
+
+N5에는 이후 몇 년에 걸쳐 변종이 붙었다. N4 · N4P는 N5와 같은 설계 규칙을 쓰면서 EUV 층을 늘리고 공정을 다듬은 것으로, 엔비디아 H100(TSMC "4N")과 스마트폰 칩 다수가 썼다. 2026년 3분기에도 5nm 계열은 TSMC 웨이퍼 매출의 28%를 차지했다.[^tsmc-q3] <Claim level="official" />
+
+## SRAM이 멈추다
+
+칩 속 <Term en="SRAM, Static Random-Access Memory" tip="정적 램. 트랜지스터 6개로 비트 하나를 저장하는 빠른 메모리. CPU · GPU의 캐시로 쓰이며 칩 넓이의 큰 몫을 차지한다">SRAM</Term>은 트랜지스터 6개로 비트 하나를 저장하는 캐시 메모리다. CPU · GPU · AI 칩에서 넓이의 3분의 1 이상을 차지하기도 한다. 그 셀 크기가 3nm에서 거의 줄지 않았다.
+
+| 공정 | 고밀도 SRAM 셀 넓이 | 앞 세대 대비 |
+|---|---|---|
+| TSMC N7 | 약 0.027µm² | |
+| TSMC N5 | 0.021µm² | 약 0.78배 |
+| TSMC N3B | 0.0199µm² | 약 0.95배 |
+| TSMC N3E | 0.021µm² | N5와 같음 |
+| TSMC N2 | 0.0175µm²(보도) 또는 0.021µm²(다른 보도) | 엇갈림 |
+| 인텔 18A | 0.021µm² | |
+| TSMC A14 | 0.017µm² 미만(IEDM 2026 예고) | |
+
+출처: IEDM 2022 발표 보도(위키칩), 톰스하드웨어, hwbusters.[^wikichip-sram][^toms-n2sram][^hwb-a14] <Claim level="press" />
+
+까닭은 둘이다. 첫째, SRAM 셀은 원래 로직보다 훨씬 빽빽하게 그려서 줄일 여유가 적었다. 둘째, 셀이 작아질수록 트랜지스터 사이 편차가 커져 낮은 전압에서 데이터를 안정적으로 쓰고 읽기 어려워진다. 핀펫은 핀 하나보다 작게 쪼갤 수 없어 SRAM 셀의 마지막 축소 여지마저 막혔다.
+
+결과는 칩 설계에 바로 드러났다. 로직은 1.6배 줄어도 SRAM이 그대로면 칩 전체는 1.3배 남짓밖에 줄지 않는다. TSMC도 N3E의 칩 전체 밀도를 "혼합 설계 기준 약 1.3배"로 소개했다. 그래서 AMD는 캐시를 값싼 옛 공정 칩에 따로 만들어 위에 쌓는 3D V-캐시를 쓰고, 여러 회사가 칩렛으로 캐시와 입출력을 옛 노드에 떼어 놓는다(18장).
+
+## N3B와 N3E: 같은 3nm, 다른 공정(2022~2023)
+
+TSMC는 2022년 12월 29일 N3 양산을 발표했다.[^wiki-3nm] <Claim level="press" /> 첫 버전 N3B는 공격적으로 줄인 대신 EUV 층이 많고 수율이 낮아 값이 비쌌다. 사실상 애플(A17 프로 · M3)만 크게 썼다. 2023년 말 TSMC는 일부 규칙을 느슨하게 하고 EUV 층을 줄인 N3E를 내놓았다. SRAM은 N5 크기로 되돌아갔지만 수율과 값이 좋아져 대부분의 손님이 N3E와 그 개선판 N3P로 갔다. 애플 A19 프로(2025)는 N3P로 만든다고 보도됐다. <Claim level="press" />
+
+N3에는 <Term en="FinFlex" tip="핀플렉스. TSMC 3nm의 설계 기법. 같은 칩 안에서 블록마다 트랜지스터당 핀 수가 다른 셀(3-2 · 2-2 · 2-1)을 골라 써서 속도 · 전력 · 넓이를 맞춘다">핀플렉스</Term>라는 설계 기법이 붙었다. 블록마다 핀 3-2개 셀(빠름), 2-2개, 2-1개 셀(촘촘함)을 골라 섞는다. 핀 양자화(11장)의 마지막 변주다.
+
+2026년 3분기 3nm는 TSMC 웨이퍼 매출의 33%로 가장 큰 노드였다.[^tsmc-q3] <Claim level="official" />
+
+## 삼성: 3nm에서 먼저 GAA로
+
+삼성은 다른 길을 갔다. 4nm(4LPE)에서 수율 문제로 2022년 퀄컴의 스냅드래곤 8+ 1세대 물량을 TSMC에 넘겨준 뒤, 3nm에서는 핀펫을 건너뛰고 곧장 GAA(16장)로 갔다. 2022년 6월 30일 3nm GAA(3GAE, 삼성 이름 MBCFET)의 첫 생산을 발표했다. TSMC보다 반년 빠른 세계 첫 GAA 양산이었다. 삼성은 5nm 대비 전력 45% 절감, 성능 23% 향상, 넓이 16% 축소를 내세웠다.[^samsung-3nm] <Claim level="press" />
+
+먼저 갔지만 손님은 오지 않았다. 첫 3nm 제품은 암호화폐 채굴용 칩이었고, 큰 모바일 · AI 손님은 TSMC N3에 남았다. 개선판 SF3는 2024년 갤럭시 워치용 칩 등에 쓰였다. GAA를 먼저 양산해 쌓은 경험이 2nm(SF2)에서 빛을 볼지가 삼성 파운드리의 관건이 되었다(21장).
+
+<Box kind="scaling" title="트랜지스터 10억 개 계산서 — 5 · 3nm">
+
+N3의 최대 로직 밀도는 공식값이 없다. TSMC가 밝힌 비율(N3E 로직이 N5의 1.6배)을 위키칩의 N5 값에 곱하면 약 274MTr/mm²다(이 책 계산). 3nm 웨이퍼 값은 보도로 약 1만 8천~2만 5천 달러이고, 이 책은 2만 달러로 잡는다.[^toms-wafer] <Claim level="press" />
+
+| 노드 | 최대 밀도 | 10억 개 넓이 | 웨이퍼 값 | 10억 개 값 |
+|---|---|---|---|---|
+| 5nm | 약 171.3MTr/mm² | 약 9.7mm² | 약 16,988달러 | 약 2.6달러 |
+| 3nm(로직 1.6배) | 약 274MTr/mm² | 약 6.1mm² | 약 20,000달러 | 약 1.9달러 |
+| 3nm(칩 전체 1.3배) | 약 223MTr/mm² | 약 7.5mm² | 약 20,000달러 | 약 2.4달러 |
+
+10억 개가 순수 로직이면 3nm에서 값이 25% 넘게 내려가지만, SRAM이 섞인 보통 칩이면 약 10%만 내려간다. SRAM 정체가 10억 개의 값에 그대로 찍힌다. 계산서 본표(22장)는 로직 기준을 쓰고, 칩 전체 기준을 함께 적는다.
+
+</Box>
+
+<Box kind="check">
+
+- TSMC N3 · N2의 최대 로직 밀도는 회사가 공개하지 않았다. 위키칩 계열 보도에는 N3를 약 215MTr/mm²로 본 값도, 약 290으로 본 값도 있다. 이 책은 TSMC가 밝힌 배율로 셈했다(부록 D).
+- N2 SRAM 셀(0.0175 대 0.021µm²)은 보도가 엇갈린다.
+
+</Box>
+
+<Box kind="summary">
+
+1. TSMC N5(2020)는 EUV를 10개 넘는 층에 써서 로직 밀도를 N7의 약 1.84배로 높였다.
+2. 고밀도 SRAM 셀은 N5 0.021 → N3B 0.0199 → N3E 0.021µm²로 3nm에서 사실상 멈췄다.
+3. 그래서 로직이 1.6배 줄어도 칩 전체는 1.3배 남짓만 줄었고, 캐시를 옛 노드 칩으로 떼어 쌓는 설계가 퍼졌다.
+4. N3B는 비싸 애플 위주로 쓰였고, 규칙을 푼 N3E · N3P가 주류가 됐다. 2026년 3분기 3nm는 TSMC 웨이퍼 매출의 33%였다.
+5. 삼성은 2022년 6월 3nm에서 세계 첫 GAA를 양산했지만 큰 손님을 얻지 못했다.
+6. 10억 개의 값은 5 → 3nm에서 로직 기준 약 2.6 → 1.9달러, 칩 전체 기준 약 2.4달러다.
+
+</Box>
+
+<Quiz
+  q="TSMC N3E의 고밀도 SRAM 셀 넓이에 대한 설명으로 맞는 것은?"
+  choices={['N5의 절반으로 줄었다', 'N5와 같은 0.021µm²다', 'N7보다 오히려 커졌다', '로직과 같은 1.6배 축소를 이뤘다']}
+  answer={1}
+  why="N3E의 고밀도 SRAM 셀은 0.021µm²로 N5와 같다. 더 공격적인 N3B도 0.0199µm²로 약 5% 줄었을 뿐이다."
+/>
+
+<Quiz
+  q="로직이 1.6배 줄었는데 칩 전체 밀도는 약 1.3배만 좋아진 까닭은?"
+  choices={['EUV 층 수가 줄어 노광 정밀도가 오히려 나빠져서', '칩의 큰 몫인 SRAM 셀이 거의 줄지 않아서', '배선 층을 두 배로 늘려서', '핀펫에서 평면으로 돌아가서']}
+  answer={1}
+  why="SRAM 캐시는 칩 넓이의 큰 몫을 차지하는데 3nm에서 셀이 거의 줄지 않았다. 그래서 로직만 줄어든 만큼 칩 전체의 축소는 희석됐다."
+/>
+
+<Quiz
+  q="삼성 3nm(3GAE)에 대한 설명으로 맞는 것은?"
+  choices={['TSMC보다 늦게 나온 마지막 핀펫 공정이다', '세계 첫 GAA 양산이었지만 큰 손님을 얻지 못했다', '애플 A17 프로를 만든 공정이다', 'EUV를 쓰지 않은 공정이다']}
+  answer={1}
+  why="삼성은 2022년 6월 3nm에서 핀펫을 건너뛰고 세계 첫 GAA 양산을 발표했지만, 첫 제품은 채굴용 칩이었고 큰 모바일 · AI 손님은 TSMC N3에 남았다. A17 프로는 TSMC N3B로 만들었다."
+/>
+
+[^wikichip-n5]: WikiChip, "N5" 항목(TSMC 발표 1.84배, 위키칩 추정 171.3MTr/mm²). https://en.wikichip.org/wiki/N5
+[^tsmc-q3]: TSMC 2026년 3분기 실적 발표 보도. 웨이퍼 매출 비중 3nm 33% · 5nm 28% · 2nm 8%. https://www.techtimes.com/articles/329106/20261015/tsmc-2nm-jumps-8-revenue-one-quarter-fastest-node-ramp-record.htm
+[^wikichip-sram]: WikiChip Fuse, "IEDM 2022: Did We Just Witness The Death Of SRAM?"(N3B 0.0199µm², N3E 0.021µm²). https://fuse.wikichip.org/?p=7343
+[^toms-n2sram]: Tom's Hardware, "SRAM scaling isn't dead after all — TSMC's 2nm process tech claims major improvements"(N2 약 0.0175µm², 38Mb/mm²). https://www.tomshardware.com/tech-industry/sram-scaling-isnt-dead-after-all-tsmcs-2nm-process-tech-claims-major-improvements
+[^hwb-a14]: hwbusters, "TSMC A14 SRAM bitcell under 0.017 square microns compared with the 0.021 square micron cell used from N5 to N2". https://hwbusters.com/news/tsmc-a14-sram-cell-drops-below-0-017-um2-the-first-real-shrink-since-n5/
+[^wiki-3nm]: Wikipedia, "3 nm process" 항목(TSMC 2022-12-29 양산 발표). https://en.wikipedia.org/wiki/3_nm_process
+[^samsung-3nm]: Samsung Newsroom, "Samsung Begins Chip Production Using 3nm Process Technology With GAA Architecture" (2022-06-30). https://news.samsung.com/us/samsung-begins-chip-production-using-3nm-process-technology-with-gaa-architecture
+[^toms-wafer]: Tom's Hardware, "TSMC's 2nm process will reportedly get another price hike"(N2 웨이퍼 약 3만 달러 보도) 및 같은 매체의 N3 웨이퍼 값 보도(약 1만 8천~2만 5천 달러). https://www.tomshardware.com/tech-industry/tsmcs-2nm-will-reportedly-receive-a-price-hike-once-again-usd30-000-per-wafer

@@ -1,0 +1,153 @@
+---
+title: "웨이퍼 · 팹 · 설계: 미세화의 값"
+part: p5
+order: 19
+question: "웨이퍼 한 장, 공장 하나, 칩 설계 하나의 값은 노드마다 얼마나 올랐고, 트랜지스터 하나의 값은 결국 어떻게 변했나?"
+goals:
+  - "노드별 웨이퍼 값 · 팹 값 · 설계 값의 크기를 안다"
+  - "90nm에서 2nm까지 10억 개의 값 곡선을 그리고 그 모양을 해석한다"
+  - "값이 오르는데도 첨단 노드 수요가 느는 까닭을 안다"
+status: draft
+updated: 2026-12-15
+asOf: 2026-12-15
+---
+
+무어의 법칙은 처음부터 경제의 법칙이었다(3장). 노드를 내리는 까닭은 결국 트랜지스터 하나를 더 싸게 만드는 데 있었다. 이 장은 그 경제학이 어떻게 변했는지를 세 가지 값으로 본다. 웨이퍼 한 장의 값, 그 웨이퍼를 만드는 공장의 값, 그리고 그 공장에 맡길 칩을 설계하는 값이다.
+
+## 웨이퍼 값: 90nm의 18배
+
+| 노드 | 웨이퍼 값(300mm, 파운드리 판매가 추정) | 90nm 대비 |
+|---|---|---|
+| 90nm | 약 1,650달러 | 1.0배 |
+| 65nm | 약 1,937달러 | 1.2배 |
+| 40nm | 약 2,274달러 | 1.4배 |
+| 28nm | 약 2,891달러 | 1.8배 |
+| 20nm | 약 3,677달러 | 2.2배 |
+| 16 · 12nm | 약 3,984달러 | 2.4배 |
+| 10nm | 약 5,992달러 | 3.6배 |
+| 7nm | 약 9,346달러 | 5.7배 |
+| 5nm | 약 16,988달러 | 10.3배 |
+| 3nm | 약 18,000~25,000달러 | 약 12배 |
+| 2nm | 약 30,000달러 | 약 18배 |
+
+출처: 90~5nm는 CSET(2020) 모델 추정, 3 · 2nm는 공급망 보도.[^cset][^toms-wafer] <Claim level="press" />
+
+곡선의 모양이 중요하다. 90 → 28nm 네 세대 동안 웨이퍼 값은 1.8배가 됐다. 28 → 5nm 다섯 세대(20 · 16 · 10 · 7 · 5) 동안은 5.9배가 됐다. 꺾이는 곳은 10 · 7nm다. 다중 패터닝(13장)과 EUV(14장)가 들어오며 공정 단계와 장비 값이 함께 뛰었다.
+
+이 값은 웨이퍼를 사는 쪽에서 본 값이다. 같은 노드라도 시간이 지나면 장비 감가상각이 끝나 값이 내려가고, 큰 손님은 할인을 받는다. TSMC는 웨이퍼 값을 공개하지 않으므로 모든 숫자는 추정이다. 2026년 TSMC는 첨단 노드 값을 5~10% 올린다고 보도됐다.[^toms-hike] <Claim level="press" />
+
+## 팹 값: 공장 하나 수십조 원
+
+공장(팹) 값은 더 가파르게 올랐다. 1990년대 8인치 팹은 10억 달러 안팎이었다. 2026년 2nm급 팹 하나(월 2만 장 규모)를 짓고 장비를 채우는 데 250억~350억 달러가 든다는 추정이 있다.[^toms-az] <Claim level="press" />
+
+| 항목 | 규모 |
+|---|---|
+| 2nm급 팹 한 동(월 2만 장) | 약 250억~350억 달러 |
+| TSMC 2026년 설비 투자 | 처음 520억~560억 달러 계획, 2분기 600억~640억 달러로 상향 |
+| TSMC 미국 애리조나 투자 약속 | 1,650억 달러 + 추가 1,000억 달러(2nm 이하 팹 최소 네 곳) |
+| EUV 장비 한 대 | 보도로 1억 5천만~2억 유로대, 고NA는 3억 8천만~4억 달러 안팎 |
+
+출처: 보도를 이 책이 정리.[^toms-az][^techspot-az][^tf-capex] <Claim level="press" />
+
+첨단 팹 값의 큰 몫은 장비, 그중에서도 노광 장비다. 이 값을 감당할 수 있는 회사가 줄어든 것이 경주의 모양을 바꿨다(20장).
+
+## 설계 값: 칩 하나 수억 달러
+
+칩 회사 쪽 값도 올랐다. 시장조사업체 IBS의 핸들 존스는 칩 하나를 처음부터 설계해 생산에 넘기기까지의 값(소프트웨어 · 검증 · IP · 마스크 포함)을 이렇게 추정했다.
+
+| 노드 | 설계 값(IBS 추정) |
+|---|---|
+| 28nm | 약 4,000만 달러 |
+| 7nm | 약 2억 1,700만 달러 |
+| 5nm | 약 4억 1,600만 달러 |
+| 3nm | 약 5억 9,000만 달러 |
+| 2nm | 약 7억 2,500만 달러 |
+
+출처: IBS 추정 보도.[^se-cost][^toms-725] <Claim level="press" />
+
+이 숫자에는 반론이 많다. 이미 쓰던 설계를 고쳐 쓰는 경우나 작은 칩은 훨씬 싸다. 세미애널리시스는 스타트업이 TSMC 7nm 칩을 5천만~7,500만 달러에 만든 사례를 들었고, 업계 관계자들은 IBS 추정이 실제보다 50~66% 높다고 본다.[^silicon-analysts] <Claim level="disputed" /> 그래도 방향은 분명하다. 최첨단 노드는 한 번에 수억 달러를 거는 판이 되어, 수천만~수억 개를 팔 칩이 아니면 들어갈 수 없다. 첨단 노드 손님이 애플 · 엔비디아 · AMD · 퀄컴 · 미디어텍 · 브로드컴 · 구글 같은 몇 회사로 좁혀진 까닭이다.
+
+## 10억 개의 값 곡선
+
+1장의 규칙(웨이퍼 값 ÷ 쓸 수 있는 넓이 × 10억 개 넓이, 활용률 60%, 수율 제외)으로 모든 노드를 한 줄에 놓는다.
+
+| 노드 | 양산 | 최대 밀도(MTr/mm²) | 10억 개 넓이 | 웨이퍼 값 | 10억 개 값 | 앞 노드 대비 |
+|---|---|---|---|---|---|---|
+| 90nm | 2004 | 약 1.8(어림) | 약 926mm² | 1,650달러 | 약 24.0달러 | |
+| 65nm | 2006 | 약 3.5(어림) | 약 476mm² | 1,937달러 | 약 14.5달러 | -40% |
+| 40nm | 2008 | 약 7.5(어림) | 약 222mm² | 2,274달러 | 약 7.9달러 | -45% |
+| 28nm | 2011 | 약 15(어림) | 약 111mm² | 2,891달러 | 약 5.1달러 | -36% |
+| 16nm | 2015 | 28.9 | 약 57.7mm² | 3,984달러 | 약 3.6달러 | -29% |
+| 10nm | 2017 | 52.5 | 약 31.7mm² | 5,992달러 | 약 3.0달러 | -17% |
+| 7nm | 2018 | 91.2 | 약 18.3mm² | 9,346달러 | 약 2.7달러 | -10% |
+| 5nm | 2020 | 171.3 | 약 9.7mm² | 16,988달러 | 약 2.6달러 | -3% |
+| 3nm | 2022 | 약 274(계산) | 약 6.1mm² | 20,000달러 | 약 1.9달러 | -26% |
+| 2nm | 2025 | 약 315(계산) | 약 5.3mm² | 30,000달러 | 약 2.5달러 | +31% |
+
+출처: 이 책 계산(1 · 9~16장의 가정). <Claim level="press" />
+
+곡선은 세 구간으로 나뉜다.
+
+1. **90 → 28nm(2004~2011): 세대마다 40% 안팎 하락.** 7년에 약 5분의 1이 됐다. 무어의 법칙의 경제학이 그대로 돌았다.
+2. **28 → 5nm(2011~2020): 하락이 점점 줄어듦.** 9년에 절반이다. 마지막 7 → 5nm는 3%뿐이다.
+3. **5nm 이후: 출렁임.** 3nm는 로직 기준으로 다시 크게 내려가지만, SRAM이 섞인 칩 기준이면 10% 남짓이다(15장). 2nm는 처음으로 오른다.
+
+구글이 IEDM 2023에서 보인 "28nm 이후 평평" 곡선(10장)과 대체로 맞는다. 차이는 이 책의 3nm 칸이 로직만 센 낙관적인 값이라는 점이다.
+
+## 그런데 왜 다들 첨단으로 가나
+
+트랜지스터 값이 거의 안 내려가는데도 2026년 TSMC 매출의 70% 가까이가 5nm 이하에서 나온다(15 · 16장). 까닭은 셋이다.
+
+1. **전력이 값이다.** AI 데이터센터는 전력과 냉각이 병목이다. 2nm로 같은 일을 25~30% 적은 전력으로 하면, 칩 값이 30% 비싸도 데이터센터 전체로는 이익이다. 스마트폰은 배터리 시간이 경쟁력이다.
+2. **칩 값은 칩 회사 원가의 일부다.** 엔비디아의 AI 가속기는 수만 달러에 팔리지만, 그 안의 로직 다이 값은 수백 달러대로 추정된다. 나머지는 HBM 메모리 · 패키지 · 설계 · 소프트웨어 · 이익이다. 웨이퍼 값이 두 배가 돼도 최종 값에 주는 영향은 작다.
+3. **크기 한계.** 노광 한 번 최대 넓이(약 858mm²)에 들어가는 트랜지스터를 늘리려면 밀도를 높일 수밖에 없다.
+
+반대로 값이 중요한 칩(가전 · 자동차 · 사물인터넷)은 28 · 16 · 12nm에 남는다. 첨단과 성숙 공정의 시장이 갈라진 것이 2020년대 파운드리의 모양이다.
+
+<Box kind="scaling" title="트랜지스터 10억 개 계산서 — 곡선 한 장">
+
+이 장의 표가 계산서 본표다. 90nm의 약 24달러에서 5nm의 약 2.6달러까지 약 9분의 1, 2nm에서 약 2.5달러다. 같은 기간 웨이퍼 값은 18배가 됐다. 밀도가 약 175배가 되어 그 18배를 덮고도 남았지만, 덮고 남는 몫이 세대마다 줄어 2nm에서 처음 모자라게 됐다. 22장에서 수율을 넣어 다시 셈한다.
+
+</Box>
+
+<Box kind="check">
+
+- CSET 웨이퍼 값은 2020년 모델 추정이고 노드별 성숙 시점이 다르다. 3 · 2nm 값은 보도이고 범위가 넓다(부록 D).
+- 28nm 이상 노드의 최대 밀도는 어림값이다(10장).
+- IBS 설계 값은 실제보다 높다는 반론이 있다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 300mm 웨이퍼 값은 90nm 약 1,650달러에서 2nm 약 3만 달러로 약 18배가 됐다. 꺾인 곳은 다중 패터닝과 EUV가 들어온 10 · 7nm다.
+2. 2nm급 팹 한 동은 250억~350억 달러, TSMC의 2026년 설비 투자는 600억 달러대다.
+3. IBS 추정으로 칩 설계 값은 28nm 약 4천만 달러에서 2nm 약 7억 달러로 올랐다(반론 있음).
+4. 10억 개의 값은 90 → 28nm 세대마다 약 40% 떨어졌고, 28 → 5nm에서 하락이 줄었으며, 2nm에서 처음 올랐다.
+5. 그래도 첨단 수요가 느는 까닭은 전력 효율 · 칩 원가에서 웨이퍼의 작은 몫 · 레티클 크기 한계다.
+
+</Box>
+
+<Quiz
+  q="이 책의 계산서에서 10억 개 값의 하락 속도가 가장 크게 줄어든 구간은?"
+  choices={['90nm → 65nm', '40nm → 28nm', '7nm → 5nm', '65nm → 40nm']}
+  answer={2}
+  why="7 → 5nm는 밀도 약 1.9배, 웨이퍼 값 약 1.8배로 10억 개 값이 약 3%만 내려갔다. 90 → 65 → 40 → 28nm 구간은 세대마다 36~45% 떨어졌다."
+/>
+
+<Quiz
+  q="트랜지스터 값이 거의 내려가지 않는데도 AI 가속기 회사가 최첨단 노드를 쓰는 까닭으로 가장 알맞은 것은?"
+  choices={['최첨단 노드의 웨이퍼 값이 성숙 공정보다 오히려 싸서', '데이터센터는 전력이 병목이라 효율이 더 중요해서', '정부가 최첨단 노드 사용을 의무로 정해서', '최첨단 노드는 설계 값이 들지 않아서']}
+  answer={1}
+  why="AI 데이터센터는 전력과 냉각이 병목이라, 같은 일을 적은 전력으로 하는 칩이 비싸도 전체로는 이익이다. 또 로직 다이 값은 가속기 판매가의 작은 몫이다."
+/>
+
+[^cset]: Saif M. Khan · Alexander Mann, "AI Chips: What They Are and Why They Matter", CSET (2020-04). https://cset.georgetown.edu/publication/ai-chips-what-they-are-and-why-they-matter/
+[^toms-wafer]: Tom's Hardware, TSMC N2 웨이퍼 약 3만 달러 보도. https://www.tomshardware.com/tech-industry/tsmcs-2nm-will-reportedly-receive-a-price-hike-once-again-usd30-000-per-wafer
+[^toms-hike]: Tom's Hardware, "TSMC to reportedly raise quotes on advanced process nodes by up to 10% next year to pay for new fabs". https://www.tomshardware.com/tech-industry/semiconductors/tsmc-to-reportedly-raise-quotes-on-advanced-process-nodes-by-up-to-10-percent-next-year-to-pay-for-new-fabs
+[^toms-az]: Tom's Hardware, "TSMC commits another 100 billion to Arizona for at least four more 2nm fabs"(2nm급 팹 한 동 250억~350억 달러 추정). https://www.tomshardware.com/tech-industry/tsmc-commits-another-100-billion-to-arizona-for-at-least-four-more-2nm-fabs
+[^techspot-az]: TechSpot, "TSMC plans at least four more 2nm fabs"(미국 투자 총 2,650억 달러, 2026년 설비 투자 600억~640억 달러로 상향). https://www.techspot.com/news/113141-tsmc-plans-least-four-more-2nm-fabs-100.html
+[^tf-capex]: TrendForce, "TSMC Flags Significantly Higher Capex Over Next 3 Years" (2026-01-15). https://www.trendforce.com/news/2026/01/15/news-tsmc-flags-significantly-higher-capex-over-next-3-years-arizona-4th-fab-packaging-site-in-works/
+[^se-cost]: Semiconductor Engineering, "What Will That Chip Cost?"(IBS 핸들 존스 추정). https://semiengineering.com/what-will-that-chip-cost
+[^toms-725]: Tom's Hardware, "Firm Estimates a 2nm Chip Now Costs 725 Million Dollars to Design". https://www.tomshardware.com/news/firm-estimates-a-2nm-chip-now-costs-dollar725-million-to-design
+[^silicon-analysts]: Silicon Analysts, "Chip Design & NRE Cost by Node"(IBS 추정이 실제보다 50~66% 높다는 업계 평가, 세미애널리시스 2022 인용). https://siliconanalysts.com/market-data/nre-design-cost

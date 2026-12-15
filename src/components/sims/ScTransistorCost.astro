@@ -1,0 +1,121 @@
+---
+// 반도체 미세화의 역사 22장: 트랜지스터 10억 개 계산서. 노드 → 밀도 · 웨이퍼 값 → 칩 수 · 수율 → 10억 개의 값.
+---
+<div class="sim" id="stc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>트랜지스터 10억 개 계산서</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>노드<output id="stc-n-out"></output>
+        <span class="stc-btns" id="stc-n"></span>
+      </label>
+      <label>칩 넓이(mm²)<output id="stc-s-out"></output><input id="stc-s" type="range" min="10" max="800" step="5" value="100" /></label>
+      <label>결함 밀도(cm²당)<output id="stc-d-out"></output><input id="stc-d" type="range" min="0" max="0.5" step="0.01" value="0.1" /></label>
+      <label>밀도 활용률(%)<output id="stc-u-out"></output><input id="stc-u" type="range" min="30" max="90" step="1" value="60" /></label>
+      <label>웨이퍼 값 조정(기본값의 %)<output id="stc-p-out"></output><input id="stc-p" type="range" min="50" max="150" step="1" value="100" /></label>
+    </div>
+    <svg viewBox="0 0 620 230" role="img" aria-label="노드별 트랜지스터 10억 개 값을 견준 세로 막대">
+      <g id="stc-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>칩 하나의 트랜지스터</span><strong id="stc-tr"></strong></div>
+      <div><span>웨이퍼당 칩(가장자리 손실 포함)</span><strong id="stc-dpw"></strong></div>
+      <div><span>수율(푸아송)</span><strong id="stc-y"></strong></div>
+      <div><span>좋은 칩 하나의 값</span><strong id="stc-die"></strong></div>
+      <div><span>10억 개의 값</span><strong id="stc-b"></strong></div>
+      <div><span>10억 개 넓이</span><strong id="stc-a"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(100mm², 결함 0.1, 활용률 60%)에서 노드를 차례로 눌러 보자. 10억 개의 값이 28nm 약 5.5달러에서 5nm 약 2.9달러까지 내려가다가 2nm에서 약 2.7달러로, 3nm(약 2.1달러)보다 비싸진다.</li>
+      <li>칩 넓이를 800mm²로 키우자. 수율이 약 45%로 떨어져 10억 개의 값이 두 배 넘게 뛴다. 결함 밀도를 0.3으로 올리면 수율이 약 9%가 된다. 큰 칩이 칩렛으로 나뉘는 까닭이다.</li>
+      <li>2nm에서 웨이퍼 값을 77%(약 2만 3천 달러)로 내리자. 3nm와 값이 같아진다.</li>
+      <li>90nm에서 칩 넓이를 800mm²로 해도 트랜지스터는 10억 개에 못 미친다. 첫 10억 개 칩(2006)이 90nm에서 캐시를 잔뜩 넣은 큰 칩이었던 까닭이다.</li>
+      <li>결함 밀도를 0으로 두면 19장의 본표(수율 100%)와 같아진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 300mm 웨이퍼. 칩 수 = π(d/2)²/S − πd/√(2S). 수율 = e^(−넓이 × 결함 밀도). 최대 로직 밀도는 16 · 10 · 7 · 5nm 위키칩 값, 90~28nm는 28nm(15MTr/mm²)에서 노드 제곱 반비례로 어림, 3nm는 N5 × 1.6, 2nm는 3nm × 1.15, A16은 2nm × 1.1(이 책 계산). 웨이퍼 값은 90~5nm CSET(2020) 추정, 3nm 2만 · 2nm 3만 · A16 4만 5천 달러(보도). 설계 · 마스크 · 검사 · 패키지 값은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #stc-sim .stc-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #stc-sim .stc-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #stc-sim .stc-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  #stc-sim svg { width: 100%; height: auto; }
+  #stc-sim svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('stc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const N = [
+      { n: '90nm', d: 1.8, p: 1650 },
+      { n: '65nm', d: 3.5, p: 1937 },
+      { n: '40nm', d: 7.5, p: 2274 },
+      { n: '28nm', d: 15, p: 2891 },
+      { n: '16nm', d: 28.9, p: 3984 },
+      { n: '10nm', d: 52.5, p: 5992 },
+      { n: '7nm', d: 91.2, p: 9346 },
+      { n: '5nm', d: 171.3, p: 16988 },
+      { n: '3nm', d: 274, p: 20000 },
+      { n: '2nm', d: 315, p: 30000 },
+      { n: 'A16', d: 346.5, p: 45000 },
+    ];
+    let k = 9;
+    const box = $('stc-n');
+    N.forEach((x, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = x.n; if (i === k) b.classList.add('on');
+      b.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); b.classList.add('on'); k = i; upd(); });
+      box.appendChild(b);
+    });
+    const sE = $('stc-s') as HTMLInputElement, dE = $('stc-d') as HTMLInputElement, uE = $('stc-u') as HTMLInputElement, pE = $('stc-p') as HTMLInputElement;
+    const D = 300;
+    const dpw = (S: number) => Math.max(0, Math.PI * (D / 2) ** 2 / S - Math.PI * D / Math.sqrt(2 * S));
+    function calc(x: { d: number; p: number }, S: number, d0: number, u: number, pm: number) {
+      const dies = dpw(S), y = Math.exp(-(S / 100) * d0), good = dies * y;
+      const tr = S * x.d * u * 1e6;
+      const price = x.p * pm;
+      const die = good > 0 ? price / good : Infinity;
+      return { dies, y, good, tr, die, per: die / (tr / 1e9), area: 1000 / (x.d * u) };
+    }
+    function upd() {
+      const S = +sE.value, d0 = +dE.value, u = +uE.value / 100, pm = +pE.value / 100;
+      $('stc-n-out').textContent = N[k].n;
+      $('stc-s-out').textContent = `${S}mm²`;
+      $('stc-d-out').textContent = d0.toFixed(2);
+      $('stc-u-out').textContent = `${Math.round(u * 100)}%`;
+      $('stc-p-out').textContent = `${Math.round(pm * 100)}% (${Math.round(N[k].p * pm).toLocaleString('ko-KR')}달러)`;
+      const r = calc(N[k], S, d0, u, pm);
+      const trB = r.tr / 1e8;
+      $('stc-tr').textContent = trB >= 1 ? `약 ${trB >= 100 ? Math.round(trB).toLocaleString('ko-KR') : trB.toFixed(1)}억 개` : `약 ${Math.round(r.tr / 1e4).toLocaleString('ko-KR')}만 개`;
+      $('stc-dpw').textContent = `약 ${Math.round(r.dies).toLocaleString('ko-KR')}개`;
+      $('stc-y').textContent = `약 ${(r.y * 100).toFixed(1)}% (좋은 칩 약 ${Math.round(r.good).toLocaleString('ko-KR')}개)`;
+      $('stc-die').textContent = `약 ${r.die.toFixed(1)}달러`;
+      $('stc-b').textContent = `약 ${r.per.toFixed(2)}달러`;
+      $('stc-a').textContent = `약 ${r.area >= 100 ? Math.round(r.area).toLocaleString('ko-KR') : r.area.toFixed(1)}mm²`;
+      const dr = $('stc-draw'); dr.innerHTML = '';
+      const all = N.map((x) => calc(x, S, d0, u, pm).per);
+      const X0 = 40, X1 = 600, T = 14, B = 190;
+      const mx = Math.max(...all.filter((v) => isFinite(v)), 1);
+      const w = (X1 - X0) / N.length;
+      for (let g = 0; g <= 4; g++) {
+        const v = (mx * g) / 4, y = B - (v / mx) * (B - T);
+        dr.appendChild(el('line', { x1: X0, x2: X1, y1: y, y2: y, stroke: 'var(--line)', 'stroke-width': 0.6 }));
+        dr.appendChild(el('text', { x: X0 - 4, y: y + 4, 'text-anchor': 'end' }, v.toFixed(v < 10 ? 1 : 0)));
+      }
+      all.forEach((v, i) => {
+        const h = isFinite(v) ? (v / mx) * (B - T) : 0;
+        const x = X0 + i * w + w * 0.15;
+        dr.appendChild(el('rect', { x, y: B - h, width: w * 0.7, height: Math.max(0.5, h), fill: i === k ? 'var(--qday)' : 'var(--accent)', opacity: i === k ? 1 : 0.55 }));
+        dr.appendChild(el('text', { x: x + w * 0.35, y: B + 14, 'text-anchor': 'middle' }, N[i].n));
+        if (i === k && isFinite(v)) dr.appendChild(el('text', { x: x + w * 0.35, y: B - h - 4, 'text-anchor': 'middle', fill: 'var(--ink)' }, v.toFixed(2)));
+      });
+      dr.appendChild(el('text', { x: X0, y: B + 32 }, '10억 개의 값(달러), 같은 칩 넓이 · 결함 밀도 · 활용률로 노드만 바꿈'));
+    }
+    [sE, dE, uE, pE].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

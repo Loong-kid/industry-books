@@ -1,0 +1,121 @@
+---
+title: "A14 그 너머: 포크시트, CFET, 2D 채널, 그리고 위로"
+part: p4
+order: 18
+question: "2028년 A14 이후 트랜지스터는 무엇으로 더 줄어들 수 있고, 줄이기가 멈추면 칩은 어디로 커지나?"
+goals:
+  - "TSMC · 인텔 · 삼성의 2028~2030년 로드맵을 안다"
+  - "포크시트 · CFET · 2D 채널 · 새 배선 금속이 각각 무엇을 줄이는지 안다"
+  - "칩렛 · 3D 적층이 노드 축소를 보완하는 길이 된 까닭을 안다"
+status: draft
+updated: 2026-12-15
+asOf: 2026-12-15
+---
+
+나노시트 다음에도 트랜지스터를 더 줄일 길은 있다. 다만 이제 줄이는 방향이 바뀐다. 피치를 0.7배로 줄이는 대신 n형과 p형 트랜지스터를 붙이고, 위아래로 쌓고, 채널을 원자 몇 층 두께의 새 재료로 바꾼다. 그리고 칩 하나를 더 줄이는 대신 여러 칩을 한 패키지에 쌓는다. 이 장은 2026년 말 기준으로 보이는 다음 10년의 길을 정리한다.
+
+## 회사들의 로드맵
+
+| 회사 | 노드 | 시기(계획) | 무엇 |
+|---|---|---|---|
+| TSMC | N2P | 2026년 하반기 | N2 개선 |
+| TSMC | A16 | 2027년 양산 | N2 + 슈퍼 파워 레일 |
+| TSMC | A14 | 2028년 하반기 | 2세대 나노시트, 첫 버전은 후면 전력 없음 |
+| TSMC | N2U | 2028년 | 2nm 마지막 개선판 |
+| TSMC | A13 · A12 | 2029년 | A14 계열, A12는 2세대 슈퍼 파워 레일 |
+| 인텔 | 18A-P · 18A-PT | 2026~2027년 | 18A 개선, 3D 적층용 |
+| 인텔 | 14A | 2027년 위험 생산, 2028년 양산 | 고NA EUV, 2세대 리본펫 · 파워비아 |
+| 삼성 | SF2P · SF2X · SF2Z | 2026~2027년 | 2nm 개선, SF2Z는 후면 전력 |
+| 삼성 | SF1.4 | 2029년 무렵 | 1.4nm급 |
+
+출처: 각 회사 발표 보도를 이 책이 정리.[^toms-roadmap][^tf-hna] <Claim level="press" />
+
+TSMC는 A14가 N2 대비 같은 전력에서 속도 10~15% 또는 같은 속도에서 전력 25~30% 좋아지고, 로직 밀도가 약 1.2배라고 했다. <Claim level="press" /> 2026년 12월 국제전자소자학회(IEDM)에서 TSMC는 A14의 고밀도 SRAM 셀을 0.017µm² 미만으로 발표할 예정이라고 알려졌다. N5 이후 처음으로 SRAM 셀이 제대로 줄어드는 것이다(15장).[^hwb-a14] <Claim level="press" />
+
+## 포크시트: n과 p 사이의 벽
+
+표준 셀에서 nMOS와 pMOS 사이에는 간격을 둬야 한다. 나노시트에서는 이 간격이 셀 높이의 큰 몫을 차지한다. <Term en="Forksheet" tip="포크시트. nMOS와 pMOS 나노시트 사이에 얇은 절연 벽을 세워 둘을 바짝 붙인 구조. 위에서 보면 포크 모양. n-p 간격을 줄여 셀 높이를 낮춘다">포크시트</Term>는 둘 사이에 얇은 절연 벽을 세우고 판들을 양쪽에서 벽에 바짝 붙인다. 벨기에 연구소 imec은 셀 바깥쪽에 벽을 두는 변형(외벽 포크시트)을 A10~A7 세대의 후보로 본다.[^imec-cfet] <Claim level="press" />
+
+## CFET: n 위에 p를 쌓다
+
+더 큰 걸음은 nMOS 위에 pMOS를 직접 쌓는 <Term en="Complementary FET, CFET" tip="상보형 전계효과 트랜지스터. nMOS와 pMOS 나노시트를 위아래로 쌓은 구조. 같은 바닥 넓이에 CMOS 짝을 넣어 셀 넓이를 크게 줄인다. 2030년대 후보">CFET</Term>이다. CMOS 인버터 한 짝이 바닥 넓이 하나에 들어가니 셀 넓이가 크게 준다. 한 번에 쌓는 일체형(모놀리식)과, 아래층을 만든 뒤 위에 새 층을 붙여 만드는 순차형이 있다. TSMC · 인텔 · 삼성 모두 2023~2024년 학회에서 CFET 시제품을 발표했다. <Claim level="press" />
+
+imec의 2026년 로드맵은 CFET이 A7 세대(2033년 무렵)부터 들어오고, A3(2038년 무렵)까지 이어진다고 내다봤다. 다만 A7은 게이트 피치가 A10과 같은 42nm라 CFET를 꼭 그때 쓸지는 불확실하다는 평가도 있다.[^toms-imec][^tf-imec] <Claim level="press" /> imec은 이 로드맵에서 "무어의 법칙"을 트랜지스터 크기가 아니라 셀 크기의 축소로 다시 정의했다. 피치는 거의 멈추고 셀 구조로 밀도를 얻는 시대라는 뜻이다.
+
+## 2D 채널: 실리콘 다음
+
+실리콘 채널은 판 두께가 약 4~5nm 아래로 얇아지면 전자의 이동도가 떨어진다. 이황화몰리브데넘(MoS₂)이나 이셀레늄화텅스텐(WSe₂) 같은 2차원 물질은 원자 세 개 두께(약 0.7nm)에서도 반도체로 작동한다. 게이트 길이를 10nm 아래로 줄일 마지막 후보로 꼽힌다. 아직 큰 웨이퍼에 결함 없이 키우는 법, 금속과 닿는 저항을 낮추는 법이 숙제다. imec의 옛 로드맵은 2D 채널의 첫 쓰임을 2040년대로 봤다.[^wccf-imec] <Claim level="press" />
+
+## 배선의 새 금속
+
+8장에서 본 대로 구리 배선은 피치 20nm 아래에서 장벽층이 홈을 차지해 저항이 급하게 오른다. 루테늄 · 몰리브데넘은 장벽층이 거의 필요 없고 아주 가는 선에서 구리보다 저항이 낮아질 수 있다. 가장 가는 층에 이들을 쓰고, 상감 대신 금속을 깔고 깎는 옛 방식(반상감)으로 돌아가며, 배선 사이에 공기 틈을 두어 정전용량을 줄이는 연구가 진행 중이다. 트랜지스터보다 배선이 먼저 막힐 수 있다는 것이 업계의 걱정이다.
+
+## 고NA를 쓸 것인가
+
+14장에서 본 대로 인텔은 14A에 고NA EUV를 쓰고, TSMC는 A14에 쓰지 않는다. TSMC는 기존 EUV를 두 번 찍는 편이 아직 싸다고 판단했다. TSMC의 고NA 대량 생산은 2030년 무렵이라는 보도가 있다. <Claim level="press" /> 이 갈림길은 "기술을 먼저 사서 앞서기"와 "검증된 기술로 수율 지키기"라는 두 회사의 오래된 성격 차이를 보여 준다. 인텔이 10nm에서 진 방식이 앞의 것이었다는 점에서, 14A는 인텔에게 같은 질문을 다시 던진다.
+
+## 위로: 칩렛과 3D 적층
+
+줄이기가 느려지자 칩을 키우는 방향이 옆과 위로 바뀌었다.
+
+- **칩렛.** 큰 칩 하나 대신 기능별 작은 칩 여러 개를 한 패키지에 잇는다. CPU 코어는 최첨단 노드, 입출력과 캐시는 옛 노드로 만들어 값을 아낀다. AMD 라이젠 · 에픽이 2019년부터 대중화했다.
+- **2.5D 패키지.** 실리콘 받침(인터포저) 위에 GPU와 HBM 메모리를 나란히 붙인다. TSMC의 CoWoS가 엔비디아 AI 칩의 생산을 정하는 병목이 될 정도로 중요해졌다.
+- **3D 적층.** 칩 위에 칩을 구리끼리 직접 붙인다(하이브리드 본딩). AMD 3D V-캐시가 SRAM 정체(15장)를 이렇게 우회했다. TSMC는 이를 SoIC라 부른다.
+- **레티클을 넘는 칩.** 노광 한 번 크기(약 858mm²)를 넘는 칩은 두 다이를 이어 만든다(3장의 블랙웰). 고NA는 이 크기를 절반으로 줄여 연결 기술을 더 중요하게 만든다.
+
+imec은 이를 시스템 단위로 기능을 나눠 층마다 맞는 공정을 쓰는 "CMOS 2.0"이라 부른다.[^toms-imec-cmos2] <Claim level="press" /> 노드 이름이 "밀도 두 배의 세대"였다면, 앞으로 칩의 진보는 노드 하나가 아니라 공정 · 패키지 · 설계를 묶은 조합으로 표시될 가능성이 크다.
+
+<Box kind="scaling" title="트랜지스터 10억 개 계산서 — A14의 질문">
+
+A14의 웨이퍼 값은 발표되지 않았다. 로직 밀도가 N2의 1.2배(약 378MTr/mm²)라면 10억 개 넓이는 약 4.4mm²다. 10억 개의 값을 2nm(약 2.5달러)와 같게 맞추려면 웨이퍼 값이 약 3만 6천 달러, 3nm(약 1.9달러)와 같게 하려면 약 2만 7천 달러여야 한다.
+
+| A14 웨이퍼 값 가정 | 10억 개 값 |
+|---|---|
+| 3만 달러(2nm와 같음) | 약 2.1달러 |
+| 3만 6천 달러 | 약 2.5달러 |
+| 4만 5천 달러(A16 보도 수준) | 약 3.1달러 |
+
+A14의 손님이 무엇을 사는지는 이 표로 갈린다. 값이 같거나 싸지면 모바일까지 넘어오고, 비싸지면 전력 이득을 값으로 쳐 주는 AI 칩만 넘어온다.
+
+</Box>
+
+<Box kind="summary">
+
+1. TSMC는 A16(2027) · A14(2028) · A13 · A12(2029), 인텔은 14A(2028), 삼성은 SF2Z(2027) · SF1.4(2029년 무렵)를 계획한다.
+2. 포크시트는 n · p 사이를 벽으로 붙여, CFET은 n 위에 p를 쌓아 셀 넓이를 줄인다. imec은 CFET을 A7(2033년 무렵)부터 본다.
+3. 2D 채널은 원자 몇 층 두께에서도 작동하는 실리콘 다음 후보지만 대량 생산의 숙제가 크다.
+4. 배선은 루테늄 · 몰리브데넘 · 공기 틈으로 구리의 한계를 넘으려 한다.
+5. 인텔은 14A에 고NA를 쓰고 TSMC는 A14에 쓰지 않는다.
+6. 줄이기가 느려지며 칩렛 · 2.5D · 3D 적층이 성능을 키우는 주된 길이 되었다.
+
+</Box>
+
+<Quiz
+  q="CFET이 셀 넓이를 줄이는 방법은?"
+  choices={['게이트 피치를 절반으로 줄인다', 'nMOS 위에 pMOS를 쌓는다', '실리콘 대신 2차원 물질을 채널로 쓴다', '전력 배선을 뒷면으로 옮긴다']}
+  answer={1}
+  why="CFET은 CMOS 짝인 nMOS와 pMOS를 위아래로 쌓아 셀 넓이를 크게 줄인다. 2D 채널과 후면 전력은 각각 다른 기술이다."
+/>
+
+<Quiz
+  q="AMD 3D V-캐시가 우회한 문제는?"
+  choices={['EUV 장비 부족', 'SRAM 셀이 거의 줄지 않는 문제', '고NA EUV가 한 번에 찍는 넓이가 절반인 문제', '후면 전력의 열 문제']}
+  answer={1}
+  why="SRAM 셀은 3nm에서 거의 줄지 않았다. 3D V-캐시는 캐시를 별도 칩으로 만들어 계산 칩 위에 쌓아, 비싼 최첨단 넓이를 SRAM에 쓰지 않게 했다."
+/>
+
+<Quiz
+  q="A14 로직 밀도가 N2의 1.2배일 때, 10억 개의 값을 2nm와 같게 하는 웨이퍼 값은 대략?"
+  choices={['약 2만 5천 달러', '약 3만 6천 달러', '약 4만 5천 달러', '약 6만 달러']}
+  answer={1}
+  why="밀도가 1.2배면 같은 값을 내는 웨이퍼 값도 1.2배까지 허용된다. 2nm 웨이퍼 3만 달러 × 1.2 = 약 3만 6천 달러다."
+/>
+
+[^toms-roadmap]: Tom's Hardware, "TSMC unveils process technology roadmap through 2029 — A12, A13, N2U announced, A16 slips to 2027". https://www.tomshardware.com/tech-industry/semiconductors/tsmc-unveils-process-technology-roadmap-through-2029-a12-a13-n2u-announced-a16-slips-to-2027
+[^tf-hna]: TrendForce, "ASML Confirms First High-NA EUV EXE:5200 Shipment, Reportedly Prepping for Intel's 14A in 2027" (2025-07-17). https://www.trendforce.com/news/2025/07/17/news-asml-confirms-first-high-na-euv-exe5200-shipment-reportedly-prepping-for-intels-14a-in-2027/
+[^hwb-a14]: hwbusters, "TSMC A14 SRAM bitcell under 0.017 square microns". https://hwbusters.com/news/tsmc-a14-sram-cell-drops-below-0-017-um2-the-first-real-shrink-since-n5/
+[^imec-cfet]: imec, "The near-term logic technology roadmap: three generations of GAA nanosheet technology" 및 "Advancing the development of monolithic CFETs". https://www.imec-int.com/en/articles/performance-boosters-scale-monolithic-cfet-across-multiple-logic-technology-nodes
+[^toms-imec]: Tom's Hardware, "imec's 2026 roadmap details 0.3nm nodes by 2038, CFET transistors become viable at 0.7nm". https://www.tomshardware.com/tech-industry/semiconductors/imecs-2026-roadmap-details-0-3nm-nodes-by-2038-cfet-transistors-become-viable-at-0-7nm-company-redefines-moores-law-as-cell-sizes-gain-importance-for-density
+[^tf-imec]: TrendForce, "imec Roadmap Extends to A3 by 2038; Chip Density Gains Shift Beyond Traditional Transistor Scaling" (2026-07-09). https://www.trendforce.com/news/2026/07/09/news-imec-roadmap-extends-to-a3-by-2038-chip-density-gains-shift-beyond-traditional-transistor-scaling/
+[^wccf-imec]: Wccftech, "Sub-1nm process node technology won't arrive till 2034 ... 2DFETs"(옛 imec 로드맵). https://wccftech.com/sub-1nm-process-node-technology-wont-arrive-till-2034-logic-roadmap-2dfets-sub-0-2nm-2046/
+[^toms-imec-cmos2]: Tom's Hardware, "Imec Reveals Sub-1nm Transistor Roadmap, 3D-Stacked CMOS 2.0 Plans". https://www.tomshardware.com/news/imec-reveals-sub-1nm-transistor-roadmap-3d-stacked-cmos-20-plans

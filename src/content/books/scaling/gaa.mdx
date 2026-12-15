@@ -1,0 +1,140 @@
+---
+title: "나노시트 GAA: 2nm의 세 갈래"
+part: p4
+order: 16
+question: "핀펫 다음 트랜지스터는 왜 얇은 판을 여러 장 쌓은 모양이 되었고, 2nm에서 TSMC · 삼성 · 인텔은 각각 어디까지 왔나?"
+goals:
+  - "핀펫의 한계와 나노시트 GAA의 구조 · 장점을 안다"
+  - "TSMC N2 · 삼성 SF2 · 인텔 18A의 양산 상황과 수율을 2026년 말 기준으로 정리한다"
+  - "인텔 20A 취소와 18A의 의미를 안다"
+status: draft
+updated: 2026-12-15
+asOf: 2026-12-15
+---
+
+핀펫은 게이트가 채널을 세 면에서 감쌌다. 바닥 한 면은 열려 있었다. 핀이 5nm 아래로 얇아지자 그 틈과 핀 모양의 편차가 다시 문제가 되었다. 해법은 채널을 아예 게이트 속에 띄워 네 면을 모두 감싸는 것이다. 이 구조를 <Term en="Gate-all-around, GAA" tip="게이트 올 어라운드. 게이트가 채널의 네 면을 모두 감싼 트랜지스터. 얇은 판(나노시트)을 여러 장 쌓은 모양이 주류. 삼성 MBCFET, 인텔 RibbonFET">GAA</Term>라 하고, 채널을 얇은 판(나노시트) 여러 장으로 만든 것이 오늘의 주류다. 2025년 2nm 세대에서 세 회사가 모두 이 구조로 넘어왔다.
+
+## 핀에서 판으로
+
+<Term en="Nanosheet" tip="나노시트. 두께 약 5nm, 폭 수십 nm의 얇은 실리콘 판. 보통 3~4장을 위아래로 띄워 쌓고 게이트가 각 판의 네 면을 감싼다">나노시트</Term> 트랜지스터는 이렇게 만든다.
+
+1. 실리콘과 실리콘저마늄(SiGe)을 몇 nm씩 번갈아 여러 층 쌓는다.
+2. 이를 핀처럼 깎는다.
+3. 임시 게이트를 얹고 소스 · 드레인을 키운다.
+4. 임시 게이트를 걷어낸 자리에서 SiGe 층만 골라 녹여 없앤다. 실리콘 판들이 소스와 드레인 사이 다리처럼 공중에 뜬다.
+5. 그 판들 사이사이와 둘레에 high-k 절연막과 금속 게이트를 채운다.
+
+| 구조 | 게이트가 감싸는 면 | 트랜지스터 세기 조절 | 대표 |
+|---|---|---|---|
+| 평면 | 1면(위) | 폭을 자유롭게 | ~28 · 20nm |
+| 핀펫 | 3면 | 핀 수(정수) | 22 · 16 · 7 · 5 · 3nm |
+| 나노시트 GAA | 4면 × 판 3~4장 | 판의 폭을 연속적으로 | 삼성 3nm~, TSMC 2nm, 인텔 18A |
+| 포크시트 · CFET | 4면, n · p를 붙이거나 쌓음 | | 2030년대 후보(18장) |
+
+출처: 업계 자료를 이 책이 정리. <Claim level="press" />
+
+나노시트의 장점은 셋이다. 네 면을 감싸 누설과 편차가 줄어 더 낮은 전압에서 돌 수 있다. 판을 위로 쌓아 같은 바닥 넓이에서 더 많은 전류를 낸다. 그리고 판의 폭을 셀마다 다르게 그릴 수 있어 핀 양자화(11장)가 풀린다. TSMC는 이를 셀마다 폭을 고르는 "나노플렉스"로 내세웠다.
+
+어려움도 크다. 판 사이 몇 nm 틈에 절연막과 금속을 고르게 채워야 하고, 판 아래 기판으로 새는 전류를 막아야 하고, SiGe만 골라 녹이는 식각이 원자 몇 층 단위로 정확해야 한다. 판 사이 게이트와 소스 · 드레인을 떼어 놓는 내부 스페이서라는 새 구조도 필요하다.
+
+## 연구에서 양산까지
+
+나노시트 GAA는 IBM · 삼성 · 글로벌파운드리 연구 연합이 2017년 5nm급 시연으로 주목받았고, IBM은 2021년 5월 "2nm 칩"을 발표하며 손톱만 한 넓이에 트랜지스터 500억 개를 넣을 수 있다고 했다. <Claim level="press" /> 삼성은 2022년 3nm에서 처음 양산했다(15장). TSMC와 인텔은 2025년 2nm급에서 들어왔다.
+
+## TSMC N2: 가장 빠른 램프
+
+TSMC는 2025년 4분기 N2 대량 생산을 시작했다. N3E 대비 같은 전력에서 속도 10~15% 향상 또는 같은 속도에서 전력 25~30% 절감, 칩 밀도 약 1.15배를 내세웠다.[^ieee-n2] <Claim level="press" />
+
+N2의 웨이퍼 매출 비중은 2026년 2분기 3%에서 3분기 8%로 한 분기에 뛰었다.[^tsmc-q2][^techtimes-q3] <Claim level="official" /> 역대 TSMC 노드 가운데 가장 빠른 램프라는 평가가 나왔다. 첫해 테이프아웃(설계 완료 후 생산 의뢰) 수가 N3 때의 네 배라는 분석도 있다. <Claim level="press" /> 애플의 차기 아이폰 칩, AMD의 서버 칩 등이 N2로 간다. TSMC는 수율을 공개하지 않지만 업계 보도는 70~80%대를 전한다. <Claim level="press" />
+
+후속은 N2P(2026년 하반기)와 N2U(2028년)다. 2026년 11월 TSMC 로드맵을 두고 대부분의 손님이 A16을 건너뛰고 N2P · N2U에서 A14로 바로 갈 것이라는 보도가 나왔다(17 · 18장).[^tf-roadmap] <Claim level="press" />
+
+## 삼성 SF2: 첫 GAA의 두 번째 세대
+
+삼성은 2025년 하반기 SF2(2nm) 양산을 시작했고, 2025년 12월 19일 "세계 첫 2nm 모바일 칩" 엑시노스 2600을 발표했다.[^gsm-2600] <Claim level="press" /> 갤럭시 S26 · S26+의 상당수 지역 모델에 들어갔다고 보도됐다.
+
+관건은 수율이다. 보도로 전하는 SF2 수율은 2025년 중반 약 30%, 2026년 1월 50%대, 8월 약 55%, 9월 60% 가까이로 올랐다.[^techtimes-sf2] <Claim level="press" /> TSMC N2의 보도 수율(70~80%)보다는 아직 낮다. 같은 보도는 삼성 GAA 칩이 경쟁 칩보다 전력을 더 먹는다는 시험 결과도 전했다. 큰 외부 손님으로는 2025년 7월 테슬라와 맺은 165억 달러 규모 계약이 있다. 테슬라의 차세대 AI 칩을 미국 텍사스 테일러 공장에서 SF2 계열로 만드는 내용이다(21장).
+
+## 인텔: 20A를 버리고 18A로
+
+인텔은 2021년 "4년에 다섯 노드"(인텔 7 · 4 · 3 · 20A · 18A)를 약속했다. 20A는 인텔의 GAA(<Term en="RibbonFET" tip="리본펫. 인텔이 부르는 나노시트 GAA 트랜지스터 이름">리본펫</Term>)와 후면 전력(17장)을 처음 넣는 노드였다. 2024년 9월 인텔은 20A를 제품에 쓰지 않고 18A에 집중한다고 발표했다. 20A로 만들려던 애로레이크 PC 칩은 TSMC N3B로 돌렸다. <Claim level="press" />
+
+18A는 리본펫과 후면 전력(파워비아)을 함께 쓴 첫 양산 공정이다. 인텔은 2025년 말 미국 애리조나 팹 52에서 양산을 시작했고, 2026년 1월 PC용 팬서레이크(코어 울트라 시리즈 3)를 출시했다.[^toms-18a] <Claim level="press" /> 인텔은 수율을 공개하지 않는다. 2026년 중반 립부 탄 CEO는 수율이 한 달에 7~8%씩 개선되고 있다고 했고, 업계 분석가 추정은 60%대에서 80% 안팎까지 엇갈린다. 인텔 재무책임자는 업계 표준 수준의 수율은 2027년에 도달할 것이라고 밝혔다.[^toms-18a][^techspot-18a] <Claim level="press" />
+
+18A의 고밀도 SRAM 셀은 0.021µm²로 TSMC N3E · N5와 같다(15장). 밀도에서는 TSMC N2보다 낮고, 후면 전력 덕에 성능 · 전력에서 강점이 있다는 것이 업계의 대체적인 평가다. <Claim level="press" />
+
+## 2nm 세 갈래 정리(2026년 말)
+
+| | TSMC N2 | 삼성 SF2 | 인텔 18A |
+|---|---|---|---|
+| 트랜지스터 | 나노시트 | 나노시트(MBCFET) | 나노시트(리본펫) |
+| 후면 전력 | 없음(A16부터) | 없음(SF2Z부터) | 있음(파워비아) |
+| 양산 | 2025년 4분기 | 2025년 하반기 | 2025년 말 |
+| 첫 대표 제품 | 애플 · AMD 차기 칩 | 엑시노스 2600 | 팬서레이크 |
+| 보도 수율 | 70~80%대 | 60% 가까이 | 60~80%대(추정 엇갈림) |
+| 외부 손님 | 다수 | 테슬라 등 소수 | 주로 자기 칩 |
+
+출처: 각 회사 발표와 보도를 이 책이 정리(위 각주). <Claim level="press" />
+
+<Box kind="scaling" title="트랜지스터 10억 개 계산서 — 2nm">
+
+N2 최대 로직 밀도는 N3E(약 274MTr/mm², 15장의 이 책 계산)의 1.15배로 약 315MTr/mm²로 잡는다. 웨이퍼 값은 보도의 약 3만 달러다.[^toms-wafer] <Claim level="press" />
+
+| 노드 | 최대 밀도 | 10억 개 넓이 | 웨이퍼 값 | 10억 개 값 |
+|---|---|---|---|---|
+| 3nm | 약 274MTr/mm² | 약 6.1mm² | 약 20,000달러 | 약 1.9달러 |
+| 2nm | 약 315MTr/mm² | 약 5.3mm² | 약 30,000달러 | 약 2.5달러 |
+
+넓이는 15% 줄었는데 웨이퍼 값이 50% 올라 10억 개의 값이 **약 30% 오른다**. 55년 계산서에서 처음으로 새 노드의 10억 개가 앞 노드보다 비싸진다. 웨이퍼 값이 약 2만 3천 달러(3nm 값의 1.15배)까지 내려가야 3nm와 같아진다. 그래도 손님이 몰리는 까닭은 값이 아니라 전력이다. 같은 일을 25~30% 적은 전력으로 하면, 전력이 병목인 AI 데이터센터와 배터리가 병목인 스마트폰에는 그 웃돈이 남는 장사다.
+
+</Box>
+
+<Box kind="check">
+
+- 세 회사 모두 2nm 수율을 공식 발표하지 않는다. 표의 수율은 보도 · 분석가 추정이다(부록 D).
+- N2 웨이퍼 값(약 3만 달러)은 공급망 보도이고, 큰 손님은 이보다 싸게 산다는 반론이 있다(2만 2천~2만 4천 달러 보도도 있음).
+- 엑시노스 2600의 갤럭시 S26 탑재 범위는 보도가 엇갈린다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 나노시트 GAA는 얇은 실리콘 판 3~4장을 띄워 쌓고 게이트가 네 면을 감싼 구조다. 누설이 줄고, 판 폭을 자유롭게 정해 핀 양자화가 풀린다.
+2. 삼성이 3nm(2022)에서 먼저 양산했고, TSMC(N2)와 인텔(18A)은 2025년 2nm급에서 넘어왔다.
+3. TSMC N2는 2025년 4분기 양산, 웨이퍼 매출 비중이 2026년 2분기 3%에서 3분기 8%로 가장 빠르게 늘었다.
+4. 삼성 SF2는 엑시노스 2600(2025-12)으로 출발했고 보도 수율이 30%대에서 60% 가까이로 올랐다.
+5. 인텔은 20A를 취소하고 18A(리본펫 + 파워비아)로 2026년 1월 팬서레이크를 냈다. 업계 표준 수율은 2027년 목표다.
+6. 계산서에서 2nm의 10억 개(약 2.5달러)는 3nm(약 1.9달러)보다 비싸다. 새 노드가 처음으로 값이 아닌 전력으로 팔린다.
+
+</Box>
+
+<Quiz
+  q="나노시트 GAA가 핀펫보다 나은 점이 아닌 것은?"
+  choices={['게이트가 채널의 네 면을 모두 감싼다', '판의 폭을 셀마다 다르게 정할 수 있다', '판을 위로 쌓아 같은 바닥 넓이에서 전류를 더 낸다', '노광 없이 판을 쌓아 공정이 단순해진다']}
+  answer={3}
+  why="나노시트는 네 면 감싸기, 폭의 자유, 위로 쌓기라는 장점이 있지만 공정은 오히려 훨씬 복잡하다. SiGe만 골라 녹이는 식각, 판 사이에 절연막과 금속을 채우는 증착, 내부 스페이서가 새로 필요하다."
+/>
+
+<Quiz
+  q="2024년 9월 인텔이 20A에 대해 내린 결정은?"
+  choices={['20A를 앞당겨 2024년에 대량 생산한다', '20A를 제품에 쓰지 않고 18A에 집중한다', '20A를 삼성에 기술 이전한다', '20A부터 고NA EUV를 쓴다']}
+  answer={1}
+  why="인텔은 20A를 제품에 쓰지 않고 18A에 집중하기로 했고, 20A로 만들려던 애로레이크를 TSMC N3B로 돌렸다."
+/>
+
+<Quiz
+  q="이 책의 계산서에서 2nm의 10억 개 값이 3nm보다 비싼 까닭은?"
+  choices={['2nm 밀도가 3nm보다 낮아서', '넓이는 약 15% 줄고 웨이퍼 값은 약 50% 올라서', '2nm는 300mm가 아닌 200mm 웨이퍼로만 만들어서', '2nm 수율을 0%로 가정해서']}
+  answer={1}
+  why="밀도는 약 274에서 315MTr/mm²로 1.15배, 웨이퍼 값은 2만에서 3만 달러로 1.5배다. 1.5 ÷ 1.15 ≈ 1.3배로 10억 개 값이 오른다. 이 표에는 아직 수율을 넣지 않았다."
+/>
+
+[^ieee-n2]: IEEE Spectrum, "TSMC's N2 Technology"(N3E 대비 속도 10~15% 또는 전력 25~30%, 칩 밀도 약 1.15배). https://spectrum.ieee.org/tsmc-n2
+[^tsmc-q2]: TSMC, Form 6-K, 2026년 2분기 실적(2nm 웨이퍼 매출 3%). https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000451/a2q26e_withguidancexfinal.htm
+[^techtimes-q3]: Tech Times, "TSMC 2nm Jumps to 8% of Revenue in One Quarter: Fastest Node Ramp on Record" (2026-10-15). https://www.techtimes.com/articles/329106/20261015/tsmc-2nm-jumps-8-revenue-one-quarter-fastest-node-ramp-record.htm
+[^tf-roadmap]: TrendForce, "TSMC's Latest Roadmap Signals Most Customers May Stay on 2nm Until A14, with A16 Mainly for AI Chips" (2026-11-30). https://trendforce.com/news/2026/11/30/news-tsmcs-latest-roadmap-signals-most-customers-may-stay-on-2nm-until-a14-with-a16-mainly-for-ai-chips
+[^gsm-2600]: GSMArena, "Samsung announces Exynos 2600, the world's first 2nm mobile chip" (2025-12-19). https://www.gsmarena.com/samsung_announces_exynos_2600_the_worlds_first_2nm_mobile_chip-news-70790.php
+[^techtimes-sf2]: Tech Times, "Samsung Foundry 2nm Yield Hits 60%; Chips Still Drain More Power Than Snapdragon" (2026-09-30, 조선비즈 인용). https://www.techtimes.com/articles/328228/20260930/samsung-foundry-2nm-yield-hits-60-chips-still-drain-more-power-snapdragon.htm
+[^toms-18a]: Tom's Hardware, "Intel's pivotal 18A process is making steady progress, but still lags behind — yields only set to reach industry standard levels in 2027". https://www.tomshardware.com/pc-components/cpus/intels-pivotal-18a-process-is-making-steady-progress-but-still-lags-behind-yields-only-set-to-reach-industry-standard-levels-in-2027
+[^techspot-18a]: TechSpot, "Intel's troubled 18A chip process is finally running smoothly". https://www.techspot.com/news/113023-intel-troubled-18a-chip-process-finally-running-smoothly.html
+[^toms-wafer]: Tom's Hardware, "TSMC's 2nm process will reportedly get another price hike"(웨이퍼 약 3만 달러 보도). https://www.tomshardware.com/tech-industry/tsmcs-2nm-will-reportedly-receive-a-price-hike-once-again-usd30-000-per-wafer

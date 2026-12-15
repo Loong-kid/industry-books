@@ -1,0 +1,131 @@
+---
+title: "경주와 탈락자: 18곳에서 세 곳으로"
+part: p5
+order: 20
+question: "첨단 노드를 만들던 회사들은 어떤 순서로, 왜 떨어져 나갔고, 남은 경주에 중국 · 일본 · 미국은 어떻게 다시 끼어들려 하나?"
+goals:
+  - "첨단 로직 회사가 18곳에서 세 곳으로 준 과정을 노드별로 안다"
+  - "인텔의 추락과 재건 시도, 미국 정부의 개입을 안다"
+  - "중국 SMIC의 EUV 없는 7nm와 일본 라피더스의 2nm 도전을 안다"
+status: draft
+updated: 2026-12-15
+asOf: 2026-12-15
+---
+
+2001년 130nm 공정을 가진 칩 회사는 18곳이었다(1장). 2018년 이후 최첨단 로직을 만들 수 있는 회사는 셋이다. 그리고 2026년 그 셋 가운데 한 회사가 파운드리 매출의 74%를 가져간다. 이 장은 그 수렴의 과정과, 판을 다시 흔들려는 시도들을 본다.
+
+## 떨어져 나간 순서
+
+| 시기 | 노드 | 일 |
+|---|---|---|
+| 2000년대 초~중반 | 130~65nm | 모토로라(프리스케일) · TI · 후지쓰 · NEC · 도시바 등 IDM이 하나씩 첨단 로직 공정 개발을 접고 파운드리와 공동 개발 · 위탁으로 전환 |
+| 2009 | 45 · 32nm | AMD가 공장을 떼어 글로벌파운드리 설립 |
+| 2010년 전후 | 28nm | 게이트 먼저 진영(IBM 연합) 고전, TSMC 독주 |
+| 2014 | 22 · 14nm | IBM이 반도체 공장을 글로벌파운드리에 넘김(오히려 돈을 얹어 줌) |
+| 2016 | 14 · 10nm | 첨단 로직은 TSMC · 삼성 · 인텔 · 글로벌파운드리 네 곳 |
+| 2018 | 12 · 7nm | UMC가 12nm 아래 개발 중단, 글로벌파운드리 7nm 무기한 중단 |
+| 2018~ | 7nm 이하 | TSMC · 삼성 · 인텔 세 곳 |
+
+출처: 보도를 이 책이 정리.[^se-foundry][^semiwiki-2016][^anand-gf] <Claim level="press" />
+
+떨어진 까닭은 대개 같다. 새 노드의 개발비와 팹 값(19장)을 감당할 물량이 없었다. 1위가 아니면 첨단 손님을 모으기 어렵고, 손님이 없으면 다음 노드에 투자할 돈이 없다. 첨단 노드 경주는 승자가 더 큰 승자가 되는 구조다.
+
+## 인텔: 1위에서 3위로, 그리고 재건
+
+2000년대 내내 인텔은 공정에서 업계보다 1~2년 앞섰다. high-k 금속 게이트(2007)와 핀펫(2011)을 가장 먼저 양산했다. 13장에서 본 10nm 지연(2016 → 2019)과 7nm 지연(2020)이 그 자리를 무너뜨렸다. 그사이 TSMC가 7 · 5nm를 먼저 냈고, 애플은 2020년 맥의 칩을 인텔에서 자체 설계 · TSMC 생산으로 바꿨다.
+
+2021년 팻 겔싱어가 CEO로 돌아와 "IDM 2.0"을 내걸었다. 남의 칩을 만들어 주는 인텔 파운드리를 세우고, 4년에 다섯 노드(인텔 7 · 4 · 3 · 20A · 18A)로 2025년 공정 선두를 되찾겠다는 계획이었다. 미국 정부는 2022년 반도체지원법(CHIPS Act)으로 반도체 제조에 527억 달러의 지원을 마련했다.[^chips] <Claim level="official" />
+
+결과는 엇갈렸다. 인텔 4 · 3은 나왔고, 20A는 2024년 취소됐고, 18A는 2025년 말 양산에 들어갔다(16장). 그 사이 파운드리 사업의 큰 적자와 투자 부담으로 2024년 말 겔싱어가 물러났고 2025년 3월 립부 탄이 CEO가 됐다. 2025년 8월 미국 정부는 반도체지원법 보조금 일부를 지분으로 바꿔 인텔 지분 약 10%를 가졌다. <Claim level="press" /> 같은 해 엔비디아 · 소프트뱅크도 인텔에 투자했다.
+
+인텔 파운드리의 시험대는 외부 손님이다. 인텔은 2026년 초 14A에 확정된 외부 손님이 아직 없다고 밝혔고, 하반기에 결정이 나올 것이라 했다.[^toms-14a] <Claim level="press" /> 2026년 10월 테슬라가 14A를 쓰기로 했다는 보도가 나왔으나 이 책은 인텔의 1차 발표로 확인하지 못했다. <Claim level="press" />
+
+## 중국: EUV 없는 7nm
+
+중국의 첨단 로직은 SMIC가 맡는다. 미국의 수출 통제로 SMIC는 EUV 장비를 살 수 없고, 2023년 이후 첨단 액침 장비 일부도 막혔다(14장). 그래서 13장의 길, 곧 액침 다중 패터닝으로 7nm급을 만든다.
+
+- **N+1(2020~2022).** 첫 7nm급. 2022년 테크인사이츠가 채굴용 칩에서 확인했지만 수율이 낮고 물량이 적었다.
+- **N+2(2023).** 2023년 9월 화웨이 메이트 60 프로의 기린 9000S에서 확인됐다. 다이 107mm². 테크인사이츠는 게이트 · 핀 · 금속 피치를 재 7nm급이라고 결론 내렸고, EUV 없이 만든 최첨단 로직의 첫 상업 사용이라고 평가했다.[^ti-n2] <Claim level="press" />
+- **N+3(2025).** 화웨이 기린 9030에서 확인됐다. 테크인사이츠는 밀도가 의미 있게 좋아졌지만 TSMC · 삼성의 5nm보다는 훨씬 덜 줄였다고 평가했다. 세미애널리시스는 최소 금속 피치 32.5nm, TSMC N6급 로직 밀도로 봤다. 다만 훨씬 많은 다중 패터닝이 필요해 값과 성숙도는 N6에 못 미친다고 했다.[^ti-n3][^semianalysis-n3] <Claim level="press" />
+
+정리하면 SMIC는 2026년 기준 TSMC보다 3~4세대(5 · 3 · 2nm) 뒤에 있고, 그 거리를 다중 패터닝의 비싼 값으로 버틴다. 그래도 SMIC는 2026년 3분기 파운드리 매출 점유율 5.1%로 세계 3위에 올라 삼성(5.4%)을 바짝 쫓는다.[^tf-q3] <Claim level="press" /> 대부분은 28nm 이상 성숙 공정에서 나온다.
+
+## 일본: 라피더스의 2nm 도전
+
+일본은 1980년대 D램 제국(6장) 이후 첨단 로직에서 물러나 있었다. 2022년 8월 도요타 · 소니 · NTT 등이 출자하고 정부가 대규모 지원을 약속한 라피더스가 세워졌다. 40nm대에 머물던 일본이 곧장 2nm로 건너뛰겠다는 계획이다. IBM의 2nm 나노시트 기술을 들여왔다.
+
+라피더스는 홋카이도 지토세 공장에서 2025년 7월 2nm GAA 시제품이 기대한 전기 특성에 도달했다고 발표했고, 2027년 하반기 양산을 목표로 한다.[^tf-rapidus] <Claim level="press" /> 2026년 2월 민간 · 정부에서 약 2,676억 엔을 조달했고, 정부 지원 계획은 누적 약 2조 9천억 엔으로 보도됐다. 양산까지 약 5조 엔이 필요하다고 회사가 추정해 자금 공백이 남아 있다. 확정된 대량 손님도 아직 없다.[^register-rapidus] <Claim level="press" /> 웨이퍼를 한 장씩 처리해 빠른 시제품 회전을 무기로 내세운다.
+
+## 지도의 지정학
+
+첨단 로직의 대부분이 대만 한 섬에서 만들어진다는 사실은 2020년대 각국 정부의 걱정거리가 되었다. 그래서 공장이 옮겨 가고 있다.
+
+| 곳 | 공장 | 공정 |
+|---|---|---|
+| 미국 애리조나 | TSMC 팹 21 | 4nm 양산(2024년 말~), 3 · 2nm 이하 계획 |
+| 미국 애리조나 · 오리건 | 인텔 팹 52 등 | 18A |
+| 미국 텍사스 | 삼성 테일러 | 2nm(SF2P 계열) 2027년 양산 계획 |
+| 일본 구마모토 | TSMC 합작 JASM | 28 · 22 · 16 · 12nm |
+| 일본 홋카이도 | 라피더스 | 2nm(2027년 목표) |
+| 독일 드레스덴 | TSMC 합작 ESMC | 28 · 16 · 12nm(계획) |
+
+출처: 보도를 이 책이 정리.[^techspot-az][^register-rapidus] <Claim level="press" />
+
+그러나 최첨단 노드의 첫 양산과 연구개발은 여전히 대만에 있다. TSMC는 해외 팹에 한두 세대 뒤의 공정을 먼저 넣는다.
+
+<Box kind="scaling" title="트랜지스터 10억 개 계산서 — EUV 없이 만들면">
+
+SMIC N+3를 TSMC N6급 밀도(N7 고밀도와 비슷한 약 90~110MTr/mm²로 어림)라고 하면 10억 개 넓이는 약 15~18mm²다. SMIC는 웨이퍼 값을 공개하지 않는다. 다중 패터닝 단계가 많아 같은 밀도의 TSMC 웨이퍼보다 비싸다는 것이 업계의 시각이다. 웨이퍼 원가가 TSMC 7nm(약 9,346달러)의 1.5배라고 가정하면 10억 개의 값은 약 3.3~4.1달러로, TSMC 7nm(약 2.7달러)보다 25~50% 비싸고 TSMC 3nm(약 1.9달러)의 두 배쯤이다. 수출 통제가 중국 칩에 매기는 "세금"이 이 차이다.
+
+</Box>
+
+<Box kind="check">
+
+- SMIC N+3의 최대 로직 밀도와 웨이퍼 원가는 공개되지 않았다. 계산서 칸은 이 책의 가정이다(부록 D).
+- 미국 정부의 인텔 지분(약 10%) 거래 조건과 테슬라의 14A 사용 보도는 1차 자료로 다시 확인할 것.
+
+</Box>
+
+<Box kind="summary">
+
+1. 첨단 로직 회사는 2001년 18곳에서 2018년 TSMC · 삼성 · 인텔 셋으로 줄었다. 새 노드의 값을 감당할 물량이 없는 회사부터 떨어졌다.
+2. 인텔은 10 · 7nm 지연으로 선두를 잃고 IDM 2.0 · 파운드리 · 4년에 다섯 노드로 재건을 시도했다. 2025년 미국 정부가 지분 약 10%를 가졌다.
+3. SMIC는 EUV 없이 다중 패터닝으로 N+2(2023) · N+3(2025) 7nm급을 만들며, 2026년 3분기 파운드리 3위(5.1%)로 삼성을 쫓는다.
+4. 일본 라피더스는 IBM 기술로 2027년 2nm 양산을 노리지만 자금과 손님이 숙제다.
+5. 미국 · 일본 · 독일로 팹이 옮겨 가지만 최첨단의 첫 양산은 대만에 남아 있다.
+
+</Box>
+
+<Quiz
+  q="첨단 노드 경주에서 2위 이하 회사가 떨어져 나간 공통 원인으로 가장 알맞은 것은?"
+  choices={['노광 장비를 살 수 있는 나라가 정해져 있어서', '새 노드의 개발비와 팹 값을 감당할 손님 물량이 없어서', '핀펫 특허를 TSMC가 독점해서', '파운드리는 메모리를 만들 수 없어서']}
+  answer={1}
+  why="노드마다 개발비와 팹 값이 불어나는데, 1위가 아니면 첨단 손님을 모으기 어렵고 손님이 없으면 다음 노드에 투자할 돈이 없다. 글로벌파운드리는 EUV 장비까지 들인 뒤 7nm를 포기했다."
+/>
+
+<Quiz
+  q="SMIC가 7nm급 칩을 만드는 방법으로 맞는 것은?"
+  choices={['EUV 장비를 중고로 들여와서', 'ArF 액침 노광의 다중 패터닝으로', '삼성에서 기술을 이전받아서', '2차원 물질 채널을 써서']}
+  answer={1}
+  why="수출 통제로 EUV를 살 수 없어 액침 노광을 여러 번 나눠 찍는 다중 패터닝으로 7nm급을 만든다. 단계가 많아 값이 비싸고 수율에 불리하다."
+/>
+
+<Quiz
+  q="라피더스에 대한 설명으로 맞는 것은?"
+  choices={['TSMC의 일본 합작 공장이다', 'IBM 2nm 기술로 2027년 양산을 노린다', '1980년대 일본 D램 회사들이 합쳐 만든 후신이다', '이미 애플 칩을 대량 생산하고 있다']}
+  answer={1}
+  why="라피더스는 2022년 일본 기업들이 출자하고 정부가 지원해 세운 회사로, IBM의 2nm 나노시트 기술을 들여와 2027년 하반기 양산을 목표로 한다. TSMC 일본 합작은 구마모토의 JASM이다."
+/>
+
+[^se-foundry]: Semiconductor Engineering, "Foundry Wars Begin"(IBS: 2001년 130nm 18곳). https://semiengineering.com/foundry-wars-begin/
+[^semiwiki-2016]: SemiWiki, "The 2016 Leading Edge Semiconductor Landscape"(첨단 로직 네 곳). https://semiwiki.com/semiconductor-manufacturers/intel/6160-the-2016-leading-edge-semiconductor-landscape
+[^anand-gf]: AnandTech, "GlobalFoundries Stops All 7nm Development" (2018-08-27). https://www.anandtech.com/show/13277
+[^chips]: 미국 CHIPS and Science Act (2022-08-09 서명). 반도체 제조 · 연구 지원 527억 달러.
+[^toms-14a]: Tom's Hardware, "Intel says it has two prospective customers for 14A — expects to hear about commitments in second half of 2026". https://www.tomshardware.com/tech-industry/semiconductors/intel-says-it-has-two-prospective-customers-for-14a-expects-to-hear-about-commitments-in-second-half-of-2026
+[^ti-n2]: TechInsights, "TechInsights Finds SMIC 7nm (N+2) in Huawei Mate 60 Pro" (2023-09). https://www.techinsights.com/blog/techinsights-finds-smic-7nm-n2-huawei-mate-60-pro
+[^ti-n3]: TechInsights, "SMIC N+3 Confirmed: Kirin 9030 Analysis Reveals How Close SMIC Is to 5nm" (2025-12). https://www.techinsights.com/blog/smic-n3-confirmed-kirin-9030-analysis-reveals-how-close-smic-5nm
+[^semianalysis-n3]: SemiAnalysis, "SMIC N+3 Teardown"(최소 금속 피치 32.5nm, N6급 밀도). https://newsletter.semianalysis.com/p/steel-smic-n3-teardown
+[^tf-q3]: TrendForce, 2026년 3분기 파운드리 순위 (2026-12-10). https://www.trendforce.com/presscenter/news/20261210-13349.html
+[^tf-rapidus]: TrendForce, "Rapidus Unveils 2nm Progress: Prototypes Begin" (2025-07-18). https://www.trendforce.com/news/2025/07/18/news-rapidus-unveils-2nm-progress-prototypes-begin-euv-exposure-done-3-months-after-delivery/
+[^register-rapidus]: The Register, "Japan's Rapidus lands 1.7B dollars to chase 2nm chip production by 2027" (2026-02-27). https://www.theregister.com/2026/02/27/rapidus_funding/
+[^techspot-az]: TechSpot, "TSMC plans at least four more 2nm fabs". https://www.techspot.com/news/113141-tsmc-plans-least-four-more-2nm-fabs-100.html

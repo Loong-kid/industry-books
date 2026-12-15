@@ -1,0 +1,93 @@
+---
+// 반도체 미세화의 역사 5장: 레일리 식으로 노광 한 번의 해상도와 다중 패터닝 횟수를 셈한다.
+---
+<div class="sim" id="srl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>빛으로 몇 nm까지 찍나: 레일리 계산기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>노광 장비<output id="srl-t-out"></output>
+        <span class="srl-btns" id="srl-t"></span>
+      </label>
+      <label>공정 계수 k1<output id="srl-k-out"></output><input id="srl-k" type="range" min="0.25" max="0.8" step="0.01" value="0.28" /></label>
+      <label>찍고 싶은 피치(nm)<output id="srl-p-out"></output><input id="srl-p" type="range" min="16" max="400" step="1" value="40" /></label>
+    </div>
+    <svg viewBox="0 0 620 170" role="img" aria-label="장비별 한 번 노광의 최소 피치와 목표 피치를 견준 가로 막대">
+      <g id="srl-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>최소 반피치 CD = k1 × λ ÷ NA</span><strong id="srl-cd"></strong></div>
+      <div><span>한 번에 찍는 최소 피치</span><strong id="srl-min"></strong></div>
+      <div><span>목표 피치를 찍으려면</span><strong id="srl-n"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>ArF 액침, k1 0.28에서 피치를 90nm로 올리자. 한 번에 찍힌다. 28nm 공정의 금속 피치(약 90nm)가 여기 있다.</li>
+      <li>피치를 40nm(7nm 공정 금속층)로 내리자. 두 번으로 나눠 찍어야 한다. 핀 피치 30nm면 사중 패터닝(SAQP)의 영역이다.</li>
+      <li>EUV를 누르자. 40nm가 한 번에 찍힌다. 피치를 20nm로 내리면 EUV도 두 번이 필요하다. 고NA를 누르면 다시 한 번이다.</li>
+      <li>g선에서 k1을 0.8(1980년대 수준)로 올리자. 최소 피치가 1µm를 넘는다. 1980년대 1µm 공정의 모습이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 레일리 식 CD = k1 × λ ÷ NA를 반피치로 보고 최소 피치 = 2 × CD로 셈했다. 나눠 찍는 횟수 = 최소 피치 ÷ 목표 피치를 올림한 값(2% 여유, 2는 이중, 3~4는 사중 패터닝에 해당). 초점 깊이 · 감광막 · 무늬의 2차원 모양 · 정렬 오차는 넣지 않았다. 장비의 NA는 대표값이다.</p>
+</div>
+<style is:global>
+  #srl-sim .srl-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #srl-sim .srl-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #srl-sim .srl-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  #srl-sim svg { width: 100%; height: auto; }
+  #srl-sim svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('srl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const T = [
+      { n: 'g선', l: 436, na: 0.45 },
+      { n: 'i선', l: 365, na: 0.6 },
+      { n: 'KrF', l: 248, na: 0.8 },
+      { n: 'ArF 건식', l: 193, na: 0.93 },
+      { n: 'ArF 액침', l: 193, na: 1.35 },
+      { n: 'EUV', l: 13.5, na: 0.33 },
+      { n: '고NA EUV', l: 13.5, na: 0.55 },
+    ];
+    let t = 4;
+    const box = $('srl-t');
+    T.forEach((x, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = x.n; if (i === t) b.classList.add('on');
+      b.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); b.classList.add('on'); t = i; upd(); });
+      box.appendChild(b);
+    });
+    const kE = $('srl-k') as HTMLInputElement, pE = $('srl-p') as HTMLInputElement;
+    function upd() {
+      const k1 = +kE.value, p = +pE.value;
+      $('srl-t-out').textContent = `${T[t].n} (λ ${T[t].l}nm, NA ${T[t].na})`;
+      $('srl-k-out').textContent = k1.toFixed(2);
+      $('srl-p-out').textContent = `${p}nm`;
+      const cd = (k1 * T[t].l) / T[t].na, mn = 2 * cd;
+      const n = Math.max(1, Math.ceil(mn / p - 0.02));
+      $('srl-cd').textContent = `약 ${cd.toFixed(1)}nm`;
+      $('srl-min').textContent = `약 ${mn.toFixed(1)}nm`;
+      $('srl-n').textContent = n === 1 ? '한 번에 찍힌다' : n === 2 ? '두 번으로 나눠 찍는다(이중 패터닝)' : n <= 4 ? `${n}번 효과가 필요하다(사중 패터닝 등)` : `${n}번 넘게, 사실상 불가능`;
+      const dr = $('srl-draw'); dr.innerHTML = '';
+      const X0 = 90, X1 = 600, R = 18;
+      const mx = Math.log10(2000), mi = Math.log10(10);
+      const xs = (v: number) => X0 + ((Math.log10(Math.max(10, Math.min(2000, v))) - mi) / (mx - mi)) * (X1 - X0);
+      T.forEach((x, i) => {
+        const m = 2 * (k1 * x.l) / x.na, y = 8 + i * R;
+        dr.appendChild(el('text', { x: X0 - 6, y: y + 11, 'text-anchor': 'end' }, x.n));
+        dr.appendChild(el('rect', { x: X0, y: y + 2, width: Math.max(1, xs(m) - X0), height: 11, fill: i === t ? 'var(--qday)' : 'var(--accent)', opacity: i === t ? 1 : 0.45 }));
+        dr.appendChild(el('text', { x: xs(m) + 4, y: y + 11, fill: 'var(--ink)' }, `${m.toFixed(0)}nm`));
+      });
+      const xp = xs(p);
+      dr.appendChild(el('line', { x1: xp, x2: xp, y1: 4, y2: 8 + T.length * R, stroke: 'var(--ink)', 'stroke-dasharray': '4 3' }));
+      dr.appendChild(el('text', { x: xp, y: 8 + T.length * R + 12, 'text-anchor': 'middle', fill: 'var(--ink)' }, `목표 ${p}nm`));
+      [10, 100, 1000].forEach((v) => dr.appendChild(el('text', { x: xs(v), y: 166, 'text-anchor': 'middle' }, `${v}nm`)));
+    }
+    [kE, pE].forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>
