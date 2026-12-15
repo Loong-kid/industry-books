@@ -1,0 +1,118 @@
+---
+const maps = {
+  pump: ['좌심실에서 대동맥까지', '좌심실에서 나가는 두 갈래가 대동맥에서 만난다.',
+    ['자기 심장','좌심실이 수축해 대동맥판이 열릴 때 피가 심장에서 직접 대동맥으로 들어간다. 자기 심장의 기여는 상황에 따라 다르다.'],
+    ['보조 펌프','좌심실에서 펌프로 들어온 피가 유출관을 지나 대동맥으로 합류한다. 이 길에도 폐를 지나 온 피가 필요하다.']],
+  filter: ['투석막을 사이에 둔 두 흐름','혈액과 투석액이 반대 방향으로 흐르고 요소가 막을 건넌다.',
+    ['혈액과 투석액','혈액은 왼쪽에서 오른쪽으로, 투석액은 오른쪽에서 왼쪽으로 흐른다. 두 액체가 통째로 섞이지 않는다.'],
+    ['요소의 이동','작은 노란 점은 요소다. 이미 정화된 쪽의 혈액도 새 투석액과 마주쳐 농도차가 남는다. 큰 혈구는 막을 건너지 않는다.']],
+  hand: ['팔에서 손으로, 손에서 팔로','운동 신호를 읽는 경로와 접촉 정보를 신경에 전달하는 경로가 반대다.',
+    ['닫기 명령','근육의 전기 활동을 해독해 구동기에 명령한다. 사용자가 힘을 주면 집게가 닫히도록 대응시킨 예다.'],
+    ['접촉 감각','집게 안쪽 센서에서 접촉을 감지한다. 이 정보를 자극 신호로 바꾸어 남은 감각신경에 전달하는 연구용 구조다.']],
+  knee: ['무릎 관절을 지나는 에너지','전자제어식 감쇠와 동력 보조에서 에너지의 이동 방향이 다르다.',
+    ['내려갈 때','몸이 낮아지며 중력 위치에너지가 줄어든다. 유압 저항으로 운동을 늦추는 과정에서 에너지가 열로 흩어진다.'],
+    ['올라갈 때','동력 무릎은 배터리의 에너지를 사용해 모터가 무릎을 펴는 일을 도울 수 있다. 밸브를 조절하는 전력과 구분한다.']],
+} as const
+const {kind}=Astro.props as {kind:keyof typeof maps}
+const [title,alt,...steps]=maps[kind]
+const green='#79dfc5',amber='#ffc477', white='#f5f8f4',silver='#93b0b9'
+---
+<figure class="organ-map" data-route="0">
+  <figcaption>{title}</figcaption>
+  <svg viewBox="0 0 360 210" role="img" aria-label={alt} stroke-linecap="round" stroke-linejoin="round" fill="none">
+    {kind==='pump'&&<>
+      <path d="M15 102H87M278 102H346M338 96l8 6-8 6" stroke={silver} stroke-width="3"/>
+      <rect x="72" y="76" width="82" height="52" rx="18" fill="#944b54"/>
+      <rect x="255" y="76" width="83" height="52" rx="18" fill="#944b54"/>
+      <g class="map-a">
+        <path d="M112 76V42H296V76" stroke={green} stroke-width="5"/>
+        <path d="M194 33l11 9-11 9m90 11 12 11 12-11" stroke={green} stroke-width="3"/>
+        <text x="201" y="25" fill={green}>대동맥판</text>
+      </g>
+      <g class="map-b">
+        <path d="M112 128V166H296V128" stroke={amber} stroke-width="5"/>
+        <path d="M131 157l11 9-11 9m153-35 12-10 12 10" stroke={amber} stroke-width="3"/>
+        <rect x="157" y="145" width="96" height="42" rx="20" fill="#684932" stroke={amber}/>
+        <text x="205" y="172" fill={white}>보조 펌프</text>
+      </g>
+      <g fill={white}><text x="37" y="91">폐에서</text><text x="113" y="108">좌심실</text><text x="296" y="108">대동맥</text></g>
+    </>}
+    {kind==='filter'&&<>
+      <rect x="16" y="39" width="328" height="58" rx="9" fill="#713d50"/>
+      <rect x="16" y="115" width="328" height="58" rx="9" fill="#215865"/>
+      <path d="M19 106H341" stroke={white} stroke-width="4" stroke-dasharray="5 6"/>
+      <g class="map-a">
+        <path d="M32 67H324m-9-8 10 8-10 8M324 144H32m9-8-10 8 10 8" stroke={green} stroke-width="3"/>
+        <g fill={green}><text x="74" y="27">혈액 입구</text><text x="286" y="27">혈액 출구</text>
+        <text x="74" y="198">사용한 액</text><text x="286" y="198">새 투석액</text></g>
+        {[67,154,244,294].map(x=><ellipse cx={x} cy="52" rx="13" ry="6" fill="#fa9491" stroke="#421e2b" stroke-width="2"/>)}
+      </g>
+      <g class="map-b">
+        {[64,155,246].map(x=><path d={`M${x} 82v50m-6-7 6 8 6-8`} stroke={amber} stroke-width="3"/>)}
+        {[29,43,80,94,108,138,175,199,226,269].map(x=><circle cx={x} cy="85" r="4" fill={amber}/>)}
+        {[29,46,68,94,104,146,166,216].map(x=><circle cx={x} cy="161" r="4" fill={amber}/>)}
+        <rect x="277" y="92" width="64" height="27" rx="6" fill="#173641"/>
+        <text x="309" y="111" fill={white}>막</text>
+      </g>
+    </>}
+    {kind==='hand'&&<>
+      <rect x="14" y="48" width="102" height="112" rx="38" fill="#714f49" stroke="#c59078"/>
+      <rect x="144" y="47" width="74" height="114" rx="12" fill="#395564" stroke={silver}/>
+      <path d="M218 106H248M248 78V135M249 78l33-22h45M249 135l33 19h45" stroke={silver} stroke-width="13"/>
+      <circle cx="307" cy="105" r="29" fill="#dce7ee"/>
+      <g fill={white}><text x="181" y="110">제어기</text><text x="308" y="111" fill="#102e39">컵</text></g>
+      <g class="map-a">
+        <path d="M44 74H274m-44-7 9 7-9 7M306 29V44m-6-6 6 7 6-7" stroke={green} stroke-width="3"/>
+        <text x="66" y="33" fill={green}>근육 활동</text><text x="236" y="27" fill={green}>모터</text>
+        <path d="M28 73q36-29 77 0-41 27-77 0" fill={green}/>
+      </g>
+      <g class="map-b">
+        <path d="M307 136H43m88-7-9 7 9 7m110-14-9 7 9 7" stroke={amber} stroke-width="3"/>
+        <rect x="293" y="134" width="28" height="16" rx="5" fill={amber}/>
+        <text x="68" y="188" fill={amber}>감각신경</text><text x="301" y="188" fill={amber}>접촉 센서</text>
+      </g>
+    </>}
+    {kind==='knee'&&<>
+      <path d="M165 24l41 68-43 81 55 13" stroke={silver} stroke-width="22"/>
+      <circle cx="206" cy="92" r="22" stroke={white} stroke-width="3" fill="#143642"/>
+      <circle cx="206" cy="92" r="8" fill={white}/>
+      <g class="map-a">
+        <path d="M158 41q-51 43-12 96m-12-2 13 4 1-13M177 93H104m9-7-10 7 10 7" stroke={green} stroke-width="3"/>
+        <g fill={green}><text x="66" y="38">제어된 굽힘</text><text x="66" y="99">저항</text><text x="66" y="148">열로 소산</text></g>
+        <path d="M62 110v15m-10-15v15m20-15v15" stroke={green} stroke-width="2"/>
+      </g>
+      <g class="map-b">
+        <rect x="257" y="28" width="82" height="37" rx="6" stroke={amber} stroke-width="2"/>
+        <path d="M297 65v27H233m9-7-10 7 10 7M247 128q-11 29-46 35m7-10-9 11 12 6" stroke={amber} stroke-width="3"/>
+        <g fill={amber}><text x="298" y="52">배터리</text><text x="300" y="119">모터</text><text x="293" y="169">펴기 보조</text></g>
+      </g>
+    </>}
+  </svg>
+  <div class="map-keys">{steps.map(([label],i)=><button type="button" aria-pressed={i===0?'true':'false'}>{label}</button>)}</div>
+  <div class="map-copy" aria-live="polite">{steps.map(([,s])=><div>{s}</div>)}</div>
+  <small>기능을 설명하기 위해 구조와 크기를 단순화했다.</small>
+</figure>
+<style is:global>
+.organ-map{background:#102e39;border-radius:13px;margin:1.5rem 0;padding:1rem;color:#eef5f6;font:1rem/1.6 system-ui,sans-serif;word-break:keep-all}
+.organ-map figcaption{color:white;font-size:1.12rem;text-align:left;margin:0 0 .7rem;font-weight:700}
+.organ-map svg{width:100%;max-width:490px;margin:auto;display:block;font:600 16px system-ui;text-anchor:middle}
+.organ-map[data-route="0"] .map-b,.organ-map[data-route="1"] .map-a{opacity:.53}
+.organ-map .map-keys{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
+.organ-map button{background:none;border:1px solid #82b6b5;border-radius:6px;color:white;font:inherit;cursor:pointer;padding:.4rem .8rem}
+.organ-map button[aria-pressed=true]{background:#79dfc5;color:#102e39}
+.organ-map button+button[aria-pressed=true]{background:#ffc477;border-color:#ffc477}
+.organ-map small{display:block;font-size:.85rem;color:#b6cdd2;margin-top:.5rem}
+</style>
+<script>
+for(const fig of document.querySelectorAll<HTMLElement>('.organ-map')){
+  const buttons=fig.querySelectorAll('button')
+  const notes=fig.querySelectorAll<HTMLElement>('.map-copy div')
+  function show(k:number){
+    fig.dataset.route=String(k)
+    buttons.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===k)))
+    notes.forEach((el,i)=>el.hidden=i!==k)
+  }
+  buttons.forEach((el,i)=>el.addEventListener('click',()=>show(i)))
+  show(0)
+}
+</script>

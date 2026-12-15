@@ -1,0 +1,67 @@
+---
+title: "배터리까지가 장기의 크기다"
+part: p1
+order: 3
+question: "심박조율기를 오래 쓰는데 심장 펌프에는 왜 바깥 전원이 필요할까?"
+goals: ["전력과 에너지를 구분한다.","몸 안에 넣는 부분과 밖으로 남기는 부분 사이의 절충을 설명한다."]
+status: draft
+updated: 2026-12-15
+asOf: 2026-12-15
+---
+
+심장에 전기를 보내는 일과 심장 대신 피를 보내는 일은 소리만 비슷하다. 전자는 근육이 수축할 계기를 준다. 후자는 압력차를 이기고 피를 밀어내는 일까지 떠맡는다.<Claim level="official" />[^a9][^a12]
+
+윤호가 전동 의족의 무게를 물을 때도 모터만 저울에 올리면 이야기가 끝나지 않는다. 발목에서 쓸 에너지를 누군가 들고 걸어야 한다.
+
+## 평균과 순간 최대
+
+<Term en="power" tip="단위 시간 동안 전달하거나 소비하는 에너지다.">전력</Term>은 일이 얼마나 빨리 벌어지는지를 말한다. 와트시로 표시한 에너지는 전력에 시간을 곱해 얻는다. 대기 시간이 긴 장치의 지속 시간은 대기 전력에도 민감하다. 반면 한순간에 큰 힘이 필요한 장치라면 평균 소비전력이 낮아도 순간 출력을 감당해야 한다.
+
+<BodyLab mode="power" />
+
+가상 장치가 작동할 때 12와트, 쉴 때 2와트를 쓰고 전체 시간의 20%만 작동한다면 평균은 4와트다. 사용 가능한 에너지가 40와트시면 계산상 10시간이다. 항상 켜져 있어야 하는 순환 펌프에는 이 휴식 가정을 옮겨 쓸 수 없다.[^model]
+
+## 피부를 사이에 둔 세 가지 선택
+
+| 방식 | 몸 안에 남는 부분 | 치러야 할 비용 |
+|---|---|---|
+| 이식 전지 | 전지와 전자회로 | 유한한 용량과 교체 부담 |
+| 피부를 통과하는 선 | 장치와 연결부 | 외부 장비를 휴대하고 관통 부위를 관리한다 |
+| 무선 전력 전달 | 수신부와 변환 회로 | 거리와 정렬에 따라 손실이 달라지고 열을 관리해야 한다 |
+
+작은 전지를 쓰려면 소비를 줄이거나 에너지를 더 자주 보충해야 한다. 무선으로 옮길 때 송신부에 넣은 전력이 모두 수신부에서 나오지는 않는다. 장기간 쓰는 이식기기에는 출력뿐 아니라 열을 조직에 얼마나 전달하는지도 설계 조건이다.<Claim level="peer" />[^a4] <Claim level="peer" />[^a93]
+
+## 심장은 무엇으로 일하는가
+
+심박조율기가 전기 자극을 주면 심근은 대사를 통해 얻은 에너지로 수축한다. 같은 가슴에 넣더라도 [보조 펌프](../lvad/)는 모터가 회전하며 혈액에 에너지를 준다. 공기로 움직이는 [인공 심장](../total-heart/)이라면 공기를 압축하는 기계를 바깥에 두기도 한다. 가슴 안 사진만 보아서는 전체 장치가 얼마나 큰지 알기 어렵다.
+
+전동 팔다리에는 무게가 놓이는 위치까지 중요하다. 무릎 가까이에 붙인 질량과 발끝에 붙인 같은 질량은 다리를 휘두를 때 서로 다른 부담을 준다. [발목의 일](../ankle/)에서 다시 계산한다.<Claim level="peer" />[^a100]
+
+<Box kind="summary">
+
+1. 전력은 단위 시간당 에너지다.
+2. 대기 전력도 지속 시간을 제한한다.
+3. 순간 출력과 평균 전력은 각각 확인한다.
+4. 전원 위치에 따라 피부와 열의 문제가 달라진다.
+5. 근육에 신호를 주는 일과 펌프를 돌리는 일은 다르다.
+
+</Box>
+
+<Quiz
+  q="짧게 움직이고 오래 대기하는 장치의 사용 시간을 추정하려면?"
+  choices={["각 상태의 소비전력과 지속 시간 모두","순간 최대 전력과 모터의 무게","배터리의 전압과 충전기 크기","작동 중 전력과 하루 대기 횟수"]}
+  answer={0}
+  why="각 상태에서 소비한 에너지를 더한다. 대기 횟수만으로는 대기 중 소모량을 알 수 없다."
+/>
+
+[^a9]: [Pacemakers - How They Work  ·  NHLBI, NIH](https://www.nhlbi.nih.gov/health/pacemakers/how-it-works) (2026-12-15 확인).
+
+[^a12]: [Total Artificial Heart - How Does It Work?  ·  NHLBI, NIH](https://www.nhlbi.nih.gov/health/total-artificial-heart/how-it-works) (2026-12-15 확인).
+
+[^model]: 이 책의 교육용 가정과 산술 예시(2026-12-15). 본문에 표시한 조건을 사용했다.
+
+[^a4]: [Minimally invasive power sources for implantable electronics](https://pubmed.ncbi.nlm.nih.gov/38854488/) (2026-12-15 확인).
+
+[^a93]: [Risk Factors for Device-Related Infections in Patients with Centrifugal-Flow Fully Magnetically Levitated Left Ventricular Assist Devices](https://pubmed.ncbi.nlm.nih.gov/43113015/) (2026-12-15 확인).
+
+[^a100]: [Effects of prosthetic mass distribution on metabolic costs and walking symmetry](https://pubmed.ncbi.nlm.nih.gov/22977207/) (2026-12-15 확인).

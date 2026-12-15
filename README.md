@@ -62,6 +62,7 @@
 | 불로장생 | [불로장생](https://loong-kid.github.io/industry-books/longevity/) | 늦추기 · 되돌리기 · 갈아 끼우기 · 몸을 넘어서기, 서른 살의 남은 해 54년에서 1,490년까지 |
 | 불로장생 | [세포 재프로그래밍](https://loong-kid.github.io/industry-books/reprogramming/) | 야마나카 인자와 만능성, 노화 시계, 생쥐 수명 연구와 ER-100 시신경 임상 |
 | 불로장생 | [노화 늦추기](https://loong-kid.github.io/industry-books/slow-aging/) | 건강수명과 노화 시계, 운동과 열량 제한, 만성질환 예방과 노화 개입 임상시험 |
+| 불로장생 | [기계와 몸](https://loong-kid.github.io/industry-books/body-machines/) | 인공장기와 감각 보철, 의수·의족의 구조와 신경 연결, 재활과 장기 사용 |
 
 ## 만들기
 

@@ -1,0 +1,59 @@
+---
+title: "왼쪽 심실에 우회로를 놓다"
+part: p2
+order: 8
+question: "강한 펌프를 달아도 오른쪽 심실이 중요한 이유는 무엇일까?"
+goals: ["피가 좌심실에서 대동맥으로 가는 두 길을 그린다.","펌프의 설계 변화와 연구의 복합 결과를 연결한다."]
+status: draft
+updated: 2026-12-15
+asOf: 2026-12-15
+---
+
+한쪽으로 피를 보내는 힘이 약해졌다. 몸에 있는 심장을 그대로 두고, 그 안으로 들어온 피가 다른 길로도 나갈 수 있게 한다. <Term en="left ventricular assist device, LVAD" tip="좌심실의 피를 받아 대동맥으로 보내는 펌프다.">좌심실 보조장치</Term>의 기본 구상이다.[^a83]
+
+## 병렬인 길과 직렬인 길
+
+좌심실에서 대동맥판을 지나는 길 옆에 유입관, 펌프, 유출 인조혈관을 통과하는 길이 생긴다. 자기 심장이 얼마나 기여하는지는 상황에 따라 달라진다. 펌프 표시 유량과 몸 전체가 받는 유량을 같은 값으로 두기 어려운 이유다.
+
+<BodyMap kind="pump" />
+
+반면 우심실에서 폐를 거쳐 좌심실에 이르는 구간은 앞뒤로 이어진다. 우심실이 약해 폐를 통과하는 피가 부족하면 왼쪽 펌프에 들어올 피도 부족해진다. 왼쪽의 압력이 낮아지면서 심실 사이 벽의 위치가 달라져 오른쪽 수축에 영향을 줄 수도 있다.<Claim level="peer" />[^a70]
+
+<BodyLab mode="flow" />
+
+실습에서 왼쪽이 더 많이 내보내면 왼쪽에 들어오기 전 구간의 저장량이 줄어든다. 실제 몸에서는 압력과 정맥 환류, 펌프가 받는 부하가 동시에 변하므로 차이가 무한히 쌓이지 않는다. 어느 한쪽의 최대 출력으로 안정된 순환을 설명할 수 없다는 계산이다.
+
+## 회전자를 띄운 이유
+
+축류형은 회전축 방향으로 피를 보낸다. 원심형은 피를 중심에서 바깥으로 보낸다. 자기력으로 회전자를 지지하면 직접 맞닿는 베어링을 줄이고 혈액이 지나는 틈을 달리 설계할 수 있다. 펌프 혈전과 혈액 손상을 줄이려는 시도다. 두 완제품을 비교한 임상 결과에서 자석 하나의 효과만 떼어낼 수는 없다.<Claim level="peer" />[^a11]
+
+MOMENTUM 3 연장 연구에서는 이식 또는 회복에 이르거나, 중대한 장애를 남긴 뇌졸중이나 펌프 교체 재수술 없이 장치로 생존하는 결과를 평가했다. 5년 추정치는 완전 자기부상 원심형 54.0%, 축류형 29.7%였다. 이식 후 2년에 여전히 보조를 받던 536명 가운데 477명이 연장 분석에 자료를 제공했다.<Claim level="peer" />[^a11]
+
+## 가슴 밖의 장치
+
+피부를 통과하는 <Term en="driveline" tip="몸 안의 펌프를 바깥 전원과 제어기에 잇는 선이다.">구동선</Term>은 휴대할 장비와 감염 위험을 함께 가져온다. 혈액에 닿는 펌프가 개선돼도 이 접점은 남는다. 집에 머문 날, 재입원, 돌봄 부담이 사용자에게는 생존곡선 옆의 또 다른 결과다.<Claim level="peer" />[^a93]
+
+<Box kind="summary">
+
+1. 좌심실과 대동맥 사이에 또 하나의 길이 생긴다.
+2. 오른쪽 심실이 왼쪽으로 갈 피를 공급한다.
+3. 회전자 지지 방식은 혈액과의 접촉을 바꾼다.
+4. 복합 결과를 단순 생존율로 읽지 않는다.
+5. 구동선이 피부를 통과하는 지점도 중요하다.
+
+</Box>
+
+<Quiz
+  q="왼쪽 펌프의 능력이 충분한데 우심실 기능이 떨어지면 먼저 생길 수 있는 제약은?"
+  choices={["폐를 거쳐 왼쪽에 오는 피의 부족","왼쪽 펌프로 들어오는 피의 과잉","대동맥에서 폐로 가는 혈액의 차단","오른쪽 펌프 전원의 물리적 단절"]}
+  answer={0}
+  why="폐순환을 지나야 왼쪽이 채워진다. 왼쪽 펌프만 붙인 경우 우심실은 여전히 자기 근육으로 일한다."
+/>
+
+[^a83]: [Ventricular assist device (VAD) - About - Mayo Clinic](https://www.mayoclinic.org/tests-procedures/ventricular-assist-device/about/pac-20384529) (2026-12-15 확인).
+
+[^a70]: [Pathophysiology, diagnosis and management of right ventricular failure: A state of the art review of mechanical support devices](https://pubmed.ncbi.nlm.nih.gov/38944261/) (2026-12-15 확인).
+
+[^a11]: [Five-Year Outcomes in Patients With Fully Magnetically Levitated vs Axial-Flow Left Ventricular Assist Devices in the MOMENTUM 3 Randomized Trial](https://pubmed.ncbi.nlm.nih.gov/36074476/) (2026-12-15 확인).
+
+[^a93]: [Risk Factors for Device-Related Infections in Patients with Centrifugal-Flow Fully Magnetically Levitated Left Ventricular Assist Devices](https://pubmed.ncbi.nlm.nih.gov/43113015/) (2026-12-15 확인).

@@ -1,0 +1,200 @@
+---
+const labs = {
+  power: { title: '보이지 않는 대기 전력', goal: '작동 시간 비율을 줄이고 대기 전력을 높여 본다.', limits: '배터리의 표시 용량 전부를 사용하고 전력 변환 손실은 없다고 가정한다.',
+    fields: [["사용 가능 에너지",10,80,40,5,"Wh"],["작동 시간 비율",0,100,20,5,"%"],["대기 전력",1,10,2,1,"W"]] },
+  follow: { title: '평가를 마친 사람과 처음 시작한 사람', goal: '연락이 닿지 않은 사람을 늘려 가능한 범위를 본다.', limits: '시작 인원은 20명이다. 개선된 사람은 평가를 마친 인원 안에서만 바꿀 수 있다.',
+    fields: [["평가를 마친 사람",1,20,15,1,"명"],["개선이 확인된 사람",0,15,12,1,"명"]] },
+  flow: { title: '두 펌프 사이에 남은 양', goal: '왼쪽과 오른쪽의 유량을 맞춘 뒤 한쪽만 바꾼다.', limits: '우심장에서 폐를 거쳐 좌심장으로 이어지는 구간의 1분간 순변화다. 압력 변화와 다른 혈류 경로는 생략했다.',
+    fields: [["오른쪽에서 유입",3,6,5,0.1,"L/분"],["왼쪽에서 유출",3,6,5.3,0.1,"L/분"]] },
+  clearance: { title: '농도와 청소율', goal: '출구 농도를 입구 농도와 같게 맞춰 본다.', limits: '물의 순이동이 없고 한 종류의 용질만 있는 모형이다. 실제 처방과 투석 적절도를 계산할 수 없다.',
+    fields: [["통과 유량",50,400,200,10,"mL/분"],["입구 대비 출구 농도",0,100,40,5,"%"]] },
+  diffusion: { title: '조직 깊이와 확산 시간', goal: '거리가 두 배, 세 배가 될 때 시간을 비교한다.', limits: '흐름과 소비가 없고 매질의 확산계수가 일정할 때의 상대 시간이다.',
+    fields: [["기준 대비 거리",1,5,3,0.5,"배"]] },
+  torque: { title: '팔꿈치에서 멀어진 그릇', goal: '물체 무게를 고정하고 팔꿈치에서 멀리 옮긴다.', limits: '정지한 물체의 무게만 고려한다. 팔과 의수 무게, 근육 힘은 생략했다.',
+    fields: [["물체의 무게",1,20,10,1,"N"],["축에서 수평 거리",5,50,20,5,"cm"]] },
+  lever: { title: '손끝의 힘을 얻는 대가', goal: '케이블 이동량을 그대로 두고 손끝 이동량만 줄인다.', limits: '마찰과 스프링이 없고 입력과 출력이 각각 일정한 방향으로 움직이는 이상적인 지레다.',
+    fields: [["당기는 힘",2,20,10,1,"N"],["케이블 이동",1,6,4,0.5,"cm"],["손끝 이동",0.5,4,1,0.5,"cm"]] },
+  errors: { title: '멈춤만 알아맞히는 의수', goal: '잘못 열리는 횟수와 놓친 명령을 따로 바꿔 본다.', limits: '정지 95구간과 열기 5구간을 따로 센다. 연속 동작의 시간적 관계는 생략했다.',
+    fields: [["열기를 알아본 구간",0,5,0,1,"개"],["정지 중 잘못 연 구간",0,95,0,1,"개"]] },
+  grip: { title: '컵을 잡을 수 있는 힘의 범위', goal: '마찰계수를 낮추고 양쪽에서 누르는 힘을 바꿔 본다.', limits: '무게 4N인 가상 물체다. 양쪽 힘은 같고 한쪽이 6N에 이르면 변형된다. 실제 의수의 안전 기준을 뜻하지 않는다.',
+    fields: [["마찰계수",0.1,1,0.5,0.05,""],["한쪽에서 누르는 힘",0,12,5,0.5,"N"]] },
+  steps: { title: '한 걸음 주기에 포개지는 두 발', goal: '한쪽 입각 시간을 줄여 양발 지지 구간을 찾는다.', limits: '각각의 발이 반 주기 차이로 닿고 공중에 두 발이 모두 뜨지 않는 보행 모형이다.',
+    fields: [["왼발 입각 비율",50,75,62,1,"%"],["오른발 입각 비율",50,75,60,1,"%"]] },
+  pressure: { title: '같은 힘이 모이는 면적', goal: '힘을 유지하고 접촉 면적을 절반으로 줄인다.', limits: '평면에 수직으로 균일한 힘이 걸린 모형이다. 실제 피부의 안전 압력이나 착용 시간을 제시하지 않는다.',
+    fields: [["수직 힘",100,500,300,25,"N"],["접촉 면적",50,250,150,5,"cm²"]] },
+  spring: { title: '발이 한 걸음에서 돌려준 일', goal: '반환율을 최대로 올린 뒤 순일이 양수가 되는지 살핀다.', limits: '외부 전원이 없는 이상화한 발의 한 주기다. 돌려준 일에서 흡수한 일을 뺀다.',
+    fields: [["흡수한 에너지",5,40,20,1,"J"],["반환율",0,100,80,5,"%"]] },
+  service: { title: '내가 장치를 쓸 수 있었던 날', goal: '수리 기간이 같을 때 대여가 가능한 날을 바꿔 본다.', limits: '가상의 1년 365일 중 겹치지 않는 기간이다. 대여품은 같은 활동을 지원한다고 가정한다.',
+    fields: [["수리에 걸린 기간",0,90,21,1,"일"],["대여품으로 지낸 기간",0,21,7,1,"일"],["그 밖에 쓰지 못한 날",0,60,5,1,"일"]] }
+} as const
+type Mode = keyof typeof labs
+const {mode}=Astro.props as {mode:Mode}
+const {title,goal,limits,fields}=labs[mode]
+---
+<figure class="body-lab" data-bm={mode}>
+  <figcaption>{title}</figcaption>
+  <section>
+    {fields.map(([name,min,max,value,step,unit])=>
+      <label><span>{name}</span><output>{value} {unit}</output>
+        <input type="range" aria-label={name} min={min} max={max} value={value} step={step} data-unit={unit}/>
+      </label>)}
+    <div class="bm-draw" aria-hidden="true"></div>
+    <div class="bm-result" aria-live="polite"></div>
+    <div class="bm-actions"><button type="button">처음으로</button><span>{goal}</span></div>
+    <small>교육용 가정 · {limits}</small>
+    <noscript>슬라이더를 사용하려면 자바스크립트가 필요하다.</noscript>
+  </section>
+</figure>
+<style is:global>
+.body-lab{margin:1.7rem 0;border:1px solid #73948d82;border-radius:14px;overflow:hidden;background:#477a7507;font:1rem/1.6 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.body-lab figcaption{margin:0;background:#153e48;color:white;text-align:left;font-size:1.13rem;font-weight:700;padding:.8rem 1.2rem}
+.body-lab section,.body-lab .bm-draw{display:grid;grid-template-columns:minmax(0,1fr);padding:1rem;gap:1rem}
+.body-lab label{display:grid;grid-template-columns:1fr auto;gap:.3rem}
+.body-lab input{width:100%;height:24px;grid-column:1/-1;accent-color:#177c72;margin:0;cursor:pointer}
+.body-lab output,.body-lab .bm-result{font-weight:650;font-variant-numeric:tabular-nums}
+.body-lab .bm-draw{background:#102e39;color:#f7f4e9;border-radius:9px;gap:.65rem;font-size:.94rem}
+.body-lab .bm-draw:empty{display:none}
+.body-lab svg{width:100%;max-height:200px;display:block;margin:auto}
+.body-lab .bm-bar{background:#ffffff25;border-radius:3px;overflow:hidden;margin-top:.22rem}
+.body-lab .bm-bar i{height:12px;display:block}
+.body-lab .bm-result{padding:.8rem 1rem;background:#62ac9e24;border-radius:9px}
+.body-lab .bm-actions{display:flex;gap:.8rem;align-items:center;font-size:.96rem}
+.body-lab button{background:transparent;padding:.45rem .8rem;border:1px solid #7f928e;border-radius:6px;cursor:pointer;color:inherit;flex-shrink:0;font:inherit}
+.body-lab button:hover{background:#116858;color:white}
+.body-lab small{font-size:.85rem;opacity:.9}
+</style>
+<script>
+const teal='#7de2cc', gold='#ffbf71'
+const f=(x:number)=>String(Number(x.toFixed(2)))
+for(const root of document.querySelectorAll<HTMLElement>('.body-lab')){
+  const mode=root.dataset.bm
+  const inputs=Array.from(root.querySelectorAll('input'))
+  const diagram=root.querySelector<HTMLElement>('.bm-draw')!
+  const result=root.querySelector<HTMLElement>('.bm-result')!
+  const bound=mode==='service'||mode==='follow'
+  function bar(title:string,v:number,limit:number,unit:string,color=teal){
+    const box=document.createElement('div'), track=document.createElement('div'), fill=document.createElement('i')
+    box.textContent=title+'  '+f(v)+' '+unit
+    track.className='bm-bar'
+    fill.style.width=f(v/limit*100)+'%'
+    fill.style.background=color
+    track.append(fill)
+    box.append(track)
+    diagram.append(box)
+  }
+  // Only slider numbers and constant labels are used in the diagrams.
+  function chart(content:string){
+    diagram.innerHTML='<svg viewBox="0 0 320 135" fill="none" font-family="system-ui" font-size="15">'+content+'</svg>'
+  }
+  function update(){
+    if(bound)inputs[1].max=inputs[0].value
+    const [a,b,c]=inputs.map(el=>{
+      el.parentElement!.querySelector('output')!.textContent=el.value+' '+el.dataset.unit
+      return el.valueAsNumber
+    })
+    diagram.replaceChildren()
+    let out=''
+    switch(mode){
+      case 'power':{
+        const active=12*b/100,wait=c*(100-b)/100
+        bar('작동 중 기여분',active,12,'W')
+        bar('대기 중 기여분',wait,12,'W',gold)
+        out='작동할 때 12 W인 장치의 평균은 '+f(active+wait)+' W다. '+a+' Wh로 약 '+f(a/(active+wait))+'시간 작동한다.'
+        break
+      }
+      case 'follow':
+        bar('평가를 마친 사람 중 개선',100*b/a,100,'%')
+        bar('시작한 사람 중 확인된 개선',5*b,100,'%',gold)
+        out='확인된 '+b+'명에 미평가 '+(20-a)+'명을 감안하면 전체 개선 비율의 가능한 범위는 '+5*b+'~'+5*(b+20-a)+'%다.'
+        break
+      case 'flow':{
+        const delta=Math.round((a-b)*1000)
+        bar('폐 쪽으로 들어온 양',a,6,'L')
+        bar('전신으로 나간 양',b,6,'L',gold)
+        out='1분 동안 두 펌프 사이의 혈액량이 '+(delta===0?'그대로다.':Math.abs(delta)+' mL '+(delta>0?'늘어난다.':'줄어든다.'))+' 한쪽 유량만으로 양쪽의 균형을 알 수 없다.'
+        break
+      }
+      case 'clearance':
+        bar('입구 농도 기준',100,100,'%')
+        bar('출구에 남는 농도',b,100,'%',gold)
+        out='제거된 비율은 '+(100-b)+'%다. 청소율은 '+a+' × '+f(1-b/100)+' = '+f(a*(100-b)/100)+' mL/분이다.'
+        break
+      case 'diffusion':
+        bar('상대 거리',a,5,'배')
+        bar('상대 시간',a*a,25,'배',gold)
+        out='거리 '+a+'배에 필요한 대표 확산 시간은 '+a+' × '+a+' = '+f(a*a)+'배다. 두 막대는 각각 최대 5배와 25배 기준이다.'
+        break
+      case 'torque':{
+        const x=34+b*4.7, y=48+a*2.3
+        chart(`<path d="M34 7V49H${x}" stroke="${teal}" stroke-width="12" stroke-linejoin="round"/>
+        <circle cx="34" cy="49" r="10" fill="white"/>
+        <path d="M${x-22} 20h44q-5 22-22 22t-22-22" fill="${gold}"/>
+        <path d="M${x} 49V${y}m-6-6 6 6 6-6" stroke="${gold}" stroke-width="3"/>
+        <path d="M34 99v10m0-5H${x}m0-5v10" stroke="white"/>
+        <g fill="white"><text x="6" y="81">축</text><text x="${x+10}" y="77">${a} N</text><text x="${(34+x)/2}" y="129" text-anchor="middle">${b} cm</text></g>`)
+        out='팔꿈치에 걸리는 돌림힘은 '+a+' N × '+f(b/100)+' m = '+f(a*b/100)+' N·m다.'
+        break
+      }
+      case 'lever':{
+        const force=a*b/c
+        bar('입력',a,Math.max(a,force),'N')
+        bar('출력',force,Math.max(a,force),'N',gold)
+        out='손끝의 힘은 '+f(force)+' N으로 입력의 '+f(b/c)+'배다. 양쪽의 일은 '+f(a*b/100)+' J로 같다.'
+        break
+      }
+      case 'errors':
+        bar('전체 정확도',95-b+a,100,'%')
+        bar('열기 명령을 알아본 비율',20*a,100,'%',gold)
+        out='열기를 '+(5-a)+'번 놓치고 정지 중에 '+b+'번 잘못 열었다. 전체 '+(95-b+a)+'구간을 맞혔다.'
+        break
+      case 'grip':{
+        const need=2/a
+        const end=Math.max(12,need)
+        const x=(n:number)=>20+280*n/end
+        chart(`<rect x="20" y="52" width="280" height="25" fill="#56717e"/>
+        <rect x="${x(6)}" y="52" width="${300-x(6)}" height="25" fill="#b06355"/>
+        <rect x="${x(need)}" y="52" width="${Math.max(0,x(6)-x(need))}" height="25" fill="${teal}"/>
+        <path d="M${x(b)} 44v41" stroke="white" stroke-width="4"/>
+        <path d="M${x(need)} 47v35" stroke="${gold}" stroke-width="2" stroke-dasharray="4 2"/>
+        <g fill="white"><text x="20" y="26">흰 선 · 현재 힘</text><text x="300" y="26" text-anchor="end" fill="${gold}">점선 · 미끄럼 경계</text>
+        <text x="20" y="101">0 N</text><text x="300" y="101" text-anchor="end">${f(end)} N</text>
+        <text x="20" y="128" fill="${teal}">초록 · 유지 가능</text><text x="300" y="128" text-anchor="end" fill="#ffb8aa">빨강 · 변형</text></g>`)
+        out='필요한 최소 힘은 한쪽당 '+f(need)+' N이다. '+(need>=6?'미끄럼과 변형을 동시에 피할 수 없다.':b>=6?'컵이 변형된다.':b<need?'힘이 부족해 미끄러진다.':'이 모형에서는 컵이 유지된다.')
+        break
+      }
+      case 'steps':
+        chart(`<g fill="white"><text x="17" y="21">왼발 · ${a}%</text><text x="17" y="78">오른발 · ${b}%</text>
+        <text x="17" y="130">0</text><text x="160" y="130" text-anchor="middle">50%</text><text x="303" y="130" text-anchor="end">100%</text></g>
+        <path d="M17 39H303M17 96H303" stroke="#ffffff35" stroke-width="20"/>
+        <path d="M17 39h${2.86*a}" stroke="${teal}" stroke-width="20"/>
+        <path d="M17 96h${2.86*(b-50)}M160 96H303" stroke="${gold}" stroke-width="20"/>
+        <path d="M160 14V112" stroke="white" stroke-dasharray="3 3"/>`)
+        out='색이 있는 부분이 입각기다. 양발이 함께 닿는 시간은 한 주기의 '+(a+b-100)+'%다. 오른발은 이전 주기부터 이어진다.'
+        break
+      case 'pressure':
+        bar('현재 면적의 평균 압력',10*a/b,100,'kPa')
+        bar('면적 250 cm²에서의 평균',10*a/250,100,'kPa',gold)
+        out=a+' N을 '+b+' cm²에 나누면 평균 '+f(10*a/b)+' kPa이다. 어느 한 곳의 실제 압력은 알 수 없다.'
+        break
+      case 'spring':
+        bar('흡수',a,40,'J')
+        bar('반환',a*b/100,40,'J',gold)
+        out='외부에 한 순일은 '+f(a*b/100)+' − '+a+' = '+f(a*b/100-a)+' J이다.'
+        break
+      case 'service':
+        bar('대체 장치가 없을 때',365-a-c,365,'일')
+        bar('대여 기간을 포함할 때',365-a+b-c,365,'일',gold)
+        out='대여로 '+b+'일을 확보했다. 사용 가능한 날은 '+(365-a+b-c)+'일, 쓰지 못한 날은 '+(a-b+c)+'일이다.'
+        break
+    }
+    result.textContent=out
+  }
+  root.addEventListener('input',update)
+  root.querySelector('button')!.addEventListener('click',()=>{
+    if(bound)inputs[1].max=inputs[0].defaultValue
+    inputs.forEach(el=>el.value=el.defaultValue)
+    update()
+  })
+  update()
+}
+</script>

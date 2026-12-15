@@ -1,0 +1,61 @@
+---
+title: "혈관을 만들 수 있는데 왜 간은 못 찍을까"
+part: p4
+order: 19
+question: "살아 있는 조직을 크게 만들면 어떤 운반 문제가 생길까?"
+goals: ["조직공학 혈관의 개통성을 해석한다.","혈관망의 모양과 관류 기능을 구별한다."]
+status: draft
+updated: 2026-12-15
+asOf: 2026-12-15
+---
+
+혈관은 속이 비어 있어야 제 일을 한다. 반대로 간을 단면으로 자르면 세포와 혈관과 담즙이 흐르는 길이 빽빽하게 얽혀 있다. 두 구조를 같은 축척으로 줄이거나 키우면 생기는 문제부터 다르다.
+
+## 세포가 만들고 빠져나간 자리
+
+세포가 만든 세포외기질을 구조물로 남기고 세포 성분을 제거해 혈관으로 쓰는 접근이 있다. 기계적으로 혈압을 버티는지와 혈액이 안에서 굳지 않고 계속 흐르는지를 함께 본다. 흐름이 열린 상태를 <Term en="patency" tip="혈액이 목표 통로를 통해 계속 흐를 수 있는 상태다.">개통성</Term>이라고 한다.<Claim level="official" />[^a32]
+
+미국 FDA는 팔다리 동맥이 손상돼 급히 혈류를 복원해야 하고 자기 정맥 이식이 어려운 특정 성인에게 Symvess를 승인했다. 단일군 연구 54명 중 30일에 추가 개입 없이 개통된 사람은 36명, 추가 개입으로 유지한 경우까지 포함하면 39명이었다. 혈전과 파열 등 심각한 위험도 검토한다.<Claim level="official" />[^a32]
+
+## 같은 구조를 투석에 쓴다면
+
+투석 통로는 반복해서 사용할 수 있어야 한다. 2026년 발표된 242명 무작위시험에서 무세포 조직공학 혈관과 자기 동정맥루의 6개월 기능적 개통률은 각각 81.3%, 66.4%였다. 12개월 이차 개통률은 67.5%, 62.2%였다. 시점뿐 아니라 무엇을 개통으로 보았는지도 달라졌다.<Claim level="peer" />[^a31]
+
+외상에서 급히 피를 보내는 상황과 투석을 반복하는 상황은 다른 질문이다. 한 용도의 승인과 다른 용도의 시험을 합쳐 모든 혈관을 대체할 수 있다고 넓힐 수 없다.
+
+## 굵은 관에서 세포 하나까지
+
+<Term en="perfusion" tip="혈액이나 배양액이 조직 안의 통로를 통해 흘러 물질을 주고받는 과정이다.">관류</Term>가 없으면 가운데 세포까지 산소가 퍼져 가야 한다. 확산만으로 이동하는 대표 시간은 거리를 제곱한 값에 비례한다. 같은 조건에서 거리가 3배가 되면 시간은 약 9배다.[^model]
+
+<BodyLab mode="diffusion" />
+
+장기 모양을 정교하게 출력해도 가는 통로들이 막혀 있거나 입구와 출구가 지름길로 이어지면 세포 사이를 지나지 않고 액체만 빠져나간다. 산소와 영양분이 어디까지 갔는지, 노폐물은 빠지는지, 서로 다른 세포가 제자리에서 성숙해 일하는지를 확인해야 한다.<Claim level="peer" />[^a29][^a99]
+
+간에서는 만들어진 담즙이 혈액과 섞이지 않고 나갈 길까지 필요하다. 이 문제를 하나의 관보다 복잡하게 만드는 것은 선의 개수와 더불어 서로 만나야 하는 길과 만나면 안 되는 길의 구분이다.
+
+<Box kind="summary">
+
+1. 무세포 혈관에는 세포가 만든 구조가 남는다.
+2. 개통성을 정의한 방식을 본다.
+3. 사용 목적마다 요구하는 기능이 달라진다.
+4. 조직이 두꺼워지면 확산에 시간이 더 든다.
+5. 실제 관류와 출력한 모양을 따로 평가한다.
+
+</Box>
+
+<Quiz
+  q="장기 모형의 출구에서 액체가 빠르게 나왔다. 추가로 확인할 핵심은?"
+  choices={["가운데 세포에도 산소가 도달했는가","바깥 표면에 실제 장기의 색이 났는가","출구가 입구보다 넓게 그려져 있는가","굵은 통로가 한 방향으로 정렬됐는가"]}
+  answer={0}
+  why="지름길로만 액체가 흐를 수 있다. 출구 유량과 조직 깊은 곳의 물질 전달은 다르다."
+/>
+
+[^a32]: [FDA Approves First Acellular Tissue Engineered Vessel to Treat Vascular Trauma in Extremities  ·  FDA](https://www.fda.gov/news-events/press-announcements/fda-approves-first-acellular-tissue-engineered-vessel-treat-vascular-trauma-extremities) (2026-12-15 확인).
+
+[^a31]: [Bioengineered acellular tissue engineered vessels versus autogenous fistulae for haemodialysis access: a multicentre, randomised, controlled, phase 3 trial](https://pubmed.ncbi.nlm.nih.gov/42613284/) (2026-12-15 확인).
+
+[^model]: 이 책의 교육용 가정과 산술 예시(2026-12-15). 본문에 표시한 조건을 사용했다.
+
+[^a29]: [Getting Blood out of a Stone: Vascularization via Spheroids and Organoids in 3D Bioprinting](https://pubmed.ncbi.nlm.nih.gov/40358189/) (2026-12-15 확인).
+
+[^a99]: [Methods for vascularization and perfusion of tissue organoids](https://pubmed.ncbi.nlm.nih.gov/35333952/) (2026-12-15 확인).
