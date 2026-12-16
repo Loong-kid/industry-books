@@ -1,0 +1,56 @@
+---
+title: "한 자석에 보자력이 두 개 적힌 이유"
+part: p1
+order: 4
+question: "자석 사양서의 Br, HcB, HcJ와 에너지곱은 각각 어디에서 읽을까?"
+goals: ["B–H 곡선과 J–H 곡선의 영점을 가른다.","실제 자석 데이터시트에서 서로 다른 물리량을 읽는다."]
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+수현이 받아 든 자석 성적서에는 보자력에 해당하는 값이 두 줄이다. 단위는 모두 kA/m다. 둘 중 큰 것만 구매 기준으로 삼으면 안 될까. 우선 세로축이 무엇인지 확인해야 한다.
+
+## 가로축 하나와 세로축 둘
+
+포화에 가깝게 자화한 시료에 반대 방향의 장을 가한다. 가로축 H는 자석 내부의 자기장 세기다. 세로축으로는 자속밀도 B와 재료의 자화를 나타내는 자기분극 J를 쓴다. 국제단위계에서 둘의 관계는 **B = μ₀H + J**다. μ₀는 진공 투자율이다.<Claim level="press" /> <Claim level="peer" />[^s40][^s75]
+
+H가 0일 때 두 곡선은 같은 높이에서 시작한다. 이때 남은 B가 <Term en="remanent flux density, Br" tip="자화한 시료에서 내부 자기장 H가 0일 때 남는 자속밀도다.">잔류자속밀도</Term>다. H가 반대 방향으로 커지면 μ₀H는 음수가 된다. 그래서 J가 아직 양수일 때 B가 먼저 0이 될 수 있다.
+
+| 성적서 기호 | 보는 위치 | TDK NEOREC42SH의 표기 예 |
+|---|---|---|
+| Br | H가 0인 세로축 | 1,300 ± 30mT |
+| HcB | B가 0인 가로축까지의 거리 | 979 ± 56kA/m |
+| HcJ | J가 0인 가로축까지의 거리 | 1,671kA/m 이상 |
+| (BH)max | 감자곡선에서 B와 H의 곱의 절댓값이 가장 큰 곳 | 326 ± 16kJ/m³ |
+
+제조사의 [원본 특성표](https://product.tdk.com/system/files/dam/doc/product/magnet/magnet/neodymium/catalog/magnet_neo_neorec42sh_en.pdf)에는 온도별 곡선도 실려 있다. 허용 범위로 적은 값과 하한으로 제시한 값의 부호를 구별한다.<Claim level="press" />[^s40]
+
+<DyLab mode="curves" />
+
+## HcJ가 클수록 무조건 좋은가
+
+<Term en="intrinsic coercivity, HcJ" tip="역방향 자기장을 키울 때 자기분극 J가 0이 되는 장의 크기다.">고유보자력</Term>은 반전 저항을 비교하는 중요한 지표다. 다만 자석 일부가 돌이키기 어렵게 바뀌는 지점은 J 전체가 0이 되기 전에도 나타난다. 급격한 꺾임이 시작되는 구간을 곡선의 무릎이라고 한다.
+
+<Term en="maximum energy product" tip="감자곡선의 제2사분면에서 자속밀도와 자기장 세기 곱의 절댓값이 가장 큰 값이다.">최대 에너지곱</Term>은 일정한 자기 회로에 필요한 자석 부피를 비교하는 단서다. 모터의 출력이나 연속 사용 온도는 이 값 하나로 결정할 수 없다.
+
+<Box kind="summary">
+
+1. 자속밀도 B와 자기분극 J의 관계에는 H가 들어간다.
+2. H가 0일 때 두 높이가 같다.
+3. HcB와 HcJ의 영점은 다르다.
+4. HcJ에 이르기 전에도 국소 반전이 일어날 수 있다.
+5. 에너지곱과 모터 출력은 서로 다른 물리량이다.
+
+</Box>
+
+<Quiz
+  q="B가 0인데 J는 아직 양수다. 그 순간 어떤 관계가 성립할까?"
+  choices={["음의 μ₀H와 양의 J가 서로 상쇄된다","외부장과 내부장이 모두 사라진다","모든 결정의 자화가 동시에 사라진다","자기분극과 자속밀도가 항상 같다"]}
+  answer={0}
+  why="B는 μ₀H와 J의 합이다. 합이 0이 되는 순간에도 각각의 항은 남을 수 있다."
+/>
+
+[^s40]: [TDK · NEOREC42SH 자기 특성표와 온도별 감자곡선](https://product.tdk.com/system/files/dam/doc/product/magnet/magnet/neodymium/catalog/magnet_neo_neorec42sh_en.pdf#page=1) (2026-12-17 확인).
+
+[^s75]: [Most frequently asked questions about the coercivity of Nd-Fe-B permanent magnets (2021)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8183520/) (2026-12-17 확인).

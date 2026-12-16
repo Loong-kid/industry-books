@@ -1,0 +1,135 @@
+---
+const labs = {
+  curves: {title: 'B와 J가 0을 지나는 두 자리', guide:'역방향 장의 크기가 오른쪽으로 늘어난다. Br를 고정하고 고유보자력을 바꿔 본다.', fields:[['잔류자속밀도 Br',0.8,1.5,1.3,0.05,'T'],['μ₀HcJ',0.8,2.6,2.1,0.05,'T']], note:'설명용 모형이다. x = μ₀|H|일 때 J = Br × (1 − (x / μ₀HcJ)⁶), B = J − x로 각 영점까지 그렸다. 제조사 실측 곡선과 다르다.'},
+  ore: {title:'원광 1톤의 행방',guide:'표의 원료 나에서 시작한다. 원료 가의 조건인 1%, 0.3%, 80%로 바꿔 본다.',fields:[['원광 중 TREO',0.05,2,0.1,0.05,'%'],['TREO 중 Dy₂O₃',0.1,10,6,0.1,'%'],['전 공정 회수율',0,100,60,1,'%']],note:'건조 원광 1,000kg 기준이다. 회수율은 Dy 성분에 적용하며 다른 원소의 판매액은 계산하지 않았다.'},
+  partition:{title:'두 액체 사이의 질량 수지',guide:'분리계수가 같을 때 유기상의 부피를 바꾸면 순도와 회수율이 어느 쪽으로 움직일까.',fields:[['Dy 분배비',0.1,6,2,0.1,''],['이웃 원소 분배비',0.1,6,1,0.1,''],['유기상 부피',0.1,4,1,0.1,'L']],note:'물 1L에 두 원소가 각각 50mg씩 들어 있다. 부피를 바꿔도 각 분배비는 그대로라고 가정한 한 단의 평형이다.'},
+  shell:{title:'결정립을 한가운데서 자르면',guide:'같은 두께의 셸이 작은 결정립에서 차지하는 부피를 비교한다.',fields:[['결정립 반지름',1,4,2.5,0.1,'μm'],['농축층 두께',0,500,100,10,'nm']],note:'그림은 구의 단면이고 계산은 3차원 부피 기준이다. 반지름 r, 두께 t일 때 셸 비율은 1 − (1 − t/r)³이다.'},
+  price:{title:'같은 다섯 해, 두 산화물',guide:'연도를 움직여 두 산화물의 가격과 그 비율을 비교한다.',fields:[['기준 연도',2021,2025,2025,1,'년']],note:'USGS MCS 2026 중희토류 표의 연평균 FOB 가격이다. 2025년은 추정치이며 두 제품의 보증 순도는 다르다.'},
+  ledger:{title:'새로 사는 Dy를 절반으로',guide:'A의 회수율을 80%로 올린 뒤 B가 다시 목표를 만족할 조건을 찾는다.',fields:[['A 절삭분 회수율',0,100,0,1,'%'],['B 확산재 편입률',40,100,80,1,'%'],['B 미편입분 회수율',0,100,0,1,'%'],['B 완성품 속 Dy',0.5,4.2,2.1,0.1,'%']],note:'완성 자석 1.8kg, A의 Dy 4.2%, 가공 수율 75%다. 회수분은 전량 다음 주문에 재사용한다. 열 성능과 경제성은 별도로 평가해야 한다.'}
+} as const
+interface Props { mode: keyof typeof labs }
+const { mode } = Astro.props
+const lab = labs[mode]
+---
+<figure class="dy-lab" data-mode={mode}>
+  <figcaption>{lab.title}</figcaption>
+  <div class="dy-panel">
+    <div>{lab.guide}</div>
+    <div class="dy-controls">
+      {lab.fields.map(([label,min,max,value,step,unit]) =>
+        <label><span>{label}</span><output>{value}{unit}</output>
+          <input type="range" aria-label={label} data-unit={unit} min={min} max={max} value={value} step={step}/>
+        </label>)}
+    </div>
+    <div class="dy-viz" aria-hidden="true"></div>
+    <div class="dy-result" aria-live="polite"></div>
+    <div class="dy-note"><span>{lab.note}</span><button type="button">초기화</button></div>
+  </div>
+</figure>
+<style>
+  .dy-lab{margin:2rem 0;border:1px solid #879ba377;border-radius:12px;overflow:hidden;font-size:1rem;line-height:1.6;word-break:keep-all;font-variant-numeric:tabular-nums}
+  .dy-lab figcaption{background:#163745;color:#fff;text-align:left;margin:0;font-weight:700;font-size:1.15rem;padding:.75rem 1.1rem}
+  .dy-panel{display:grid;gap:1rem;padding:clamp(.7rem,3vw,1.2rem);grid-template-columns:minmax(0,1fr)}
+  .dy-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.7rem 1.6rem}
+  label{display:grid;grid-template-columns:1fr auto;gap:.25rem;font-size:.97rem}
+  output,.dy-result{font-weight:700}
+  input{grid-column:1/-1;width:100%;height:24px;margin:0;accent-color:#138378;cursor:pointer}
+  .dy-viz{background:#102d3b;border-radius:8px}
+  .dy-viz :global(svg){display:block;width:100%;max-height:300px;margin:auto;font:15px system-ui,sans-serif}
+  .dy-note{display:flex;align-items:center;gap:.8rem;font-size:.91rem}
+  button{font:inherit;padding:.45rem .7rem;color:inherit;background:transparent;border:1px solid #82989a;border-radius:7px;white-space:nowrap;cursor:pointer}
+  button:hover{background:#10685c;color:white}
+</style>
+<script>
+for (const root of document.querySelectorAll<HTMLElement>('.dy-lab')) {
+  const inputs=Array.from(root.querySelectorAll('input'))
+  const viz=root.querySelector<HTMLElement>('.dy-viz')!
+  const result=root.querySelector<HTMLElement>('.dy-result')!
+  const mint='#70e6ca', gold='#ffc273', ink='#f0f7f8'
+  const fmt=(n:number,d=2)=>n.toLocaleString('ko-KR',{maximumFractionDigits:d})
+  const label=(x:number,y:number,s:string,c=ink,anchor='start')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${c}">${s}</text>`
+  const line=(x1:number,y1:number,x2:number,y2:number,c='#54727e')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}"/>`
+  const path=(points:string[],c:string)=>`<polyline points="${points.join(' ')}" stroke="${c}" stroke-width="3" fill="none"/>`
+  function update(){
+    const [a,b,c,d]=inputs.map(i=>{
+      const value=i.value+i.dataset.unit
+      i.closest('label')!.querySelector('output')!.value=value
+      i.setAttribute('aria-valuetext',value)
+      return i.valueAsNumber
+    })
+    let svg='',out='',height=212
+    function bars(rows:[string,number,string][],max:number){
+      height=rows.length*61+15
+      rows.forEach(([name,v,unit],i)=>{
+        const y=29+i*61, color=i===1?gold:mint
+        svg+=label(18,y,name)+label(382,y,fmt(v,3)+unit,color,'end')+
+          `<rect x="18" y="${y+10}" width="364" height="10" rx="5" fill="#345160"/><rect x="18" y="${y+10}" width="${364*v/max}" height="10" rx="5" fill="${color}"/>`
+      })
+    }
+    switch(root.dataset.mode){
+      case 'curves': {
+        const j=(x:number)=>a*(1-(x/b)**6)
+        let lo=0,hi=b
+        for(let i=0;i<40;i++){const x=(lo+hi)/2;if(j(x)>x)lo=x;else hi=x}
+        const X=(x:number)=>44+125*x,Y=(v:number)=>167-85*v
+        svg=label(20,22,'T')+label(202,22,'J  자기분극',mint)+label(294,22,'B  자속밀도',gold)
+        for(const v of [0,.5,1,1.5])svg+=line(44,Y(v),376,Y(v))+label(35,Y(v)+5,String(v),ink,'end')
+        for(const x of [0,1,2])svg+=label(X(x),188,String(x),ink,'middle')
+        svg+=label(383,202,'μ₀|H| (T)',ink,'end')
+        for(const end of [b,lo]){
+          const color=end===b?mint:gold
+          svg+=path(Array.from({length:121},(_,i)=>{const x=end*i/120;return X(x)+','+Y(j(x)-(end===b?0:x))}),color)
+          svg+=`<circle cx="${X(end)}" cy="167" r="4" fill="${color}"/>`
+        }
+        const k=1000/(.4*Math.PI)
+        out=`B가 0인 HcB는 약 ${fmt(lo*k,0)}kA/m, J가 0인 HcJ는 약 ${fmt(b*k,0)}kA/m다.`
+        break
+      }
+      case 'ore': {
+        const total=a*10,dy=total*10*b,recovered=dy*c/100
+        bars([['회수한 Dy₂O₃',recovered,'g'],['남은 Dy₂O₃ 환산량',dy-recovered,'g']],dy)
+        out=`TREO ${fmt(total)}kg 중 Dy₂O₃는 ${fmt(dy)}g이다. 원광 1톤에서 ${fmt(recovered,3)}g을 얻는다.`
+        break
+      }
+      case 'partition': {
+        const share=(x:number)=>x*c/(1+x*c),u=share(a),v=share(b)
+        bars([['유기상 속 Dy',u*50,'mg'],['유기상 속 이웃 원소',v*50,'mg']],50)
+        out=`분리계수 ${fmt(a/b)}에서 Dy의 ${fmt(u*100)}%가 이동했다. 유기상에 담긴 두 원소 중 Dy가 ${fmt(100*u/(u+v))}%다.`
+        break
+      }
+      case 'shell': {
+        const r=22*a,core=r-22*b/1000,f=1-(core/r)**3
+        svg=`<circle cx="107" cy="106" r="${r}" fill="${gold}"/><circle cx="107" cy="106" r="${core}" fill="#287b79"/>`+label(107,112,'중심',ink,'middle')+label(218,58,'농축층 부피',gold)+label(218,83,fmt(100*f)+'%',gold)+label(218,136,'중심부 부피',mint)+label(218,161,fmt(100*(1-f))+'%',mint)
+        out=`반지름의 ${fmt(100*b/1000/a)}% 두께인 겉층이 부피의 ${fmt(100*f)}%를 차지한다. Dy 함량은 별도의 분석값이다.`
+        break
+      }
+      case 'price': {
+        const dy=[410,382,330,257,239],tb=[1340,2050,1300,812,1010],i=a-2021
+        const X=(k:number)=>68+74*k,Y=(v:number)=>171-.064*v
+        svg=label(16,21,'달러/kg')+label(185,21,'Dy 산화물',mint)+label(295,21,'Tb 산화물',gold)
+        for(const v of [0,1000,2000])svg+=line(60,Y(v),377,Y(v))+label(55,Y(v)+5,fmt(v),ink,'end')
+        svg+=line(X(i),34,X(i),171,ink)
+        dy.forEach((_,k)=>svg+=label(X(k),195,String(2021+k),k===i?gold:ink,'middle'))
+        for(const arr of [dy,tb]){
+          const color=arr===dy?mint:gold
+          svg+=path(arr.map((v,k)=>X(k)+','+Y(v)),color)
+          arr.forEach((v,k)=>svg+=`<circle cx="${X(k)}" cy="${Y(v)}" r="${i===k?6:3}" fill="${color}"/>`)
+        }
+        out=`${a}년${a===2025?' 추정치':''} 기준으로 Dy 산화물은 ${fmt(dy[i])}달러/kg, Tb 산화물은 ${fmt(tb[i])}달러/kg이다. 가격비는 약 ${fmt(tb[i]/dy[i])}배다.`
+        break
+      }
+      case 'ledger': {
+        const A=100.8-25.2*a/100,inside=18*d,input=inside*100/b,B=input-(input-inside)*c/100,gap=B-A/2
+        bars([['A 순구매량',A,'g'],['A의 절반',A/2,'g'],['B 순구매량',B,'g']],Math.max(A,B))
+        out=`B의 총투입량은 ${fmt(input)}g, 회수분은 ${fmt(input-B)}g이다. `+(Math.abs(gap)<1e-7?'목표와 정확히 같다.':gap>0?`목표보다 ${fmt(gap,4)}g 더 필요하다.`:`목표를 충족하고 ${fmt(-gap,4)}g 여유가 있다.`)
+        break
+      }
+    }
+    viz.innerHTML=`<svg viewBox="0 0 400 ${height}">${svg}</svg>`
+    result.textContent=out
+  }
+  root.addEventListener('input',update)
+  root.querySelector('button')!.addEventListener('click',()=>{inputs.forEach(i=>i.value=i.defaultValue);update()})
+  update()
+}
+</script>

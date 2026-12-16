@@ -1,0 +1,67 @@
+---
+title: "kg당 239달러와 2,840달러 사이"
+part: p4
+order: 20
+question: "두 가격을 한 선으로 이으면 어떤 오류가 생길까?"
+goals: ["금속과 산화물의 가격 시계열을 구분한다.","연평균과 지역별 하루 호가의 비교 조건을 정한다."]
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+2010년 4월에 kg당 250달러였던 디스프로슘은 2011년 7월 2,840달러가 됐다. 미국 의회조사국이 인용한 이 수치는 **금속** 가격이다. 2025년의 239달러는 **산화물** 연평균 추정치다. 이 둘로 장기 하락률부터 계산하면 제품도 시점의 길이도 섞인다.<Claim level="official" />[^s49][^s78]
+
+## 같은 표 안에서 비교하는 5년
+
+USGS 2026년판 중희토류 자료의 연평균 <Term en="free on board, FOB" tip="지정 선적항에서 물건을 본선에 올려 인도하는 조건의 가격이다.">본선인도 가격</Term>이다. 단위는 제품 1kg당 미국 달러다. 마지막 해인 2025년은 추정치다.<Claim level="official" />[^s78]
+
+| 연도 | Dy 산화물 99.5% 이상 | Tb 산화물 99.99% 이상 |
+|---|---|---|
+| 2021 | 410 | 1,340 |
+| 2022 | 382 | 2,050 |
+| 2023 | 330 | 1,300 |
+| 2024 | 257 | 812 |
+| 2025 추정 | 239 | 1,010 |
+
+<DyLab mode="price" />
+
+2024년에서 2025년으로 넘어갈 때 Dy 쪽은 약 7% 내리고 Tb 쪽은 약 24% 올랐다. 동시에 캐고 비슷한 자리에 쓸 수 있는 원소도 매년 같은 방향으로 움직이지 않는다. 표만으로 가격 변동을 광산 한 곳의 사고나 한 건의 규제로 설명할 수는 없다.<Claim level="official" />[^s78]
+
+## 산소 값을 어떻게 빼나
+
+순수한 산화물로 단순화하면 1kg의 Dy를 담으려면 산화물이 약 1.148kg 필요하다. kg당 239달러를 곱한 약 274.3달러가 함유 Dy 1kg당 산화물 구입액이다. 환원 손실과 전력, 합금 가공비, 물류비는 모두 빠져 있다. 이 가격에 순금속을 살 수 있다는 얘기가 아니다.[^calc]
+
+## 2026년에는 어느 쪽 항구인가
+
+SMM은 2026년 11월 25일 중국 FOB 산화디스프로슘을 kg당 328달러로, 다음 날 중국 내수를 kg당 1,610위안으로 보도했다. 날짜가 하루 다르고 통화도 다르다. 환율과 세금 포함 기준, 인도 장소와 즉시 출하 가능 여부를 맞춰야 두 시장의 차이를 계산할 수 있다.<Claim level="press" />[^s97]
+
+IEA도 2026년 전망 보고서 작성 당시 유럽의 Dy·Tb 등 중희토류 가격이 중국 내수의 약 다섯 배에 이른다고 관찰했다. 이는 당시 지역별 조달 여건의 격차를 보여 준다. 모든 시점의 중국 가격에 5를 곱해 유럽 계약 가격을 산출하는 규칙으로 쓸 수 없다.<Claim level="official" />[^s44]
+
+수현은 공급사 견적서에 단가와 별개로 가격을 고정하는 날짜, 출하가 지연될 때 단가를 다시 정하는지, 완성 자석의 보증 납기를 적을 칸을 만들었다. 싸게 보이는 산화물이 오늘 필요한 자석으로 도착하는지까지가 구매의 문제다.
+
+<Box kind="summary">
+
+1. 금속 가격과 산화물 가격을 나눈다.
+2. 지역과 인도 조건을 통일한다.
+3. 2025년 연평균에는 추정 표시가 붙는다.
+4. 원소 환산가는 금속 판매가와 다르다.
+5. 하루 호가를 연평균으로 쓰지 않는다.
+
+</Box>
+
+<Quiz
+  q="순수한 Dy₂O₃가 kg당 239달러라면 그 안의 Dy 1kg에 해당하는 원료비는?"
+  choices={["약 274달러","약 208달러","약 239달러","약 478달러"]}
+  answer={0}
+  why="Dy 1kg을 담는 산화물은 373/325kg이다. 이 무게에 단가를 곱한다."
+/>
+
+[^s49]: [미 의회조사국 · Rare Earth Elements, The Global Supply Chain (2012-06-08), 원자료를 인용한 2차 출처](https://digital.library.unt.edu/ark%3A/67531/metadc87157/m1/1/high_res_d/R41347_2012Jun08.pdf#page=11) (2026-12-17 확인).
+
+[^s78]: [USGS · Mineral Commodity Summaries 2026, Rare Earths (Heavy), 연평균 FOB 가격표 및 주석](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths-heavy.pdf#page=1) (2026-12-17 확인).
+
+[^calc]: 이 책의 비교용 가정과 계산이다. 실측 수율이나 시세를 뜻하지 않는다(2026-12-17).
+
+[^s97]: [SMM · Dysprosium export price tops February peak on tight China supply (2026-11-27), 시장조사기관 호가](https://news.metal.com/newscontent/Q3VQJITTAIEFEUIJY2HRGGIYBX6XHDOJQOWEMVA-dysprosium-export-price-tops-february-peak-on-tight-china-supply) (2026-12-17 확인).
+
+[^s44]: [IEA · Global Critical Minerals Outlook 2026, Executive Summary](https://www.iea.org/reports/global-critical-minerals-outlook-2026/executive-summary) (2026-12-17 확인).

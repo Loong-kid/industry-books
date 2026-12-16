@@ -1,0 +1,51 @@
+---
+title: "단위와 환산표"
+part: ap
+order: 101
+label: A
+question: "논문의 kOe와 제조사 표의 kA/m를 어떻게 비교할까?"
+goals: ["자기 측정 단위를 통일한다.","광산·자석·구매 계산의 분모를 맞춘다."]
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+## 자석 시험성적서
+
+| 항목 | 환산 | [15장 실험](../trial/)의 확산 시편 |
+|---|---|---|
+| 자기장 세기 H | 1Oe ≈ 79.577A/m | 15.15kOe ≈ 1,206kA/m |
+| 자속밀도 B | 1G = 0.0001T | 12.90kG = 1.290T |
+| 최대 에너지곱 | 1MGOe ≈ 7.958kJ/m³ | 39.20MGOe ≈ 312kJ/m³ |
+
+가우스에서 테슬라로 가는 계수와 에르스텟에서 A/m로 가는 계수를 곱하면 에너지곱의 환산 계수가 나온다. 1,000,000 × 0.0001 × 79.577은 약 7,958J/m³다. H를 T로 표시한 그림이라면 실제 축 제목이 μ₀H인지 확인한다. 자석 내부에서 이 값과 B 사이에는 J가 남는다.<Claim level="official" /> <Claim level="peer" />[^s109][^s82]
+
+## 질량과 원가
+
+| 필요한 값 | 계산식 |
+|---|---|
+| ppm에서 무게로 | 질량 기준 1ppm = 1mg/kg = 1g/t |
+| 자석의 wt% | Dy 무게 ÷ 자석 전체 무게 × 100 |
+| 순수 산화물 속 Dy | Dy₂O₃ × 325/373 |
+| 금속을 얻는 데 필요한 제품 | 목표 Dy × 373/325 ÷ 산화물 질량분율 ÷ 금속화 수율 |
+| 완료된 회수분 | 발생한 잔재 속 Dy × 실제로 다시 쓸 수 있는 비율 |
+| 외부에서 사야 할 양 | 총투입 Dy − 같은 기간에 재사용한 Dy |
+
+원자량은 본문처럼 반올림했다. 수율과 질량분율은 0과 1 사이의 소수로 넣는다. 예를 들어 95%는 0.95다. 4.2%에서 2.1%로 내려가면 차이는 2.1%포인트, 처음 값에 대한 감소율은 50%다.<Claim level="official" />[^s3][^s65] [^calc]
+
+## 계산을 다시 해 볼 곳
+
+- [광석 1톤](../ore/)에서 품위와 원소 분포의 영향을 비교한다.
+- [두 액체](../separation/)에서 분리계수를 고정하고 회수율을 바꾼다.
+- [결정립](../diffusion/)의 반지름과 겉층 두께를 같은 단위로 맞춘다.
+- [구매 장부](../ledger/)에서 A와 B의 잔재 회수율을 따로 바꾼다.
+
+[^s109]: [미국 NIST · Units for Magnetic Properties](https://www.nist.gov/system/files/documents/pml/electromagnetics/magnetics/magnetic_units.pdf#page=1) (2026-12-17 확인).
+
+[^s82]: [Comparisons of Dy Utilization Efficiency by DyHₓ Grain Boundary Addition and Surface Diffusion Methods, Materials 15, 5964 (2022)](https://www.mdpi.com/1996-1944/15/17/5964) (2026-12-17 확인).
+
+[^s3]: [CIAAW · 디스프로슘 표준 원자량과 동위원소 조성](https://ciaaw.org/dysprosium.htm) (2026-12-17 확인).
+
+[^s65]: [CIAAW · Standard Atomic Weights, 산소 원자량 구간](https://www.ciaaw.org/atomic_weights4.htm) (2026-12-17 확인).
+
+[^calc]: 이 책의 비교용 가정과 계산이다. 실측 수율이나 시세를 뜻하지 않는다(2026-12-17).
