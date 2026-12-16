@@ -1,0 +1,96 @@
+---
+title: "램버스 전쟁과 가격 담합"
+part: p4
+order: 13
+question: "1999~2002년, 인텔이 밀던 램버스 메모리는 왜 실패했고, 같은 시기 D램 회사들은 어떻게 값을 짰다가 7억 달러가 넘는 벌금을 냈나?"
+goals:
+  - "RDRAM과 DDR의 표준 경쟁 흐름을 안다"
+  - "램버스 특허 분쟁과 FTC 사건의 요지를 안다"
+  - "1999~2002년 D램 가격 담합과 처벌을 안다"
+status: draft
+updated: 2026-12-16
+asOf: 2026-12-16
+---
+
+1990년대 말 D램 업계에는 두 싸움이 겹쳤다. 하나는 "다음 메모리를 누가 정하나"를 두고 인텔 · 램버스와 D램 회사들이 벌인 표준 싸움이다. 다른 하나는 D램 회사들이 몰래 값을 맞춘 담합이다. 둘 다 결국 법정에서 끝났다.
+
+## 램버스와 인텔 820
+
+1990년 세워진 <Term en="Rambus" tip="1990년 세워진 미국 메모리 인터페이스 설계 회사. 칩을 만들지 않고 특허와 설계를 라이선스한다">램버스</Term>는 칩을 만들지 않고 메모리 인터페이스를 설계해 라이선스하는 회사였다. 램버스의 <Term en="RDRAM, Rambus DRAM" tip="좁고 빠른 버스로 데이터를 보내는 램버스 방식 D램. 1999~2001년 인텔 PC 칩셋이 채택했다">RDRAM</Term>은 좁은 버스를 아주 빠르게 돌리는 방식으로, 닌텐도 64와 플레이스테이션 2 같은 게임기에 쓰였다.
+
+인텔은 PC의 다음 메모리로 RDRAM을 골랐다. 첫 칩셋 i820은 일정보다 늦어져 1999년 11월 컴덱스에서야 첫 RDRAM PC가 나왔고, 연말 시장을 놓쳤다.[^spectrum-rambus] <Claim level="press" /> RDRAM 모듈은 같은 용량의 SDRAM보다 훨씬 비쌌고, D램 회사들은 램버스에 로열티를 내야 하는 RDRAM보다 공개 표준인 DDR에 힘을 실었다. 인텔은 2001년 DDR을 지원하는 칩셋으로 돌아섰고, PC 메모리의 표준은 DDR로 굳었다(12장).
+
+## 특허 분쟁과 FTC
+
+싸움은 법정으로 옮겨 갔다. 램버스는 1990년대 초 JEDEC의 D램 표준 회의에 참여했다가 1996년 탈퇴했는데, 이후 SDRAM · DDR에 들어간 기술 일부에 대해 특허를 내세워 인피니언 · 마이크론 · 현대(하이닉스) 등을 상대로 소송을 걸었다.[^spectrum-rambus] <Claim level="press" />
+
+미국 연방거래위원회(FTC)는 2002년 6월, 램버스가 표준 회의에 참여하면서 관련 특허와 출원 사실을 숨겨 표준을 자기 특허 쪽으로 이끌었다며 반독점법 위반으로 제소했다. FTC는 2006년 램버스가 표준에 들어간 네 가지 기술 시장을 불법으로 독점했다고 판단했고, 2007년 최종 명령을 내렸다.[^ftc-2007] <Claim level="official" /> 이 판단은 이후 항소 법원에서 뒤집혔고, 소송들은 2010년대 초까지 회사별 합의로 하나씩 정리됐다.
+
+이 사건은 표준화 기구 참여자의 특허 공개 의무에 대한 교과서 사례가 됐다. 표준이 정해지면 업계 전체가 그 기술을 쓸 수밖에 없으므로, 숨긴 특허는 표준 전체의 값이 된다.
+
+## 1999~2002년 가격 담합
+
+같은 시기 D램 회사들은 다른 방식으로 값을 움직였다. 미국 법무부는 1999~2002년 D램 회사들이 PC 회사 등 큰 손님에게 파는 값을 서로 맞췄다고 보고 형사 기소했다.
+
+| 회사 | 벌금 | 시점 |
+|---|---|---|
+| 인피니언 | 1억 6천만 달러 | 2004년 10월 |
+| 하이닉스 | 1억 8,500만 달러 | 2005년 5월 |
+| 삼성 | 3억 달러(당시 미국 반독점 벌금 2위) | 2005년 11월 |
+| 엘피다 | 8,400만 달러 | 2006년 |
+| 합계(임원 포함) | 7억 3,100만 달러 넘게 | |
+
+출처: 미국 법무부 발표.[^doj-2005][^doj-2006] <Claim level="official" />
+
+마이크론은 담합을 먼저 신고해 형사 처벌을 면제받았다.[^wiki-pf] <Claim level="press" /> 여러 회사의 임원들이 미국 교도소에서 형을 살았다. 유럽연합도 2010년 D램 회사 아홉 곳에 약 3억 3,100만 유로의 과징금을 매겼다.[^infoworld-ec] <Claim level="official" />
+
+<Box kind="note">
+
+**담합은 값을 얼마나 움직였나.** 매캘럼 자료에서 1GB 소매 값은 담합 기간인 2000년 약 700달러에서 2003년 약 76달러로 오히려 크게 내려갔다.[^stanford] 담합은 시장 전체의 흐름을 거스르지 못했고, 특정 큰 손님과의 계약 값을 일정 기간 받쳤다는 것이 법무부의 판단이었다. 공급 과잉이 오면 담합도 버티지 못한다는 점은 이후 치킨게임(19장)에서 다시 드러난다.
+
+</Box>
+
+<Box kind="dram" title="1기가바이트 계산서 — 2000~2003년">
+
+2000~2003년 1GB는 128Mb 칩 64개에서 256Mb 칩 32개로 줄었다. 값은 약 700달러에서 약 76달러로, 3년에 약 9분의 1이 됐다.[^stanford] RDRAM은 같은 1GB에 SDRAM · DDR보다 훨씬 비쌌고, 그 값 차이가 RDRAM의 실패를 정했다.
+
+</Box>
+
+<Box kind="check">
+
+- FTC 판단을 뒤집은 항소 법원 판결(2008년)과 회사별 합의 금액(삼성 2010년 등)은 원문으로 확인하지 못했다(부록 D).
+- 인텔이 DDR 칩셋으로 돌아선 정확한 시점과 제품명은 확인이 필요하다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 인텔은 PC의 다음 메모리로 램버스의 RDRAM을 골랐지만, i820 지연과 높은 값으로 실패했고 PC 표준은 DDR이 됐다.
+2. 램버스는 JEDEC 표준 회의에 참여했다가 떠난 뒤, 표준에 들어간 기술의 특허로 D램 회사들에 소송을 걸었다.
+3. FTC는 램버스가 특허를 숨겨 표준을 독점했다고 판단했지만(2006~07), 항소 법원에서 뒤집혔다.
+4. 1999~2002년 D램 가격 담합으로 인피니언 · 하이닉스 · 삼성 · 엘피다가 미국에서 합계 7억 3,100만 달러 넘는 벌금을 냈다. 마이크론은 신고로 면제받았다.
+5. 담합 기간에도 1GB 소매 값은 크게 내려갔다. 공급 과잉의 힘이 더 셌다.
+
+</Box>
+
+<Quiz
+  q="FTC가 램버스를 제소한 핵심 이유는?"
+  choices={['RDRAM 값을 다른 회사와 맞춰서', '표준 회의에 참여하며 관련 특허를 숨겨서', 'D램 공장을 지어 직접 경쟁해서', '인텔에 칩셋을 독점 공급해서']}
+  answer={1}
+  why="FTC는 램버스가 JEDEC 표준 회의에 참여하면서 관련 특허와 출원을 숨겨 표준을 자기 특허 쪽으로 이끌었다고 봤다. 값을 맞춘 것은 D램 회사들의 담합 사건이다."
+/>
+
+<Quiz
+  q="1999~2002년 D램 가격 담합에서 형사 처벌을 면제받은 회사는?"
+  choices={['삼성', '마이크론', '하이닉스', '인피니언']}
+  answer={1}
+  why="마이크론은 담합을 먼저 신고해 면제를 받았다. 삼성은 3억 달러, 하이닉스는 1억 8,500만 달러, 인피니언은 1억 6천만 달러의 벌금을 냈다."
+/>
+
+[^spectrum-rambus]: IEEE Spectrum, "Rambus: Friend or Foe?". https://spectrum.ieee.org/rambus-friend-or-foe-2650256189
+[^ftc-2007]: Federal Trade Commission, "FTC Issues Final Opinion and Order in Rambus Matter" (2007-02). https://ftc.gov/news-events/news/press-releases/2007/02/ftc-issues-final-opinion-order-rambus-matter
+[^doj-2005]: U.S. Department of Justice, "Samsung Agrees to Plead Guilty and to Pay $300 Million Criminal Fine for Role in Price Fixing Conspiracy" (2005-10). https://www.justice.gov/archive/opa/pr/2005/October/05_at_540.html
+[^doj-2006]: U.S. Department of Justice, 2006년 11월 D램 담합 관련 발표(누적 벌금 7억 3,100만 달러). https://www.justice.gov/archive/opa/pr/2006/November/06_at_770.html
+[^wiki-pf]: Wikipedia, "DRAM price fixing scandal". https://en.wikipedia.org/wiki/DRAM_price_fixing
+[^infoworld-ec]: InfoWorld, "EC fines DRAM chipmakers $404M over price fixing" (2010). https://www.infoworld.com/article/2294859/ec-fines-dram-chipmakers-404m-over-price-fixing.html
+[^stanford]: Stanford DAM, "Memory Prices"(매캘럼 자료). https://dam.stanford.edu/memory-prices.html

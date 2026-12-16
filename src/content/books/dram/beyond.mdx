@@ -1,0 +1,88 @@
+---
+title: "4F²와 3D D램: 셀을 세우고 쌓기"
+part: p5
+order: 18
+question: "평면에서 더 줄일 곳이 없을 때 D램은 어디로 가나? 트랜지스터를 세우는 4F², 셀을 층으로 쌓는 3D D램은 언제 올까?"
+goals:
+  - "수직 채널 트랜지스터(VCT)와 4F² 셀의 원리를 안다"
+  - "회사별 4F² · 3D D램 일정과 엇갈리는 길을 안다"
+  - "3D D램이 낸드처럼 쉽게 쌓이지 않는 까닭을 안다"
+status: draft
+updated: 2026-12-16
+asOf: 2026-12-16
+---
+
+6F² 셀(16장)에서 F를 1~2nm씩 줄이는 길은 10나노급 안에서 거의 끝에 왔다(17장). 남은 길은 두 갈래다. 셀 트랜지스터를 세워 셀 하나를 2F × 2F에 넣는 **4F²**, 그리고 셀을 평면에 늘어놓지 않고 층으로 쌓는 **3D D램**이다. 낸드 플래시는 2010년대에 이미 3D로 갔다. D램은 왜 아직 평면이고, 언제 바뀌나.
+
+## 4F²: 트랜지스터를 세우다
+
+지금의 셀 트랜지스터는 누워 있다. 소스와 드레인이 옆으로 나란해 그만큼 자리를 차지한다. <Term en="Vertical channel transistor, VCT" tip="채널을 수직으로 세워 소스는 아래, 드레인은 위에 두는 트랜지스터. D램 4F² 셀의 핵심">수직 채널 트랜지스터</Term>는 채널을 세워 소스를 아래(비트라인 쪽), 드레인을 위(커패시터 쪽)에 둔다. 셀 하나가 차지하는 바닥이 워드라인 한 가닥 · 비트라인 한 가닥의 교차점, 곧 2F × 2F = 4F²가 된다. 같은 F에서 6F²보다 셀이 3분의 1 작다.
+
+문제는 주변 회로다. 셀이 작아져도 센스앰프와 구동 회로가 같은 자리에 있으면 칩은 덜 준다(4장). 그래서 4F² 계획은 대부분 셀 배열 웨이퍼와 주변 회로 웨이퍼를 따로 만들어 붙이는(웨이퍼 본딩) 방식과 함께 간다. 주변 회로를 셀 배열 아래에 두면 칩 넓이를 크게 줄일 수 있다. 낸드가 2020년대에 먼저 간 길이다.
+
+## 회사마다 다른 길
+
+| 회사 | 발표 · 보도된 길 | 시점(보도) |
+|---|---|---|
+| 삼성 | 수직 채널(VCT) 4F², 셀 배열과 주변 회로를 구리 하이브리드 본딩. ISSCC 2026에서 16Gb 4F² 설계 발표 | 10a 세대, 양산 목표 2028년 무렵 |
+| SK하이닉스 | 수직 게이트(VG) 4F², 셀 아래 주변 회로. VLSI 2025에서 4F²와 3D D램 플랫폼 발표 | 10b 세대에서 4F², 3D D램 첫 제품 2030~31년 무렵 |
+| 마이크론 | 4F²를 건너뛰고 다른 길을 찾는다는 보도 | 미정 |
+| CXMT | 첫 4F² 제품을 서버용 DDR5 RDIMM으로 연말까지 내겠다고 발표 | 2026년 말(발표) |
+
+출처: 보도를 이 책이 정리.[^toms-cxmt4f2][^semiwiki-4f2][^bits-divide] <Claim level="press" />
+
+CXMT의 4F² 발표에 대해 한국 연구자들은 셀 크기에서 실제 이득이 없고 양산은 멀다고 반박했다.[^asiadaily] <Claim level="disputed" /> 4F²라는 이름만으로는 밀도를 알 수 없고, 칩 넓이와 비트 밀도가 나와야 견줄 수 있다(4장의 자).
+
+## 3D D램: 왜 낸드처럼 쉽지 않나
+
+낸드는 셀 트랜지스터 하나가 곧 저장 장치라, 긴 수직 구멍 하나를 뚫고 그 벽을 따라 층마다 셀을 만들면 된다. D램 셀은 트랜지스터 옆에 커패시터가 있어야 한다. 3D D램은 셀을 옆으로 눕혀(트랜지스터와 커패시터를 가로로 놓고) 그 층을 수십 · 수백 장 쌓는 구조를 연구한다. 누운 커패시터를 충분히 크게 만들기, 층마다 고른 트랜지스터 만들기, 수백 층을 쌓는 식각 · 증착이 모두 새로운 난제다.
+
+다른 길로 커패시터를 아예 없애는 연구도 있다. 산화물 반도체(IGZO 등) 채널은 누설이 아주 작아, 트랜지스터 두 개로 커패시터 없이 전하를 오래 지키는 셀이 가능하다는 것이다. 삼성이 IEDM 2025에서 산화물 채널 연구를 냈다는 보도가 있다.[^semiwiki-4f2] <Claim level="preprint" />
+
+<Box kind="note">
+
+**3D가 미세화의 끝은 아니다.** 낸드는 3D로 간 뒤에도 층마다 셀을 줄이는 미세화를 계속했다. D램도 4F² · 3D로 가면 F를 줄이는 대신 층을 늘리는 쪽으로 무게가 옮겨 갈 뿐, 노광 · 식각 · 증착의 싸움은 계속된다. 3D로 가면 노광 비중이 줄고 식각 · 증착 비중이 커진다는 점에서 장비 회사의 판도도 달라진다.
+
+</Box>
+
+<Box kind="dram" title="1기가바이트 계산서 — 4F²의 1GB">
+
+같은 F에서 4F² 셀은 6F²의 3분의 2 넓이다. 1β급 칩에서 셀 배열이 절반이라면, 셀만 바꿔도 1GB의 실리콘은 약 18mm²에서 약 15mm²로 준다. 주변 회로를 셀 아래로 옮기는 본딩까지 하면 10mm² 안팎까지 갈 수 있다. 이 셈은 이 책의 어림이며, 실제 4F² 칩의 넓이가 공개되면 고친다.
+
+</Box>
+
+<Box kind="check">
+
+- 회사별 4F² · 3D D램 일정은 모두 보도이며 회사 공식 로드맵이 아니다(부록 D).
+- 삼성 IEDM 2025 산화물 채널 연구의 내용은 원문으로 확인하지 못했다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 6F²에서 F를 줄이는 길이 끝에 오자, D램은 트랜지스터를 세우는 4F²와 셀을 쌓는 3D로 간다.
+2. 수직 채널 트랜지스터로 셀이 워드라인 · 비트라인 교차점(2F × 2F)에 들어가 6F²보다 3분의 1 작아진다.
+3. 4F²는 주변 회로를 셀 아래로 옮기는 웨이퍼 본딩과 함께 가야 칩 넓이가 크게 준다.
+4. 삼성(VCT, 2028년 무렵)과 SK하이닉스(VG, 이어서 3D)가 다른 길을 걷고, 마이크론은 4F²를 건너뛴다는 보도가 있다.
+5. 3D D램은 커패시터를 눕혀 쌓아야 해 낸드보다 어렵고, 커패시터 없는 산화물 채널 셀도 연구된다.
+
+</Box>
+
+<Quiz
+  q="4F² 셀이 6F² 셀보다 작아지는 까닭은?"
+  choices={['커패시터를 없애서', '트랜지스터를 세워 셀이 교차점 하나에 들어가서', 'F를 절반으로 줄여서', '셀을 두 층으로 쌓아 바닥 넓이를 절반으로 줄여서']}
+  answer={1}
+  why="수직 채널 트랜지스터는 소스를 아래, 드레인을 위에 두어 셀이 2F × 2F 교차점에 들어간다. 같은 F에서 6F²의 3분의 2 넓이다."
+/>
+
+<Quiz
+  q="3D D램이 3D 낸드처럼 쉽게 쌓이지 않는 가장 큰 까닭은?"
+  choices={['D램은 리프레시가 필요 없어서', 'D램 셀에는 커패시터가 따로 있어야 해서', 'D램 공정은 EUV를 쓸 수 없어 층마다 무늬를 새길 수 없어서', 'D램 웨이퍼가 너무 얇아서']}
+  answer={1}
+  why="낸드 셀은 트랜지스터 하나가 곧 저장 장치라 수직 구멍 벽을 따라 쌓기 쉽다. D램 셀은 커패시터가 따로 있어야 해, 이를 눕혀 층마다 만드는 것이 난제다."
+/>
+
+[^toms-cxmt4f2]: Tom's Hardware, "CXMT president says company's first 4F² DRAM will be a server DDR5 RDIMM due by year-end"(삼성 ISSCC 2026 4F² 설계 언급 포함). https://www.tomshardware.com/pc-components/dram/cxmt-president-says-companys-first-4f2-dram-will-be-a-server-ddr5-rdimm-due-by-year-end-vertical-transistors-cut-each-memory-cells-footprint-by-a-third-on-paper-but-no-speeds-or-capacities-yet
+[^semiwiki-4f2]: SemiWiki, "Samsung and SK hynix advance 4F² DRAM as gateway to 3D memory". https://semiwiki.com/forum/threads/samsung-and-sk-hynix-advance-4f%C2%B2-dram-as-gateway-to-3d-memory.23054/
+[^bits-divide]: Bits&Chips, "The great DRAM divide: different paths to denser memory". https://bits-chips.com/article/the-great-dram-divide-different-paths-to-denser-memory/
+[^asiadaily]: Asia Daily, "Korean Researchers Say CXMT 4F² DRAM Has No Cell Size Edge, Mass Production Is Distant". https://asiadaily.org/news/21260/

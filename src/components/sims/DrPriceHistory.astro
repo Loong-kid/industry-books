@@ -1,0 +1,96 @@
+---
+// D램의 역사 21장: 1기가바이트 값의 55년(로그 눈금)과 두 해 사이의 하락 속도.
+---
+<div class="sim" id="dph-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>1기가바이트 값의 55년</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>시작 해<output id="dph-a-out"></output><select id="dph-a"></select></label>
+      <label>끝 해<output id="dph-b-out"></output><select id="dph-b"></select></label>
+    </div>
+    <svg viewBox="0 0 620 240" role="img" aria-label="1970년부터 2026년까지 D램 1기가바이트 값을 로그 눈금으로 그린 그래프">
+      <g id="dph-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>시작 해의 1GB 값</span><strong id="dph-va"></strong></div>
+      <div><span>끝 해의 1GB 값</span><strong id="dph-vb"></strong></div>
+      <div><span>그동안 바뀐 배수</span><strong id="dph-x"></strong></div>
+      <div><span>해마다 평균 변화</span><strong id="dph-r"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>1970 → 2023을 고르자. 약 6,700만 분의 1, 해마다 평균 약 29%씩 내려갔다.</li>
+      <li>1995 → 2000을 고르자. 5년에 약 44분의 1이다. 1996년 폭락과 64M 세대 전환이 겹친 구간이다.</li>
+      <li>2010 → 2020을 고르자. 10년에 약 4.5분의 1, 해마다 14% 남짓이다. 미세화가 느려진 2010년대의 속도다.</li>
+      <li>1987 → 1988을 고르자. 값이 오른다. 미일 협정 뒤 품귀다(8장). 그래프 오른쪽 끝의 2025 → 2026 계약가 점프와 견주자(21장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">자료: 1970년은 인텔 1103의 비트당 1센트(컴퓨터역사박물관)로 셈했다. 1975~2024년은 존 매캘럼의 가격 자료(스탠퍼드 대학 정리본, 그해 가장 싼 소매 값, 명목 달러)다. 1970년대 값은 보드 · 카드 값이고, 1990년대 이후는 모듈 소매 값이다. 주황 점(2025-10, 2026-09)은 DDR5 16Gb 칩 계약가 보도로, 소매 값과 기준이 다르다. 물가는 반영하지 않았다.</p>
+</div>
+<style is:global>
+  #dph-sim select { margin-top: 0.3rem; padding: 0.25rem 0.4rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+  #dph-sim svg { width: 100%; height: auto; }
+  #dph-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('dph-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const P: [number, number][] = [
+      [1970, 85900000], [1975, 49920000], [1977, 36800000], [1980, 6480000], [1983, 1980000], [1985, 300000], [1987, 133000], [1988, 163000],
+      [1990, 46000], [1993, 27500], [1995, 30600], [1997, 2160], [2000, 700], [2003, 76], [2005, 116], [2008, 10], [2010, 12.2],
+      [2012, 3.7], [2015, 3.7], [2018, 4.6], [2020, 2.7], [2022, 2.1], [2023, 1.28], [2024, 1.53],
+    ];
+    const C: [number, number, string][] = [[2025.8, 4.35, '2025-10 계약가'], [2026.7, 24, '2026-09 계약가']];
+    const EV: [number, string][] = [[1970, '1103'], [1985, '1985 폭락'], [1988, '1988 품귀'], [1996, '1996 폭락'], [2008, '치킨게임'], [2023, '2023 바닥']];
+    const sa = $('dph-a') as HTMLSelectElement, sb = $('dph-b') as HTMLSelectElement;
+    P.forEach(([y]) => { sa.add(new Option(String(y), String(y))); sb.add(new Option(String(y), String(y))); });
+    sa.value = '1970'; sb.value = '2023';
+    const fmt = (v: number) => v >= 1e8 ? `${(v / 1e8).toFixed(1)}억 달러` : v >= 1e4 ? `${Math.round(v / 1e4).toLocaleString('ko-KR')}만 달러` : v >= 100 ? `${Math.round(v).toLocaleString('ko-KR')}달러` : `${v.toFixed(2)}달러`;
+    const fx = (x: number) => x >= 1e8 ? `${(x / 1e8).toFixed(1)}억` : x >= 1e4 ? `${Math.round(x / 1e4).toLocaleString('ko-KR')}만` : x >= 10 ? `${Math.round(x)}` : x.toFixed(1);
+    function upd() {
+      const a = +sa.value, b = +sb.value;
+      const va = P.find((p) => p[0] === a)![1], vb = P.find((p) => p[0] === b)![1];
+      $('dph-a-out').textContent = `${a}`;
+      $('dph-b-out').textContent = `${b}`;
+      $('dph-va').textContent = fmt(va);
+      $('dph-vb').textContent = fmt(vb);
+      if (a === b) { $('dph-x').textContent = '같은 해'; $('dph-r').textContent = '-'; }
+      else {
+        const k = vb / va;
+        $('dph-x').textContent = k < 1 ? `약 ${fx(1 / k)}분의 1` : `약 ${k.toFixed(2)}배로 오름`;
+        const r = Math.pow(k, 1 / (b - a)) - 1;
+        $('dph-r').textContent = r < 0 ? `해마다 약 ${(-r * 100).toFixed(1)}% 하락` : `해마다 약 ${(r * 100).toFixed(1)}% 상승`;
+      }
+      const dr = $('dph-draw'); dr.innerHTML = '';
+      const X0 = 62, X1 = 600, Y0 = 210, Y1 = 14;
+      const xs = (y: number) => X0 + ((y - 1970) / (2027 - 1970)) * (X1 - X0);
+      const ys = (v: number) => Y0 - ((Math.log10(v) - 0) / 8.2) * (Y0 - Y1);
+      [1, 100, 1e4, 1e6, 1e8].forEach((v) => {
+        dr.appendChild(el('line', { x1: X0, x2: X1, y1: ys(v), y2: ys(v), stroke: 'var(--line)', 'stroke-dasharray': '2 4' }));
+        dr.appendChild(el('text', { x: X0 - 5, y: ys(v) + 4, 'text-anchor': 'end' }, v >= 1e4 ? `${fx(v)}$` : `${v}$`));
+      });
+      [1970, 1980, 1990, 2000, 2010, 2020].forEach((y) => dr.appendChild(el('text', { x: xs(y), y: Y0 + 16, 'text-anchor': 'middle' }, String(y))));
+      const lo = Math.min(a, b), hi = Math.max(a, b);
+      dr.appendChild(el('rect', { x: xs(lo), y: Y1, width: Math.max(1, xs(hi) - xs(lo)), height: Y0 - Y1, fill: 'var(--accent)', opacity: 0.08 }));
+      let d = '';
+      P.forEach(([y, v], i) => { d += `${i ? 'L' : 'M'}${xs(y).toFixed(1)},${ys(v).toFixed(1)}`; });
+      dr.appendChild(el('path', { d, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2 }));
+      P.forEach(([y, v]) => dr.appendChild(el('circle', { cx: xs(y), cy: ys(v), r: y === a || y === b ? 4.5 : 2.5, fill: y === a || y === b ? 'var(--ink)' : 'var(--accent)' })));
+      C.forEach(([y, v, n]) => {
+        dr.appendChild(el('circle', { cx: xs(y), cy: ys(v), r: 3.5, fill: 'var(--qday)' }));
+        dr.appendChild(el('text', { x: xs(y) - 6, y: ys(v) - 6, 'text-anchor': 'end', fill: 'var(--qday)' }, n));
+      });
+      EV.forEach(([y, n], i) => {
+        const v = P.reduce((p, c) => (Math.abs(c[0] - y) < Math.abs(p[0] - y) ? c : p))[1];
+        dr.appendChild(el('text', { x: xs(y) + 4, y: ys(v) - 8 - (i % 2) * 10 }, n));
+      });
+    }
+    [sa, sb].forEach((x) => x.addEventListener('change', upd));
+    upd();
+  }
+</script>

@@ -1,0 +1,109 @@
+---
+title: "셀 넓이를 재는 자: F²와 10나노급 이름"
+part: p1
+order: 4
+question: "D램 공정의 '1b'나 '14나노'는 무엇을 잰 숫자이고, 셀 넓이 8F² · 6F² · 4F²는 무엇을 뜻하나?"
+goals:
+  - "F(최소 선폭)와 셀 넓이 kF²의 관계를 안다"
+  - "8F² → 6F² → 4F²로 셀 배치가 바뀐 흐름을 안다"
+  - "비트 밀도(Gb/mm²)로 세대를 견주고 1GB의 실리콘 넓이를 셈한다"
+status: draft
+updated: 2026-12-16
+asOf: 2026-12-16
+---
+
+로직 공정의 "3나노"는 실제 치수와 상관없는 세대 이름이 됐다(「반도체 미세화의 역사」 12장). D램의 공정 이름은 그보다는 실제 치수에 가깝지만, 2010년대 중반부터는 숫자를 감추고 "1x · 1y · 1z · 1a · 1b · 1c"라는 암호 같은 이름을 쓴다. 이 장은 D램 세대를 재는 두 자, 곧 **F**와 **비트 밀도**를 정리한다.
+
+## F와 kF²
+
+D램 업계는 셀 배열에서 가장 가는 선의 반피치(선과 빈칸 한 쌍의 절반)를 <Term en="Feature size, F" tip="D램 셀 배열의 최소 반피치. 셀 넓이를 F²의 배수로 나타낸다">F</Term>라 부르고, 셀 하나의 넓이를 $kF^2$으로 나타낸다.
+
+- **8F²**: 1980년대부터 2000년대 중반까지의 표준 배치. 셀이 가로 4F × 세로 2F를 차지한다. 비트라인 두 가닥을 접어 짝지어 읽는(folded bitline) 방식이라 잡음에 강했다.
+- **6F²**: 2000년대 후반 이후의 표준. 비트라인을 펼친 배치(open bitline)와 매립 워드라인(16장)으로 셀을 3F × 2F로 줄였다. 같은 F에서 셀 넓이가 4분의 3이다.
+- **4F²**: 트랜지스터를 세워(수직 채널) 셀 하나를 2F × 2F에 넣는 배치. 이론상 가장 작은 평면 셀이다. 2026년 기준 삼성 · SK하이닉스 · CXMT가 개발을 발표했다(18장).
+
+셀 넓이가 F²에 비례하므로, F가 10% 줄면 셀은 19% 준다. 반대로 배치를 8F²에서 6F²로 바꾸면 F를 줄이지 않고도 25%를 얻는다. D램 미세화는 이 두 손잡이를 번갈아 돌려 왔다.
+
+## 10나노급 이름
+
+20nm대 다음부터 D램 회사들은 정확한 숫자를 밝히지 않고 "10나노급 몇 번째"로 부른다.
+
+| 이름 | 대략의 반피치(추정) | 양산 시작(선두 회사 기준) | 비고 |
+|---|---|---|---|
+| 1x | 약 18~19nm | 2016 | 10나노급 1세대 |
+| 1y | 약 17nm | 2017~18 | |
+| 1z | 약 15~16nm | 2019 | 삼성, 2020년 EUV 첫 적용(1x 시험) |
+| 1a(1α) | 약 14nm | 2021 | 삼성 "14나노 EUV DDR5" |
+| 1b(1β) | 약 12~13nm | 2022~23 | 마이크론은 EUV 없이 |
+| 1c(1γ) | 약 11~12nm | 2024~25 | SK하이닉스 2024년 8월 개발 발표 |
+
+출처: 회사 발표와 보도를 이 책이 정리, 반피치는 추정.[^samsung-14nm][^skh-1c] <Claim level="press" />
+
+마이크론은 같은 세대를 그리스 문자(1α · 1β · 1γ)로 부른다. 회사마다 같은 이름의 실제 치수가 조금씩 다르므로, 세대를 견줄 때는 이름보다 비트 밀도를 본다.
+
+## 비트 밀도: Gb/mm²
+
+칩 하나의 용량을 칩 넓이로 나눈 **비트 밀도**는 셀 넓이와 함께 주변 회로가 차지하는 몫까지 담은, 가장 정직한 자다.
+
+| 칩 | 세대 | 칩 넓이 | 비트 밀도 | 1GB가 차지하는 실리콘 |
+|---|---|---|---|---|
+| 마이크론 DDR5 16Gb | 1z급(2021 분석) | 66.26mm² | 0.241Gb/mm² | 약 33.1mm² |
+| 삼성 DDR5 16Gb | 1y · 1z급 | 73.58mm² | 0.217Gb/mm² | 약 36.8mm² |
+| 마이크론 LPDDR5X 16Gb | 1β | 36.78mm² | 0.435Gb/mm² | 약 18.4mm² |
+| 마이크론 DDR5 16Gb(Y52K) | 1β | 35.83mm² | 약 0.45Gb/mm²(계산) | 약 17.9mm² |
+| 삼성 LPDDR5X 16Gb | 1b | (밀도로 약 35.8mm²) | 0.447Gb/mm² | 약 17.9mm² |
+
+출처: 테크인사이츠 분석 보고서 요약.[^ti-ddr5][^ti-d1b][^ti-y52k][^ti-s1b] <Claim level="press" />
+
+테크인사이츠는 마이크론 1β LPDDR5X의 밀도가 앞 세대(1α)보다 42% 높다고 밝혔다. 거꾸로 셈하면 1α 16Gb 칩은 약 52mm², 밀도 약 0.31Gb/mm²다. 1z급에서 1β까지 세 세대 사이 같은 16Gb 칩의 넓이가 66mm²에서 36mm²로 거의 절반이 됐다.
+
+<Box kind="note">
+
+**셀 넓이 ≠ 칩 넓이.** 칩의 절반 가까이는 셀이 아니라 센스앰프 · 워드라인 구동 회로 · 주소 해독 · 입출력 회로다. 셀 배열이 칩에서 차지하는 비율(배열 효율)은 50~60% 안팎으로 알려져 있다. 그래서 4F² 셀이 6F²보다 셀을 3분의 1 줄여도, 칩 전체로는 그보다 덜 준다. 2026년 CXMT의 4F² 발표를 두고 한국 연구자들이 "칩 밀도 이득이 크지 않다"고 지적한 까닭이다(18 · 22장).
+
+</Box>
+
+<Box kind="dram" title="1기가바이트 계산서 — 실리콘 넓이">
+
+1GB가 차지하는 실리콘은 1z급 약 33mm², 1α급 약 26mm², 1β급 약 18mm²다. 1β급이면 엄지손톱(약 1.5 × 1.5cm, 225mm²) 넓이에 약 12GB가 들어간다. 1970년 1103 칩(1Kb)이라면 1GB에 칩 838만 개, 칩 넓이만 수만 m²가 필요했다.
+
+</Box>
+
+<Box kind="check">
+
+- 1x~1c의 실제 반피치는 회사가 공개하지 않는다. 표의 값은 보도 · 분석의 추정이다(부록 D).
+- SK하이닉스 1b · 1c와 삼성 1c DDR5 16Gb의 칩 넓이는 공개 요약에서 찾지 못했다.
+- 배열 효율 50~60%는 업계에서 흔히 인용되는 대표값이다.
+
+</Box>
+
+<Box kind="summary">
+
+1. D램 세대는 셀 배열의 최소 반피치 F와 셀 넓이 kF²로 잰다.
+2. 셀 배치는 8F²(접힌 비트라인) → 6F²(펼친 비트라인 + 매립 워드라인) → 4F²(수직 채널, 개발 중)로 바뀌어 왔다.
+3. 2016년부터 세대 이름은 1x · 1y · 1z · 1a · 1b · 1c로, 반피치는 약 19nm에서 11~12nm까지 내려간 것으로 추정된다.
+4. 가장 정직한 자는 비트 밀도다. 16Gb DDR5 칩은 1z급 약 66mm²에서 1β급 약 36mm²로 줄었다.
+5. 1GB가 차지하는 실리콘은 1β급에서 약 18mm²다.
+
+</Box>
+
+<Quiz
+  q="같은 F에서 셀 배치를 8F²에서 6F²로 바꾸면 셀 넓이는?"
+  choices={['4분의 3이 된다', '절반이 된다', '3분의 2가 된다', '변하지 않는다']}
+  answer={0}
+  why="6F² ÷ 8F² = 0.75, 곧 4분의 3이다. 절반은 8F²에서 4F²로 갈 때의 비율이다."
+/>
+
+<Quiz
+  q="D램 세대를 회사끼리 견줄 때 공정 이름보다 비트 밀도를 보는 까닭은?"
+  choices={['비트 밀도는 회사가 정하는 마케팅 숫자라서', '같은 이름이라도 회사마다 실제 치수가 달라서', '공정 이름은 낸드에만 쓰여서', '비트 밀도는 셀 넓이만 반영해서']}
+  answer={1}
+  why="1b · 1β처럼 이름이 같아도 회사마다 실제 반피치가 조금씩 다르다. 비트 밀도는 칩 용량 ÷ 칩 넓이로 실측할 수 있고, 셀뿐 아니라 주변 회로까지 반영한다."
+/>
+
+[^samsung-14nm]: Asia Economy, "Memory Technology 'Super Gap'... Samsung Mass Produces Industry-Leading 14nm EUV DDR5 DRAM" (2021-10-12). https://www.asiae.co.kr/en/article/2021101210103759978
+[^skh-1c]: Wccftech, "SK hynix sees a massive rise in yield rates with 1c DRAM technology"(2024년 8월 1c 16Gb DDR5 개발 발표 인용). https://wccftech.com/sk-hynix-sees-a-massive-rise-in-yield-rates-with-1c-dram-technology/
+[^ti-ddr5]: TechInsights, "Industry-leading DDR5 Technology". https://www.techinsights.com/blog/industry-leading-ddr5-technology
+[^ti-d1b]: TechInsights, "Micron D1β LPDDR5X DRAM Transistor Characterization Report". https://www.techinsights.com/blog/micron-d1b-lpddr5x-dram-transistor-characterization-report
+[^ti-y52k]: TechInsights, "Micron Y52K D1β 16 Gb DDR5 DRAM Transistor Characterization". https://www.techinsights.com/blog/micron-y52k-d1b-16-gb-ddr5-dram-transistor-characterization
+[^ti-s1b]: TechInsights, "Samsung K4K6E165YE D1b 16Gb LPDDR5X Process Analysis". https://www.techinsights.com/blog/samsung-k4k6e165ye-d1b-16gb-lpddr5x-process-analysis

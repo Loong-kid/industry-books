@@ -1,0 +1,97 @@
+---
+// D램의 역사 23장: 칩 넓이 · 결함 · 웨이퍼 원가로 1기가바이트 원가를 셈하고 값과 견준다.
+---
+<div class="sim" id="dbc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>웨이퍼 한 장에서 1기가바이트 원가까지</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>제품<output id="dbc-p-out"></output>
+        <span class="dbc-btns" id="dbc-p"></span>
+      </label>
+      <label>칩 넓이(mm²)<output id="dbc-s-out"></output><input id="dbc-s" type="range" min="10" max="200" step="0.1" value="35.8" /></label>
+      <label>칩 용량(Gb)<output id="dbc-g-out"></output><input id="dbc-g" type="range" min="4" max="32" step="4" value="16" /></label>
+      <label>결함 밀도 D0(cm²당)<output id="dbc-d-out"></output><input id="dbc-d" type="range" min="0" max="0.5" step="0.01" value="0.1" /></label>
+      <label>적층 단수(1 = 보통 D램)<output id="dbc-l-out"></output><input id="dbc-l" type="range" min="1" max="16" step="1" value="1" /></label>
+      <label>한 층 쌓을 때 수율(%)<output id="dbc-y-out"></output><input id="dbc-y" type="range" min="95" max="100" step="0.1" value="99" /></label>
+      <label>웨이퍼 한 장 원가(달러, 가정)<output id="dbc-w-out"></output><input id="dbc-w" type="range" min="2000" max="12000" step="100" value="5000" /></label>
+      <label>1GB 판매 값(달러)<output id="dbc-v-out"></output><input id="dbc-v" type="range" min="0.5" max="30" step="0.05" value="1.3" />
+        <span class="dbc-btns" id="dbc-pr"></span>
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>웨이퍼 한 장의 칩(가장자리 뺌)</span><strong id="dbc-n"></strong></div>
+      <div><span>수율(칩 × 적층)</span><strong id="dbc-yy"></strong></div>
+      <div><span>웨이퍼 한 장이 담는 용량</span><strong id="dbc-gb"></strong></div>
+      <div><span>1GB가 차지하는 실리콘</span><strong id="dbc-a"></strong></div>
+      <div><span>1GB 원가(웨이퍼만)</span><strong id="dbc-c"></strong></div>
+      <div><span>웨이퍼 한 장의 판매 값</span><strong id="dbc-rev"></strong></div>
+      <div><span>값에서 웨이퍼 원가를 뺀 몫</span><strong id="dbc-m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>1b급 DDR5 16Gb(35.8mm²)에 웨이퍼 원가 5,000달러, 값 1.3달러(2023년 바닥)를 두자. 원가 약 1.39달러로 값보다 비싸다. 2023년 D램 회사들이 적자를 본 모양이다.</li>
+      <li>"2026-09 계약가"(1GB 약 24달러)를 누르자. 같은 웨이퍼 한 장이 8만 달러 넘게 팔린다. TSMC 2nm 웨이퍼 값(약 3만 달러)의 두 배를 넘는다.</li>
+      <li>1z급 DDR5 16Gb(66.3mm²)를 누르자. 1GB 원가가 약 2.7달러로 1b급의 두 배 가까이다. 미세화가 원가를 내리는 길이다.</li>
+      <li>HBM3급 24Gb 12단을 누르자. 1GB에 실리콘이 약 50mm², DDR5 1b급의 2.8배쯤 든다. 마이크론이 말한 "웨이퍼 약 3배"다.</li>
+      <li>HBM에서 한 층 수율을 97%로 내리자. 12단 스택 열 개 가운데 셋 꼴로 버려진다. 적층 수율이 HBM 경쟁의 승부처인 까닭이다(20장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 300mm 웨이퍼 한 장의 칩 수 = π(150)² ÷ S - π × 300 ÷ √(2S), 칩 수율 = e^(-S × D0)(푸아송 모델, S는 cm²), 적층 수율 = 한 층 수율^단수(스택 하나가 실패하면 칩 전부를 버린다고 본다). 웨이퍼 원가는 공개값이 없어 이 책의 가정이며, 패키징 · 테스트 · 베이스 다이 · 연구개발 · 감가상각 배분은 넣지 않았다. 칩 넓이는 테크인사이츠 실측(1b급 · 1z급), 밀도로 거슬러 셈한 값(1a급), HBM3급 비트 밀도 약 0.16Gb/mm²로 어림한 값(HBM)이다.</p>
+</div>
+<style is:global>
+  #dbc-sim .dbc-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #dbc-sim .dbc-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #dbc-sim .dbc-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('dbc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const sE = $('dbc-s') as HTMLInputElement, gE = $('dbc-g') as HTMLInputElement, dE = $('dbc-d') as HTMLInputElement, lE = $('dbc-l') as HTMLInputElement, yE = $('dbc-y') as HTMLInputElement, wE = $('dbc-w') as HTMLInputElement, vE = $('dbc-v') as HTMLInputElement;
+    const PR = [
+      { n: '1z급 DDR5 16Gb', s: 66.3, g: 16, l: 1 },
+      { n: '1a급 16Gb(추정)', s: 52.3, g: 16, l: 1 },
+      { n: '1b급 DDR5 16Gb', s: 35.8, g: 16, l: 1 },
+      { n: 'HBM3급 24Gb 12단', s: 150, g: 24, l: 12 },
+    ];
+    const PV = [{ n: '2023 바닥 1.3', v: 1.3 }, { n: '2025-10 계약가 4.35', v: 4.35 }, { n: '2026-09 계약가 24', v: 24 }];
+    const mk = (box: HTMLElement, items: { n: string }[], on: number, cb: (i: number) => void) => {
+      items.forEach((x, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = x.n; if (i === on) b.classList.add('on');
+        b.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); b.classList.add('on'); cb(i); });
+        box.appendChild(b);
+      });
+    };
+    let pname = PR[2].n;
+    mk($('dbc-p'), PR, 2, (i) => { sE.value = String(PR[i].s); gE.value = String(PR[i].g); lE.value = String(PR[i].l); pname = PR[i].n; upd(); });
+    mk($('dbc-pr'), PV, 0, (i) => { vE.value = String(PV[i].v); upd(); });
+    const won = (x: number) => x >= 1e4 ? `${(x / 1e4).toFixed(x >= 1e5 ? 0 : 1)}만 달러` : `${Math.round(x).toLocaleString('ko-KR')}달러`;
+    function upd() {
+      const S = +sE.value, G = +gE.value, D0 = +dE.value, L = +lE.value, yl = +yE.value / 100, W = +wE.value, V = +vE.value;
+      $('dbc-p-out').textContent = pname;
+      $('dbc-s-out').textContent = `${S.toFixed(1)}mm²`;
+      $('dbc-g-out').textContent = `${G}Gb (${(G / 8).toFixed(1)}GB)`;
+      $('dbc-d-out').textContent = D0.toFixed(2);
+      $('dbc-l-out').textContent = L === 1 ? '1(적층 없음)' : `${L}단`;
+      $('dbc-y-out').textContent = `${(yl * 100).toFixed(1)}%`;
+      $('dbc-w-out').textContent = `${W.toLocaleString('ko-KR')}달러`;
+      $('dbc-v-out').textContent = `${V.toFixed(2)}달러`;
+      const gross = Math.max(0, (Math.PI * 150 * 150) / S - (Math.PI * 300) / Math.sqrt(2 * S));
+      const yd = Math.exp((-S / 100) * D0), ys = L > 1 ? Math.pow(yl, L) : 1, Y = yd * ys;
+      const gb = gross * Y * (G / 8);
+      const cost = W / gb;
+      $('dbc-n').textContent = `약 ${Math.round(gross).toLocaleString('ko-KR')}개`;
+      $('dbc-yy').textContent = L > 1 ? `${(yd * 100).toFixed(1)}% × ${(ys * 100).toFixed(1)}% = ${(Y * 100).toFixed(1)}%` : `${(yd * 100).toFixed(1)}%`;
+      $('dbc-gb').textContent = `약 ${Math.round(gb).toLocaleString('ko-KR')}GB`;
+      $('dbc-a').textContent = `약 ${(S / (G / 8)).toFixed(1)}mm²`;
+      $('dbc-c').textContent = `약 ${cost.toFixed(2)}달러`;
+      $('dbc-rev').textContent = `약 ${won(gb * V)}`;
+      const mg = (V - cost) / V;
+      $('dbc-m').textContent = mg >= 0 ? `값의 ${(mg * 100).toFixed(0)}%` : `적자(값보다 원가가 ${(-mg * 100).toFixed(0)}% 큼)`;
+    }
+    [sE, gE, dE, lE, yE, wE, vE].forEach((x) => x.addEventListener('input', () => { if (x !== vE) pname = '직접 입력'; upd(); }));
+    upd();
+  }
+</script>

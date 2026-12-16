@@ -1,0 +1,101 @@
+---
+title: "다음 10년: 공장, 셀, 그리고 다음 사이클"
+part: p6
+order: 24
+question: "2026년 말의 품귀는 어떻게 풀리고, 2030년대 D램은 어떤 셀로 누가 만들까?"
+goals:
+  - "2027~28년 새 공장과 생산 능력 계획을 안다"
+  - "기술 경로(1d · 고NA EUV · 4F² · 3D · HBM4E 이후)의 대략적 일정을 안다"
+  - "앞으로 지켜볼 질문을 숫자로 정리한다"
+status: draft
+updated: 2026-12-16
+asOf: 2026-12-16
+---
+
+55년의 역사에서 D램은 두 번 같은 일을 했다. 기술이 벽에 부딪힐 때마다 셀을 세우고(스택 · 트렌치), 묻고(매립 워드라인), 쌓아서(HBM) 넘었다. 값이 오를 때마다 모두 공장을 지었고, 2년 뒤 값이 무너졌다. 이 장은 2026년 12월 기준으로 보이는 다음 10년을 정리한다. 모두 계획과 추정이며, 이 책은 나오는 대로 고친다.
+
+## 공장: 2027~28년에 한꺼번에
+
+| 회사 | 계획 | 출처 |
+|---|---|---|
+| 삼성 | D램 월 65만~70만 장(2025년 11월 추정). 1c만 2026년 말 월 20만 장 목표 | 보도(더벨 · 전자신문)[^tf-cap] |
+| SK하이닉스 | D램 웨이퍼 투입 2026년 하반기 월 약 60만 장(청주 M15X 포함 약 62만 장) | 보도[^tf-skh] |
+| 마이크론 | 아이다호 ID1 2027년 하반기 웨이퍼 출하, 뉴욕은 그 뒤. 히로시마 2027년 말 월 2만 5천 장 추가. 미국 투자 계획 총 2,000억 달러 | 회사 발표 · 보도[^toms-micron][^lapedus] |
+| CXMT | 월 약 32만 장 → 2027년 약 42만 장 | 트렌드포스[^tf-cxmt] |
+
+출처: 트렌드포스 · 회사 발표 · 보도. <Claim level="press" />
+
+미국 상무부는 2024년 12월 10일 마이크론의 아이다호 · 뉴욕 공장 셋에 반도체법(CHIPS Act) 직접 보조금 최대 61억 6,500만 달러를 확정했다.[^toms-micron] <Claim level="official" /> 트렌드포스는 2026년 세계 D램 생산 능력의 약 20%를 AI용(HBM · GDDR7 등)이 가져가고, 연간 생산 능력 증가는 10~15%에 그칠 것으로 봤다.[^tf-ai20] <Claim level="press" />
+
+21장의 사이클 구조를 떠올리면 2027년 하반기부터 2028년 사이가 고비다. 품귀 때 결정한 공장들이 비슷한 시기에 돌기 시작한다. 트렌드포스가 2027년 말 안정, 2028년 하락을 내다본 근거도 여기 있다(21장).
+
+## 셀: 6F²의 마지막 세대들
+
+| 시기(보도) | 기술 | 내용 |
+|---|---|---|
+| 2025~26 | 1c(6세대 10나노급) | EUV 여러 층, HBM4 코어 다이(17장) |
+| 2027 전후 | 1d | 6F² 평면 셀의 마지막 세대로 거론 |
+| 2028 전후 | 고NA EUV 도입 | 삼성 · SK하이닉스 D램 적용 검토(17장) |
+| 2028 전후 | 4F² 수직 채널 셀 | 삼성 VCT(10a), SK하이닉스 4F²(10b)(18장) |
+| 2030년대 초 | 3D D램 | 셀을 옆으로 눕혀 층으로 쌓기(18장) |
+
+출처: 17 · 18장 각주의 보도와 학회 발표. <Claim level="press" />
+
+공정 이름도 바뀐다. 1d 다음은 "10나노급"을 떠나 한 자릿수 나노급(0a · 10a 등 회사마다 다르다)으로 불릴 전망이다. 이름이 무엇이든 핵심은 4장의 자다. 1GB에 실리콘이 몇 mm² 드나.
+
+## HBM: 다이보다 패키지
+
+HBM4 다음 HBM4E · HBM5에서는 베이스 다이를 고객이 설계하는 <Term en="Custom HBM" tip="HBM 스택의 맨 아래 베이스 다이를 GPU · 가속기 회사의 요구에 맞춰 로직 공정으로 설계 · 생산하는 방식">맞춤형 HBM</Term>이 커진다. 베이스 다이를 TSMC 같은 로직 파운드리가 만들면, D램 회사는 코어 다이와 적층을 맡고 파운드리와 함께 일해야 한다.[^sa-custom] <Claim level="press" /> 16단을 넘는 적층에서는 범프 없이 구리끼리 붙이는 하이브리드 본딩이 거론된다. D램 경쟁의 무게중심이 셀에서 패키지로 옮겨 가는 중이다.
+
+## 지켜볼 질문
+
+1. **2028년 하락은 얼마나 깊을까.** 2026년 계약가 1GB 약 24달러, 원가 약 1.4달러(23장). 2023년처럼 원가 아래까지 갈지, 3강 + CXMT 구도가 공급을 조절할지.
+2. **HBM은 범용 D램을 얼마나 계속 빨아들일까.** AI용이 2026년 웨이퍼의 약 20%. 이 비율이 30 · 40%로 가면 범용 D램 값의 바닥이 올라간다.
+3. **CXMT는 원가 차이를 좁힐까.** 미국 통제선(0.288Gb/mm²) 아래에서 4F²로 우회할 수 있을지(22장).
+4. **삼성 · SK하이닉스의 순위.** 2025년 1분기 처음 바뀐 1위는 2026년 다시 바뀌었다. HBM4 · HBM4E 물량 배분이 다음 순위를 정한다(20장).
+5. **4F² · 3D가 원가 곡선을 다시 꺾을까.** 1990년대처럼 해마다 30% 넘게 내려가는 시대가 다시 올지, 15% 안팎에 머물지(23장).
+
+<Box kind="dram" title="1기가바이트 계산서 — 2030년의 1GB">
+
+4F²와 셀 아래 주변 회로로 1GB 실리콘을 10mm² 안팎까지 줄이고(18장), 웨이퍼 원가가 고NA EUV로 30% 오른다고 하면 1GB 원가는 약 1.0달러다(이 책의 어림, 16Gb 다이 20mm²로 셈). 1β의 1.4달러보다 약 30% 낮다. 4년쯤에 30%면 해마다 약 8%다. 기술만으로는 1GB 값이 1달러 아래로 크게 내려가기 어렵다는 뜻이다. 값은 결국 공장 수, 곧 사이클이 정한다.
+
+</Box>
+
+<Box kind="check">
+
+- 회사별 생산 능력 숫자는 대부분 보도이며 회사 공시가 아니다. 1d · 4F² · 3D · 고NA EUV 일정은 회사 공식 로드맵이 아니다(부록 D).
+- "2030년의 1GB" 셈은 이 책의 어림이며 넓이 10mm², 웨이퍼 원가 6,500달러(5,000달러의 1.3배)를 가정했다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 품귀 때 결정한 공장들(마이크론 아이다호 ID1, SK하이닉스 M15X, CXMT 증설 등)이 2027~28년 한꺼번에 돌기 시작한다.
+2. 트렌드포스는 2026년 세계 D램 생산 능력의 약 20%를 AI용이 가져가고, 생산 능력 증가는 해마다 10~15%로 본다.
+3. 셀은 1c · 1d를 끝으로 6F² 평면 시대가 저물고, 2028년 전후 4F², 2030년대 초 3D로 갈 전망이다.
+4. HBM은 맞춤형 베이스 다이 · 하이브리드 본딩으로 경쟁의 중심을 셀에서 패키지로 옮긴다.
+5. 기술만으로는 1GB 원가가 해마다 10% 안팎 내려가는 데 그칠 전망이라, 값은 결국 공장 수와 사이클이 정한다.
+
+</Box>
+
+<Quiz
+  q="이 장이 2027년 하반기~2028년을 D램 값의 고비로 보는 까닭은?"
+  choices={['고NA EUV 장비 수명이 그때 한꺼번에 끝나 생산이 크게 줄어서', '품귀 때 결정한 새 공장들이 비슷한 시기에 돌기 시작해서', 'DDR6 표준이 그때 나와서', 'HBM 수요가 그때 사라져서']}
+  answer={1}
+  why="21장의 사이클 구조대로, 값이 오를 때 결정한 증설이 2년 안팎 뒤 한꺼번에 나온다. 마이크론 ID1(2027년 하반기), CXMT 증설(2027년) 등이 겹친다."
+/>
+
+<Quiz
+  q="맞춤형 HBM에서 고객 요구에 맞춰 설계하는 부분은?"
+  choices={['코어 다이마다 들어가는 커패시터 높이', '스택 맨 아래의 베이스 다이', 'TSV의 지름', '리프레시 주기']}
+  answer={1}
+  why="맞춤형 HBM은 베이스 다이를 GPU · 가속기 회사의 요구에 맞춰 로직 공정으로 만든다. 그래서 D램 회사가 로직 파운드리와 함께 일하게 된다."
+/>
+
+[^tf-cap]: TrendForce, "Memory Giants' HBM Focus Could Limit DRAM Growth Through 2026; Taiwan Firms Boost DDR4" (2025-10-17). https://www.trendforce.com/news/2025/10/17/news-memory-giants-hbm-focus-could-limit-dram-growth-through-2026-taiwan-firms-boost-ddr4/
+[^tf-skh]: TrendForce, "SK hynix Reportedly to Double DRAM Capacity in 2H26 to Match Samsung" (2025-10-02). https://www.trendforce.com/news/2025/10/02/news-sk-hynix-reportedly-to-double-dram-capacity-in-2h26-to-match-samsung-pulls-back-on-nand/
+[^toms-micron]: Tom's Hardware, "Micron details new U.S. fab projects: Idaho Fab 1 comes online in 2H 2027, New York fabs come later". https://www.tomshardware.com/pc-components/dram/micron-details-new-u-s-fab-projects-idaho-fab-1-comes-online-in-2h-2027-new-york-fabs-come-later-hbm-assembly-in-the-u-s
+[^lapedus]: Mark LaPedus, "Micron to invest $200 billion in fabs". https://marklapedus.substack.com/p/micron-to-invest-200-billion-in-fabs
+[^tf-cxmt]: TrendForce, "CXMT, YMTC Ramp Memory Capacity, but China's AI Cloud Boom Could Soak Up New Supply Through 2027" (2026-09-24). https://www.trendforce.com/news/2026/09/24/news-cxmt-ymtc-ramp-memory-capacity-but-chinas-ai-cloud-boom-could-soak-up-new-supply-through-2027/
+[^tf-ai20]: TrendForce, "AI Reportedly to Consume 20% of Global DRAM Wafer Capacity in 2026; HBM, GDDR7 Lead Demand" (2025-12-26). https://www.trendforce.com/news/2025/12/26/news-ai-reportedly-to-consume-20-of-global-dram-wafer-capacity-in-2026-hbm-gddr7-lead-demand/
+[^sa-custom]: SemiAnalysis, "Scaling the Memory Wall: The Rise and Roadmap of HBM"(맞춤형 베이스 다이). https://newsletter.semianalysis.com/p/scaling-the-memory-wall-the-rise-and-roadmap-of-hbm

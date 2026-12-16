@@ -1,0 +1,94 @@
+---
+// D램의 역사 3장: 셀 커패시터와 비트라인 정전 용량으로 읽기 신호와 리프레시 여유를 셈한다.
+---
+<div class="sim" id="drs-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>셀 하나의 신호와 버티는 시간</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>셀 커패시터 Cs(fF)<output id="drs-cs-out"></output><input id="drs-cs" type="range" min="2" max="40" step="0.5" value="10" /></label>
+      <label>비트라인 정전 용량 Cb(fF)<output id="drs-cb-out"></output><input id="drs-cb" type="range" min="20" max="200" step="1" value="60" /></label>
+      <label>셀 전압(V)<output id="drs-v-out"></output><input id="drs-v" type="range" min="0.8" max="5" step="0.05" value="1.1" /></label>
+      <label>셀 누설 전류(fA)<output id="drs-i-out"></output><input id="drs-i" type="range" min="-1" max="3" step="0.05" value="0" /></label>
+      <label>센스앰프가 읽는 최소 신호(mV)<output id="drs-m-out"></output><input id="drs-m" type="range" min="10" max="100" step="1" value="30" /></label>
+    </div>
+    <svg viewBox="0 0 620 180" role="img" aria-label="시간에 따라 줄어드는 읽기 신호와 최소 신호선, 64ms 리프레시 주기">
+      <g id="drs-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>셀에 든 전자 수("1" 저장)</span><strong id="drs-e"></strong></div>
+      <div><span>막 쓴 직후 읽기 신호 ΔV</span><strong id="drs-dv"></strong></div>
+      <div><span>읽을 수 있는 시간(보존 시간)</span><strong id="drs-t"></strong></div>
+      <div><span>64ms 리프레시 주기와 견주면</span><strong id="drs-r"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(10fF · 60fF · 1.1V · 1fA)에서 신호는 약 79mV, 셀은 3초 남짓 버틴다. 64ms 리프레시 주기의 50배가 넘는 여유다.</li>
+      <li>누설 전류를 100fA로 올리자. 보존 시간이 약 34ms로 줄어 64ms 주기를 못 버틴다. 수십억 셀 가운데 이런 "약한 셀"이 리프레시 주기를 정한다.</li>
+      <li>Cs를 25fF(1990년대 설계 목표)로 올리자. 신호가 두 배 가까이 된다. 셀이 작아질수록 이 값을 지키려고 커패시터를 하늘로 쌓았다(15장).</li>
+      <li>Cs 10fF에서 Cb를 150fF로 올리자. 비트라인에 셀을 너무 많이 달면 신호가 센스앰프 문턱 가까이로 떨어진다.</li>
+      <li>셀 전압을 5V(1970~80년대)로 올리자. 같은 Cs라도 신호와 전자 수가 몇 배다. 전압이 내려간 것도 셀을 어렵게 만든 까닭이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: "1"을 쓴 셀은 셀 전압 V로 충전되고, 비트라인은 V/2로 미리 충전된다고 본다. 읽기 신호 ΔV = (셀 전압 - V/2) × Cs ÷ (Cs + Cb). 셀 전압은 누설 전류 I로 일정하게 떨어진다(dV/dt = I ÷ Cs). 보존 시간은 ΔV가 최소 신호까지 떨어지는 시간이다. 실제 누설은 온도에 따라 지수로 변하고 셀마다 크게 다르며, 센스앰프 오프셋 · 잡음 · 워드라인 전압 등은 넣지 않았다. 값은 대표 규모다.</p>
+</div>
+<style is:global>
+  #drs-sim svg { width: 100%; height: auto; }
+  #drs-sim svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('drs-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['drs-cs', 'drs-cb', 'drs-v', 'drs-i', 'drs-m'];
+    const inp = ids.map((x) => $(x) as HTMLInputElement);
+    const fmtT = (s: number) => (s >= 1 ? `${s.toFixed(s >= 10 ? 0 : 1)}초` : s >= 0.001 ? `${(s * 1000).toFixed(s >= 0.01 ? 0 : 1)}ms` : `${(s * 1e6).toFixed(0)}µs`);
+    function upd() {
+      const cs = +inp[0].value, cb = +inp[1].value, v = +inp[2].value, i = Math.pow(10, +inp[3].value), m = +inp[4].value / 1000;
+      $('drs-cs-out').textContent = `${cs}fF`;
+      $('drs-cb-out').textContent = `${cb}fF`;
+      $('drs-v-out').textContent = `${v.toFixed(2)}V`;
+      $('drs-i-out').textContent = i < 1 ? `${i.toFixed(2)}fA` : i < 10 ? `${i.toFixed(1)}fA` : `${i.toFixed(0)}fA`;
+      $('drs-m-out').textContent = `${(m * 1000).toFixed(0)}mV`;
+      const ratio = cs / (cs + cb);
+      const dv0 = (v / 2) * ratio;
+      const e = (cs * 1e-15 * v) / 1.602e-19;
+      $('drs-e').textContent = `약 ${Math.round(e).toLocaleString('ko-KR')}개`;
+      $('drs-dv').textContent = `약 ${(dv0 * 1000).toFixed(0)}mV (Cb ÷ Cs = ${(cb / cs).toFixed(1)})`;
+      const tret = ((v / 2 - (m * (cs + cb)) / cs) * cs) / i; // 초 (fF ÷ fA)
+      if (tret <= 0) {
+        $('drs-t').textContent = '처음부터 읽지 못한다';
+        $('drs-r').textContent = '셀을 키우거나 비트라인을 짧게';
+      } else {
+        $('drs-t').textContent = `약 ${fmtT(tret)}`;
+        const k = tret / 0.064;
+        $('drs-r').textContent = k >= 1 ? `여유 ${k >= 10 ? k.toFixed(0) : k.toFixed(1)}배` : `모자람(주기를 ${fmtT(tret)} 아래로 줄여야)`;
+      }
+      const dr = $('drs-draw'); dr.innerHTML = '';
+      const X0 = 50, X1 = 600, Y0 = 150, Y1 = 12;
+      const tmax = Math.max(0.128, Math.min(tret > 0 ? tret * 1.3 : 0.128, 20));
+      const vmax = Math.max(dv0, m) * 1.15;
+      const xs = (t: number) => X0 + (t / tmax) * (X1 - X0);
+      const ys = (d: number) => Y0 - (Math.max(0, d) / vmax) * (Y0 - Y1);
+      dr.appendChild(el('line', { x1: X0, x2: X1, y1: Y0, y2: Y0, stroke: 'var(--line)' }));
+      dr.appendChild(el('line', { x1: X0, x2: X0, y1: Y1, y2: Y0, stroke: 'var(--line)' }));
+      const tz = (v / 2) * cs / i; // 신호가 0이 되는 시간
+      const tend = Math.min(tmax, tz);
+      dr.appendChild(el('line', { x1: xs(0), y1: ys(dv0), x2: xs(tend), y2: ys(dv0 * (1 - tend / tz)), stroke: 'var(--accent)', 'stroke-width': 2.5 }));
+      dr.appendChild(el('line', { x1: X0, x2: X1, y1: ys(m), y2: ys(m), stroke: 'var(--qday)', 'stroke-dasharray': '5 3' }));
+      dr.appendChild(el('text', { x: X1, y: ys(m) - 4, 'text-anchor': 'end', fill: 'var(--qday)' }, `최소 신호 ${(m * 1000).toFixed(0)}mV`));
+      const x64 = xs(0.064);
+      dr.appendChild(el('line', { x1: x64, x2: x64, y1: Y1, y2: Y0, stroke: 'var(--ink)', 'stroke-dasharray': '2 3' }));
+      dr.appendChild(el('text', { x: x64 + 4, y: Y1 + 10, fill: 'var(--ink)' }, '64ms 리프레시'));
+      dr.appendChild(el('text', { x: X0 - 6, y: ys(dv0) + 4, 'text-anchor': 'end' }, `${(dv0 * 1000).toFixed(0)}mV`));
+      dr.appendChild(el('text', { x: X0, y: 172 }, '0'));
+      dr.appendChild(el('text', { x: X1, y: 172, 'text-anchor': 'end' }, fmtT(tmax)));
+      dr.appendChild(el('text', { x: (X0 + X1) / 2, y: 172, 'text-anchor': 'middle' }, '시간 →  (선: 읽기 신호)'));
+    }
+    inp.forEach((x) => x.addEventListener('input', upd));
+    upd();
+  }
+</script>

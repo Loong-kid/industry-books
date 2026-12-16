@@ -1,0 +1,89 @@
+---
+title: "1x에서 1c까지: 10나노급의 행진과 EUV"
+part: p5
+order: 17
+question: "D램은 10년 동안 '10나노급' 안에서 여섯 세대를 지나왔다. 세대마다 무엇이 바뀌었고, EUV는 언제 어떻게 들어왔나?"
+goals:
+  - "1x~1c 세대의 흐름과 회사별 시점을 안다"
+  - "D램이 다중 패터닝과 EUV를 쓰는 방식을 안다"
+  - "1c 세대의 수율 경쟁과 HBM4의 관계를 안다"
+status: draft
+updated: 2026-12-16
+asOf: 2026-12-16
+---
+
+20nm대까지 D램은 2년 남짓마다 세대를 바꿨다. 10나노급에 들어서자 걸음이 짧아졌다. 한 세대에 반피치가 1~2nm씩만 줄었고, 회사들은 숫자 대신 1x · 1y · 1z · 1a · 1b · 1c라는 이름을 붙였다(4장). 이 장은 그 여섯 걸음과, 그 사이에 들어온 EUV 노광을 본다.
+
+## 다중 패터닝의 D램
+
+D램 셀 배열은 같은 무늬가 끝없이 되풀이되는 구조다. 이 점이 로직보다 유리했다. 한 번에 찍을 수 없는 촘촘한 선을 스페이서로 둘(SADP), 넷(SAQP)으로 나누는 <Term en="Self-aligned multiple patterning" tip="한 번 찍은 선 옆에 막(스페이서)을 입혀 선의 수를 둘 · 넷으로 늘리는 패터닝 기술">자기정렬 다중 패터닝</Term>이 규칙적인 배열에 잘 맞았다. D램은 20nm대부터 ArF 액침 노광에 SAQP를 써서 선을 늘렸다.
+
+문제는 배열 밖이다. 커패시터 접점처럼 2차원으로 흩어진 무늬, 주변 회로의 불규칙한 무늬는 나눠 찍기 어렵다. EUV는 이런 층부터 들어왔다.
+
+## EUV가 들어온 순서
+
+| 회사 | 첫 EUV 세대 | 시점 | 비고 |
+|---|---|---|---|
+| 삼성 | 1x(시험) → 1a | 2020-03 첫 EUV D램 출하(DDR4 모듈), 2021-10 14nm EUV DDR5 양산 | 1a에서 EUV 5개 층 |
+| SK하이닉스 | 1a | 2021-07 양산 | |
+| 마이크론 | 1γ | 2025 시료 · 양산 | 1α · 1β는 EUV 없이, 1γ 시료는 EUV 1개 층으로 보도 |
+
+출처: 회사 발표와 보도.[^toms-5layer][^asiae-14nm][^tf-micron-g] <Claim level="press" />
+
+삼성은 2020년 3월 EUV로 만든 D램을 처음 출하했고, 2021년 10월 EUV 5개 층을 쓴 14nm(1a) DDR5 양산을 발표했다.[^toms-5layer][^asiae-14nm] <Claim level="press" /> 마이크론은 반대로 1α · 1β 두 세대를 EUV 없이 다중 패터닝으로 버텼고, 1γ에서야 EUV를 넣었다. EUV 장비 값(대당 수천억 원)과 다중 패터닝 단계의 값을 세대마다 저울질한 결과다.
+
+## 1c: 수율의 세대
+
+SK하이닉스는 2024년 8월 1c 공정으로 16Gb DDR5 개발을 세계 처음 마쳤다고 발표했다.[^wccf-1c] <Claim level="press" /> 삼성은 1c에서 고전했다. 2024년 말 첫 정상 동작 칩을 얻었지만 양산 목표 수율(보통 60~70%)에 못 미쳤다는 보도가 나왔고, 2025년 중반 최대 70%, 2026년 초 80% 넘게로 올라왔다는 보도가 이어졌다.[^tf-1c-delay][^tf-1c-70][^tf-hbm4-80] <Claim level="press" />
+
+1c가 특히 중요했던 까닭은 HBM4다(20장). 삼성은 HBM4의 코어 다이(쌓는 D램 칩)를 1c로 만들어 한 세대 앞서는 길을 골랐고, SK하이닉스는 검증된 1b로 HBM4를 만들고 1c는 HBM4E부터 쓰기로 했다고 보도됐다.[^wccf-1c][^tf-hbm4-80] <Claim level="press" /> 같은 세대 경쟁이 범용 D램이 아니라 HBM에서 승부가 났다.
+
+## 다음: 고NA EUV
+
+삼성과 SK하이닉스는 2028년 무렵 D램에 고NA EUV(「반도체 미세화의 역사」 14장)를 쓰는 일정을 내놨고, 마이크론은 말을 아낀다고 트렌드포스는 정리했다.[^tf-highna] <Claim level="press" /> 10나노급 다음 세대(삼성 "10a" 등)부터는 셀 구조 자체를 4F²로 바꾸는 계획이 함께 간다(18장).
+
+<Box kind="dram" title="1기가바이트 계산서 — 10나노급 여섯 걸음">
+
+16Gb 칩 기준 1GB의 실리콘은 1z급 약 33mm² → 1α급 약 26mm² → 1β급 약 18mm²다(4장). 세 걸음에 절반 남짓이 됐다. 같은 넓이를 줄이는 데 걸린 시간은 20nm대보다 길어졌고, 세대마다 EUV 층과 공정 단계가 늘어 웨이퍼 원가는 올랐다. 23장에서 이 둘을 한 장에 놓는다.
+
+</Box>
+
+<Box kind="check">
+
+- 각 회사의 세대별 EUV 층 수(삼성 1c · SK하이닉스 1c 5개 넘게 등)는 보도이며 회사 공식 수치가 아니다(부록 D).
+- 1c 수율 수치는 모두 비공식 보도다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 10나노급에서 D램은 1x · 1y · 1z · 1a · 1b · 1c 여섯 세대를 지나며 세대마다 반피치를 1~2nm씩 줄였다.
+2. 규칙적인 셀 배열은 SAQP 같은 자기정렬 다중 패터닝에 잘 맞았고, 불규칙한 층부터 EUV가 들어왔다.
+3. 삼성은 2020년 3월 첫 EUV D램을 출하하고 2021년 EUV 5개 층의 1a를 양산했다. SK하이닉스는 2021년 1a, 마이크론은 2025년 1γ에서 EUV를 넣었다.
+4. SK하이닉스가 2024년 8월 1c 16Gb DDR5를 먼저 개발했고, 삼성은 1c 수율을 2025~26년에 끌어올렸다.
+5. 1c는 HBM4 코어 다이 선택(삼성 1c, SK하이닉스 1b)으로 HBM 경쟁과 맞물렸다.
+
+</Box>
+
+<Quiz
+  q="D램이 로직보다 다중 패터닝을 쓰기 유리했던 까닭은?"
+  choices={['D램 셀 배열에는 금속 배선이 한 층도 들어가지 않아서', '셀 배열이 같은 무늬가 되풀이되는 규칙적인 구조라서', 'D램은 EUV를 쓸 수 없어서', 'D램 웨이퍼가 더 작아서']}
+  answer={1}
+  why="자기정렬 다중 패터닝은 규칙적으로 되풀이되는 선에 잘 맞는다. D램 셀 배열이 바로 그런 구조다. 불규칙한 주변 회로와 접점 층은 어려워 EUV가 먼저 들어왔다."
+/>
+
+<Quiz
+  q="세 회사 가운데 EUV를 D램에 가장 늦게 넣은 회사와 세대는?"
+  choices={['삼성, 1a', 'SK하이닉스, 1a', '마이크론, 1γ', 'SK하이닉스, 1c']}
+  answer={2}
+  why="마이크론은 1α · 1β를 EUV 없이 다중 패터닝으로 만들고 2025년 1γ에서 EUV를 넣었다. 삼성은 2020년, SK하이닉스는 2021년 1a에서 넣었다."
+/>
+
+[^toms-5layer]: Tom's Hardware, "Samsung's 5-Layer EUV DDR5 in Production, DDR5-7200 ICs Incoming". https://www.tomshardware.com/news/samsung-mass-produces-ddr5-using-five-layer-euv-node
+[^asiae-14nm]: Asia Economy, "Samsung Mass Produces Industry-Leading 14nm EUV DDR5 DRAM" (2021-10-12). https://www.asiae.co.kr/en/article/2021101210103759978
+[^tf-micron-g]: TrendForce News, "Micron Pioneers 1γ DDR5 Samples with Reduced EUV Use, but Future Risks Loom" (2025-03-11). https://www.trendforce.com/news/2025/03/11/news-micron-pioneers-1%ce%b3-ddr5-samples-with-reduced-euv-use-but-future-risks-loom/
+[^wccf-1c]: Wccftech, "SK hynix sees a massive rise in yield rates with 1c DRAM technology". https://wccftech.com/sk-hynix-sees-a-massive-rise-in-yield-rates-with-1c-dram-technology/
+[^tf-1c-delay]: TrendForce News, "SK hynix Reportedly Set 1c DRAM Mass Production in Feb, While Samsung Delays by Six Months" (2025-01-22). https://www.trendforce.com/news/2025/01/22/news-sk-hynix-reportedly-set-1c-dram-mass-production-in-feb-while-samsung-delays-by-six-months/
+[^tf-1c-70]: TrendForce News, "Samsung's 1c DRAM Yields Reportedly Reach up to 70%" (2025-06-20). https://www.trendforce.com/news/2025/06/20/news-samsungs-1c-dram-yields-reportedly-reach-up-to-70-paving-way-for-hbm4-by-year-end/
+[^tf-hbm4-80]: TrendForce News, "Samsung's HBM4 Yield Reportedly Hits 80% as Race to Supply Vera Rubin Heats Up" (2026-08-10). https://www.trendforce.com/news/2026/08/10/news-samsungs-hbm4-yield-reportedly-hits-80-as-race-to-supply-vera-rubin-heats-up-sk-hynix-labor-talks-add-a-twist/
+[^tf-highna]: TrendForce News, "The Race to 2028: Samsung, SK hynix Set High-NA EUV Timelines for DRAM as Micron Stays Tight-Lipped" (2026-09-09). https://www.trendforce.com/news/2026/09/09/news-the-race-to-2028-samsung-sk-hynix-set-high-na-euv-timelines-for-dram-as-micron-stays-tight-lipped/

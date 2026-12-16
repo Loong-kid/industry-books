@@ -1,0 +1,118 @@
+---
+title: "HBM: 쌓아 올린 D램이 판을 뒤집다"
+part: p6
+order: 20
+question: "2013년 그래픽 카드용 틈새 제품으로 시작한 HBM은 어떻게 10년 만에 D램 산업의 이익과 순위를 바꿨나?"
+goals:
+  - "HBM의 구조(적층 · TSV · 넓은 버스 · 베이스 다이)를 안다"
+  - "HBM1~HBM4의 세대와 엔비디아 가속기의 관계를 안다"
+  - "SK하이닉스와 삼성의 HBM 경쟁, 웨이퍼 3배의 경제학을 안다"
+status: draft
+updated: 2026-12-16
+asOf: 2026-12-16
+---
+
+D램이 메모리 벽(2장)을 넘는 마지막 길은 메모리를 프로세서 바로 옆에 붙이고 통로를 아주 넓게 만드는 것이다. <Term en="HBM, High Bandwidth Memory" tip="D램 칩 여러 장을 수직으로 쌓아 TSV로 잇고, 1,024~2,048비트의 넓은 버스로 프로세서와 같은 패키지 안에서 연결한 메모리">HBM</Term>이 그 답이다. 이 장은 HBM이 틈새에서 중심으로 올라온 10여 년을 본다.
+
+## 구조: 쌓고, 뚫고, 넓게
+
+HBM은 세 가지를 한꺼번에 한다.
+
+1. **쌓는다.** D램 칩(코어 다이) 4~16장을 수직으로 쌓는다.
+2. **뚫는다.** 칩마다 수천 개의 <Term en="TSV, Through-Silicon Via" tip="실리콘 칩을 위아래로 관통하는 구리 전극. 쌓은 칩들을 짧은 길로 잇는다">실리콘 관통 전극(TSV)</Term>을 뚫어 위아래 칩을 짧게 잇는다. 맨 아래에는 신호를 정리하는 베이스 다이가 있다.
+3. **넓게 붙인다.** 스택 하나가 1,024비트(HBM4는 2,048비트) 버스로 GPU와 같은 패키지 안, 실리콘 인터포저 위에서 이어진다. DDR5 모듈 채널(64비트)의 16~32배 폭이다.
+
+핀 하나의 속도는 GDDR보다 느리지만, 폭이 워낙 넓어 스택 하나가 초당 1~2TB를 나른다. 선이 짧아 비트당 에너지도 적다.
+
+## 세대
+
+| 세대 | JEDEC 표준 | 버스 폭 | 핀당 속도 | 스택당 대역폭 | 대표 첫 쓰임 |
+|---|---|---|---|---|---|
+| HBM | 2013-10 | 1,024비트 | 1Gb/s | 128GB/s | AMD 피지(라데온 R9 퓨리 X, 2015-06) |
+| HBM2 · 2E | 2016-01 | 1,024 | 2~3.6Gb/s | 256~460GB/s | 엔비디아 P100 · V100 · A100 |
+| HBM3 | 2022-01 | 1,024 | 6.4Gb/s | 819GB/s | 엔비디아 H100(2022) |
+| HBM3E | (HBM3 확장) | 1,024 | 8~9.6Gb/s | 1~1.2TB/s | 엔비디아 H200 · 블랙웰(2024~) |
+| HBM4 | 2025-04 | 2,048 | 8Gb/s(기준) | 2TB/s | 엔비디아 베라 루빈(2026) |
+
+출처: JEDEC 발표와 보도.[^wiki-hbm][^aac-hbm4] <Claim level="official" />
+
+HBM은 2010년 AMD와 SK하이닉스가 제안했고, SK하이닉스가 2013년 첫 HBM을 만들었다.[^wiki-hbm] <Claim level="press" /> HBM4 표준(JESD270-4)은 4 · 8 · 12 · 16단 적층과 24 · 32Gb 코어 다이를 정의하고, 베이스 다이를 로직 파운드리 공정으로 만드는 길을 열었다. SK하이닉스는 TSMC와 HBM4 베이스 다이 협력을 발표했다.[^aac-hbm4][^toms-hbm4] <Claim level="press" />
+
+## 하이닉스가 먼저 간 길
+
+HBM은 2010년대 중반까지 그래픽 카드 일부와 슈퍼컴퓨터에 쓰이는 비싼 틈새 제품이었다. SK하이닉스는 이 틈새를 놓지 않았다. 2021년 10월 HBM3 개발을 처음 발표했고, 2022년 6월 엔비디아 H100용 HBM3 양산을 시작했다. 2023년 5월 HBM3E를 공개하고 2024년 3월 양산에 들어갔다.[^wiki-hbm] <Claim level="press" /> 2022년 말 생성형 AI 붐이 오자, 엔비디아 가속기 하나에 HBM 스택 6~8개가 들어가는 수요가 한꺼번에 몰렸다. 준비된 회사는 SK하이닉스였다.
+
+삼성은 HBM3E에서 엔비디아 품질 시험을 넘지 못했다. 2024년 5월 로이터는 삼성 HBM이 발열 · 전력 문제로 엔비디아 시험을 통과하지 못하고 있다고 보도했고, 삼성은 이를 부인했다.[^toms-fail] <Claim level="press" /> 2024년 10월 8일 삼성전자 반도체 부문장 전영현 부회장은 3분기 잠정 실적 발표 직후 시장 기대에 못 미친 성과를 사과하는 이례적인 글을 냈다. 기술 경쟁력에 대한 우려를 직접 언급했다.[^newsis-apology] <Claim level="press" />
+
+카운터포인트 리서치 집계로 SK하이닉스는 2025년 1분기 D램 매출 점유율 36%로 처음 삼성(34%)을 앞섰다.[^cp-first] <Claim level="press" /> 1992년 이후 30년 넘게 지켜 온 삼성의 D램 1위가 처음 바뀐 것이다. SK하이닉스는 2025년 매출 97조 1,467억 원, 영업이익 47조 2,063억 원(이익률 49%)을 냈다.[^kt-skh2025] <Claim level="press" />
+
+## 삼성의 반격
+
+삼성은 HBM4에서 한 세대 앞선 1c 코어 다이를 골랐다(17장). 2026년 1월 엔비디아 HBM4 시험을 통과했다는 보도가 나왔고, 2월 HBM4 양산 출하를 발표했다.[^sedaily-hbm4][^asiae-hbm4] <Claim level="press" /> 같은 해 삼성은 범용 D램 값 급등까지 등에 업고 전체 D램 매출 1위를 되찾았다(21장).
+
+HBM 점유율 숫자는 출처마다 다르다. SK하이닉스가 2026년 미국 증권거래위원회에 낸 상장 서류는 IDC를 인용해 자사 HBM 매출 점유율을 2025년 63.2%, 2026년 1분기 56.4%로 적었다.[^sec-f1] <Claim level="official" /> 2026년 3분기에는 삼성이 HBM 매출에서도 앞섰을 수 있다는 증권사 추정이 나왔다.[^kh-q3] <Claim level="press" />
+
+## 웨이퍼 3배의 경제학
+
+HBM은 같은 비트를 만드는 데 웨이퍼를 훨씬 많이 쓴다. 칩마다 TSV 자리와 넓은 입출력 회로가 들어가 칩이 크고, 적층하다 실패하면 스택 전체를 버린다. 마이크론은 HBM3E가 같은 공정의 DDR5보다 비트당 약 3배의 웨이퍼를 쓰고, 그 차이는 세대마다 커진다고 밝혔다.[^toms-3x] <Claim level="press" /> 세미애널리시스에 따르면 SK하이닉스 HBM3의 비트 밀도는 약 0.16Gb/mm²로, 같은 회사 1z DDR4(약 0.296Gb/mm²)보다 크게 낮다.[^sa-hbm] <Claim level="press" />
+
+그래서 HBM이 늘면 범용 D램 공급이 준다. 회사들이 웨이퍼를 HBM에 먼저 배정하자 2025~26년 PC · 휴대폰 · 일반 서버용 D램이 모자라 값이 폭등했다(21장). HBM은 자기 시장만 바꾼 것이 아니라 D램 전체의 값을 바꿨다.
+
+<Box kind="dram" title="1기가바이트 계산서 — HBM의 1GB">
+
+HBM3급 24Gb 코어 다이를 밀도 0.16Gb/mm²로 어림하면 약 150mm², 1GB에 실리콘 약 **50mm²**다. 1β급 DDR5(약 18mm²)의 2.8배쯤으로, 마이크론이 말한 "약 3배"와 맞는다. 12단 적층에서 한 층 수율이 99%면 스택 수율은 약 89%다. 23장 계산기로 셈하면 웨이퍼 원가 5,000달러 가정에서 HBM 1GB의 웨이퍼 원가는 약 5.2달러, DDR5 1β급은 약 1.4달러다.
+
+</Box>
+
+<Box kind="check">
+
+- HBM 매출 점유율은 IDC · 카운터포인트 · 증권사 추정이 서로 다르다. HBM4 엔비디아 물량 배분(예: SK하이닉스 약 70%)은 증권사 추정이다(부록 D).
+- 삼성 HBM3E의 엔비디아 시험 실패 이유는 보도이며 삼성은 부인했다.
+- 회사별 적층 방식(SK하이닉스 MR-MUF, 삼성 TC-NCF 등)의 수율 차이는 공개 자료로 확인하지 못했다.
+
+</Box>
+
+<Box kind="summary">
+
+1. HBM은 D램 칩 4~16장을 TSV로 쌓아 1,024~2,048비트 버스로 프로세서 옆에 붙인 메모리다.
+2. 2013년 SK하이닉스 첫 HBM, 2015년 AMD 피지, 2022년 HBM3(H100), 2024년 HBM3E, 2025년 HBM4 표준으로 이어졌다.
+3. AI 붐에 준비된 SK하이닉스가 2025년 1분기 D램 매출에서 처음 삼성을 앞섰고, 2025년 영업이익 47조 원을 냈다.
+4. 삼성은 HBM3E에서 고전한 뒤 1c 코어 다이의 HBM4로 2026년 반격했다.
+5. HBM은 같은 비트에 DDR5의 약 3배 웨이퍼를 써서, HBM이 늘면 범용 D램 공급이 줄고 값이 오른다.
+
+</Box>
+
+<Quiz
+  q="HBM이 GDDR보다 핀당 속도가 느린데도 대역폭이 큰 까닭은?"
+  choices={['리프레시를 하지 않아서', '버스 폭이 1,024~2,048비트로 아주 넓어서', '셀이 S램이라서', '핀 하나가 도는 클록이 GDDR보다 열 배 넘게 빨라서']}
+  answer={1}
+  why="HBM은 칩을 쌓고 TSV로 이어 스택 하나가 1,024비트(HBM4는 2,048비트) 버스를 갖는다. 폭이 넓어 핀당 속도가 낮아도 전체 대역폭이 크다."
+/>
+
+<Quiz
+  q="HBM 생산이 늘면 PC용 D램 값이 오르는 까닭으로 가장 알맞은 것은?"
+  choices={['HBM과 PC용 D램이 같은 메인보드 소켓을 나눠 써서', 'HBM이 같은 비트에 웨이퍼를 약 3배 써서', 'PC 회사들이 HBM을 사서', 'HBM에는 EUV가 필요 없어서']}
+  answer={1}
+  why="HBM은 칩이 크고 적층 손실이 있어 같은 비트에 DDR5의 약 3배 웨이퍼를 쓴다. 회사들이 웨이퍼를 HBM에 먼저 배정하면 범용 D램이 줄어 값이 오른다."
+/>
+
+<Quiz
+  q="SK하이닉스가 D램 매출에서 처음 삼성을 앞선 시점(카운터포인트 집계)은?"
+  choices={['2012년', '2022년 4분기', '2025년 1분기', '2026년 3분기']}
+  answer={2}
+  why="카운터포인트 집계로 2025년 1분기 SK하이닉스가 D램 매출 점유율 36%로 삼성(34%)을 처음 앞섰다. 2026년에는 삼성이 다시 1위를 되찾았다."
+/>
+
+[^wiki-hbm]: Wikipedia, "High Bandwidth Memory". https://en.wikipedia.org/wiki/High_Bandwidth_Memory
+[^aac-hbm4]: All About Circuits, "JEDEC Officially Releases HBM4 Memory Standard" (2025-04). https://www.allaboutcircuits.com/news/jedec-officially-releases-hbm4-memory-standard
+[^toms-hbm4]: Tom's Hardware, "JEDEC finalizes HBM4 memory standard with major bandwidth and efficiency upgrades". https://www.tomshardware.com/pc-components/ram/jedec-finalizes-hbm4-memory-standard-with-major-bandwidth-and-efficiency-upgrades
+[^toms-fail]: Tom's Hardware, "Samsung HBM3E chips reportedly fail to meet Nvidia's heat and power requirements" (2024-05, 로이터 보도 인용). https://www.tomshardware.com/tech-industry/samsung-hbm3e-chips-reportedly-fail-to-meet-nvidias-heat-and-power-requirements
+[^newsis-apology]: 뉴시스, "반도체 수장이 고객·투자자·임직원에 이례적 사과" (2024-10-08). https://mobile.newsis.com/view/NISX20241008_0002912191
+[^cp-first]: Counterpoint Research, "SK Hynix Takes Top Spot For First Time on Continued HBM Demand" (2025-04). https://counterpointresearch.com/insight/post-insight-research-notes-blogs-sk-hynix-takes-top-spot-for-first-time-on-continued-hbm-demand
+[^kt-skh2025]: The Korea Times, "SK hynix posts record 2025 profit on AI memory boom" (2026-01-28). https://www.koreatimes.co.kr/business/tech-science/20260128/sk-hynix-posts-record-2025-profit-on-ai-memory-boom
+[^sedaily-hbm4]: Seoul Economic Daily, "Samsung Reclaims Top HBM Supplier Status With World's First HBM4 Shipment to Nvidia" (2026-02-09). https://en.sedaily.com/finance/2026/02/09/samsung-reclaims-top-hbm-supplier-status-with-worlds-first
+[^asiae-hbm4]: Asia Economy, "Nvidia Asked for Faster Delivery... Samsung Was Already Ready" (2026-02-12). https://view.asiae.co.kr/en/article/2026021223470783351
+[^sec-f1]: SK hynix Inc., Form F-1(미국 증권거래위원회 제출, 2026). https://www.sec.gov/Archives/edgar/data/0002120882/000119312526280172/d32785df1.htm
+[^kh-q3]: The Korea Herald, "After trailing SK hynix in AI memory sales for years, Samsung may have pulled ahead in Q3". https://www.koreaherald.com/article/print/10915040
+[^toms-3x]: Tom's Hardware, "Micron says the silicon gap between HBM and DDR5 is widening with every generation". https://www.tomshardware.com/tech-industry/semiconductors/micron-says-the-silicon-gap-between-hbm-and-ddr5-is-widening-with-every-generation
+[^sa-hbm]: SemiAnalysis, "Scaling the Memory Wall: The Rise and Roadmap of HBM". https://newsletter.semianalysis.com/p/scaling-the-memory-wall-the-rise-and-roadmap-of-hbm

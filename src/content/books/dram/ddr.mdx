@@ -1,0 +1,97 @@
+---
+title: "SDRAM에서 DDR5까지: 셀은 그대로, 통로만 빨라졌다"
+part: p4
+order: 12
+question: "D램 셀은 30년 동안 거의 빨라지지 않았는데, 어떻게 메모리 전송 속도는 수십 배가 됐나?"
+goals:
+  - "FPM · EDO · SDRAM · DDR1~5의 계보와 표준 시점을 안다"
+  - "프리페치로 내부 속도와 바깥 속도를 떼어 놓는 원리를 안다"
+  - "세대마다 전압 · 속도 · 구조가 어떻게 바뀌었는지 표로 본다"
+status: draft
+updated: 2026-12-16
+asOf: 2026-12-16
+---
+
+D램 셀은 커패시터의 작은 전하를 센스앰프로 키워 읽는 장치다(3장). 이 과정은 물리적으로 빨라지기 어렵다. 그래서 줄을 열고 데이터가 나오기까지의 지연 시간은 1990년대 이후 십수 ns에서 크게 줄지 않았다. 대신 업계는 "한 번 열린 줄에서 데이터를 얼마나 빨리 많이 꺼내느냐"를 키웠다. 이 장은 그 통로의 계보다.
+
+## 비동기에서 동기로
+
+1990년대 초까지 D램은 <Term en="Asynchronous DRAM" tip="시스템 클록과 상관없이 RAS · CAS 신호의 타이밍으로 동작하는 D램. FPM · EDO 등">비동기</Term>였다. 프로세서가 신호를 주면 D램이 정해진 시간 뒤 데이터를 내놨다. 같은 줄의 여러 칸을 빠르게 읽는 FPM(Fast Page Mode), 다음 칸 주소를 받으며 앞 데이터를 계속 내놓는 EDO(1995년 무렵)가 이 시대의 개선이었다.
+
+<Term en="SDRAM, Synchronous DRAM" tip="시스템 클록에 맞춰 명령과 데이터를 주고받는 D램. 1993년 JEDEC 표준">SDRAM</Term>은 D램을 시스템 클록에 맞췄다. 명령을 클록에 맞춰 받고, 내부를 여러 <Term en="Bank" tip="D램 칩 안에서 독립적으로 줄을 열고 닫을 수 있는 배열 묶음. 한 뱅크가 일하는 동안 다른 뱅크를 준비할 수 있다">뱅크</Term>로 나눠 한 뱅크가 데이터를 내보내는 동안 다른 뱅크의 줄을 열 수 있게 했다. 삼성의 16Mb KM48SL2000이 첫 상용 SDRAM으로 꼽히며(1992년 공개, 1993년 양산), JEDEC은 1993년 첫 SDRAM 표준을 정했다.[^wiki-sdram] <Claim level="official" />
+
+## DDR: 클록 한 번에 두 번
+
+<Term en="DDR, Double Data Rate" tip="클록 신호가 오를 때와 내릴 때 두 번 데이터를 보내는 방식">DDR</Term>은 클록 신호가 오를 때와 내릴 때 모두 데이터를 보낸다. 삼성은 1997년 DDR 시제품을 선보이고 1998년 6월 첫 상용 64Mb DDR SDRAM을 내놨으며, JEDEC은 2000년 6월 DDR 표준(JESD79)을 정했다.[^wiki-ddr] <Claim level="official" />
+
+| 세대 | JEDEC 표준 | 전송 속도(MT/s) | 전압 | 프리페치 | 주요 변화 |
+|---|---|---|---|---|---|
+| SDR SDRAM | 1993 | 66~133 | 3.3V | 1n | 클록 동기, 뱅크 |
+| DDR | 2000-06 | 200~400 | 2.5V | 2n | 양쪽 에지 전송 |
+| DDR2 | 2003-09 | 400~1066 | 1.8V | 4n | 온다이 터미네이션 |
+| DDR3 | 2007 | 800~2133 | 1.5V | 8n | 플라이바이 배선 |
+| DDR4 | 2012(제품 2014) | 1600~3200 | 1.2V | 8n | 뱅크 그룹 |
+| DDR5 | 2020-07 | 4800~8800 | 1.1V | 16n | 채널 둘(32비트 × 2), 온다이 ECC, 모듈 전원 회로 |
+
+출처: JEDEC 발표와 위키백과 정리.[^wiki-ddr][^wiki-ddr2][^jedec-ddr5][^at-8800] <Claim level="official" />
+
+## 프리페치: 안은 느리게, 밖은 빠르게
+
+표의 숫자에서 눈여겨볼 것은 프리페치다. DDR5-6400 칩은 핀 하나에서 초당 64억 번 데이터를 보내지만, 셀 배열은 그 16분의 1인 약 400MHz로 움직인다. 한 번 열린 줄에서 16비트를 한꺼번에 꺼내 와(16n 프리페치) 바깥으로는 한 줄로 빠르게 내보낸다.
+
+<Term en="Prefetch" tip="셀 배열에서 한 번에 여러 비트를 꺼내 와 바깥 핀으로 차례로 빠르게 내보내는 방식. 내부 속도와 바깥 속도를 떼어 놓는다">프리페치</Term>는 "셀은 빨라지지 않는다"는 한계를 받아들인 설계다. 대가도 있다. 한 번에 꺼내는 덩어리가 커질수록 작은 데이터 몇 바이트만 필요할 때도 큰 덩어리를 움직여야 한다. 그래서 DDR5는 64비트 채널을 32비트 둘로 나눠 덩어리 크기를 64바이트로 맞췄다.
+
+## 전압과 전력
+
+세대마다 전압은 3.3V에서 1.1V로 내려갔다. D램 전력의 큰 몫은 선을 충전하는 데 드는 $CV^2$ 꼴의 에너지라, 전압이 3분의 1이면 같은 일을 하는 데 드는 에너지는 약 9분의 1이 된다. 데이터센터에서 D램 전력이 서버 전력의 큰 몫을 차지하면서, 세대 교체의 가장 큰 이유가 속도에서 전력으로 옮겨 갔다.
+
+<Box kind="dram" title="1기가바이트 계산서 — DDR 시대">
+
+DDR 시대(2000~2010)에 1GB는 256Mb 칩 32개에서 1Gb 칩 8개로 줄었다. 매캘럼 자료로 1GB 값은 2000년 약 700달러 → 2003년 약 **76달러**(512MB PC-133) → 2005년 약 116달러(DDR2 초기) → 2008년 약 **10달러**(DDR2-800 4GB 세트 39.99달러)다.[^stanford] DDR2 초기에 값이 잠시 오른 것은 새 세대 칩이 처음에 비싸기 때문이다. 세대 교체기마다 같은 모양이 나온다.
+
+</Box>
+
+<Box kind="check">
+
+- DDR4 표준 발표 시점(2012년 9월로 흔히 인용)은 JEDEC 원문으로 확인하지 못했다(부록 D).
+- DDR5의 리프레시 주기(32ms로 줄었다는 정리)는 표준 원문 확인이 필요하다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 셀의 지연 시간은 30년 동안 크게 줄지 않았고, 업계는 대역폭을 키우는 쪽으로 갔다.
+2. 1993년 SDRAM은 D램을 시스템 클록에 맞추고 뱅크로 나눴다(삼성 KM48SL2000이 첫 상용).
+3. DDR(2000)은 클록의 오름 · 내림 에지 모두에 데이터를 보냈고, DDR2~DDR5가 그 뒤를 이었다.
+4. 프리페치(1n → 16n)로 셀 배열은 수백 MHz에 두고 바깥 핀만 빠르게 했다.
+5. 전압은 3.3V에서 1.1V로 내려 같은 일의 에너지를 크게 줄였다.
+
+</Box>
+
+<Quiz
+  q="DDR5-6400 칩에서 셀 배열이 핀보다 훨씬 느리게 움직여도 되는 까닭은?"
+  choices={['셀 배열 자체가 핀보다 16배 빠른 클록으로 움직이도록 바뀌어서', '한 번에 16비트를 꺼내 와 핀으로 차례로 내보내서', 'DDR5는 리프레시를 하지 않아서', '셀이 S램으로 바뀌어서']}
+  answer={1}
+  why="16n 프리페치로 셀 배열에서 한 번에 여러 비트를 꺼내 와 바깥으로 빠르게 내보낸다. 그래서 핀은 6,400MT/s여도 배열은 약 400MHz로 움직인다."
+/>
+
+<Quiz
+  q="DDR 세대가 바뀌며 전압을 계속 내린 가장 큰 까닭은?"
+  choices={['셀 커패시터를 키워 리프레시 주기를 더 늘리려고', '선을 충전하는 에너지가 전압의 제곱에 비례해서', '핀 수를 줄이려고', '리프레시를 없애려고']}
+  answer={1}
+  why="선을 충전하는 에너지는 CV² 꼴이라 전압을 낮추면 에너지가 제곱으로 준다. 셀 쪽에서 보면 전압을 낮추는 것은 오히려 신호를 줄이는 부담이다."
+/>
+
+<Quiz
+  q="첫 상용 SDRAM으로 꼽히는 칩을 만든 회사는?"
+  choices={['인텔', '삼성', '램버스', '마이크론']}
+  answer={1}
+  why="삼성의 16Mb KM48SL2000이 첫 상용 SDRAM으로 꼽힌다(1992년 공개, 1993년 양산). 같은 해 JEDEC이 첫 SDRAM 표준을 정했다."
+/>
+
+[^wiki-sdram]: Wikipedia, "Synchronous dynamic random-access memory". https://en.wikipedia.org/wiki/Synchronous_dynamic_random-access_memory
+[^wiki-ddr]: Wikipedia, "DDR SDRAM". https://en.wikipedia.org/wiki/DDR_SDRAM
+[^wiki-ddr2]: Wikipedia, "DDR2 SDRAM"(JESD79-2, 2003년 9월). https://en.wikipedia.org/wiki/DDR2_SDRAM
+[^jedec-ddr5]: TechPowerUp, "JEDEC Publishes New DDR5 Standard for Advancing Next-Generation High Performance Computing Systems"(JEDEC 발표문, 2020-07-14). https://www.techpowerup.com/269892/jedec-publishes-new-ddr5-standard-for-advancing-next-generation-high-performance-computing-systems
+[^at-8800]: AnandTech, "JEDEC Extends DDR5 Memory Specification to 8800 MT/s, Adds Anti-Rowhammer Features" (2024-04). https://www.anandtech.com/show/21363
+[^stanford]: Stanford DAM, "Memory Prices"(매캘럼 자료). https://dam.stanford.edu/memory-prices.html

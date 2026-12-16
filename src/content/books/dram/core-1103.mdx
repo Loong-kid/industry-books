@@ -1,0 +1,73 @@
+---
+title: "코어 메모리에서 인텔 1103까지"
+part: p2
+order: 5
+question: "자석 고리로 비트를 담던 시대에, 전하를 흘려 보내는 반도체 메모리는 어떻게 자리를 빼앗았나?"
+goals:
+  - "데너드의 1T1C 착상(1966~68)과 IBM의 선택을 안다"
+  - "인텔 1103이 코어 메모리를 밀어낸 까닭을 안다"
+  - "1970년 1GB의 칩 수와 값을 셈한다"
+status: draft
+updated: 2026-12-16
+asOf: 2026-12-16
+---
+
+1960년대 컴퓨터의 주 메모리는 <Term en="Magnetic-core memory" tip="작은 페라이트 고리에 전선을 꿰어, 고리의 자화 방향으로 비트를 담는 메모리. 1950~70년대 주 메모리">코어 메모리</Term>였다. 쌀알보다 작은 페라이트 고리 수천 개에 전선을 손으로 꿰어 만든 판이다. 전원을 꺼도 내용이 남았고 믿을 만했지만, 손으로 꿰는 만큼 비쌌고 더 작게 만들기 어려웠다. 반도체 메모리는 이 판을 칩 하나로 바꾸겠다는 생각에서 나왔다.
+
+## 1966년, 데너드의 착상
+
+IBM 토머스 J. 왓슨 연구소의 로버트 데너드는 1966년, 당시 연구하던 6트랜지스터 메모리 셀이 너무 크다고 보고 셀을 트랜지스터 하나와 커패시터 하나로 줄이는 방법을 떠올렸다. 비트를 커패시터의 전하로 담고, 새어 나가기 전에 주기적으로 다시 써 주는 방식이다. 그는 1967년 특허를 출원했고, 1968년 6월 4일 미국 특허 3,387,286으로 등록됐다.[^ibm][^lemelson] <Claim level="official" />
+
+정작 IBM은 이 착상을 곧바로 제품으로 만들지 않았다. IBM은 위험이 적다고 본 6트랜지스터 S램을 컴퓨터에 썼다. 1T1C 셀의 첫 상업적 성공은 몇 해 뒤 다른 회사들의 몫이 됐다.[^spectrum-thanks] <Claim level="press" />
+
+같은 무렵 도시바의 연구자들도 비슷한 셀을 일본에서 1966년에 출원하고 이를 우선권으로 미국 특허를 냈다는 기록이 있다.[^wiki-dram] <Claim level="disputed" /> 데너드는 이 공로로 2009년 IEEE 명예 메달 등을 받았다. 데너드는 1974년 "데너드 스케일링" 논문으로도 유명하다(「반도체 미세화의 역사」 4장).
+
+## 1970년, 인텔 1103
+
+1968년 세워진 인텔은 첫 제품으로 메모리를 골랐다. 1970년 10월 내놓은 <Term en="Intel 1103" tip="1970년 인텔이 내놓은 1,024비트 D램. 처음으로 널리 쓰인 반도체 주 메모리 칩">1103</Term>은 1,024비트(1Kb) D램이다. 셀은 1T1C가 아니라 허니웰의 빌 레지츠가 제안한 3트랜지스터 셀이었고, 인텔의 조엘 카프가 실리콘 게이트 MOS 공정으로 설계했다.[^chm1970] <Claim level="press" />
+
+1103이 코어를 이긴 숫자는 값이었다. 비트당 약 1센트, 로직 회로와 맞는 속도였다. 컴퓨터역사박물관은 이를 "코어에 진지하게 도전한 첫 반도체 칩"으로 꼽는다.[^chm1970] <Claim level="press" /> 1971년에는 세계에서 가장 많이 팔린 반도체 메모리 칩이 됐고, 같은 해 캐나다의 마이크로시스템즈 인터내셔널이 첫 2차 공급자가 됐다.[^wiki1103] <Claim level="press" />
+
+1103은 쓰기 까다로운 칩이었다. 여러 전압과 정밀한 타이밍이 필요했고, 리프레시를 바깥 회로가 챙겨야 했다. 그래도 값이 이겼다. 1970년대 중반이면 새로 설계하는 컴퓨터의 주 메모리는 대부분 반도체로 넘어갔다.
+
+## 왜 하필 인텔이 메모리였나
+
+1960년대 말 반도체 회사들은 로직 칩을 손님마다 다르게 설계해야 했다. 메모리는 달랐다. 같은 칩을 어느 컴퓨터에나 팔 수 있었고, 공정을 개선하면 곧바로 값을 내릴 수 있었다. 인텔의 창업자 무어와 노이스가 메모리를 첫 사업으로 고른 까닭이다. 1103의 이익이 1971년 4004 마이크로프로세서 개발을 받쳤다. 15년 뒤 인텔은 바로 이 메모리에서 물러난다(7장).
+
+<Box kind="dram" title="1기가바이트 계산서 — 1970년">
+
+1103 하나는 1,024비트다. 1GB(2³³비트)를 채우려면 칩 **838만 8,608개**가 든다. 비트당 1센트면 1GB에 약 **8,590만 달러**다. 칩 하나가 약 10달러였던 셈이다. 같은 시기 코어 메모리 판은 1GB로 환산하면 수억 달러대였다(매캘럼 자료의 1973년 코어 메모리 행).[^stanford]
+
+</Box>
+
+<Box kind="summary">
+
+1. 1960년대 주 메모리는 손으로 꿴 페라이트 고리로 만든 코어 메모리였다.
+2. IBM의 데너드가 1966년 1T1C 셀을 착안해 1968년 특허(미국 3,387,286)를 받았지만, IBM은 곧바로 제품화하지 않았다.
+3. 1970년 10월 인텔 1103(1Kb, 3트랜지스터 셀)이 비트당 약 1센트로 코어 메모리를 밀어내기 시작했다.
+4. 1971년 1103은 세계에서 가장 많이 팔린 반도체 메모리 칩이 됐다.
+5. 1103으로 1GB를 채우면 칩 약 839만 개, 값 약 8,600만 달러다.
+
+</Box>
+
+<Quiz
+  q="인텔 1103의 셀 구조로 맞는 것은?"
+  choices={['트랜지스터 1개 + 커패시터 1개', '트랜지스터 3개', '트랜지스터 6개', '페라이트 고리 1개']}
+  answer={1}
+  why="1103은 허니웰의 레지츠가 제안한 3트랜지스터 셀을 썼다. 1T1C 셀은 데너드의 착상으로, 4K 세대부터 널리 쓰였다. 트랜지스터 6개는 S램 셀이다."
+/>
+
+<Quiz
+  q="1103이 코어 메모리를 밀어낸 가장 큰 까닭은?"
+  choices={['전원을 꺼도 내용이 남아서', '비트당 약 1센트의 값과 로직에 맞는 속도', '리프레시가 필요 없어서', 'IBM이 1103을 표준으로 정해서']}
+  answer={1}
+  why="컴퓨터역사박물관은 1103의 비트당 1센트와 로직 회로에 맞는 속도를 코어에 도전한 까닭으로 든다. 전원을 꺼도 남는 쪽은 오히려 코어였고, 1103은 리프레시가 필요했다."
+/>
+
+[^ibm]: IBM, "Dynamic random-access memory (DRAM)"(IBM History). https://www.ibm.com/history/dram
+[^lemelson]: Lemelson-MIT, "Robert Dennard". https://lemelson.mit.edu/resources/robert-dennard
+[^spectrum-thanks]: IEEE Spectrum, "Thanks for the Memories". https://spectrum.ieee.org/semiconductors/memory/thanks-for-the-memories
+[^wiki-dram]: Wikipedia, "Dynamic random-access memory"(도시바 요시마루 · 고미카와 특허 서술). https://en.wikipedia.org/wiki/Dynamic_random-access_memory
+[^chm1970]: Computer History Museum, "1970: MOS Dynamic RAM Competes with Magnetic Core Memory on Price". https://www.computerhistory.org/siliconengine/mos-dynamic-ram-competes-with-magnetic-core-memory-on-price/
+[^wiki1103]: Wikipedia, "Intel 1103". https://en.wikipedia.org/wiki/Intel_1103
+[^stanford]: Stanford DAM, "Memory Prices"(매캘럼 자료). https://dam.stanford.edu/memory-prices.html
