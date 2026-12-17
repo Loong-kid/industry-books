@@ -1,0 +1,139 @@
+---
+title: "게임 GPU의 지금: 레이 트레이싱, AI로 그린 화면, 다시 오른 값"
+part: p6
+order: 23
+question: "AI 칩 회사가 된 엔비디아에게 게임 그래픽 카드는 무엇이 됐고, 2018년 이후 게임 화면은 무엇으로 그려지고 있나?"
+goals:
+  - "레이 트레이싱(RT 코어)과 DLSS(AI 화면 확대 · 프레임 생성)가 무엇인지 안다"
+  - "RTX 20 · 30 · 40 · 50 세대와 라데온의 흐름, 발표 성능 숫자를 읽는 법을 안다"
+  - "2026년 메모리 대란이 게임 카드 값과 1 페타플롭스 계산서에 준 영향을 안다"
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+2018년 8월 독일 쾰른의 게임 전시회 게임스컴에서 엔비디아는 지포스 이름 뒤의 글자를 GTX에서 RTX로 바꿨다. RTX 2080 · 2080 Ti · 2070을 발표하며 내건 것은 두 가지였다. 빛의 경로를 따라가 그림을 그리는 레이 트레이싱 전용 장치, 그리고 17장의 텐서 코어로 화면을 키우는 DLSS였다.[^pcg-turing][^nv-turing] <Claim level="press" />
+
+7장의 지포스 256 이후 20년 가까이 게임 그래픽은 2장의 래스터화로 그려졌다. 삼각형을 화면 점에 찍고, 점마다 색을 셈하는 방식이다. 빠르지만 빛을 흉내 낼 뿐이다. 그림자 · 반사 · 간접 조명은 수많은 꾀로 그럴듯하게 만들었다. 2018년부터 GPU는 빛을 실제로 따라가는 계산과, AI로 그림을 채우는 계산을 함께 하기 시작했다.
+
+## 레이 트레이싱: 빛을 거꾸로 따라가기
+
+<Term en="Ray tracing" tip="화면의 점마다 눈에서 광선을 쏘아, 그 광선이 무엇에 부딪히고 어디로 반사 · 굴절되는지 따라가 색을 정하는 그리기 방식. 그림자 · 반사가 자연스럽지만 계산이 아주 많다">레이 트레이싱</Term>은 화면의 점마다 눈에서 광선을 쏘아 물체에 부딪히는 곳을 찾고, 거기서 다시 광원 쪽 · 반사 쪽으로 광선을 쏜다. 영화 컴퓨터 그래픽은 오래전부터 이 방식을 썼지만, 한 장면에 몇 분 · 몇 시간을 썼다. 게임은 1초에 60장 이상을 그려야 한다.
+
+계산의 핵심은 "이 광선이 수백만 개의 삼각형 가운데 어디에 먼저 부딪히나"다. 삼각형을 상자로 묶은 나무 구조(BVH)를 따라 내려가며 찾는다. 이 일은 분기가 많고 메모리를 여기저기 읽어 3장의 SIMT 구조에 맞지 않는다. 엔비디아는 이것만 하는 고정 회로 RT 코어를 튜링 칩에 넣었고, 레이 트레이싱 계산이 파스칼보다 최대 25배 빠르다고 주장했다.[^pcg-turing] <Claim level="official" /> 2장에서 정점 변환을 고정 회로(T&L)로 만든 것과 같은 길이다. 많이 하는 일은 전용 회로로 굳힌다.
+
+그래도 화면 전부를 레이 트레이싱으로 그리기에는 여전히 계산이 모자랐다. 그래서 처음에는 그림자 · 반사처럼 일부만 레이 트레이싱으로 그리고, 나머지는 래스터화로 그렸다. 모자란 계산을 채운 것이 AI였다.
+
+## DLSS: 덜 그리고 채운다
+
+<Term en="DLSS, Deep Learning Super Sampling" tip="엔비디아의 AI 화면 처리 기술. 낮은 해상도로 그린 화면을 신경망으로 키우고(업스케일링), 세대가 오르며 프레임 사이 그림을 AI로 만들어 끼워 넣는 기능(프레임 생성)이 더해졌다">DLSS</Term>의 생각은 간단하다. 화면을 원래 해상도보다 낮게 그리고, 텐서 코어로 돌리는 신경망이 고해상도 화면으로 키운다. 4K 화면 점은 약 830만 개인데, 1080p(약 207만 개)로 그리고 키우면 그리는 점이 4분의 1이 된다. 신경망은 앞 프레임들의 정보와 물체가 움직이는 방향을 함께 써서 빠진 부분을 채운다.
+
+세대가 오르며 DLSS는 그림을 키우는 데서 그림을 **만드는** 데로 갔다. RTX 40(2022)의 DLSS 3는 실제로 그린 두 프레임 사이에 AI가 만든 프레임 하나를 끼워 넣었다. RTX 50(2025)의 DLSS 4는 그린 프레임 하나마다 최대 3장을 AI로 만든다. 이것을 멀티 프레임 생성이라 부른다.[^toms-dlss4] <Claim level="official" /> 화면에 보이는 4장 가운데 3장이 AI 그림이 될 수 있다.
+
+## 발표 숫자를 읽는 법
+
+2025년 1월 CES에서 젠슨 황은 RTX 5070을 소개하며 "549달러에 4090의 성능"이라고 말했다.[^pcg-5070] <Claim level="press" /> 4090은 1,599달러짜리 전 세대 최고 카드였다. 이 비교에는 조건이 있었다. 5070은 DLSS 4 멀티 프레임 생성을 켜고, 4090은 그 기능이 없어 프레임 하나만 만들었다. 엔비디아 쪽이 따로 밝힌 값으로 DLSS 4 없이는 5070이 4070보다 약 20% 빨랐다.[^pcg-5070b] <Claim level="press" />
+
+17장에서 AI 칩의 발표 성능이 짧은 숫자와 희소 계산으로 부풀려 보이던 것과 같은 모양이다. 게임 카드의 "몇 배 빠르다"는 이제 AI가 만든 프레임을 포함한 값인 경우가 많다. 이 책의 계산서는 그래서 32비트 계산 성능(셰이더 성능)으로 견준다. 그것도 실제 게임 속도와 같지는 않지만, 적어도 세대 사이 같은 잣대다.
+
+| 세대(출시) | 대표 카드 | 공정 | 트랜지스터 | 32비트 성능(부스트) | 출시가 |
+|---|---|---|---|---|---|
+| RTX 20(2018) | RTX 2080 Ti | TSMC 12nm | 186억 개 | 13.45 TFLOPS | 999달러(창립자판 1,199) |
+| RTX 30(2020) | RTX 3090 | 삼성 8nm | 283억 개 | 35.58 TFLOPS | 1,499달러 |
+| RTX 40(2022) | RTX 4090 | TSMC 4N | 763억 개 | 82.58 TFLOPS | 1,599달러 |
+| RTX 50(2025) | RTX 5090 | TSMC 4N | 922억 개 | 104.8 TFLOPS | 1,999달러 |
+| 라데온 RX 7000(2022) | RX 7900 XTX | TSMC N5 + N6(칩렛) | 577억 개 | 61.44 TFLOPS | 999달러 |
+| 라데온 RX 9000(2025) | RX 9070 XT | TSMC N4P | 539억 개 | 48.7 TFLOPS | 599달러 |
+
+출처: 위키백과 엔비디아 · AMD GPU 목록과 세대별 문서.[^nv-list][^rtx40-wiki][^rtx50-wiki][^rx7000][^rx9000] <Claim level="press" />
+
+RTX 4090에서 5090으로 32비트 성능은 약 27% 늘었다. 같은 4N 공정에 칩을 키운(608.5 → 750mm²) 결과다. 「반도체 미세화의 역사」에서 본 공정 발전의 둔화가 게임 카드에서도 보인다. 엔비디아는 같은 칩 넓이에서 성능을 크게 늘리기 어려워진 만큼, 늘어난 몫을 텐서 코어와 AI 프레임에 많이 줬다.
+
+## 2026년: 메모리가 값을 올리다
+
+2026년 게임 카드 값은 다시 올랐다. 이번에는 암호화폐(16장)가 아니라 AI였다. AI 데이터센터가 D램과 HBM을 빨아들이면서(「D램의 역사」 21장) 게임 카드의 GDDR7 · GDDR6 값이 급등했다.
+
+- 2026년 1월 5일 에이수스가 그래픽 카드 값 인상을 확인했고, 같은 달 AMD가 라데온 RX 9000 값을 조정했으며, 2월 엔비디아의 RTX 50 인상이 뒤따랐다고 보도됐다.[^tech-insider] <Claim level="press" />
+- 엔비디아는 GDDR7 부족으로 RTX 50 공급을 30~40% 줄였다는 보도가 나왔다.[^respawn] <Claim level="press" />
+- 2026년 여름 미국 소매점 뉴에그의 RTX 50 값은 최대 40% 올랐다.[^pcgamesn-aug] <Claim level="press" />
+- RTX 5090은 2026년 중반 약 2,999달러 안팎에 팔렸다는 집계가 있고, 그보다 훨씬 높은 값을 적은 보도도 있다(출시가 1,999달러).[^tech-insider][^engadget] <Claim level="press" />
+
+존 페디 리서치는 2026년 3분기 PC용 그래픽 카드 출하를 1,120만 장으로 집계했다. 전 분기보다 9.9%, 전년 같은 분기보다 6.6% 줄었다. 회사별 몫은 엔비디아 약 89%, AMD 약 9%, 인텔 약 2%였다. 존 페디는 AI 수요가 메모리와 부품을 빨아들여 카드값이 많은 사람이 낼 수 있는 선을 넘었다고 설명했다. 같은 분기 데이터센터용 GPU 보드는 29% 늘었다.[^jpr-q3] <Claim level="press" />
+
+엔비디아의 몫은 여전히 압도적이지만, 2025년 3분기 92%에서 조금씩 줄고 있다.[^jpr-q3] <Claim level="press" /> 값이 오를 때는 더 싼 카드를 고르는 손님이 는다.
+
+<Box kind="gpu">
+
+**1 페타플롭스 계산서 — 게임 카드 줄.** 32비트 1 PFLOPS에 드는 카드 수와 출시가 합계다.
+
+| 카드(해) | 카드 수 | 출시가 합계 | 전력 |
+|---|---|---|---|
+| RTX 2080 Ti(2018) | 74.4장 | 약 7만 4,300달러 | |
+| RTX 3090(2020) | 28.1장 | 약 4만 2,100달러 | |
+| RTX 4090(2022) | 12.11장 | 약 1만 9,360달러 | 약 5.45kW |
+| RX 7900 XTX(2022) | 16.28장 | 약 1만 6,300달러 | 약 5.78kW |
+| RTX 5090(2025) | 9.54장 | 약 1만 9,070달러 | 약 5.49kW |
+| RX 9070 XT(2025) | 20.53장 | 약 1만 2,300달러 | 약 6.24kW |
+
+출시가로 보면 2022년에서 2025년 사이 엔비디아 최고 카드의 1 PFLOPS 값은 거의 그대로였다(1만 9,360 → 1만 9,070달러). 2006년 8800 GTX(약 173만 달러)에서 2022년까지는 해마다 약 25%씩 싸졌는데, 그 하락이 멈췄다. 2026년 중반 RTX 5090 거래가(약 2,999달러)로 셈하면 1 PFLOPS에 약 **2만 8,600달러**로, 2022년 4090 출시가 기준보다 비싸다. 이 계산서에서 처음으로 값이 거꾸로 올랐다. 전력은 4090 이후 1 PFLOPS에 약 5.5kW에서 멈췄다.
+
+</Box>
+
+<Box kind="note">
+
+**화면 점 하나에 든 계산.** 4K(약 830만 점) · 1초 120장이면 1초에 약 9억 9,500만 점을 그린다. RTX 5090의 32비트 104.8 TFLOPS를 나누면 점 하나에 1초 약 10만 5,000번의 계산이다(2장). 1996년 부두(1초 약 5,000만 점, 5장)는 점 하나를 칠하는 데 고정 회로 몇 단계를 썼다. 지금 게임은 점 하나에 레이 트레이싱 · 셰이더 · AI 계산을 수만 번 쓴다. 그리고 그 점의 일부는 아예 그리지 않고 AI로 만든다.
+
+</Box>
+
+<Box kind="check">
+
+**확인할 것.** RT 코어 "최대 25배"는 엔비디아 주장이다. DLSS 4의 "549달러에 4090의 성능" 비교 조건과 "DLSS 없이 4070보다 약 20%"는 보도 값이다. 2026년 카드 값 인상 일정(에이수스 1월 5일, AMD 1월, 엔비디아 2월)과 공급 감축 30~40%는 보도 값이며, RTX 5090 거래가는 집계마다 크게 다르다. 존 페디 리서치의 회사별 몫은 반올림한 값이다. RTX 2080 Ti · 3090의 전력은 계산서에서 비워 두었다. 2006~2022년 연평균 약 25% 하락은 8800 GTX와 RTX 4090 출시가로 셈했다(16년에 약 89배).
+
+</Box>
+
+<Box kind="summary">
+
+1. 2018년 RTX 20(튜링)부터 게임 GPU에 레이 트레이싱 전용 RT 코어와 AI용 텐서 코어가 들어갔다.
+2. DLSS는 낮은 해상도로 그린 화면을 AI로 키우는 데서 시작해, DLSS 3의 프레임 생성, DLSS 4의 멀티 프레임 생성(그린 1장마다 AI 3장)으로 갔다.
+3. "549달러에 4090의 성능" 같은 발표 숫자는 AI가 만든 프레임을 포함한 값이라, 이 책은 32비트 셰이더 성능으로 견준다.
+4. 2026년 AI 데이터센터가 메모리를 빨아들여 게임 카드값이 올랐고, 3분기 출하는 1,120만 장(전 분기 -9.9%), 엔비디아 몫 약 89%였다.
+5. 게임 카드 1 PFLOPS 값은 2022~2025년 출시가로 약 1만 9,000달러에서 멈췄고, 2026년 거래가로는 거꾸로 올랐다.
+
+</Box>
+
+<Quiz
+  q="RTX 5070이 '549달러에 4090의 성능'이라는 발표가 그대로 받아들이기 어려운 까닭은?"
+  choices={['5070은 AI 프레임을 3장씩 만드는 DLSS 4를 켜고, 4090은 그 기능 없이 견줘서', '5070의 실제 출시가가 1,599달러로, 4090과 같은 값이었기 때문에', '4090은 레이 트레이싱을 끄고, 5070은 켠 상태로 견준 값이었기 때문에', '두 카드의 메모리가 같아 32비트 성능이 원래 똑같았기 때문에']}
+  answer={0}
+  why="화면에 보이는 프레임 수에는 AI가 만든 프레임이 들어간다. DLSS 4 없이 셈하면 5070은 4070보다 약 20% 빠른 정도였다고 보도됐다."
+/>
+
+<Quiz
+  q="엔비디아가 튜링 칩에 레이 트레이싱 전용 RT 코어를 넣은 까닭을 이 책의 흐름으로 설명하면?"
+  choices={['레이 트레이싱은 일반 쿠다 코어로는 수학적 원리상 아예 계산할 수 없기 때문에', '텐서 코어를 없애고 그 자리를 레이 트레이싱에 주려고 했기 때문에', '그래픽 메모리를 줄여 카드 값을 낮추려고 했기 때문에', '광선 충돌 검사는 분기가 많아 SIMT에 안 맞아, 전용 회로로 굳힌 것']}
+  answer={3}
+  why="BVH 나무를 따라 내려가는 광선 충돌 검사는 분기와 흩어진 메모리 읽기가 많아 3장의 SIMT 구조에 맞지 않는다. 2장의 T&L처럼, 많이 하는 일은 고정 회로로 굳혀 빠르게 했다."
+/>
+
+<Quiz
+  q="게임 카드 1 PFLOPS 계산서에서 2026년에 처음 나타난 변화는?"
+  choices={['1 PFLOPS에 드는 카드 수가 처음으로 1장 아래로 내려갔다', '1 PFLOPS에 드는 전력이 처음으로 1kW 아래로 떨어졌다', '거래가로 셈한 값이 4년 전 출시가 기준보다 비싸, 값이 거꾸로 올랐다', 'AMD 카드의 1 PFLOPS 값이 처음으로 같은 해 엔비디아보다 비싸졌다']}
+  answer={2}
+  why="2006~2022년에는 해마다 약 25%씩 싸졌고, 2022~2025년 출시가로는 거의 그대로였다. 2026년 메모리 대란으로 거래가가 오르자 같은 계산의 값이 4년 전보다 비싸졌다."
+/>
+
+[^pcg-turing]: PC Gamer, "Nvidia Turing architecture deep dive"(2018, 게임스컴 RTX 2080 · 2080 Ti · 2070, RT 코어 파스칼 대비 최대 25배, DLSS). https://www.pcgamer.com/nvidia-turing-architecture-deep-dive/
+[^nv-turing]: NVIDIA Developer Blog, "NVIDIA Turing Architecture In-Depth"(2018). https://developer.nvidia.com/blog/nvidia-turing-architecture-in-depth/
+[^toms-dlss4]: Tom's Hardware, "Nvidia DLSS 4 is the magic bullet behind the RTX 50-series' touted 2x performance"(2025-01, 멀티 프레임 생성). https://www.tomshardware.com/pc-components/gpus/nvidia-dlss-4-is-the-magic-bullet-behind-the-rtx-50-series-touted-2x-performance-reflex-2-multi-frame-gen-ai-tools-come-to-the-fore
+[^pcg-5070]: PC Gamer, "Nvidia's new RTX 5070 will deliver RTX 4090 performance at $549 when it launches in February"(2025-01). https://www.pcgamer.com/hardware/graphics-cards/nvidias-new-rtx-5070-will-deliver-rtx-4090-performance-at-usd549-when-it-launches-in-february
+[^pcg-5070b]: PC Gamer, "Is the new RTX 5070 really as fast as Nvidia's previous flagship RTX 4090 GPU? Turns out the answer is yes, kinda"(2025-01, 시연 조건 · DLSS 없이 약 20%). https://www.pcgamer.com/hardware/graphics-cards/is-the-new-rtx-5070-really-as-fast-as-nvidias-previous-flagship-rtx-4090-gpu-turns-out-the-answer-is-yes-kinda
+[^nv-list]: Wikipedia, "List of Nvidia graphics processing units"(RTX 2080 Ti · 3090 제원과 출시가). https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units
+[^rtx40-wiki]: Wikipedia, "GeForce 40 series"(RTX 4090 2022-10-12 · 4N · 763억 개 · 608.5mm² · 1,599달러 · 450W). https://en.wikipedia.org/wiki/GeForce_40_series
+[^rtx50-wiki]: Wikipedia, "GeForce 50 series"(RTX 5090 2025-01-30 · 4N · 922억 개 · 750mm² · GDDR7 · 1,999달러 · 575W). https://en.wikipedia.org/wiki/GeForce_50_series
+[^rx7000]: Wikipedia, "Radeon RX 7000 series"(RX 7900 XTX 2022-12-13 · N5+N6 칩렛 · 577억 개 · 999달러 · 355W). https://en.wikipedia.org/wiki/Radeon_RX_7000_series
+[^rx9000]: Wikipedia, "Radeon RX 9000 series"(RX 9070 XT 2025-03-06 · N4P · 539억 개 · 599달러 · 304W). https://en.wikipedia.org/wiki/Radeon_RX_9000_series
+[^tech-insider]: Tech Insider, "GPU price increase 2026"(에이수스 1월 5일 · AMD 1월 · 엔비디아 2월 인상, RTX 5090 약 2,999달러). https://tech-insider.org/gpu-price-increase-2026/
+[^respawn]: Outlook Respawn, "Nvidia RTX 50 series shortage: AI forces production cuts"(2026, 공급 30~40% 감축 보도). https://respawn.outlookindia.com/gaming/gaming-news/nvidia-rtx-50-series-shortage-ai-forces-production-cuts
+[^pcgamesn-aug]: PCGamesN, "Nvidia RTX 50 graphics card prices, August 2026"(뉴에그 최대 40% 상승). https://www.pcgamesn.com/nvidia/rtx-50-graphics-cards-prices-august-2026
+[^engadget]: Engadget, "The GPU supply problem has no end in sight"(2026). https://engadget.com/2309554/gpu-supply-problem-no-end-in-sight/
+[^jpr-q3]: Jon Peddie Research, "Q3'26 PC graphics add-in board shipments decreased 9.9% from last quarter to 11.2 million units"(2026-12). https://www.jonpeddie.com/news/q326-pc-graphics-add-in-board-shipments-decreased-9-9-from-last-quarter-to-11-2-million-units-with-a-cagr-to-2028-of-9-1/

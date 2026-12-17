@@ -1,0 +1,133 @@
+---
+title: "도전자들: AMD 인스팅트, 인텔, 구글 TPU와 자체 칩"
+part: p6
+order: 21
+question: "엔비디아보다 싼 칩, 더 큰 메모리를 단 칩이 나와도 엔비디아의 몫이 쉽게 줄지 않는 까닭은 무엇이고, 그래도 몫이 줄어드는 곳은 어디인가?"
+goals:
+  - "AMD 인스팅트 MI300X · MI355X · MI450과 오픈AI 계약의 내용을 안다"
+  - "인텔 가우디 · 팰컨 쇼어스의 결말과 구글 TPU · 아마존 트레이니엄 같은 자체 칩(ASIC)의 흐름을 안다"
+  - "쿠다 생태계가 왜 해자라 불리는지, 그리고 그 해자의 약점이 어디인지 설명할 수 있다"
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+20장의 매출표는 엔비디아에게 좋은 소식이지만, 엔비디아의 손님에게는 나쁜 소식이다. 손님들이 엔비디아에 낸 돈이 그만큼이라는 뜻이다. 칩 한 장에 수만 달러, 한 분기에 1,000억 달러가 넘는 돈이 한 회사로 가면, 다른 회사들은 두 가지를 한다. 엔비디아 칩과 겨룰 칩을 팔거나, 자기 칩을 직접 만든다.
+
+이 장은 두 길을 본다. 앞의 길은 AMD와 인텔, 뒤의 길은 구글 · 아마존 같은 큰 클라우드 회사다.
+
+## AMD: 메모리를 더 크게
+
+12장에서 AMD는 ATI를 사서 GPU 회사가 됐다. 데이터센터 GPU에서는 오래 뒤처졌다. 2023년 12월 6일 AMD는 인스팅트 MI300X를 내놓으며 정면으로 붙었다.
+
+| 항목 | 엔비디아 H100 SXM(2022) | AMD MI300X(2023) | AMD MI355X(2025) |
+|---|---|---|---|
+| 트랜지스터 | 800억 개 | 1,530억 개(칩렛 여러 개) | 1,850억 개 |
+| 공정 | TSMC 4N | TSMC N5 + N6 | TSMC N3 + N6 |
+| 메모리 | HBM3 80GB | HBM3 192GB | HBM3E 288GB |
+| 대역폭 | 3.35TB/s | 5.3TB/s | 8TB/s |
+| 16비트 행렬(밀집) | 989.4 TFLOPS | 1,307.4 TFLOPS | (확인 필요) |
+| 전력 | 700W | 750W | 1,400W |
+
+출처: 위키백과와 제품 자료.[^instinct][^hopper-wiki] <Claim level="press" />
+
+AMD가 앞세운 것은 메모리였다. MI300X 한 장에 192GB, H100의 2.4배다. 18장에서 봤듯 큰 언어 모델이 답할 때는 메모리 용량과 대역폭이 속도를 정한다. 700억 매개변수 모델을 16비트(140GB)로 담으면 H100은 두 장이 필요하지만 MI300X는 한 장에 담긴다. 16비트 행렬 성능도 MI300X가 H100보다 약 32% 높았다.
+
+칩은 맞섰지만 손님은 천천히 왔다. 엔비디아 칩에 맞춰 짠 쿠다 프로그램을 AMD의 소프트웨어 <Term en="ROCm" tip="AMD의 GPU 계산용 소프트웨어 묶음. 쿠다와 비슷한 역할을 하며, 쿠다 코드를 옮겨 쓰는 도구(HIP)를 포함한다">ROCm</Term>으로 옮기는 데 손이 들었고, 대규모로 써 본 사람이 적었다. AMD는 소프트웨어에 투자하며 엔비디아를 따라 랙 단위 제품으로 갔다.
+
+2025년 10월 6일 오픈AI와 AMD는 6GW 규모의 AMD GPU를 여러 해에 걸쳐 쓰는 계약을 발표했다. 첫 1GW는 2026년 하반기 MI450으로 시작한다. AMD는 오픈AI에게 단계별 조건을 채우면 AMD 주식 최대 1억 6,000만 주를 살 수 있는 권리(신주인수권)를 주었다.[^openai-amd] <Claim level="official" /> 칩을 사는 쪽이 파는 쪽의 주주가 되는 구조다.
+
+2026년 3분기(7~9월) AMD 매출은 134억 달러(전년 대비 +45%), 데이터센터 매출은 약 85억 달러(+97%)였다. AMD는 MI450과 6세대 에픽 CPU를 묶은 랙 헬리오스의 첫 시스템에서 앤트로픽 · 메타 · 마이크로소프트 · 오픈AI · 오라클이 일을 돌리고 있다고 밝혔다.[^jpr-amd][^cr-amd] <Claim level="press" /> 같은 분기 엔비디아 데이터센터 매출(1,076억 달러, 20장)의 약 8%다. CPU 매출까지 섞인 숫자라 GPU만으로는 더 작다.
+
+## 인텔: 세 번의 시작
+
+인텔은 GPU 계산 시장에 여러 번 들어오려 했다. 2010년 무렵에는 x86 코어를 수십 개 묶은 라라비를 그래픽 카드로 내려다 접었다. 2019년에는 이스라엘의 AI 칩 회사 하바나 랩스를 사서 가우디 칩을 만들었고, 데이터센터 GPU 폰테 베키오는 미국 오로라 슈퍼컴퓨터에 들어갔다.
+
+성적은 좋지 않았다. 인텔은 2024년 가우디 3 매출 목표 5억 달러를 채우지 못할 것이라고 밝혔고, 그 이유로 소프트웨어의 미흡함을 들었다.[^toms-gaudi] <Claim level="press" /> 2025년 1월에는 다음 AI GPU 팰컨 쇼어스를 시장에 내지 않고 내부 시험용 칩으로만 쓰겠다고 했다. 그 뒤를 랙 단위의 재규어 쇼어스가 잇는다.[^toms-falcon] <Claim level="press" /> 2025년 10월에는 추론 전용 데이터센터 GPU 크레센트 아일랜드(메모리 최대 160GB, 2026년 하반기 시험 공급)를 발표했다.[^sr-crescent] <Claim level="press" />
+
+인텔의 사례는 칩 하나를 잘 만드는 것만으로는 모자라다는 것을 보여 준다. 하바나 · 폰테 베키오 · 팰컨 쇼어스가 서로 다른 구조와 소프트웨어를 가져, 손님 처지에서는 무엇에 맞춰 프로그램을 짜야 할지 알기 어려웠다.
+
+## 자체 칩: 손님이 경쟁자가 되다
+
+가장 큰 도전은 엔비디아의 가장 큰 손님들에게서 왔다. 구글 · 아마존 · 메타 · 마이크로소프트는 자기 데이터센터에서만 쓸 AI 칩을 직접 설계한다. 한 가지 일만 하도록 만든 칩이라 <Term en="ASIC, Application-Specific Integrated Circuit" tip="특정 용도 하나를 위해 설계한 칩. 범용 GPU보다 할 수 있는 일은 좁지만, 그 일에서는 전력 · 값 대비 성능이 높을 수 있다">ASIC</Term>이라 부른다. 설계는 브로드컴 · 마벨 · 대만의 디자인 하우스들이 돕고, 생산은 엔비디아와 같은 TSMC가 한다. 18장에서 CoWoS 능력의 약 15%를 브로드컴이 가져갔다는 추정이 그 몫이다.
+
+구글의 <Term en="TPU, Tensor Processing Unit" tip="구글이 자체 설계한 AI 전용 칩. 큰 행렬 곱셈 장치(시스톨릭 배열)를 중심으로 만들었고, 구글 클라우드로 외부에도 빌려준다">TPU</Term>가 가장 오래됐다. 2025년 4월 구글은 7세대 TPU 아이언우드를 발표했다. 칩 하나가 8비트 최고 4,614 TFLOPS, HBM 192GB, 대역폭 7.37TB/s이고, 액체 냉각 칩 9,216개를 한 묶음(포드)으로 이어 약 10MW에 42.5 EFLOPS를 낸다고 했다.[^ironwood] <Claim level="official" />
+
+TPU는 구글만 쓰지 않는다. 2025년 10월 23일 앤트로픽은 구글 클라우드의 TPU를 최대 100만 개까지 쓰는 계약을 발표했다. 회사들은 값을 밝히지 않았고 보도는 수백억 달러로 추정했다.[^anthropic-tpu][^reg-tpu] <Claim level="press" /> 아마존은 자체 칩 트레이니엄2 약 50만 개로 앤트로픽용 클러스터 프로젝트 레이니어를 지었다고 보도됐다.[^dcf-anthropic] <Claim level="press" />
+
+조사 회사 트렌드포스는 2026년 AI 서버 출하에서 GPU 서버가 69.7%, ASIC 서버가 27.8%를 차지하고, ASIC 몫이 2030년 40% 가까이로 오를 것으로 내다봤다.[^tf-asic] <Claim level="press" /> 서버 대수 기준이라 매출 몫과는 다르지만, 방향은 분명하다.
+
+## 엔비디아의 대답: 사거나 빌리거나
+
+엔비디아도 가만있지 않았다. 2025년 12월 엔비디아는 추론 전용 칩 회사 그록의 기술을 사용하는 권리를 얻고 핵심 경영진을 데려오는 약 200억 달러 규모의 거래를 했다고 확인했다. 회사를 통째로 사는 대신 기술 사용권과 사람을 가져오는 방식이었다.[^toms-groq][^ctv-groq] <Claim level="press" /> 그록은 칩 안을 큰 S램으로 채워 18장의 메모리 병목을 다르게 푸는 회사였다.
+
+## 쿠다라는 해자
+
+엔비디아의 몫이 쉽게 줄지 않는 까닭으로 가장 많이 꼽히는 것이 쿠다다(11장). 2007년부터 거의 20년 동안 엔비디아는 모든 지포스에 쿠다를 넣었고, 대학 · 연구소 · 회사의 AI 프로그램은 대부분 쿠다 위에서 짜였다. 신경망 라이브러리, 수학 라이브러리, 통신 라이브러리, 디버깅 도구가 그 위에 쌓였다.
+
+해자는 세 겹이다.
+
+1. **코드.** 이미 짜인 수많은 프로그램이 쿠다를 전제로 한다.
+2. **사람.** GPU 프로그래머 대부분이 쿠다로 배웠다.
+3. **시스템.** NVLink · 인피니밴드 · 랙 설계까지 엔비디아가 한 회사로 맞춰 판다(19장).
+
+해자에도 약점이 있다. 요즘 AI 개발자 대부분은 쿠다를 직접 짜지 않고, 파이토치 같은 위층 도구로 모델을 만든다. 위층 도구가 AMD · TPU · 트레이니엄을 지원하면 아래 칩을 바꾸는 비용이 준다. 그리고 가장 큰 손님들(구글 · 아마존 · 메타)은 자기 칩용 소프트웨어를 직접 만들 돈과 사람이 있다. 해자는 작은 손님에게 깊고, 큰 손님에게 얕다.
+
+<Box kind="gpu">
+
+**1 페타플롭스 계산서 — 도전자 줄.** MI300X는 16비트 밀집 1,307.4 TFLOPS이므로 1 PFLOPS에 약 **0.76장 · 약 574W**다. H100(1.01장 · 약 0.71kW)보다 칩 수도 전력도 적다. 구글 아이언우드 포드는 8비트 기준 42.5 EFLOPS에 약 10MW라, 8비트 1 PFLOPS에 냉각 · 연결 포함 약 **0.24kW**다. 형식(8비트)과 범위(포드 전체)가 달라 위 숫자들과 그대로 견줄 수는 없다. 계산서는 같은 일을 하는 데 드는 칩과 전력을 보이지만, 손님이 고르는 기준에는 소프트웨어와 구할 수 있는 물량이 함께 들어간다.
+
+</Box>
+
+<Box kind="check">
+
+**확인할 것.** MI355X의 16비트 밀집 성능은 자료마다 희소 · 밀집 값이 섞여 비워 두었다. AMD 데이터센터 매출(85억 달러)에는 에픽 CPU가 포함되며, GPU 매출만은 따로 공개되지 않는다. 오픈AI의 AMD 신주인수권 행사 조건은 계약 공시로 확인해야 한다. 앤트로픽 TPU 계약 값과 레이니어의 트레이니엄2 개수는 보도 값이다. 엔비디아 · 그록 거래의 정확한 구조와 금액(약 200억 달러)은 보도와 회사 확인을 함께 적었다. 트렌드포스의 ASIC 몫은 서버 대수 기준 전망이다. 인텔 라라비 · 하바나 인수(2019) · 폰테 베키오 · 오로라는 출처를 따로 확인하지 않았다. 구글 TPU의 첫 공개 연도(2016)도 확인이 필요하다.
+
+</Box>
+
+<Box kind="summary">
+
+1. AMD MI300X(2023-12)는 HBM 192GB · 5.3TB/s로 메모리를 앞세웠고, 2025년 10월 오픈AI와 6GW 계약(첫 1GW는 2026년 하반기 MI450)을 맺었다.
+2. 2026년 3분기 AMD 데이터센터 매출은 약 85억 달러(+97%)로, 같은 분기 엔비디아 데이터센터의 약 8%였다.
+3. 인텔은 가우디 3 매출 목표(5억 달러)를 놓치고 팰컨 쇼어스를 시장에 내지 않기로 해, 재규어 쇼어스 · 크레센트 아일랜드로 다시 시작한다.
+4. 구글 TPU(아이언우드 2025) · 아마존 트레이니엄 같은 자체 칩(ASIC)이 커져, 트렌드포스는 2026년 AI 서버의 27.8%가 ASIC 서버라고 봤다.
+5. 쿠다 생태계(코드 · 사람 · 시스템)는 엔비디아의 해자지만, 위층 도구의 발전과 큰 손님의 자체 칩 앞에서는 얕아진다.
+
+</Box>
+
+<Quiz
+  q="AMD가 MI300X로 엔비디아 H100에 맞설 때 가장 앞세운 장점은?"
+  choices={['쿠다 프로그램을 고치지 않고 그대로 돌릴 수 있다는 점', '전력이 H100의 절반이라 데이터센터 전기료가 준다는 점', 'HBM 192GB · 5.3TB/s로 메모리가 H100보다 크다는 점', '값이 H100의 10분의 1이라 같은 돈으로 칩을 열 배 더 산다는 점']}
+  answer={2}
+  why="MI300X는 H100(80GB · 3.35TB/s)보다 메모리가 2.4배, 대역폭이 약 1.6배였다. 큰 언어 모델이 답할 때는 메모리가 속도를 정하므로(18장), 700억 매개변수 16비트 모델을 한 장에 담을 수 있다는 것이 강점이었다."
+/>
+
+<Quiz
+  q="이 장에서 쿠다의 해자가 '큰 손님에게 얕다'고 한 까닭은?"
+  choices={['큰 손님은 자체 칩과 소프트웨어를 만들 수 있고, 위층 도구로 칩을 바꿀 수 있어서', '큰 손님은 엔비디아 칩을 살 돈이 모자라 싼 칩을 찾아야 하기 때문에', '쿠다가 GPU 1만 장이 넘는 큰 데이터센터에서는 돌지 않기 때문에', '큰 손님은 AI가 아닌 그래픽 작업만 해 쿠다가 필요 없기 때문에']}
+  answer={0}
+  why="작은 회사는 쿠다 생태계를 벗어나기 어렵지만, 큰 클라우드 회사는 TPU · 트레이니엄 같은 자체 칩과 소프트웨어를 만들고, 파이토치 같은 위층 도구로 칩을 바꿔 쓸 수 있다."
+/>
+
+<Quiz
+  q="2025년 10월 오픈AI-AMD 계약에서 눈에 띄는 구조는?"
+  choices={['오픈AI가 AMD를 인수하고 대신 칩을 공짜로 받기로 했다', 'AMD가 오픈AI 지분을 사고 칩 값을 지분으로 받기로 했다', '오픈AI가 AMD의 다음 세대 칩 설계를 맡고 판매 이익을 반씩 나누기로 했다', '조건을 채우면 오픈AI가 AMD 주식 최대 1억 6,000만 주를 살 권리를 받았다']}
+  answer={3}
+  why="6GW 규모의 GPU 공급과 함께, AMD는 오픈AI에게 신주인수권을 주었다. 칩을 사는 쪽이 조건을 채우면 파는 쪽의 주주가 되는 구조다."
+/>
+
+[^instinct]: Wikipedia, "AMD Instinct"(MI300X 2023-12-06 · N5+N6 · 1,530억 개 · HBM3 192GB · 5.3TB/s · 16비트 밀집 1,307.4 TFLOPS · 750W, MI355X 2025-06-12 · N3+N6 · 1,850억 개 · 288GB · 8TB/s · 1,400W). https://en.wikipedia.org/wiki/AMD_Instinct
+[^hopper-wiki]: Wikipedia, "Hopper (microarchitecture)". https://en.wikipedia.org/wiki/Hopper_(microarchitecture)
+[^openai-amd]: OpenAI, "AMD and OpenAI announce strategic partnership to deploy 6 gigawatts of AMD GPUs"(2025-10-06, 첫 1GW 2026년 하반기 MI450, 신주인수권 최대 1억 6,000만 주). https://openai.com/index/openai-amd-strategic-partnership
+[^jpr-amd]: Jon Peddie Research, "AMD reports third quarter revenue of $13.4 billion, up 45% y/y"(2026-11). https://www.jonpeddie.com/news/amd-reports-third-quarter-revenue-of-13-4-billion-up-45-y-y/
+[^cr-amd]: Constellation Research, "AMD Q3 shines as data center revenue nearly doubles"(2026-11, 데이터센터 약 85억 달러 · +97%, 헬리오스 랙 첫 고객). https://www.constellationr.com/insights/news/amd-q3-shines-data-center-revenue-nearly-doubles
+[^toms-gaudi]: Tom's Hardware, "Intel says it will miss its AI goals with Gaudi 3"(2024, 5억 달러 목표 미달 · 소프트웨어). https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-says-it-will-miss-its-ai-goals-with-gaudi-3-unbaked-software-leaves-intels-usd500-million-ai-goal-unachievable-as-competitors-rake-in-billions
+[^toms-falcon]: Tom's Hardware, "Intel cancels Falcon Shores GPU for AI workloads — Jaguar Shores to be successor"(2025-01). https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-cancels-falcon-shores-gpu-for-ai-workloads-jaguar-shores-to-be-successor
+[^sr-crescent]: StorageReview, "Intel targets AI inference at OCP 2025 with Crescent Island GPU and Gaudi 3 racks"(2025-10, Xe3P · 160GB · 2026년 하반기 시험 공급). https://www.storagereview.com/news/intel-targets-ai-inference-at-ocp-2025-with-crescent-island-gpu-and-gaudi-3-racks
+[^ironwood]: Google, "Ironwood: The first Google TPU for the age of inference"(2025-04, 7세대 · 칩 4,614 TFLOPS · 192GB · 7.37TB/s · 포드 9,216개 · 약 10MW · 42.5 EFLOPS). https://blog.google/products/google-cloud/ironwood-tpu-age-of-inference/
+[^anthropic-tpu]: Anthropic, "Expanding our use of Google Cloud TPUs and Services"(2025-10-23, 최대 100만 TPU). https://anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services
+[^reg-tpu]: The Register, "Google and Anthropic wave hands about mega TPU deal worth 'tens of billions'"(2025-10-23). https://www.theregister.com/2025/10/23/google_anthropic_deal/
+[^dcf-anthropic]: Data Center Frontier, "Inside Anthropic's Multi-Cloud AI Factory: How AWS Trainium and Google TPUs Shape Its Next Phase"(레이니어 트레이니엄2 약 50만 개). https://www.datacenterfrontier.com/machine-learning/article/55335703/inside-anthropics-multi-cloud-ai-factory-how-aws-trainium-and-google-tpus-shape-its-next-phase
+[^tf-asic]: TrendForce, 2026년 AI 서버 출하 전망 보도자료(2026-01-20, GPU 69.7% · ASIC 27.8%, 2030년 ASIC 약 40%). https://www.trendforce.com/presscenter/news/20260120-12887.html
+[^toms-groq]: Tom's Hardware, "Nvidia confirms $20 billion Groq deal to bolster AI inference dominance"(2025-12). https://www.tomshardware.com/tech-industry/semiconductors/nvidia-confirms-20-billion-groq-deal-to-bolster-ai-inference-dominance
+[^ctv-groq]: CTV News, "Nvidia to licence Groq technology, hire executives"(2025-12). https://www.ctvnews.ca/business/article/nvidia-to-licence-groq-technology-hire-executives/

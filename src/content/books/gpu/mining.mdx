@@ -1,0 +1,117 @@
+---
+title: "채굴: 게이머와 광부가 같은 카드를 다투던 12년"
+part: p4
+order: 16
+question: "2010~2022년 암호화폐 채굴은 GPU 시장에 무엇을 했고, 왜 끝났으며, 엔비디아는 왜 그 일로 증권 당국의 제재를 받았나?"
+goals:
+  - "작업 증명 채굴이 GPU에 맞는(그리고 비트코인에서는 곧 안 맞게 된) 까닭을 안다"
+  - "2018년과 2021년 GPU 품귀 · 가격 폭등과 그 반동을 숫자로 안다"
+  - "이더리움 머지(2022-09-15)가 GPU 채굴을 끝낸 과정과 SEC 제재(2022)를 안다"
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+2021년 여름, 엔비디아 지포스 RTX 3080의 권장 소비자가는 699달러였다. 이베이에서 실제로 팔린 값의 평균은 약 1,643달러였다.[^techspot-aug21] 게이머들은 매장에서 카드를 구경조차 하기 어려웠다. 카드를 쓸어 간 것은 암호화폐 채굴자들이었다. 그래픽 카드 한 장이 게임 화면 대신 하루 몇 달러어치의 코인을 캐 주던 시절이다.
+
+이 시절은 2022년 9월 15일 끝났다. 이더리움이 채굴을 필요로 하지 않는 방식으로 바뀐 날이다. 이 장은 GPU 역사에서 가장 이상한 12년을 본다. GPU가 그래픽도 과학도 AI도 아닌, 돈을 찍는 기계로 팔리던 시기다.
+
+## 작업 증명: 무작정 많이 계산하기
+
+비트코인 같은 암호화폐의 장부는 수많은 컴퓨터가 함께 지킨다. 새 거래 묶음(블록)을 장부에 붙이려면, 블록에 숫자 하나를 붙여 해시 함수를 돌린 결과가 정해진 값보다 작아지는 숫자를 찾아야 한다. 해시 함수는 결과를 예측할 수 없으므로 방법은 하나다. 숫자를 바꿔 가며 해시를 수없이 돌린다. 먼저 찾은 사람이 보상으로 새 코인을 받는다. 이것이 <Term en="Proof of work" tip="정해진 조건을 만족하는 해시 값을 찾을 때까지 계산을 반복해, 계산을 많이 한 쪽이 장부에 블록을 붙이는 방식. 비트코인 · 옛 이더리움이 썼다">작업 증명</Term>이다.
+
+해시를 수없이 돌리는 일은 서로 기다리지 않는 같은 계산 수십억 개다. 3장의 "같은 일 수백만 개", GPU의 일 그 자체다.
+
+## 비트코인: GPU에서 전용 칩으로
+
+2010년 10월 GPU로 비트코인을 캐는 프로그램이 처음 나왔다.[^tnw] AMD 라데온 카드가 채굴자들의 표준이 됐다. 12장에서 본 VLIW 구조의 많은 단순 장치가 정수 해시 계산에 잘 맞았기 때문이다. 라데온 HD 5970은 초당 약 8억 번(800MH/s), HD 5870은 약 4억 번의 해시를 계산했다고 전해진다(자료마다 다르다).[^tnw][^wiki-mining]
+
+그러나 비트코인은 GPU에 오래 머물지 않았다. 해시 함수 하나만 돌리면 되는 일이라면, 그 함수만 하는 전용 칩(ASIC)이 훨씬 효율적이다. 2013년 1월 중국 캐넌의 첫 상업용 비트코인 ASIC 아발론이 출하됐다. 초당 약 680억 번(68GH/s)으로 GPU의 수십 배였다.[^tnw] 비트코인 채굴은 몇 달 만에 GPU에서 전용 칩으로 넘어갔다.
+
+## 이더리움: GPU에 맞게 만든 코인
+
+2015년 나온 이더리움은 일부러 전용 칩이 불리하도록 해시 방식을 설계했다. 계산 중에 큰 데이터 덩어리를 메모리에서 계속 읽게 해, 계산 장치보다 **메모리 대역폭**이 속도를 정하게 했다. 메모리 대역폭이 큰 칩은 이미 있었다. 그래픽 카드다. 그래서 이더리움은 2022년까지 GPU로 캐는 가장 큰 코인이었다.
+
+코인 값이 오를 때마다 그래픽 카드가 사라졌다. 2013~2017년 채굴자들이 GPU를 사들이며 값이 치솟았고, 2017~2018년과 2020~2021년 두 번의 큰 품귀가 왔다.[^wiki-mining]
+
+## 2018년: 반동과 SEC 제재
+
+2017년 말~2018년 초 코인 값이 정점을 찍고 무너졌다. 채굴자들이 사던 카드 주문이 끊기고, 팔던 카드가 중고 시장에 쏟아졌다. 엔비디아는 팔리지 않는 카드 재고를 떠안았고, 2018년 하반기 실적이 크게 꺾였다.
+
+문제는 그 전의 공시였다. 2022년 5월 6일 미국 증권거래위원회(SEC)는 엔비디아가 2018 회계연도의 분기 보고서에서 게임 사업 매출이 크게 늘었다고 보고하면서, 그 증가의 상당 부분이 채굴 수요 때문이라는 정보를 갖고 있었는데도 밝히지 않았다고 판단했다. 엔비디아는 혐의를 인정하지도 부인하지도 않은 채 중지 명령과 **550만 달러**의 벌금에 합의했다.[^sec][^toms-sec] 게임 매출로 보이던 것이 실은 채굴 매출이었고, 채굴 매출은 코인 값에 따라 한순간에 사라질 수 있었다. 투자자가 그 위험을 알 수 없었다는 것이 SEC의 판단이었다.
+
+## 2021년: 두 번째 품귀
+
+2020년 9월 RTX 30 시리즈가 나왔을 때는 세 가지가 겹쳤다. 코로나19로 집에서 게임하는 사람이 늘었고, 반도체 부품 전반이 모자랐고, 코인 값이 다시 치솟았다. 되팔이 업자가 출시일에 물량을 쓸어 갔다.[^tomsguide]
+
+엔비디아는 2021년 5월부터 이더리움 채굴 속도를 절반쯤으로 묶는 <Term en="LHR, lite hash rate" tip="엔비디아가 2021년 5월부터 RTX 30 카드에 넣은 이더리움 채굴 속도 제한. 게임 성능은 같았지만 시간이 지나며 우회됐다">LHR</Term> 카드를 내놓았다.[^htg] 게이머에게 카드가 가게 하려는 장치였다. 효과는 제한적이었다. 2021년 8월 이베이에서 LHR이 붙은 RTX 3080은 약 1,400~1,500달러, 제한 없는 카드는 1,800달러 넘게 팔렸다. 게임 성능은 같았으니, 그 차이는 채굴 가치의 값이었다.[^techspot-aug21] 제한은 시간이 지나며 우회됐다.[^techspot-21] 그래도 2021년 한 해 그래픽 카드 출하는 오히려 25% 늘었다는 존 페디 리서치의 집계가 있다.[^nbc-jpr]
+
+## 2022년 9월 15일: 머지
+
+2022년 9월 15일 이더리움은 작업 증명을 버리고, 코인을 맡겨 둔 양에 따라 블록을 붙이는 <Term en="Proof of stake" tip="계산량 대신 맡겨 둔 코인의 양에 따라 장부에 블록을 붙일 권리를 주는 방식. 이더리움이 2022-09-15 머지로 전환했다">지분 증명</Term>으로 옮겼다. 이 전환을 "머지"라 부른다.[^theblock][^aol-merge] 그날로 이더리움을 GPU로 캐는 일이 끝났다. 다른 작업 증명 코인들은 시장이 너무 작아 수백만 장의 채굴용 GPU를 받아 줄 수 없었다.[^theblock]
+
+채굴장의 카드가 중고 시장에 쏟아졌고 그래픽 카드 값이 무너졌다.[^reg-merge] 엔비디아와 AMD는 다시 재고를 떠안았다. 엔비디아는 2023 회계연도 초 게임 매출이 크게 줄었다. 그런데 바로 그 몇 달 뒤 챗GPT가 나왔다(2022-11). GPU 수요의 주인이 광부에서 AI로 바뀌는 데 석 달이 걸리지 않았다.
+
+<Box kind="gpu">
+
+**2020년 줄: 출시가와 실제 값.** 지포스 RTX 3090(2020-09)은 29.28 TFLOPS라 1 PFLOPS(32비트)에 **28.1장**, 28.1 × 1,499달러 ≈ **약 4.2만 달러**다.[^nvlist][^gf30] 그러나 2021년 실제 시장에서는 이 값으로 카드를 살 수 없었다. RTX 3080의 이베이 평균 값이 권장가의 약 2.35배(1,643 ÷ 699)였으니, 같은 비율을 3090에 대면 1 PFLOPS에 **약 9.9만 달러**다(이 책 어림).[^techspot-aug21] 계산서는 출시가로 셈하지만, 채굴 품귀 때는 실제 값이 두 배를 넘었다. 같은 일은 2026년 메모리 대란 때 다시 일어난다(23장).
+
+</Box>
+
+<Box kind="money">
+
+**채굴이 GPU 산업에 남긴 것.** 첫째, 게임 매출이라는 숫자를 믿기 어렵게 했다. 2018년 SEC 사건 이후 투자자들은 엔비디아 게임 매출에서 채굴 몫을 따로 물었다. 둘째, 품귀와 폭락을 두 번 겪게 해, 엔비디아가 2020년대 AI 수요를 "또 하나의 채굴 같은 거품"이 아닌지 의심받는 바탕이 됐다. 셋째, 채굴자들이 GPU를 수천 장씩 랙에 꽂고 전기와 냉각을 셈하던 방식이 AI 데이터센터의 원시적인 예행연습이었다는 평가도 있다. 다만 채굴은 GPU 사이의 통신이 필요 없는 일이었고, AI 학습은 통신이 핵심이다(19장).
+
+</Box>
+
+<Box kind="check">
+
+**확인할 것.** 라데온 HD 5970 · 5870의 해시 속도는 자료마다 다르다. 엔비디아의 채굴 관련 매출 규모(2018 · 2021)와 2023 회계연도 게임 매출 감소 폭은 엔비디아 10-K로 확인해야 한다. 2021년 그래픽 카드 출하 25% 증가는 존 페디 리서치 집계를 인용한 보도다. RTX 3090 실제 값은 RTX 3080 비율로 어림했을 뿐 따로 재지 않았다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 작업 증명 채굴은 해시 계산을 수없이 되풀이하는, GPU에 꼭 맞는 일이었다. 2010년 10월 첫 GPU 비트코인 채굴 프로그램이 나왔다.
+2. 비트코인은 2013년 1월 첫 ASIC(아발론, 약 68GH/s) 이후 전용 칩으로 넘어갔고, 메모리 대역폭에 기대는 이더리움이 2022년까지 GPU 채굴의 중심이었다.
+3. 2018년 코인 폭락 뒤 엔비디아는 재고를 떠안았고, 채굴 수요를 게임 매출에서 밝히지 않은 일로 2022년 5월 SEC와 550만 달러 벌금에 합의했다.
+4. 2021년 RTX 3080은 권장가 699달러인데 이베이 평균 약 1,643달러에 팔렸다. LHR 제한은 효과가 제한적이었다.
+5. 2022년 9월 15일 이더리움 머지로 GPU 채굴이 끝났고, 석 달 뒤 챗GPT가 GPU 수요의 주인을 바꿨다.
+
+</Box>
+
+<Quiz
+  q="비트코인 채굴이 2013년 이후 GPU에서 전용 칩(ASIC)으로 넘어간 까닭은?"
+  choices={['비트코인 네트워크가 2013년 규칙을 바꿔 GPU 채굴을 아예 금지해서', 'GPU 값이 너무 싸져 채굴자들이 GPU를 팔고 떠났기 때문에', '해시 함수 하나만 돌리면 돼서, 그것만 하는 칩이 훨씬 효율적이라서', '엔비디아가 채굴을 막는 드라이버를 내 GPU 해시 속도를 묶어서']}
+  answer={2}
+  why="비트코인 채굴은 같은 해시 함수만 되풀이한다. 그 함수만 하는 ASIC(2013년 아발론, 약 68GH/s)은 GPU(수백 MH/s)보다 수십 배 빨랐다."
+/>
+
+<Quiz
+  q="이더리움이 2022년까지 GPU로 캐는 코인으로 남을 수 있었던 까닭은?"
+  choices={['이더리움 재단이 GPU 회사들과 계약해 ASIC 채굴을 막아 주었기 때문에', '이더리움은 64비트 계산을 요구해 GPU만 그것을 빠르게 했기 때문에', '이더리움은 그래픽 화면을 실제로 그려야 캘 수 있게 했기 때문에', '메모리를 계속 읽게 해, 계산보다 대역폭이 속도를 정하도록 했기 때문에']}
+  answer={3}
+  why="이더리움은 전용 칩이 불리하도록 메모리 대역폭에 기대는 해시 방식을 썼다. 대역폭이 큰 칩은 이미 그래픽 카드였다."
+/>
+
+<Quiz
+  q="2022년 SEC가 엔비디아에 550만 달러 벌금을 매긴 이유는?"
+  choices={['게임 매출 증가의 상당 부분이 채굴 수요라는 것을 알고도 밝히지 않아서', '채굴용 카드를 중국에 불법으로 대량 수출해 미국 수출 통제를 어겼기 때문에', '카드 제조사들과 그래픽 카드 값을 담합한 것이 드러났기 때문에', '채굴 속도 제한(LHR)의 효과를 거짓으로 광고했기 때문에']}
+  answer={0}
+  why="SEC는 엔비디아가 게임 매출이 크게 늘었다고 보고하면서, 그 상당 부분이 채굴 때문이라는 정보를 밝히지 않았다고 판단했다. 엔비디아는 인정도 부인도 하지 않고 합의했다."
+/>
+
+[^techspot-aug21]: TechSpot, "GPU Availability & Pricing Update: August 2021"(RTX 3080 권장가 699달러 · 이베이 평균 약 1,643달러, LHR 1,400~1,500달러 · 비LHR 1,800달러 넘게). https://www.techspot.com/news/90889-gpu-availability-pricing-update-august-2021.html
+[^tnw]: The Next Web, "A brief history of bitcoin mining hardware"(2018-02-02, 2010년 10월 첫 GPU 채굴 코드, HD 5970 약 800MH/s, 2013년 1월 아발론 약 68GH/s). https://thenextweb.com/news/a-brief-history-of-bitcoin-mining-hardware
+[^wiki-mining]: Wikipedia, "GPU mining"(AMD 카드의 우위, 2013~2017 GPU 값 상승, 2021년까지 품귀). https://wikipedia.com/wiki/GPU_mining
+[^sec]: U.S. SEC, Press Release 2022-79(2022-05-06, 엔비디아 550만 달러 벌금, 2018 회계연도 채굴 영향 미공시). https://sec.gov/news/press-release/2022-79
+[^toms-sec]: Tom's Hardware, "SEC Fines Nvidia $5.5 Million for Insufficient Crypto Disclosures". https://www.tomshardware.com/news/sec-fines-nvidia-over-crypto-disclosures
+[^tomsguide]: Tom's Guide, "Nvidia GeForce RTX 3080 Ti shows mining limiters can't beat GPU stock shortages"(부품 부족 · 팬데믹 · 되팔이). https://www.tomsguide.com/news/nvidia-geforce-rtx-3080-ti-shows-mining-limiters-cant-beat-gpu-stock-shortages
+[^htg]: How-To Geek, "What Is a Lite Hash Rate (LHR) GPU?"(2021년 5월 도입). https://www.howtogeek.com/731192/what-is-a-lite-hash-rate-or-lhr-gpu/
+[^techspot-21]: TechSpot, "GPU Pricing 2021 Update"(LHR 우회). https://www.techspot.com/article/2311-gpu-pricing-2021-update/
+[^nbc-jpr]: Notebookcheck, "Despite the silicon shortage, graphics card shipments recorded a 25 percent increase this year"(존 페디 리서치 집계 인용). https://www.notebookcheck.net/Despite-the-silicon-shortage-graphics-card-shipments-recorded-a-25-percent-increase-this-year-raising-questions-about-the-impact-of-scalping-and-crypto-mining.582727.0.html
+[^theblock]: The Block, "What's left for Ethereum GPU miners after the Merge". https://www.theblock.co/post/168380/whats-left-for-ethereum-gpu-miners-after-the-merge
+[^aol-merge]: AOL(로이터), "Ethereum's Merge completed without a hitch"(2022-09-15). https://www.aol.com/news/ethereums-merge-completed-without-hitch-150355496.html
+[^reg-merge]: The Register, 이더리움 머지 뒤 그래픽 카드 값 하락 기사(2022-09-24). https://www.theregister.com/2022/09/24/ethereum_gpu_pricing/
+[^nvlist]: Wikipedia, "List of Nvidia graphics processing units". https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units
+[^gf30]: Wikipedia, "GeForce 30 series"(RTX 3090 2020-09-24 · 삼성 8nm · 283억 개 · 29.28 TFLOPS · 1,499달러). https://en.wikipedia.org/wiki/GeForce_30_series

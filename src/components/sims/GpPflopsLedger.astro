@@ -1,0 +1,138 @@
+---
+// GPU의 역사 24장: 시대별 대표 GPU로 1 PFLOPS(초당 1,000조 번의 계산)를 내는 데 드는 칩 수 · 값 · 전력을 셈하고, 두 칩 사이의 변화 속도를 본다. 게임 · 계산 카드의 32비트 줄과 AI 칩의 16비트 행렬 줄을 함께 그린다.
+---
+<div class="sim" id="gpl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>1 페타플롭스의 값, 2006~2025</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>앞 칩<output id="gpl-a-out"></output><select id="gpl-a"></select></label>
+      <label>뒤 칩<output id="gpl-b-out"></output><select id="gpl-b"></select></label>
+      <label>그래프로 볼 것<output id="gpl-m-out"></output><select id="gpl-m"><option value="cost">칩 값</option><option value="watt">칩 전력</option><option value="n">칩 수</option></select></label>
+      <label>필요한 계산(PFLOPS)<output id="gpl-p-out"></output><input id="gpl-p" type="range" min="0" max="4" step="0.5" value="0" /></label>
+    </div>
+    <svg viewBox="0 0 620 250" role="img" aria-label="2006년부터 2025년까지 대표 GPU로 1 페타플롭스를 내는 데 드는 칩 값 또는 전력을 로그 눈금으로 그린 그래프. 32비트 줄과 AI 16비트 줄 두 개">
+      <g id="gpl-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>앞 칩: 칩 수 · 값 · 전력</span><strong id="gpl-va"></strong></div>
+      <div><span>뒤 칩: 칩 수 · 값 · 전력</span><strong id="gpl-vb"></strong></div>
+      <div><span>값이 바뀐 배수 · 해마다 평균</span><strong id="gpl-xc"></strong></div>
+      <div><span>전력이 바뀐 배수 · 해마다 평균</span><strong id="gpl-xw"></strong></div>
+      <div><span>견주는 잣대</span><strong id="gpl-fmt"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>지포스 8800 GTX → RTX 5090을 고르자. 1 PFLOPS의 칩 값이 약 173만 달러에서 약 1만 9,000달러로, 19년에 약 91분의 1이 된다. 해마다 약 21%씩 내려갔다. 전력은 약 449kW에서 약 5.5kW다.</li>
+      <li>RTX 4090 → RTX 5090을 고르자. 3년 동안 값이 거의 그대로다(23장). 이 계산서에서 값의 하락이 멈춘 곳이다.</li>
+      <li>뒤 칩을 GTX 980 → RTX 4090으로 바꿔 전력을 보자. 8년에 약 6분의 1이다. 4090 이후 32비트 줄의 전력은 1 PFLOPS에 5.5kW 안팎에서 멈춘다.</li>
+      <li>"그래프로 볼 것"을 칩 전력으로 바꾸고 V100 → B200을 고르자. AI 줄의 전력은 7년에 약 5.7분의 1, 해마다 약 22% 줄었다(17장). 값은 공개 정가가 없어 H100 추정값만 있다.</li>
+      <li>8800 GTX → H100을 고르자. 잣대가 다르다는 경고가 뜬다. 32비트와 16비트 행렬 계산은 같은 1 PFLOPS가 아니다. 이 책이 두 줄을 따로 그리는 까닭이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">자료: 32비트 줄은 위키백과 엔비디아 · AMD GPU 목록의 32비트 성능(부스트 클럭 값이 있으면 그 값), AI 줄은 16비트 행렬 밀집 성능(희소 계산 제외)이다. 값은 출시 때 권장 소비자가(명목 달러, 물가 미반영)이고, 데이터센터 칩은 정가가 공개되지 않아 H100만 증권사 추정 가운데 값(2만 7,500달러)을 넣었다. 전력은 공칭 TDP로, 자료를 확인하지 않은 칩은 비워 두었다. 칩만 셈했고 보드 · 메모리 밖 장치 · 서버 · 냉각은 넣지 않았다(랙 전체는 19장의 약 1.7배). 발표 성능은 실제 일에서 나오는 성능보다 높다.</p>
+</div>
+<style is:global>
+  #gpl-sim select { margin-top: 0.3rem; padding: 0.25rem 0.4rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+  #gpl-sim svg { width: 100%; height: auto; }
+  #gpl-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('gpl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    // [해, 이름, 줄(0: 32비트, 1: AI 16비트 행렬), 성능(GFLOPS), 값(달러), 전력(W)]
+    const D: [number, string, number, number, number | null, number | null][] = [
+      [2006, '지포스 8800 GTX', 0, 345.6, 599, 155],
+      [2008, '지포스 GTX 280', 0, 622.08, 649, 236],
+      [2008, '라데온 HD 4870', 0, 1200, 299, 150],
+      [2010, '지포스 GTX 580', 0, 1581, 499, 244],
+      [2011, '라데온 HD 7970', 0, 3788.8, 550, 250],
+      [2012, '지포스 GTX 680', 0, 3250, 499, 195],
+      [2013, '라데온 R9 290X', 0, 5632, 549, 250],
+      [2014, '지포스 GTX 980', 0, 4981, 549, 165],
+      [2016, '지포스 GTX 1080', 0, 8873, 599, null],
+      [2018, '지포스 RTX 2080 Ti', 0, 13450, 999, null],
+      [2020, '지포스 RTX 3090', 0, 35580, 1499, null],
+      [2022, '지포스 RTX 4090', 0, 82580, 1599, 450],
+      [2022, '라데온 RX 7900 XTX', 0, 61440, 999, 355],
+      [2025, '지포스 RTX 5090', 0, 104800, 1999, 575],
+      [2025, '라데온 RX 9070 XT', 0, 48700, 599, 304],
+      [2017, '테슬라 V100', 1, 119200, null, 300],
+      [2020, 'A100', 1, 312000, null, 400],
+      [2022, 'H100 SXM', 1, 989400, 27500, 700],
+      [2023, 'AMD MI300X', 1, 1307400, null, 750],
+      [2024, 'B200', 1, 2250000, null, 1000],
+    ];
+    const sa = $('gpl-a') as HTMLSelectElement, sb = $('gpl-b') as HTMLSelectElement, mE = $('gpl-m') as HTMLSelectElement, pE = $('gpl-p') as HTMLInputElement;
+    D.forEach(([y, n, l], i) => { const t = `${y} ${n}${l ? ' (AI)' : ''}`; sa.add(new Option(t, String(i))); sb.add(new Option(t, String(i))); });
+    sa.value = '0'; sb.value = '13';
+    const money = (v: number) => v >= 1e8 ? `${(v / 1e8).toFixed(2)}억 달러` : v >= 1e4 ? `${(v / 1e4).toFixed(v >= 1e5 ? 0 : 1)}만 달러` : `${Math.round(v).toLocaleString('ko-KR')}달러`;
+    const watt = (v: number) => v >= 1e6 ? `${(v / 1e6).toFixed(2)}MW` : v >= 1000 ? `${(v / 1000).toFixed(v >= 1e5 ? 0 : 2)}kW` : `${Math.round(v)}W`;
+    const cnt = (c: number) => c >= 100 ? `${Math.round(c).toLocaleString('ko-KR')}장` : `${c.toFixed(2)}장`;
+    const fx = (x: number) => x >= 100 ? `${Math.round(x)}` : x.toFixed(1);
+    function L(i: number, P: number) {
+      const [, , , g, p, w] = D[i];
+      const n = (P * 1e6) / g;
+      return { n, cost: p == null ? null : n * p, w: w == null ? null : n * w };
+    }
+    function rate(x: number | null, y: number | null, yrs: number) {
+      if (x == null || y == null) return '자료 없음';
+      const k = y / x;
+      const s = k < 1 ? `약 ${fx(1 / k)}분의 1` : `약 ${k.toFixed(2)}배`;
+      if (yrs === 0) return `${s} · 같은 해`;
+      const r = Math.pow(k, 1 / yrs) - 1;
+      return `${s} · 해마다 ${r < 0 ? `약 ${(-r * 100).toFixed(0)}% 하락` : `약 ${(r * 100).toFixed(0)}% 상승`}`;
+    }
+    function upd() {
+      const a = +sa.value, b = +sb.value, P = Math.pow(10, +pE.value), m = mE.value;
+      $('gpl-a-out').textContent = D[a][1];
+      $('gpl-b-out').textContent = D[b][1];
+      $('gpl-m-out').textContent = m === 'cost' ? '칩 값' : m === 'watt' ? '칩 전력' : '칩 수';
+      $('gpl-p-out').textContent = P >= 1000 ? `${(P / 1000).toFixed(P >= 3000 ? 0 : 1)} EFLOPS(엑사)` : `${P >= 10 ? Math.round(P) : P.toFixed(1)} PFLOPS`;
+      const A = L(a, P), B = L(b, P);
+      const desc = (X: ReturnType<typeof L>) => `${cnt(X.n)} · ${X.cost == null ? '값 공개 안 됨' : money(X.cost)} · ${X.w == null ? '전력 자료 없음' : watt(X.w)}`;
+      $('gpl-va').textContent = desc(A);
+      $('gpl-vb').textContent = desc(B);
+      const yrs = Math.abs(D[b][0] - D[a][0]);
+      const [first, second] = D[a][0] <= D[b][0] ? [A, B] : [B, A];
+      $('gpl-xc').textContent = a === b ? '-' : rate(first.cost, second.cost, yrs);
+      $('gpl-xw').textContent = a === b ? '-' : rate(first.w, second.w, yrs);
+      $('gpl-fmt').textContent = D[a][2] === D[b][2] ? (D[a][2] ? '같은 잣대(16비트 행렬 밀집)' : '같은 잣대(32비트)') : '잣대가 다르다: 32비트와 16비트 행렬은 같은 1 PFLOPS가 아니다';
+      const dr = $('gpl-draw'); dr.innerHTML = '';
+      const X0 = 70, X1 = 600, Y0 = 214, Y1 = 16;
+      const xs = (y: number) => X0 + ((y - 2005) / (2026 - 2005)) * (X1 - X0);
+      const val = (i: number) => { const r = L(i, 1); return m === 'cost' ? r.cost : m === 'watt' ? r.w : r.n; };
+      const vals = D.map((_, i) => val(i)).filter((v): v is number => v != null);
+      const lmin = Math.floor(Math.log10(Math.min(...vals))), lmax = Math.ceil(Math.log10(Math.max(...vals)));
+      const ys = (v: number) => Y0 - ((Math.log10(v) - lmin) / Math.max(1, lmax - lmin)) * (Y0 - Y1);
+      for (let e = lmin; e <= lmax; e++) {
+        const v = Math.pow(10, e);
+        dr.appendChild(el('line', { x1: X0, x2: X1, y1: ys(v), y2: ys(v), stroke: 'var(--line)', 'stroke-dasharray': '2 4' }));
+        const lab = m === 'cost' ? (v >= 1e4 ? `${v / 1e4}만$` : `${v}$`) : m === 'watt' ? watt(v) : `${v}장`;
+        dr.appendChild(el('text', { x: X0 - 5, y: ys(v) + 4, 'text-anchor': 'end' }, lab));
+      }
+      [2006, 2010, 2014, 2018, 2022, 2026].forEach((y) => dr.appendChild(el('text', { x: xs(y), y: Y0 + 16, 'text-anchor': 'middle' }, String(y))));
+      dr.appendChild(el('text', { x: X0, y: Y1 - 4 }, `1 PFLOPS의 ${m === 'cost' ? '칩 값' : m === 'watt' ? '칩 전력' : '칩 수'}(로그 눈금) · 실선 32비트 · 점선 AI 16비트 행렬`));
+      const lo = Math.min(D[a][0], D[b][0]), hi = Math.max(D[a][0], D[b][0]);
+      dr.appendChild(el('rect', { x: xs(lo), y: Y1, width: Math.max(1, xs(hi) - xs(lo)), height: Y0 - Y1, fill: 'var(--accent)', opacity: 0.08 }));
+      [0, 1].forEach((ln) => {
+        const pts = D.map((r, i) => ({ r, i, v: val(i) })).filter((p) => p.r[2] === ln && p.v != null).sort((p, q) => p.r[0] - q.r[0] || (p.v! - q.v!));
+        let d = '';
+        pts.forEach((p, k) => { d += `${k ? 'L' : 'M'}${xs(p.r[0]).toFixed(1)},${ys(p.v!).toFixed(1)}`; });
+        if (pts.length > 1) dr.appendChild(el('path', { d, fill: 'none', stroke: ln ? 'var(--ink-2)' : 'var(--accent)', 'stroke-width': 2, 'stroke-dasharray': ln ? '5 4' : '0' }));
+        pts.forEach((p) => {
+          const on = p.i === a || p.i === b;
+          dr.appendChild(el('circle', { cx: xs(p.r[0]), cy: ys(p.v!), r: on ? 4.5 : 2.5, fill: on ? 'var(--ink)' : ln ? 'var(--ink-2)' : 'var(--accent)' }));
+          if (on) dr.appendChild(el('text', { x: xs(p.r[0]) + 6, y: ys(p.v!) - 6 }, p.r[1]));
+        });
+      });
+    }
+    [sa, sb, mE].forEach((x) => x.addEventListener('change', upd));
+    pE.addEventListener('input', upd);
+    upd();
+  }
+</script>

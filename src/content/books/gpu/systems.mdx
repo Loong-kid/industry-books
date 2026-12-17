@@ -1,0 +1,166 @@
+---
+title: "칩에서 랙으로, 랙에서 공장으로: NVLink · 멜라녹스 · NVL72"
+part: p5
+order: 19
+question: "GPU 한 장으로 담을 수 없는 모델을 학습하려고 엔비디아는 칩 사이의 길을 어떻게 만들었고, 왜 결국 랙 하나를 통째로 파는 회사가 됐나?"
+goals:
+  - "한 상자 · 한 랙 안을 잇는 길(NVLink · NVSwitch)과 랙 사이를 잇는 길(인피니밴드 · 이더넷)을 가릴 수 있다"
+  - "멜라녹스 인수(2019~2020)와 Arm 인수 시도(2020~2022)의 결말을 안다"
+  - "GB200 NVL72 랙과 기가와트급 AI 데이터센터의 규모를 1 PFLOPS 계산서로 셈할 수 있다"
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+18장에서 봤듯 700억 매개변수 모델의 가중치는 8비트로도 70GB다. 학습할 때는 사정이 훨씬 나쁘다. 가중치 말고도 기울기, 최적화 상태, 중간 계산 값을 들고 있어야 해, 매개변수 하나에 10바이트 넘게 든다. 수천억 매개변수 모델이라면 GPU 수십 장의 메모리를 합쳐야 겨우 담긴다. 계산량은 더 크다. 큰 언어 모델 하나를 학습하는 데 GPU 수만 장이 몇 달 동안 돈다.
+
+그러면 GPU끼리 쉬지 않고 숫자를 주고받아야 한다. 계산을 나눠 한 뒤 결과를 모으고, 다시 나눠 주는 일이 1초에도 여러 번 일어난다. 칩 사이 길이 좁으면 GPU는 18장의 메모리 벽보다 더 높은 벽 앞에서 논다. 골라미 등의 셈으로 칩 사이 연결 대역폭은 20년 동안 약 30배 느는 데 그쳤다(18장). 이 장은 엔비디아가 그 길을 어떻게 넓혔는지 본다.
+
+## 두 종류의 길
+
+GPU를 잇는 길은 둘로 나뉜다.
+
+| | 안쪽 길(스케일업) | 바깥 길(스케일아웃) |
+|---|---|---|
+| 범위 | 한 상자 · 한 랙 안의 GPU 8~72장 | 랙과 랙 사이, 수만 장 |
+| 엔비디아 기술 | NVLink · NVSwitch | 인피니밴드 · 스펙트럼-X 이더넷(멜라녹스에서) |
+| GPU 하나의 대역폭(블랙웰) | 1.8TB/s(양방향) | 수백 Gb/s급 네트워크 카드 |
+| 쓰임 | 한 모델을 여러 GPU에 쪼개 담고 계산 | 같은 모델 사본 여럿이 결과를 맞춤 |
+
+출처: 엔비디아 GB200 NVL72 자료와 보도.[^nvl72][^reg-nvl72] <Claim level="official" />
+
+안쪽 길은 짧고 아주 넓다. 바깥 길은 길고 상대적으로 좁다. 그래서 숫자를 가장 자주 주고받는 일은 안쪽 길로 묶인 GPU들 사이에 두고, 덜 자주 주고받는 일만 바깥 길로 보낸다. 안쪽 길로 묶을 수 있는 GPU 수가 늘수록 큰 모델을 다루기 쉬워진다. 엔비디아의 10년은 이 안쪽 묶음을 8장에서 72장으로, 다시 그 이상으로 키운 역사다.
+
+## NVLink: PCIe를 건너뛰다
+
+2016년까지 GPU는 PC의 확장 슬롯 길인 <Term en="PCIe, PCI Express" tip="컴퓨터 본체 안에서 CPU와 그래픽 카드 · 저장 장치 등을 잇는 표준 연결 길. 세대마다 대역폭이 약 2배가 된다">PCIe</Term>로 CPU와, 그리고 다른 GPU와 이어졌다. PCIe는 여러 장치가 나눠 쓰는 범용 길이라 GPU끼리 큰 숫자 뭉치를 주고받기에는 좁았다.
+
+엔비디아는 GPU끼리 직접 잇는 전용 길을 만들었다. <Term en="NVLink" tip="엔비디아가 만든 GPU 사이(그리고 GPU와 CPU 사이) 전용 고속 연결. 2016년 P100에서 처음 쓰였다">NVLink</Term>다. 2016년 P100이 링크 4개로 합계 160GB/s를 냈다.[^wikichip-nvlink][^p100] <Claim level="official" /> 같은 해 8월 엔비디아가 오픈AI에 넘긴 첫 DGX-1(14장)이 P100 8장을 NVLink로 이은 상자였다.
+
+| 해 | GPU | NVLink 세대 | GPU 하나의 NVLink 대역폭 |
+|---|---|---|---|
+| 2016 | P100 | 1세대 | 160GB/s |
+| 2017 | V100 | 2세대 | 300GB/s |
+| 2020 | A100 | 3세대 | 600GB/s |
+| 2022 | H100 | 4세대 | 900GB/s |
+| 2024 | B200 · GB200 | 5세대 | 1.8TB/s |
+
+출처: 위키칩, 엔비디아 기술 블로그와 제품 자료.[^wikichip-nvlink][^nvswitch3][^hopper-blog][^nvl72] <Claim level="official" />
+
+8년 동안 약 11배다. 같은 기간 16비트 행렬 성능(V100 119 → B200 약 2,250 TFLOPS)이 약 19배인 것과 견주면 안쪽 길은 계산을 꽤 따라왔다. 바깥 길은 그렇지 못했다.
+
+## NVSwitch: 16장을 한 덩어리로
+
+NVLink만으로는 GPU 수가 늘수록 모든 쌍을 직접 잇기 어렵다. 8장이면 쌍이 28개, 16장이면 120개다. 2018년 3월 27일 GTC에서 엔비디아는 NVLink 전용 스위치 칩 <Term en="NVSwitch" tip="NVLink 포트 여러 개를 가진 엔비디아의 스위치 칩. 여러 GPU를 모두가 모두와 같은 속도로 통신하게 묶는다">NVSwitch</Term>를 공개했다. 칩 하나에 NVLink 포트 18개가 있었고, 이 스위치들로 V100 16장을 모두가 모두와 이어지게 묶은 서버 DGX-2를 39만 9,000달러에 내놓았다. 엔비디아는 이것을 "세계에서 가장 큰 GPU"라 불렀다.[^toms-dgx2][^pcg-dgx2] <Claim level="press" />
+
+이 말이 엔비디아의 방향을 보여 준다. 소프트웨어가 보기에 여러 GPU가 하나처럼 보이게 만드는 것이다. 그래서 개발자는 모델을 여러 GPU에 나누는 일을 덜 걱정하고, 더 큰 모델을 짠다. 그 묶음의 크기가 엔비디아 제품의 단위가 됐다.
+
+## 멜라녹스: 바깥 길을 사다
+
+안쪽 길이 넓어지자 바깥 길이 병목이 됐다. 슈퍼컴퓨터 세계에서 바깥 길의 표준은 <Term en="InfiniBand" tip="슈퍼컴퓨터 · 데이터센터에서 서버를 잇는 고속 · 저지연 네트워크 표준. 멜라녹스(현 엔비디아)가 사실상 독점 공급했다">인피니밴드</Term>였고, 그 장비를 사실상 홀로 만든 회사가 이스라엘의 멜라녹스였다. 미국 에너지부의 슈퍼컴퓨터 서밋과 시에라(당시 세계에서 가장 빠른 두 슈퍼컴퓨터)도 엔비디아 GPU와 멜라녹스 네트워크로 지었다.[^tc-mellanox] <Claim level="press" />
+
+2019년 3월 11일 엔비디아는 멜라녹스를 주당 125달러, 현금 69억 달러에 사겠다고 발표했다. 인텔 · 마이크로소프트와 다툰 끝이었다. 인텔은 1월에 약 60억 달러를 제시했다고 보도됐다.[^tc-mellanox][^fortune-mellanox] <Claim level="press" /> 인수는 각국 경쟁 당국의 심사를 거쳐 2020년 4월 27일 마무리됐다. 엔비디아는 거래 가치를 70억 달러로 적었다.[^mellanox-close] <Claim level="official" />
+
+당시에는 비싸다는 말도 있었다. 6년 뒤 숫자가 답했다. 2026년 11월 엔비디아의 콜레트 크레스 최고재무책임자는 실적 발표에서 2027 회계연도 3분기(2026년 8~10월) 네트워크 매출이 210억 달러를 넘었다고 말했다.[^nextplat-q3] <Claim level="press" /> 한 분기 매출이 인수 값의 세 배다.
+
+## Arm: 사지 못한 CPU
+
+엔비디아는 CPU도 원했다. 데이터센터 서버의 CPU는 인텔과 AMD의 x86이었고, GPU는 그 옆에 꽂히는 손님이었다. 2020년 9월 엔비디아는 소프트뱅크로부터 영국의 CPU 설계 회사 Arm을 400억 달러에 사겠다고 발표했다(「CPU의 역사」 17장).
+
+Arm은 애플 · 퀄컴 · 삼성 등 엔비디아의 경쟁사에도 설계를 파는 중립 회사였다. 반발이 컸다. 미국 연방거래위원회는 2021년 12월 인수를 막는 소송을 냈고, 영국 · 유럽 · 중국 당국도 심사를 길게 끌었다. 2022년 2월 8일 두 회사는 인수 포기를 발표했다.[^arm-end][^fortune-arm][^cnbc-arm] <Claim level="official" />
+
+엔비디아는 회사를 사지 못했지만 Arm 설계 사용권으로 자기 CPU를 만들었다. 그레이스다. GB200 NVL72 랙에는 그레이스 CPU 36개가 블랙웰 GPU 72개와 함께 들어간다.[^nvl72] <Claim level="official" /> 이로써 엔비디아는 GPU · CPU · 안쪽 길 · 바깥 길을 모두 자기 것으로 한 랙에 담게 됐다.
+
+## GB200 NVL72: 랙 하나가 한 대
+
+2024년 3월 GTC에서 공개한 GB200 NVL72는 엔비디아가 파는 단위를 랙으로 바꿨다.
+
+| 항목 | GB200 NVL72 |
+|---|---|
+| 칩 | 블랙웰 GPU 72개 + 그레이스 CPU 36개 |
+| 안쪽 길 | NVLink 스위치 트레이 9개, GPU 하나 1.8TB/s, 랙 전체 130TB/s |
+| 메모리 | GPU HBM3E 합계 약 13.5TB(GPU 하나 약 186GB 기준) |
+| 냉각 | 액체 냉각 |
+| 전력 | 랙 하나 약 120kW(추정 120~135kW) |
+
+출처: 엔비디아 제품 자료 · 사용자 안내서, 더 레지스터, 세미애널리시스, 슈퍼마이크로 자료.[^nvl72][^dgx-guide][^reg-nvl72][^sa-gb200][^smc-nvl72] <Claim level="official" />
+
+랙 하나에 120kW는 보통의 공랭 서버 랙의 몇 배다. 공기로는 식힐 수 없어 칩 위로 냉각수를 흘린다. 72장을 구리 선으로 잇기 위해 GPU를 한 랙 안에 촘촘히 몰아넣은 결과다. 빛(광섬유)보다 구리가 짧은 거리에서 전력이 적게 들기 때문이다. 엔비디아는 이 랙에서 "72개 GPU가 하나의 거대한 GPU처럼 움직인다"고 설명했다.[^nvl72-blog] <Claim level="official" />
+
+## 기가와트 공장
+
+랙을 다시 수천 개 묶으면 AI 데이터센터가 된다. 2024년 9월 xAI는 미국 멤피스에 H100 10만 장을 묶은 클러스터 콜로서스를 122일 만에 지었다고 밝혔다.[^fortune-colossus] <Claim level="press" /> 10만 장의 16비트 행렬 성능을 더하면 약 99 EFLOPS(엑사는 페타의 1,000배)다.
+
+2026년에는 단위가 기가와트가 됐다. 에포크 AI의 2026년 11월 집계로 전력 기준 가장 큰 AI 데이터센터는 앤트로픽 · 아마존의 미국 인디애나주 뉴칼라일(약 1,037MW), xAI의 콜로서스 2(약 946MW), 오픈AI · 오라클의 스타게이트 애빌린(약 824MW) 순이었다.[^epoch-dc] <Claim level="press" /> 대형 원자력 발전소 한 기의 출력이 대개 1GW 안팎이다. AI 데이터센터 하나가 발전소 하나를 통째로 먹는 시대다.
+
+<Box kind="gpu">
+
+**1 페타플롭스 계산서 — 랙과 공장.** GB200 NVL72의 GPU 72개를 B200 값(16비트 밀집 약 2.25 PFLOPS)으로 어림하면 랙 하나에 약 162 PFLOPS다. 랙 전력 약 120kW를 나누면 1 PFLOPS에 약 **0.74kW**다. 칩만 셈한 0.44kW(17장)보다 약 1.7배 많다. CPU · 스위치 · 네트워크 · 펌프의 몫이다. 이 비율로 1GW 데이터센터(냉각 · 변전 손실을 20%로 놓으면 IT 전력 약 0.83GW)는 16비트 밀집 약 **112만 PFLOPS**, 곧 약 1.1 ZFLOPS(제타는 엑사의 1,000배)를 낸다. 2006년 8800 GTX로 1 PFLOPS를 낼 때의 약 449kW(1장)와 견주면, 같은 계산의 전력이 약 600분의 1이 됐다. 다만 8800 GTX 쪽은 32비트 · 카드만의 전력이라 정확한 비교는 아니다.
+
+</Box>
+
+<Box kind="money">
+
+**네트워크가 사업이 되다.** 2027 회계연도 3분기 엔비디아 데이터센터 매출 1,076억 달러 가운데 네트워크가 210억 달러를 넘었다(크레스 발언). 넥스트플랫폼은 그 안에서 이더넷 스위치를 약 66억 달러, NVSwitch를 약 54억 달러로 어림했다(회사 공개 값이 아닌 추정).[^nextplat-q3][^nv-q3fy27] <Claim level="press" /> GPU를 사는 회사는 그 GPU를 잇는 길까지 엔비디아에서 사는 경우가 많다. 21장의 경쟁사들이 칩 하나를 따라잡아도 랙 전체를 따라잡기는 더 어렵다.
+
+</Box>
+
+<Box kind="check">
+
+**확인할 것.** V100 · A100의 NVLink 대역폭(300 · 600GB/s)은 위키칩과 엔비디아 블로그로 적었고, 세대별 링크 수는 확인하지 않았다. NVL72 랙 전력은 엔비디아가 한 숫자로 밝히지 않아 보도마다 120~135kW로 다르다. NVL72의 HBM 합계는 GPU 하나 약 186GB로 셈한 어림이다. 네트워크 매출 210억 달러는 실적 발표 통화에서 나온 발언을 보도로 옮긴 것이고, 이더넷 · NVSwitch 내역은 넥스트플랫폼 추정이다. 콜로서스의 122일과 10만 장은 xAI 쪽 발표를 언론이 옮긴 것이다. 에포크 AI의 데이터센터 전력은 계획 · 추정을 포함한다. 1GW 데이터센터의 계산 능력은 B200 값과 PUE 1.2로 셈한 어림이다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 큰 모델은 GPU 수십~수만 장에 나눠 학습한다. 칩 사이 길(안쪽 NVLink · 바깥 인피니밴드 · 이더넷)이 메모리 다음의 병목이다.
+2. NVLink는 2016년 P100(160GB/s)에서 2024년 블랙웰(1.8TB/s)까지 약 11배가 됐고, 2018년 NVSwitch로 V100 16장을 한 덩어리(DGX-2, 39만 9,000달러)로 묶었다.
+3. 엔비디아는 2019년 멜라녹스를 69억 달러에 사기로 해 2020년 4월 마무리했다. 2026년 8~10월 한 분기 네트워크 매출이 210억 달러를 넘었다.
+4. 400억 달러 Arm 인수는 2022년 2월 무산됐지만, 엔비디아는 Arm 설계로 그레이스 CPU를 만들어 랙에 넣었다.
+5. GB200 NVL72(GPU 72 · CPU 36, 약 120kW, 액체 냉각)부터 엔비디아의 단위는 랙이 됐고, 2026년 가장 큰 AI 데이터센터는 약 1GW에 이른다.
+
+</Box>
+
+<Quiz
+  q="엔비디아가 GB200 NVL72에서 GPU 72장을 한 랙에 촘촘히 몰아넣고 액체로 식힌 가장 큰 까닭은?"
+  choices={['랙 수를 줄여 데이터센터 바닥 임대료와 건물 건설비를 아끼려고', '공기 냉각 장비가 단종돼 액체 냉각밖에 없어서', 'GPU 하나의 전력을 줄여 칩 수명을 늘리려고', '짧은 구리 NVLink로 72장을 이어 하나의 큰 GPU처럼 쓰려고']}
+  answer={3}
+  why="구리 선은 짧은 거리에서 광섬유보다 전력이 적게 든다. 72장을 한 랙에 몰아 NVLink 스위치 트레이로 모두 이으면, GPU 하나 1.8TB/s · 랙 130TB/s의 안쪽 길로 큰 모델을 쪼개 담을 수 있다. 그 대가로 랙 하나가 약 120kW가 됐다."
+/>
+
+<Quiz
+  q="엔비디아가 2019~2020년 약 70억 달러에 멜라녹스를 산 일이 지금 돌아보면 중요한 까닭은?"
+  choices={['멜라녹스가 GPU 칩을 설계해 엔비디아의 설계 인력을 두 배로 늘려서', '멜라녹스가 HBM을 만들어 메모리 부족을 단번에 풀 수 있었기 때문에', '랙 사이를 잇는 바깥 길을 얻어, 한 분기 네트워크 매출이 210억 달러를 넘어서', 'Arm 인수를 승인받기 위해 경쟁 당국이 붙인 조건이었기 때문에']}
+  answer={2}
+  why="멜라녹스는 슈퍼컴퓨터 네트워크(인피니밴드)의 사실상 홀로 공급자였다. 엔비디아는 이로써 GPU에 더해 GPU 사이 길까지 팔게 됐다."
+/>
+
+<Quiz
+  q="1 페타플롭스 계산서에서 NVL72 랙 전체로 셈한 전력(1 PFLOPS에 약 0.74kW)이 칩만 셈한 값(약 0.44kW)보다 큰 까닭은?"
+  choices={['CPU · 스위치 · 네트워크 · 냉각 펌프 같은 칩 밖의 장치도 전력을 써서', '랙에 넣으면 GPU가 열 때문에 클럭을 낮춰 더 느리게 돌아서', '랙 전력에 데이터센터 전체의 조명과 사무실 전기가 들어가서', '랙 계산서는 16비트가 아닌 32비트 성능으로 셈했기 때문에']}
+  answer={0}
+  why="GPU 칩 72개 말고도 그레이스 CPU 36개, 스위치 트레이 9개, 네트워크 카드와 냉각 장치가 랙 전력 약 120kW에 들어간다. 그 몫이 약 1.7배의 차이를 만든다."
+/>
+
+[^nvl72]: NVIDIA, "GB200 NVL72"(그레이스 CPU 36 · 블랙웰 GPU 72, 액체 냉각, NVLink 130TB/s, GPU 하나 1.8TB/s). https://www.nvidia.com/en-us/data-center/gb200-nvl72/
+[^nvl72-blog]: NVIDIA Developer Blog, "NVIDIA GB200 NVL72 Delivers Trillion-Parameter LLM Training and Real-Time Inference". https://developer.nvidia.com/blog/nvidia-gb200-nvl72-delivers-trillion-parameter-llm-training-and-real-time-inference/
+[^dgx-guide]: NVIDIA, "DGX GB200 User Guide: Hardware"(NVLink 스위치 트레이 9개 등 랙 구성). https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html
+[^reg-nvl72]: The Register, "A closer look at Nvidia's 120kW DGX GB200 NVL72 rack system"(2024-03-21). https://www.theregister.com/on-prem/2024/03/21/a-closer-look-at-nvidias-120kw-dgx-gb200-nvl72-rack-system/912087
+[^sa-gb200]: SemiAnalysis, "GB200 Hardware Architecture and Component Supply Chain"(랙 전력 약 123.6kW 어림). https://newsletter.semianalysis.com/p/gb200-hardware-architecture-and-component
+[^smc-nvl72]: Supermicro, "SuperCluster GB200 NVL72" 데이터시트(랙 전력 125~135kW급). https://www.supermicro.com/datasheet/datasheet_SuperCluster_GB200_NVL72.pdf
+[^wikichip-nvlink]: WikiChip, "NVLink"(1.0은 P100에서 처음 도입, 링크 4개 합계 160GB/s, 2.0 V100 300GB/s). https://en.wikichip.org/wiki/NVLINK
+[^p100]: NVIDIA, "Tesla P100" 제품 자료(NVLink 대역폭 160GB/s). https://www.nvidia.com/en-in/data-center/tesla-p100/
+[^nvswitch3]: NVIDIA Developer Blog, "Upgrading Multi-GPU Interconnectivity with the Third-Generation NVIDIA NVSwitch"(A100 NVLink 600GB/s, H100 900GB/s). https://developer.nvidia.com/blog/upgrading-multi-gpu-interconnectivity-with-the-third-generation-nvidia-nvswitch
+[^hopper-blog]: NVIDIA Developer Blog, "NVIDIA Hopper Architecture In-Depth"(4세대 NVLink 900GB/s). https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/
+[^toms-dgx2]: Tom's Hardware, "Inside The World's Largest GPU: Nvidia Details NVSwitch"(NVSwitch 포트 18개, V100 16장 모두 연결). https://www.tomshardware.com/news/nvidia-dgx-2-worlds-largest-gpu-nvswitch,37661.html
+[^pcg-dgx2]: PC Gamer, "Nvidia's DGX-2 packs 16 Volta GPUs and 30TB of NVMe storage for $399K"(2018). https://pcgamer.com/nvidias-dgx-2-packs-16-volta-gpus-and-30tb-of-nvme-storage-for-dollar399k
+[^tc-mellanox]: TechCrunch, "NVIDIA to buy supercomputer chipmaker Mellanox for $6.9B, beating out Intel and Microsoft"(2019-03-11, 서밋 · 시에라 협력). https://techcrunch.com/2019/03/11/nvidia-to-buy-supercomputer-chipmaker-mellanox-for-6-9b-beating-intel-in-a-bidding-war
+[^fortune-mellanox]: Fortune, 엔비디아의 멜라녹스 인수 보도(2019-03-11, 인텔 1월 약 60억 달러 제시 보도). https://fortune.com/2019/03/11/nvidia-intel-mellanox-deal/
+[^mellanox-close]: NVIDIA Newsroom, "NVIDIA Completes Acquisition of Mellanox, Creating Major Force Driving Next-Gen Data Centers"(2020-04-27, 70억 달러). https://nvidianews.nvidia.com/news/nvidia-completes-acquisition-of-mellanox-creating-major-force-driving-next-gen-data-centers
+[^arm-end]: NVIDIA Newsroom, "NVIDIA and SoftBank Group Announce Termination of NVIDIA's Acquisition of Arm Limited"(2022-02-08). https://nvidianews.nvidia.com/news/nvidia-and-softbank-group-announce-termination-of-nvidias-acquisition-of-arm-limited
+[^fortune-arm]: Fortune, 엔비디아의 Arm 인수 포기 보도(2022-02-07, 연방거래위원회 소송 2021년 12월). https://fortune.com/2022/02/07/nvidia-drops-acquisition-arm-chips-softbank/
+[^cnbc-arm]: CNBC, "SoftBank plans to take Arm public after Nvidia takeover deal collapses"(2022-02-08). https://www.cnbc.com/2022/02/08/softbank-plans-to-take-arm-public-after-nvidia-takeover-deal-collapses.html
+[^nextplat-q3]: The Next Platform, "Nvidia Breaks Revenue And Profit Records, And Will Keep Doing It"(2026-11-18, 크레스 "네트워크 매출 210억 달러 넘음", 이더넷 · NVSwitch 내역 추정). https://www.nextplatform.com/compute/2026-11-18/nvidia-breaks-revenue-and-profit-records-and-will-keep-doing-it/5310669
+[^nv-q3fy27]: NVIDIA, "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027"(매출 1,158억 달러 · 데이터센터 1,076억 달러). https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/
+[^fortune-colossus]: Fortune, xAI 콜로서스 보도(2024-09-03, H100 10만 장 · 122일). https://fortune.com/2024/09/03/elon-musk-xai-nvidia-colossus/
+[^epoch-dc]: Epoch AI, "Largest AI data centers by power capacity"(2026-11 집계). https://epoch.ai/graphs/largest-ai-data-centers-by-power-capacity

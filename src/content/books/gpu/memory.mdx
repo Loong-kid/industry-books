@@ -1,0 +1,204 @@
+---
+title: "메모리 벽과 HBM · CoWoS: 계산보다 나르기가 어렵다"
+part: p5
+order: 18
+question: "GPU의 계산 능력이 20년에 수만 배 늘 때 메모리 대역폭은 왜 그만큼 따라오지 못했고, 그 틈을 메우려고 메모리와 포장은 어떻게 바뀌었나?"
+goals:
+  - "계산 밀도(바이트당 연산)와 루프라인으로, 일이 계산에 막히는지 메모리에 막히는지 가릴 수 있다"
+  - "GDDR에서 HBM으로 간 그래픽 메모리의 길과 대역폭 숫자를 안다"
+  - "CoWoS 포장이 왜 AI 가속기 공급의 병목이 됐는지 안다"
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+H100의 16비트 행렬 성능은 약 989 TFLOPS다. 그런데 이 칩으로 700억 매개변수 언어 모델이 한 사람에게 답을 쓰게 하면, 계산 장치는 대부분의 시간을 논다. 메모리에서 숫자가 오기를 기다리기 때문이다. 17장에서 숫자를 짧게 만든 까닭 가운데 하나도 여기에 있다. 같은 대역폭으로 더 많은 숫자를 나르려는 것이다.
+
+이 장은 GPU가 계산보다 **나르기**에 막히게 된 과정을 본다. 그 틈을 메우려고 메모리는 칩 옆으로 바짝 붙어 위로 쌓였고(HBM), 칩과 메모리를 한 판 위에 올리는 포장(CoWoS)이 AI 가속기 공급의 가장 좁은 문이 됐다.
+
+## 메모리 벽
+
+1995년 버지니아 대학의 윌리엄 울프와 샐리 매키는 짧은 글 「메모리 벽에 부딪히다」를 냈다. 프로세서 속도는 해마다 크게 느는데 D램 속도는 조금씩만 늘어, 언젠가 프로세서가 메모리를 기다리는 시간이 성능을 정한다는 주장이었다.[^wulf] <Claim level="peer" /> CPU는 이 벽을 큰 캐시로 넘으려 했다(「CPU의 역사」 18장).
+
+GPU에서 벽은 더 높다. 3장에서 봤듯 GPU는 수만 개의 계산 길을 한꺼번에 돌린다. 길이 늘수록 먹일 숫자도 늘어야 한다. UC 버클리의 아미르 골라미 등은 2024년 논문에서 지난 20년 동안 서버 하드웨어의 최고 계산 성능이 2년마다 3.0배(20년에 약 6만 배) 늘 때, D램 대역폭은 2년마다 1.6배(약 100배), 칩 사이 연결 대역폭은 1.4배(약 30배) 늘었다고 셈했다.[^gholami] <Claim level="preprint" />
+
+GPU 숫자로 보면 이렇다.
+
+| 해 | 제품 | 메모리 | 대역폭 | 32비트 성능 | 바이트당 연산 |
+|---|---|---|---|---|---|
+| 1999 | 지포스 256 | SDR | 2.66GB/s | (약 0.48 GFLOPS, 7장 어림) | 약 0.2 |
+| 2006 | 지포스 8800 GTX | GDDR3 | 86.4GB/s | 345.6 GFLOPS | 4.0 |
+| 2008 | 라데온 HD 4870 | GDDR5 | 115.2GB/s | 1,200 GFLOPS | 10.4 |
+| 2015 | 라데온 R9 퓨리 X | HBM | 512GB/s | 8.6 TFLOPS | 16.8 |
+| 2016 | 지포스 GTX 1080 | GDDR5X | 320GB/s | 8.2 TFLOPS | 25.7 |
+| 2020 | 지포스 RTX 3090 | GDDR6X | 936GB/s | 29.3 TFLOPS | 31.3 |
+| 2022 | 지포스 RTX 4090 | GDDR6X | 1,008GB/s | 73.1 TFLOPS | 72.5 |
+| 2025 | 지포스 RTX 5090 | GDDR7 | 1,792GB/s | 104.8 TFLOPS | 58.5 |
+
+출처: 위키백과 엔비디아 · AMD GPU 목록과 제품 문서, 바이트당 연산은 셈한 값.[^nv-list][^amd-list][^fury-toms] <Claim level="press" />
+
+8800 GTX에서 RTX 5090까지 19년 동안 32비트 성능은 약 303배, 대역폭은 약 21배 늘었다. 그래서 메모리 한 바이트를 읽을 때마다 해야 하는 계산이 4번에서 약 59번으로 늘었다. 그만큼 계산을 하지 못하는 일은 칩의 계산 성능을 다 쓰지 못한다.
+
+## 루프라인: 지붕과 비탈
+
+2009년 UC 버클리의 새뮤얼 윌리엄스, 앤드루 워터먼, 데이비드 패터슨은 이 관계를 그림 하나로 정리했다. <Term en="Roofline model" tip="칩이 낼 수 있는 성능을 '계산 천장'과 '메모리 대역폭 × 계산 밀도' 가운데 작은 값으로 보는 모형. 그래프로 그리면 비탈과 평평한 지붕 모양이 된다">루프라인 모형</Term>이다.[^roofline] <Claim level="peer" />
+
+생각은 간단하다. 어떤 일이 메모리에서 1바이트를 읽을 때마다 하는 계산 수를 <Term en="Arithmetic intensity" tip="일 하나가 메모리에서 읽고 쓰는 바이트 하나당 하는 연산 수. 높을수록 계산에 막히고, 낮을수록 메모리에 막힌다">계산 밀도</Term>라 하자. 칩이 낼 수 있는 성능은 두 값 가운데 작은 쪽이다.
+
+1. 계산 천장: 칩의 최고 성능.
+2. 메모리 비탈: 대역폭 × 계산 밀도.
+
+계산 밀도가 낮으면 비탈에 걸려 메모리에 막히고, 높으면 지붕에 닿아 계산에 막힌다. 둘이 만나는 **꺾이는 점**은 칩의 최고 성능 ÷ 대역폭이다. 이 점보다 계산 밀도가 낮은 일은 그 칩의 계산 장치를 놀린다.
+
+| 칩 | 16비트 행렬 성능(밀집) | 대역폭 | 꺾이는 점(바이트당 연산) |
+|---|---|---|---|
+| V100(2017) | 119.2 TFLOPS | 0.9TB/s | 약 132 |
+| A100 80GB(2020) | 312 | 2.0 | 약 156 |
+| H100 SXM(2022) | 989.4 | 3.35 | 약 295 |
+| H200(2024) | 989.4 | 4.8 | 약 206 |
+| B200(2024) | 약 2,250 | 8.0 | 약 281 |
+| MI300X(2023) | 1,307.4 | 5.3 | 약 247 |
+
+출처: 엔비디아 · AMD 제품 자료와 위키백과, 꺾이는 점은 셈한 값.[^tesla][^hopper-wiki][^bw-wiki][^instinct] <Claim level="official" />
+
+큰 행렬끼리 곱하는 일은 계산 밀도가 높다. n×n 행렬 두 개를 곱하면 숫자 약 3n²개를 읽고 쓰며 연산 2n³번을 한다. n이 커질수록 바이트당 연산이 n에 비례해 는다. 그래서 신경망 학습처럼 큰 묶음을 한꺼번에 계산하는 일은 지붕에 닿는다. 반대로 두 벡터를 더하는 일은 숫자 셋을 옮기며 연산 한 번을 해, 어떤 GPU에서도 메모리에 막힌다.
+
+## 답하는 모델은 메모리에 막힌다
+
+대형 언어 모델이 답을 쓰는 과정은 토큰(단어 조각) 하나를 만들 때마다 가중치 전부를 메모리에서 한 번 읽는다. 매개변수 하나에 곱셈-덧셈 한 번, 곧 연산 2번이다. 가중치를 16비트(2바이트)로 담으면 계산 밀도는 바이트당 1, 8비트면 2다. H100의 꺾이는 점 295와 견주면 100분의 1도 안 된다.
+
+그래서 한 사람에게 답할 때의 속도는 계산 성능이 아니라 대역폭이 정한다. 700억 매개변수 모델을 8비트로 담으면 가중치가 70GB다. H100의 3.35TB/s로 70GB를 한 번 읽는 데 약 21밀리초가 걸리니, 1초에 약 48토큰이 위쪽 한계다. 이때 H100 계산 장치는 성능의 약 0.7%만 쓴다.
+
+해법은 묶는 것이다. 가중치를 한 번 읽어 여러 사람의 다음 토큰을 함께 만들면, 읽는 양은 그대로이고 계산만 사람 수만큼 는다. 64명을 묶으면 계산 밀도가 64배가 된다. AI 서비스가 요청을 모아 한꺼번에 처리하는 까닭이다. 다만 사람마다 지난 대화 기록(KV 캐시)을 따로 메모리에 들고 있어야 해, 묶음이 커질수록 메모리 용량이 모자라진다. 대역폭과 함께 **용량**도 병목이다.
+
+엔비디아가 2024년에 내놓은 H200이 그 증거다. H200은 H100과 같은 호퍼 칩에 HBM3E만 바꿔 달아, 계산 성능은 그대로이고 메모리는 80GB에서 141GB로, 대역폭은 3.35TB/s에서 4.8TB/s로 늘렸다.[^hopper-wiki] <Claim level="official" /> 계산은 하나도 늘지 않았는데 답하는 속도가 빨라지는 칩을 새 제품으로 판 것이다.
+
+<GpRoofline />
+
+## 그래픽 메모리의 길: GDDR
+
+GPU는 처음부터 메모리를 많이 먹었다. 화면의 점마다 질감을 읽고, 깊이를 비교하고, 색을 쓴다(2장). 그래서 그래픽 카드는 PC 본체보다 빠른 메모리를 따로 썼다. 그래픽용 D램 <Term en="GDDR, Graphics DDR" tip="그래픽 카드용 D램. PC용 DDR보다 핀당 속도가 빠르고, 칩을 GPU 둘레 기판에 직접 납땜해 짧은 선으로 잇는다">GDDR</Term>이다(「D램의 역사」 14장).
+
+GDDR은 핀 하나의 속도를 끌어올리는 길로 갔다. 2008년 6월 25일 AMD 라데온 HD 4870은 키몬다의 GDDR5를 처음 단 그래픽 카드였다. 핀 하나가 초당 3.6Gb를 보냈다.[^gddr5] <Claim level="press" /> 2016년 GTX 1080은 GDDR5X, 2020년 RTX 3090은 신호를 네 단계로 나눠 보내는 GDDR6X, 2025년 RTX 5090은 GDDR7을 달았다.[^nv-list][^rtx50-wiki] <Claim level="press" />
+
+그런데 핀을 빨리 돌리면 전력이 크게 늘고, GPU 둘레에 놓을 수 있는 메모리 칩 수에는 한계가 있다. 버스 폭은 20년 가까이 256~512비트 사이에 머물렀다(RTX 5090은 512비트).[^rtx50-wiki] <Claim level="press" /> 더 넓은 길은 칩 둘레가 아니라 칩 바로 옆, 위로 쌓는 데 있었다.
+
+## HBM: 옆에 붙이고 위로 쌓다
+
+<Term en="HBM, High Bandwidth Memory" tip="D램 칩 여러 장을 수직으로 쌓아 TSV로 잇고, 1,024~2,048비트의 넓은 버스로 프로세서와 같은 패키지 안에서 연결한 메모리">HBM</Term>은 D램 칩을 4~16장 쌓아 실리콘 관통 전극(TSV)으로 잇고, 스택 하나에 1,024비트 버스를 낸다. 구조와 세대, 만드는 회사들의 싸움은 「D램의 역사」 20장에 있다. 여기서는 GPU 쪽에서 본다.
+
+HBM을 처음 단 GPU는 2015년 6월 24일 나온 AMD 라데온 R9 퓨리 X(피지 칩)였다. HBM 스택 4개(합계 4GB)를 GPU 바로 옆 실리콘 인터포저 위에 올려 대역폭 512GB/s를 냈다. 핀당 속도는 1Gb/s로 GDDR5보다 훨씬 느렸지만 폭이 4배 넓었다. 값은 649달러였다.[^fury-toms][^fury-pcw] <Claim level="press" /> 같은 해 경쟁 제품 GTX 980 Ti의 GDDR5는 336GB/s였다.
+
+퓨리 X는 상업적으로 크게 성공하지 못했다. 4GB라는 용량이 4K 게임에 모자란다는 지적을 받았고, HBM은 비쌌다. 이후 게임 카드는 대부분 GDDR로 돌아갔다. HBM이 자리를 잡은 곳은 데이터센터였다. 2016년 엔비디아 P100이 HBM2 16GB로 732GB/s를 냈고, 이후 엔비디아 · AMD의 데이터센터 GPU는 모두 HBM을 달았다.[^tesla] <Claim level="official" />
+
+| 해 | 칩 | HBM 세대 | 용량 | 대역폭 |
+|---|---|---|---|---|
+| 2015 | 라데온 R9 퓨리 X | HBM | 4GB | 0.51TB/s |
+| 2016 | 테슬라 P100 | HBM2 | 16GB | 0.73TB/s |
+| 2017 | 테슬라 V100 | HBM2 | 16 · 32GB | 0.9TB/s |
+| 2020 | A100 | HBM2E | 40 · 80GB | 약 2TB/s |
+| 2022 | H100 SXM | HBM3 | 80GB | 3.35TB/s |
+| 2023 | MI300X | HBM3 | 192GB | 5.3TB/s |
+| 2024 | H200 | HBM3E | 141GB | 4.8TB/s |
+| 2024 | B200 | HBM3E | 192GB | 8TB/s |
+| 2025 | MI355X | HBM3E | 288GB | 8TB/s |
+| 2026 | 베라 루빈(계획) | HBM4 | 288GB | (발표 값 확인 필요) |
+
+출처: 엔비디아 · AMD 제품 자료와 위키백과.[^tesla][^hopper-wiki][^bw-wiki][^instinct][^rubin-toms] <Claim level="official" />
+
+퓨리 X에서 B200까지 9년 동안 대역폭은 약 16배, 용량은 48배가 됐다. 같은 기간 16비트 행렬 성능은 수백 배가 됐다. HBM이 아무리 빨라져도 바이트당 연산은 계속 늘었다. 그래도 HBM이 없었다면 AI 가속기는 지금 성능의 몇 분의 1도 내지 못했다.
+
+## CoWoS: 칩과 메모리를 한 판 위에
+
+HBM은 1,024비트, 곧 선 1,000여 가닥을 GPU와 이어야 한다. 보통의 인쇄 회로 기판에는 그렇게 가는 선을 그렇게 많이 깔 수 없다. 그래서 GPU와 HBM을 얇은 실리콘 판, <Term en="Interposer" tip="여러 칩을 나란히 올리고 그 사이를 아주 가는 배선으로 잇는 얇은 실리콘(또는 유기물) 판. 칩과 기판 사이에 끼운다">인터포저</Term> 위에 나란히 올린다. 실리콘 위에는 반도체 공정으로 아주 가는 선을 빽빽하게 깔 수 있다.
+
+TSMC는 이 포장을 <Term en="CoWoS, Chip-on-Wafer-on-Substrate" tip="TSMC의 2.5D 포장. 칩들을 실리콘 인터포저 웨이퍼 위에 올리고(칩 온 웨이퍼), 그것을 다시 기판 위에 올린다(웨이퍼 온 서브스트레이트)">CoWoS</Term>라 부른다. 2011년 개발해 2012년 양산을 시작했고, 첫 손님은 자일링스의 고급 FPGA(버텍스-7 2000T)였다. 28나노 FPGA 칩 4개를 인터포저 하나에 올린 제품이었다.[^cowos-eet][^cowos-tsmc] <Claim level="press" /> 처음에는 비싸고 쓰는 곳이 적은 기술이었다. HBM을 단 GPU가 데이터센터로 가면서 CoWoS의 주 손님이 바뀌었다.
+
+인터포저는 점점 커졌다. 노광 장비가 한 번에 찍을 수 있는 넓이(약 26×33mm, 약 858mm²)를 넘어서, TSMC는 그 3.3배까지 키운 실리콘 인터포저를 만들었다. 2024년부터는 작은 실리콘 다리를 유기물 판에 박은 CoWoS-L로 3.5배 크기를 양산한다.[^cowos-tsmc] <Claim level="official" /> B200은 GPU 칩 2개와 HBM3E 스택 8개를 이 큰 판 하나에 올린다.[^bw-wiki] <Claim level="press" />
+
+## 가장 좁은 문
+
+2023년 생성형 AI 붐이 오자, GPU 칩 자체보다 CoWoS 포장이 먼저 모자랐다. 웨이퍼를 깎는 공정은 여러 손님이 나눠 쓰지만, 큰 인터포저 포장은 TSMC가 사실상 혼자 대량으로 했고 늘리는 데 시간이 걸렸다.
+
+| 시점 | TSMC CoWoS 능력(월 웨이퍼) | 출처 성격 |
+|---|---|---|
+| 2024년 말 | 약 3.5만 장 | 업계 추정 |
+| 2025년 말 | 약 7.5만 장 | 업계 추정 |
+| 2026년 말 | 약 12만~13만 장(추정 범위 12만~15만) | 증권사 · 조사 회사 |
+| 2028년 말 | 약 26만 장(2026년의 2배) | 보도 |
+
+출처: 트렌드포스 보도와 업계 추정을 모은 자료.[^tf-cowos-0615][^tf-cowos-0914][^indmoney] <Claim level="press" />
+
+4년 만에 일곱 배 넘게 늘리는 셈인데도 모자람이 이어졌다. 모건스탠리는 엔비디아가 2026년 TSMC CoWoS 능력의 약 60%(연간 약 70만 장)를 확보했고, 브로드컴이 약 15%, AMD가 약 11%를 가져갔다고 추정했다.[^indmoney] <Claim level="press" /> 트렌드포스는 2026년 6월 CoWoS의 수요와 공급 차이가 20%에서 2026년 말 10%로 줄 것으로 보도했다.[^tf-cowos-0615] <Claim level="press" />
+
+이 숫자에는 경쟁의 모양이 담겨 있다. AI 가속기를 새로 만들려는 회사가 칩을 설계해도, TSMC의 포장 자리를 얻지 못하면 팔 물건이 없다. 엔비디아가 포장 자리를 먼저 크게 잡아 둔 것은 설계 못지않은 경쟁력이 됐다(21장).
+
+<Box kind="gpu">
+
+**1 페타플롭스 계산서 — 메모리 쪽 줄.** 바이트당 연산 1번짜리 일(16비트 모델이 한 사람에게 답하기)로 1 PFLOPS를 내려면 대역폭 1PB/s가 든다. H100(3.35TB/s)으로 약 **299장**, B200(8TB/s)으로 **125장**이다. 같은 칩으로 계산에 막히는 일을 하면 H100 1.01장, B200 0.44장이면 된다(17장). 같은 1 PFLOPS인데 일의 성질에 따라 칩이 약 300배 차이 난다. 2006년 8800 GTX(86.4GB/s)라면 1PB/s에 약 11,574장이다.
+
+</Box>
+
+<Box kind="note">
+
+**왜 메모리를 계산 장치 안에 넣지 않나.** 칩 안의 S램은 D램보다 훨씬 빠르지만 같은 넓이에 담는 양이 수십 분의 1이다. H100의 칩 안 캐시(L2)는 50MB로, 700억 매개변수 모델(8비트 70GB)의 1,000분의 1도 안 된다.[^hopper-blog] 그래서 큰 모델의 가중치는 칩 밖 HBM에 둘 수밖에 없다. 칩 하나를 통째로 S램으로 채우는 회사들(세레브라스 · 그록 등)은 이 계산을 다르게 푼다(21장).
+
+</Box>
+
+<Box kind="check">
+
+**확인할 것.** CoWoS 능력 숫자는 회사가 공개하지 않고 증권사 · 조사 회사 추정이 서로 다르다(2026년 말 12만~15만 장). 엔비디아의 CoWoS 몫 60%는 모건스탠리 추정이다. 베라 루빈의 HBM4 대역폭은 발표 시점마다 다른 값이 보도돼 표에서 뺐다. 퓨리 X의 4,096비트 버스는 스택 4개 × 1,024비트로 셈한 값이다. CoWoS 첫 양산 해(2011 · 2012)는 자료마다 다르다. 지포스 256의 32비트 성능은 7장의 어림이다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 지난 20년 서버 하드웨어의 계산은 2년마다 3.0배, D램 대역폭은 1.6배 늘어(골라미 등) 둘의 틈이 계속 벌어졌다. 8800 GTX → RTX 5090에서 32비트 성능은 약 303배, 대역폭은 약 21배였다.
+2. 루프라인: 칩이 낼 수 있는 성능은 계산 천장과 대역폭 × 계산 밀도 가운데 작은 값이다. H100의 꺾이는 점은 바이트당 연산 약 295번이다.
+3. 언어 모델이 한 사람에게 답할 때 계산 밀도는 1~2라 메모리에 막힌다. 요청을 묶으면 밀도가 오르지만 KV 캐시 용량이 새 병목이 된다.
+4. HBM은 2015년 퓨리 X로 데뷔해 2016년 P100부터 데이터센터 GPU의 표준이 됐고, 대역폭은 9년 동안 0.51TB/s에서 8TB/s로 늘었다.
+5. GPU와 HBM을 실리콘 인터포저 위에 올리는 TSMC CoWoS가 2023년 이후 AI 가속기 공급의 가장 좁은 문이 됐다.
+
+</Box>
+
+<Quiz
+  q="H100으로 700억 매개변수 모델(8비트)이 한 사람에게 답할 때 칩 계산 성능의 1%도 쓰지 못하는 까닭은?"
+  choices={['쿠다 코어가 행렬 곱셈을 하지 못해 CPU에 일을 넘겨서', 'H100의 클럭이 낮아 계산 장치가 천천히 돌기 때문에', '언어 모델은 32비트로만 돌아 텐서 코어를 못 쓰기 때문에', '토큰마다 70GB를 다 읽는데 바이트당 연산이 2번뿐이라서']}
+  answer={3}
+  why="계산 밀도 2는 H100의 꺾이는 점(약 295)의 100분의 1도 안 된다. 성능은 대역폭 3.35TB/s × 2 ≈ 6.7 TFLOPS로 천장의 약 0.7%에 그치고, 1초 토큰은 약 48개가 위쪽 한계다."
+/>
+
+<Quiz
+  q="H200이 H100과 계산 성능이 같은데도 언어 모델 답하기가 빨라지는 까닭은?"
+  choices={['FP4보다 짧은 숫자 형식을 새로 넣어서', '클럭을 두 배로 올리고 전력 한도도 두 배(1,400W)로 늘려서', 'HBM3E로 대역폭(4.8TB/s)과 용량(141GB)을 늘려서', '칩 두 개를 붙여 계산 장치를 두 배로 늘려서']}
+  answer={2}
+  why="메모리에 막히는 일은 대역폭이 속도를 정한다. H200은 같은 호퍼 칩에 HBM3E를 달아 대역폭을 3.35TB/s에서 4.8TB/s로, 용량을 80GB에서 141GB로 늘렸다."
+/>
+
+<Quiz
+  q="2023년 이후 AI 가속기 공급에서 CoWoS가 병목이 된 까닭으로 가장 알맞은 것은?"
+  choices={['큰 인터포저 포장을 TSMC가 사실상 홀로 했고, 늘리는 데 시간이 걸려서', 'CoWoS가 GPU 칩의 회로를 새기는 노광 공정이라 EUV 장비가 모자라서', 'HBM은 CoWoS 없이도 쓸 수 있어 수요가 따로 몰렸기 때문에', '엔비디아가 CoWoS 대신 다른 포장을 써서 공급이 꼬였기 때문에']}
+  answer={0}
+  why="HBM의 1,024비트 버스는 일반 기판으로 이을 수 없어 실리콘 인터포저가 필요하다. 그 큰 포장의 능력은 2024년 말 월 약 3.5만 장에서 늘려 가는 중이었고, 엔비디아가 그 가운데 큰 몫(2026년 약 60% 추정)을 잡았다."
+/>
+
+[^wulf]: Wm. A. Wulf, Sally A. McKee, "Hitting the Memory Wall: Implications of the Obvious", ACM SIGARCH Computer Architecture News 23(1), 1995. https://researchgate.net/profile/Sally-Mckee/publication/2429866_Hitting_the_Memory_Wall_Implications_of_the_Obvious/links/02bfe51235a69d03c8000000/Hitting-the-Memory-Wall-Implications-of-the-Obvious.pdf
+[^gholami]: Amir Gholami 외, "AI and Memory Wall", arXiv:2403.14123(2024, 최고 계산 2년마다 3.0배 · D램 대역폭 1.6배 · 연결 1.4배, 20년에 6만 배 · 100배 · 30배). https://arxiv.org/html/2403.14123v1
+[^roofline]: Samuel Williams, Andrew Waterman, David Patterson, "Roofline: An Insightful Visual Performance Model for Multicore Architectures", Communications of the ACM 52(4), 2009. https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.html
+[^nv-list]: Wikipedia, "List of Nvidia graphics processing units"(제품별 메모리 종류 · 대역폭 · 성능). https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units
+[^amd-list]: Wikipedia, "List of AMD graphics processing units"(HD 4870 · 퓨리 X 등). https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units
+[^rtx50-wiki]: Wikipedia, "GeForce 50 series"(RTX 5090 GDDR7 32GB · 512비트 · 1,792GB/s). https://en.wikipedia.org/wiki/GeForce_50_series
+[^fury-toms]: Tom's Hardware, "AMD Radeon R9 Fury X 4GB Review"(2015, HBM 스택 4개 · 512GB/s · 4GB). https://www.tomshardware.com/reviews/amd-radeon-r9-fury-x,4196.html
+[^fury-pcw]: PCWorld, "Behold the beast: Full AMD Radeon R9 Fury X tech specs and design details revealed"(2015, 6월 24일 판매 · 649달러 · 8.6 TFLOPS · HBM 1Gbps). https://www.pcworld.com/article/428121/behold-the-beast-full-amd-radeon-r9-fury-x-tech-specs-and-design-details-revealed.html
+[^gddr5]: Wikipedia, "GDDR5 SDRAM"(AMD 라데온 HD 4870이 키몬다 512Mb GDDR5 · 3.6Gbit/s로 처음 출하). https://www.wikipedia.org/wiki/GDDR5
+[^tesla]: Wikipedia, "Nvidia Tesla"(P100 HBM2 732GB/s, V100 900GB/s · 텐서 119.2 TFLOPS, A100). https://en.wikipedia.org/wiki/Nvidia_Tesla
+[^hopper-wiki]: Wikipedia, "Hopper (microarchitecture)"(H100 SXM HBM3 80GB · 3.35TB/s, H200 HBM3E 141GB · 4.8TB/s). https://en.wikipedia.org/wiki/Hopper_(microarchitecture)
+[^hopper-blog]: NVIDIA Developer Blog, "NVIDIA Hopper Architecture In-Depth"(H100 L2 캐시 50MB). https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/
+[^bw-wiki]: Wikipedia, "Blackwell (microarchitecture)"(B200 칩 2개 · HBM3E 192GB · 8TB/s). https://en.wikipedia.org/wiki/Blackwell_(microarchitecture)
+[^instinct]: Wikipedia, "AMD Instinct"(MI300X 192GB · 5.3TB/s, MI355X 288GB · 8TB/s). https://en.wikipedia.org/wiki/AMD_Instinct
+[^rubin-toms]: Tom's Hardware, "Nvidia announces Rubin GPUs in 2026, Rubin Ultra in 2027, Feynman also added to roadmap"(루빈 HBM4 288GB). https://www.tomshardware.com/pc-components/gpus/nvidia-announces-rubin-gpus-in-2026-rubin-ultra-in-2027-feynam-after
+[^cowos-eet]: EE Times Japan, 福田昭, 「10年で5世代の進化を遂げた高性能パッケージング技術「CoWoS」(前編)」(2021, 1세대 CoWoS_S 2011년 개발 · 자일링스 7V2000T FPGA 칩 4개 · 28nm). https://eetimes.itmedia.co.jp/ee/spv/2111/22/news031.html
+[^cowos-tsmc]: TSMC 3DFabric, "CoWoS"(2012년부터 양산, 실리콘 인터포저 최대 3.3배 레티클, CoWoS-L 3.5배 2024년 양산). https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm
+[^tf-cowos-0615]: TrendForce, "TSMC CoWoS Supply-Demand Gap Reportedly Seen Narrowing from 20% to 10% by End-2026 as Capacity Expands"(2026-06-15). https://www.trendforce.com/news/2026/06/15/news-tsmc-cowos-supply-demand-gap-reportedly-seen-narrowing-from-20-to-10-by-end-2026-as-capacity-expands
+[^tf-cowos-0914]: TrendForce, "TSMC Reportedly Targets 2nm, 3nm Capacity Boost by Mid-2027; CoWoS to Double by 2028"(2026-09-14). https://trendforce.com/news/2026/09/14/news-tsmc-reportedly-targets-22-2nm-16-3nm-capacity-boost-by-mid-2027-cowos-to-double-by-2028
+[^indmoney]: INDmoney, "TSMC CoWoS bottleneck: AI chip supply squeeze explained"(CoWoS 능력 추정, 모건스탠리 몫 추정). https://www.indmoney.com/blog/us-stocks/tsmc-cowos-bottleneck-ai-chip-supply-squeeze-explained

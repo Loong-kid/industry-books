@@ -1,0 +1,120 @@
+---
+title: "슈퍼컴퓨터로 간 GPU: 페르미, 톈허, 타이탄"
+part: p4
+order: 13
+question: "게임 카드에서 나온 칩이 2010~2012년 세계 1위 슈퍼컴퓨터의 심장이 되기까지, 무엇을 더해야 했고 무엇을 대가로 치렀나?"
+goals:
+  - "과학 계산이 GPU에 요구한 것(64비트 정밀도, ECC)과 페르미가 그것을 넣은 대가를 안다"
+  - "톈허-1A(2010)와 타이탄(2012)의 구성과 GPU의 몫을 안다"
+  - "게임 카드와 계산 카드가 같은 칩으로 다른 값을 받는 구조를 안다"
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+2010년 11월 세계 슈퍼컴퓨터 순위 TOP500의 1위는 중국 톈진의 톈허-1A였다. 리낵스(Linpack) 시험에서 초당 2.57 페타플롭스(64비트)를 냈다. 계산의 대부분을 한 것은 엔비디아 테슬라 M2050 GPU 7,168장이었다.[^top500-2010][^eweek-th] 2년 뒤인 2012년 11월 1위는 미국 오크리지 국립연구소의 타이탄이었다. 17.59 페타플롭스, GPU는 테슬라 K20X 18,688장이었다.[^ornl][^titan-wiki]
+
+6년 전까지 게임 그래픽 칩이던 GPU가 세계에서 가장 빠른 컴퓨터의 계산을 맡게 된 것이다. 그러려면 게임에는 필요 없던 두 가지를 칩에 더해야 했다.
+
+## 과학 계산이 요구한 두 가지
+
+**첫째, 64비트 부동소수점.** 게임은 32비트(단정밀도)로 충분하다. 픽셀 색이 조금 틀려도 눈에 안 띈다. 기후 모델, 핵융합 시뮬레이션, 분자 동역학은 계산을 수십억 번 거듭하므로 작은 오차가 쌓여 결과를 망친다. 과학 계산은 64비트(배정밀도)를 쓴다. 슈퍼컴퓨터 순위도 64비트로 잰다.
+
+**둘째, 오류 정정.** 메모리 칸 하나의 비트가 우주선(宇宙線)이나 전기 잡음으로 뒤집히는 일은 드물지만 일어난다. 게임 화면에서는 한 프레임의 점 하나로 끝난다. 며칠씩 도는 과학 계산에서는 결과 전체가 틀린다. 메모리에 여분의 비트를 두어 뒤집힌 비트를 찾아 고치는 <Term en="ECC, error-correcting code" tip="메모리에 여분의 비트를 두어 뒤집힌 비트를 찾아 고치는 방식. 서버와 슈퍼컴퓨터에서 필수다">ECC</Term>가 필요하다.
+
+## 페르미: 계산을 위한 첫 GPU
+
+엔비디아는 2009년 이 두 가지를 넣은 새 구조 <Term en="Fermi" tip="엔비디아의 2010년 GPU 구조(GF100). 트랜지스터 30억 개 넘게, ECC와 본격적인 64비트 계산을 처음 넣었다. 지포스 GTX 480 · 테슬라 M2050 등에 쓰였다">페르미</Term>를 발표했다. 엔비디아는 페르미를 "최초의 완전한 GPU 컴퓨팅 구조"라고 불렀다.[^glaskowsky] TSMC 40nm 공정, 트랜지스터 30억 개 넘게(위키백과 표로는 32억 개), ECC를 지원한 첫 GPU 구조였다.[^eweek-fermi][^gf400]
+
+64비트 계산은 계산 카드와 게임 카드를 갈랐다. 테슬라 · 쿼드로 카드에서는 64비트가 32비트의 절반 속도로 돌았지만, 지포스 게임 카드에서는 8분의 1로 묶였다.[^eweek-fermi] 같은 칩인데 게임 카드에서 64비트를 일부러 느리게 한 것이다. 과학자가 싼 게임 카드를 사서 슈퍼컴퓨터를 짓지 못하게 하는 장치였다. 계산 카드는 같은 칩으로 몇 배의 값을 받았다.
+
+## 6개월 늦은 GTX 480
+
+페르미의 첫 게임 카드 지포스 GTX 480은 2010년 3월 26일 나왔다. 경쟁자 AMD의 다이렉트X 11 카드 HD 5870(2009-09-23)보다 반년 늦었다.[^gf400][^amdlist]
+
+늦은 까닭의 큰 부분은 공정이었다. 2009년 TSMC의 40nm 공정은 수율이 50% 안팎에 머문다는 보도가 나왔고, AMD와 엔비디아 모두 공급에 차질을 빚었다.[^softpedia][^techspot-40] 크고 복잡한 GF100은 더 심하게 맞았다. 엔비디아는 칩 안의 SM 16개 가운데 하나를 끄고 15개만 켠 채 GTX 480을 내놓았다.[^gf400] 크기는 529mm², 전력은 250W로, 정격 297W인 AMD HD 5970보다 실제 전력을 더 먹었다는 시험 결과도 나왔다.[^hothw]
+
+9장 지포스 FX의 교훈, "새 공정과 새 구조와 큰 칩을 한꺼번에 노리지 말 것"을 엔비디아는 다시 한 번 어긴 셈이다. 그러나 이번에는 무너지지 않았다. 8개월 뒤인 2010년 11월 9일 결함을 다듬은 GTX 580이 모든 SM을 켜고 나왔다.[^nvlist] 그리고 페르미의 진짜 시장은 게임이 아니라 슈퍼컴퓨터였다.
+
+| 카드 | 출시 | 공정 · 넓이 | 32비트 | 전력 | 값 |
+|---|---|---|---|---|---|
+| 지포스 GTX 480 | 2010-03-26 | 40nm · 529mm² | 1,345 GFLOPS | 250W | 499달러 |
+| 지포스 GTX 580 | 2010-11-09 | 40nm · 520mm² | 1,581 GFLOPS | 244W | 499달러 |
+| 테슬라 M2090 | 2011-07 | 40nm | 1,331 GFLOPS(64비트 666) | 225W | - |
+| 테슬라 K20X | 2012-11-12 | 28nm | 3,935 GFLOPS(64비트 1,312) | 235W | - |
+
+출처: 위키백과(엔비디아 GPU 목록, 지포스 400, 엔비디아 테슬라).[^nvlist][^gf400][^tesla] <Claim level="press" />
+
+## 톈허-1A와 타이탄
+
+**톈허-1A(2010)**는 중국 국방과학기술대학이 만든 기계로, 인텔 CPU 14,336개와 엔비디아 테슬라 M2050 7,168장을 묶었다. 리낵스 2.57 페타플롭스로 그때까지 1위이던 미국 크레이 재규어를 넘었다. 이론 최고치는 4.7 페타플롭스였다.[^top500-2010][^eweek-th][^reg2010] 세계 1위 슈퍼컴퓨터가 중국 것이 된 첫 순간이자, GPU가 1위 기계의 계산을 맡은 첫 순간이었다.
+
+**타이탄(2012)**은 미국 오크리지 국립연구소의 기계로, 크레이가 AMD 옵테론 CPU와 엔비디아 테슬라 K20X 18,688장을 묶어 만들었다. 2012년 11월 12일 리낵스 17.59 페타플롭스로 1위에 올랐다.[^ornl][^titan-wiki] 이론 최고치 약 27 페타플롭스 가운데 대부분이 GPU 몫이었다. K20X 18,688장의 64비트 최고치를 더하면 18,688 × 1.312 ≈ 24.5 페타플롭스다. 타이탄은 2019년 8월 2일 꺼졌다.[^titan-wiki]
+
+## 왜 GPU였나: 전력
+
+슈퍼컴퓨터가 GPU로 간 가장 큰 이유는 전력이었다. 2010년대 초 대형 슈퍼컴퓨터의 전기 요금은 한 해 수백만 달러였고, 미국 에너지부는 다음 세대 기계(엑사플롭스)의 전력 한도를 수십 메가와트로 잡았다. CPU만으로 그 성능을 내면 발전소 하나가 필요했다. GPU는 같은 전력으로 몇 배의 계산을 냈다. 「CPU의 역사」 14장의 전력의 벽이 슈퍼컴퓨터를 GPU 쪽으로 밀었다.
+
+<Box kind="gpu">
+
+**2010년 줄과 2012년 줄.** 지포스 GTX 580(2010-11)은 1,581 GFLOPS라 1 PFLOPS(32비트)에 **632.5장**, 632.5 × 499달러 ≈ **약 31.6만 달러**, 632.5 × 244W ≈ **약 154kW**다.[^nvlist] 2006년 첫 줄에서 4년 만에 값은 약 5.5분의 1, 전력은 약 3분의 1이 됐다. 테슬라 K20X(2012)라면 1 PFLOPS에 **254장**, 254 × 235W ≈ **약 60kW**다.[^tesla] 타이탄은 K20X를 그보다 74배 많이 묶었다. 18,688장의 32비트 최고치를 더하면 약 **73.5 페타플롭스**다(이 책 셈). 2012년 세계 1위 기계의 GPU를 2025년의 RTX 5090으로 바꾸면 약 700장이면 된다.
+
+</Box>
+
+<Box kind="money">
+
+**같은 칩, 다른 값.** 페르미 세대부터 엔비디아는 같은 칩을 지포스(게임), 쿼드로(전문가 그래픽), 테슬라(계산)로 나눠 팔았다. 지포스에서는 64비트 속도를 8분의 1로 묶고, ECC를 끄고, 서버용 냉각 · 장기 보증 · 드라이버 지원을 뺐다. 테슬라는 같은 칩에 이것들을 켜고 몇 배의 값을 받았다. 이 구조는 이후 데이터센터 GPU가 게임 GPU와 아예 다른 칩이 되면서(17장 V100 이후) 더 벌어진다. 2020년대 엔비디아 데이터센터 사업의 높은 마진은 이 시기에 바탕이 놓였다.
+
+</Box>
+
+<Box kind="check">
+
+**확인할 것.** 테슬라 M2090 · K20X의 출시가는 찾지 못했다. TSMC 40nm 수율 "50% 안팎"은 2009년 당시 보도이고 TSMC 공식 숫자가 아니다. 미국 에너지부의 엑사플롭스 전력 목표(20MW 안팎으로 알려짐)는 원문으로 확인해야 한다. GTX 480이 HD 5970보다 전력을 더 먹었다는 시험은 한 리뷰의 측정이다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 과학 계산은 게임에 필요 없던 64비트 부동소수점과 ECC를 요구했다. 페르미(2009 발표, 40nm, 30억 개 넘게)가 이것을 처음 본격적으로 넣었다.
+2. 같은 칩인데 테슬라는 64비트를 32비트의 절반, 지포스는 8분의 1 속도로 묶어 계산 카드가 몇 배의 값을 받게 했다.
+3. GTX 480(2010-03)은 TSMC 40nm 수율 문제로 경쟁자보다 6개월 늦었고, SM 하나를 끈 채 250W로 나왔다. GTX 580(2010-11)이 다듬은 판이다.
+4. 톈허-1A(2010-11, M2050 7,168장, 2.57 PF)와 타이탄(2012-11, K20X 18,688장, 17.59 PF)이 GPU로 세계 1위에 올랐다.
+5. 계산서: 1 PFLOPS에 GTX 580 632.5장 · 약 31.6만 달러 · 약 154kW. 슈퍼컴퓨터가 GPU로 간 가장 큰 이유는 전력이었다.
+
+</Box>
+
+<Quiz
+  q="과학 계산용 GPU가 게임용 GPU와 달리 꼭 갖춰야 했던 두 가지는?"
+  choices={['더 높은 클럭과 더 크고 조용한 냉각기', '광선 추적 회로와 텐서 코어 같은 전용 장치', '64비트 부동소수점과 메모리 오류 정정(ECC)', '더 많은 모니터 출력 단자와 더 큰 그래픽 메모리']}
+  answer={2}
+  why="과학 계산은 계산을 수십억 번 거듭해 오차가 쌓이므로 64비트를 쓰고, 며칠씩 도는 계산에서 비트 하나가 뒤집히면 결과가 틀리므로 ECC가 필요하다. 게임은 둘 다 없어도 됐다."
+/>
+
+<Quiz
+  q="페르미 세대 지포스 카드의 64비트 계산 속도를 32비트의 8분의 1로 묶은 까닭으로 가장 알맞은 것은?"
+  choices={['싼 게임 카드가 계산 카드를 대신하지 못하게 해, 계산 카드를 비싸게 팔려고', '게임 카드 칩에는 64비트 장치가 아예 없어 소프트웨어로 느리게 흉내 냈기 때문에', '64비트 계산을 켜면 게임 화면이 깨지는 버그가 있었기 때문에', '미국 전력 규제로 게임 카드의 64비트 계산 전력을 묶어야 했기 때문에']}
+  answer={0}
+  why="같은 GF100 칩인데 테슬라에서는 64비트가 32비트의 절반, 지포스에서는 8분의 1이었다. 계산 시장과 게임 시장을 갈라 계산 카드에서 높은 값을 받는 장치였다."
+/>
+
+<Quiz
+  q="타이탄(2012)의 이론 최고치 약 27 페타플롭스 가운데 GPU의 몫을 K20X 사양으로 셈하면 대략?"
+  choices={['약 2.5 페타플롭스', '약 24.5 페타플롭스', '약 73.5 페타플롭스', '약 245 페타플롭스']}
+  answer={1}
+  why="K20X의 64비트 최고치 1.312 TFLOPS × 18,688장 ≈ 24.5 페타플롭스다. 73.5는 32비트로 셈한 값이고, 슈퍼컴퓨터 순위는 64비트로 잰다."
+/>
+
+[^top500-2010]: TOP500, "November 2010 Highlights"(톈허-1A 1위, 2.57 PF). https://top500.org/lists/top500/2010/11/highlights/
+[^eweek-th]: eWeek, "Nvidia-Powered Tianhe-1A Supercomputer Is World's Fastest"(M2050 7,168장, CPU 14,336개). https://www.eweek.com/small-business/nvidia-powered-tianhe-1a-supercomputer-is-world-s-fastest/
+[^reg2010]: The Register, "Top 500 super ranking, November 2010"(리낵스 2.56 PF, 최고치 4.7 PF). https://www.theregister.com/2010/11/14/top_500_super_ranking_nov_2010/
+[^ornl]: Oak Ridge National Laboratory, "ORNL supercomputer named world's most powerful"(2012-11-12, 17.59 PF). https://www.ornl.gov/news/ornls-supercomputer-named-worlds-most-powerful
+[^titan-wiki]: Wikipedia, "Titan (supercomputer)"(K20X 18,688장 + 옵테론, 최고치 약 27 PF, 2019-08-02 폐기). https://en.wikipedia.org/wiki/Titan_(supercomputer)
+[^glaskowsky]: Peter Glaskowsky, "NVIDIA's Fermi: The First Complete GPU Computing Architecture"(엔비디아 의뢰 백서). https://www.nvidia.com/content/PDF/fermi_white_papers/P.Glaskowsky_NVIDIAFermi-TheFirstCompleteGPUComputingArchitecture.pdf
+[^eweek-fermi]: eWeek, "Nvidia Releases Fermi GPU Specs"(30억 개 넘게, TSMC 40nm, 첫 ECC 지원 GPU 구조, 지포스는 64비트를 8분의 1로 제한). https://www.eweek.com/small-business/nvidia-releases-fermi-gpu-specs/
+[^gf400]: Wikipedia, "GeForce 400 series"(GF100 32억 개, GTX 480 2010-03-26 · SM 하나 끔 · 529mm² · 250W). https://en.wikipedia.org/wiki/GeForce_400_series
+[^amdlist]: Wikipedia, "List of AMD graphics processing units"(HD 5870 2009-09-23 · 40nm · 2,720 GFLOPS · 379달러). https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units
+[^softpedia]: Softpedia, "TSMC 40nm Yields Only at 50%, NVIDIA and ATI Shortage Lasts through 2010 Q1". https://news.softpedia.com/news/TSMC-40nm-Yields-Only-at-50-NVIDIA-and-ATI-Shotage-Lastst-through-2010-Q1-128821.shtml
+[^techspot-40]: TechSpot, "TSMC 40nm yield issues to affect AMD and Nvidia". https://www.techspot.com/news/36781-tsmc-40nm-yield-issues-to-affect-amd-and-nvidia.html
+[^hothw]: HotHardware, "NVIDIA GeForce GTX 480: GF100 Has Landed"(전력 측정). https://hothardware.com/reviews/nvidia-geforce-gtx-480-gf100-has-landed?page=6
+[^nvlist]: Wikipedia, "List of Nvidia graphics processing units"(GTX 480 · GTX 580 사양과 출시가). https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units
+[^tesla]: Wikipedia, "Nvidia Tesla"(M2090 1.331 · 0.666 TFLOPS · 225W, K20X 2012-11-12 · 3.935 · 1.312 TFLOPS · 235W). https://en.wikipedia.org/wiki/Nvidia_Tesla

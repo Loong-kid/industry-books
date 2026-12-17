@@ -1,0 +1,65 @@
+---
+title: "연표"
+part: ap
+order: 102
+label: "B"
+question: "GPU는 어떤 순서로 그래픽 가속기에서 AI 공장까지 왔나?"
+goals:
+  - "GPU의 주요 사건을 시간 순으로 본다"
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+본문에 나온 사건을 시간 순으로 모았다. 괄호는 다룬 장이다.
+
+<Timeline items={[
+  { when: '1974', what: '캐트멀, 텍스처 매핑 · Z 버퍼 박사 논문', detail: '유타대. 3D 그래픽의 기본 기법(2장).' },
+  { when: '1982', what: '지오메트리 엔진 발표', detail: '짐 클라크 · 마크 해나, 스탠퍼드. 실리콘 그래픽스의 출발(4장).' },
+  { when: '1987', what: 'IBM 8514', detail: 'PC용 고정 기능 그래픽 가속기(4장).' },
+  { when: '1992-06', what: '오픈GL 1.0', detail: 'SGI가 공개한 3D 그래픽 API(8장).', level: 'official' },
+  { when: '1993-04-05', what: '엔비디아 창업', detail: '젠슨 황 · 크리스 말라초스키 · 커티스 프리엠(6장).' },
+  { when: '1994-08', what: '3dfx 창업', detail: '5장.' },
+  { when: '1995', what: '엔비디아 NV1, 다이렉트X 1.0', detail: '2차 곡면 방식은 업계 표준과 어긋났다(6 · 8장).' },
+  { when: '1996', what: '3dfx 부두 그래픽스, 다이렉트3D', detail: '부두는 3D 전용 카드로 PC 게임 그래픽을 바꿨다(5 · 8장).' },
+  { when: '1997', what: '엔비디아 리바 128', detail: '넉 달에 100만 개 넘게 팔렸다고 회고됨(6장).' },
+  { when: '1998', what: '부두2 SLI, 리바 TNT', detail: '5 · 6장.' },
+  { when: '1999-01-22', what: '엔비디아 상장', detail: '공모가 12달러(6장).', level: 'official' },
+  { when: '1999-10', what: '지포스 256', detail: '엔비디아가 첫 GPU라 부름. T&L 고정 회로, 199달러(7장).' },
+  { when: '2000-12', what: '3dfx 자산을 엔비디아가 인수', detail: '약 7천만 달러(5장).' },
+  { when: '2001-02-27', what: '지포스 3', detail: '프로그래밍 가능한 셰이더의 시작(9장).' },
+  { when: '2002-07-18', what: '라데온 9700 프로', detail: '첫 다이렉트X 9 GPU, FP24(9장).' },
+  { when: '2005-11', what: '엑스박스 360 제노스', detail: '첫 통합 셰이더 GPU(10장).' },
+  { when: '2006-10-25', what: 'AMD, ATI 인수 마무리', detail: '약 54억 달러(12장).', level: 'official' },
+  { when: '2006-11-08', what: '지포스 8800 GTX', detail: 'PC 첫 통합 셰이더. 1 PFLOPS에 2,894장 · 약 173만 달러 · 약 449kW(1 · 10장).' },
+  { when: '2007-06', what: '쿠다 1.0, 테슬라 C870', detail: 'GPU 범용 계산의 플랫폼(11장).' },
+  { when: '2008-06', what: 'GTX 280 · HD 4870', detail: 'HD 4870은 첫 GDDR5 카드(12 · 18장).' },
+  { when: '2010', what: '페르미(GTX 480), 톈허-1A', detail: 'ECC와 64비트 계산. 톈허-1A 2.57 PFLOPS(13장).' },
+  { when: '2011~12', what: 'TSMC CoWoS 개발 · 양산', detail: '첫 손님은 자일링스 FPGA(18장).' },
+  { when: '2012', what: '알렉스넷, 타이탄 슈퍼컴퓨터', detail: 'GTX 580 두 장으로 학습. 타이탄은 K20X 18,688장(13 · 14장).' },
+  { when: '2015-06-24', what: '라데온 R9 퓨리 X', detail: '첫 HBM GPU, 512GB/s(18장).' },
+  { when: '2016', what: 'P100 · NVLink, DGX-1', detail: 'HBM2와 NVLink를 데이터센터 GPU에. 8월 DGX-1을 오픈AI에 전달(14 · 18 · 19장).' },
+  { when: '2017-05-10', what: '테슬라 V100', detail: '텐서 코어 640개, 16비트 행렬 119.2 TFLOPS(17장).', level: 'official' },
+  { when: '2018', what: 'NVSwitch · DGX-2, RTX 20', detail: 'V100 16장을 한 덩어리로. RT 코어와 DLSS(19 · 23장).' },
+  { when: '2019-03-11', what: '엔비디아, 멜라녹스 인수 발표', detail: '69억 달러. 2020-04-27 마무리(19장).' },
+  { when: '2020', what: 'A100, Arm 인수 발표', detail: 'Arm 인수는 2022-02 무산(17 · 19장).' },
+  { when: '2021', what: '채굴 붐과 LHR', detail: 'RTX 3080 거래가가 출시가의 2배 넘게(16장).' },
+  { when: '2022-03-22', what: 'H100 발표', detail: '800억 트랜지스터, HBM3, FP8(17 · 20장).', level: 'official' },
+  { when: '2022-09-15', what: '이더리움 머지', detail: 'GPU 채굴의 끝(16장).' },
+  { when: '2022-10-07', what: '미국 AI 칩 대중 수출 통제', detail: '22장.', level: 'official' },
+  { when: '2022-11-30', what: '챗GPT 공개', detail: '생성형 AI 붐의 시작(20장).' },
+  { when: '2023-05-30', what: '엔비디아 시가총액 1조 달러', detail: '20장.' },
+  { when: '2023-12-06', what: 'AMD MI300X', detail: 'HBM3 192GB(21장).' },
+  { when: '2024-03', what: '블랙웰 · GB200 NVL72 발표', detail: '칩 2개 붙인 B200, 72장 랙(17 · 19장).' },
+  { when: '2024-12', what: '첨단 HBM 대중 수출 통제', detail: '22장.' },
+  { when: '2025-01', what: 'RTX 50 · DLSS 4', detail: 'RTX 5090 1,999달러. 멀티 프레임 생성(23장).' },
+  { when: '2025-04', what: 'H20 수출 허가제, 구글 아이언우드', detail: '엔비디아 45억 달러 비용 처리(21 · 22장).' },
+  { when: '2025-07-09', what: '엔비디아 시가총액 4조 달러', detail: '20장.' },
+  { when: '2025-10', what: '오픈AI-AMD 6GW 계약, 시가총액 5조 달러', detail: '20 · 21장.' },
+  { when: '2025-12', what: '무어 스레드 · 메타X 상장, 엔비디아-그록 거래', detail: '21 · 22장.' },
+  { when: '2026-01', what: 'H200 건별 허용, 게임 카드값 인상 시작', detail: '22 · 23장.' },
+  { when: '2026-11', what: '엔비디아 최고경영자 사임 · 복귀, 3분기 매출 1,158억 달러', detail: '11-12 사임, 11-23 복귀. 베라 루빈 출하(20 · 24장).', level: 'official' },
+  { when: '2026-11', what: '엔비디아, 허가받은 호퍼 제품의 중국 출하 중단', detail: '22장.' },
+  { when: '2027(계획)', what: '루빈 울트라 NVL576', detail: '24장.' },
+  { when: '2028(계획)', what: '파인만, CoWoS 능력 2026년의 2배', detail: '18 · 24장.' },
+]} />

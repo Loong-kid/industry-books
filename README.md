@@ -25,6 +25,7 @@
 | 반도체 | [반도체 미세화의 역사](https://loong-kid.github.io/industry-books/scaling/) | 10마이크로미터에서 2나노까지, 파운드리 노드 축소 55년 |
 | 반도체 | [D램의 역사](https://loong-kid.github.io/industry-books/dram/) | 1킬로비트에서 HBM4까지, 셀 하나로 버틴 55년 |
 | 반도체 | [CPU의 역사](https://loong-kid.github.io/industry-books/cpu/) | 4004에서 AI 서버까지, 명령어를 읽는 칩 55년 |
+| 반도체 | [GPU의 역사](https://loong-kid.github.io/industry-books/gpu/) | 그래픽 가속기에서 AI 공장까지, 병렬 칩 30년 |
 | 광물과 금속 | [광산에서 금속까지](https://loong-kid.github.io/industry-books/mining/) | 돌 1톤에서 금속 1톤까지, 모든 광물 책의 바탕 |
 | 광물과 금속 | [구리](https://loong-kid.github.io/industry-books/copper/) | 전기가 지나가는 금속, 1만 년과 다음 10년 |
 | 광물과 금속 | [알루미늄](https://loong-kid.github.io/industry-books/aluminum/) | 고체가 된 전기, 은보다 비쌌던 금속에서 캔까지 |

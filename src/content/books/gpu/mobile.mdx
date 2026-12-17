@@ -1,0 +1,111 @@
+---
+title: "주머니 속 GPU: 엔비디아와 AMD가 놓친 시장"
+part: p4
+order: 15
+question: "세계에서 가장 많이 팔리는 GPU는 스마트폰 안에 있다. PC 그래픽의 두 강자는 왜 이 시장을 놓쳤고, 누가 그 자리를 가져갔나?"
+goals:
+  - "모바일 GPU가 PC GPU와 다른 조건(전력 · 넓이 · 한 칩)을 안다"
+  - "AMD가 이미지온을 퀄컴에 팔고(2009), 엔비디아가 테그라로 휴대폰에서 물러난(2015) 과정을 안다"
+  - "애플이 자체 GPU(2017)로 간 결정과 그것이 M 시리즈로 이어진 길을 안다"
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+세계에서 가장 많이 팔리는 GPU는 엔비디아도 AMD도 만들지 않는다. 스마트폰 칩 한가운데 CPU와 나란히 들어 있는 작은 GPU다. 퀄컴의 아드레노, 애플의 자체 GPU, Arm의 말리, 이매지네이션 테크놀로지스의 파워VR이 그 주인이다. 이 장은 PC 그래픽의 두 강자가 이 시장을 어떻게 놓쳤는지를 본다.
+
+## 모바일 GPU의 조건
+
+스마트폰의 GPU는 세 가지 점에서 PC 그래픽 카드와 다르다.
+
+1. **전력.** 그래픽 카드는 수백 와트를 먹는다. 스마트폰 칩 전체는 몇 와트 안팎이고, GPU는 그 일부다. 배터리와 손바닥 온도가 한도다.
+2. **한 칩.** 그래픽 카드는 GPU 칩 하나가 카드 하나를 다 쓴다. 스마트폰은 CPU · GPU · 통신 모뎀 · 영상 처리 · AI 장치를 칩 하나(SoC)에 담는다. GPU는 칩 넓이의 일부만 받는다.
+3. **메모리.** 그래픽 카드는 자기 전용 GDDR 메모리를 갖는다. 스마트폰 GPU는 CPU와 같은 LPDDR 메모리를 나눠 쓴다(「D램의 역사」 14장). 메모리 대역폭이 그래픽 카드의 수십분의 1이다.
+
+그래서 모바일 GPU는 **메모리를 덜 쓰는** 쪽으로 진화했다. 대표적인 방법이 화면을 작은 타일로 나눠 타일 하나씩 칩 안에서 다 그린 뒤 메모리에 한 번만 쓰는 타일 기반 렌더링이다. 파워VR이 일찍부터 이 방식을 밀었다. PC GPU의 방식, 즉 큰 메모리 통로에 마음껏 읽고 쓰는 방식과는 출발이 달랐다.
+
+## AMD가 판 것: 이미지온에서 아드레노로
+
+ATI는 2000년대 초 휴대폰용 그래픽 칩 이미지온을 만들고 있었다. 2006년 AMD가 ATI를 사면서 이미지온도 AMD의 것이 됐다. 그러나 12장에서 본 것처럼 AMD는 인수 뒤 돈에 쪼들렸다. 2009년 1월 AMD는 휴대폰 그래픽 사업을 퀄컴에 **6,500만 달러**에 팔았다.[^imageon][^adreno]
+
+퀄컴은 이 기술로 스냅드래곤 칩의 GPU를 만들고 이름을 <Term en="Adreno" tip="퀄컴 스냅드래곤의 GPU. AMD에서 사 온 이미지온 기술에서 나왔고, 이름은 라데온(Radeon)의 철자를 바꾼 것으로 알려져 있다">아드레노</Term>라 붙였다. 라데온(Radeon)의 철자를 섞은 이름으로 알려져 있다.[^adreno][^pcper] 이후 아드레노는 안드로이드 스마트폰 수십억 대에 들어갔다. 6,500만 달러는 AMD 역사에서 가장 아까운 매각 가운데 하나로 꼽힌다.[^appleinsider]
+
+## 엔비디아가 물러난 곳: 테그라
+
+엔비디아는 다른 길로 들어갔다가 물러났다. 2008년 이후 엔비디아는 Arm CPU와 지포스 GPU를 담은 칩 <Term en="Tegra" tip="엔비디아의 Arm 기반 SoC 제품군(2008~). 스마트폰에서는 실패했지만 닌텐도 스위치와 자동차 · 로봇 칩으로 이어졌다">테그라</Term>를 내놓고 태블릿과 스마트폰을 노렸다. 테그라 2 · 3은 몇몇 태블릿과 휴대폰에 들어갔지만, 스마트폰의 핵심은 통신 모뎀이었다. 퀄컴은 모뎀과 CPU · GPU를 칩 하나에 담아 팔았고, 엔비디아는 모뎀이 없었다.
+
+2011년 엔비디아는 영국의 모뎀 회사 아이세라를 **3억 6,700만 달러**에 샀다. 그러나 아이세라 모뎀을 붙인 테그라 4i는 몇 대의 휴대폰에만 들어갔다. 2015년 5월 엔비디아는 아이세라를 닫고 스마트폰 사업에서 물러난다고 밝혔다.[^androidpolice][^toms-exit] 젠슨 황은 게임 · 자동차 · 클라우드에 집중하겠다고 했다.[^toms-exit]
+
+테그라는 다른 곳에서 살아남았다. 2015년 CES에서 공개한 테그라 X1이 2017년 닌텐도 스위치에 들어가 1억 대 넘게 팔린 게임기의 심장이 됐다.[^nbc-x1] 테그라 계보는 이후 자동차와 로봇용 칩으로 이어진다.
+
+## 애플: 자기 GPU를 만들다
+
+애플은 아이폰 첫 세대부터 이매지네이션의 파워VR GPU 설계를 사서 자기 칩에 넣었다. 2017년 4월 애플은 2년 안에 이매지네이션의 GPU를 쓰지 않고 자체 GPU를 쓰겠다고 이매지네이션에 알렸다. 이매지네이션 주가는 그날 60% 넘게 떨어졌다. 애플은 이매지네이션 매출의 절반가량을 차지하는 고객이었다.[^anand-img][^dr-img]
+
+2017년 9월 애플은 아이폰 8 · X의 A11 바이오닉 칩에 "애플이 처음 설계한 GPU"가 들어갔다고 발표했다. 전 세대 A10의 파워VR GPU보다 30% 빠르다고 했다.[^tc-a11] 애플은 2015~2017년 이매지네이션 인력을 대거 데려간 것으로 알려졌고, 2020년에는 이매지네이션과 다시 더 넓은 범위의 라이선스 계약을 맺었다.[^nbc-img] 완전한 결별이라기보다 주도권을 가져온 것에 가까웠다.
+
+애플의 자체 GPU는 2020년 맥으로 건너갔다. M1(2020-11)의 GPU는 약 2.6 TFLOPS(32비트)였고, CPU와 같은 메모리를 나눠 쓰는 <Term en="Unified memory" tip="CPU와 GPU가 같은 메모리를 복사 없이 함께 쓰는 구조. 애플 M 시리즈가 대표적이다. 데이터를 옮기는 비용이 없다">통합 메모리</Term> 구조였다.[^apple-m1] 2022년 M1 울트라는 칩 두 개를 이어 붙여 GPU 코어 64개, 약 21 TFLOPS, 통합 메모리 최대 128GB, 대역폭 800GB/s를 냈다.[^toms-ultra][^cg-ultra] 3장의 시뮬레이션에서 "출발 비용"을 0으로 내린 것이 이 구조다. CPU와 GPU 사이에 데이터를 옮길 필요가 없다.
+
+<Box kind="gpu">
+
+**곁줄: 칩 하나 안의 GPU.** 애플 M1(2020)의 GPU 약 2.6 TFLOPS로 1 PFLOPS(32비트)를 채우려면 칩 **약 385개**, M1 울트라(2022, 약 21 TFLOPS)면 **약 48개**다.[^apple-m1][^toms-ultra] GPU만 따로 사는 값이 없어 계산서에 값을 적을 수 없다. 대신 같은 해의 그래픽 카드와 견주면 크기가 보인다. 2020년 RTX 3090은 약 29 TFLOPS로 1 PFLOPS에 28장이다(16장). M1 울트라의 GPU는 3090 한 장의 약 70%다. 손톱만 한 칩 안의 GPU가 몇 년 전 최상위 그래픽 카드 수준이 된 것은, GPU를 CPU 옆에 붙이는 설계(12장의 APU, 이 장의 SoC)가 고성능에서도 통한다는 뜻이다.
+
+</Box>
+
+<Box kind="money">
+
+**둘이 놓친 것의 크기.** 스마트폰은 해마다 10억 대 넘게 팔리고, 모든 스마트폰에 GPU가 들어 있다. 대수로는 PC 그래픽 카드(2026년 3분기 한 분기 1,120만 장, 23장)의 수십 배다. 다만 칩 하나에서 GPU가 차지하는 값은 작고, 그 값은 퀄컴 · 애플 · 미디어텍 · 삼성의 SoC 값 안에 녹아 있다. 엔비디아가 이 시장을 놓친 것은 2010년대 중반에는 실패로 보였지만, 2020년대에는 오히려 데이터센터에 회사 전체를 집중할 수 있게 한 일이 됐다는 평가도 있다.
+
+</Box>
+
+<Box kind="check">
+
+**확인할 것.** 아드레노가 라데온의 철자를 바꾼 이름이라는 것은 널리 알려졌지만 퀄컴 공식 확인을 찾지 못했다. 애플이 이매지네이션 매출의 절반가량을 차지했다는 비율과 주가 하락 폭(60% 넘게, 약 5억 파운드)은 보도에서 옮겼다. M1 GPU의 2.6 TFLOPS는 애플 자료이고, 계산 방식은 공개되지 않았다. 닌텐도 스위치 판매 대수(1억 대 넘게)는 닌텐도 발표로 확인해야 한다. 스마트폰 연간 판매 대수(10억 대 넘게)는 조사 회사 자료로 확인해야 한다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 모바일 GPU는 몇 와트의 전력, SoC 안의 일부 넓이, CPU와 나눠 쓰는 메모리라는 조건에서 메모리를 덜 쓰는 쪽(타일 기반 렌더링)으로 진화했다.
+2. AMD는 2009년 1월 휴대폰 그래픽 사업(이미지온)을 퀄컴에 6,500만 달러에 팔았고, 그것이 수십억 대에 들어간 아드레노가 됐다.
+3. 엔비디아는 테그라로 휴대폰을 노렸지만 모뎀이 없었다. 아이세라(3억 6,700만 달러, 2011)를 사고도 2015년 5월 물러났다. 테그라 X1은 닌텐도 스위치로 살아남았다.
+4. 애플은 2017년 A11에서 파워VR 대신 자체 GPU를 썼고(이매지네이션 주가 60% 넘게 하락), 2020년 M1의 통합 메모리 GPU로 맥까지 가져왔다.
+5. 곁줄: 1 PFLOPS에 M1은 약 385개, M1 울트라는 약 48개다. GPU를 CPU 옆 한 칩에 붙이는 설계가 고성능에서도 통했다.
+
+</Box>
+
+<Quiz
+  q="스마트폰 GPU가 PC 그래픽 카드와 다른 조건으로 이 장이 들지 않은 것은?"
+  choices={['몇 와트 안팎의 전력 한도', 'CPU 등과 함께 칩 하나(SoC)에 들어가는 것', 'CPU와 같은 메모리를 나눠 쓰는 것', '32비트 부동소수점을 전혀 계산하지 못하는 것']}
+  answer={3}
+  why="모바일 GPU도 32비트 부동소수점을 계산한다. 다른 점은 전력 한도, SoC 안의 일부 넓이, CPU와 나눠 쓰는 메모리다."
+/>
+
+<Quiz
+  q="엔비디아가 스마트폰 칩 시장에서 물러난 가장 큰 구조적 까닭은?"
+  choices={['테그라 GPU가 경쟁사보다 느려 고급 게임을 돌리지 못했기 때문에', '미국 정부가 엔비디아의 스마트폰 진출을 반독점으로 막았기 때문에', '스마트폰 칩의 핵심인 통신 모뎀을 경쟁력 있게 갖추지 못해서', '스마트폰 회사들이 GPU가 필요 없는 저가 칩만 골랐기 때문에']}
+  answer={2}
+  why="퀄컴은 모뎀과 CPU · GPU를 한 칩에 담아 팔았다. 엔비디아는 아이세라를 사서 모뎀을 붙였지만 몇 대의 휴대폰에만 들어갔고, 2015년 아이세라를 닫고 물러났다."
+/>
+
+<Quiz
+  q="애플 M 시리즈의 통합 메모리가 GPU 계산에 주는 이점은?"
+  choices={['GPU 클럭을 두 배로 올려도 발열이 늘지 않는다', '메모리 용량을 원하는 만큼 무한히 늘릴 수 있다', '64비트 계산을 32비트보다 빠르게 할 수 있다', 'CPU와 GPU가 같은 메모리를 써 데이터를 옮길 필요가 없다']}
+  answer={3}
+  why="통합 메모리에서는 CPU와 GPU가 같은 메모리를 복사 없이 쓴다. 3장 시뮬레이션의 '출발 비용'(데이터를 보내고 받는 시간)이 거의 0이 된다."
+/>
+
+[^imageon]: Wikipedia, "Imageon"(ATI 휴대폰 그래픽, 2009년 1월 퀄컴에 6,500만 달러 매각). https://Www.Wikipedia.org/wiki/Imageon
+[^adreno]: Wikipedia, "Adreno"(퀄컴 GPU, 이미지온 계보). https://Www.wikipedia.org/wiki/Adreno
+[^pcper]: PC Perspective, "Qualcomm: History and its GPU Revolution"(2015-06). https://pcper.com/2015/06/qualcomm-history-and-its-gpu-revolution/
+[^appleinsider]: AppleInsider, "How AMD and NVIDIA lost the mobile GPU chip business to Apple, with help from Samsung and Google"(2015-01-23). https://appleinsider.com/articles/15/01/23/how-amd-and-NVIDIA-lost-the-mobile-gpu-chip-business-to-apple-with-help-from-samsung-and-google-
+[^androidpolice]: Android Police, "Nvidia pretty much officially gives up on phones, will shut down (possibly sell) integrated 3G/4G modem unit"(2015-05-06, 아이세라 3억 6,700만 달러). https://www.androidpolice.com/2015/05/06/nvidia-pretty-much-officially-gives-up-on-phones-will-shut-down-possibly-sell-integrated-3g4g-modem-unit/
+[^toms-exit]: Tom's Hardware, "Nvidia Exits Smartphone Business, CEO Doubles Down On PC, TV, Cloud Gaming". https://www.tomshardware.com/news/nvidia-gpu-tv-console-future,29234.html
+[^nbc-x1]: Notebookcheck, "The aging Tegra X1: why Nvidia won't let go of its four-year-old processor"(2015 CES 공개, 닌텐도 스위치). https://www.notebookcheck.net/The-aging-Tegra-X1-why-Nvidia-won-t-let-go-of-its-four-year-old-processor.424910.0.html
+[^anand-img]: AnandTech, "Apple To Develop Own GPU, Drop Imagination's GPUs From SoCs"(2017-04). https://www.anandtech.com/show/11243
+[^dr-img]: Design & Reuse, "iPhone X chip shows problems of Imagination". https://design-reuse.com/news/42704/iphone-x-chip-shows-problems-of-imagination.html
+[^tc-a11]: TechCrunch, "The new iPhone 8 has a custom GPU designed by Apple with its new A11 Bionic chip"(2017-09-12, A10 대비 30%). https://techcrunch.com/2017/09/12/the-new-iphone-8-has-a-custom-gpu-designed-by-apple-with-its-new-a11-bionic-chip/?ncid=rss
+[^nbc-img]: Notebookcheck, "Apple and Imagination strike GPU deal after briefly parting ways"(2020). https://www.notebookcheck.net/Apple-and-Imagination-strike-GPU-deal-after-briefly-parting-ways.448976.0.html
+[^apple-m1]: Apple, "Apple at Work: M1 Overview"(GPU 2.6 TFLOPS, 통합 메모리). https://images.apple.com/by/business/mac/pdf/Apple-at-Work-M1-Overview.pdf
+[^toms-ultra]: Tom's Hardware, "20-Core Apple M1 Ultra Supercharges Mac, 64-Core GPU Rivals RTX 3090"(GPU 코어 64개, 21 TFLOPS). https://www.tomshardware.com/news/apple-m1-ultra-mac-studio
+[^cg-ultra]: CG Channel, "Apple unveils the M1 Ultra"(2022-03, 통합 메모리 128GB, 800GB/s). https://www.cgchannel.com/2022/03/apple-unveils-the-m1-ultra/
