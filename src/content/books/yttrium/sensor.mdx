@@ -1,0 +1,61 @@
+---
+title: "자동차 배기관에서 산소를 전압으로 읽는 법"
+part: p3
+order: 13
+question: "구멍이 없는 세라믹 벽의 양쪽에 다른 기체를 대면 왜 전압이 생길까?"
+goals: ["지르코니아 산소 센서에서 전극과 전해질의 역할을 설명한다.","전압을 읽는 방식과 펌프 전류를 읽는 방식을 나눈다."]
+status: draft
+updated: 2026-12-18
+asOf: 2026-12-18
+---
+
+뜨겁게 달군 YSZ 막의 양면에 다공성 백금 전극을 붙인다. 한쪽에는 공기를, 다른 쪽에는 산소가 더 적은 기체를 댄다. 두 선을 전압계에 이어 보자. 외부 전원을 달지 않아도 전극 사이에 전위차가 생긴다.<Claim level="peer" />[^s55]
+
+## 전자 네 개가 등장하는 이유
+
+산소 분자 하나가 전자 네 개를 받으면 산소 이온 O²⁻ 두 개가 된다. 산소가 풍부한 쪽에서는 이 방향의 반응이, 반대쪽에서는 역반응이 일어날 수 있다. 전해질은 산소 이온을 통과시키되 전자는 잘 통과시키지 않는다. 전압계가 거의 전류를 흘리지 않을 때 두 기체의 산소 농도 차이에 따른 화학적 힘과 전기적 힘이 균형을 이룬다.<Claim level="peer" /> <Claim level="official" />[^s55][^s17]
+
+산소의 <Term en="partial pressure" tip="혼합 기체의 전체 압력 중 특정 기체 성분이 기여하는 압력이다.">분압</Term>이 관건이다. 이상적인 농도 전지의 전압은 온도와 양쪽 산소 분압비의 자연로그에 비례한다. 기준 쪽 분압을 분자에 놓고 전극 방향을 고정해 계산한다.<Claim level="peer" />[^s55]
+
+$$
+E = \frac{RT}{4F}\ln\left(\frac{p_{ref}}{p_{sample}}\right)
+$$
+
+R은 기체상수, T는 절대온도, F는 전자 1몰에 해당하는 전하량이다. 1,000K에서는 분압비가 열 배씩 늘 때마다 약 49.6mV씩 더해진다. 온도가 달라지면 같은 분압비에서도 출력이 달라진다.<Claim level="official" /> <Claim level="peer" />[^s77][^s55]
+
+<YLab mode="sensor" />
+
+## 배기에서는 왜 가파르게 바뀌나
+
+<Term en="lambda" tip="실제 공급된 공기와 연료의 비를 완전연소에 필요한 이론 비로 나눈 값이다.">공기과잉률</Term>이 1 근처일 때 연료가 조금 과한 쪽과 공기가 조금 과한 쪽의 평형 산소 분압은 크게 달라진다. 기존 지르코니아식 협대역 센서의 안내 자료는 희박할 때 약 0.1V, 농후할 때 약 0.9V라는 예를 든다. 위 계산기의 산소 농도를 전압에 단순 비례시켜 연료량을 정할 수는 없다.<Claim level="press" />[^s54]
+
+광대역 센서는 측정 셀에 산소를 옮기는 펌프 셀을 더한다. 작은 측정 공간의 상태를 목표값으로 되돌리는 데 필요한 전류의 크기와 방향을 읽는다. 계기판에 필요한 정보가 기준점의 어느 쪽인지에서 얼마나 떨어졌는지로 바뀌는 셈이다.<Claim level="press" />[^s18]
+
+[『세륨』의 자동차 촉매](../../cerium/catalyst/)와 연결해 보자. 한쪽에서 배기 상태를 알아내고, 다른 쪽에서는 배기 조성이 순간적으로 달라질 때 산소를 저장하거나 내준다. 같은 산소를 다루지만 두 산화물의 임무가 다르다.
+
+<Box kind="summary">
+
+1. 백금 전극에서 산소와 전자가 반응한다.
+2. YSZ에는 산소 이온이 흐른다.
+3. 산소 분자 하나당 전자 네 개가 관여한다.
+4. 전압은 분압비의 로그에 비례한다.
+5. 광대역 센서는 펌프 전류를 읽는다.
+
+</Box>
+
+<Quiz
+  q="온도가 같을 때 기준과 시료의 산소 분압비가 10에서 100으로 변했다. 이상적인 개방 전압은?"
+  choices={["두 배가 된다","열 배가 된다","절반이 된다","그대로 남는다"]}
+  answer={0}
+  why="100의 로그는 10의 로그의 두 배다. 전압은 분압비 자체가 아니라 그 로그에 비례한다."
+/>
+
+[^s55]: [NO Detection by Pulsed Polarization of Lambda Probes, YSZ 산소 센서의 네른스트 식과 전극 설명](https://pmc.ncbi.nlm.nih.gov/articles/PMC3892819/pdf/#page=2) (2026-12-18 확인).
+
+[^s17]: [미국 에너지부·PNNL · Solid Oxide Fuel Cell and Power System Development, YSZ와 산소 빈자리](https://www.energy.gov/sites/prod/files/2014/03/f10/apu2011_9_chick.pdf#page=26) (2026-12-18 확인).
+
+[^s77]: [NIST · CODATA recommended values of the fundamental physical constants, 기체상수와 패러데이 상수](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=958143#page=44) (2026-12-18 확인).
+
+[^s54]: [NGK·NTK · Lambda Sensor Catalogue, 농후·희박 조건의 전압 예시](https://www.ngkntk.com/fileadmin/middle_east/downloads/lambda_catalogue_2017-18.pdf#page=5) (2026-12-18 확인).
+
+[^s18]: [Bosch Mobility · Wideband lambda sensor, 측정 셀과 펌프 셀](https://www.bosch-mobility.com/en/solutions/sensors/wideband-lambda-sensor/) (2026-12-18 확인).

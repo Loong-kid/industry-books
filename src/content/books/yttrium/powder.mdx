@@ -1,0 +1,65 @@
+---
+title: "순도 5N인 분말 한 포대의 내용"
+part: p1
+order: 5
+question: "순도가 똑같은 산화이트륨 두 종류가 왜 코팅 장비에서 다르게 움직일까?"
+goals: ["용액에서 이트륨을 분리해 분말을 얻는 경로를 그린다.","순도와 입도, 산화물과 금속의 질량 기준을 구별한다."]
+status: draft
+updated: 2026-12-18
+asOf: 2026-12-18
+---
+
+정련 공장은 투명한 용액에서 출발해 흰 가루를 보낸다. 유진은 공급사 두 곳의 성적서에 똑같이 적힌 99.999%라는 숫자를 보고도 두 분말을 같은 품번으로 묶지 않았다.
+
+## 물과 유기용매를 오가는 이온
+
+광석을 분해한 용액의 Y³⁺는 무거운 희토류 이온과 거동이 비슷하다. 특정 원소를 붙잡는 추출제를 유기용매에 녹여 물과 접촉시키면 원소별로 넘어가는 비율이 조금씩 다르다. 추출제의 종류와 산도를 바꾸면 Y가 어느 희토류와 함께 움직이는지도 달라진다. 이온 반지름 표의 순서만으로 모든 공정의 분리 순서를 예측하기 어렵다.<Claim level="peer" />[^s7]
+
+여러 단을 거쳐 목표 성분을 모은 다음 따라온 불순물을 씻고, 다시 새 수용액으로 옮긴다. 침전과 여과, 세척과 가열을 거쳐 산화물을 얻는다. 높은 순도가 필요한 곳에서는 남아 있는 다른 희토류 외에 철이나 알칼리 금속처럼 적어도 문제가 될 수 있는 성분을 따로 분석한다.<Claim level="peer" />[^s7][^s102][^s69]
+
+## 5N에서 빠지기 쉬운 두 가지
+
+<Term en="five nines" tip="숫자 9가 다섯 개인 99.999% 순도 표기다.">5N</Term>이 제품 전체에 대한 질량 기준이라면 나머지는 최대 0.001%, 10ppm이다. 1kg에 불순물이 총 10mg까지라는 뜻이다. 그런데 총희토류산화물 가운데 Y₂O₃의 비율만 표시했다면 물과 희토류가 아닌 불순물은 그 분모 밖에 있을 수 있다.[^calc]
+
+또 총량이 같아도 불순물의 종류와 위치는 다르다. 평균 농도가 낮은 분말에 간혹 큰 이물질이 있다면 작은 시료 한 번으로 놓칠 수 있다. 성적서의 분석 대상, 검출한계, 시료를 뽑은 위치를 확인한다.
+
+## 산소 무게와 알갱이 크기
+
+원자량을 Y 88.906, O 16.00으로 반올림하면 Y₂O₃ 한 몰은 225.812g이다. 이 중 Y는 177.812g, 약 78.74%다. 금속 환산량은 원소 기준 통계와 비교할 때 쓰고, 산화물로 코팅할 때는 산소까지 포함한 무게로 발주한다.<Claim level="official" />[^s1][^s100]
+
+<YLab mode="purity" />
+
+입도 성적서의 <Term en="median particle diameter, D50" tip="정해진 기준의 누적 입도 분포에서 50%가 되는 직경이다.">중앙 입경</Term>은 평균과 다르다. 부피 기준인지 개수 기준인지에 따라 같은 가루에서도 값이 달라진다. D50이 같아도 굵은 쪽 꼬리와 뭉침, 입자 내부 기공이 다르면 분사 중에 가열되고 날아가는 정도가 달라진다. [7장](../coating/)에서 그 분말을 벽에 붙여 본다.<Claim level="peer" />[^s10][^s12]
+
+<Box kind="summary">
+
+1. 분리 순서는 추출 조건에 따라 달라진다.
+2. 산화물은 침전과 열처리를 거쳐 얻을 수 있다.
+3. 5N에는 순도의 분모가 필요하다.
+4. Y₂O₃의 약 78.74%가 Y다.
+5. 중앙 입경만으로 입도 분포를 알 수 없다.
+
+</Box>
+
+<Quiz
+  q="제품 전체 질량 기준 순도가 정확히 99.999%인 분말 1kg에서 나머지 성분의 총량은?"
+  choices={["10mg","1mg","100mg","1,000mg"]}
+  answer={0}
+  why="남은 비율 0.001%는 질량 분율 0.00001이다. 1kg은 100만 mg이므로 10mg이 된다."
+/>
+
+[^s7]: [A review on yttrium solvent extraction chemistry and separation process, Journal of Rare Earths](https://www.sciencedirect.com/science/article/pii/S1002072117608883) (2026-12-18 확인).
+
+[^s102]: [Design of Multi-Stage Solvent Extraction Process for Separation of Rare Earth Elements (2023)](https://www.mdpi.com/2673-6489/3/3/31) (2026-12-18 확인).
+
+[^s69]: [Integrated process for the recovery of yttrium and europium from CRT phosphor waste, 혼합 산화물 회수 연구](https://pmc.ncbi.nlm.nih.gov/articles/PMC9059565/) (2026-12-18 확인).
+
+[^calc]: 이 책의 비교용 가정과 계산이다. 실측 수율이나 시세를 뜻하지 않는다(2026-12-18).
+
+[^s1]: [국제원자량위원회(CIAAW) · 이트륨 표준 원자량과 동위원소](https://www.ciaaw.org/yttrium.htm) (2026-12-18 확인).
+
+[^s100]: [CIAAW · Standard Atomic Weights, 산소 원자량 구간](https://www.ciaaw.org/atomic_weights4.htm) (2026-12-18 확인).
+
+[^s10]: [Contamination Particles and Plasma Etching Behavior of Atmospheric Plasma Sprayed Y₂O₃ and Yttrium Oxyfluoride Coatings, Coatings 9, 102 (2019), 그림 5·6 및 결론](https://www.mdpi.com/2079-6412/9/2/102) (2026-12-18 확인).
+
+[^s12]: [Characteristics of plasma-resistant Y₂O₃ powder coatings, 코팅 형성 및 침식 연구](https://www.sciencedirect.com/science/article/pii/S0272884225027348) (2026-12-18 확인).

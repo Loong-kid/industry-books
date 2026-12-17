@@ -1,0 +1,63 @@
+---
+title: "가루를 녹여 뿌릴까, 그대로 부딪칠까"
+part: p2
+order: 7
+question: "같은 Y₂O₃를 썼는데도 한 코팅에서만 모서리가 먼저 깨지는 이유는 무엇일까?"
+goals: ["용사와 에어로졸 증착, 물리적 기상 증착의 차이를 구별한다.","면적과 두께에서 필요한 분말량을 계산한다."]
+status: draft
+updated: 2026-12-18
+asOf: 2026-12-18
+---
+
+라이너를 납품할 업체가 코팅 단면 사진 두 장을 보냈다. 한쪽에는 얇고 납작한 조각들이 겹쳐 있고 다른 쪽에는 아주 작은 결정이 빽빽하다. 둘 다 분석표의 첫 줄은 Y₂O₃다.
+
+## 벽을 만드는 플라스마와 벽을 깎는 플라스마
+
+<Term en="atmospheric plasma spraying, APS" tip="고온 플라스마로 분말을 녹이거나 부드럽게 해 표면에 분사하고 쌓는 공법이다.">대기 플라스마 용사</Term>에서는 뜨거운 입자가 부품에 부딪쳐 퍼지고 식는다. 뒤에서 온 입자가 그 위에 겹친다. 덜 녹은 입자나 층 사이 틈, 급격한 냉각 때 생긴 균열이 남을 수 있다. 웨이퍼 식각에 쓰는 저압 플라스마와 장치도 목적도 다르다.<Claim level="peer" /> <Claim level="press" />[^s10][^s12][^s65]
+
+<Term en="aerosol deposition, AD" tip="기체에 실린 미세 고체 입자를 고속으로 충돌시켜 막을 형성하는 방법이다.">에어로졸 증착</Term>은 분말을 전부 녹이지 않는다. 충돌 때 작은 입자가 깨지고 변형되며 치밀한 층을 만든다. 밑바탕 재료의 상태와 중간층은 표면의 평탄도와 부착력에 영향을 줄 수 있다.<Claim level="press" /> <Claim level="peer" />[^s65][^s71]
+
+물리적 기상 증착(PVD)은 진공에서 원료를 증발시키거나 이온으로 때려 원자 단위에 가까운 상태로 내보낸 뒤 표면에 받는다. 공급 입자의 크기와 들어오는 방향이 달라지므로 깊은 구멍과 모서리에 평면과 같은 두께가 생기는지 따로 확인한다.<Claim level="press" />[^s65]
+
+## 200μm를 저울 눈금으로 바꾸다
+
+코팅 면적이 0.50m²이고 평균 두께가 200μm라면 막 부피는 100cm³다. 치밀한 이트리아의 밀도 약 5.01g/cm³를 계산용으로 5.00으로 반올림하고 기공이 부피의 5%라고 가정한다. 완성 막에는 475g이 들어간다.<Claim level="peer" />[^s80] [^calc]
+
+분사한 분말의 절반만 합격한 막으로 남는다면 950g을 준비한다. 이때의 <Term en="deposition efficiency" tip="공급한 분말 질량 중 목표 부위의 유효 코팅으로 남은 몫이다.">부착 효율</Term>은 부착력과 다르다. 분말을 많이 붙여 놓았어도 잘 벗겨진다면 부착력 시험에서 탈락한다.[^calc]
+
+<YLab mode="coat" />
+
+## 기공이 적으면 무조건 좋을까
+
+2025년 연구는 대기 플라스마 용사로 만든 이트리아 코팅을 불소계 플라스마에 노출했다. 연마한 고밀도 시편에서는 두꺼운 Y–F 반응층의 형성과 더 큰 재료 손실, Y 이온 용출이 함께 관찰됐다. 치밀도와 표면을 어떻게 마무리했는지가 함께 영향을 준 사례다. 빈틈을 줄였다는 성적만으로 수명을 확정하기 어렵다.<Claim level="peer" />[^s44]
+
+<Box kind="summary">
+
+1. 용사에서는 가열된 입자가 퍼져 쌓인다.
+2. AD는 고체 입자의 충돌을 쓴다.
+3. PVD는 진공에서 이동한 물질을 표면에 받는다.
+4. 부착 효율과 부착력은 다른 값이다.
+5. 밀도와 표면 마무리를 함께 평가한다.
+
+</Box>
+
+<Quiz
+  q="합격한 코팅의 무게가 475g이고 부착 효율이 50%다. 새로 투입한 분말량은?"
+  choices={["950g","237.5g","475g","712.5g"]}
+  answer={0}
+  why="투입분의 절반이 475g이다. 기공률은 완성 코팅의 무게에 이미 반영되어 있다."
+/>
+
+[^s10]: [Contamination Particles and Plasma Etching Behavior of Atmospheric Plasma Sprayed Y₂O₃ and Yttrium Oxyfluoride Coatings, Coatings 9, 102 (2019), 그림 5·6 및 결론](https://www.mdpi.com/2079-6412/9/2/102) (2026-12-18 확인).
+
+[^s12]: [Characteristics of plasma-resistant Y₂O₃ powder coatings, 코팅 형성 및 침식 연구](https://www.sciencedirect.com/science/article/pii/S0272884225027348) (2026-12-18 확인).
+
+[^s65]: [코미코 · 반도체 부품 특수코팅 공법과 소재별 제품표](https://komico.com/kr/business/business_02.php) (2026-12-18 확인).
+
+[^s71]: [Effect of Interlayer on Flatness and Adhesion of Aerosol-Deposited Yttrium Oxide Coating, 계면과 부착력 연구](https://pmc.ncbi.nlm.nih.gov/articles/PMC11278276/) (2026-12-18 확인).
+
+[^s80]: [Polymers 16, 131 (2024), Y₂O₃ 물성표](https://www.mdpi.com/2073-4360/16/1/131/pdf?version=1703988727#page=3) (2026-12-18 확인).
+
+[^calc]: 이 책의 비교용 가정과 계산이다. 실측 수율이나 시세를 뜻하지 않는다(2026-12-18).
+
+[^s44]: [Effect of coating density on plasma etch resistance and material loss of Y₂O₃ coatings, Applied Surface Science (2025)](https://www.sciencedirect.com/science/article/pii/S0169433225019610) (2026-12-18 확인).

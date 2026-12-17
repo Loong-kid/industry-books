@@ -1,0 +1,67 @@
+---
+title: "액체질소보다 따뜻한 초전도체"
+part: p4
+order: 19
+question: "지르코니아에서는 유용했던 산소 빈자리가 YBCO에서도 많을수록 좋을까?"
+goals: ["1987년 실험의 의미를 액체질소의 끓는점과 비교한다.","사슬과 평면 사이에서 산소가 맡는 역할을 설명한다."]
+status: draft
+updated: 2026-12-18
+asOf: 2026-12-18
+---
+
+1987년 우와 동료들이 발표한 논문 제목에는 뒤에 유명해진 YBa₂Cu₃O₇이라는 화학식이 없다. 여러 상이 섞인 이트륨·바륨·구리·산소 계와 상압에서의 93K라는 숫자가 있다. 여러 결정이 섞인 시료에서 초전도 신호를 보는 일과 그중 어느 결정이 신호를 내는지 밝히는 일 사이에는 간격이 있다.<Claim level="peer" />[^s26]
+
+## 온도계에 선을 두 개 긋는다
+
+1기압에서 액체질소의 끓는점은 약 77.3K다. 93K는 섭씨로 약 영하 180도이지만 질소가 끓는 온도보다 15.7K 높다. 액체질소 온도까지 식히면 초전도 전이가 일어나는 온도 아래로 들어갈 수 있다. 고온 초전도체라는 말이 실험실에서 지닌 의미다.<Claim level="official" /> <Claim level="peer" />[^s98][^s26]
+
+<Term en="critical temperature, Tc" tip="주어진 조건에서 물질이 초전도 상태로 전이하는 온도다.">임계온도</Term>를 찾을 때 연구자는 전류를 흘려 두 지점의 전압차를 재고, 자기장을 가한 상태에서 온도를 낮추며 자화도 잰다. 전류가 통할 길 하나만 이어져도 전압차가 사라질 수 있어서다. 약한 자기장을 내부에서 밀어내는 마이스너 효과를 함께 조사하면 시료가 어느 정도까지 초전도 상태가 됐는지 판단할 단서를 얻는다.<Claim level="official" />[^s93]
+
+## 123이라는 별명
+
+YBCO의 대표 조성은 YBa₂Cu₃O₇₋δ다. 앞의 금속 원자 수가 1대 2대 3이라 Y123이라고도 부른다. δ는 산소 일곱 개를 기준으로 화학식 단위당 평균 몇 개가 모자라는지를 나타낸다. 예를 들어 δ가 0.1이면 평균 산소 수는 6.9개다.
+
+| 결정 안의 위치 | 전기적 성질을 읽는 단서 |
+|---|---|
+| 두 CuO₂ 평면 사이 | Y³⁺가 들어가 층상 구조와 전하 균형에 참여한다 |
+| CuO₂ 평면 | 초전도 전류가 특히 잘 흐르는 방향을 이룬다 |
+| 구리와 산소로 된 사슬 | 산소 점유와 배열에 따라 평면으로 옮겨가는 전하가 달라진다 |
+
+산소를 덜어 내면 사슬이 끊기고 평면에서 전류를 나를 양전하 운반자, 즉 정공의 농도가 달라진다. 산소가 크게 부족해지면 결정의 대칭성도 달라지고 초전도성이 사라질 수 있다. 산소 수가 같아도 사슬의 정렬 정도를 살펴야 한다.<Claim level="peer" />[^s28][^s57]
+
+[지르코니아의 빈자리](../vacancies/)는 산소 이온이 옮겨갈 공간이었다. 여기서는 산소가 어느 자리에 얼마나 들어 있는지가 전자의 상태를 바꾼다. 이트륨도 YSZ에서는 일부 지르코늄을 대신하지만 Y123에서는 결정의 정해진 한 층을 차지한다.
+
+## 자석 안에서는 온도계만 볼 수 없다
+
+YBCO와 같은 제2종 초전도체에서는 일정한 범위의 자기장이 작은 소용돌이 형태로 들어온다. 전류가 이 소용돌이를 움직이면 전압이 생기고 에너지를 잃는다. 결함에 붙들어 움직임을 막는 현상이 <Term en="flux pinning" tip="초전도체의 결함 등이 자속 소용돌이의 움직임을 억제하는 현상이다.">자속 고정</Term>이다. 다음 장에서 결함을 일부러 만들고도 어떤 결함은 극도로 꺼리는 이유가 여기에 있다.<Claim level="peer" /> <Claim level="press" />[^s103][^s58]
+
+<Box kind="summary">
+
+1. 1987년의 93K 보고는 혼합상 시료에서 나왔다.
+2. 액체질소의 끓는점은 1기압에서 약 77.3K다.
+3. 전기 측정과 자기 측정은 다른 증거를 준다.
+4. 사슬의 산소 배열은 평면의 전하에 영향을 준다.
+5. 자속 소용돌이가 움직이면 손실이 생긴다.
+
+</Box>
+
+<Quiz
+  q="YBa₂Cu₃O₇₋δ에서 δ가 0.2일 때 화학식 단위당 평균 산소 수는?"
+  choices={["6.8개","7.2개","6.2개","7.0개"]}
+  answer={0}
+  why="기준인 일곱 자리에서 산소가 평균 0.2개 부족하다. 산소의 배열은 이 숫자만으로 정해지지 않는다."
+/>
+
+[^s26]: [Wu 외 · Superconductivity at 93 K in a new mixed-phase Y–Ba–Cu–O compound system at ambient pressure, Physical Review Letters (1987)](https://link.aps.org/pdf/10.1103/PhysRevLett.58.908#page=1) (2026-12-18 확인).
+
+[^s98]: [NIST · Cryogen Safety, 1기압에서 질소의 끓는점 표](https://www.nist.gov/system/files/documents/2025/12/11/FINAL-MOD--NIST%20S%207101-52_Cryogen%20Safety_062223.pdf#page=18) (2026-12-18 확인).
+
+[^s93]: [미국 에너지부 · DOE Explains Superconductivity, 전기 저항과 자기장](https://www.energy.gov/science/doe-explainssuperconductivity) (2026-12-18 확인).
+
+[^s28]: [Condensed-matter chemistry, from materials to living organisms, YBCO의 산소량과 결정 구조](https://pmc.ncbi.nlm.nih.gov/articles/PMC8291484/) (2026-12-18 확인).
+
+[^s57]: [Self-doping processes between planes and chains in YBa₂Cu₃O₆.₉, 구리 산화물의 전하 이동](https://pmc.ncbi.nlm.nih.gov/articles/PMC4228345/) (2026-12-18 확인).
+
+[^s103]: [Nature · Motion of vortices in superconductors, 자속 소용돌이와 에너지 손실](https://www.nature.com/articles/16826) (2026-12-18 확인).
+
+[^s58]: [SuperPower · 2G HTS Wire Specification, REBCO 선재 구조와 임계전류 조건](https://www.superpower-inc.com/specification.aspx) (2026-12-18 확인).

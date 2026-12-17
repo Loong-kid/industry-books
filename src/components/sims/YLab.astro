@@ -1,0 +1,165 @@
+---
+const labs = {
+  purity:{title:'한 포대에 든 이트륨과 불순물',guide:'전체 질량 기준으로 불순물이 규격의 상한까지 들었다고 가정한다.',fields:[['분말',1,25,1,1,'kg'],['순도의 9 개수',3,6,5,1,'N']],tasks:['5N에서 10kg 한 포대의 불순물 상한을 확인한다.','6N으로 바꾸면 상한이 어떻게 달라지는지 본다.'],note:'산소는 산화이트륨의 구성 성분이다. 불순물은 Y를 포함하지 않는다고 놓았다.'},
+  coat:{title:'벽에 남은 무게와 투입한 무게',guide:'같은 두께를 목표로 부착 효율과 기공률을 조절한다.',fields:[['도포 면적',0.1,1,0.5,0.05,'m²'],['두께',50,400,200,10,'μm'],['기공률',0,20,5,1,'%'],['부착 효율',20,100,50,5,'%']],tasks:['부착 효율만 100%로 바꾼다.','두께를 두 배로 바꾸고 필요한 분말량을 확인한다.'],note:'치밀한 산화이트륨의 밀도를 5.00g/cm³로 반올림했다. 두께는 전체 면적에서 일정하다.'},
+  particles:{title:'한 조각이 여덟 조각이 되면',guide:'지름 1μm인 구 한 개와 같은 부피를 더 작은 같은 크기의 구로 나눈다.',fields:[['새 입자 지름',0.05,1,0.5,0.05,'μm'],['검출 하한',0.1,0.5,0.2,0.05,'μm']],tasks:['지름을 0.5μm에서 0.25μm로 줄인다.','0.15μm까지 내려 센서가 놓치는 경우를 본다.'],note:'입자 수는 부피로 환산한 값이다. 하한 이상을 모두 세는 이상적인 센서를 가정했다. 실제 입도 분포와 검출 효율은 제외했다.'},
+  yield:{title:'결함이 하나도 없는 다이의 비율',guide:'동일한 결함 밀도에서 다이의 유효 면적을 키워 본다.',fields:[['유효 면적',0.1,4,0.5,0.1,'cm²'],['결함 밀도',0.01,1,0.1,0.01,'개/cm²']],tasks:['면적만 2cm²로 늘린다.','결함 밀도를 낮춰 수율을 회복해 본다.'],note:'치명적인 결함이 독립적으로 고르게 분포한 포아송 모형이다. 실제 칩의 검사 결과나 배기관 입자 수를 넣은 값은 아니다.'},
+  vacancy:{title:'산화물 100몰 안의 빈자리',guide:'산화이트륨을 넣은 몰수만큼 지르코니아를 뺀다.',fields:[['이트리아',0,20,8,0.1,'몰%']],tasks:['3몰%와 8몰%에서 빈자리 비율을 비교한다.','8중량%에 가까워지는 지점을 찾는다.'],note:'이상적인 형석형 격자의 전하 균형만 계산한다. 이동도와 상 안정성은 예측하지 않는다.'},
+  sensor:{title:'분압비가 열 배씩 커질 때의 전압',guide:'두 기체의 산소 분압비를 10의 거듭제곱으로 나타낸다.',fields:[['절대온도',700,1200,1000,10,'K'],['분압비의 상용로그',0,20,1,1,'']],tasks:['상용로그가 2이면 분압비는 100이다. 전압을 비교한다.','같은 분압비에서 온도를 800K로 내린다.'],note:'이상적인 개방회로 농도 전지다. 전극 방향을 뒤집으면 부호가 바뀐다. 실제 광대역 센서의 출력과는 차이가 있다.'},
+  thermal:{title:'세라믹 한 층의 온도차',guide:'코팅 바깥을 기준으로 안쪽까지의 온도 하강을 읽는다.',fields:[['열유속',0.1,1.5,0.6,0.1,'MW/m²'],['두께',50,400,200,10,'μm'],['열전도율',0.5,3,1.5,0.1,'W/(m·K)']],tasks:['열전도율을 3으로 올린다.','막을 더 두껍게 만들어 원래 온도차로 돌아온다.'],note:'평면 정상 열전도 모형이다. 막 밖의 가스와 냉각 유로에서 생기는 온도차는 제외했다.'},
+  laser:{title:'광자 하나에서 남는 에너지',guide:'펌프 빛과 발진 빛의 파장을 바꾸며 흡수 에너지의 행방을 살핀다.',fields:[['펌프 파장',780,980,808,1,'nm'],['발진 파장',1000,1100,1064,1,'nm']],tasks:['940nm와 1,030nm의 조합으로 바꾼다.','초기화해 Nd:YAG 예시와 비교한다.'],note:'광자 일대일의 에너지 수지다. 선택한 모든 조합에서 실제로 발진하는 것은 아니다.'},
+  price:{title:'산화물과 금속의 가격 기록',guide:'중국 본선인도 기준으로 두 제품을 각각 1kg씩 살 때의 연평균 단가를 읽는다.',fields:[['연도',2021,2025,2025,1,'년']],tasks:['2022년과 2023년의 두 가격을 비교한다.','2025년의 제품 단가와 함유 Y 기준 단가를 대조한다.'],note:'USGS 광물 요약집 2026년판. 2025년은 추정치다. 함유량 환산은 순수 산화물을 가정했다. 유럽 창고 재고는 포함하지 않았다.'},
+  ledger:{title:'기존품 A에서 후보 B로 바꿀까',guide:'정비와 작업에 든 비용에 양품 감소로 잃은 공헌이익을 더한다.',fields:[['B 교체 간격',400,1000,750,10,'시간'],['B 부품·작업비',200,700,400,10,'만원/회'],['장비 정지 비용',0,100,50,5,'만원/시간'],['B 수율 하락',0,0.5,0.2,0.01,'%p']],tasks:['수율 하락을 0으로 바꿔 최대 절감액을 읽는다.','정지 비용과 교체 간격을 바꿔 어느 쪽이 유리한지 살핀다.'],note:'가상 장비 한 대의 장기 평균이다. A는 500시간, 회당 300만원이다. 양쪽 모두 연 6,000시간 사용하며 정비는 8시간이다. 다이 100만 개에 양품 하나당 1만원을 적용한다.'},
+} as const
+interface Props { mode: keyof typeof labs }
+const { mode } = Astro.props
+const lab = labs[mode]
+---
+<figure class="yt-lab" data-mode={mode}>
+  <figcaption>{lab.title}</figcaption>
+  <div class="yt-panel">
+    <div>{lab.guide}</div>
+    <div class="yt-controls">
+      {lab.fields.map(([label,min,max,value,step,unit]) =>
+        <label><span>{label}</span><output>{value}{unit}</output>
+          <input type="range" aria-label={label} data-unit={unit} min={min} max={max} value={value} step={step}/>
+        </label>)}
+    </div>
+    <div class="yt-viz" aria-hidden="true"></div>
+    <div class="yt-result" aria-live="polite"></div>
+    <ol class="yt-tasks">{lab.tasks.map(task => <li>{task}</li>)}</ol>
+    <div class="yt-note"><span>{lab.note}</span><button type="button">초기화</button></div>
+  </div>
+</figure>
+<style>
+  .yt-lab{margin:2rem 0;border:1px solid #879ba377;border-radius:12px;overflow:hidden;font-size:1rem;line-height:1.6;word-break:keep-all;font-variant-numeric:tabular-nums}
+  .yt-lab figcaption{background:#343654;color:#fff;text-align:left;margin:0;font-weight:700;font-size:1.15rem;padding:.75rem 1.1rem}
+  .yt-panel{display:grid;gap:1rem;padding:clamp(.7rem,3vw,1.2rem);grid-template-columns:minmax(0,1fr)}
+  .yt-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.7rem 1.6rem}
+  label{display:grid;grid-template-columns:1fr auto;gap:.25rem;font-size:.97rem}
+  output,.yt-result{font-weight:700}
+  input{grid-column:1/-1;width:100%;height:24px;margin:0;accent-color:#138378;cursor:pointer}
+  .yt-viz{background:#222740;border-radius:8px}
+  .yt-viz :global(svg){display:block;width:100%;max-height:300px;margin:auto;font:15px system-ui,sans-serif}
+  .yt-lab .yt-tasks{font-size:.94rem;margin:0;padding-left:1.4rem}
+  .yt-note{display:flex;align-items:center;gap:.8rem;font-size:.91rem}
+  button{font:inherit;padding:.45rem .7rem;color:inherit;background:transparent;border:1px solid #82989a;border-radius:7px;white-space:nowrap;cursor:pointer}
+  button:hover{background:#10685c;color:white}
+</style>
+<script>
+for (const root of document.querySelectorAll<HTMLElement>('.yt-lab')) {
+  const inputs=Array.from(root.querySelectorAll('input'))
+  const viz=root.querySelector<HTMLElement>('.yt-viz')!
+  const result=root.querySelector<HTMLElement>('.yt-result')!
+  const mint='#70e6ca', gold='#ffc273', ink='#f0f7f8'
+  const fmt=(n:number,d=2)=>n.toLocaleString('ko-KR',{maximumFractionDigits:d})
+  const label=(x:number,y:number,s:string,c=ink,anchor='start')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${c}">${s}</text>`
+  const line=(x1:number,y1:number,x2:number,y2:number,c='#54727e')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}"/>`
+  const path=(points:string[],c:string)=>`<polyline points="${points.join(' ')}" stroke="${c}" stroke-width="3" fill="none"/>`
+  function update(){
+    const [a,b,c,d]=inputs.map(i=>{
+      const value=i.value+i.dataset.unit
+      i.closest('label')!.querySelector('output')!.value=value
+      i.setAttribute('aria-valuetext',value)
+      return i.valueAsNumber
+    })
+    let svg='',out='',height=212
+    function bars(rows:[string,number,string][],max:number){
+      height=rows.length*61+15
+      rows.forEach(([name,v,unit],i)=>{
+        const y=29+i*61, color=i===1?gold:mint
+        svg+=label(18,y,name)+label(382,y,fmt(v,3)+unit,color,'end')+
+          `<rect x="18" y="${y+10}" width="364" height="10" rx="5" fill="#414966"/><rect x="18" y="${y+10}" width="${364*v/max}" height="10" rx="5" fill="${color}"/>`
+      })
+    }
+    function curve(name:string,unit:string,xmax:number,x:number,f:(v:number)=>number,max:number){
+      const px=(v:number)=>48+320*v/xmax, py=(v:number)=>165-116*f(v)/max
+      svg=label(18,24,name)+label(382,24,fmt(f(x))+unit,gold,'end')+
+        line(48,44,48,165)+line(48,165,368,165)+
+        path(Array.from({length:101},(_,j)=>[px(xmax*j/100),py(xmax*j/100)].join(',')),mint)+
+        line(px(x),165,px(x),py(x),gold)+
+        '<circle cx="'+px(x)+'" cy="'+py(x)+'" r="5" fill="'+gold+'"/>'+
+        label(48,188,'0',ink,'middle')+label(368,188,fmt(xmax),ink,'middle')
+    }
+    switch(root.dataset.mode){
+      case 'purity':{
+        const rest=a*10**(-b),oxide=a-rest,metal=oxide*177.812/225.812
+        bars([['순수 산화물',oxide,'kg'],['그 안의 Y',metal,'kg'],['그 안의 산소',oxide-metal,'kg']],a)
+        out=b+'N에서 불순물 상한은 '+fmt(rest*1e6)+'mg이다. 산화물 속 Y는 약 '+fmt(metal,5)+'kg이다.'
+        break
+      }
+      case 'coat':{
+        const mass=5*a*b*(1-c/100),feed=mass*100/d
+        bars([['총투입',feed,'g'],['코팅으로 남은 양',mass,'g'],['나머지',feed-mass,'g']],feed)
+        out='막 부피 '+fmt(a*b)+'cm³에 산화이트륨 '+fmt(mass)+'g이 남는다. 분말 '+fmt(feed)+'g을 준비한다.'
+        break
+      }
+      case 'particles':{
+        const n=1/a**3,hit=a>=b
+        svg=label(100,30,'원래 지름 1μm',ink,'middle')+label(300,30,'새 지름 '+fmt(a)+'μm',ink,'middle')+
+          '<circle cx="100" cy="109" r="55" fill="'+mint+'"/><circle cx="300" cy="109" r="'+55*a+'" fill="'+gold+'"/>'+
+          line(300-55*b,176,300+55*b,176,gold)+label(300,199,'검출 하한 폭',gold,'middle')+label(100,199,'입자 한 개씩 비교',mint,'middle')
+        out='같은 부피는 약 '+fmt(n)+'개분이다. 하한 '+fmt(b)+'μm에서 '+(hit?'모두 검출한다.':'한 개도 잡히지 않는다.')
+        break
+      }
+      case 'yield':{
+        const f=(x:number)=>100*Math.exp(-x*b)
+        curve('예상 수율','%',4,a,f,100)
+        svg+=label(200,189,'유효 면적 (cm²)',ink,'middle')
+        out='다이당 기대 결함 수는 '+fmt(a*b,3)+'개다. 예상 수율은 '+fmt(f(a))+'%, 1만 개 중 양품은 약 '+fmt(Math.round(100*f(a)))+'개다.'
+        break
+      }
+      case 'vacancy':{
+        const slots=2*(100+a),mass=100*a*225.812/(a*225.812+(100-a)*123.222)
+        bars([['산화물 기준 이트리아',a,'몰%'],['질량 기준 이트리아',mass,'중량%'],['산소 자리 중 빈자리',100*a/slots,'%']],35)
+        out='산소 자리 '+fmt(slots)+'몰 중 '+fmt(a)+'몰이 비어 있다. 빈자리 비율은 '+fmt(100*a/slots)+'%, 이트리아는 '+fmt(mass)+'중량%다.'
+        break
+      }
+      case 'sensor':{
+        const f=(x:number)=>1000*8.314462618*a*Math.LN10*x/(4*96485.33212)
+        curve('개방회로 전압','mV',20,b,f,1200)
+        svg+=label(200,189,'분압비의 상용로그',ink,'middle')
+        out='분압비 10의 '+b+'제곱에서 '+fmt(f(b),1)+'mV다. 분압비가 열 배 될 때마다 '+fmt(f(1),1)+'mV씩 오른다.'
+        break
+      }
+      case 'thermal':{
+        const diff=a*b/c
+        curve('표면 대비 온도 하강','K',400,b,x=>a*x/c,1200)
+        svg+=label(200,189,'막 두께 (μm)',ink,'middle')
+        out='막 양쪽 온도차는 '+fmt(diff)+'K다. 같은 조건에서 두께 100μm마다 '+fmt(a*100/c)+'K가 더 낮아진다.'
+        break
+      }
+      case 'laser':{
+        const frac=100*a/b
+        bars([['펌프 광자 에너지',100,'%'],['발진 광자 에너지',frac,'%'],['양자 결손',100-frac,'%']],100)
+        out='흡수한 빛 100W당 발진 빛에 실리는 에너지는 최대 초당 '+fmt(frac,1)+'J다. 양자 결손은 '+fmt(100-frac,1)+'%다.'
+        break
+      }
+      case 'price':{
+        const i=a-2021,oxide=[6,12,8,6,9],metal=[39,41,33,33,40],x=(j:number)=>48+76*j
+        svg=label(20,24,'산화물 5N 이상',mint)+label(200,24,'금속 3N 이상',gold)+label(382,24,'달러/kg',ink,'end')
+        for(const val of [0,20,40])svg+=line(40,166-val*3,370,166-val*3)+label(33,171-val*3,String(val),ink,'end')
+        svg+=line(x(i),36,x(i),169,ink)
+        for(const [series,col] of [[oxide,mint],[metal,gold]] as const){
+          svg+=path(series.map((v,j)=>x(j)+','+(166-3*v)),col)
+          series.forEach((v,j)=>{svg+='<circle cx="'+x(j)+'" cy="'+(166-3*v)+'" r="'+(j===i?6:3)+'" fill="'+col+'"/>'})
+        }
+        oxide.forEach((_,j)=>{svg+=label(x(j),193,String(2021+j),j===i?gold:ink,'middle')})
+        out=a+'년'+(i===4?' 추정':'')+' 단가는 산화물 '+oxide[i]+'달러, 금속 '+metal[i]+'달러다. 산화물 속 Y 1kg 기준으로는 약 '+fmt(oxide[i]*225.812/177.812)+'달러다.'
+        break
+      }
+      case 'ledger':{
+        const cycles=6000/a,base=12*(300+8*c),cost=cycles*(b+8*c),loss=10000*d,net=base-cost-loss
+        bars([['A 정비·정지',base,'만원'],['B 정비·정지',cost,'만원'],['B 양품 손실 포함',cost+loss,'만원']],Math.max(base,cost+loss))
+        out='B는 연평균 '+fmt(cycles)+'회 교체한다. '+(Math.abs(net)<0.0001?'두 비용이 같다.':(net>0?'B로 연간 ':'B를 쓰면 연간 ')+fmt(Math.abs(net))+'만원'+(net>0?'을 아낀다.':'이 더 든다.'))+(base>=cost?' 손익분기 수율 하락은 '+fmt((base-cost)/10000,4)+'%p다.':' 수율이 같아도 A가 유리하다.')
+        break
+      }
+    }
+    viz.innerHTML=`<svg viewBox="0 0 400 ${height}">${svg}</svg>`
+    result.textContent=out
+  }
+  root.addEventListener('input',update)
+  root.querySelector('button')!.addEventListener('click',()=>{inputs.forEach(i=>i.value=i.defaultValue);update()})
+  update()
+}
+</script>
