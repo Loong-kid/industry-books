@@ -43,6 +43,7 @@
 | 광물과 금속 | [디스프로슘](https://loong-kid.github.io/industry-books/dysprosium/) | 전기차 모터가 뜨거워질 때, 자석의 결정립을 지키는 중희토류 |
 | 광물과 금속 | [사마륨](https://loong-kid.github.io/industry-books/samarium/) | 벽 너머로 펌프를 돌리는 자석, 사마륨과 코발트가 열을 견디는 법 |
 | 광물과 금속 | [이트륨](https://loong-kid.github.io/industry-books/yttrium/) | 반도체 공장의 벽에서 터빈 날개와 초전도 자석까지 |
+| 광물과 금속 | [터븀](https://loong-kid.github.io/industry-books/terbium/) | 모터 한 대의 2.5그램, 자석의 가장자리와 녹색 빛 |
 | 광물과 금속 | [리튬](https://loong-kid.github.io/industry-books/lithium/) | 가장 가벼운 금속, 소금 사막과 돌산에서 배터리 양극재까지 |
 | 광물과 금속 | [니켈](https://loong-kid.github.io/industry-books/nickel/) | 열대의 붉은 흙에서 스테인리스와 배터리까지 |
 | 광물과 금속 | [은](https://loong-kid.github.io/industry-books/silver/) | 은본위의 돈에서 태양전지의 선까지 |

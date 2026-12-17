@@ -1,0 +1,167 @@
+---
+const labs = {
+  oxide:{title:'터븀 100kg을 받기 위한 주문량',guide:'필요한 원소량에서 산화물 무게로 거슬러 올라간다.',fields:[['필요한 터븀',10,200,100,5,'kg'],['제품 순도',95,100,100,0.01,'%'],['회수율',50,100,100,1,'%']],tasks:['회수율을 85%로 바꾼다.','제품 순도를 99.99%로 맞춰 25장과 대조한다.'],note:'Tb₄O₇ 기준이다. 순도는 수분과 이물을 포함한 제품 전체를 분모로 한다.'},
+  ore:{title:'광석 1톤에서 회수하는 터븀',guide:'세 비율을 각각 바꿔 원광 속 원소량과 최종 회수량을 비교한다.',fields:[['총희토류 품위',0.01,1,0.1,0.01,'%'],['그중 터븀',0.1,2,1.3,0.1,'%'],['회수율',10,100,70,1,'%']],tasks:['품위를 0.30%로, 터븀 몫을 0.9%로 바꾼다.','회수율을 낮춰 첫 광산의 기본값과 비교한다.'],note:'모두 원소 질량 기준인 가상 광산이다. 채굴과 처리 비용은 제외했다.'},
+  shell:{title:'결정립을 반으로 자른다면',guide:'화면에는 절단면을 그리고 숫자는 입체의 부피로 계산한다.',fields:[['결정립 지름',1,10,5,0.1,'μm'],['셸 두께',10,400,50,10,'nm']],tasks:['지름을 2.5μm로 줄인다.','셸 두께를 늘려 중심부 부피가 절반이 되는 조건을 찾아본다.'],note:'같은 지름의 완전한 구에 끊김 없는 셸을 가정했다. 그림은 바깥지름에 맞춰 확대한다.'},
+  depth:{title:'평판의 양면과 한쪽 면',guide:'양쪽에서 들어간 부분이 만나면 전체 두께에서 한 번만 센다.',fields:[['자석 두께',1,10,5,0.1,'mm'],['한 면의 도달 깊이',0,3,1,0.1,'mm'],['처리한 면',1,2,2,1,'개']],tasks:['처리하는 면을 하나로 줄인다.','양면 처리로 돌아가 두께가 2mm일 때 가운데를 본다.'],note:'폭과 길이가 충분히 큰 평판에서 농도 기준을 통과한 구간을 단순화했다. 옆면 효과는 제외했다.'},
+  comparison:{title:'같은 최종값을 다른 출발점과 비교하면',guide:'두 처리 후의 보자력을 논문 초록에 고정하고 공통 초기값을 바꾼다.',fields:[['처리 전 보자력',13,17,14.65,0.01,'kOe']],tasks:['초록의 14.65에서 두 증가율을 확인한다.','14.34로 바꾸고 논문이 쓴 증가율과 대조한다.'],note:'Qin 외의 초록을 검산한다. 14.34는 역산을 위한 가설이다. 슬라이더로 움직인 초기값은 새로운 측정 자료가 아니다.'},
+  lifetime:{title:'일부러 늦게 빛을 읽으면',guide:'처음에 원하는 신호는 1, 배경은 100이다. 세로축은 열 배씩 달라지는 로그 눈금이다.',fields:[['기다린 시간',0,160,100,1,'μs'],['신호 수명',200,2000,1000,50,'μs'],['배경 수명',8,40,10,1,'μs']],tasks:['기다린 시간을 0에서 시작해 두 곡선의 교점을 지난다.','배경 수명을 늘리면 어느 쪽이 오래 남는지 비교한다.'],note:'두 지수함수의 순간 세기다. 검출기를 열어 둔 시간과 장비 잡음은 반영하지 않았다.'},
+  faraday:{title:'왕복하면 편광이 얼마나 돌아갈까',guide:'노란 선은 한 번 통과한 방향이고 민트색 선은 편광자 없이 같은 결정을 왕복한 방향이다.',fields:[['자기장',0.1,2,1,0.05,'T'],['TGG 길이',2,35,20.14,0.01,'mm']],tasks:['자기장을 절반으로 바꾼다.','2T에서는 길이를 10.07mm로 조절한다.'],note:'1,064nm에서 베르데 상수 크기 39rad/(T·m)를 썼다. 각도는 장치에 고정한 기준으로 읽는다.'},
+  strain:{title:'막대 끝이 스프링을 밀 때',guide:'끝에 연결한 스프링이 단단해질수록 자유롭게 늘어날 때보다 이동 거리가 줄어든다.',fields:[['막대 길이',10,200,100,5,'mm'],['자유 변형률',100,1600,1400,50,'ppm'],['부하 강성 ÷ 막대 강성',0,5,1,0.1,'배']],tasks:['부하 강성을 0으로 만들어 자유 변위를 확인한다.','강성 비를 1로 놓고 길이를 두 배로 한다.'],note:'선형 모형에서 실제 변위는 자유 변위를 1과 강성 비의 합으로 나눈 값이다. 동적 공진과 이력은 제외했다.'},
+  price:{title:'두 산화물의 연평균 제품 단가',guide:'같은 연도에서 서로 다른 순도 규격의 제품 가격을 비교한다.',fields:[['연도',2021,2025,2025,1,'년']],tasks:['2022년의 두 제품 단가를 대조한다.','2024년과 2025년 사이에 각각 어느 방향으로 움직였는지 찾는다.'],note:'USGS 광물 요약집 2026년판. 2025년은 추정치다. 제품 1kg 기준이며 운송과 가공 비용을 따로 더하지 않았다.'},
+  ledger:{title:'모터 2만 대의 구매 결정',guide:'A는 Tb 100kg을, B는 Tb와 Dy를 각 50kg씩 확산원에 배정한다.',fields:[['가격 기준 연도',2021,2025,2025,1,'년'],['Tb 회수율',50,100,85,1,'%'],['Dy 회수율',50,100,85,1,'%'],['추가 공정비',0,8,2,0.05,'달러/대']],tasks:['추가 공정비를 3달러로 올린다.','가격 기준만 2022년으로 바꿔 결론이 달라지는지 본다.'],note:'21장의 연평균과 원소별 회수율을 쓴 가상 원가다. 기존 공통비와 불량 손실은 제외했다. 2025년 단가는 추정치다.'},
+} as const
+interface Props { mode: keyof typeof labs }
+const { mode } = Astro.props
+const lab = labs[mode]
+---
+<figure class="tb-lab" data-mode={mode}>
+  <figcaption>{lab.title}</figcaption>
+  <div class="tb-panel">
+    <div>{lab.guide}</div>
+    <div class="tb-controls">
+      {lab.fields.map(([label,min,max,value,step,unit]) =>
+        <label><span>{label}</span><output>{value}{unit}</output>
+          <input type="range" aria-label={label} data-unit={unit} min={min} max={max} value={value} step={step}/>
+        </label>)}
+    </div>
+    <div class="tb-viz" aria-hidden="true"></div>
+    <div class="tb-result" aria-live="polite"></div>
+    <ol class="tb-tasks">{lab.tasks.map(task => <li>{task}</li>)}</ol>
+    <div class="tb-note"><span>{lab.note}</span><button type="button">초기화</button></div>
+  </div>
+</figure>
+<style>
+  .tb-lab{margin:2rem 0;border:1px solid #879ba377;border-radius:12px;overflow:hidden;font-size:1rem;line-height:1.6;word-break:keep-all;font-variant-numeric:tabular-nums}
+  .tb-lab figcaption{background:#343654;color:#fff;text-align:left;margin:0;font-weight:700;font-size:1.15rem;padding:.75rem 1.1rem}
+  .tb-panel{display:grid;gap:1rem;padding:clamp(.7rem,3vw,1.2rem);grid-template-columns:minmax(0,1fr)}
+  .tb-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.7rem 1.6rem}
+  label{display:grid;grid-template-columns:1fr auto;gap:.25rem;font-size:.97rem}
+  output,.tb-result{font-weight:700}
+  input{grid-column:1/-1;width:100%;height:24px;margin:0;accent-color:#138378;cursor:pointer}
+  .tb-viz{background:#222740;border-radius:8px}
+  .tb-viz :global(svg){display:block;width:100%;max-height:300px;margin:auto;font:15px system-ui,sans-serif}
+  .tb-lab .tb-tasks{font-size:.94rem;margin:0;padding-left:1.4rem}
+  .tb-note{display:flex;align-items:center;gap:.8rem;font-size:.91rem}
+  button{font:inherit;padding:.45rem .7rem;color:inherit;background:transparent;border:1px solid #82989a;border-radius:7px;white-space:nowrap;cursor:pointer}
+  button:hover{background:#10685c;color:white}
+</style>
+<script>
+for (const root of document.querySelectorAll<HTMLElement>('.tb-lab')) {
+  const inputs=Array.from(root.querySelectorAll('input'))
+  const viz=root.querySelector<HTMLElement>('.tb-viz')!
+  const result=root.querySelector<HTMLElement>('.tb-result')!
+  const mint='#70e6ca', gold='#ffc273', ink='#f0f7f8'
+  const fmt=(n:number,d=2)=>n.toLocaleString('ko-KR',{maximumFractionDigits:d})
+  const label=(x:number,y:number,s:string,c=ink,anchor='start')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${c}">${s}</text>`
+  const line=(x1:number,y1:number,x2:number,y2:number,c='#54727e')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}"/>`
+  const path=(points:string[],c:string)=>`<polyline points="${points.join(' ')}" stroke="${c}" stroke-width="3" fill="none"/>`
+  function update(){
+    const [a,b,c,d]=inputs.map(i=>{
+      const value=i.value+i.dataset.unit
+      i.closest('label')!.querySelector('output')!.value=value
+      i.setAttribute('aria-valuetext',value)
+      return i.valueAsNumber
+    })
+    let svg='',out='',height=212
+    function bars(rows:[string,number,string][],max:number){
+      height=rows.length*61+15
+      rows.forEach(([name,v,unit],i)=>{
+        const y=29+i*61, color=i===1?gold:mint
+        svg+=label(18,y,name)+label(382,y,fmt(v,3)+unit,color,'end')+
+          `<rect x="18" y="${y+10}" width="364" height="10" rx="5" fill="#414966"/><rect x="18" y="${y+10}" width="${364*v/max}" height="10" rx="5" fill="${color}"/>`
+      })
+    }
+    const tb=[1340,2050,1300,812,1010],dy=[410,382,330,257,239],frac=635.7/747.7
+    const circle=(x:number,y:number,r:number,color:string)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>'
+    const rect=(x:number,y:number,w:number,h:number,color:string)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+color+'"/>'
+    switch(root.dataset.mode){
+      case 'oxide':{
+        const need=a/frac/(b/100)/(c/100)
+        bars([['산화물 제품',need,'kg'],['제품 안의 Tb',a*100/c,'kg'],['회수한 Tb',a,'kg']],need)
+        out='제품 '+fmt(need)+'kg이 필요하다. 공정에서 회수하지 못하는 터븀은 약 '+fmt(a*100/c-a)+'kg이다.'
+        break
+      }
+      case 'ore':{
+        const initial=100*a*b,final=initial*c/100
+        bars([['광석에 든 터븀',initial,'g'],['회수한 터븀',final,'g']],initial)
+        out='총희토류 '+fmt(10*a)+'kg 중 터븀 '+fmt(initial)+'g이 들어 있다. 회수량은 '+fmt(final,3)+'g이다.'
+        break
+      }
+      case 'shell':{
+        const ratio=1-2*b/1000/a,core=100*ratio**3
+        svg=circle(112,105,86,gold)+circle(112,105,86*ratio,'#365767')+
+          label(112,110,'중심',ink,'middle')+label(220,58,'셸 부피 비율',gold)+label(220,86,fmt(100-core)+'%',gold)+
+          label(220,132,'중심부 지름')+label(220,160,fmt(a*ratio,3)+'μm')
+        out='셸은 결정립 부피의 '+fmt(100-core)+'%다. 중심부는 '+fmt(core)+'%다.'
+        break
+      }
+      case 'depth':{
+        const left=Math.min(b/a,1)*352,right=c===2?left:0,gap=Math.max(0,a-b*c)
+        svg=label(24,35,'도달 구간',mint)+label(376,35,'기준 밖',gold,'end')+
+          rect(24,59,352,82,gold)+rect(24,59,left,82,mint)+rect(376-right,59,right,82,mint)+
+          line(24,159,376,159,ink)+label(200,186,'평판 두께 '+fmt(a)+'mm',ink,'middle')
+        out='기준 밖에 남는 두께는 '+fmt(gap)+'mm다. 전체 두께의 '+fmt((1-gap/a)*100)+'%가 기준에 도달했다.'
+        break
+      }
+      case 'comparison':{
+        bars([['공통 초기값',a,'kOe'],['Dy 처리',18.9,'kOe'],['Tb 처리',25.62,'kOe']],26)
+        out='출발점을 '+fmt(a)+'kOe로 놓으면 Dy의 증가율은 '+fmt((18.9/a-1)*100)+'%, Tb는 '+fmt((25.62/a-1)*100)+'%다.'
+        break
+      }
+      case 'lifetime':{
+        const x=(t:number)=>48+t*2,y=(t:number,initial:number,tau:number)=>67-15*(initial-t/tau/Math.LN10)
+        svg=label(48,22,'원하는 발광',mint)+label(368,22,'배경',gold,'end')
+        for (const n of [2,0,-2,-4,-6])svg+=line(48,67-15*n,368,67-15*n)+label(40,72-15*n,'10^'+n,ink,'end')
+        for (const [v,tau,color] of [[0,b,mint],[2,c,gold]] as const){
+          svg+=path([[48,y(0,v,tau)].join(','),[368,y(160,v,tau)].join(',')],color)+circle(x(a),y(a,v,tau),5,color)
+        }
+        svg+=line(x(a),30,x(a),172,ink)+label(48,198,'0')+label(368,198,'160μs',ink,'end')
+        out='원하는 신호는 처음의 '+fmt(100*Math.exp(-a/b),1)+'%가 남는다. 이때 신호는 배경의 '+fmt(Math.exp(a/c-a/b)/100,4)+'배다.'
+        break
+      }
+      case 'faraday':{
+        const r=39*a*b/1000,deg=r*180/Math.PI
+        svg=circle(109,105,83,'#374969')+line(26,105,192,105,ink)+label(219,52,'한 번 통과',gold)+label(219,80,fmt(deg,1)+'°',gold)+label(219,129,'왕복',mint)+label(219,157,fmt(2*deg,1)+'°',mint)
+        for (const [angle,col] of [[r,gold],[2*r,mint]] as const){
+          const dx=77*Math.cos(angle),dy=77*Math.sin(angle)
+          svg+=path([[109-dx,105+dy].join(','),[109+dx,105-dy].join(',')],col)+circle(109+dx,105-dy,5,col)
+        }
+        out='한 번에 '+fmt(deg,1)+'°가 돌아간다. 이 자기장에서 45°를 만들려면 길이가 약 '+fmt(1000*Math.PI/(4*39*a))+'mm여야 한다.'
+        break
+      }
+      case 'strain':{
+        const free=a*b/1000
+        bars([['자유 변위',free,'μm'],['스프링 연결 후',free/(1+c),'μm']],free)
+        out='자유 변위 '+fmt(free)+'μm 중 부하를 연결하면 '+fmt(free/(1+c))+'μm 움직인다.'
+        break
+      }
+      case 'price':{
+        const i=a-2021,oxide=tb,metal=dy,x=(j:number)=>60+74*j
+        svg=label(20,24,'Tb 산화물',mint)+label(200,24,'Dy 산화물',gold)+label(382,24,'달러/kg',ink,'end')
+        for(const val of [0,1000,2000])svg+=line(53,166-val*0.055,370,166-val*0.055)+label(49,171-val*0.055,String(val),ink,'end')
+        svg+=line(x(i),36,x(i),169,ink)
+        for(const [series,col] of [[oxide,mint],[metal,gold]] as const){
+          svg+=path(series.map((v,j)=>x(j)+','+(166-0.055*v)),col)
+          series.forEach((v,j)=>{svg+='<circle cx="'+x(j)+'" cy="'+(166-0.055*v)+'" r="'+(j===i?6:3)+'" fill="'+col+'"/>'})
+        }
+        oxide.forEach((_,j)=>{svg+=label(x(j),193,String(2021+j),j===i?gold:ink,'middle')})
+        out=a+'년'+(i===4?' 추정':'')+' 단가는 터븀 산화물 '+fmt(tb[i])+'달러, 디스프로슘 산화물 '+dy[i]+'달러다. 두 단가의 비는 '+fmt(tb[i]/dy[i])+'배다.'
+        break
+      }
+      case 'ledger':{
+        const i=a-2021,ta=100/frac/.9999*100/b,db=50/(325/373)/.995*100/c
+        const A=ta*tb[i],B=A/2+db*dy[i],extra=20000*d,net=A-B-extra
+        bars([['A 산화물',Math.round(A),'달러'],['B 산화물',Math.round(B),'달러'],['B 추가 공정 포함',Math.round(B+extra),'달러']],Math.max(A,B+extra))
+        out='A의 터븀 산화물은 '+fmt(ta)+'kg이다. B는 그 절반과 디스프로슘 산화물 '+fmt(db)+'kg을 쓴다. 대당 추가비 한도는 '+fmt((A-B)/20000)+'달러다. '+(net>=0?'B':'A')+'가 총 '+fmt(Math.abs(Math.round(net)))+'달러, 대당 '+fmt(Math.abs(net)/20000)+'달러 유리하다.'
+        break
+      }
+    }
+    viz.innerHTML=`<svg viewBox="0 0 400 ${height}">${svg}</svg>`
+    result.textContent=out
+  }
+  root.addEventListener('input',update)
+  root.querySelector('button')!.addEventListener('click',()=>{inputs.forEach(i=>i.value=i.defaultValue);update()})
+  update()
+}
+</script>

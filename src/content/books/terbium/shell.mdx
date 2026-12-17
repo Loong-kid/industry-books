@@ -1,0 +1,65 @@
+---
+title: "한 겹의 두께를 50나노미터로 정하면"
+part: p2
+order: 8
+question: "결정립 바깥쪽만 바꿔도 자석 전체가 달라지는 이유는 무엇일까?"
+goals: ["결정립 내부와 입계, 터븀이 농축된 외곽을 구별한다.","껍질의 두께와 부피 비율 사이의 관계를 계산한다."]
+status: draft
+updated: 2026-12-18
+asOf: 2026-12-18
+---
+
+검은 자석 겉면에 은빛 막이 보인다. 서진이 찾는 터븀 껍질은 그 겉면을 긁어서 떼어 낼 수 없다. 자석을 절단하고 연마해 현미경으로 들여다봐야 수없이 반복되는 작은 경계가 보인다.
+
+## 표면이 세 곳이다
+
+| 위치 | 현미경에서 볼 것 |
+|---|---|
+| 자석 부품 외면 | 확산원을 올리는 곳과 완성 후 표면 보호층 |
+| 결정립 사이 | 이웃한 결정들 사이에 끼어 있는 얇은 상과 여러 경계가 만나는 곳 |
+| 결정립 안쪽 가장자리 | 주된 결정 구조를 유지하면서 Nd 일부를 Tb가 차지한 구역 |
+
+방향이 일정한 작은 결정 하나를 결정립, 그 이웃과 만나는 경계를 <Term en="grain boundary" tip="결정 방향이 다른 이웃 결정립이 만나는 경계다.">입계</Term>라 한다. 소결 자석에서는 그 자리에 주된 결정과 조성이 다른 얇은 물질이 끼어 있기도 한다. 이 경계를 따라 부품 안쪽으로 원소를 보내는 방법이 <Term en="grain boundary diffusion, GBD" tip="결정립 사이의 경로를 이용해 첨가 원소를 내부로 전달하는 방법이다.">입계 확산</Term>이다.<Claim level="peer" />[^s12][^s17]
+
+열처리 도중 경계를 따라 이동한 터븀 일부가 주된 결정 안으로 들어가면 바깥쪽에 (Nd,Tb)₂Fe₁₄B 층이 생길 수 있다. 이때 터븀이 적은 중심을 코어, 터븀이 많은 바깥을 셸이라 한다. 입계의 물질과 셸의 결정은 구분해야 한다. 하나는 이동하는 길이 되고 다른 하나는 [자화 방향의 안정성](../axis/)을 높일 수 있는 자리다.<Claim level="peer" />[^s12][^s54]
+
+## 얇은 층이 차지하는 부피
+
+지름 5μm인 구형 결정립을 상상하자. 사방에 두께 50nm, 곧 0.05μm의 셸이 있다. 중심부 지름은 양쪽에서 0.05μm씩 줄어 4.9μm다. 구의 부피는 지름의 세제곱에 비례하므로 셸이 차지하는 부피는 전체의 1 − (4.9/5)³, 약 5.88%다.[^calc]
+
+<TbLab mode="shell" />
+
+결정립 지름을 절반으로 줄여도 셸 두께를 유지하면 이 비율은 약 11.53%로 늘어난다. 같은 부피의 자석을 작은 알갱이로 채우면 표면의 합이 커지기 때문이다. 입자를 작게 만들면서 두께까지 똑같이 확보하는 데 터븀이 덜 든다고 단정할 수 없다.
+
+## 5.88%와 0.5%는 비교할 수 있을까
+
+첫 숫자는 한 결정에 그린 공간의 몫이다. 둘째는 [주문서](../order/)에서 자석 무게를 기준으로 배정한 첨가 원소의 몫이다. 셸에도 철과 네오디뮴이 남는다. 밀도, 셸 내부의 원소 농도, 실제로 덮인 면적, 입계에 남은 양을 알아야 두 숫자를 이을 수 있다.
+
+결정립 크기를 바꾼 연구에서는 네 종류의 자석 모두 부품 안쪽으로 깊이 들어갈수록 터븀이 많은 셸이 얇아졌다. 모든 알갱이를 같은 두께로 덮은 그림이 실제 자석과 가장 크게 갈리는 부분이다.<Claim level="peer" />[^s112]
+
+<Box kind="summary">
+
+1. 자석 외면과 입계, 결정 내부 외곽을 구분한다.
+2. 입계는 원소의 이동 경로가 된다.
+3. 셸은 주된 결정 안에서 조성이 바뀐 층이다.
+4. 같은 두께면 작은 결정에서 셸 비율이 커진다.
+5. 셸의 부피 비율과 투입 중량비는 다르다.
+
+</Box>
+
+<Quiz
+  q="셸을 포함한 지름이 5μm인 결정립에서 셸 두께가 0.05μm다. 중심부 지름은?"
+  choices={["4.90μm","4.95μm","5.05μm","5.10μm"]}
+  answer={0}
+  why="지름을 따라 양쪽 끝에 셸이 있다. 한쪽 두께만 뺀 4.95μm는 중심부 지름보다 크다."
+/>
+
+[^s12]: [Nd-Fe-B Magnets, The Gradient Change of Microstructures and the Diffusion Principle after Grain Boundary Diffusion Process, 그림 7](https://pmc.ncbi.nlm.nih.gov/articles/PMC6926540/) (2026-12-18 확인).
+
+[^s17]: [Mechanism of grain boundary diffusion process of Nd-Fe-B sintered magnets using terbium heptoxide diffusion source, 산화물 확산원 연구](https://www.sciencedirect.com/science/article/pii/S1002072125001450) (2026-12-18 확인).
+
+[^s54]: [Qin 외 · Comparative study of Dy and Tb diffusion behavior in grain boundary diffusion processed Nd-Fe-B sintered magnets, Journal of Materials Research and Technology 35 (2025), 초록](https://www.sciencedirect.com/science/article/pii/S2238785425002832) (2026-12-18 확인).
+
+[^calc]: 본문에 명시한 조건에 따른 예시 계산이다. 실제 생산·측정 자료나 거래 견적과 구별한다(2026-12-18).
+
+[^s112]: [The Effect of Grain Size on the Diffusion Efficiency and Microstructure of Sintered Nd-Fe-B Magnets by Tb Grain Boundary Diffusion, 결정립 크기별 비교 (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9319959/) (2026-12-18 확인).

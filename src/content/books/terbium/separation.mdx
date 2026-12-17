@@ -1,0 +1,77 @@
+---
+title: "터븀 양옆으로 두 번 선을 긋는다"
+part: p2
+order: 6
+question: "가돌리늄과 터븀이 잘 나뉘는 공정에서도 디스프로슘이 따라올 수 있는 이유는 무엇일까?"
+goals: ["분배비와 분리계수로 한 번의 추출 결과를 계산한다.","순도를 높일 때 터븀을 잃는 경로를 찾는다."]
+status: draft
+updated: 2026-12-18
+asOf: 2026-12-18
+---
+
+처리할 용액에 Gd³⁺, Tb³⁺, Dy³⁺가 함께 있다. 주기율표에서 원자번호가 하나씩 차이 나는 세 원소다. 첫 번째 분석에서 가돌리늄이 거의 사라졌다. 이 용액을 바로 터븀 제품으로 출하할 수 있을까.
+
+## 한 원소가 두 액체에 나뉘는 비율
+
+희토류가 녹아 있는 물과 물에 잘 섞이지 않는 유기용매를 접촉시킨 뒤 가만히 두면 두 층으로 갈라진다. 유기층의 추출제가 어떤 원소를 얼마나 잘 붙드는지는 분자의 구조, 산도, 이미 붙잡아 둔 이온의 양에 따라 달라진다. 화학 평형에 도달한 뒤 유기층의 원소 농도를 수층 농도로 나눈 값이 <Term en="distribution ratio, D" tip="평형에서 한 원소의 유기상 총농도를 수상 총농도로 나눈 값이다.">분배비</Term>다.<Claim level="peer" />[^s202]
+
+두 액체의 부피가 같을 때 D가 2라면 그 원소의 3분의 2가 유기층으로 간다. 유기층을 수층의 절반만 쓰면 유기층 농도는 두 배여도 담긴 양은 양쪽이 같아진다. 농도에 부피를 곱해야 저울에 올라가는 양으로 바뀐다.
+
+## 세 이온을 각각 90mg씩 넣어 보자
+
+분배비를 가돌리늄 0.5, 터븀 2, 디스프로슘 5라고 가정한다. 부피는 양쪽이 같다. 다음은 실제 추출제의 사양과 무관한 연습이다.[^calc]
+
+| 원소 | 물에 남는 양 | 유기층에 가는 양 |
+|---|---|---|
+| Gd | 60mg | 30mg |
+| Tb | 30mg | 60mg |
+| Dy | 15mg | 75mg |
+
+<Term en="separation factor" tip="같은 조건에서 두 원소의 분배비를 서로 나눈 수다.">분리계수</Term>는 Tb/Gd가 4이고 Dy/Tb가 2.5다. 유기층에서 터븀 대 가돌리늄의 질량비는 처음 1대 1에서 2대 1로 좋아졌다. 그런데 터븀과 디스프로슘만 보면 오히려 60대 75가 됐다. 가운데 원소를 얻으려면 두 이웃과의 경계를 각각 만들어야 한다.
+
+## 공장을 길게 만드는 결정
+
+첫 계열에서는 Gd 쪽을 떼고 다음 계열에서는 Tb와 Dy의 경계를 가른다고 하자. 여러 접촉조에서 두 액체를 반대 방향으로 옮겨 작은 차이를 누적한다. 유기층에 잘못 넘어온 이온을 수용액으로 씻어 내고 조건을 바꿔 목표 원소도 다시 물로 꺼낸다. 분리 경계에 걸친 액을 앞 공정으로 보내면 손실을 줄일 수 있지만 설비가 처리할 유량은 늘어난다.<Claim level="peer" />[^s202]
+
+추출 성분을 고체 수지에 담아 세 원소의 거동을 비교한 연구도 있다. 이런 자료에서 먼저 볼 것은 용액의 종류와 농도 범위다. 묽은 용액에서 이웃 원소를 잘 가른다는 결과만으로 광산 정련소의 연간 처리량과 원가를 정할 수 없다.<Claim level="peer" />[^s83]
+
+## 전자 하나를 빼서 가를 수 있을까
+
+[4장](../oxide/)에서 터븀이 4가 상태도 취할 수 있다는 점을 보았다. 2024년 《Chemical Science》 연구는 터븀을 둘러싸는 분자의 구조를 조절해 4가 상태를 안정시키고 Dy와의 산화 성질 차이를 분리에 이용하는 경로를 조사했다. 전하가 비슷한 두 이온을 조금씩 가르는 공정과 달리 한쪽의 전하와 용해 거동을 바꾸는 발상이다. 분자 수준의 분리 결과에서 산업 공정으로 넘어가려면 원료의 불순물, 약품을 회수해 반복 사용하는 비용과 처리량이 더 필요하다.<Claim level="peer" />[^s145]
+
+금속까지 가는 과정도 분리와 다르다. 영국 왕립화학회는 녹인 염화칼슘을 이용해 산화터븀을 전기분해하는 금속 제조 경로를 소개한다. 분리가 어떤 원소를 남길지 정했다면 환원은 전자를 돌려주어 금속 상태를 얻는 단계다.[^s2]
+
+여기까지 통과한 터븀은 산화물로 만들거나 다음 가공으로 넘길 수 있다. 서진의 공급사가 산화물을 샀는지, 수소화물이나 합금을 샀는지에 따라 자석 공장 문 앞의 가격은 달라진다.<Claim level="peer" />[^s17][^s54][^s16]
+
+<Box kind="summary">
+
+1. 분배비는 평형 농도의 비다.
+2. 층별 질량은 농도와 부피를 곱한다.
+3. 분리계수는 두 분배비의 비다.
+4. 터븀은 양쪽 이웃과 분리해야 한다.
+5. 중간액을 되돌리면 설비 부하가 커질 수 있다.
+
+</Box>
+
+<Quiz
+  q="유기층의 Tb 농도는 수층의 두 배이고 부피는 절반이다. 전체 Tb 중 유기층의 몫은?"
+  choices={["2분의 1","3분의 2","3분의 1","5분의 4"]}
+  answer={0}
+  why="두 배 농도에 절반 부피를 곱하면 양쪽 질량이 같다. 3분의 2는 두 액체의 부피가 같을 때다."
+/>
+
+[^s202]: [Design of Multi-Stage Solvent Extraction Process for Separation of Rare Earth Elements (2023)](https://www.mdpi.com/2673-6489/3/3/31) (2026-12-18 확인).
+
+[^calc]: 본문에 명시한 조건에 따른 예시 계산이다. 실제 생산·측정 자료나 거래 견적과 구별한다(2026-12-18).
+
+[^s83]: [Separation and purification of gadolinium, terbium and dysprosium by P204-P507 solvent impregnated resin in nitric acid system, 희석액의 분리 연구](https://www.sciencedirect.com/science/article/pii/S0167732225006403) (2026-12-18 확인).
+
+[^s145]: [Siloxide tripodal ligands as a scaffold for stabilizing lanthanides in the +4 oxidation state, Chemical Science (2024)](https://pubs.rsc.org/en/content/articlehtml/2024/sc/d4sc00051j) (2026-12-18 확인).
+
+[^s2]: [영국 왕립화학회 · Terbium, 발견사와 산업 용도](https://periodic-table.rsc.org/element/65/terbium) (2026-12-18 확인).
+
+[^s17]: [Mechanism of grain boundary diffusion process of Nd-Fe-B sintered magnets using terbium heptoxide diffusion source, 산화물 확산원 연구](https://www.sciencedirect.com/science/article/pii/S1002072125001450) (2026-12-18 확인).
+
+[^s54]: [Qin 외 · Comparative study of Dy and Tb diffusion behavior in grain boundary diffusion processed Nd-Fe-B sintered magnets, Journal of Materials Research and Technology 35 (2025), 초록](https://www.sciencedirect.com/science/article/pii/S2238785425002832) (2026-12-18 확인).
+
+[^s16]: [Coercivity and its thermal stability of NdFeB hot-deformed magnets enhanced by the eutectic grain boundary diffusion process, 연구 초록](https://www.sciencedirect.com/science/article/pii/S1359645418307225) (2026-12-18 확인).

@@ -1,0 +1,61 @@
+---
+title: "단위와 두 주문서의 계산식"
+part: ap
+order: 101
+label: A
+question: "g과 kg, Oe와 T, ppm과 μm를 어떻게 오갈까?"
+goals: ["단위를 바꿀 때 무엇을 고정했는지 점검한다.","마지막 장의 손익분기액을 재현한다."]
+status: draft
+updated: 2026-12-18
+asOf: 2026-12-18
+---
+
+## 원소 기준과 제품 기준
+
+| 입력 | 계산에 쓴 값 | 해당 장 |
+|---|---|---|
+| Tb, Dy, O 원자량 | 158.925, 162.500, 16.00 | [전자와 원자](../electrons/) |
+| 순수 Tb₄O₇의 Tb 질량분율 | 635.700/747.700 | [산화물](../oxide/) |
+| 순수 Dy₂O₃의 Dy 질량분율 | 325/373 | [가격](../price/) |
+| 두 제품의 순도 가정 | 0.9999와 0.995 | [원가표](../ledger/) |
+
+원자량은 계산 자릿수로 반올림했다. 산소의 자연 동위원소 조성 차이는 생략했다. 제품 전체에 대한 순도가 실제 규격과 다르면 납품서의 값을 쓴다.<Claim level="official" />[^s82][^s200]
+
+먼저 두 번째 공정으로 바꿀 때 대당 줄어드는 터븀과 늘어나는 디스프로슘을 각각 0.0025kg으로 놓는다. 다음 순서로 같은 양의 첨가 원소를 준비하는 두 비용을 뺀다.
+
+1. 원소 1kg 확보 비용 = 산화물 제품의 kg당 단가 ÷ 원소 질량분율 ÷ 순도 ÷ 회수율.
+2. 대당 원료비 차이 = 0.0025 × (터븀 1kg 확보 비용 − 디스프로슘 1kg 확보 비용).
+3. 차수 전체 순절감액 = 대수 × (대당 원료비 차이 − 두 번째 공정의 대당 비용) − 그 밖의 추가 손실.
+
+양쪽 회수율이 다른 경우 1번에서 각각의 값을 적용한다. [25장 계산기](../ledger/)에서는 이 값들을 독립적으로 움직인다. 양쪽이 같은 조건에서 사라지는 첫 공정비와 자석 본체 비용은 제외했다. 근거가 되는 산화물 가격은 [21장](../price/)의 연평균 표다.<Claim level="official" />[^s5]
+
+## 서로 다른 자석 눈금
+
+| 표시 | 환산 또는 관계 | 주의할 점 |
+|---|---|---|
+| 1Oe | 약 79.577A/m | 자기장 H의 단위 |
+| 1kOe | μ₀H로 약 0.1T | 자석 내부의 B로 곧장 읽지 않는다 |
+| 1kGs | 0.1T | 자속밀도 단위 환산 |
+| B = μ₀H + J | J = μ₀M | HcB와 HcJ는 영점이 다르다 |
+| 증가율 | (처리 후 − 처리 전) ÷ 처리 전 | 서로 다른 대조군의 증가율은 직접 비교가 어렵다 |
+
+[11장](../comparison/)의 25.62kOe를 H로 표시하면 약 2,039kA/m다. 진공 투자율을 곱한 μ₀H는 약 2.562T다. 같은 장을 다르게 쓴 두 값을 서로 다른 성능 지표로 세지 않는다.<Claim level="peer" /> <Claim level="official" /> <Claim level="press" />[^s54][^s87][^s51]
+
+## 빛과 길이
+
+- [셸 부피](../shell/)에서 전체 지름 D와 두께 t를 같은 단위로 맞춘다. 안쪽 지름은 D − 2t이고 구형 셸 비중은 1 − (1 − 2t/D)³이다.
+- [발광 수명](../lifetime/) 계산에서는 기다린 시간과 수명을 모두 μs로 놓는다. 1ms는 1,000μs다.
+- [광 아이솔레이터](../isolator/)에서 45도는 π/4라디안이다. V를 rad/(T·m)로 넣으면 결정 길이는 m로 나온다.
+- [자기변형](../strain/)에서는 길이 mm와 변형률 ppm을 곱하고 1,000으로 나누면 자유 변위 μm가 된다.
+
+[^s82]: [CIAAW · Standard Atomic Weights, Dy·Tb 원자량](https://www.ciaaw.org/atomic-weights.htm) (2026-12-18 확인).
+
+[^s200]: [CIAAW · Standard Atomic Weights, 산소 원자량 구간](https://www.ciaaw.org/atomic_weights4.htm) (2026-12-18 확인).
+
+[^s5]: [USGS · Mineral Commodity Summaries 2026, Rare Earths (Heavy), 수입 및 가격 표와 각주](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths-heavy.pdf) (2026-12-18 확인).
+
+[^s54]: [Qin 외 · Comparative study of Dy and Tb diffusion behavior in grain boundary diffusion processed Nd-Fe-B sintered magnets, Journal of Materials Research and Technology 35 (2025), 초록](https://www.sciencedirect.com/science/article/pii/S2238785425002832) (2026-12-18 확인).
+
+[^s87]: [NIST · The International System of Units, 자기장 단위 환산](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nbsspecialpublication330.pdf#page=24) (2026-12-18 확인).
+
+[^s51]: [신에츠화학 · Rare Earth Magnet Basics, 온도와 자속 손실, 감자 곡선](https://www.shinetsu-rare-earth-magnet.jp/e/design/basics.html) (2026-12-18 확인).
