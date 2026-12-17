@@ -1,0 +1,123 @@
+---
+// CPU의 역사 24장: 시대별 대표 CPU로 초당 10억 명령(1 GIPS)을 내는 데 드는 칩 수 · 값 · 전력을 셈하고, 두 칩 사이의 변화 속도를 본다.
+---
+<div class="sim" id="cgl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>초당 10억 명령의 값, 1971~2020</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>앞 칩<output id="cgl-a-out"></output><select id="cgl-a"></select></label>
+      <label>뒤 칩<output id="cgl-b-out"></output><select id="cgl-b"></select></label>
+      <label>필요한 처리량(GIPS)<output id="cgl-g-out"></output><input id="cgl-g" type="range" min="1" max="100" step="1" value="1" /></label>
+    </div>
+    <svg viewBox="0 0 620 250" role="img" aria-label="1971년부터 2020년까지 대표 CPU로 초당 10억 명령을 내는 데 드는 칩 값을 로그 눈금으로 그린 그래프">
+      <g id="cgl-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>앞 칩: 필요한 칩 수 · 칩 값</span><strong id="cgl-va"></strong></div>
+      <div><span>뒤 칩: 필요한 칩 수 · 칩 값</span><strong id="cgl-vb"></strong></div>
+      <div><span>뒤 칩의 전력(공칭 TDP로 셈)</span><strong id="cgl-wb"></strong></div>
+      <div><span>값이 바뀐 배수</span><strong id="cgl-x"></strong></div>
+      <div><span>해마다 평균 변화</span><strong id="cgl-r"></strong></div>
+      <div><span>코어 하나 · 클럭 한 번의 명령(뒤 칩)</span><strong id="cgl-ipc"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>4004 → 라이젠 9 3950X를 고르자. 1 GIPS의 칩 값이 약 65만 달러에서 약 1달러가 된다. 48년 동안 해마다 평균 약 24%씩 내려갔다.</li>
+      <li>486DX-25 → 펜티엄 100을 고르자. 5년 사이 값이 약 20분의 1이 된다. 이 계산서에서 가장 가파른 계단인데, 일부는 측정 방식이 바뀐 탓이다(4004 ~ 486은 드라이스톤이 아닌 값이 섞여 있다).</li>
+      <li>코어 i7-2600K → 라이젠 7 1800X를 고르자. 6년 동안 해마다 약 8%밖에 안 내려갔다. 인텔이 14나노에 머문 시절이다(18장).</li>
+      <li>필요한 처리량을 100 GIPS로 올리고 뒤 칩으로 펜티엄 프로를 고르자. 칩 185개, 전력 6kW가 넘는다. 1990년대 슈퍼컴퓨터가 칩을 수천 개 묶은 까닭이다.</li>
+      <li>각 칩의 "코어 하나 · 클럭 한 번의 명령"을 견주자. 펜티엄 4(3.0)는 펜티엄 III(3.4)보다 낮고, 2011년 이후 큰 코어는 10 안팎에서 맴돈다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">자료: 초당 명령 수(MIPS)는 위키백과 "Instructions per second" 표(1971~1989년 칩은 드라이스톤이 아닌 값, 이후는 대부분 드라이스톤 MIPS)이며, 명령어 집합과 측정 방식이 달라 칩끼리 정확히 견줄 수 없다. 값은 출시 때 발표 가격(대개 1,000개 또는 100개 묶음 단가, 명목 달러)이고, 486DX-25의 950달러는 2차 출처다. 전력은 공칭 TDP로, 1990년대 초 이전 칩은 자료가 없어 비워 두었다. 칩 값만 셈했고 보드 · 메모리 · 전원은 넣지 않았다. 물가는 반영하지 않았다.</p>
+</div>
+<style is:global>
+  #cgl-sim select { margin-top: 0.3rem; padding: 0.25rem 0.4rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+  #cgl-sim svg { width: 100%; height: auto; }
+  #cgl-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('cgl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    // [해, 이름, MIPS, 출시가(달러), TDP(W), 코어 수, 클럭(MHz)]
+    const D: [number, string, number, number | null, number | null, number, number][] = [
+      [1971, '인텔 4004', 0.092, 60, null, 1, 0.74],
+      [1974, '인텔 8080', 0.29, 360, null, 1, 2],
+      [1975, 'MOS 6502', 0.43, 25, null, 1, 1],
+      [1978, '인텔 8086', 0.33, 86.65, null, 1, 5],
+      [1982, '인텔 80286-12', 1.28, 260, null, 1, 12],
+      [1985, '인텔 386DX-16', 2.15, 299, null, 1, 16],
+      [1989, '인텔 486DX-25', 8.7, 950, null, 1, 25],
+      [1994, '펜티엄 100', 188, 995, null, 1, 100],
+      [1995, '펜티엄 프로 200', 541, null, 35, 1, 200],
+      [1999, '펜티엄 III 600', 2054, 669, 34.5, 1, 600],
+      [2003, '펜티엄 4 EE 3.2', 9726, 925, 92.1, 1, 3200],
+      [2006, '코어 2 익스트림 X6800', 27079, 999, 75, 2, 2930],
+      [2008, '코어 i7-920', 82300, 284, 130, 4, 2930],
+      [2011, '코어 i7-2600K', 117160, 317, 95, 4, 3400],
+      [2017, '라이젠 7 1800X', 304510, 499, 95, 8, 3700],
+      [2019, '라이젠 9 3950X', 749070, 749, 105, 16, 4600],
+      [2020, '스레드리퍼 3990X', 2356230, 3990, null, 64, 4350],
+    ];
+    const sa = $('cgl-a') as HTMLSelectElement, sb = $('cgl-b') as HTMLSelectElement, gE = $('cgl-g') as HTMLInputElement;
+    D.forEach(([y, n], i) => { sa.add(new Option(`${y} ${n}`, String(i))); sb.add(new Option(`${y} ${n}`, String(i))); });
+    sa.value = '0'; sb.value = '15';
+    const money = (v: number) => v >= 1e8 ? `${(v / 1e8).toFixed(2)}억 달러` : v >= 1e4 ? `${(v / 1e4).toFixed(v >= 1e5 ? 0 : 1)}만 달러` : v >= 100 ? `${Math.round(v).toLocaleString('ko-KR')}달러` : `${v.toFixed(2)}달러`;
+    const chips = (c: number) => c >= 100 ? `${Math.round(c).toLocaleString('ko-KR')}개` : c >= 1 ? `${c.toFixed(2)}개` : `${c.toFixed(4)}개`;
+    const fx = (x: number) => x >= 1e4 ? `${Math.round(x / 1e4).toLocaleString('ko-KR')}만` : x >= 10 ? `${Math.round(x)}` : x.toFixed(1);
+    function line(i: number, G: number) {
+      const [, , m, p] = D[i];
+      const c = (G * 1000) / m;
+      return { c, cost: p == null ? null : c * p };
+    }
+    function upd() {
+      const a = +sa.value, b = +sb.value, G = +gE.value;
+      $('cgl-a-out').textContent = D[a][1];
+      $('cgl-b-out').textContent = D[b][1];
+      $('cgl-g-out').textContent = `${G} GIPS(초당 ${G * 10}억 명령)`;
+      const A = line(a, G), B = line(b, G);
+      $('cgl-va').textContent = `${chips(A.c)} · ${A.cost == null ? '출시가 자료 없음' : money(A.cost)}`;
+      $('cgl-vb').textContent = `${chips(B.c)} · ${B.cost == null ? '출시가 자료 없음' : money(B.cost)}`;
+      const tb = D[b][4];
+      $('cgl-wb').textContent = tb == null ? '자료 없음' : (tb * B.c >= 1000 ? `${(tb * B.c / 1000).toFixed(1)}kW` : `${(tb * B.c).toFixed(tb * B.c >= 10 ? 0 : 2)}W`);
+      if (A.cost == null || B.cost == null || a === b) { $('cgl-x').textContent = '-'; $('cgl-r').textContent = '-'; }
+      else {
+        const k = B.cost / A.cost, yrs = D[b][0] - D[a][0];
+        $('cgl-x').textContent = k < 1 ? `약 ${fx(1 / k)}분의 1` : `약 ${k.toFixed(1)}배`;
+        if (yrs === 0) $('cgl-r').textContent = '같은 해';
+        else { const r = Math.pow(k, 1 / yrs) - 1; $('cgl-r').textContent = r < 0 ? `해마다 약 ${(-r * 100).toFixed(0)}% 하락` : `해마다 약 ${(r * 100).toFixed(0)}% 상승`; }
+      }
+      const [, , mb, , , kb, fb] = D[b];
+      $('cgl-ipc').textContent = `${(mb / kb / fb).toFixed(2)}${b <= 6 ? ' (드라이스톤 아님)' : ''}`;
+      const dr = $('cgl-draw'); dr.innerHTML = '';
+      const X0 = 64, X1 = 600, Y0 = 214, Y1 = 14;
+      const xs = (y: number) => X0 + ((y - 1970) / (2022 - 1970)) * (X1 - X0);
+      const ys = (v: number) => Y0 - ((Math.log10(v) + 0.3) / 6.6) * (Y0 - Y1);
+      [1, 100, 1e4, 1e6].forEach((v) => {
+        dr.appendChild(el('line', { x1: X0, x2: X1, y1: ys(v), y2: ys(v), stroke: 'var(--line)', 'stroke-dasharray': '2 4' }));
+        dr.appendChild(el('text', { x: X0 - 5, y: ys(v) + 4, 'text-anchor': 'end' }, v >= 1e4 ? `${fx(v)}$` : `${v}$`));
+      });
+      [1970, 1980, 1990, 2000, 2010, 2020].forEach((y) => dr.appendChild(el('text', { x: xs(y), y: Y0 + 16, 'text-anchor': 'middle' }, String(y))));
+      dr.appendChild(el('text', { x: X0, y: Y1 - 2 }, '1 GIPS의 칩 값(로그 눈금)'));
+      const lo = Math.min(D[a][0], D[b][0]), hi = Math.max(D[a][0], D[b][0]);
+      dr.appendChild(el('rect', { x: xs(lo), y: Y1, width: Math.max(1, xs(hi) - xs(lo)), height: Y0 - Y1, fill: 'var(--accent)', opacity: 0.08 }));
+      let d = '', first = true;
+      D.forEach((r, i) => { const L = line(i, 1); if (L.cost == null) return; d += `${first ? 'M' : 'L'}${xs(r[0]).toFixed(1)},${ys(L.cost).toFixed(1)}`; first = false; });
+      dr.appendChild(el('path', { d, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2 }));
+      D.forEach((r, i) => {
+        const L = line(i, 1); if (L.cost == null) return;
+        const on = i === a || i === b;
+        dr.appendChild(el('circle', { cx: xs(r[0]), cy: ys(L.cost), r: on ? 4.5 : 2.5, fill: on ? 'var(--ink)' : 'var(--accent)' }));
+        if (on) dr.appendChild(el('text', { x: xs(r[0]) + 6, y: ys(L.cost) - 6 }, r[1]));
+      });
+    }
+    [sa, sb].forEach((x) => x.addEventListener('change', upd));
+    gE.addEventListener('input', upd);
+    upd();
+  }
+</script>

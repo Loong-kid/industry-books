@@ -1,0 +1,88 @@
+---
+// CPU의 역사 14장: 동적 전력 C·V²·f 와 누설 전력으로 클럭을 올릴 때와 코어를 늘릴 때의 전력을 견준다.
+---
+<div class="sim" id="cpw-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>전력의 벽: 클럭 하나 더 올릴까, 코어를 늘릴까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>보기<output id="cpw-p-out"></output>
+        <span class="cpw-btns" id="cpw-p"></span>
+      </label>
+      <label>클럭(GHz)<output id="cpw-f-out"></output><input id="cpw-f" type="range" min="0.5" max="10" step="0.1" value="3.8" /></label>
+      <label>코어 수<output id="cpw-n-out"></output><input id="cpw-n" type="range" min="1" max="16" step="1" value="1" /></label>
+      <label>코어 하나의 유효 정전용량(nF)<output id="cpw-c-out"></output><input id="cpw-c" type="range" min="2" max="40" step="1" value="18" /></label>
+      <label>코어 하나의 누설 전류(A)<output id="cpw-l-out"></output><input id="cpw-l" type="range" min="0" max="40" step="1" value="10" /></label>
+      <label>칩 넓이(mm²)<output id="cpw-a-out"></output><input id="cpw-a" type="range" min="50" max="400" step="1" value="112" /></label>
+    </div>
+    <div class="sim-out">
+      <div><span>그 클럭에 필요한 전압(가정)</span><strong id="cpw-v"></strong></div>
+      <div><span>코어 하나의 스위칭 전력</span><strong id="cpw-d"></strong></div>
+      <div><span>코어 하나의 누설 전력</span><strong id="cpw-k"></strong></div>
+      <div><span>칩 전체 전력</span><strong id="cpw-w"></strong></div>
+      <div><span>전력 밀도</span><strong id="cpw-pd"></strong></div>
+      <div><span>처리량(프레스콧 1코어 = 1)</span><strong id="cpw-t"></strong></div>
+      <div><span>와트당 처리량(프레스콧 = 1)</span><strong id="cpw-e"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"프레스콧 3.8GHz"를 누르자. 칩 하나가 약 120W, 1cm²마다 100W를 넘게 낸다. 2004년 펜티엄 4가 실제로 부딪친 자리다.</li>
+      <li>"10GHz의 꿈"을 누르자. 클럭은 2.6배인데 전력은 약 7배, 900W에 가깝다. 클럭을 올리려면 전압도 올려야 해서 전력이 클럭의 세제곱에 가깝게 늘어난다.</li>
+      <li>"코어 2개 2.4GHz"를 누르자. 전력은 프레스콧과 비슷한데 처리량은 1.26배다. 일이 둘로 나눠진다면 클럭보다 코어가 싸다. 인텔이 2004년 테자스를 버리고 듀얼 코어로 간 계산이다.</li>
+      <li>누설 전류를 30A로 올리자. 아무 일도 안 해도 새는 전력이 칩 전력의 4분의 1을 넘는다. 90나노 공정에서 누설이 갑자기 커진 것이 데너드 스케일링을 끝낸 원인 가운데 하나다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 스위칭 전력 = C × V² × f(활동률은 C에 넣었다), 누설 전력 = V × 누설 전류, 필요 전압 V = 0.7V + 0.15V × 클럭(GHz)으로 가정했다. 처리량은 코어 수 × 클럭으로, 일이 코어 수만큼 완전히 나눠진다고 본 상한이다(암달의 법칙은 3장 계산기). 기본값은 프레스콧(90nm, 112mm², 2004) 칩의 전력이 공칭 약 115W 안팎이 되도록 이 책이 맞춘 값이며, 실제 칩의 전압 · 정전용량 · 누설을 잰 값이 아니다.</p>
+</div>
+<style is:global>
+  #cpw-sim .cpw-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+  #cpw-sim .cpw-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #cpw-sim .cpw-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('cpw-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const fE = $('cpw-f') as HTMLInputElement, nE = $('cpw-n') as HTMLInputElement, cE = $('cpw-c') as HTMLInputElement, lE = $('cpw-l') as HTMLInputElement, aE = $('cpw-a') as HTMLInputElement;
+    const PR = [
+      { n: '프레스콧 3.8GHz', f: 3.8, k: 1, l: 10, a: 112 },
+      { n: '10GHz의 꿈', f: 10, k: 1, l: 10, a: 112 },
+      { n: '코어 2개 2.4GHz', f: 2.4, k: 2, l: 10, a: 143 },
+      { n: '코어 4개 1.8GHz', f: 1.8, k: 4, l: 10, a: 220 },
+    ];
+    let pname = PR[0].n;
+    const box = $('cpw-p');
+    PR.forEach((x, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = x.n; if (i === 0) b.classList.add('on');
+      b.addEventListener('click', () => {
+        box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); b.classList.add('on');
+        fE.value = String(x.f); nE.value = String(x.k); lE.value = String(x.l); aE.value = String(x.a); cE.value = '18'; pname = x.n; upd();
+      });
+      box.appendChild(b);
+    });
+    const volt = (f: number) => 0.7 + 0.15 * f;
+    const base = (() => { const v = volt(3.8); return 18e-9 * v * v * 3.8e9 + v * 10; })();
+    function upd() {
+      const f = +fE.value, N = +nE.value, C = +cE.value * 1e-9, L = +lE.value, A = +aE.value;
+      $('cpw-p-out').textContent = pname;
+      $('cpw-f-out').textContent = `${f.toFixed(1)}GHz`;
+      $('cpw-n-out').textContent = `${N}개`;
+      $('cpw-c-out').textContent = `${(C * 1e9).toFixed(0)}nF`;
+      $('cpw-l-out').textContent = `${L}A`;
+      $('cpw-a-out').textContent = `${A}mm²`;
+      const V = volt(f);
+      const pd = C * V * V * f * 1e9, pk = V * L, W = N * (pd + pk);
+      $('cpw-v').textContent = `${V.toFixed(2)}V`;
+      $('cpw-d').textContent = `${pd.toFixed(1)}W`;
+      $('cpw-k').textContent = `${pk.toFixed(1)}W (칩 전력의 ${((pk / (pd + pk)) * 100).toFixed(0)}%)`;
+      $('cpw-w').textContent = `${W.toFixed(0)}W`;
+      $('cpw-pd').textContent = `${(W / (A / 100)).toFixed(0)}W/cm²`;
+      const T = (N * f) / 3.8;
+      $('cpw-t').textContent = `${T.toFixed(2)}`;
+      $('cpw-e').textContent = `${(T / (W / base)).toFixed(2)}`;
+    }
+    [fE, nE, cE, lE, aE].forEach((x) => x.addEventListener('input', () => { pname = '직접 입력'; box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); upd(); }));
+    upd();
+  }
+</script>

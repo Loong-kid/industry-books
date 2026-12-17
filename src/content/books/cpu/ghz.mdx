@@ -1,0 +1,100 @@
+---
+title: "기가헤르츠 경주: 애슬론과 펜티엄 III"
+part: p4
+order: 13
+question: "2000년 3월, AMD는 어떻게 인텔보다 이틀 먼저 1GHz에 닿았고, 인텔은 왜 다섯 달 뒤 1.13GHz 칩을 거둬들여야 했나?"
+goals:
+  - "AMD 애슬론(K7)이 처음으로 인텔의 최상위 칩과 맞선 경위를 안다"
+  - "1GHz 경주의 날짜 · 값 · '종이 출시' 논란을 안다"
+  - "펜티엄 III 1.13GHz 회수가 클럭 경주의 무리를 어떻게 드러냈는지 안다"
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+1990년대 후반 PC를 사는 사람에게 CPU 성능은 곧 클럭이었다. 300MHz, 450MHz, 600MHz. 광고판의 숫자가 해마다 거의 두 배로 올랐고, "1GHz"는 상징적인 결승선이었다. 그 결승선에 먼저 닿은 것은 인텔이 아니라 AMD였다.
+
+AMD가 인텔의 최상위 칩과 같은 날 같은 무게로 맞붙은 것은 이때가 처음이다. 12장의 K6가 "더 싼 대안"이었다면, 1999년의 애슬론은 "더 빠른 칩"이었다. 이 장은 그 경주와, 경주가 남긴 무리를 본다.
+
+## 애슬론: 알파의 피를 받은 x86
+
+AMD의 7세대 칩 K7, 상품명 애슬론은 1999년 6월 나왔다. 애슬론은 DEC 알파 칩의 고속 버스(EV6)를 라이선스해 썼고, 알파 설계 출신 엔지니어들이 대거 합류해 만들었다. 정수 · 부동소수점 실행 장치를 넉넉히 둔 넓은 비순차 설계로, 같은 클럭의 펜티엄 III와 비슷하거나 빨랐다. 특히 부동소수점에서 앞섰다. AMD가 처음으로 x86의 최고 성능 자리를 다투게 됐다.
+
+## 1GHz: 이틀 차이
+
+2000년 3월 6일 AMD는 1GHz 애슬론 출하를 발표했다. 첫 1GHz x86 칩이었고, 상자 없는 칩 단가가 1,299달러였다. 컴팩과 게이트웨이가 첫 시스템을 냈다.[^cnn][^tom1g] 이틀 뒤인 3월 8일 인텔은 1GHz 펜티엄 III를 1,000개 묶음 990달러에 내놓으며 AMD보다 낮은 값을 불렀다.[^tom1g][^gamedev]
+
+누가 먼저냐는 다툼이 남았다. 인텔은 그 전달 1GHz 칩을 시연했고 델 · HP · IBM에 이미 보내고 있었다고 했다. 반면 인텔의 1GHz 칩은 여러 달 동안 물량이 모자라, "출시만 하고 물건은 없는 종이 출시"라는 평을 들었다.[^tom1g] 대량으로 먼저 출하한 x86 1GHz 칩은 AMD 쪽이라는 것이 대체적인 정리다.
+
+| 칩 | 발표 | 클럭 | 출시가 | 전력 |
+|---|---|---|---|---|
+| AMD 애슬론 1GHz | 2000-03-06 | 1GHz | 1,299달러(칩 단가) | 표에 없음 |
+| 인텔 펜티엄 III 1000(코퍼마인) | 2000-03-08 | 1GHz | 990달러(1,000개 묶음) | 29W |
+
+출처: CNN · 톰스하드웨어 · 위키백과.[^cnn][^tom1g][^wikip3] <Claim level="press" />
+
+펜티엄 III 코퍼마인은 2차 캐시를 칩 안에 넣고 180nm 공정으로 줄여 트랜지스터 2,800만 개를 담았다.[^wikip3] 1GHz에서 29W로, 클럭은 486의 40배인데 전력은 약 6배였다. 공정 축소가 아직 전력을 잡아 주던 데너드 시대의 끝물이다(14장).
+
+## 1.13GHz 회수
+
+1GHz 다음 칸을 서둘러 밟은 것은 인텔이었다. 2000년 7월 펜티엄 III 1.13GHz가 나왔는데, 톰스하드웨어의 토머스 파프스트는 7월 31일 이 칩이 너무 불안정해 시험을 못 하겠다고 공개적으로 문제를 제기했다.[^reg113] 인텔은 문제를 재현했고 8월 28일 1.13GHz 칩 출하를 멈추고 회수했다.[^cnn113] 시험용으로 보낸 냉각 장치가 칩을 허용 온도 62도 아래로 유지하지 못했다는 설명이 나왔다.[^tom113]
+
+회수 규모는 크지 않았다. 고객 손에 들어간 것이 수백 개 미만이라는 설명과, 1만~2만 개가 출하됐을 것이라는 추정이 엇갈린다.[^reg113][^cnn113] 그러나 상징은 컸다. 같은 주 AMD는 1.1GHz 애슬론을 냈다.[^cnn113] 클럭 숫자를 위해 설계가 감당할 수 있는 선을 넘었다는 것을, 업계 1위가 스스로 보여 준 셈이다.
+
+<Box kind="cpu">
+
+**2000년 줄.** 애슬론 1.2GHz(2000)는 3,561 MIPS라 1 GIPS에 칩 약 **0.28개**다.[^ips] 출시가 자료가 없어 값은 비워 둔다. 같은 표의 클럭당 명령은 3.0으로 펜티엄 III 600(3.4)과 비슷하다. 1GHz 펜티엄 III 1000으로 셈하면 1 GIPS의 전력은 대략 칩 0.3개 × 29W ≈ **약 9W**다(MIPS를 600MHz 칩의 클럭당 명령으로 어림, 이 책 계산). 1999년 펜티엄 III 600의 약 17W에서 한 해 만에 절반 가까이 줄었다. 공정 축소의 힘이다.
+
+</Box>
+
+<Box kind="money">
+
+**AMD의 첫 호황과 그 한계.** 애슬론으로 AMD는 처음으로 인텔과 대등한 칩을 비싼 값에 팔았다. 2000년 AMD는 독일 드레스덴 공장에서 구리 배선 애슬론을 찍어 냈다. 그러나 PC 회사의 큰 고객 상당수는 인텔 칩만 썼다. 인텔이 큰 PC 회사들에 리베이트를 주며 AMD 칩 채택을 막았다는 혐의는 2000년대 내내 소송과 규제의 대상이 됐고, 2009년 인텔이 AMD에 12억 5천만 달러를 주는 합의로 정리됐다(16장).
+
+</Box>
+
+<Box kind="note">
+
+**클럭 경주가 남긴 습관.** 1GHz 경주는 소비자에게 "클럭이 높을수록 좋다"는 감각을 깊게 심었다. 인텔은 이 감각을 극한까지 밀어붙일 설계를 이미 준비하고 있었다. 2000년 11월의 펜티엄 4다. 펜티엄 4는 같은 클럭에서 펜티엄 III보다 느렸지만 클럭을 훨씬 높게 올릴 수 있게 설계됐다. 그 길의 끝이 14장의 전력의 벽이다.
+
+</Box>
+
+<Box kind="summary">
+
+1. AMD 애슬론(K7, 1999)은 알파의 버스와 엔지니어를 받아 처음으로 인텔 최상위 칩과 대등하게 맞섰다.
+2. 2000년 3월 6일 AMD가 1GHz 애슬론(1,299달러)을 냈고, 3월 8일 인텔이 1GHz 펜티엄 III(990달러)로 이틀 뒤 따라왔다.
+3. 인텔의 1GHz는 물량 부족으로 '종이 출시' 논란을 빚었다. 대량 출하는 AMD가 먼저였다는 정리가 대체적이다.
+4. 2000년 8월 28일 인텔은 불안정한 펜티엄 III 1.13GHz를 회수했다. 클럭 경주의 무리가 드러났다.
+5. 계산서: 1GHz 시대 1 GIPS의 전력은 약 9W로, 한 해 전의 절반 가까이 줄었다.
+
+</Box>
+
+<Quiz
+  q="2000년 1GHz x86 경주에서 대량 출하를 먼저 한 쪽으로 대체로 정리되는 것은?"
+  choices={['인텔 펜티엄 III', 'AMD 애슬론', 'IBM POWER', 'DEC 알파']}
+  answer={1}
+  why="AMD가 3월 6일 1GHz 애슬론 출하를 발표했고, 인텔의 1GHz 펜티엄 III는 이틀 뒤 나왔지만 여러 달 물량이 모자랐다. 알파 · POWER는 x86 칩이 아니다."
+/>
+
+<Quiz
+  q="인텔이 2000년 펜티엄 III 1.13GHz를 회수한 직접적 이유는?"
+  choices={['나눗셈 표의 빈칸', '특정 프로그램에서 불안정해서', 'AMD와의 특허 분쟁', '공장 화재로 물량이 없어서']}
+  answer={1}
+  why="1.13GHz 칩은 일부 소프트웨어에서 불안정했고, 시험용 냉각 장치가 허용 온도를 지키지 못했다는 설명이 나왔다. 나눗셈 표의 빈칸은 1994년 펜티엄 FDIV 결함이다."
+/>
+
+<Quiz
+  q="1GHz 펜티엄 III의 전력(29W)이 486(약 5W)의 몇 배쯤인지, 그리고 그 뜻은?"
+  choices={['약 6배, 클럭 40배에 비해 전력은 덜 늘었다', '약 40배, 클럭만큼 전력도 늘었다', '약 1.5배, 전력은 거의 그대로였다', '약 100배, 전력이 클럭보다 빨리 늘었다']}
+  answer={0}
+  why="25MHz 486이 약 5W, 1GHz 펜티엄 III가 29W로 약 6배다. 클럭은 40배가 됐는데 전력은 6배였던 것은 공정 축소가 전압과 정전용량을 함께 낮춰 준 데너드 스케일링 덕이다."
+/>
+
+[^cnn]: CNN Money, "AMD leads Intel in chip race"(2000-03-06, 1GHz 애슬론 출하, 컴팩 · 게이트웨이). https://money.cnn.com/2000/03/06/technology/amd/
+[^tom1g]: Tom's Hardware, "PC processors entered the gigahertz era today in the year 2000 with AMD's Athlon"(칩 단가 1,299달러, 인텔 990달러, 종이 출시 논란). https://www.tomshardware.com/pc-components/cpus/pc-processors-entered-the-gigahertz-era-today-in-the-year-2000-with-amds-athlon-amd-hit-marketing-gold-with-its-1-ghz-athlon-beat-intel-by-a-nose
+[^gamedev]: Game Developer, "Intel matches"(2000-03-08, 1GHz 펜티엄 III 1,000개 묶음 990달러). https://gamedeveloper.com/game-platforms/intel-matches
+[^wikip3]: Wikipedia, "List of Intel Pentium III processors"(펜티엄 III 1000 코퍼마인 2000-03-08, 990달러, 29W); "Pentium III"(코퍼마인 2,800만 개, 180nm). https://en.wikipedia.org/wiki/List_of_Intel_Pentium_III_processors · https://en.wikipedia.org/wiki/Pentium_III
+[^reg113]: The Register, "Intel recalls 1.13GHz Pentium III"(2000-08-28, 파프스트 7월 31일 문제 제기, 1만~2만 개 추정). https://www.theregister.com/2000/08/28/intel_recalls_1_13ghz_pentium
+[^cnn113]: CNN Money, "Intel conducts chip recall"(2000-08-28 출하 중단, AMD 1.1GHz 애슬론). https://money.cnn.com/2000/08/28/technology/intel/
+[^tom113]: Tom's Hardware, "Intel Admits Problems With Pentium III 1.13 GHz"(냉각 장치가 62도 허용 온도를 못 지킴). https://www.tomshardware.com/reviews/intel-admits-problems-pentium-iii-1,235-3.html
+[^ips]: Wikipedia, "Instructions per second"(AMD 애슬론 3,561 MIPS at 1.2GHz). https://en.wikipedia.org/wiki/Instructions_per_second

@@ -1,0 +1,119 @@
+---
+title: "인텔의 위기와 재건: 랩터레이크에서 18A까지"
+part: p6
+order: 22
+question: "2024~2026년 인텔은 CEO 교체, 대규모 감원, 미국 정부의 지분 인수까지 겪었다. 그 사이 인텔 CPU는 무엇을 잃고 무엇을 되찾았나?"
+goals:
+  - "랩터레이크 불안정 사태의 원인과 대응을 안다"
+  - "인텔이 TSMC 칩을 섞어 쓴 미티어레이크 · 루나레이크와 18A 팬서레이크의 의미를 안다"
+  - "2024~2026년 인텔의 경영 · 지분 변화와 x86 생태계 협력, PC용 ARM의 도전을 안다"
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+2024년 여름, 인텔의 13 · 14세대 데스크톱 칩(랩터레이크)이 시간이 지나며 불안정해진다는 문제가 커졌다. 같은 해 12월 팻 겔싱어 CEO가 물러났다. 2025년 3월 18일 립부 탄이 새 CEO가 됐고, 인텔은 그해 2만 명 넘게 감원했다.[^fortune2025][^reg2025] 8월에는 미국 정부가 인텔 지분 9.9%를 89억 달러에 사들였다.[^npr]
+
+1971년 4004에서 시작해 반세기 동안 CPU 역사의 주인공이던 회사가 가장 깊은 위기에 빠진 것이다. 2026년 인텔은 자기 공장의 18A 공정으로 만든 팬서레이크를 내놓으며 재건을 말하고 있다. 이 장은 그 3년을 본다.
+
+## 랩터레이크 불안정
+
+2022~2023년 나온 13 · 14세대 데스크톱 칩의 일부가 쓰다 보면 갑자기 프로그램이 멈추는 문제가 보고됐다. 인텔은 원인을 칩이 코어에 요구하는 전압이 지나치게 높아, 시간이 지나며 동작에 필요한 최저 전압(Vmin)이 올라가는 현상으로 밝혔다. 2024년 8월 마이크로코드 0x129로 높은 전압 요청을 막았고, 이후 0x12B, 0x12F로 고쳐 나갔다. 해당 칩의 보증 기간을 2년 늘렸다.[^reg0x129][^reg0x12b][^toms0x12f] 이미 나빠진 칩은 업데이트로 되돌릴 수 없었다.
+
+14장의 식이 여기서 다시 보인다. 클럭을 6GHz 언저리까지 올리려면 전압을 올려야 하고, 높은 전압은 전력뿐 아니라 트랜지스터의 수명도 깎는다. 14나노의 늪(18장)과 10나노 개량 공정에서 클럭으로 버텨 온 대가가 신뢰성 문제로 나타난 셈이다.
+
+## 남의 공장을 쓰다
+
+2023년 말 나온 미티어레이크는 인텔 최초로 칩을 여러 조각(타일)으로 나눠 포베로스라는 3D 패키징으로 쌓은 노트북 칩이었다. 계산 타일은 인텔 4 공정으로, 그래픽 등 다른 타일은 TSMC 공정으로 만들었다.[^wccmtl] 2024년 루나레이크는 한발 더 나아가 계산 타일 자체를 TSMC N3B로 만들었다.[^anand21425] 2020년 7월 스완 CEO가 말했던 "다른 회사 공장"(18장)이 현실이 됐다.
+
+그리고 2026년 1월 5일 CES에서 인텔은 자기 18A 공정으로 만든 노트북 칩 팬서레이크(코어 울트라 시리즈 3)를 출시했다.[^reg2026] 18A는 게이트가 채널을 사방에서 감싸는 트랜지스터와 전력을 칩 뒷면으로 넣는 배선을 함께 쓴 공정이다. 「반도체 미세화의 역사」 16 · 17장의 기술이 인텔 CPU에 처음 들어간 것이다. 다음 데스크톱 칩 노바레이크는 2027년 1분기로 알려졌다.[^wccnova]
+
+| 칩 | 시점 | 계산 코어의 공정 | 의미 |
+|---|---|---|---|
+| 앨더레이크 | 2021-11 | 인텔 7 | 첫 주류 하이브리드(P코어 + E코어) |
+| 랩터레이크 | 2022~2023 | 인텔 7 | 6GHz 언저리 클럭, 2024년 불안정 문제 |
+| 미티어레이크 | 2023-12 | 인텔 4 | 첫 타일 · 포베로스, 일부 타일 TSMC |
+| 루나레이크 | 2024 | TSMC N3B | 계산 타일까지 TSMC |
+| 팬서레이크 | 2026-01 | 인텔 18A | 자기 공장 최신 공정 복귀 |
+| 노바레이크 | 2027-1분기 예정(데스크톱) | | |
+
+출처: 위키백과 · 왁프테크 · 아난드텍 · 더레지스터.[^alder][^wccmtl][^anand21425][^reg2026][^wccnova] <Claim level="press" />
+
+## 지분과 돈
+
+2025년 8월 미국 정부는 반도체 지원금 일부를 주식으로 바꾸는 방식으로 인텔 보통주 4억 3,330만 주를 주당 20.47달러, 모두 89억 달러에 사 지분 9.9%를 얻었다.[^npr] 9월에는 엔비디아가 인텔에 50억 달러를 투자하고, x86 CPU와 엔비디아 RTX 그래픽 칩렛을 함께 담은 칩을 공동 개발하기로 했다.[^nbcnv][^fortunenv] 13장에서 AMD와 1GHz를 다투던 회사가, 20여 년 뒤 GPU 회사의 투자를 받은 것이다.
+
+2026년 3분기(10월 29일 발표) 인텔 매출은 165억 달러로 전년보다 21% 늘었다. 데이터센터 · AI 부문이 73억 달러(+78%)로 PC 부문 81억 달러(−5%)에 거의 다가섰다. 파운드리 부문은 매출 67억 달러에 영업손실 18억 5천만 달러였다. 4분기 전망이 기대에 못 미치자 주가는 23% 떨어졌다.[^tpuq3][^gamesbeat]
+
+## x86 동맹과 PC 속 ARM
+
+2024년 10월 인텔과 AMD는 x86 생태계 자문 그룹을 함께 꾸렸다. 40년 넘게 다툰 두 회사가 x86 확장을 한 방향으로 맞추겠다는 것이다. 첫 결과로 벡터 명령 AVX10, 새 인터럽트 방식 FRED, 메모리 태깅 ChkTag, 행렬 연산 확장 ACE를 함께 쓰기로 했고, 인텔이 추진하던 32비트 지원을 걷어 낸 x86S 계획은 접었다.[^regx86][^wccx86] 15장에서 AMD64를 인텔이 받아들인 일이 이번에는 처음부터 함께 하는 방식이 됐다.
+
+PC에서 x86의 경쟁자는 ARM이다. 퀄컴은 2024년 스냅드래곤 X 엘리트로 윈도 노트북에 들어왔고, 2026년 X2 엘리트를 냈다.[^reqx2] 퀄컴이 인수한 누비아의 코어 설계를 두고 ARM이 낸 소송은 2024년 12월 배심원 평결과 2025년 9월 판결에서 퀄컴 쪽 승리로 끝났다.[^regqcom][^tomsqcom] 다만 2026년 윈도 PC에서 ARM 칩의 몫은 한 자릿수로 추정된다.[^counterpoint] 머큐리 리서치의 2026년 3분기 자료에서 데스크톱 x86 출하는 인텔 70.1%, AMD 29.9%였다.[^wccq3]
+
+<Box kind="cpu">
+
+**2021년 줄과 하이브리드.** 위키백과 표에서 i5-11600K(2021, 6코어 4.92GHz)는 346,350 MIPS, 코어당 클럭당 11.73이다.[^ips] 1 GIPS에 칩 약 0.0029개다. 출시가를 표에서 확인하지 못해 값은 비워 둔다. 같은 해 앨더레이크부터 인텔 데스크톱 칩은 큰 코어(P)와 작은 코어(E)를 섞는다. 같은 넓이 · 전력에서 작은 코어 여러 개가 큰 코어 하나보다 처리량이 높다는 계산이다. 14장 계산기의 "코어 4개 1.8GHz" 보기가 칩 하나 안으로 들어온 것이다. 이 때문에 "코어 하나 클럭당 명령"이라는 계산서의 지표는 2021년 이후 칩에서는 뜻이 흐려진다.
+
+</Box>
+
+<Box kind="check">
+
+겔싱어의 퇴임 날짜, 감원 규모(2025년 약 2만 1천 명 안팎), 노바레이크 출시 시점은 보도에 기댔다. 미국 정부 지분의 정확한 조건(워런트 등)은 이 책이 1차 문서로 확인하지 못했다(부록 D).
+
+</Box>
+
+<Box kind="summary">
+
+1. 랩터레이크는 지나친 전압 요청으로 최저 동작 전압이 올라가는 불안정 문제를 겪었고, 인텔은 마이크로코드 0x129~0x12F와 보증 연장으로 대응했다.
+2. 미티어레이크(일부 타일)와 루나레이크(계산 타일)는 TSMC 공정을 썼고, 팬서레이크(2026-01)는 인텔 18A로 돌아왔다.
+3. 2025년 립부 탄 CEO 취임, 대규모 감원, 미국 정부 지분 9.9%(89억 달러), 엔비디아 50억 달러 투자가 이어졌다.
+4. 2026년 3분기 인텔 데이터센터 매출은 78% 늘어 PC 부문에 다가섰지만, 파운드리는 큰 손실을 냈다.
+5. 인텔 · AMD는 x86 자문 그룹으로 확장을 함께 맞추기 시작했고, PC 속 ARM은 아직 한 자릿수 몫이다.
+
+</Box>
+
+<Quiz
+  q="인텔이 밝힌 랩터레이크 불안정의 원인은?"
+  choices={['인텔 공장의 오염 물질이 칩 배선에 남아 생긴 결함', '지나친 전압 요청으로 최저 동작 전압이 오른 것', '스펙터 대책의 부작용', 'TSMC가 만든 타일의 불량']}
+  answer={1}
+  why="인텔은 칩이 코어에 지나치게 높은 전압을 요청해 시간이 지나며 최저 동작 전압(Vmin)이 올라가는 것이 원인이라 했고, 마이크로코드로 높은 전압 요청을 막았다. 랩터레이크는 인텔 공장에서 만들었다."
+/>
+
+<Quiz
+  q="인텔 계산 타일까지 TSMC 공정으로 만든 첫 주류 노트북 칩은?"
+  choices={['앨더레이크', '미티어레이크', '루나레이크', '팬서레이크']}
+  answer={2}
+  why="미티어레이크는 계산 타일을 인텔 4로 만들고 다른 타일 일부만 TSMC로 만들었다. 루나레이크는 계산 타일을 TSMC N3B로 만들었다. 팬서레이크는 인텔 18A로 돌아왔다."
+/>
+
+<Quiz
+  q="2024년 인텔 · AMD x86 자문 그룹이 함께 정한 것으로 맞는 것은?"
+  choices={['AVX10 · ACE 등 확장을 함께 쓰기로 했다', 'x86을 버리고 ARM 명령어 집합으로 함께 옮기기로 했다', '서로의 공장을 함께 쓰기로 했다', '64비트를 32비트로 되돌렸다']}
+  answer={0}
+  why="두 회사는 AVX10 · FRED · ChkTag · ACE 같은 확장을 함께 쓰기로 했고, 32비트 지원을 걷어 내려던 인텔의 x86S 계획은 접었다."
+/>
+
+[^fortune2025]: Fortune, "Intel layoffs, CEO staff memo, stock price"(2025-07-25, 립부 탄 CEO, 감원). https://fortune.com/2025/07/25/intel-layoffs-ceo-staff-memo-stock-price/
+[^reg2025]: The Register, "Intel job cuts"(2025-04-24). https://www.theregister.com/2025/04/24/intel_jobs_cuts/
+[^npr]: NPR, "Trump says U.S. government will take stake in Intel"(2025-08-22, 9.9%, 89억 달러, 4억 3,330만 주, 주당 20.47달러). https://www.npr.org/2025/08/22/nx-s1-5509673/trump-says-us-government-will-take-stake-intel
+[^reg0x129]: The Register, "New Raptor Lake microcode limits voltage"(2024-08-09, 0x129). https://www.theregister.com/2024/08/09/new_raptor_lake_microcode_limits/
+[^reg0x12b]: The Register, "Intel 0x12B Raptor Lake"(2024-09-26). https://www.theregister.com/2024/09/26/intel_0x12b_raptor_lake/
+[^toms0x12f]: Tom's Hardware, "Raptor Lake instability saga continues as Intel releases 0x12F update to fix Vmin instability". https://www.tomshardware.com/pc-components/cpus/raptor-lake-instability-saga-continues-as-intel-releases-0x12f-update-to-fix-vmin-instability
+[^wccmtl]: Wccftech, Intel 14세대 미티어레이크 · 애로레이크 · 루나레이크 3D 포베로스와 공정 정리. https://wccftech.com/intel-14th-gen-meteor-lake-15th-gen-arrow-lake-16th-gen-lunar-lake-cpu-3d-foveros-process-node-detailed/
+[^anand21425]: AnandTech, 루나레이크 아키텍처(계산 타일 TSMC N3B, 플랫폼 타일 N6). https://anandtech.com/show/21425/7
+[^reg2026]: The Register, "Intel unleashes Panther Lake CPUs"(2026-01-05, 18A, 코어 울트라 시리즈 3). https://www.theregister.com/2026/01/05/intel_unleashes_panther_lake_cpus/
+[^wccnova]: Wccftech, "Intel Nova Lake Core Ultra 400 Q1 2027 launch". https://wccftech.com/intel-nova-lake-core-ultra-400-q1-2027-launch-lga-1954-razor-lake-hammer-lake-desktop-cpus/
+[^alder]: Wikipedia, "Alder Lake"(2021-11-04, 인텔 7, 첫 주류 하이브리드). https://wikipedia.com/wiki/Alder_Lake
+[^nbcnv]: NBC News, "Nvidia to invest $5 billion in Intel, develop chips with one-time rival". https://www.nbcnews.com/business/business-news/nvidia-invest-5-billion-intel-develop-chips-one-time-rival-rcna232094
+[^fortunenv]: Fortune, "Nvidia Intel $5 billion investment"(2025-09-18). https://fortune.com/2025/09/18/nvidia-intel-5-billion-investment/
+[^tpuq3]: TechPowerUp, "Intel Reports Third-Quarter 2026 Financial Results"(매출 165억 달러, DCAI 73억 달러, CCG 81억 달러, 파운드리 67억 달러 · 손실 18억 5천만 달러). https://www.techpowerup.com/354291/intel-reports-third-quarter-2026-financial-results
+[^gamesbeat]: GamesBeat, "Intel hits targets in Q3 but stock falls 23% on weak Q4 forecast". https://gamesbeat.com/intel-hits-targets-in-q3-but-stock-falls-23-on-weak-q4-forecast/
+[^regx86]: The Register, "Intel and AMD on the x86 future"(2024-10-15). https://www.theregister.com/2024/10/15/intel_amd_x86_future
+[^wccx86]: Wccftech, "Intel, AMD strengthen x86 ecosystem with new standardized features: AVX10, FRED, ChkTag, ACE". https://wccftech.com/intel-amd-strengten-x86-ecosystem-new-standardized-features-avx10-fred-chktag-ace/
+[^reqx2]: The Register, "Qualcomm launches Snapdragon X2 Plus"(2026-01-05). https://www.theregister.com/2026/01/05/qualcomm_launches_snapdragon_x2_plus/
+[^regqcom]: The Register, "Qualcomm Arm trial"(2024-12-23, 배심원 평결). https://www.theregister.com/2024/12/23/qualcomm_arm_trial/
+[^tomsqcom]: Tom's Hardware, "Qualcomm scores big win over Arm in contentious lawsuit"(누비아 오라이온 코어). https://www.tomshardware.com/pc-components/cpus/qualcomm-scores-big-win-over-arm-in-contentious-lawsuit-u-s-court-rejects-arms-lawsuit-confirms-qualcomms-can-use-oryon-cores-acquired-via-nuvia
+[^counterpoint]: Counterpoint Research, "Qualcomm at CES 2026: Expanding AI PC playbook with Snapdragon X2 Plus". https://counterpointresearch.com/de/insights/qualcomm-at-ces-2026-expanding-ai-pc-playbook-with-snapdragon-x2-plus
+[^wccq3]: Wccftech, "Intel reclaims 70% desktop CPU market share as AMD falls below 30% in surprise Q3 2026 turnaround"(인텔 70.1%, AMD 29.9%). https://wccftech.com/intel-reclaims-70-desktop-cpu-market-share-as-amd-falls-below-30-in-surprise-q3-2026-turnaround/
+[^ips]: Wikipedia, "Instructions per second"(i5-11600K 346,350 MIPS · 11.73). https://en.wikipedia.org/wiki/Instructions_per_second

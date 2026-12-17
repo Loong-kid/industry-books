@@ -1,0 +1,128 @@
+---
+title: "멀티코어로: 코어 2, 틱톡, 네할렘과 샌디브리지"
+part: p4
+order: 16
+question: "클럭이 멈춘 뒤 인텔은 어떻게 2년 만에 AMD에서 성능 1위를 되찾았고, 그 뒤 10년의 '틱톡'은 무엇을 했나?"
+goals:
+  - "듀얼 코어의 첫 칩들(POWER4 · 애슬론 64 X2 · 펜티엄 D)의 차이를 안다"
+  - "코어 2가 이스라엘 팀의 펜티엄 M 계보에서 나온 경위와 사양을 안다"
+  - "틱톡 전략과 네할렘 · 샌디브리지가 칩 안으로 들인 것을 안다"
+  - "2009년 인텔 · AMD 반독점 합의의 내용을 안다"
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+2005년 5월 인텔과 AMD는 거의 동시에 첫 듀얼 코어 x86 데스크톱 칩을 내놓았다.[^tomdual] 14장의 결론이 제품이 된 것이다. 그러나 두 칩은 속이 달랐다. AMD의 애슬론 64 X2는 칩 하나에 코어 둘을 처음부터 함께 설계했고, 인텔의 펜티엄 D는 단일 코어 칩 두 개를 한 패키지에 붙였다.[^athlonx2] 클럭 경주의 끝에서 AMD가 한발 앞서 있었다.
+
+인텔의 반격은 미국 본사가 아니라 이스라엘 하이파에서 왔다. 노트북용으로 전력을 아끼며 다듬어 온 설계가 2006년 코어 2가 됐다. 이 장은 그 반전과, 그 뒤 인텔이 10년 동안 해마다 칩을 내놓은 리듬 "틱톡"을 본다.
+
+## 첫 멀티코어 칩들
+
+칩 하나에 CPU 코어 둘을 넣은 상용 칩으로는 2001년 IBM의 서버용 POWER4가 먼저였다는 것이 일반적인 정리다. 인텔 · AMD는 첫 듀얼 코어 회사가 아니었다.[^netcomp] x86에서는 2005년 5월 애슬론 64 X2와 펜티엄 익스트림 에디션 840 · 펜티엄 D가 나왔다.[^tomdual]
+
+| 칩 | 해 | 구조 |
+|---|---|---|
+| IBM POWER4 | 2001 | 서버용, 칩 하나에 코어 둘 |
+| AMD 애슬론 64 X2 | 2005-05 | 칩 하나에 코어 둘(네이티브), 칩 안 메모리 컨트롤러 |
+| 인텔 펜티엄 D | 2005-05 | 단일 코어 다이 둘을 한 패키지에(멀티칩 모듈) |
+
+출처: 네트워크컴퓨팅 · 톰스하드웨어 · 위키백과.[^netcomp][^tomdual][^athlonx2] <Claim level="press" />
+
+펜티엄 D는 넷버스트 코어 둘을 붙인 칩이라 뜨겁고, 두 코어가 칩 밖 버스로 대화해야 했다. 2005~2006년 성능과 전력 효율에서 AMD가 앞섰다.
+
+## 하이파의 반격: 펜티엄 M에서 코어 2로
+
+넷버스트가 데스크톱을 달리는 사이, 인텔 이스라엘 설계 센터는 노트북용 펜티엄 M(2003)을 만들었다. 넷버스트가 아니라 펜티엄 III(P6, 12장)를 바탕으로 전력을 아끼며 IPC를 높인 설계였다. 펜티엄 M과 그 듀얼 코어판 코어 듀오(2006)가 이스라엘 팀의 작품이다.[^anand10] 그 계보를 이어 데스크톱까지 덮은 것이 코어 마이크로아키텍처, 상품명 코어 2다.
+
+2006년 7월 27일 인텔은 코어 2 듀오를 출하했다. 데스크톱용 콘로는 65nm 공정, 트랜지스터 2억 9,100만 개였다.[^tom2006] 파이프라인은 짧아지고 분기 예측은 좋아졌으며, 두 코어가 나눠 쓰는 공유 2차 캐시를 넣었다. 1,000개 묶음 값은 E6600이 316달러, 최상위 익스트림 X6800(2.93GHz, 75W)이 999달러였다.[^conroe][^core2] 클럭은 펜티엄 4의 3.8GHz보다 낮았지만 거의 모든 시험에서 펜티엄 4와 애슬론 64를 앞섰다. 3장 도입의 그 반전이다. 위키백과 표에서 코어 2 익스트림 X6800의 코어 하나 클럭당 명령은 4.6으로, 펜티엄 4(3.0)의 1.5배다.[^ips]
+
+## 틱톡: 해마다 하나씩
+
+2007년 인텔은 제품 리듬을 공식화했다. 한 해는 **공정을 줄이고(틱)**, 다음 해는 **설계를 바꾼다(톡).** 공정과 설계를 한꺼번에 바꾸는 위험을 나눈 것이다.[^ticktock]
+
+| 해 | 틱(공정) · 톡(설계) | 이름 | 칩 안으로 들어온 것 |
+|---|---|---|---|
+| 2006 | 톡(65nm) | 코어 2(콘로 · 메롬) | 공유 2차 캐시, 짧은 파이프라인 |
+| 2007 | 틱(45nm) | 펜린 | high-k 금속 게이트 |
+| 2008 | 톡(45nm) | 네할렘 | 메모리 컨트롤러, QPI 직통 연결, 하이퍼스레딩 부활 |
+| 2010 | 틱(32nm) | 웨스트미어 | 같은 패키지 그래픽 |
+| 2011 | 톡(32nm) | 샌디브리지 | 칩 안 그래픽, 링 버스, AVX |
+| 2012 | 틱(22nm) | 아이비브리지 | 3D 트랜지스터(핀펫) |
+| 2013 | 톡(22nm) | 하스웰 | 전압 조정기 통합, AVX2 |
+| 2014 | 틱(14nm) | 브로드웰 | 늦어짐(18장) |
+
+출처: 위키백과 틱톡 · 인텔 마이크로아키텍처 목록, 이 책 정리.[^ticktock][^uarch] 공정 쪽 이야기(high-k 금속 게이트 · 핀펫)는 「반도체 미세화의 역사」 9 · 11장에 있다.
+
+네할렘(2008)은 AMD가 옵테론에서 먼저 한 일, 곧 메모리 컨트롤러를 칩 안에 넣고 칩끼리 직통으로 잇는 일을 인텔도 했다(15장). 첫 코어 i7-920(2008-11, 4코어 2.66GHz, 45nm, 7억 3,100만 개, 263mm², 130W)의 1,000개 묶음 값은 284달러였다.[^bloomfield] 샌디브리지(2011)는 그래픽을 같은 칩 안에 넣고 코어 · 그래픽 · 캐시를 고리 모양 버스로 이었다. 코어 i7-2600K(2011-01, 4코어 3.4GHz, 95W)가 317달러였다.[^snb] 오래 쓰인 칩으로 지금도 회자된다.
+
+<Box kind="money">
+
+**2009년 반독점 합의.** 2009년 11월 12일 인텔과 AMD는 모든 반독점 · 특허 분쟁을 끝내는 합의를 발표했다. 인텔이 AMD에 12억 5천만 달러를 주고, 새 5년 교차 라이선스를 맺고, PC 회사에 AMD를 배제하는 조건으로 할인을 주는 행위를 그만두기로 했다.[^settle] 같은 해 AMD는 공장을 떼어 내 아랍에미리트 자본과 함께 글로벌파운드리스를 세웠다. AMD는 설계만 하는 회사로 가는 첫걸음을 뗐고, 이 결정이 2019년 TSMC 7나노로 가는 길을 열었다(19장).
+
+</Box>
+
+<Box kind="cpu">
+
+**2006 · 2008 · 2011년 줄.** 위키백과 표 MIPS와 출시가 · TDP로 셈하면 이렇다.[^ips]
+
+| 칩 | MIPS | 1 GIPS에 드는 칩 | 칩 값 | 전력 |
+|---|---|---|---|---|
+| 코어 2 익스트림 X6800(2006, 2코어) | 27,079 | 0.037개 | 약 37달러 | 약 2.8W |
+| 코어 i7-920(2008, 4코어) | 82,300 | 0.012개 | 약 3.5달러 | 약 1.6W |
+| 코어 i7-2600K(2011, 4코어) | 117,160 | 0.0085개 | 약 2.7달러 | 약 0.8W |
+
+2003년 펜티엄 4(약 95달러 · 9.5W)에서 8년 사이 1 GIPS의 칩 값은 약 35분의 1, 전력은 약 12분의 1이 됐다. 클럭은 거의 그대로였다. 이 하락은 코어 수(1 → 4)와 코어 하나의 IPC(3.0 → 8.6)가 만들었다.
+
+</Box>
+
+<Box kind="check">
+
+POWER4(2001)를 첫 상용 듀얼 코어 칩으로 보는 정리는 이 책이 직접 IBM 1차 자료로 확인하지 못했다. 틱톡 표의 세대별 "칩 안으로 들어온 것"은 일반 정리에 기댔다(부록 D).
+
+</Box>
+
+<Box kind="summary">
+
+1. 2005년 5월 첫 듀얼 코어 x86이 나왔다. 애슬론 64 X2는 네이티브 듀얼 코어, 펜티엄 D는 다이 두 개를 붙인 구조였다.
+2. 코어 2(2006-07-27, 65nm, 2억 9,100만 개)는 이스라엘 팀의 펜티엄 M 계보에서 나와, 낮은 클럭으로 펜티엄 4와 애슬론 64를 모두 앞섰다.
+3. 인텔은 2007년 공정(틱)과 설계(톡)를 해마다 번갈아 바꾸는 틱톡을 공식화했다.
+4. 네할렘(2008)은 메모리 컨트롤러를, 샌디브리지(2011)는 그래픽과 링 버스를 칩 안에 넣었다.
+5. 2009년 인텔은 AMD에 12억 5천만 달러를 주는 반독점 합의를 맺었고, AMD는 공장을 글로벌파운드리스로 떼어 냈다.
+
+</Box>
+
+<Quiz
+  q="2005년 애슬론 64 X2와 펜티엄 D의 가장 큰 구조 차이는?"
+  choices={['X2는 단일 코어, 펜티엄 D는 듀얼 코어', 'X2는 한 칩에 코어 둘, D는 다이 두 개', 'X2는 32비트 전용, 펜티엄 D는 64비트 전용', '둘 다 다이 두 개를 붙였다']}
+  answer={1}
+  why="애슬론 64 X2는 칩 하나에 두 코어를 함께 설계한 네이티브 듀얼 코어였고, 펜티엄 D는 단일 코어 다이 두 개를 한 패키지에 넣은 멀티칩 모듈이었다."
+/>
+
+<Quiz
+  q="코어 2 마이크로아키텍처의 직계 조상으로 맞는 것은?"
+  choices={['넷버스트(펜티엄 4)의 짧은 개량판', '아이태니엄', '펜티엄 M을 거친 P6 계보', 'AMD K8']}
+  answer={2}
+  why="코어 2는 이스라엘 팀이 펜티엄 III(P6)를 바탕으로 만든 노트북용 펜티엄 M · 코어 듀오의 계보를 이었다. 넷버스트는 이 시점에 버려졌다."
+/>
+
+<Quiz
+  q="인텔 틱톡에서 '틱'의 해에 바뀌는 것은?"
+  choices={['공정', '마이크로아키텍처', '명령어 집합', '소켓과 기판만']}
+  answer={0}
+  why="틱은 같은 설계를 더 작은 공정으로 옮기는 해, 톡은 같은 공정에서 설계를 바꾸는 해다. 두 가지를 한꺼번에 바꾸는 위험을 나누려는 리듬이었다."
+/>
+
+[^tomdual]: Tom's Hardware, "The Mother of All CPU Charts 2005/2006"(2005-05 첫 듀얼 코어 x86: 애슬론 64 X2, 펜티엄 EE 840 · 펜티엄 D). https://www.tomshardware.com/reviews/mother-cpu-charts-2005,1175-17.html
+[^athlonx2]: Wikipedia, "Athlon 64 X2"(AMD 첫 네이티브 듀얼 코어 데스크톱 칩, 펜티엄 D는 다이 둘의 멀티칩 모듈). https://wikipedia.com/wiki/Athlon_X2
+[^netcomp]: Network Computing, "Five Things You Didn't Know About Dual-Core Processors"(인텔 · AMD가 첫 듀얼 코어 회사가 아님). https://networkcomputing.com/network-infrastructure/five-things-you-didn-t-know-about-dual-core-processors
+[^anand10]: AnandTech, "Ten Year Anniversary of Core 2 Duo and Conroe"(이스라엘 설계 센터의 펜티엄 M · 코어 듀오). https://anandtech.com/show/10525/9
+[^tom2006]: Tom's Hardware, "Intel unveiled its iconic Core 2 Duo family 20 years ago"(2006-07-27 출하, 2억 9,100만 개, 65nm, 짧은 파이프라인 · 공유 캐시). https://www.tomshardware.com/pc-components/cpus/intel-unveiled-its-iconic-core-2-duo-family-20-years-ago-legendary-chip-dethroned-amd-athlon-restoring-the-chipmakers-performance-lead
+[^conroe]: Wikipedia, "Conroe (microprocessor)"(E6600 316달러 · E6700 530달러, 1,000개 묶음). https://www.wikipedia.com/wiki/Conroe_(microprocessor)
+[^core2]: Wikipedia, "Intel Core 2"(X6800 2006-07-29, 999달러, 75W). https://en.wikipedia.org/wiki/Intel_Core_2
+[^ips]: Wikipedia, "Instructions per second"(X6800 27,079 MIPS, i7-920 82,300, i7-2600K 117,160). https://en.wikipedia.org/wiki/Instructions_per_second
+[^ticktock]: Wikipedia, "Tick–tock model". https://wikipedia.com/wiki/Intel_Tick-Tock
+[^uarch]: Wikipedia, "List of Intel CPU microarchitectures". https://www.wikipedia.com/wiki/List_of_Intel_CPU_microarchitectures
+[^bloomfield]: Wikipedia, "Bloomfield (microprocessor)"(i7-920 2008-11-17, 284달러 1,000개 묶음, 130W, 7억 3,100만 개, 263mm², 45nm). https://en.wikipedia.org/wiki/Bloomfield_(microprocessor)
+[^snb]: Wikipedia, "Sandy Bridge"(i7-2600K 2011-01-09, 317달러, 95W, 32nm). https://en.wikipedia.org/wiki/Sandy_Bridge
+[^settle]: AMD · Intel, "AMD and Intel Announce Settlement of All Antitrust and IP Disputes"(2009-11-12, 12억 5천만 달러). https://ir.amd.com/news-events/press-releases/detail/321/amd-and-intel-announce-settlement-of-all-antitrust-and-ip-disputes

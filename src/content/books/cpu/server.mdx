@@ -1,0 +1,113 @@
+---
+title: "데이터센터의 CPU: 에픽 · 그래비턴 · 그레이스, 그리고 에이전트"
+part: p6
+order: 21
+question: "AI 시대에 주인공은 GPU라는데, 2026년 서버 CPU는 왜 모자라서 값이 오르고, 누가 그 시장을 나눠 갖고 있나?"
+goals:
+  - "서버 CPU 시장이 인텔 독주에서 AMD · ARM 자체 칩으로 나뉜 과정을 안다"
+  - "그래비턴 · 그레이스 · 베라 같은 ARM 서버 칩의 사양과 의미를 안다"
+  - "에이전트 AI가 CPU 대 GPU 비율과 CPU 수급을 어떻게 바꾸는지 안다"
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+2010년대 중반까지 서버 CPU 시장은 사실상 인텔 제온의 것이었다. 2026년 3분기 x86 서버 CPU에서 AMD의 출하 점유율은 35.5%, 매출 점유율은 46%에 이르렀다.[^wccq3][^toms46] 여기에 아마존 · 엔비디아 · 구글 · 마이크로소프트가 직접 만든 ARM 서버 칩이 더해졌다. 아마존은 최근 3년 새로 들인 CPU의 절반 이상이 자체 칩이라고 밝혔다.[^reggrav]
+
+그리고 2026년, 뜻밖의 일이 벌어졌다. AI 붐의 주인공은 GPU라고 여겨졌는데, 서버 CPU가 모자라 값이 오르고 납기가 길어졌다.[^tomsshift][^spectrum] 이 장은 서버 CPU가 어떻게 나뉘었고, 왜 다시 귀해졌는지 본다.
+
+## 코어를 세는 시장
+
+서버 CPU는 PC와 다르게 평가된다. 한 칩에 가상 머신 수십 개를 올리는 클라우드에서 중요한 것은 코어 하나의 속도보다 **칩 하나에 든 코어 수, 와트당 처리량, 코어당 값**이다. 19장의 칩렛이 이 시장에서 위력을 낸 까닭이다. 2019년 64코어였던 에픽은 2026년 젠 6 "베니스"에서 최대 256코어가 됐다.
+
+| 칩 | 회사 | 명령어 | 코어 | 공정 | 시점 |
+|---|---|---|---|---|---|
+| 에픽 로마(젠 2) | AMD | x86 | 64 | TSMC 7nm + 14nm | 2019-08 |
+| 그레이스 | 엔비디아 | ARM(네오버스 V2) | 72 | | 2023 |
+| 그래비턴5 | 아마존 | ARM(네오버스 V3) | 192 | TSMC 3nm | 2025-12 발표 |
+| 베라 | 엔비디아 | ARM(자체 설계 올림퍼스) | 88 | | 2026 |
+| ARM AGI CPU | ARM | ARM | 136 | | 2026년 4분기 예정 |
+| 에픽 베니스(젠 6) | AMD | x86 | 최대 256 | TSMC N2 | 2026-11 출하 시작 |
+
+출처: 아난드텍 · 더레지스터 · 엔비디아 · 톰스하드웨어 · 테크스팟.[^anand13561][^reggrav][^nvvera][^tomsvera][^tomsagi][^techspot] <Claim level="press" />
+
+AMD는 베니스를 2026년 11월 10일 SP7 소켓 제품부터 출하하기 시작했고, 상위 SP8 제품은 2027년 상반기로 잡았다. 제품군의 값은 9016의 700달러부터 9996의 14,904달러까지다.[^techspot][^storagereview] 2019년 1달러였던 1 GIPS 값(19장)과 견주면, 서버 칩은 같은 성능을 훨씬 비싸게 판다. 메모리 통로 · 입출력 · 신뢰성 기능의 값이다.
+
+## ARM이 데이터센터로
+
+17장의 끝에서 본 대로, 저전력 칩에서 자란 ARM 설계가 데이터센터로 올라왔다. 아마존은 2025년 12월 그래비턴5를 발표하며 192코어, TSMC 3나노라고 밝혔다.[^reggrav] 엔비디아는 GPU와 짝을 이루는 그레이스(72코어)를 250만 개 넘게 출하했고, 2026년에는 자체 설계 코어 올림퍼스 88개를 담은 베라를 GPU 없이 단독으로도 팔기 시작했다.[^nvvera][^tomsgrace]
+
+ARM도 직접 서버 칩을 냈다. 2026년 3월 메타와 함께 설계한 136코어 "AGI CPU"를 발표했다. 설계만 팔던 회사가 칩 단위 제품을 파는 쪽으로 한 걸음 옮긴 것이다.[^tomsagi] ARM은 2026년 말 데이터센터 CPU 판매에서 자사 설계 몫이 50%에 이를 것이라 했다. 회사 쪽 전망이고, 조사 회사들의 추정은 이보다 한참 낮다.[^theprint] <Claim level="disputed" />
+
+## 에이전트가 CPU를 다시 부르다
+
+2023~2025년 AI 데이터센터는 GPU 위주였다. GPU 8개에 CPU 1개 꼴이 흔했다. 2026년 AI 에이전트가 늘면서 이 비율이 바뀌기 시작했다. 에이전트는 모델을 한 번 부르는 데서 끝나지 않고, 코드를 실행하고 검색하고 도구를 부르고 결과를 확인하는 일을 수없이 되풀이한다. 그 일은 GPU가 아니라 CPU가 한다.
+
+보도와 업계 분석에 따르면 CPU 대 GPU 비율이 1:8에서 1:4, 일부 작업에서는 1:1 쪽으로 옮겨 가고 있다. 2026년 3월 이후 서버 CPU 값이 10~20% 올랐고, 주문 납기가 6개월까지 늘었다는 보도가 이어졌다.[^tomsshift][^spectrum][^techspotprice] 리사 수 AMD CEO는 CPU 사업이 기대를 넘었다고 했고, 인텔은 장기 공급 계약을 이야기하기 시작했다.[^tomscool] AMD 데이터센터 매출은 2026년 2분기 전년보다 두 배 넘게 늘었다.[^dcd]
+
+<Box kind="cpu">
+
+**서버 쪽 줄.** 서버 칩의 MIPS는 위키백과 표에 없다. 대신 코어 하나의 값으로 줄을 그으면 이렇다. 에픽 베니스 최상위 9996(최대 256코어)이 14,904달러라면 코어 하나에 약 **58달러**다(이 책 계산, 9996의 코어 수를 256으로 가정).[^techspot] 1971년 4004 칩 하나는 60달러였다. 50여 년 뒤 서버 코어 하나 값이 4004 한 개 값과 비슷하다. 그 코어 하나가 4004의 수백만 배 일을 한다.
+
+</Box>
+
+<Box kind="money">
+
+**누가 서버 CPU를 파는가.** 2026년 3분기 인텔의 데이터센터 · AI 부문 매출은 73억 달러로 전년보다 78% 늘었다.[^tpuq3] AMD 데이터센터 매출은 2분기 이미 두 배 넘게 늘었다.[^dcd] 시장 전체가 커지는 가운데 x86 안에서는 AMD가 몫을 키우고, x86 밖에서는 아마존 · 엔비디아 · 구글 · 마이크로소프트의 ARM 칩이 몫을 키운다. 큰 클라우드 회사가 자기 칩을 만들면, 그 회사가 사던 인텔 · AMD 칩 몫이 줄어든다. 서버 CPU의 가장 큰 고객이 가장 무서운 경쟁자가 된 것이다.
+
+</Box>
+
+<Box kind="check">
+
+ARM의 데이터센터 점유율은 회사 전망(50%)과 조사 회사 추정(20%대)이 크게 다르다. CPU 대 GPU 비율 변화는 업계 보도에 기댄 것으로, 작업마다 크게 다르다. 에픽 9996의 코어 수는 이 책이 1차 자료로 확인하지 못했다(부록 D).
+
+</Box>
+
+<Box kind="summary">
+
+1. 서버 CPU는 코어 수 · 와트당 처리량 · 코어당 값으로 평가되고, 칩렛이 이 시장에서 위력을 냈다. 에픽은 64코어(2019)에서 256코어(2026)가 됐다.
+2. 2026년 3분기 x86 서버에서 AMD는 출하 35.5%, 매출 46%를 차지했다.
+3. 아마존 그래비턴5(192코어), 엔비디아 그레이스 · 베라, ARM AGI CPU 등 ARM 서버 칩이 늘었다.
+4. AI 에이전트는 도구 실행 · 검색 같은 CPU 일을 늘려 CPU 대 GPU 비율을 높이고 있다. 2026년 서버 CPU 값이 10~20% 올랐다.
+5. 큰 클라우드 회사가 서버 CPU의 최대 고객이자 경쟁자가 됐다.
+
+</Box>
+
+<Quiz
+  q="클라우드 서버 CPU를 평가할 때 PC보다 더 중요하게 보는 것은?"
+  choices={['순간 최대 클럭과 코어 하나의 게임 성능', '칩 하나의 코어 수와 와트당 처리량', '내장 그래픽 성능', '게임 성능']}
+  answer={1}
+  why="클라우드에서는 한 칩에 여러 가상 머신을 올리므로 코어 수, 와트당 처리량, 코어당 값이 중요하다. 순간 클럭과 게임 성능은 PC에서 더 중요하다."
+/>
+
+<Quiz
+  q="2026년 AI 에이전트가 서버 CPU 수요를 늘린 까닭은?"
+  choices={['에이전트가 모델 학습을 GPU 대신 CPU로 하게 돼서', '도구 실행 · 검색 같은 일을 CPU가 맡아서', 'GPU 생산이 멈춰서', 'CPU가 GPU보다 싸져서']}
+  answer={1}
+  why="에이전트는 모델 호출 사이사이 코드 실행 · 검색 · 도구 호출을 되풀이하는데 이 일은 CPU가 한다. 그래서 CPU 대 GPU 비율이 높아지는 흐름이 나타났다."
+/>
+
+<Quiz
+  q="큰 클라우드 회사의 자체 ARM 칩이 인텔 · AMD에 주는 압력의 핵심은?"
+  choices={['가장 큰 고객이 직접 칩을 만들어 구매가 줄어드는 것', 'ARM 칩이 x86 프로그램을 더 빨리 돌리는 것', '클라우드 회사가 칩을 외부에 더 싸게 파는 것', '규제 당국이 x86을 금지하는 것']}
+  answer={0}
+  why="아마존 · 구글 · 마이크로소프트 등은 서버 CPU의 최대 고객이다. 이들이 자기 칩을 쓰면 인텔 · AMD에서 사던 몫이 줄어든다. 자체 칩은 대체로 자기 클라우드 안에서만 쓴다."
+/>
+
+[^wccq3]: Wccftech, "Intel reclaims 70% desktop CPU market share as AMD falls below 30% in surprise Q3 2026 turnaround"(머큐리 리서치, AMD 서버 출하 35.5%). https://wccftech.com/intel-reclaims-70-desktop-cpu-market-share-as-amd-falls-below-30-in-surprise-q3-2026-turnaround/
+[^toms46]: Tom's Hardware, "AMD reaches 46 percent of server x86 CPU revenue, Intel still controls 70 percent of the consumer PC market share". https://www.tomshardware.com/pc-components/cpus/amd-reaches-46-percent-of-server-x86-cpu-revenue-intel-still-controls-70-percent-of-the-consumer-pc-market-share
+[^reggrav]: The Register, "Amazon Graviton5"(2025-12-04, 192 네오버스 V3 코어, TSMC 3nm, 최근 3년 새 CPU 절반 이상 자체 칩). https://www.theregister.com/2025/12/04/amazon_graviton_5/
+[^tomsshift]: Tom's Hardware, "Shifting need for CPUs in AI workloads drives intensifying shortages, price hikes". https://www.tomshardware.com/pc-components/cpus/shifting-need-for-cpus-in-ai-workloads-drives-intensifying-shortages-price-hikes
+[^spectrum]: IEEE Spectrum, "AI's CPU comeback". https://spectrum.ieee.org/ai-cpu-comeback
+[^anand13561]: AnandTech, AMD 로마 칩렛 구조(64코어). https://www.anandtech.com/show/13561
+[^nvvera]: NVIDIA, "NVIDIA Unveils Vera, the CPU for Agents"(올림퍼스 88코어, 단독 판매). https://nvidianews.nvidia.com/news/nvidia-unveils-vera-the-cpu-for-agents
+[^tomsvera]: Tom's Hardware, "Nvidia unveils details of new 88-core Vera CPUs". https://www.tomshardware.com/pc-components/gpus/nvidia-unveils-details-of-new-88-core-vera-cpus-positioned-to-compete-with-amd-and-intel-new-vera-cpu-rack-features-256-liquid-cooled-chips-that-deliver-up-to-a-6x-gain-in-cpu-throughput
+[^tomsgrace]: Tom's Hardware, "Nvidia has shipped hundreds of thousands of Grace standalone servers"(그레이스 72코어, CPU 중심 메시지 전환). https://www.tomshardware.com/pc-components/cpus/nvidia-has-shipped-hundreds-of-thousands-of-grace-standalone-servers-gpu-firm-pivots-messaging-as-cpus-take-center-stage-in-agentic-data-centers
+[^tomsagi]: Tom's Hardware, "Arm's $2 billion in AGI CPU sales are still not enough to penetrate 5 percent of overall market share"(136코어, 메타 공동 설계). https://www.tomshardware.com/pc-components/cpus/arms-usd2-billion-in-agi-cpu-sales-are-still-not-enough-to-penetrate-5-percent-of-overall-market-share-analyst-reveals-at-least-usd90-million-worth-of-cpus-to-be-shipped-before-fy2027
+[^theprint]: ThePrint, "Arm expects its share of data center CPU market sales to rocket to 50% this year". https://theprint.in/tech/exclusive-arm-expects-its-share-of-data-center-cpu-market-sales-to-rocket-to-50-this-year/2572630
+[^techspot]: TechSpot, "AMD new EPYC Venice lineup starts at $700, scales..."(9016 700달러, 9996 14,904달러, SP7 2026-11-10). https://www.techspot.com/news/114039-amd-new-epyc-venice-lineup-starts-700-scales.html
+[^storagereview]: StorageReview, "AMD posts the full EPYC 9006 SKU list: 31 Venice parts from $700 to $14,904 across SP7 and SP8". https://www.storagereview.com/news/amd-posts-the-full-epyc-9006-sku-list-31-venice-parts-from-700-to-14904-across-sp7-and-sp8
+[^techspotprice]: TechSpot, "CPU prices jump 20% since March, Intel, AMD". https://www.techspot.com/news/112144-cpu-prices-jump-20-since-march-intel-amd.html
+[^tomscool]: Tom's Hardware, "CPUs are cool again: Intel and AMD reporting spikes in CPU demand due to agentic AI shortages". https://www.tomshardware.com/pc-components/cpus/cpus-are-cool-again-intel-and-amd-reporting-spikes-in-cpu-demand-due-to-agentic-ai-shortages-lisa-su-says-business-exceeded-expectations-while-intel-is-looking-at-long-term-agreements-with-potential-customers
+[^dcd]: DatacenterDynamics, "AMD posts Q2'26 revenue of $11.5bn with data center revenue up 107% for the quarter". https://datacenterdynamics.com/en/news/amd-posts-q2-26-revenue-of-115bn-with-data-center-revenue-up-107-for-the-quarter/
+[^tpuq3]: TechPowerUp, "Intel Reports Third-Quarter 2026 Financial Results"(DCAI 73억 달러, +78%). https://www.techpowerup.com/354291/intel-reports-third-quarter-2026-financial-results

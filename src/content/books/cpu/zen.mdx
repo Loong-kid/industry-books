@@ -1,0 +1,130 @@
+---
+title: "젠의 반격: 불도저에서 칩렛까지"
+part: p5
+order: 19
+question: "2015년 주가 1달러대까지 떨어졌던 AMD는 어떻게 7년 만에 시가총액으로 인텔을 넘었고, 그 무기였던 '칩렛'은 왜 경제적으로 맞는 설계인가?"
+goals:
+  - "불도저(2011)의 실패와 AMD가 바닥까지 간 과정을 안다"
+  - "젠(2017)의 사양과 IPC 도약, 젠 2 · 3 · 3D V-캐시로 이어진 진화를 안다"
+  - "칩렛이 수율 · 원가 면에서 왜 큰 칩 하나보다 유리한지 셈할 수 있다"
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+2011년 10월 AMD가 새 아키텍처 불도저로 FX-8150을 내놓자 리뷰는 일제히 실망을 말했다. 톰스하드웨어는 출시가 거의 "열차 사고" 수준이라 했고, 리뷰 모음의 제목은 "기대 이하"였다.[^tomsbd][^tpubd] 4년 뒤 AMD 주가는 1.61달러까지 떨어졌다.[^fool2015] 파산을 걱정하는 사람이 많았다.
+
+2022년 2월 15일, AMD의 시가총액이 처음으로 인텔을 넘었다.[^tomscap] 그 사이에 있었던 것이 젠이다. 이 장은 CPU 역사에서 가장 극적인 역전 가운데 하나를 칩의 사양과 칩렛의 경제학으로 본다.
+
+## 불도저: 코어를 나눠 쓴 설계
+
+불도저는 정수 코어 두 개가 앞단(명령 해석)과 부동소수점 장치를 나눠 쓰는 "모듈"로 만들었다. 운영체제에는 8코어로 보였지만 실제 자원은 4모듈 몫이었다. 1모듈이 진짜 2코어와 같지 않다는 비판이 출시 때부터 따라붙었다.[^pcperbd] 위키백과 표에서 FX-8150의 코어당 클럭당 명령은 3.15로, 같은 해 인텔 i7-2600K(8.61)의 약 3분의 1이다.[^ips] 3.6GHz 8코어 칩의 총 MIPS(90,749)가 4코어 2600K(117,160)보다 낮았다.
+
+AMD는 2009년 공장을 글로벌파운드리스로 떼어 냈지만(16장), 불도저 시기 칩 대부분을 여전히 그 공장에서 만들었다. 설계와 공정이 함께 뒤처진 몇 년이었다.
+
+## 리사 수와 젠
+
+반도체 공학자 리사 수가 2014년 10월 AMD CEO가 됐다. 그는 회사의 미래를 완전히 새로 설계한 코어 "젠"에 걸었고, 젠은 PC에서 먼저 나와 서버로 가는 계획이었다.[^fortune2016] 2017년 3월 2일 첫 젠 칩 라이젠 7 1800X가 499달러에 나왔다. 8코어 16스레드, 95W, 14나노 공정이었다. AMD는 직전 세대보다 클럭당 명령이 52% 늘었다고 밝혔다(회사 측정).[^toms1800x][^anand11170] 같은 해 인텔 8코어 칩(i7-6900K)이 1,000달러대였으니 값은 절반이었다.
+
+위키백과 표에서 1800X의 코어당 클럭당 명령은 10.29로, 불도저(3.15)의 세 배를 넘고 인텔 14나노 칩(6950X 9.16)보다 높다.[^ips] 6년 만에 AMD가 같은 클럭에서 인텔과 대등해졌다.
+
+## 칩렛과 TSMC
+
+2018년 8월 글로벌파운드리스는 7나노 개발을 모두 멈췄다.[^spectrumgf] AMD는 7나노 칩을 모두 TSMC에 맡겼다. 공장을 뗀 결정이 이때 진가를 냈다. 인텔이 자기 공장의 10나노에 묶여 있는 동안, AMD는 세계에서 가장 앞선 남의 공장을 쓸 수 있었다.
+
+2019년 8월 7일 나온 서버 칩 2세대 에픽(로마)이 AMD의 답이었다. 7나노 코어 칩(CCD) 8개와 14나노 입출력 칩 하나를 한 패키지에 담아 64코어를 만들었다.[^anand13561][^reg2019] 코어 칩은 작게, 가장 비싼 공정으로 만들고, 메모리 · 입출력처럼 공정 축소의 덕을 덜 보는 부분은 싼 공정으로 만든 것이다. 같은 코어 칩을 데스크톱 라이젠에도 썼다. 라이젠 9 3950X(2019-11, 16코어)는 749달러, 스레드리퍼 3990X(2020-02, 64코어)는 3,990달러였다.[^ryzenlist][^tr]
+
+| 칩 | 해 | 코어 | 출시가 | 특징 |
+|---|---|---|---|---|
+| FX-8150(불도저) | 2011 | 8(4모듈) | | 모듈 설계, 코어당 클럭당 3.15 |
+| 라이젠 7 1800X(젠) | 2017-03 | 8 | 499달러 | 클럭당 명령 +52%(AMD) |
+| 에픽 로마(젠 2) | 2019-08 | 64 | | 7nm 칩렛 8개 + 14nm 입출력 칩 |
+| 라이젠 9 3950X(젠 2) | 2019-11 | 16 | 749달러 | 칩렛 데스크톱 |
+| 라이젠 9 5950X(젠 3) | 2020-11 | 16 | 799달러 | 클럭당 명령 +19%(AMD) |
+| 라이젠 7 5800X3D | 2022-04 | 8 | 449달러 | 3D V-캐시, L3 96MB |
+| 라이젠 9 9950X(젠 5) | 2024-08 | 16 | 649달러 | |
+
+출처: 톰스하드웨어 · 아난드텍 · AMD · 위키백과.[^toms1800x][^anand13561][^ryzenlist][^anand16148][^toms5800][^zen5] <Claim level="press" />
+
+젠 3(2020-11-05)은 AMD가 클럭당 명령 19% 상승을 내세운 세대로, 게임 성능에서도 인텔을 넘었다.[^anand16148] 2022년 4월 20일 나온 5800X3D는 코어 칩 위에 캐시 칩을 수직으로 쌓아 3차 캐시를 32MB에서 96MB로 세 배 늘렸다. 코어 설계는 그대로였지만 게임에서 크게 빨라졌다.[^toms5800][^reg5800] 2장의 메모리의 벽을, 캐시를 쌓아 올려 넘은 것이다.
+
+<Box kind="cpu">
+
+**2017 · 2019 · 2020년 줄.** 위키백과 표 MIPS와 출시가 · TDP로 셈하면 이렇다.[^ips]
+
+| 칩 | MIPS | 1 GIPS 칩 값 | 1 GIPS 전력 |
+|---|---|---|---|
+| 라이젠 7 1800X(2017) | 304,510 | 약 1.64달러 | 약 0.31W |
+| 라이젠 9 3950X(2019) | 749,070 | 약 1.00달러 | 약 0.14W |
+| 스레드리퍼 3990X(2020) | 2,356,230 | 약 1.69달러 | (TDP 미확인) |
+
+3950X에서 1 GIPS를 사는 데 처음으로 **약 1달러**가 들었다. 1971년 4004로는 약 65만 달러였다. 48년 동안 약 65만 분의 1, 한 해 평균 약 24%씩 내려간 셈이다. 3990X는 성능이 3배지만 값이 5배라 1 GIPS 값은 오히려 올랐다. 큰 칩은 성능보다 값이 빨리 오른다. 다음 상자의 수율 계산이 그 까닭이다.
+
+</Box>
+
+<Box kind="money">
+
+**칩렛의 수율 계산.** 웨이퍼의 결함이 고르게 흩어져 있다면, 넓이 $A$인 칩이 결함 없이 나올 확률은 대략 $Y = e^{-D \cdot A}$다($D$는 넓이당 결함 수). 결함 밀도를 1cm²당 0.1개로 가정하면(이 책 가정),
+
+- 80mm²(0.8cm²) 코어 칩 하나: $e^{-0.08}$ ≈ **92%**
+- 같은 코어를 640mm²(6.4cm²) 칩 하나에 담으면: $e^{-0.64}$ ≈ **53%**
+
+좋은 칩 하나를 얻는 데 드는 실리콘은 수율에 반비례한다. 큰 칩은 버리는 실리콘이 약 1.7배다. 게다가 칩렛은 결함 없는 작은 칩만 골라 짝지을 수 있고, 같은 코어 칩을 4코어부터 64코어까지 모든 제품에 쓴다. 대가는 칩 사이를 잇는 패키징 비용과 지연이다. 칩렛은 「반도체 미세화의 역사」 18장의 "위로 쌓기" 이야기와 이어진다.
+
+</Box>
+
+<Box kind="note">
+
+**시가총액 역전의 뜻.** 2022년 2월 15일 AMD 시가총액(약 1,980억 달러)이 인텔(약 1,972억 달러)을 근소하게 넘었다. 같은 주 FPGA 회사 자일링스 인수(주식 교환, 발표 때 약 350억 달러, 완료 때 약 490억 달러 가치)가 끝나 주식 수가 늘어난 것이 계기였다.[^tomscap] 매출은 여전히 인텔이 컸다. 시장이 두 회사의 앞날을 어떻게 보는지가 바뀐 날이다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 불도저(2011)는 코어 둘이 자원을 나눠 쓰는 모듈 설계로, 코어당 클럭당 명령이 인텔의 3분의 1이었다. AMD 주가는 2015년 1.61달러까지 떨어졌다.
+2. 리사 수(2014 CEO)가 건 젠(2017, 1800X 499달러)은 클럭당 명령을 52% 올려 인텔과 대등해졌다.
+3. 글로벌파운드리스가 7나노를 멈추자(2018) AMD는 TSMC로 옮겼고, 칩렛 구조의 에픽 로마(2019, 64코어)로 서버를 공략했다.
+4. 칩렛은 작은 칩의 높은 수율과 한 칩의 여러 제품 재사용으로 원가를 낮춘다.
+5. 계산서: 3950X(2019)로 1 GIPS의 칩 값이 약 1달러, 4004의 약 65만 분의 1이 됐다.
+
+</Box>
+
+<Quiz
+  q="AMD 불도저가 비판받은 설계상의 특징은?"
+  choices={['64비트를 지원하지 않았다', '코어 둘이 앞단 · 부동소수점 장치를 나눠 쓰는 구조', '메모리 컨트롤러를 다시 칩 밖 노스브리지로 뺀 것', '칩렛을 너무 많이 썼다']}
+  answer={1}
+  why="불도저는 정수 코어 두 개가 명령 해석 앞단과 부동소수점 장치를 나눠 쓰는 '모듈'로 만들어, 운영체제에 보이는 코어 수만큼 성능이 나오지 않았다."
+/>
+
+<Quiz
+  q="결함 밀도가 같을 때 칩렛이 큰 칩 하나보다 원가에서 유리한 주된 까닭은?"
+  choices={['작은 칩일수록 결함 없이 나올 확률이 높아서', '작은 칩은 더 높은 클럭으로 돌아서', '칩렛은 노광이 필요 없어서', '칩 사이 연결이 공짜라서']}
+  answer={0}
+  why="수율은 대략 e^(−결함 밀도 × 넓이)라 칩이 작을수록 결함 없는 칩의 비율이 높다. 칩 사이 연결은 공짜가 아니라 패키징 비용과 지연을 더한다."
+/>
+
+<Quiz
+  q="라이젠 7 5800X3D가 코어 설계를 바꾸지 않고도 게임에서 빨라진 방법은?"
+  choices={['클럭을 6GHz로 올려서', '코어 위에 캐시 칩을 쌓아 L3를 세 배로 늘려서', '코어 수를 두 배로 늘려서', 'TSMC 3나노로 옮겨 같은 코어를 더 높은 클럭으로 돌려서']}
+  answer={1}
+  why="5800X3D는 3D V-캐시로 3차 캐시를 32MB에서 96MB로 늘렸다. 클럭은 오히려 5800X보다 낮았다. 메모리 대기가 많은 게임에서 큰 캐시가 효과를 냈다."
+/>
+
+[^tomsbd]: Tom's Hardware, "AMD Bulldozer Review: FX-8150 Gets Tested"(2011-10). https://www.tomshardware.com/reviews/fx-8150-zambezi-bulldozer-990fx,3043-3.html
+[^tpubd]: TechPowerUp, "Review Consensus: AMD FX Processor 8150 Underwhelming"(2011-10-12). https://techpowerup.com/153452/review-consensus-amd-fx-processor-8150-underwhelming?cp=5
+[^pcperbd]: PC Perspective, "AMD FX-8150 Processor Review"(1모듈은 진짜 2코어가 아님). https://pcper.com/2011/10/amd-fx-8150-processor-review-can-bulldozer-unearth-an-amd-victory/18/
+[^fool2015]: The Motley Fool, "If You Invested $5,000 in AMD in 2015..."(2015-07 저점 1.61달러, 파산 우려). https://www.fool.com/investing/2021/07/10/if-invested-5000-in-amd-2015-how-much-today
+[^tomscap]: Tom's Hardware, "AMD's Market Cap Surpasses Intel for the First Time in History"(2022-02-15, 자일링스). https://www.tomshardware.com/news/amds-market-cap-surpasses-intel
+[^ips]: Wikipedia, "Instructions per second"(FX-8150 90,749 MIPS · 3.15, 2600K 117,160 · 8.61, 6950X 9.16, 1800X 304,510 · 10.29, 3950X 749,070, 3990X 2,356,230). https://en.wikipedia.org/wiki/Instructions_per_second
+[^fortune2016]: Fortune, "AMD CEO Lisa Su tripled the stock"(2016-07-22, 젠에 회사의 미래를 걸다). https://fortune.com/2016/07/22/amd-ceo-lisa-su-tripled-stock/
+[^toms1800x]: Tom's Hardware, AMD Ryzen 7 1700 · 1700X · 1800X 발표(499달러, 95W, IPC +52%). https://www.tomshardware.com/news/amd-ryzen-7-1700-1700x-1800x
+[^anand11170]: AnandTech, "The AMD Zen and Ryzen 7 Review: A Deep Dive on 1800X, 1700X and 1700". https://at-web1.www.anandtech.com/show/11170/the-amd-zen-and-ryzen-7-review-a-deep-dive-on-1800x-1700x-and-1700/3
+[^spectrumgf]: IEEE Spectrum, "GlobalFoundries Halts 7nm Chip Development"(2018-08). https://spectrum.ieee.org/globalfoundries-halts-7nm-chip-development
+[^anand13561]: AnandTech, AMD 로마 칩렛 구조(7nm CCD 8개 + 14nm 입출력 칩). https://www.anandtech.com/show/13561
+[^reg2019]: The Register, "AMD Rome Epyc processor launch"(2019-08-07). https://www.theregister.com/2019/08/07/amd_rome_epyc_processor_launch/
+[^ryzenlist]: Wikipedia, "List of AMD Ryzen processors"(3950X 749달러 · 105W). https://en.wikipedia.org/wiki/List_of_AMD_Ryzen_processors
+[^tr]: Wikipedia, "Threadripper"(3990X 2020-02-07, 3,990달러). https://en.wikipedia.org/wiki/Threadripper
+[^anand16148]: AnandTech, "AMD Ryzen 5000 and Zen 3 on Nov 5th: +19% IPC"(5950X 799달러). https://www.anandtech.com/show/16148
+[^toms5800]: Tom's Hardware, "AMD Fires Back With 7 New Chips, Flagship $449 Ryzen 7 5800X3D Lands April 20". https://www.tomshardware.com/news/amd-ryzen-7-5800x3d-5700X-Ryzen-5-5600-5500-4600G-4500-4100
+[^reg5800]: The Register, Ryzen 7 5800X3D 발표(2022-03-15, L3 96MB). https://www.theregister.com/2022/03/15/amd_ryzen_7_5800x3d_launch/
+[^zen5]: Wikipedia, "Zen 5"(라이젠 9 9950X 2024-08-15, 649달러). https://en.wikipedia.org/wiki/Zen_5

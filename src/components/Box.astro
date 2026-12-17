@@ -23,8 +23,9 @@
 //  circuit — 책 전체를 관통하는 사례 "65W 충전기 계산서" 에 이 장이 보태는 칸 (회로 설계 책)
 //  scaling — 책 전체를 관통하는 사례 "트랜지스터 10억 개 계산서" 에 이 장이 보태는 칸 (반도체 미세화의 역사 책)
 //  dram    — 책 전체를 관통하는 사례 "1기가바이트 계산서" 에 이 장이 보태는 칸 (D램의 역사 책)
+//  cpu     — 책 전체를 관통하는 사례 "10억 명령 계산서" 에 이 장이 보태는 칸 (CPU의 역사 책)
 //  cell    — 책 전체를 관통하는 사례 "살아 있는 세포 계산서" 에 이 장이 보태는 칸 (홀로토모그래피 책)
-interface Props { kind: 'qday' | 'lock' | 'plant' | 'reactor' | 'grid' | 'ess' | 'solar' | 'lng' | 'pnp' | 'matrix' | 'compound' | 'mine' | 'copper' | 'aluminum' | 'drone' | 'galois' | 'sets' | 'gold' | 'titanium' | 'cobalt' | 'chromium' | 'manganese' | 'scaling' | 'dram' | 'phosphorus' | 'uranium' | 'neodymium' | 'molybdenum' | 'tungsten' | 'cerium' | 'lithium' | 'nickel' | 'silver' | 'zinc' | 'lead' | 'tin' | 'antimony' | 'silicon' | 'iron' | 'beryllium' | 'cell' | 'cathode' | 'circuit' | 'years' | 'money' | 'check' | 'note' | 'summary'; title?: string }
+interface Props { kind: 'qday' | 'lock' | 'plant' | 'reactor' | 'grid' | 'ess' | 'solar' | 'lng' | 'pnp' | 'matrix' | 'compound' | 'mine' | 'copper' | 'aluminum' | 'drone' | 'galois' | 'sets' | 'gold' | 'titanium' | 'cobalt' | 'chromium' | 'manganese' | 'scaling' | 'dram' | 'cpu' | 'phosphorus' | 'uranium' | 'neodymium' | 'molybdenum' | 'tungsten' | 'cerium' | 'lithium' | 'nickel' | 'silver' | 'zinc' | 'lead' | 'tin' | 'antimony' | 'silicon' | 'iron' | 'beryllium' | 'cell' | 'cathode' | 'circuit' | 'years' | 'money' | 'check' | 'note' | 'summary'; title?: string }
 const { kind, title } = Astro.props;
 const defaults = {
   qday: 'Q-Day 계산서',
@@ -51,6 +52,7 @@ const defaults = {
   manganese: '강철 1톤의 망가니즈 계산서',
   scaling: '트랜지스터 10억 개 계산서',
   dram: '1기가바이트 계산서',
+  cpu: '10억 명령 계산서',
   phosphorus: '배터리 한 팩과 밥상 1년의 인 계산서',
   uranium: '연료 집합체 한 다발의 우라늄 계산서',
   neodymium: '전기차 모터 하나의 네오디뮴 계산서',
@@ -100,6 +102,7 @@ const icons = {
   manganese: 'M12 2l9 5v10l-9 5-9-5V7zM12 8L8 10.3v4.4l4 2.3 4-2.3v-4.4z',
   scaling: 'M7 7h10v10H7zM10 10v4h4v-4zM9 3h2v3H9zM13 3h2v3h-2zM9 18h2v3H9zM13 18h2v3h-2zM3 9h3v2H3zM3 13h3v2H3zM18 9h3v2h-3zM18 13h3v2h-3z',
   dram: 'M3 6h18v12H3zM6 9v6h2V9zM10 9v6h2V9zM14 9v6h2V9zM18 9v6h1V9zM6 18v3h2v-3zM11 18v3h2v-3zM16 18v3h2v-3z',
+  cpu: 'M6 6h12v12H6zM9 9v6h6V9zM9 2h2v4H9zM13 2h2v4h-2zM9 18h2v4H9zM13 18h2v4h-2zM2 9h4v2H2zM2 13h4v2H2zM18 9h4v2h-4zM18 13h4v2h-4z',
   phosphorus: 'M12 2C9 7 6 10 6 14a6 6 0 0012 0c0-4-3-7-6-12z',
   uranium: 'M12 3a3 3 0 110 6 3 3 0 010-6zM6 14a3 3 0 110 6 3 3 0 010-6zM18 14a3 3 0 110 6 3 3 0 010-6z',
   neodymium: 'M6 3v9a6 6 0 0012 0V3h-4v9a2 2 0 01-4 0V3zM6 7h4M14 7h4',
@@ -126,7 +129,7 @@ const icons = {
   note: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 6v.5M12 11v6',
   summary: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
 };
-const filled = kind === 'qday' || kind === 'lock' || kind === 'plant' || kind === 'reactor' || kind === 'grid' || kind === 'ess' || kind === 'solar' || kind === 'lng' || kind === 'pnp' || kind === 'matrix' || kind === 'compound' || kind === 'mine' || kind === 'copper' || kind === 'aluminum' || kind === 'drone' || kind === 'galois' || kind === 'sets' || kind === 'gold' || kind === 'titanium' || kind === 'cobalt' || kind === 'chromium' || kind === 'manganese' || kind === 'scaling' || kind === 'dram' || kind === 'phosphorus' || kind === 'uranium' || kind === 'neodymium' || kind === 'molybdenum' || kind === 'tungsten' || kind === 'cerium' || kind === 'lithium' || kind === 'nickel' || kind === 'silver' || kind === 'zinc' || kind === 'lead' || kind === 'tin' || kind === 'antimony' || kind === 'silicon' || kind === 'iron' || kind === 'beryllium' || kind === 'cell' || kind === 'years';
+const filled = kind === 'qday' || kind === 'lock' || kind === 'plant' || kind === 'reactor' || kind === 'grid' || kind === 'ess' || kind === 'solar' || kind === 'lng' || kind === 'pnp' || kind === 'matrix' || kind === 'compound' || kind === 'mine' || kind === 'copper' || kind === 'aluminum' || kind === 'drone' || kind === 'galois' || kind === 'sets' || kind === 'gold' || kind === 'titanium' || kind === 'cobalt' || kind === 'chromium' || kind === 'manganese' || kind === 'scaling' || kind === 'dram' || kind === 'cpu' || kind === 'phosphorus' || kind === 'uranium' || kind === 'neodymium' || kind === 'molybdenum' || kind === 'tungsten' || kind === 'cerium' || kind === 'lithium' || kind === 'nickel' || kind === 'silver' || kind === 'zinc' || kind === 'lead' || kind === 'tin' || kind === 'antimony' || kind === 'silicon' || kind === 'iron' || kind === 'beryllium' || kind === 'cell' || kind === 'years';
 ---
 <aside class={`box ${kind}`} data-box={kind}>
   <p class="box-title">

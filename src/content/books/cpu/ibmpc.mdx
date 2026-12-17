@@ -1,0 +1,110 @@
+---
+title: "8086과 IBM PC: 임시방편이 표준이 되다"
+part: p2
+order: 7
+question: "인텔이 '진짜 차세대 칩'이 늦어져 석 달 만에 급조한 16비트 칩이, 어떻게 45년 넘게 PC와 서버를 지배하는 명령어 집합이 되었나?"
+goals:
+  - "8086이 iAPX 432를 기다리는 임시방편으로 출발한 사정을 안다"
+  - "IBM PC가 8088을 고른 이유(값 · 공급 · 8비트 버스 · 두 번째 공급원)를 말할 수 있다"
+  - "IBM PC의 개방 구조가 x86 표준을 굳힌 과정을 안다"
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+1970년대 후반 인텔이 회사의 미래로 여긴 칩은 8086이 아니었다. 그 칩은 iAPX 432였다. 객체 지향 운영체제를 하드웨어로 받치는 야심 찬 32비트 설계였다. 432가 늦어지자 인텔은 1976년 5월 그 사이를 메울 16비트 칩을 급히 만들기로 했다. 8086이다.[^chipletter] 432는 1981년에 나와 느리고 비싸 실패했다. 임시방편은 2026년 지금도 세계 PC와 서버 대부분이 쓰는 x86 명령어 집합의 시조가 됐다.
+
+이 장은 그 반전을 따라간다. 핵심은 칩의 사양이 아니라 **IBM이 PC를 만들며 내린 결정들**이다.
+
+## 8086: 석 달짜리 설계
+
+8086의 명령어 집합은 소프트웨어 엔지니어 스티븐 모스가 사실상 혼자 설계했다.[^morse] 요구는 분명했다. 8080 프로그램을 쉽게 옮겨 올 수 있을 것, 16비트로 계산할 것, 64KB보다 큰 메모리를 쓸 것. 모스는 16비트 레지스터 둘을 겹쳐 20비트 주소(1MB)를 만드는 <Term en="Segmentation" tip="세그먼트 레지스터 값을 16배 해 오프셋과 더하는 8086의 주소 방식. 16비트 레지스터로 1MB를 가리켰지만, 프로그래머를 오래 괴롭혔다">세그먼트</Term> 방식을 택했다. 1MB 천장과 세그먼트의 불편은 1980년대 내내 프로그래머를 괴롭혔다.
+
+| 항목 | 8086(1978-06-08) |
+|---|---|
+| 트랜지스터 | 29,277개 |
+| 공정 | 3µm NMOS, 다이 33mm² |
+| 클럭 | 5~10MHz |
+| 폭 | 16비트, 주소 20비트(1MB) |
+| 값 | 100개 묶음 86.65달러(위키백과 요약) |
+| 초당 명령 | 5MHz에서 약 33만 개 |
+
+출처: 위키백과 · 인텔.[^i8086][^intel8086][^ips] <Claim level="press" />
+
+8086은 처음에 잘 팔리지 않았다. 모토로라 68000(1979)과 자일로그 Z8000이 더 깔끔한 설계로 평가받았다. 위기감을 느낀 인텔은 1979년 12월 <Term en="Operation Crush" tip="인텔이 1980년 벌인 8086 판촉 작전. 칩 사양 대신 개발 도구 · 지원 · 로드맵을 묶어 팔아 설계 채택 2,000건 목표를 넘겼다">크러시 작전</Term>을 짜 1980년 내내 벌였다. 칩 사양 대신 개발 도구, 기술 지원, 미래 제품 로드맵을 묶어 팔았다. 설계 채택 2,000건이라는 목표를 넘겼다.[^crush] 그 2,000건 가운데 하나가 IBM이었다.
+
+## IBM은 왜 8088을 골랐나
+
+1980년 IBM은 플로리다 보카러톤의 작은 팀에 1년 안에 개인용 컴퓨터를 만들라고 했다. 1981년 8월 12일 나온 IBM PC 5150은 4.77MHz 인텔 8088을 썼고, 시작 값은 1,565달러였다.[^ibmpc] 8088은 8086과 속은 같고 바깥 데이터 버스만 8비트인 칩이다. 이유는 여럿이 겹친다.
+
+- **값과 공급.** 인텔이 8086보다 8088 값을 더 낮게 불렀고 물량을 대 줄 수 있었다. 8비트 버스는 주변 칩과 기판 값을 낮췄다. 8비트 시대의 싼 주변 칩을 그대로 쓸 수 있었다.[^ibmpc]
+- **두 번째 공급원.** IBM은 부품마다 다른 회사의 두 번째 공급원을 요구했다. 인텔은 AMD를 두 번째 공급원으로 세웠다. 모토로라는 이 요구에 소극적이었다는 회고가 있다.[^hackaday]
+- **이미 양산 중인 칩.** 68000은 막 시제품을 내던 때라, 1년 일정에 맞추기 어려웠다는 회고가 있다.[^yarchive] 개발 도구와 지원이 갖춰진 것도 인텔 쪽이었다.
+
+회고는 엇갈린다. 68000이 더 비쌌다는 말, IBM 내부에 68000 경험이 있었다는 말, 8086 · 8088이 "너무 강력해서" 고민했다는 말이 함께 전한다. 분명한 것은 결정이 칩 사양표가 아니라 **값 · 물량 · 일정 · 공급 안정성**으로 났다는 점이다.
+
+<Box kind="money">
+
+**두 번째 공급원이라는 돈의 장치.** 1970~80년대 큰 고객은 칩 하나에 회사 생산을 걸지 않으려고 두 번째 공급원을 요구했다. 인텔과 AMD는 1982년 서로의 제품을 만들 수 있는 10년 기술 교환 계약을 맺었다.[^amdcase] 이 계약 덕에 IBM은 8088을 안심하고 골랐고, AMD는 x86을 만드는 권리를 얻었다. 인텔이 386부터 이 장치를 거두려 하면서 10년 가까운 소송이 벌어진다(8장). 오늘 AMD가 x86을 만드는 권리의 뿌리가 여기 있다.
+
+</Box>
+
+## 개방 구조와 복제품: 표준은 IBM 손을 떠났다
+
+IBM PC는 시판 부품으로 만들었고, IBM은 회로도와 BIOS 소스 코드까지 담은 기술 참고서를 공개했다.[^ibmpc] 주변기기 · 소프트웨어 회사들이 몰려들게 하려는 결정이었다. 운영체제도 마이크로소프트의 MS-DOS를 썼는데, 마이크로소프트는 다른 회사에도 같은 운영체제를 팔 권리를 지켰다.
+
+남은 IBM 고유 부품은 BIOS 하나였다. 컴팩 같은 회사들이 BIOS를 IBM 코드를 보지 않고 동작만 보고 새로 짜는 방식으로 복제하면서, "IBM 호환 PC"가 시장을 채웠다. PC 표준의 주인은 IBM이 아니라 **인텔과 마이크로소프트**(x86 칩과 DOS · 윈도)가 됐다. 1990년대 "윈텔"이라는 말이 여기서 나왔다.
+
+<Box kind="cpu">
+
+**1978년 줄.** 8086은 5MHz에서 0.33 MIPS다. 1 GIPS에 칩 약 **3,030개**, 칩 값은 3,030 × 86.65달러 ≈ **약 26만 달러**다. 6502의 5만 8천 달러보다 비싸다. 다만 8086의 명령 하나는 16비트 연산이라 8비트 칩의 명령보다 무겁다. 같은 1 GIPS가 담는 일의 양이 커졌다(2장). 8086의 이 표 값(0.33 MIPS)은 "클럭당 0.066 명령"으로, 8080(0.145)보다도 낮다. 명령 하나에 여러 박자를 쓰는 CISC의 모습이다.
+
+</Box>
+
+<Box kind="note">
+
+**"x86"이라는 이름.** 8086 · 80186 · 80286 · 80386 · 80486으로 이어진 번호의 끝이 86이라 이 계열을 x86이라 부른다. 64비트 확장은 AMD가 먼저 만들어 AMD64, 일반 이름으로 x86-64라 한다(15장). 2026년 기준 x86 칩을 만드는 회사는 인텔과 AMD 둘이 대부분이고, 중국의 자오신(VIA 라이선스)과 하이곤(AMD 합작)이 국내용으로 만든다(23장).
+
+</Box>
+
+<Box kind="summary">
+
+1. 8086(1978)은 늦어진 iAPX 432를 기다리는 임시방편으로 1976년 5월 시작해, 스티븐 모스가 사실상 혼자 명령어 집합을 설계했다.
+2. 8086은 29,277개 · 3µm · 5~10MHz · 16비트이고, 세그먼트 방식으로 1MB를 가리켰다.
+3. 인텔은 크러시 작전(1980)으로 설계 채택 2,000건을 넘겼고, 그중 하나가 IBM이었다.
+4. IBM PC(1981-08-12, 4.77MHz 8088, 1,565달러)는 값 · 물량 · 일정 · 두 번째 공급원(AMD) 때문에 8088을 골랐다.
+5. 공개된 설계와 BIOS 복제로 PC 표준의 주인은 IBM에서 인텔과 마이크로소프트로 넘어갔다.
+
+</Box>
+
+<Quiz
+  q="8086 개발이 시작된 사정으로 맞는 것은?"
+  choices={['IBM이 개인용 컴퓨터에 쓸 16비트 칩을 주문해서', '늦어진 iAPX 432의 빈자리를 메우려고', '모토로라 68000을 복제하려고', '8080의 생산을 멈추려고']}
+  answer={1}
+  why="8086은 인텔의 야심작 iAPX 432가 늦어지자 1976년 5월 그 사이를 메울 칩으로 시작됐다. IBM이 8088을 고른 것은 그보다 뒤인 1980년이다."
+/>
+
+<Quiz
+  q="IBM이 IBM PC에 8086이 아닌 8088을 쓴 이유로 거리가 먼 것은?"
+  choices={['8비트 버스라 주변 부품 값이 쌌다', '인텔이 더 낮은 값과 물량을 약속했다', '8088이 8086보다 계산이 빨랐다', '8비트 시대 주변 칩을 그대로 쓸 수 있었다']}
+  answer={2}
+  why="8088은 속은 8086과 같고 바깥 버스만 8비트라 오히려 조금 느렸다. IBM은 값 · 물량 · 주변 부품 비용 때문에 8088을 골랐다."
+/>
+
+<Quiz
+  q="IBM PC 표준의 주도권이 인텔과 마이크로소프트로 넘어간 까닭으로 가장 알맞은 것은?"
+  choices={['IBM이 PC 설계 권리를 출시 직후 인텔과 마이크로소프트에 팔아서', '인텔이 IBM의 BIOS를 사들여서', '마이크로소프트가 인텔 지분을 가져서', '시판 부품과 복제 가능한 BIOS로 호환기가 쏟아져서']}
+  answer={3}
+  why="IBM PC는 시판 부품을 쓰고 설계를 공개했다. BIOS가 동작만 보고 새로 짜는 방식으로 복제되자 호환 PC가 쏟아졌고, 모든 호환기에 공통으로 남은 것은 x86 칩과 MS-DOS였다."
+/>
+
+[^chipletter]: The Chip Letter, "Trillion Dollar Stopgap: The Intel 8086"; All About Circuits, "Intel 8086: How a Stopgap CPU Became the Foundation of Modern Computing"(1976-05 시작, iAPX 432의 임시방편). https://thechipletter.substack.com/p/trillion-dollar-stopgap-the-intel · https://www.allaboutcircuits.com/news/intel-8086-how-a-stopgap-cpu-became-the-foundation-of-modern-computing/
+[^morse]: Stephen Morse, "Birth of a Standard: The Intel 8086 Microprocessor"(PC World 2008 재수록). https://stevemorse.org/pcw2b.html
+[^i8086]: Wikipedia, "Intel 8086"(1978-06-08, 29,277개, 3µm, 5~10MHz, 다이 33mm², 100개 묶음 86.65달러). https://wikipedia.com/wiki/8086
+[^intel8086]: Intel, "Intel's First 16-bit Microprocessor". https://www.intel.com/content/www/us/en/history/virtual-vault/articles/the-intel-8086.html
+[^ips]: Wikipedia, "Instructions per second"(8086 0.330 MIPS at 5MHz). https://en.wikipedia.org/wiki/Instructions_per_second
+[^crush]: Computer History Museum, "Intel Crush oral history panel"(1979-12 기획, 1980 실행, 설계 채택 2,000건 목표 초과). https://www.computerhistory.org/collections/catalog/102746836
+[^ibmpc]: Wikipedia, "IBM Personal Computer"(1981-08-12, 시작 값 1,565달러, 4.77MHz 8088, 8088을 고른 이유); The Henry Ford, "Designing the IBM 5150"(기술 참고서 공개). https://en.wikipedia.com/wiki/IBM_PC · https://www.thehenryford.org/collections/explore/articles/like-teaching-an-elephant-to-tap-dance-designing-the-ibm-5150-personal-computer
+[^hackaday]: Hackaday, "How the IBM PC Went 8-Bit"(2022). https://hackaday.com/2022/05/17/how-the-ibm-pc-went-8-bit
+[^yarchive]: yarchive, "IBM PC 8088" 회고 모음(IBM이 양산 중이고 두 번째 공급원이 있는 칩을 원함). https://yarchive.net/comp/ibm_pc_8088.html
+[^amdcase]: Electronic Design, "A Conversation With Judge J. Barton Phelps: Reliving The Landmark AMD v. Intel Case"(1982년 10년 기술 교환 계약). https://www.electronicdesign.com/technologies/embedded/digital-ics/article/21777593/a-conversation-with-judge-j-barton-phelps-reliving-the-landmark-amd-v-intel-case

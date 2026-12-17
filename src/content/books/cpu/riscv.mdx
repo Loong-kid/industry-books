@@ -1,0 +1,105 @@
+---
+title: "RISC-V와 중국: 열린 명령어와 자립의 칩"
+part: p6
+order: 23
+question: "누구나 공짜로 쓸 수 있는 명령어 집합 RISC-V는 어디까지 왔고, 중국은 왜 x86 · ARM 대신 자기 CPU를 만들려 하나?"
+goals:
+  - "RISC-V가 버클리에서 시작돼 국제 표준이 된 과정과 '열린 명령어'의 뜻을 안다"
+  - "RISC-V가 지금 쓰이는 곳(마이크로컨트롤러 · 내장 코어)과 큰 코어로의 도전을 안다"
+  - "중국 CPU(룽신 · 하이곤 · 자오신)의 계보와 자립 정책의 현재를 안다"
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+x86을 쓰려면 인텔이나 AMD에게서 칩을 사야 한다. 두 회사 말고는 사실상 x86 칩을 만들 권리가 없다. ARM을 쓰려면 ARM에 라이선스료와 로열티를 내야 한다(9 · 17장). 2010년 5월 미국 버클리 대학의 크르스테 아사노비치 · 이윤섭 · 앤드루 워터먼은 세 번째 길을 시작했다. 누구나 허락 없이, 돈을 내지 않고 쓸 수 있는 명령어 집합이다. 이름은 다섯 번째 버클리 RISC라는 뜻의 RISC-V다.[^riscvabout][^riscvwiki]
+
+16년 뒤 RISC-V 코어는 수백억 개 칩에 들어가 있다. 대부분은 사람 눈에 보이지 않는 작은 제어용 코어다. 한편 미국의 수출 통제에 막힌 중국은 x86 · ARM에 기대지 않는 CPU를 만들려 하고, RISC-V는 그 길의 하나가 됐다. 이 장은 CPU 역사의 마지막 갈래를 본다.
+
+## 명령어 집합은 표준, 코어는 설계
+
+RISC-V가 공짜라는 것은 **명령어 집합**이 공짜라는 뜻이다. 칩을 실제로 만들려면 그 명령어를 실행하는 코어를 설계해야 한다. 코어 설계는 직접 하거나, 사이파이브 같은 회사에서 사거나, 공개 설계를 가져다 쓴다. ARM의 라이선스가 명령어와 검증된 코어 설계를 함께 파는 것이라면, RISC-V는 명령어만 열어 두고 코어 시장을 경쟁에 맡긴 것이다.
+
+명령어 집합 자체는 9장의 RISC 원칙을 따른다. 작은 기본 정수 명령어에, 곱셈 · 부동소수점 · 벡터 같은 확장을 필요한 만큼 붙이는 구조다. 표준을 관리하는 RISC-V 재단은 2015년 세워졌고, 2020년 3월 미국 정치의 영향을 피하려 스위스로 옮겨 RISC-V 인터내셔널이 됐다.[^riscvabout][^riscvwiki]
+
+## 어디에 들어가 있나
+
+| 쓰임 | 예 |
+|---|---|
+| 큰 칩 속 작은 제어 코어 | 엔비디아 GPU 안의 관리용 마이크로컨트롤러 |
+| 저장 장치 · 통신 칩의 내장 코어 | SSD 컨트롤러, 무선 칩 |
+| 마이크로컨트롤러 | 가전 · 사물인터넷 기기 |
+| 응용 프로세서(도전 중) | 알리바바 쉬안톄 C950(2026-03 발표) 등 |
+
+출처: 사이파이브 · RISC-V 인터내셔널 · 펑황왕 과기.[^sifive][^shd][^ifeng] <Claim level="press" />
+
+사이파이브는 자사 설계 코어가 100억 개 넘게 출하됐다고 밝혔다.[^sifive] 조사 회사 SHD는 RISC-V를 쓴 칩이 2031년 359억 개에 이를 것이라 내다봤다.[^shd] 중국 쪽 보고서는 2027년 점유율 25%, 500억 개라는 더 큰 숫자를 내놓았다.[^ifeng] <Claim level="disputed" /> 숫자는 갈리지만 방향은 같다. 칩 회사가 로열티 없이 자기 필요에 맞게 고칠 수 있는 작은 코어 시장에서 RISC-V는 빠르게 ARM을 대신하고 있다.
+
+PC · 서버 같은 큰 코어 시장은 아직 멀다. 큰 코어는 명령어 집합보다 수십 년 쌓인 컴파일러 · 운영체제 · 프로그램 생태계가 문제다. 15장에서 x86 호환성이 아이태니엄을 이긴 것과 같은 힘이 여기서는 RISC-V를 막고 있다.
+
+## 중국의 CPU
+
+중국에는 계보가 다른 CPU 회사가 셋 있다.
+
+| 회사 | 명령어 | 출발 |
+|---|---|---|
+| 룽신(롱손) | 자체 LoongArch(MIPS 계열에서 출발) | 중국과학원 계산기술연구소 |
+| 하이곤 | x86(젠 기반) | AMD와의 합작으로 받은 1세대 젠 설계 |
+| 자오신 | x86 | 대만 VIA의 x86 라이선스 |
+
+출처: 시놀리틱스 · 이위크.[^sinolytics][^eweek] <Claim level="press" />
+
+룽신의 데스크톱 칩 3A6000은 2026년 5월 누적 출하 100만 개를 넘었다. 성능은 인텔의 2020년 무렵 칩 수준으로 평가된다.[^eweek][^sedaily] 시놀리틱스에 따르면 2025년 중국 CPU 시장에서 국산 CPU의 몫은 약 20%였고, 공공 부문 데스크톱 조달에서는 61%였다.[^sinolytics] 시장 전체로는 아직 소수지만, 정부 · 통신 · 금융처럼 정책이 정하는 곳에서는 이미 다수다.
+
+<Box kind="cpu">
+
+**가장 싼 코어 쪽 줄.** 위키백과 표의 가장 작은 칩 쪽을 보면, 텍사스 인스트루먼트 시타라 AM64x(ARM 코어텍스-A53 2코어, 1GHz, 2021)가 5,992 MIPS다.[^ips] 1 GIPS에 칩 약 **0.17개**로, 2003년 펜티엄 4 익스트림 에디션(0.10개)과 비슷하다. 20년 전 최고급 데스크톱 칩의 성능이 오늘은 몇 와트짜리 산업용 칩 하나에 들어간다. RISC-V가 노리는 것이 이런 작은 코어 시장이다. 이 시장에서 칩 하나에 붙는 로열티 몇 센트(17장)는 칩 값에서 작지 않은 몫이다.
+
+</Box>
+
+<Box kind="note">
+
+**하이곤은 왜 젠을 갖고 있나.** 2016년 AMD는 어려운 시기에 중국 쪽과 합작사를 세워 1세대 젠 설계의 사용권을 넘겼다. 하이곤의 서버 칩은 그 설계에서 출발했다. 이후 미국 정부가 하이곤을 수출 통제 대상에 올리면서 새 설계 이전은 막혔다. 19장의 젠이 다른 길로 중국에 남은 셈이다. 합작의 세부 조건은 이 책이 확인하지 못했다(부록 D).
+
+</Box>
+
+<Box kind="summary">
+
+1. RISC-V는 2010년 버클리에서 시작한 열린 명령어 집합으로, 누구나 로열티 없이 쓸 수 있다. 재단은 2020년 스위스로 옮겼다.
+2. 공짜인 것은 명령어 집합이고, 코어 설계는 직접 하거나 사이파이브 같은 회사에서 산다.
+3. RISC-V는 큰 칩 속 제어 코어 · 마이크로컨트롤러에서 빠르게 퍼지고 있다. 큰 코어는 소프트웨어 생태계가 벽이다.
+4. 중국 CPU는 룽신(자체 LoongArch), 하이곤(젠 기반 x86), 자오신(VIA 라이선스 x86)으로 갈린다.
+5. 2025년 중국 CPU 시장의 국산 몫은 약 20%, 공공 부문 데스크톱 조달은 61%였다.
+
+</Box>
+
+<Quiz
+  q="RISC-V가 '열려 있다'는 말의 정확한 뜻은?"
+  choices={['모든 RISC-V 칩 설계도가 공개돼 있다', '명령어 집합을 허락 · 로열티 없이 쓸 수 있다', 'RISC-V 칩은 값이 0원이다', '누구나 RISC-V 재단 공장에서 칩을 만들 수 있다']}
+  answer={1}
+  why="열려 있는 것은 명령어 집합이다. 코어 설계는 회사마다 따로 하거나 사서 쓰며, 많은 설계가 공개되지 않는다. 칩을 만드는 비용도 당연히 든다."
+/>
+
+<Quiz
+  q="RISC-V가 PC · 서버의 큰 코어 시장에서 아직 고전하는 주된 까닭은?"
+  choices={['명령어 집합이 x86보다 복잡해 큰 코어를 만들기 어려워서', '쌓인 x86 · ARM 소프트웨어 생태계가 벽이라서', '미국이 RISC-V를 금지해서', '64비트를 지원하지 않아서']}
+  answer={1}
+  why="큰 코어 시장은 컴파일러 · 운영체제 · 프로그램의 생태계가 승부를 가른다. x86 호환성이 아이태니엄을 이긴 것과 같은 힘이 RISC-V 앞을 막고 있다."
+/>
+
+<Quiz
+  q="중국 하이곤 CPU의 출발점은?"
+  choices={['MIPS 라이선스', '대만 VIA에게서 넘겨받은 x86 라이선스', 'AMD와의 합작으로 받은 1세대 젠 설계', 'ARM 네오버스 코어']}
+  answer={2}
+  why="하이곤은 AMD와의 합작으로 받은 1세대 젠 설계에서 출발했다. VIA 라이선스는 자오신, MIPS 계열에서 출발해 자체 명령어로 간 것은 룽신이다."
+/>
+
+[^riscvabout]: RISC-V International, "About RISC-V"(2010 버클리, 2015 재단, 2020 스위스 이전). https://riscv.org/about/
+[^riscvwiki]: Wikipedia, "RISC-V"(아사노비치 · 이윤섭 · 워터먼, 2010-05). https://Www.Wikipedia.org/wiki/RISC-V
+[^sifive]: SiFive, "From Berkeley Lab to Global Standard: RISC-V's 15 Years"(100억 개 이상 코어). https://sifive.com/blog/from-berkeley-lab-to-global-standard-risc-vs-15-ye
+[^shd]: RISC-V International, "SHD forecast 2026"(2031년 359억 개). https://riscv.org/blog/shd-forecast-2026/
+[^ifeng]: 펑황왕 과기(중국어), RISC-V 2027 전망 · 쉬안톄 C950. https://tech.ifeng.com/c/8ykAzkd4VdU
+[^sinolytics]: Sinolytics, "China CPU self-sufficiency: policy and procurement"(국산 약 20%, 공공 데스크톱 조달 61%, 하이곤 · 자오신 계보). https://sinolytics.de/global-business-news/blog/technology/china-cpu-self-sufficiency-policy-procurement/
+[^eweek]: eWeek, "Loongson 1M chip milestone, China CPU ambitions"(3A6000 100만 개). https://www.eweek.com/news/loongson-1m-chip-milestone-china-cpu-ambitions-apac/
+[^sedaily]: 서울경제(영문), "China's Loongson tops 1 million desktop CPU shipments"(2026-05-14). https://en.sedaily.com/international/2026/05/14/chinas-loongson-tops-1-million-desktop-cpu-shipments
+[^ips]: Wikipedia, "Instructions per second"(시타라 AM64x 5,992 MIPS at 1GHz, 2021). https://en.wikipedia.org/wiki/Instructions_per_second

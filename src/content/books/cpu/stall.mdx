@@ -1,0 +1,116 @@
+---
+title: "14나노의 늪: 인텔의 정체와 스펙터"
+part: p5
+order: 18
+question: "2015년부터 2021년까지 인텔의 데스크톱 칩이 여섯 해 동안 같은 14나노 공정에 머문 까닭은 무엇이고, 그동안 CPU 코어는 얼마나 나아졌나?"
+goals:
+  - "인텔 10나노 지연의 경위와 그 원인으로 꼽히는 무리한 목표를 안다"
+  - "틱톡이 깨진 뒤 14나노 칩들이 코어 수를 늘려 버틴 과정을 안다"
+  - "스펙터 · 멜트다운이 비순차 · 추측 실행의 대가를 어떻게 드러냈는지 안다"
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+16장의 틱톡은 2014년 브로드웰(14나노)까지 거의 해마다 돌았다. 다음 틱인 10나노는 오지 않았다. 2015년 8월 나온 스카이레이크(14나노)의 뒤를 카비레이크, 커피레이크, 코멧레이크, 로켓레이크가 이었는데, 모두 14나노였다.[^pcgamer] 인텔 데스크톱 칩이 14나노를 벗어난 것은 2021년 11월 앨더레이크에서였다.
+
+그 여섯 해 동안 AMD는 TSMC의 7나노로 넘어갔고(19장), 애플은 맥에서 인텔을 뺐다(20장). 공정에서 앞서는 것이 인텔 경쟁력의 뿌리였다는 것을, 인텔은 공정이 멈추고서야 확인했다. 이 장은 그 정체와, 같은 시기 CPU 설계의 오랜 기법이 보안 구멍으로 드러난 사건을 본다.
+
+## 10나노는 왜 늦었나
+
+| 시점 | 일 |
+|---|---|
+| 2015-07 | 10나노 캐넌레이크를 2017년 하반기로 미루고, 14나노 카비레이크를 끼워 넣음 |
+| 2016 | 틱톡을 "공정 · 아키텍처 · 최적화" 3단계로 공식 변경 |
+| 2017-10 | 14나노 커피레이크, 데스크톱 주류 칩을 6코어로 |
+| 2018-04 | 10나노 양산을 2019년으로 다시 미룸 |
+| 2020-07 | 7나노(이후 인텔 4)도 약 6개월 이상 늦어진다고 발표, 주가 하루 16% 하락 |
+| 2021-03 | 10나노용 설계를 14나노로 되돌려 만든 로켓레이크 출시 |
+| 2021-11 | 인텔 7(10나노 개량) 앨더레이크로 데스크톱 14나노 탈출 |
+
+출처: 톰스하드웨어 · 아난드텍 · PC게이머 · 포춘.[^toms2015][^anand12693][^pcgamer][^fortune2020] <Claim level="press" />
+
+원인으로 가장 많이 꼽히는 것은 목표 자체였다. 인텔은 10나노에서 트랜지스터 밀도를 14나노의 2.7배로 올리려 했다. 보통 한 세대는 약 2배다. 2018년 브라이언 크르자니크 CEO는 "조금 너무 크게 베어 물었다"고 인정했다.[^anand12693] 극자외선 노광 없이 여러 번 나눠 찍는 방식, 새 배선 재료 같은 도전을 한꺼번에 넣은 것이 수율을 막았다는 정리가 많다. 공정 쪽 이야기는 「반도체 미세화의 역사」 13장에 있다.
+
+2020년 7월 23일 밥 스완 CEO가 7나노에서 결함을 찾아 일정이 늦어진다고 밝히면서 "우리 공장이든 다른 회사 공장이든" 쓰겠다고 하자, 이튿날 인텔 주가는 16% 떨어졌고 TSMC 주가는 약 10% 올랐다.[^fortune2020][^dck] 50년 동안 직접 만드는 것이 경쟁력이던 회사가 외주를 말한 날이었다.
+
+## 늪 속의 칩들: 코어를 늘려 버티다
+
+공정이 멈추자 인텔은 같은 14나노를 조금씩 다듬으며(14나노+, ++) 클럭과 코어 수를 올렸다. 데스크톱 주류 칩은 2017년 커피레이크에서 4코어에서 6코어로, 2019~2020년 코멧레이크에서 10코어로 늘었다.[^pcgamer] 10나노용으로 설계한 코어를 14나노로 되돌려 만든 2021년 로켓레이크는 칩이 커져 최대 코어 수를 10에서 8로 줄여야 했다. PC게이머는 이를 "나오지 말았어야 할 세대"라고 불렀다.[^rocket]
+
+## 스펙터와 멜트다운
+
+2018년 1월 초 연구자들이 CPU 보안 결함 두 갈래, 스펙터와 멜트다운을 공개했다.[^cloudflare][^pcgamerspectre] 12장의 비순차 실행과 10장의 추측 실행이 표적이었다. CPU는 분기 결과를 기다리지 않고 예측한 쪽 명령을 미리 실행한다. 틀리면 결과를 버린다. 그런데 버린 계산이 캐시에 남긴 흔적은 지워지지 않았다. 공격자는 캐시에 무엇이 남았는지 시간을 재서, 원래 읽을 수 없는 메모리 내용을 한 바이트씩 알아낼 수 있었다.
+
+멜트다운은 주로 인텔 칩에 해당했고 AMD 칩은 해당하지 않았다. 스펙터는 인텔 · AMD · ARM 칩 대부분에 걸쳤다.[^cloudflare][^itpro] 운영체제 쪽 대책(커널 메모리를 따로 떼어 놓는 방식)은 시스템 호출이 잦은 작업에서 5~30% 성능을 깎는다는 측정이 나왔다.[^pcgamerspectre] 30년 가까이 성능을 올려 준 기법이 보안 비용을 숨기고 있었던 셈이다. 그 뒤 CPU 설계는 성능과 함께 "추측 실행이 남기는 흔적"을 관리해야 하는 일이 됐다.
+
+<Box kind="cpu">
+
+**정체의 줄.** 위키백과 표의 코어 하나 클럭당 명령(D-IPS ÷ 코어 ÷ 클럭)을 인텔 데스크톱 칩으로 이어 보면 이렇다.[^ips]
+
+| 칩 | 해 | 공정 | 코어당 클럭당 명령 |
+|---|---|---|---|
+| 코어 i7-920 | 2008 | 45nm | 7.02 |
+| 코어 i7-2600K | 2011 | 32nm | 8.61 |
+| 코어 i7-4770K | 2013 | 22nm | 8.57 |
+| 코어 i7-6950X | 2016 | 14nm | 9.16 |
+| 코어 i9-9900K | 2018 | 14nm | 10.96 |
+| 코어 i5-11600K | 2021 | 14nm | 11.73 |
+
+2008~2011년 3년에 23% 오른 값이, 2011~2021년 10년에는 36% 올랐다. 한 해 약 3%다. 그 사이 성능을 올린 것은 코어 수였다. 9900K(8코어, 4.7GHz)는 412,090 MIPS로 2600K(4코어)의 약 3.5배다. 같은 기간 AMD 불도저 FX-8150(2011)은 코어당 클럭당 3.15로 인텔의 3분의 1 수준이었다(19장).
+
+</Box>
+
+<Box kind="note">
+
+**"14나노+++"는 농담이 아니었다.** 같은 공정을 다듬는 것은 나쁜 일만은 아니다. 인텔은 14나노를 해마다 손봐 트랜지스터를 더 빠르게 만들었고, 그 덕에 9900K는 5GHz 언저리까지 올랐다. 다만 밀도가 그대로라 코어를 늘릴수록 칩이 커지고 전력이 올랐다. 공정 축소가 주던 "같은 넓이에 두 배의 트랜지스터"를 잃은 대가다.
+
+</Box>
+
+<Box kind="check">
+
+카비레이크 · 커피레이크 · 코멧레이크 · 로켓레이크에 붙는 "+" 개수는 자료마다 다르다. 스펙터 대책의 성능 손실 범위는 작업에 따라 크게 달라, 이 장은 보도된 범위만 옮겼다(부록 D).
+
+</Box>
+
+<Box kind="summary">
+
+1. 인텔 데스크톱 칩은 2015년 스카이레이크부터 2021년 로켓레이크까지 14나노에 머물렀다.
+2. 10나노는 2015 · 2018년 거듭 늦어졌다. 밀도 2.7배라는 무리한 목표가 원인으로 꼽힌다.
+3. 2020년 7나노 지연과 외주 언급에 인텔 주가는 하루 16% 떨어졌다.
+4. 14나노 칩은 코어 수를 4 → 6 → 10으로 늘려 버텼고, 코어당 클럭당 명령은 10년에 36%만 올랐다.
+5. 2018년 스펙터 · 멜트다운은 추측 실행이 캐시에 남긴 흔적으로 메모리를 훔칠 수 있음을 보였다.
+
+</Box>
+
+<Quiz
+  q="인텔 10나노가 늦어진 원인으로 회사 스스로 인정한 것은?"
+  choices={['밀도 목표를 지나치게 높게 잡은 것', '극자외선 노광기를 너무 일찍 들인 것', 'TSMC에 기술을 빼앗긴 것', '공장 화재']}
+  answer={0}
+  why="인텔은 10나노에서 밀도를 14나노의 2.7배로 올리려 했고, 크르자니크 CEO는 '조금 너무 크게 베어 물었다'고 인정했다. 인텔 10나노는 극자외선 노광 없이 만들려 했다."
+/>
+
+<Quiz
+  q="멜트다운 · 스펙터가 노린 CPU 기법은?"
+  choices={['여러 코어가 캐시를 나눠 쓰는 멀티코어 구조', '추측 · 비순차 실행이 남긴 캐시의 흔적', '64비트 주소', '전압 조정']}
+  answer={1}
+  why="CPU는 예측한 쪽 명령을 미리 실행하고 틀리면 결과를 버리지만, 그 계산이 캐시에 남긴 흔적은 남았다. 공격자는 캐시 접근 시간을 재서 메모리 내용을 알아냈다."
+/>
+
+<Quiz
+  q="2011~2021년 인텔 데스크톱 코어의 '코어당 클럭당 명령'이 오른 속도는?"
+  choices={['한 해 약 25%', '한 해 약 10%', '한 해 약 3%', '전혀 오르지 않았다']}
+  answer={2}
+  why="위키백과 표에서 2600K 8.61 → 11600K 11.73으로 10년에 약 36%, 한 해 약 3%다. 이 시기 성능은 주로 코어 수로 올랐다."
+/>
+
+[^pcgamer]: PC Gamer, "Intel CPU roadmap: all the 'Lakes' from 14nm to 7nm"(스카이레이크 2015-08, 커피레이크 2017-10 14nm++, 코멧레이크 10코어). https://www.pcgamer.com/intel-cpu-roadmap-all-the-lakes-from-14nm-to-7nm
+[^toms2015]: Tom's Hardware, "Intel Delays 10nm Cannonlake to Q4 2017"(2015-07). https://www.tomshardware.com/uk/news/intel-10nm-cannonlake-q4-2017,29606.html
+[^anand12693]: AnandTech, "Intel Delays Mass Production of 10 nm CPUs to 2019"(2018-04, 밀도 2.7배, 크르자니크 발언). https://www.anandtech.com/show/12693
+[^fortune2020]: Fortune, "Intel chip manufacturing delay 7 nanometer"(2020-07-23). https://fortune.com/2020/07/23/intel-chip-manufacturing-delay-7-nanometer/
+[^dck]: Data Center Knowledge, "Intel Slumps After 7nm Chip Production Process Delayed Again"(주가 16% 하락, TSMC 약 10% 상승). https://www.datacenterknowledge.com/data-center-chips/intel-slumps-after-7nm-chip-production-process-delayed-again
+[^rocket]: PC Gamer, "Intel calls time on Rocket Lake, the CPU generation that should never have happened"(10나노 설계의 14나노 이식, 최대 8코어). https://www.pcgamer.com/intel-calls-time-on-rocket-lake-the-cpu-generation-that-should-never-have-happened
+[^cloudflare]: Cloudflare, "What is Meltdown/Spectre?". https://www.cloudflare.com/learning/security/meltdown-spectre
+[^pcgamerspectre]: PC Gamer, "What you need to know about the Meltdown and Spectre CPU exploits"(2018-01, 성능 손실 범위). https://www.pcgamer.com/uk/what-you-need-to-know-about-the-meltdown-and-spectre-cpu-exploits
+[^itpro]: ITPro, "What are Meltdown and Spectre and are you affected?"(멜트다운은 주로 인텔, AMD 비해당). https://www.itpro.com/uk/exploits/30478/what-are-meltdown-and-spectre-and-are-you-affected
+[^ips]: Wikipedia, "Instructions per second"(i7-920 7.02, 2600K 8.61, 4770K 8.57, 6950X 9.16, 9900K 412,090 MIPS · 10.96, 11600K 11.73, FX-8150 3.15). https://en.wikipedia.org/wiki/Instructions_per_second
