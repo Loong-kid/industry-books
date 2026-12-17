@@ -1,0 +1,149 @@
+---
+title: "V-NAND: 셀을 세우다"
+part: p5
+order: 17
+question: "2007년 도시바가 내놓은 '한꺼번에 뚫는' 3D 낸드 구조를 2013년 삼성이 먼저 양산할 수 있었던 까닭은 무엇이고, 그 뒤 주변 회로를 어디에 두느냐가 왜 회사마다 갈렸나?"
+goals:
+  - "BiCS의 '쌓고 한꺼번에 뚫기' 방식이 층수와 상관없이 노광 단계를 묶어 둔 원리를 안다"
+  - "2013년 삼성 V-NAND 24층에서 2017년 96층까지의 순서와 전하 트랩 · 플로팅 게이트 진영의 차이를 안다"
+  - "CuA · PUC · CBA · Xtacking이 주변 회로를 어디에 두는지 구별한다"
+status: draft
+updated: 2026-12-18
+asOf: 2026-12-18
+---
+
+16장의 벽 앞에서 낸드 회사들이 고른 길은 셀을 세우는 것이었다. 평면 낸드에서 셀 32~64개를 옆으로 이어 한 줄(스트링)을 만들었다면, 3D 낸드는 그 줄을 땅에 수직으로 세운다. 얇은 막을 수십 층 쌓고, 그 더미를 위에서 아래로 한꺼번에 뚫어 구멍 하나마다 셀 수십 개짜리 줄을 만든다. 생각은 일본에서 나왔고, 양산은 한국이 먼저 했다.
+
+## 2007년: 쌓고 한꺼번에 뚫기
+
+2007년 6월 일본 교토의 VLSI 심포지엄에서 도시바의 다나카 히로야스 등은 「펀치 앤 플러그 공정을 쓴 비트 원가 확장 기술」을 발표했다. 이름의 머리글자를 딴 BiCS(Bit Cost Scalable)였다. 게이트가 될 막을 여러 층 쌓은 뒤, 그 더미 전체를 위에서 한 번에 뚫고(펀치) 구멍을 채운다(플러그). 구멍 벽을 따라 전하를 붙잡는 막(SONOS 구조)과 실리콘 통로를 만들면, 구멍 하나와 층 하나가 만나는 곳마다 셀이 하나씩 생긴다. 핵심은 층수가 늘어도 정밀 노광 단계 수가 거의 늘지 않는다는 점이었다.[^vlsi2007]
+
+이것이 3D 낸드의 경제학이다. 평면 낸드는 비트를 두 배로 늘리려면 셀을 더 작게 그려야 했고, 그 일이 16장의 다중 패터닝처럼 갈수록 비싸졌다. BiCS 방식에서는 층을 더 쌓으면 된다. 막을 한 층 더 입히는 증착은 정밀 노광보다 훨씬 싸다. 구멍을 더 깊게 뚫어야 하는 어려움이 대신 생긴다.
+
+셀의 모양도 바뀌었다. 3D 낸드의 셀은 구멍을 둘러싼 고리 모양이다. 수평으로 쌓인 층이 워드선(게이트)이 되고, 수직 구멍 가운데의 실리콘 통로가 비트선으로 이어진다. 게이트가 통로를 빙 둘러싸므로 평면 셀보다 제어가 잘 된다. 셀 크기는 구멍 지름이 정하는데, 평면 마지막 세대보다 훨씬 굵어(16장) 셀 하나의 전자 수가 다시 늘었다.
+
+## 2013년: 삼성이 먼저
+
+2013년 8월 6일 삼성은 업계 처음으로 3D 수직 낸드, V-NAND의 양산을 발표했다. 128Gb 칩에 최대 24층을 쌓았고, 플로팅 게이트 대신 질화막에 전하를 붙잡는 전하 트랩(CTF) 셀을 썼다. 삼성은 10나노급 평면 플로팅 게이트 낸드보다 신뢰성이 2~10배, 쓰기 속도가 2배라고 했다.[^samsung2013] 같은 달 V-NAND를 쓴 960GB 기업용 SSD가 나왔다.[^engadget2013]
+
+도시바가 먼저 발표한 구조를 삼성이 먼저 양산할 수 있었던 데는 두 가지가 작용했다. 하나는 전하 트랩 셀의 경험이다. 플래시 메모리 서밋 연표는 2002년 AMD의 미러비트(전하 트랩 노어), 2003년 삼성의 TaNOS(나중의 3D 셀로 이어진 전하 트랩 구조)를 기록한다.[^semianalysis] 질화막에 전하를 담는 셀은 구멍 벽에 얇게 입히기 쉬워 3D 구조와 잘 맞았다. 다른 하나는 돈이다. 2010년대 도시바는 낸드 말고도 원자력 등 여러 사업에 돈을 나눠야 했고(20장), 삼성은 메모리 1위의 현금으로 새 공장 장비를 먼저 들였다. 둘째 요인은 이 책의 해석이다.
+
+| 해 | 회사 | 층수 · 제품 | 비고 |
+|---|---|---|---|
+| 2007 | 도시바 | BiCS 발표(VLSI 심포지엄) | 쌓고 한꺼번에 뚫기 |
+| 2013-08 | 삼성 | V-NAND 24층 128Gb 양산 | 첫 3D 낸드, 전하 트랩 |
+| 2014 | 삼성 | 32층, 850 PRO | 첫 소비자용 3D 낸드 SSD |
+| 2015 | 삼성 | 48층 | |
+| 2015-03 | 인텔 · 마이크론 | 32층 256Gb MLC · 384Gb TLC 견본 | 3D에 플로팅 게이트, 회로를 셀 아래로 |
+| 2017 | SK하이닉스 | 72층 | |
+| 2017 | 삼성 · 도시바 · 웨스턴디지털 | 96층 | 마이크론은 처음 두 더미를 이어 쌓음 |
+| 2018 | SK하이닉스 | 96층 "4D" | 회로를 셀 아래로 |
+| 2018 | YMTC | Xtacking 발표 | 회로를 다른 웨이퍼에 |
+| 2023-03 | 키옥시아 · 웨스턴디지털 | BiCS8 218층 1Tb TLC | 회로를 다른 웨이퍼에 |
+
+표는 각주 자료를 따랐다.[^semianalysis][^samsung2013][^toms850][^intel3d][^techinsights][^bf-bics8]
+
+2014년 삼성 850 PRO는 3D 낸드를 쓴 첫 소비자용 SSD였다.[^toms850] 3D 낸드는 셀이 다시 커진 덕에 평면 시대 말기보다 견디는 횟수가 늘었고, 12장에서 본 TLC SSD의 확산을 도왔다.
+
+## 플로팅 게이트 진영
+
+인텔과 마이크론은 다른 길을 갔다. 2014년 11월 처음 공개하고 2015년 3월 견본을 낸 두 회사의 3D 낸드는 32층으로 256Gb MLC · 384Gb TLC 칩을 만들었다. 셀은 플로팅 게이트였다.[^intel3d] 3D 낸드에 플로팅 게이트를 쓴 첫 사례였다. 애넌드텍에 따르면 두 회사는 플로팅 게이트의 물리가 잘 알려져 있고, 전하 트랩은 새롭고 덜 검증됐다고 봤다.[^at-3d]
+
+이 선택은 오래 남았다. 2020년 인텔 낸드 사업을 넘겨받은 솔리다임(20장)은 지금도 플로팅 게이트 셀을 쓰고, 12장에서 본 대로 그것을 PLC의 장점으로 내세운다. 마이크론은 2010년대 말 전하 트랩(대체 게이트)으로 옮겼다.
+
+## 주변 회로를 어디에 두나
+
+낸드 칩에는 셀 말고도 셀을 읽고 쓰는 회로(페이지 버퍼, 워드선 구동 회로, 감지 증폭기)가 있다. 평면 낸드에서는 이 주변 회로가 셀 배열 옆에 붙어 칩 넓이의 상당 부분을 차지했다. 층을 쌓아 셀 배열의 넓이가 줄수록, 옆에 남은 주변 회로의 몫이 커졌다. 회사들은 이것을 셀 아래나 다른 웨이퍼로 옮기는 방법을 각자 찾았다.
+
+| 방식 | 회사 | 시작 | 주변 회로의 자리 |
+|---|---|---|---|
+| CuA(CMOS under Array) | 마이크론(인텔) | 첫 32층(2015~16) | 같은 웨이퍼, 셀 배열 아래 |
+| PUC(Periphery Under Cell), "4D" | SK하이닉스 | 96층(2018) | 같은 웨이퍼, 셀 배열 아래 |
+| Xtacking | YMTC | 2018 발표 | 다른 웨이퍼에 만들어 붙임 |
+| CBA(CMOS directly Bonded to Array) | 키옥시아 · 웨스턴디지털 | BiCS8 218층(2023) | 다른 웨이퍼에 만들어 붙임 |
+
+테크인사이츠의 비교와 각 보도를 따랐다.[^techinsights][^toms-ti][^bf-bics8] 삼성은 오랫동안 회로를 옆에 두다가 2020년 무렵 셀 아래 배치로, 2026년 10세대(400층대)에서 웨이퍼 접합으로 옮겼다(18장).
+
+같은 웨이퍼의 셀 아래에 회로를 두면 넓이는 줄지만, 셀을 쌓는 고온 공정을 회로가 함께 견뎌야 한다. 회로 트랜지스터의 성능이 나빠진다. 다른 웨이퍼에 회로를 따로 만들어 셀 웨이퍼와 맞붙이면(하이브리드 접합), 회로는 로직 공정처럼 빠르게 만들 수 있고 두 웨이퍼를 동시에 만들어 생산 시간도 준다. 대신 두 웨이퍼를 수백만 개의 접점에서 정확히 맞붙이는 기술이 필요하다. 블록스앤파일스는 2023년 키옥시아 · 웨스턴디지털의 CBA를 YMTC 방식을 따라간 것이라고 평했다.[^bf-bics8] 18장에서 보듯 2026년 400층대 경쟁에서는 거의 모든 회사가 웨이퍼 접합으로 수렴하고 있다.
+
+## 깊은 구멍, 계단, 이어 쌓기
+
+3D 낸드의 공정 난제는 노광에서 식각과 증착으로 옮겨 왔다.
+
+- **깊은 구멍.** 층이 늘수록 구멍이 깊어진다. 지름은 그대로인데 깊이만 늘어 구멍의 종횡비가 커지고, 맨 아래까지 곧게 뚫기가 어려워진다.
+- **계단.** 층마다 워드선에 전기를 넣으려면 접점이 필요하다. 그래서 셀 배열의 가장자리를 계단 모양으로 깎아 층마다 한 칸씩 드러낸다. 한 특허는 아래 계단의 접점 구멍이 높이 대 너비 20 대 1을 넘고, 같은 식각에서 얕은 구멍이 위층 워드선을 뚫어 버릴 위험이 있다고 적는다.[^patent-stair]
+- **이어 쌓기.** 한 번에 뚫을 수 있는 깊이에 한계가 오자, 층을 두 더미로 나눠 따로 뚫고 이어 붙이는 방식(스트링 스태킹)이 나왔다. 플래시 메모리 서밋 연표는 2017년 마이크론을 이 방식의 첫 회사로 적는다.[^semianalysis] 2024년 SK하이닉스의 321층은 세 더미를 이었다(18장).
+
+<Box kind="storage">
+
+**계산서: 1TB를 채우는 칩 수.** 1TB = 8조 비트를 칩 한 장의 용량으로 나누면 이렇다(칩 용량은 2진 단위, 1Gb = 2³⁰비트).
+
+| 해 | 칩 | 1TB에 필요한 칩 수 |
+|---|---|---|
+| 2013 | 삼성 V-NAND 24층 128Gb | 약 58장 |
+| 2015 | 인텔 · 마이크론 32층 384Gb TLC | 약 19장 |
+| 2023 | 키옥시아 · WD BiCS8 218층 1Tb TLC | 약 7.3장 |
+| 2025 | 키옥시아 BiCS8 2Tb QLC | 약 3.6장 |
+
+10년 사이 칩 수가 16분의 1이 됐다. 2023년의 1Tb 칩 약 7.3장은 사용자 용량 1TB의 셈이고, 예비 영역을 더하면 실제로는 8장을 싣는다(13장). 2025년 키옥시아는 2Tb QLC 칩 32장을 한 패키지(8TB)에 쌓았다.[^kioxia-lc9]
+
+</Box>
+
+<Box kind="money">
+
+**3D 낸드는 장비 투자의 중심을 옮겼다.** 평면 시대의 비싼 장비는 노광기였다. 3D 시대에는 수백 층의 막을 고르게 입히는 증착 장비와, 그 더미를 한 번에 깊게 뚫는 식각 장비가 핵심이 됐다. 층수 경쟁(18장)은 곧 식각 · 증착 장비의 경쟁이기도 하다.
+
+삼성의 2013년 선점은 수익으로 이어졌다. 경쟁사들이 3D로 옮기는 2~3년 동안 삼성은 비트당 원가에서 앞섰다. 반면 도시바는 자기가 발명한 구조로 늦게 양산했고, 2017년 원자력 손실을 메우려 메모리 사업을 팔아야 했다(20장).
+
+</Box>
+
+<Box kind="check">
+
+**확인할 것.** BiCS 발표자 다나카 히로야스의 이름과 발표 달(2007년 6월)은 학회 초록을 따랐다. 삼성 TaNOS가 3D 셀로 이어졌다는 연결은 연표의 서술이다. 삼성이 먼저 양산한 까닭 가운데 투자 여력은 이 책의 해석이다. 마이크론이 전하 트랩(대체 게이트)으로 옮긴 시점과 삼성이 셀 아래 배치로 옮긴 시점(2020년 무렵)은 일반 자료를 따랐고 회사 원문과 대조하지 못했다. 깊은 구멍의 실제 종횡비는 회사가 공개하지 않아 숫자를 적지 않았다. 1TB 칩 수는 칩 용량만으로 셈했다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 2007년 도시바의 BiCS는 막을 여러 층 쌓고 한꺼번에 뚫어, 층수와 상관없이 정밀 노광 단계를 거의 그대로 두는 3D 낸드 구조였다.
+2. 2013년 8월 삼성이 V-NAND 24층 128Gb(전하 트랩 셀)를 처음 양산했다. 2014년 32층과 첫 소비자용 3D SSD 850 PRO, 2015년 48층, 2017년 96층으로 이어졌다.
+3. 인텔 · 마이크론은 2015년 32층 3D 낸드에 플로팅 게이트를 썼고, 솔리다임이 그 방식을 이어 간다.
+4. 주변 회로는 마이크론 CuA · SK하이닉스 PUC(셀 아래), YMTC Xtacking · 키옥시아 CBA(다른 웨이퍼에 만들어 접합)로 갈렸고, 400층대에서는 웨이퍼 접합으로 수렴한다.
+5. 공정의 어려움은 노광에서 깊은 구멍 식각 · 계단 접점 · 더미 이어 쌓기로 옮겨 왔다.
+6. 1TB에 필요한 칩 수는 2013년 약 58장에서 2025년 약 3.6장이 됐다.
+
+</Box>
+
+<Quiz
+  q="BiCS(3D 낸드) 방식이 평면 낸드보다 비트를 늘리기 쉬웠던 핵심 까닭은?"
+  choices={['셀을 평면 낸드보다 더 작게 그려서', '층을 더 쌓아도 정밀 노광 단계가 거의 늘지 않아서', '플로팅 게이트를 쓰지 않아 오류 정정이 필요 없어서', '노광 없이 칩을 만들 수 있어서']}
+  answer={1}
+  why="BiCS는 막을 여러 층 쌓은 뒤 더미 전체를 한 번에 뚫는다. 층이 늘어도 정밀 노광은 거의 그대로이고, 막을 더 입히는 증착은 노광보다 싸다. 대신 깊은 구멍을 뚫는 식각이 어려워진다."
+/>
+
+<Quiz
+  q="2013년 삼성이 처음 양산한 V-NAND의 셀 방식은?"
+  choices={['절연막 사이에 떠 있는 폴리실리콘 플로팅 게이트', '자기 저항 셀', '질화막에 전하를 붙잡는 전하 트랩(CTF)', '상변화 셀']}
+  answer={2}
+  why="삼성 V-NAND는 질화막에 전하를 붙잡는 전하 트랩 셀을 썼다. 구멍 벽에 얇게 입히기 쉬워 3D 구조와 잘 맞았다. 3D에 플로팅 게이트를 처음 쓴 것은 2015년 인텔 · 마이크론이다."
+/>
+
+<Quiz
+  q="키옥시아의 CBA와 YMTC의 Xtacking이 공통으로 택한 방식은?"
+  choices={['주변 회로를 셀 배열 옆에 그대로 둔다', '셀을 하나의 웨이퍼에만 쌓고 회로는 없앤다', '같은 웨이퍼에서 셀 배열 아래에 회로를 먼저 만든다', '주변 회로를 다른 웨이퍼에 따로 만들어 셀 웨이퍼와 맞붙인다']}
+  answer={3}
+  why="CBA와 Xtacking은 회로 웨이퍼와 셀 웨이퍼를 따로 만들어 하이브리드 접합으로 붙인다. 회로가 셀의 고온 공정을 견딜 필요가 없어 빠르게 만들 수 있다. 셀 아래에 같은 웨이퍼로 두는 것은 마이크론 CuA · SK하이닉스 PUC다."
+/>
+
+[^vlsi2007]: VLSI Symposium 2007 초록, H. Tanaka 외, "Bit Cost Scalable Technology with Punch and Plug Process for Ultra High Density Flash Memory"(층수와 상관없이 정밀 노광 단계가 적음, 더미를 한꺼번에 뚫고 채움). https://archive.vlsisymposium.org/07web/technology/tec_abstract/2-2.htm
+[^samsung2013]: Samsung Newsroom, "Samsung Starts Mass Producing Industry's First 3D Vertical NAND Flash"(2013-08-06, 128Gb, 최대 24층, 전하 트랩, 신뢰성 2~10배 · 쓰기 2배). https://news.samsung.com/global/samsung-starts-mass-producing-industrys-first-3d-vertical-nand-flash
+[^engadget2013]: Engadget, "Samsung ships first 3D vertical NAND flash"(2013-08-05, 960GB SSD). https://www.engadget.com/2013/08/05/samsung-ships-first-3d-vertical-nand-flash/
+[^semianalysis]: SemiAnalysis, "The History And Timeline Of Flash Memory"(2002 AMD 미러비트 전하 트랩, 2003 삼성 TaNOS, 2014 삼성 32층, 2015 48층, 2017 SK하이닉스 72층 · 삼성과 도시바 · WD 96층 · 마이크론 첫 스트링 스태킹). https://newsletter.semianalysis.com/p/the-history-and-timeline-of-flash
+[^toms850]: Tom's Hardware, Samsung 850 PRO 리뷰(2014, 첫 소비자용 3D 낸드 SSD). https://www.tomshardware.com/reviews/samsung-850-pro-ssd-performance,3861-2.html
+[^intel3d]: Intel 보도자료, "Micron and Intel Unveil New 3D NAND Flash Memory"(2015-03, 32층, 256Gb MLC · 384Gb TLC, 플로팅 게이트). https://www.intc.com/news-events/press-releases/detail/349/micron-and-intel-unveil-new-3d-nand-flash-memory
+[^at-3d]: AnandTech, "Intel-Micron Share Additional Details of Their 3D NAND"(2015, 2014년 11월 첫 공개, 플로팅 게이트를 고른 까닭). https://anandtech.com/print/9114/intelmicron-share-additional-details-of-their-3d-nand
+[^techinsights]: TechInsights, "Comparison of Latest 3D NAND Products from YMTC, Samsung, SK hynix and Micron"(CuA · PUC · Xtacking 비교). https://www.techinsights.com/blog/comparison-latest-3d-nand-products-ymtc-samsung-sk-hynix-and-micron
+[^toms-ti]: Tom's Hardware, "TechInsights Outlines the Future of 3D NAND Flash". https://www.tomshardware.com/news/techinsights-outlines-the-future-of-3d-nand-flash
+[^bf-bics8]: Blocks and Files, "Kioxia and WD's BiCS 8 tech copies YMTC with separately fabbed NAND control logic and cell stacks"(2023-03-31, 218층, CBA). https://blocksandfiles.com/2023/03/31/kioxia-and-wds-bics-8-tech-copies-ymtc-with-separately-fabbed-nand-control-logic-and-cell-stacks/
+[^patent-stair]: 미국 특허 출원 12,087,693, "Non-conductive etch stop structures for memory applications with large contact height differential"(계단 접점 구멍 종횡비 20 대 1 이상, 얕은 구멍이 위층 워드선을 뚫을 위험). https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12087693
+[^kioxia-lc9]: KIOXIA 보도자료(2025-07-22, 2Tb QLC BiCS 8세대 32장 적층 패키지 8TB). https://www.kioxia.com/en-jp/business/news/2025/20250722-1.html

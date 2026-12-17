@@ -1,0 +1,136 @@
+---
+title: "층수 경쟁: 24층에서 400층으로"
+part: p5
+order: 18
+question: "2013년 24층이던 3D 낸드는 어떻게 13년 만에 400층을 넘었고, 층수만으로 회사들의 실력을 잴 수 있나?"
+goals:
+  - "2013~2026년 주요 회사의 층수 · 칩 용량 이정표를 순서대로 안다"
+  - "층수와 비트 밀도(Gb/mm²)가 왜 다른 잣대인지 안다"
+  - "400층대 이후 웨이퍼 접합 · 세 더미 이어 쌓기 · 1,000층 목표의 의미를 안다"
+status: draft
+updated: 2026-12-18
+asOf: 2026-12-18
+---
+
+평면 낸드의 경쟁 숫자가 "몇 나노"였다면, 3D 낸드의 숫자는 "몇 층"이다. 2013년 삼성의 첫 V-NAND는 24층이었다(17장). 2026년 8월 삼성은 400층을 넘는 10세대 V-NAND를 선보였다. 13년 사이 층수가 약 17배가 됐다. 이 장은 그 경주의 기록이다. 다만 미세화의 역사에서 "나노"가 마케팅 이름이 됐듯, 층수도 혼자서는 많은 것을 말해 주지 않는다.
+
+## 경주의 기록
+
+| 해 | 회사 | 층수 | 칩 · 특징 |
+|---|---|---|---|
+| 2013-08 | 삼성 | 24 | 128Gb MLC, 첫 3D 낸드 |
+| 2014 | 삼성 | 32 | |
+| 2015 | 삼성 | 48 | 인텔 · 마이크론은 32층 384Gb TLC |
+| 2017 | SK하이닉스 | 72 | |
+| 2017 | 삼성 · 도시바 · WD | 96 | 마이크론 첫 이어 쌓기 |
+| 2020-11 | 마이크론 | 176 | 88층 두 더미, 대체 게이트 |
+| 2021 | SK하이닉스 · 키옥시아와 WD | 176 · 162 | |
+| 2022-07 | 마이크론 | 232 | 1Tb TLC, 14.6Gb/mm², 면 6개 |
+| 2022 | SK하이닉스 · YMTC | 238 · 232 | |
+| 2023-03 | 키옥시아 · WD | 218 | BiCS8, 회로 웨이퍼 접합 |
+| 2024-04 · 09 | 삼성 | 286(QLC) | 9세대, 1Tb TLC · QLC, 두 더미 |
+| 2024-11 | SK하이닉스 | 321 | 1Tb TLC, 세 더미 |
+| 2026-07 | 키옥시아 | 332 | BiCS10 1Tb TLC 견본, 초당 4.8GB |
+| 2026-08 | 삼성 | 400+ | 10세대 BV-NAND, 9세대보다 비트 밀도 58%↑ |
+| 2027 하반기(계획) | 마이크론 | 400+ | G11, 웨이퍼 접합 |
+
+표는 이 장과 17장의 각주 자료를 따랐다.[^semianalysis][^at176][^at232][^samsung-v9][^bf-v9][^tf-321][^toms-332][^tf-v10][^tf-race]
+
+2020년 11월 마이크론은 176층 낸드를 내놓았다. 88층 더미 두 개를 이어 쌓았고, 플로팅 게이트를 버리고 대체 게이트(전하 트랩 계열)로 옮긴 2세대였다. 칩 두께는 45마이크로미터로 자기 회사의 64층 칩과 비슷했다.[^at176] 층은 늘었는데 두께는 그대로라는 것은 층 하나가 그만큼 얇아졌다는 뜻이다.
+
+2022년 7월 26일 마이크론은 처음으로 200층을 넘은 232층 낸드를 출하했다. TLC 칩 한 장이 1Tb였고, 칩 16장을 한 패키지에 쌓아 2TB를 담았다. 비트 밀도는 제곱밀리미터당 14.6Gb, 칩 하나가 동시에 움직이는 면(plane)은 6개로 TLC 가운데 가장 많았다.[^at232][^tpu232]
+
+삼성은 2024년 4월 23일 9세대 V-NAND 1Tb TLC를 양산하며 8세대보다 비트 밀도가 약 50% 높다고 했다.[^samsung-v9] 이때부터 삼성은 층수를 공개하지 않았다.[^eenews-v9] 9월 QLC 9세대 양산 때 보도들은 두 더미로 쌓은 286층이라고 전했다.[^bf-v9] 2024년 11월 21일 SK하이닉스는 321층 1Tb TLC의 양산을 발표했다. 세 더미를 이었고(3-플러그), 238층 공정 기반을 재활용해 생산성이 59% 올랐다고 했다. 출하는 2025년 상반기부터였다.[^tf-321]
+
+2026년 7월 키옥시아는 332층 BiCS10 1Tb TLC 견본을 냈다. 데이터 입출력이 초당 4.8GB로 8세대보다 33% 빨랐다.[^toms-332] 2026년 8월 플래시 메모리 서밋에서 삼성은 400층을 넘는 10세대 BV-NAND를 선보였다. 9세대보다 비트 밀도가 58% 높고, 웨이퍼 접합과 세 더미 구조를 썼다.[^tf-v10][^samsung-fms] 마이크론은 400층대 G11을 웨이퍼 접합으로 2027년 하반기에 늘릴 계획이고, SK하이닉스의 다음 목표는 375층으로 바뀌었다는 보도가 있다.[^tf-race] <Claim level="press" />
+
+## 층수는 잣대의 하나일 뿐
+
+층수가 많다고 비트가 많은 것은 아니다. 칩의 비트 밀도는 층수뿐 아니라 구멍 사이 간격(가로 축소), 셀당 비트, 주변 회로가 차지하는 넓이, 그리고 층 가운데 셀이 아닌 더미 · 선택 층의 수가 함께 정한다.
+
+- **가로 축소.** 2023년 키옥시아 · WD의 BiCS8은 218층으로 경쟁사보다 적었지만, 구멍을 더 촘촘히 박아(가로 축소) 밀도를 올렸다(17장).
+- **주변 회로.** 회로를 셀 아래나 다른 웨이퍼로 옮기면 같은 층수에서도 칩이 작아진다. 마이크론은 176층 칩이 업계 최고 수준보다 약 30% 작다고 했다.[^at176]
+- **비공개.** 삼성이 9세대부터 층수를 밝히지 않은 것도 층수만의 비교를 피하려는 뜻으로 읽힌다. 이는 이 책의 해석이다.
+
+그래서 칩끼리 비교할 때는 층수보다 제곱밀리미터당 비트(Gb/mm²)가 정직한 잣대다. 하지만 회사들이 이 값을 늘 공개하지는 않아, 분해 분석 회사(테크인사이츠 등)의 측정이 기준 구실을 한다.
+
+<Box kind="storage">
+
+**계산서: 웨이퍼 한 장의 테라바이트, 2010년과 2022년.** 16장에서 2010년 25나노 64Gb 칩(167mm²)은 제곱밀리미터당 약 0.38Gb였다. 2022년 마이크론 232층은 14.6Gb로 약 38배다.[^at232]
+
+300mm 웨이퍼 넓이 약 70,700mm²에 이 밀도를 곱하면(가장자리 손실 · 수율 무시) 2010년은 약 2만 7,000Gb, 곧 약 3.4TB다. 2022년은 약 103만Gb, 곧 약 129TB다. 1TB를 만드는 데 2010년에는 웨이퍼 약 0.3장, 2022년에는 웨이퍼 약 130분의 1장이 들었다.
+
+1TB의 실리콘 넓이로 바꾸면 더 선명하다. 1TB = 8,000Gb를 14.6Gb/mm²로 나누면 약 550mm², 우표 한 장 넓이쯤이다. 2010년의 같은 1TB는 약 2만 1,000mm², A4 용지 넓이의 3분의 1쯤이었다. 2026년 400층대의 밀도는 이보다 더 높다.
+
+</Box>
+
+## 쌓을수록 어려워지는 것
+
+층이 늘어도 정밀 노광은 거의 늘지 않는다는 3D 낸드의 장점(17장)은 그대로다. 그러나 다른 비용이 커졌다.
+
+- **구멍.** 한 번에 뚫을 수 있는 깊이에 한계가 있어, 회사들은 더미를 둘, 셋으로 나눠 따로 뚫고 이어 붙인다. 더미가 늘면 구멍을 맞추는 공정이 더해지고 시간이 든다. SK하이닉스 321층과 삼성 10세대가 세 더미다.[^tf-321][^tf-v10]
+- **응력.** 막 수백 층이 웨이퍼를 휘게 한다. 웨이퍼가 휘면 노광 · 접합의 정렬이 틀어진다.
+- **속도와 신뢰성.** 층이 얇아질수록 이웃 층 사이 간섭과 전하 누설이 커진다. 회사들은 층마다 다른 쓰기 전압, 더 강한 오류 정정(12장)으로 대응한다.
+- **공장 시간.** 막을 수백 번 입히고 깊게 뚫는 공정은 웨이퍼 한 장이 공장에 머무는 시간을 늘린다. 같은 공장에서 한 달에 내보내는 웨이퍼 수가 준다.
+
+그래서 400층대에서는 거의 모든 회사가 웨이퍼 접합으로 수렴하고 있다. 셀 웨이퍼와 회로 웨이퍼를 동시에 만들어 붙이면 공장 시간이 줄고, 회로는 셀의 고온 공정을 견딜 필요가 없다(17장). 2024년 보도에 따르면 삼성은 2030년까지 1,000층 낸드를 목표로 한다.[^tf-1000] <Claim level="press" />
+
+<Box kind="money">
+
+**층수 경쟁은 비트 원가 경쟁이다.** 층을 늘리면 웨이퍼 한 장의 비트가 늘지만 웨이퍼 원가도 오른다. 이익이 나려면 비트가 원가보다 더 빨리 늘어야 한다. SK하이닉스가 321층에서 238층 공정 기반을 재활용해 생산성 59%를 강조한 것은, 새 장비를 덜 사고 층을 늘렸다는 뜻이다.[^tf-321]
+
+2026년 낸드 값이 크게 오르자 회사들은 새 공장보다 기존 공장의 공정 전환(더 많은 층으로)으로 비트를 늘리는 쪽을 택했다. 트렌드포스는 2027년 낸드 비트 공급이 25~30% 늘고 설비 투자가 26.7% 늘어 299억 달러가 될 것으로 내다봤다.[^tf-2027] 공정 전환은 웨이퍼 수를 늘리지 않고도 비트를 늘리지만, 전환하는 동안에는 공장 생산이 잠시 준다. 이 시차가 낸드 값의 순환(20장)을 만드는 한 요인이다.
+
+</Box>
+
+<Box kind="check">
+
+**확인할 것.** 삼성 9세대의 층수 286은 회사가 밝히지 않은 값으로, 보도를 따랐다. 삼성 10세대 "400+"층의 정확한 층수, 마이크론 G11 · SK하이닉스 375층 계획, 삼성의 2030년 1,000층 목표는 보도다. 2021년 SK하이닉스 176층과 키옥시아 · WD 162층, 2022년 SK하이닉스 238층 · YMTC 232층의 달은 연표 수준의 자료다. 2010년 25나노 칩의 Gb/mm²는 칩 넓이로 셈한 값이고, 2022년 값은 회사 발표다. 삼성이 층수를 밝히지 않은 까닭은 이 책의 해석이다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 3D 낸드의 층수는 2013년 24층(삼성)에서 2020년 176층(마이크론), 2022년 232층(마이크론), 2024년 321층(SK하이닉스), 2026년 400층대(삼성 10세대)로 늘었다.
+2. 마이크론 232층은 1Tb TLC 칩, 제곱밀리미터당 14.6Gb로 2010년 평면 25나노 칩보다 밀도가 약 38배였다. 웨이퍼 한 장에 약 129TB가 나온다.
+3. 층수는 밀도의 한 요소일 뿐이다. 가로 축소 · 셀당 비트 · 주변 회로 배치가 함께 밀도를 정하고, 삼성은 9세대부터 층수를 공개하지 않는다.
+4. 층이 늘수록 더미를 둘 · 셋으로 나눠 이어 쌓아야 하고, 응력 · 간섭 · 공장 시간이 늘었다. 400층대에서는 웨이퍼 접합으로 수렴한다.
+5. 층수 경쟁의 목적은 비트 원가다. 2027년 낸드 비트 공급은 25~30%, 설비 투자는 26.7% 늘 전망이다.
+
+</Box>
+
+<Quiz
+  q="서로 다른 회사의 낸드 칩을 비교할 때 층수보다 정직한 잣대로 이 장이 든 것은?"
+  choices={['제곱밀리미터당 비트(Gb/mm²)', '칩 하나를 이루는 층들의 전체 두께(마이크로미터)', '공장의 수', '더미의 수']}
+  answer={0}
+  why="비트 밀도는 층수뿐 아니라 구멍 간격(가로 축소), 셀당 비트, 주변 회로 배치가 함께 정한다. 218층 BiCS8처럼 층이 적어도 밀도를 높일 수 있다. 그래서 칩 비교에는 Gb/mm²가 더 정직하다."
+/>
+
+<Quiz
+  q="SK하이닉스 321층과 삼성 10세대 V-NAND가 공통으로 쓴 구조는?"
+  choices={['플로팅 게이트 셀', '평면 셀', '층을 두 번에 나눠 뚫고 가운데서 이어 붙인 두 더미 구조', '층을 세 번에 나눠 뚫고 이어 붙인 세 더미']}
+  answer={3}
+  why="한 번에 뚫을 수 있는 구멍 깊이에 한계가 있어, 300 · 400층대에서는 층을 세 더미로 나눠 따로 뚫고 이어 붙인다. SK하이닉스는 이를 3-플러그 공정이라고 불렀다."
+/>
+
+<Quiz
+  q="2022년 마이크론 232층 칩(제곱밀리미터당 14.6Gb)으로 1TB를 담으려면 실리콘 넓이가 대략 얼마나 필요한가?"
+  choices={['약 55mm²', '약 550mm²', '약 5,500mm²', '약 5만 5,000mm²']}
+  answer={1}
+  why="1TB는 8,000Gb다. 8,000을 14.6으로 나누면 약 548mm²다. 2010년 25나노 평면 칩(제곱밀리미터당 약 0.38Gb)이라면 같은 1TB에 약 2만 1,000mm²가 들었다."
+/>
+
+[^semianalysis]: SemiAnalysis, "The History And Timeline Of Flash Memory"(2014 32층, 2015 48층, 2017 72층 · 96층 · 이어 쌓기, 2021 SK하이닉스 176층 · 키옥시아와 WD 162층, 2022 SK하이닉스 238층 · YMTC 200층 넘음). https://newsletter.semianalysis.com/p/the-history-and-timeline-of-flash
+[^at176]: AnandTech, "Micron Announces 176-layer 3D NAND"(2020-11-09, 88층 두 더미, 2세대 대체 게이트, 칩 두께 45마이크로미터, 업계 최고 대비 칩 약 30% 작음). https://www.anandtech.com/show/16230
+[^at232]: AnandTech, "Micron's 232 Layer NAND Now Shipping: 1Tbit, 6-Plane Dies With 50% More I/O Bandwidth"(2022-07, 14.6Gb/mm², 면 6개). https://www.anandtech.com/show/17509
+[^tpu232]: TechPowerUp, "Micron Ships World's First 232-Layer NAND"(2022-07-26, 칩 16장 한 패키지 2TB). https://www.techpowerup.com/297181/micron-ships-worlds-first-232-layer-nand-extends-technology-leadership?cp=1
+[^samsung-v9]: Samsung Newsroom, "Samsung Electronics Begins Industry's First Mass Production of 9th-Gen V-NAND"(2024-04-23, 1Tb TLC, 8세대 대비 비트 밀도 약 50%). https://news.samsung.com/global/samsung-electronics-begins-industrys-first-mass-production-of-9th-gen-v-nand
+[^eenews-v9]: eeNews Europe, "Samsung begins making QLC 1Tbit 3D-NAND"(2024-09, 삼성은 층수를 공개하지 않음, 보도상 286층). https://www.eenewseurope.com/en/samsung-begins-making-qlc-1tbit-3d-nand/
+[^bf-v9]: Blocks and Files, 2024-09-14 보도(QLC 9세대, 두 더미 286층). https://www.blocksandfiles.com/ai-ml/2024/09/14/samsung-targets-ai-with-first-mass-production-of-quad-level-qlc-v-nand/1608567
+[^tf-321]: TrendForce News, "SK hynix Begins Mass Production of World's First 321-Layer NAND Flash"(2024-11-21, 1Tb TLC, 3-플러그, 238층 기반 재활용 생산성 59%, 2025년 상반기 출하). https://www.trendforce.com/news/2024/11/21/news-sk-hynix-begins-mass-production-of-worlds-first-321-layer-nand-flash/
+[^toms-332]: Tom's Hardware, "Kioxia's new 10th-gen 332-layer 4.8 GB/s 3D NAND flash is 33 percent faster than its 8th-gen ICs". https://www.tomshardware.com/tech-industry/kioxias-new-10th-gen-332-layer-4-8-gb-s-3d-nand-flash-is-33-percent-faster-than-its-8th-gen-ics
+[^tf-v10]: TrendForce News, 2026-08-05(삼성 10세대 400층대 BV-NAND, 9세대 대비 비트 밀도 58%, 웨이퍼 접합 · 세 더미). https://www.trendforce.com/news/2026/08/05/news-samsung-unveils-industry-first-400-layer-v10-bv-nand-memory-density-up-58-vs-v9/
+[^samsung-fms]: Samsung Semiconductor Tech Blog, "FMS 2026 3D NAND Innovation Award: V10 BV-NAND". https://semiconductor.samsung.com/news-events/tech-blog/fms-2026-3d-nand-innovation-award-v10-bv-nand-pushing-the-boundaries-of-ai-storage-beyond-400-layers/
+[^tf-race]: TrendForce News, "The Race to 400-Layer NAND"(2026-06-12, 마이크론 G11 2027년 하반기 웨이퍼 접합, SK하이닉스 375층). https://www.trendforce.com/news/2026/06/12/news-the-race-to-400-layer-nand-roadmaps-and-key-technologies-driving-samsung-sk-hynix-and-kioxia/
+[^tf-1000]: TrendForce News, 2024-10-29(삼성 2026년 400층대, 2030년 1,000층 목표 보도). https://www.trendforce.com/news/2024/10/29/news-samsung-reportedly-plans-400-layer-vertical-nand-by-2026-targeting-1000-layer-nand-by-2030/
+[^tf-2027]: TrendForce 보도(2027년 낸드 비트 공급 25~30% 증가, 설비 투자 26.7% 늘어 299억 달러). https://www.trendforce.com/presscenter/news/20261119-13314.html

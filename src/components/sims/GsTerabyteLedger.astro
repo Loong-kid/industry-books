@@ -1,0 +1,134 @@
+---
+// HDD와 낸드의 역사 21장: 1TB를 하드디스크 · SSD로 사는 값을 1956~2026년 로그 눈금으로 그리고, 두 때 사이의 하락 배수 · 해마다 평균 하락률 · SSD 대 하드디스크 값 비율을 셈한다.
+---
+<div class="sim" id="gtl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>1TB의 값, 1956~2026</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gtl-btns"></div>
+    <div class="sim-controls">
+      <label>앞 때<output id="gtl-a-out"></output><input id="gtl-a" type="range" min="1956" max="2026.9" step="0.1" value="1956" /></label>
+      <label>뒤 때<output id="gtl-b-out"></output><input id="gtl-b" type="range" min="1956" max="2026.9" step="0.1" value="2026.9" /></label>
+      <label>견줄 장치<output id="gtl-k-out"></output><select id="gtl-k"><option value="0">하드디스크</option><option value="1">SSD(낸드)</option></select></label>
+    </div>
+    <svg viewBox="0 0 620 250" role="img" aria-label="1956년부터 2026년까지 하드디스크와 SSD로 1TB를 사는 값을 로그 눈금으로 그린 그래프">
+      <g id="gtl-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>앞 때 1TB 값</span><strong id="gtl-va"></strong></div>
+      <div><span>뒤 때 1TB 값</span><strong id="gtl-vb"></strong></div>
+      <div><span>값이 바뀐 배수 · 해마다 평균</span><strong id="gtl-x"></strong></div>
+      <div><span>뒤 때 SSD 값 ÷ 하드디스크 값</span><strong id="gtl-r"></strong></div>
+      <div><span>뒤 때 100달러로 사는 용량</span><strong id="gtl-100"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"RAMAC에서 오늘까지"를 누르자. 1956년 IBM 350으로 1TB를 담으려면 약 92억 달러였다. 2026년 11월 하드디스크로는 약 22.5달러다. 약 4억 분의 1, 70년 동안 해마다 평균 약 24%씩 내려갔다.</li>
+      <li>"SSD 2010 → 2026"을 누르자. SSD 1TB는 약 2,500달러에서 약 72달러가 됐다. SSD 값 ÷ 하드디스크 값은 2010년 약 34배에서 2026년 11월 약 3.2배로 좁혀졌다.</li>
+      <li>"낸드 바닥 → 정점"을 누르자. 2023년 9월 약 33달러이던 SSD 1TB가 2026년 5월 약 100달러가 됐다. 70년 계산서에서 드물게 값이 거꾸로 오른 구간이다(20장).</li>
+      <li>"태국 홍수"를 누르자. 2011년 약 40달러이던 하드디스크 1TB가 2012년 약 79달러로 거의 두 배가 됐다(7장). 하드디스크의 긴 하락에서 보기 드문 반등이다.</li>
+      <li>견줄 장치를 SSD로 바꾸고 1991년부터 보자. 샌디스크 20MB 플래시 디스크(약 1,000달러)로 1TB를 채우면 약 5,000만 달러였다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">자료: 하드디스크는 스탠퍼드 디지털 도서관 "Memory Prices"(매캘럼의 디스크 값 정리, 2024년 이후 아마존 최저가 새 소비자용 드라이브), SSD는 같은 자료의 낸드 값(2010~2016년 기준점, 그 뒤 가장 싼 소비자용 NVMe SSD)에 1991년 샌디스크 20MB(약 1,000달러)와 2008년 인텔 X25-M 80GB(595달러)를 더했다. 명목 달러이고 물가를 반영하지 않았다. 자료점 사이는 로그 눈금에서 직선으로 이어 셈했다. 1TB 값은 1GB 값의 1,000배로, 드라이브 한 대에 1TB를 담을 수 있는지와 상관없이 셈했다. 기업용 장치의 거래 값은 다르다.</p>
+</div>
+<style is:global>
+  #gtl-sim select { margin-top: 0.3rem; padding: 0.25rem 0.4rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+  #gtl-sim svg { width: 100%; height: auto; }
+  #gtl-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #gtl-sim .gtl-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
+  #gtl-sim .gtl-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gtl-sim .gtl-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gtl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    // [때(해 + 달/12), 1GB 값(명목 달러)]
+    const HDD: [number, number][] = [
+      [1956, 9.2e6], [1960, 3.6e6], [1964, 3.52e6], [1966, 1.05e6], [1970, 259700], [1974, 185000], [1980, 300000], [1982, 289210], [1983, 319000], [1985, 31390], [1988, 9970], [1990, 5280], [1992, 1960], [1995, 267], [1997, 138], [1998, 35.3], [1999, 22.6], [2000, 14.79], [2001, 3.85], [2003, 1.31], [2004, 0.925], [2006, 0.324], [2008, 0.2], [2009, 0.0933], [2010, 0.0733], [2011, 0.04], [2012, 0.0786], [2013, 0.055], [2015, 0.0333], [2017, 0.029], [2020, 0.0162], [2022, 0.0162], [2023, 0.015], [2024, 0.0137], [2025, 0.0166], [2026, 0.0175], [2026.5, 0.0271], [2026.9, 0.0225],
+    ];
+    const SSD: [number, number][] = [
+      [1991, 50000], [2008.7, 7.44], [2010, 2.5], [2012, 1.0], [2014, 0.55], [2016, 0.3], [2018, 0.301], [2019, 0.166], [2020, 0.119], [2021, 0.105], [2022, 0.0845], [2023, 0.05], [2023.7, 0.033], [2024, 0.0395], [2025, 0.0462], [2026, 0.05], [2026.1, 0.085], [2026.4, 0.0995], [2026.9, 0.072],
+    ];
+    const at = (S: [number, number][], t: number): number | null => {
+      if (t < S[0][0] - 1e-9 || t > S[S.length - 1][0] + 1e-9) return null;
+      for (let i = 0; i < S.length - 1; i++) {
+        const [t0, v0] = S[i], [t1, v1] = S[i + 1];
+        if (t >= t0 - 1e-9 && t <= t1 + 1e-9) {
+          const f = t1 === t0 ? 0 : (t - t0) / (t1 - t0);
+          return Math.exp(Math.log(v0) + f * (Math.log(v1) - Math.log(v0)));
+        }
+      }
+      return S[S.length - 1][1];
+    };
+    const money = (v: number) => {
+      if (v >= 1e8) return `약 ${(v / 1e8).toFixed(v >= 1e9 ? 0 : 1)}억 달러`;
+      if (v >= 1e4) return `약 ${Math.round(v / 1e4).toLocaleString('ko-KR')}만 달러`;
+      if (v >= 100) return `약 ${Math.round(v).toLocaleString('ko-KR')}달러`;
+      return `약 ${v.toFixed(1)}달러`;
+    };
+    const when = (t: number) => { const y = Math.floor(t + 1e-6); const m = Math.round((t - y) * 12) + 1; return t - y > 0.04 ? `${y}년 ${m}월쯤` : `${y}년`; };
+    const cap = (gb: number) => gb >= 1000 ? `약 ${(gb / 1000).toFixed(gb >= 10000 ? 0 : 1)}TB` : gb >= 1 ? `약 ${gb.toFixed(gb >= 10 ? 0 : 1)}GB` : gb >= 0.001 ? `약 ${(gb * 1000).toFixed(1)}MB` : `약 ${(gb * 1e6).toFixed(1)}KB`;
+    const aE = $('gtl-a') as HTMLInputElement, bE = $('gtl-b') as HTMLInputElement, kE = $('gtl-k') as HTMLSelectElement;
+    function upd() {
+      let a = +aE.value, b = +bE.value; const k = +kE.value;
+      const S = k === 0 ? HDD : SSD;
+      if (k === 1) { if (a < 1991) a = 1991; if (b < 1991) b = 1991; }
+      $('gtl-a-out').textContent = when(a);
+      $('gtl-b-out').textContent = when(b);
+      $('gtl-k-out').textContent = k === 0 ? '하드디스크' : 'SSD(낸드)';
+      const va = at(S, a), vb = at(S, b);
+      $('gtl-va').textContent = va ? money(va * 1000) : '자료 없음';
+      $('gtl-vb').textContent = vb ? money(vb * 1000) : '자료 없음';
+      if (va && vb && b > a) {
+        const x = va / vb; const yrs = b - a; const rate = 1 - Math.pow(vb / va, 1 / yrs);
+        const xs = x >= 1 ? (x >= 1e8 ? `${(x / 1e8).toFixed(1)}억 분의 1` : x >= 1e4 ? `${(x / 1e4).toLocaleString('ko-KR', { maximumFractionDigits: 0 })}만 분의 1` : `${x.toFixed(x >= 10 ? 0 : 1)}분의 1`) : `${(1 / x).toFixed(1)}배로 오름`;
+        $('gtl-x').textContent = `${xs} · 해마다 ${rate >= 0 ? '' : '+'}${Math.abs(rate * 100).toFixed(1)}% ${rate >= 0 ? '하락' : '상승'}`;
+      } else $('gtl-x').textContent = '앞 때를 뒤 때보다 앞에 두자';
+      const hb = at(HDD, b), sb = at(SSD, b);
+      $('gtl-r').textContent = hb && sb ? `약 ${(sb / hb).toFixed(1)}배` : 'SSD 자료 없음';
+      $('gtl-100').textContent = vb ? cap(100 / vb) : '자료 없음';
+      // 그래프
+      const dr = $('gtl-draw'); dr.innerHTML = '';
+      const X0 = 56, X1 = 604, Y0 = 220, Y1 = 22;
+      const xs = (t: number) => X0 + ((t - 1956) / 71) * (X1 - X0);
+      const L0 = 1, L1 = 10; // log10(달러/TB)
+      const ys = (v: number) => Y0 - ((Math.log10(v) - L0) / (L1 - L0)) * (Y0 - Y1);
+      dr.appendChild(el('line', { x1: X0, x2: X1, y1: Y0, y2: Y0, stroke: 'var(--line)' }));
+      for (let e = 1; e <= 10; e++) {
+        dr.appendChild(el('line', { x1: X0, x2: X1, y1: ys(10 ** e), y2: ys(10 ** e), stroke: 'var(--line)', opacity: 0.35 }));
+        const lab = e >= 8 ? `${10 ** (e - 8)}억` : e >= 4 ? `${10 ** (e - 4)}만` : `${10 ** e}`;
+        dr.appendChild(el('text', { x: X0 - 5, y: ys(10 ** e) + 3, 'text-anchor': 'end' }, `${lab}$`));
+      }
+      for (const y of [1956, 1970, 1980, 1990, 2000, 2010, 2020]) dr.appendChild(el('text', { x: xs(y), y: Y0 + 15, 'text-anchor': 'middle' }, `${y}`));
+      dr.appendChild(el('text', { x: X0, y: 12 }, '1TB 값(달러, 로그 눈금) · 실선: 하드디스크 · 굵은 선: SSD'));
+      const path = (P: [number, number][]) => P.map(([t, v], i) => `${i ? 'L' : 'M'}${xs(t).toFixed(1)},${ys(v * 1000).toFixed(1)}`).join('');
+      dr.appendChild(el('path', { d: path(HDD), fill: 'none', stroke: 'var(--ink)', opacity: 0.6, 'stroke-width': 1.6 }));
+      dr.appendChild(el('path', { d: path(SSD), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.4 }));
+      for (const [t, v] of [[a, va], [b, vb]] as [number, number | null][]) {
+        if (!v) continue;
+        dr.appendChild(el('line', { x1: xs(t), x2: xs(t), y1: Y1, y2: Y0, stroke: 'var(--ink)', opacity: 0.25, 'stroke-dasharray': '3 3' }));
+        dr.appendChild(el('circle', { cx: xs(t), cy: ys(v * 1000), r: 4.5, fill: k === 0 ? 'var(--ink)' : 'var(--accent)' }));
+      }
+    }
+    const PR = [
+      { n: '태국 홍수', a: 2011, b: 2012, k: 0 },
+      { n: '낸드 바닥 → 정점', a: 2023.7, b: 2026.4, k: 1 },
+      { n: 'SSD 2010 → 2026', a: 2010, b: 2026.9, k: 1 },
+      { n: 'RAMAC에서 오늘까지', a: 1956, b: 2026.9, k: 0 },
+    ];
+    const box = root.querySelector('.gtl-btns')!;
+    PR.forEach((x) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = x.n;
+      bt.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); bt.classList.add('on'); aE.value = String(x.a); bE.value = String(x.b); kE.value = String(x.k); upd(); });
+      box.appendChild(bt);
+    });
+    [aE, bE, kE].forEach((x) => x.addEventListener('input', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); upd(); }));
+    upd();
+    (box.lastElementChild as HTMLButtonElement)?.click();
+  }
+</script>

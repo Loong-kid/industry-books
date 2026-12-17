@@ -1,0 +1,105 @@
+---
+// HDD와 낸드의 역사 13장: 쓰기 증폭. 예비 영역(OP) 비율과 무작위 쓰기 비중으로 쓰기 증폭을 근사하고, 셀 방식 · 하루 쓰기 양으로 드라이브 수명을 셈한다.
+---
+<div class="sim" id="gwa-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>예비 공간이 SSD 수명을 몇 배 늘리나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gwa-btns"></div>
+    <div class="sim-controls">
+      <label>예비 영역(사용자 용량 대비)<output id="gwa-op-out"></output><input id="gwa-op" type="range" min="2" max="60" step="1" value="7" /></label>
+      <label>무작위 쓰기 비중<output id="gwa-r-out"></output><input id="gwa-r" type="range" min="0" max="100" step="5" value="100" /></label>
+      <label>셀 방식<output id="gwa-c-out"></output><input id="gwa-c" type="range" min="0" max="3" step="1" value="2" /></label>
+      <label>하루 쓰기 양(호스트 기준, 사용자 용량 대비 배수)<output id="gwa-d-out"></output><input id="gwa-d" type="range" min="0.05" max="3" step="0.05" value="0.3" /></label>
+    </div>
+    <svg viewBox="0 0 620 230" role="img" aria-label="예비 영역 비율에 따른 쓰기 증폭 곡선과 현재 설정의 위치">
+      <g id="gwa-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>쓰기 증폭(낸드에 실제로 쓰는 양 ÷ 호스트가 쓴 양)</span><strong id="gwa-wa"></strong></div>
+      <div><span>낸드가 하루에 실제로 쓰는 양</span><strong id="gwa-nd"></strong></div>
+      <div><span>셀이 견디는 쓰기 · 지우기 횟수</span><strong id="gwa-pe"></strong></div>
+      <div><span>예상 수명</span><strong id="gwa-life"></strong></div>
+      <div><span>원시 낸드 중 사용자에게 보이는 몫</span><strong id="gwa-vis"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"소비자용 7%"를 누르자. 작은 블록을 아무 데나 고루 쓰는 최악의 경우라면, 호스트가 1을 쓸 때 낸드는 7배 넘게 쓴다. 쓰레기 수거가 지울 블록을 고를 때 아직 살아 있는 페이지가 많이 남아 있어 옮겨 적어야 하기 때문이다.</li>
+      <li>"기업용 28%"를 누르자. 예비 영역을 네 배로 늘리자 쓰기 증폭이 2.3배로 떨어진다. 같은 낸드로 세 배 넘게 오래 쓴다. 기업용 SSD가 같은 낸드를 쓰고도 용량을 적게 표시하는 까닭이다.</li>
+      <li>"순차 쓰기(동영상)"를 누르자. 큰 파일을 차례로 쓰면 블록이 통째로 무효가 돼 옮겨 적을 것이 없다. 예비 영역이 작아도 쓰기 증폭이 1에 가깝다.</li>
+      <li>셀 방식을 QLC로 바꾸고 하루 쓰기 양을 1배(하루에 드라이브 전체를 한 번)로 올려 보자. 예비 영역 7%에 무작위 쓰기라면 수명이 반년도 안 된다. QLC가 읽기 위주의 자리로 간 까닭이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 고르게 퍼진 무작위 쓰기에서 가장 오래된 블록부터 지우는 쓰레기 수거를 가정하고, 예비 영역 비율이 X일 때 쓰기 증폭을 (1+X)/(2X)로 놓았다(정상 상태 근사). 순차 쓰기의 쓰기 증폭은 1로 보고, 둘을 비중대로 섞었다. 셀이 견디는 횟수는 SLC 10만 · MLC 5,000 · TLC 3,000 · QLC 1,000번으로 놓았다. 실제 SSD는 데이터의 뜨겁고 찬 정도를 나눠 담고, 압축 · TRIM · SLC 캐시를 써서 이 값보다 나은 경우가 많다. 수명은 셀이 견디는 횟수만 보고 셈했고 컨트롤러 고장 · 보존 기간은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #gwa-sim svg { width: 100%; height: auto; }
+  #gwa-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #gwa-sim .gwa-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
+  #gwa-sim .gwa-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gwa-sim .gwa-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gwa-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const CELLS = [{ n: 'SLC', pe: 100000 }, { n: 'MLC', pe: 5000 }, { n: 'TLC', pe: 3000 }, { n: 'QLC', pe: 1000 }];
+    const opE = $('gwa-op') as HTMLInputElement, rE = $('gwa-r') as HTMLInputElement, cE = $('gwa-c') as HTMLInputElement, dE = $('gwa-d') as HTMLInputElement;
+    const waRand = (x: number) => (1 + x) / (2 * x);
+    const waOf = (x: number, r: number) => r * waRand(x) + (1 - r) * 1;
+    function upd() {
+      const X = +opE.value / 100, r = +rE.value / 100, c = CELLS[+cE.value], d = +dE.value;
+      const wa = waOf(X, r);
+      const nandDay = d * wa; // 사용자 용량 대비 배수
+      const lifeDays = (c.pe * (1 + X)) / nandDay;
+      const yrs = lifeDays / 365;
+      $('gwa-op-out').textContent = `${Math.round(X * 100)}%`;
+      $('gwa-r-out').textContent = `${Math.round(r * 100)}%`;
+      $('gwa-c-out').textContent = c.n;
+      $('gwa-d-out').textContent = `하루 ${d.toFixed(2)}배`;
+      $('gwa-wa').textContent = `${wa.toFixed(2)}배`;
+      $('gwa-nd').textContent = `사용자 용량의 ${nandDay.toFixed(2)}배`;
+      $('gwa-pe').textContent = `${c.pe.toLocaleString('ko-KR')}번`;
+      $('gwa-life').textContent = yrs >= 100 ? '100년 넘음' : yrs >= 1 ? `약 ${yrs.toFixed(1)}년` : `약 ${Math.round(lifeDays)}일`;
+      $('gwa-vis').textContent = `${(100 / (1 + X)).toFixed(0)}%`;
+      const dr = $('gwa-draw'); dr.innerHTML = '';
+      const X0 = 50, X1 = 600, Y0 = 195, Y1 = 22;
+      const xs = (op: number) => X0 + ((op - 2) / 58) * (X1 - X0);
+      const ymax = 14;
+      const ys = (w: number) => Y0 - (Math.min(w, ymax) / ymax) * (Y0 - Y1);
+      dr.appendChild(el('line', { x1: X0, x2: X1, y1: Y0, y2: Y0, stroke: 'var(--line)' }));
+      dr.appendChild(el('line', { x1: X0, x2: X0, y1: Y0, y2: Y1, stroke: 'var(--line)' }));
+      for (const w of [1, 2, 4, 6, 8, 10, 12, 14]) { dr.appendChild(el('text', { x: X0 - 6, y: ys(w) + 3, 'text-anchor': 'end' }, `${w}`)); dr.appendChild(el('line', { x1: X0, x2: X1, y1: ys(w), y2: ys(w), stroke: 'var(--line)', opacity: 0.4 })); }
+      for (const op of [2, 7, 14, 20, 28, 40, 50, 60]) dr.appendChild(el('text', { x: xs(op), y: Y0 + 15, 'text-anchor': 'middle' }, `${op}%`));
+      dr.appendChild(el('text', { x: X0, y: 12 }, '쓰기 증폭(배) · 가로: 예비 영역 비율 · 실선은 지금 설정한 무작위 비중, 점선은 100% 무작위'));
+      let p1 = '', p2 = '';
+      for (let op = 2; op <= 60; op += 0.5) {
+        const x = op / 100;
+        p1 += `${op === 2 ? 'M' : 'L'}${xs(op).toFixed(1)},${ys(waOf(x, r)).toFixed(1)}`;
+        p2 += `${op === 2 ? 'M' : 'L'}${xs(op).toFixed(1)},${ys(waRand(x)).toFixed(1)}`;
+      }
+      dr.appendChild(el('path', { d: p2, fill: 'none', stroke: 'var(--ink)', opacity: 0.4, 'stroke-dasharray': '4 3', 'stroke-width': 1.2 }));
+      dr.appendChild(el('path', { d: p1, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2 }));
+      dr.appendChild(el('circle', { cx: xs(X * 100), cy: ys(wa), r: 5, fill: 'var(--accent)' }));
+      dr.appendChild(el('text', { x: xs(X * 100) + 8, y: ys(wa) - 6 }, `${wa.toFixed(2)}배`));
+    }
+    const PR = [
+      { n: '소비자용 7%', op: 7, r: 100, c: 2, d: 0.3 },
+      { n: '기업용 28%', op: 28, r: 100, c: 2, d: 0.3 },
+      { n: '순차 쓰기(동영상)', op: 7, r: 0, c: 2, d: 0.3 },
+      { n: '보통 PC(반반)', op: 7, r: 50, c: 2, d: 0.1 },
+    ];
+    const box = root.querySelector('.gwa-btns')!;
+    PR.forEach((x) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = x.n;
+      bt.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); bt.classList.add('on'); opE.value = String(x.op); rE.value = String(x.r); cE.value = String(x.c); dE.value = String(x.d); upd(); });
+      box.appendChild(bt);
+    });
+    [opE, rE, cE, dE].forEach((x) => x.addEventListener('input', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); upd(); }));
+    upd();
+    (box.lastElementChild as HTMLButtonElement)?.click();
+  }
+</script>

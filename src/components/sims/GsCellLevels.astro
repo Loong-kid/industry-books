@@ -1,0 +1,125 @@
+---
+// HDD와 낸드의 역사 12장: 셀 하나에 비트를 몇 개 넣나. 같은 전압 폭을 2ⁿ 단계로 나눌 때 상태 사이 간격, 닳음에 따른 분포 퍼짐, 원시 비트 오류율을 셈하고 분포를 그린다.
+---
+<div class="sim" id="gcl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>셀 하나에 비트를 몇 개 넣을 수 있나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gcl-btns"></div>
+    <div class="sim-controls">
+      <label>셀당 비트<output id="gcl-b-out"></output><input id="gcl-b" type="range" min="1" max="5" step="1" value="3" /></label>
+      <label>닳은 정도(견디는 횟수 대비)<output id="gcl-w-out"></output><input id="gcl-w" type="range" min="0" max="100" step="5" value="0" /></label>
+      <label>전압 창 폭<output id="gcl-v-out"></output><input id="gcl-v" type="range" min="4" max="8" step="0.2" value="6.4" /></label>
+    </div>
+    <svg viewBox="0 0 620 230" role="img" aria-label="문턱 전압 축 위에 상태별 분포 곡선을 그린 그래프">
+      <g id="gcl-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>상태 수</span><strong id="gcl-n"></strong></div>
+      <div><span>상태 사이 간격</span><strong id="gcl-d"></strong></div>
+      <div><span>분포 폭(표준편차)</span><strong id="gcl-s"></strong></div>
+      <div><span>원시 비트 오류율(오류 정정 전)</span><strong id="gcl-e"></strong></div>
+      <div><span>오류 정정으로 고칠 수 있나</span><strong id="gcl-ok"></strong></div>
+      <div><span>한 비트 더 넣어 얻는 용량</span><strong id="gcl-g"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"SLC 새것"을 누르자. 상태가 둘이라 간격이 3,200mV로 넓다. 오류율은 사실상 0이다. 셀 하나가 10만 번을 견디는 까닭이다.</li>
+      <li>"TLC 새것"과 "TLC 다 닳음"을 차례로 누르자. 간격은 800mV로 같은데, 닳아서 분포가 세 배로 퍼지자 오류율이 천억 배 넘게 뛴다. 그래도 강한 오류 정정(LDPC)이면 고칠 수 있는 범위다.</li>
+      <li>"QLC 다 닳음"을 누르자. 상태 16개, 간격 400mV에 퍼진 분포가 겹쳐 오류율이 몇 %가 된다. 오류 정정의 한계를 넘는다. QLC가 TLC보다 적게 견디는 까닭이다.</li>
+      <li>"PLC 새것"을 누르자. 상태 32개, 간격 200mV라 새것인데도 오류율이 1%를 넘는다. 다섯 번째 비트가 주는 용량은 겨우 25%다.</li>
+      <li>전압 창 폭을 넓혀 보자. 창이 넓으면 같은 비트 수에서 간격이 넓어진다. 하지만 창을 넓히려면 더 높은 전압으로 더 많은 전자를 넣어야 해 쓰기가 느려지고 셀이 더 빨리 닳는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 문턱 전압 창을 2ⁿ개 상태로 고르게 나누고, 상태마다 같은 폭의 정규 분포를 놓았다. 새 셀의 분포 표준편차를 54mV로, 다 닳은 셀은 그 세 배로 놓았다(닳은 정도에 비례해 퍼짐). 원시 비트 오류율은 이웃 상태와 겹치는 꼬리 넓이로 셈하고, 그레이 부호로 상태 하나를 틀리면 비트 하나가 틀린다고 놓았다. 오류 정정(LDPC)이 고칠 수 있는 한계를 오류율 약 1%로 가정했다. 실제 낸드는 상태마다 분포 폭이 다르고(지운 상태가 가장 넓다), 이웃 셀 간섭 · 보존 중 전하 누설 · 읽기 전압 조정이 더해진다.</p>
+</div>
+<style is:global>
+  #gcl-sim svg { width: 100%; height: auto; }
+  #gcl-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #gcl-sim .gcl-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
+  #gcl-sim .gcl-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gcl-sim .gcl-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gcl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const NAMES = ['', 'SLC', 'MLC', 'TLC', 'QLC', 'PLC'];
+    const S0 = 54; // mV, 새 셀 분포 표준편차
+    // 표준 정규 분포 꼬리 Q(x)
+    const Q = (x: number) => {
+      if (x > 38) return 0;
+      const t = 1 / (1 + 0.2316419 * Math.abs(x));
+      const d = 0.3989423 * Math.exp(-x * x / 2);
+      const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+      return x >= 0 ? p : 1 - p;
+    };
+    const bE = $('gcl-b') as HTMLInputElement, wE = $('gcl-w') as HTMLInputElement, vE = $('gcl-v') as HTMLInputElement;
+    const sci = (v: number) => {
+      if (v <= 0 || v < 1e-30) return '사실상 0(10⁻³⁰ 미만)';
+      if (v >= 0.001) return `${(v * 100).toFixed(v >= 0.01 ? 1 : 2)}%`;
+      const e = Math.floor(Math.log10(v));
+      const m = v / Math.pow(10, e);
+      return `${m.toFixed(1)} × 10^${e}`;
+    };
+    function upd() {
+      const b = +bE.value, w = +wE.value / 100, W = +vE.value * 1000;
+      const N = Math.pow(2, b);
+      const d = W / N;
+      const s = S0 * (1 + 2 * w);
+      const x = d / (2 * s);
+      const rber = Math.min(0.5, (2 * (N - 1) / N) * Q(x) / b);
+      $('gcl-b-out').textContent = `${b}비트(${NAMES[b]})`;
+      $('gcl-w-out').textContent = `${Math.round(w * 100)}%`;
+      $('gcl-v-out').textContent = `${(W / 1000).toFixed(1)}V`;
+      $('gcl-n').textContent = `${N}개`;
+      $('gcl-d').textContent = `${Math.round(d).toLocaleString('ko-KR')}mV`;
+      $('gcl-s').textContent = `${Math.round(s)}mV(간격의 ${(s / d * 100).toFixed(0)}%)`;
+      $('gcl-e').textContent = sci(rber);
+      $('gcl-ok').textContent = rber < 1e-3 ? '쉽게 고침(약한 오류 정정으로도)' : rber < 1e-2 ? '강한 오류 정정(LDPC)이면 고침' : '고치기 어려움(한계 넘음)';
+      $('gcl-g').textContent = b === 1 ? '기준(셀당 1비트)' : `${b - 1}비트에서 ${b}비트로 +${(100 / (b - 1)).toFixed(0)}%`;
+      const dr = $('gcl-draw'); dr.innerHTML = '';
+      const X0 = 30, X1 = 600, Y0 = 195, Y1 = 20;
+      const Wmax = 8000;
+      const xs = (mv: number) => X0 + ((mv + 500) / (Wmax + 1000)) * (X1 - X0);
+      dr.appendChild(el('line', { x1: X0, x2: X1, y1: Y0, y2: Y0, stroke: 'var(--line)' }));
+      for (let v = 0; v <= 8; v += 1) dr.appendChild(el('text', { x: xs(v * 1000), y: Y0 + 15, 'text-anchor': 'middle' }, `${v}V`));
+      dr.appendChild(el('text', { x: X0, y: 12 }, '문턱 전압 위의 상태별 분포 · 겹치는 곳에서 읽기 오류'));
+      const peak = 1 / (s * Math.sqrt(2 * Math.PI));
+      const hScale = (Y0 - Y1) / (1 / (S0 * Math.sqrt(2 * Math.PI)));
+      for (let k = 0; k < N; k++) {
+        const mu = d * (k + 0.5);
+        let p = '';
+        for (let j = -40; j <= 40; j++) {
+          const v = mu + (j / 40) * 4 * s;
+          const y = Y0 - Math.exp(-((v - mu) ** 2) / (2 * s * s)) * peak * hScale;
+          p += `${j === -40 ? 'M' : 'L'}${xs(v).toFixed(1)},${Math.max(Y1, y).toFixed(1)}`;
+        }
+        dr.appendChild(el('path', { d: p, fill: 'var(--accent)', 'fill-opacity': 0.18, stroke: 'var(--accent)', 'stroke-width': 1.2 }));
+        if (k > 0) dr.appendChild(el('line', { x1: xs(d * k), x2: xs(d * k), y1: Y1 + 10, y2: Y0, stroke: 'var(--ink)', opacity: 0.35, 'stroke-dasharray': '3 3' }));
+      }
+      dr.appendChild(el('rect', { x: xs(0), y: Y0 - 3, width: xs(W) - xs(0), height: 3, fill: 'var(--ink)', opacity: 0.5 }));
+      dr.appendChild(el('text', { x: xs(W), y: Y0 - 6, 'text-anchor': 'end' }, `전압 창 ${(W / 1000).toFixed(1)}V`));
+    }
+    const PR: { n: string; b: number; w: number }[] = [
+      { n: 'SLC 새것', b: 1, w: 0 },
+      { n: 'TLC 새것', b: 3, w: 0 },
+      { n: 'TLC 다 닳음', b: 3, w: 100 },
+      { n: 'QLC 다 닳음', b: 4, w: 100 },
+      { n: 'PLC 새것', b: 5, w: 0 },
+      { n: 'QLC 새것', b: 4, w: 0 },
+    ];
+    const box = root.querySelector('.gcl-btns')!;
+    PR.forEach((x) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = x.n;
+      bt.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); bt.classList.add('on'); bE.value = String(x.b); wE.value = String(x.w); vE.value = '6.4'; upd(); });
+      box.appendChild(bt);
+    });
+    [bE, wE, vE].forEach((x) => x.addEventListener('input', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); upd(); }));
+    upd();
+    (box.lastElementChild as HTMLButtonElement)?.click();
+  }
+</script>

@@ -1,0 +1,134 @@
+---
+title: "다음 10년: 100TB 원판, 1,000층, 고대역폭 플래시"
+part: p6
+order: 22
+question: "2030년대 초까지 하드디스크 · 낸드 · 테이프는 각각 어디까지 갈 수 있다고 하고, 그 계획을 막을 수 있는 것은 무엇인가?"
+goals:
+  - "열 보조 기록으로 100TB 하드디스크를 내겠다는 계획과 그 근거를 안다"
+  - "1,000층 낸드 · PLC · 고대역폭 플래시(HBF)의 계획과 불확실성을 안다"
+  - "테이프가 차가운 데이터에서 맡는 몫과 값을 안다"
+status: draft
+updated: 2026-12-18
+asOf: 2026-12-18
+---
+
+70년 동안 저장장치의 미래는 늘 "이번에는 한계"라는 말과 함께 왔다. 초상자성 한계가 하드디스크를 멈출 것이라 했고(2장), 전자 100개가 평면 낸드를 멈출 것이라 했다(16장). 둘 다 멈췄지만, 다른 길로 넘어갔다. 하드디스크는 수직으로 자화했고, 낸드는 위로 쌓았다. 이 장은 2026년 말 회사들이 내놓은 다음 10년의 계획을 정리한다. 계획은 계획일 뿐이다. 이 책의 앞 장들이 보여 주듯, 회사의 로드맵은 자주 늦는다.
+
+## 하드디스크: 원판 한 장 10TB
+
+웨스턴디지털은 수직 기록(PMR)으로는 원판 한 장에 약 3TB가 한계라고 본다.[^wd-hamr] 그 너머로 가는 길이 열 보조 기록(HAMR)이다(8장). 시게이트는 2026년 3월 원판 한 장 4TB가 넘는 모자이크 4+로 최대 44TB 하드디스크를 대형 클라우드 회사 두 곳에 대량 출하하기 시작했고, 원판 한 장 10TB, 드라이브 하나 100TB까지 가겠다고 했다.[^seagate-m4]
+
+2026년 보도에 따르면 시게이트의 계획은 이렇다. 2026 회계연도 말 니어라인 출하 용량의 약 40%, 2026년 말 약 50%를 열 보조 기록으로 채우고, 원판 한 장 5TB가 넘는 모자이크 5를 2027년 말 인증하며, 2028년 60TB, 2029년 100TB 드라이브를 낸다.[^pbx-hamr][^nas-hamr] 2027년 50TB 출시 계획도 보도됐다.[^techspot-50] <Claim level="press" />
+
+웨스턴디지털은 2026년 중반부터 기존 방식(ePMR)에 겹쳐 쓰기를 더한 40TB를 출하하고,[^sr-wd] 열 보조 기록 40TB(CMR) · 44TB(SMR)를 2026년 말 내놓아 2027년 늘리며, 원판 한 장 10TB를 목표로 한다고 밝혔다. 원판 14장을 넣어 140TB를 넘는 3.5인치 설계도 공개했다.[^wd-hamr][^toms-14] 웨스턴디지털이 보는 열 보조 기록의 면밀도 증가는 해마다 약 20%다.[^wd-hamr]
+
+| 회사 | 2026 | 2027~2028 | 2029 이후 |
+|---|---|---|---|
+| 시게이트 | 모자이크 4+ 44TB 대량 출하 | 50TB(2027) · 모자이크 5 인증 · 60TB(2028) | 100TB(2029) |
+| 웨스턴디지털 | ePMR 40TB 출하, 열 보조 40 · 44TB | 열 보조 늘림(2027) | 원판 10TB, 14장 140TB 설계 |
+
+표는 회사 발표와 보도를 따랐다. 2028년 이후는 계획이다.
+
+하드디스크의 남은 숙제는 용량보다 속도다. 14장에서 본 대로 24TB 하드디스크를 처음부터 끝까지 읽는 데 약 23시간이 걸린다. 100TB라면 원판이 빨라지지 않는 한 약 4일이 걸린다. 드라이브 하나가 고장 나 데이터를 다시 만드는 데 그만큼 걸리면, 그 사이 다른 드라이브가 고장 날 위험이 커진다. 웨스턴디지털이 "용량보다 대역폭 8배"를 내세운 것도 이 문제 때문이다.[^sr-wd]
+
+## 낸드: 1,000층과 다섯 번째 비트
+
+낸드의 로드맵은 층수다. 2024년 보도에 따르면 삼성은 2030년까지 1,000층 낸드를 목표로 한다.[^tf-1000] 2026년 400층대에서 시작해 4년 남짓에 두 배 반이 넘는 셈이다. 18장에서 본 대로 층이 늘수록 더미 이어 쌓기 · 웨이퍼 휨 · 공장 시간이 문제가 된다. 회사들은 층 하나를 더 얇게, 셀 사이를 더 촘촘히 만들고, 셀 웨이퍼와 회로 웨이퍼를 붙여 이 문제를 넘으려 한다.
+
+셀당 비트는 다섯 번째로 가고 있다. 솔리다임은 2027년 2월 ISSCC에서 240층 PLC 칩(한 장 2.5Tb)을 발표할 예정이라는 보도가 있다(12장).[^hwb-plc] <Claim level="press" /> 그러나 QLC에서 PLC로 가는 용량 증가는 25%뿐이고, 견디는 횟수와 속도의 손해는 크다. PLC가 대량 시장에 들어갈지, 아주 차가운 데이터에만 쓰일지는 아직 모른다.
+
+## 고대역폭 플래시
+
+2026년 낸드 쪽의 가장 큰 새 이야기는 고대역폭 플래시(<Term en="High Bandwidth Flash" tip="고대역폭 플래시. 낸드 칩을 HBM처럼 여러 장 쌓아 GPU 옆에 붙여, 큰 용량을 빠르게 읽게 하려는 메모리. 2026년 표준 초안 단계.">HBF</Term>)다. HBM이 D램 칩을 수직으로 쌓아 GPU 옆에 붙이듯(「GPU의 역사」), 낸드 칩을 쌓아 GPU 옆에 붙이자는 생각이다. 낸드는 D램보다 비트당 훨씬 싸므로, 같은 값에 훨씬 큰 용량을 GPU 가까이 둘 수 있다. 쓰기는 느리고 닳지만, AI 추론에서 모델 가중치처럼 주로 읽기만 하는 데이터에는 맞을 수 있다.
+
+2025년 8월 샌디스크와 SK하이닉스가 HBF 표준화를 위한 양해각서를 맺었다. 샌디스크는 HBM과 비슷한 값에 용량이 8~16배라고 주장한다.[^toms-hbf][^sndk-hbf] 2026년 2월 오픈 컴퓨트 프로젝트(OCP)에 SK하이닉스 · 샌디스크 · 구글 · 텐스토렌트가 참여한 작업 그룹이 생겼고,[^techtimes-hbf] 2026년 8월 플래시 메모리 서밋에서 첫 규격이 나왔다. 한 묶음 최대 512GB, 8단 · 16단 쌓기, 초당 0.4~3.0TB의 등급을 두었다.[^forbes-hbf] 견본은 처음 계획보다 늦어져 2027년, 포브스의 톰 코플린은 규격 확정 2027년 초 · 견본 2028년 초로 내다봤다.[^forbes-hbf] <Claim level="press" />
+
+HBF가 정말 GPU 옆자리를 얻을지는 열린 질문이다. 낸드의 읽기 지연은 D램보다 1,000배쯤 길다. 그 지연을 숨기려면 AI 소프트웨어가 데이터를 미리 읽어 오도록 바뀌어야 한다. 14장의 옵테인은 기술이 좋아도 소프트웨어와 플랫폼이 따라오지 않으면 실패한다는 것을 보여 줬다.
+
+## 테이프: 가장 차가운 데이터
+
+70년 전 하드디스크가 밀어내려던 자기 테이프는 아직 살아 있다. 2025년 8월 나온 LTO-10 카트리지는 압축 없이 30TB(압축 75TB)를 담고 초당 400MB로 읽는다. 원래 로드맵의 다음 세대 용량은 48TB였지만 36TB로 낮춰졌다.[^lto10][^tr-lto] 카트리지 값은 약 275~315달러다.[^tr-lto]
+
+LTO 프로그램에 따르면 2024년 테이프 출하 용량은 압축 기준 176.5EB로 사상 최대였다(한 해 전 152.9EB보다 15.4% 증가, 압축 전 약 70.6EB). 2025년에는 160.3EB로 약 9% 줄었다.[^reg-lto][^lto-2025] 클라우드 회사들의 깊은 보관용(거의 꺼내지 않는 데이터) 수요가 테이프를 지탱한다. 압축 수치가 부풀려졌다는 비판도 있다.[^tr-lto]
+
+<Box kind="storage">
+
+**계산서: 2030년의 1TB와 1PB.** 계획대로라면 2029년 100TB 하드디스크 10개로 1PB를 담는다. 1956년 IBM 350으로 1PB를 담으려면 약 2억 6,700만 대가 필요했다(1TB에 26만 6,667대의 1,000배).
+
+테이프는 지금도 1TB가 가장 싸다. LTO-10 카트리지 약 275~315달러를 30TB로 나누면 1TB에 약 9~10.5달러다.[^tr-lto] 2026년 11월 소비자용 하드디스크 약 22.5달러, SSD 약 72달러보다 싸다(21장). 다만 테이프는 드라이브 · 자동 보관 장치(라이브러리)가 따로 들고, 원하는 데이터를 꺼내는 데 몇 분이 걸린다. 1PB를 LTO-10으로 담으면 카트리지 34개, 카트리지 값만 약 9,400~1만 700달러다.
+
+</Box>
+
+## 다음 10년의 질문
+
+이 책이 70년을 따라오며 남긴 질문은 이렇다.
+
+1. **하드디스크와 SSD의 1TB 값은 만날까.** 2023년 2.2배까지 좁혀졌던 배수가 2026년 3.2배로 벌어졌다(21장). 열 보조 기록이 계획대로 원판당 용량을 늘리면 하드디스크가 다시 벌릴 수 있고, 1,000층 낸드가 계획대로 가면 SSD가 다시 좁힐 수 있다.
+2. **AI 수요는 오래갈까.** 2026년 저장장치 호황은 AI 추론이 이끌었다(15 · 20장). 2027년 비트 공급이 25~30% 늘면 값이 내릴 것이라는 전망이 있다.[^tf-2027] 장기 계약이 그 충격을 얼마나 줄일지가 변수다.
+3. **중국 낸드는 어디까지 클까.** YMTC는 제재 속에서 점유율을 키워 상장을 준비한다(19장). 2027년 이후의 증설 규모가 낸드 값의 순환을 바꿀 수 있다.
+4. **메모리 계층에 새 칸이 생길까.** HBF와 CXL 메모리가 D램과 SSD 사이를 메우려 한다. 옵테인의 실패를 되풀이하지 않을지가 관건이다.
+5. **물리는 언제 다시 벽을 세울까.** 열 보조 기록의 원판 10TB와 낸드 1,000층은 지금 보이는 벽 직전의 계획이다. 그 다음 벽이 무엇일지는 아직 아무도 모른다.
+
+<Box kind="money">
+
+**다음 10년의 돈은 데이터센터에서 나온다.** 소비자용 저장장치 시장은 대수가 줄거나 정체해 있다. 하드디스크 회사들의 매출은 대형 클라우드 회사에 몰려 있고(8장), 낸드 회사들의 비트 수요도 2027년 서버가 40% 넘게를 차지할 전망이다.[^tf-2027]
+
+이것은 협상력의 문제다. 고객이 몇 곳으로 몰리면, 그 고객들이 값과 기술 방향을 정한다. 2025~2026년 하드디스크 품귀 때 클라우드 회사들이 QLC SSD로 옮겨 간 것(15장)은, 공급사가 고객을 잡아 두지 못하면 기술 대체가 순식간에 일어날 수 있음을 보여 줬다. 하드디스크와 낸드는 서로의 대체재이면서, 같은 고객을 두고 싸운다.
+
+</Box>
+
+<Box kind="check">
+
+**확인할 것.** 시게이트의 2028년 60TB · 2029년 100TB · 모자이크 5 일정과 열 보조 기록 출하 비중은 2차 보도이며 회사 공식 로드맵과 대조하지 못했다. 웨스턴디지털의 열 보조 기록 출시 시점은 자료마다 2026년 말 · 2027년 상반기로 다르다. 삼성의 2030년 1,000층 목표는 2024년 보도다. HBF의 규격 수치와 견본 일정, 샌디스크의 "HBM 대비 8~16배"는 회사 주장과 보도다. 낸드 읽기 지연이 D램보다 1,000배쯤 길다는 것은 대략의 일반값이다. 100TB 드라이브를 다 읽는 데 약 4일은 24TB의 약 23시간을 용량에 비례해 늘린 셈이다. LTO 출하량의 압축 기준과 2025년 값은 LTO 프로그램 발표를 따랐다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 하드디스크는 열 보조 기록으로 원판 한 장 10TB, 드라이브 100TB(시게이트 2029년 계획)를 겨눈다. 웨스턴디지털은 원판 14장 140TB 설계를 공개했다. 남은 숙제는 용량에 비해 느린 읽기 속도다.
+2. 낸드는 2030년 1,000층(삼성 목표 보도)과 PLC(솔리다임 240층 2.5Tb 발표 예정)를 겨누지만, 층이 늘수록 공정이 어렵고 PLC의 이득은 25%뿐이다.
+3. 고대역폭 플래시(HBF)는 낸드를 HBM처럼 쌓아 GPU 옆에 붙이려 한다. 2026년 8월 첫 규격(최대 512GB, 초당 0.4~3.0TB)이 나왔고 견본은 2027~2028년으로 늦어졌다.
+4. 테이프 LTO-10은 카트리지 하나 30TB, 1TB에 약 9~10.5달러로 가장 싸다. 2024년 출하는 압축 기준 176.5EB로 사상 최대였다.
+5. 다음 10년의 질문은 1TB 값의 만남, AI 수요의 지속, 중국 낸드, 메모리 계층의 새 칸, 다음 물리의 벽이다.
+
+</Box>
+
+<Quiz
+  q="웨스턴디지털이 수직 기록(PMR)의 원판 한 장 한계로 본 용량은?"
+  choices={['약 300GB', '약 3TB', '약 30TB', '한계가 없다']}
+  answer={1}
+  why="웨스턴디지털은 수직 기록으로는 원판 한 장에 약 3TB가 한계라고 본다. 그 너머는 열 보조 기록(HAMR)이 맡아, 원판 한 장 10TB를 목표로 한다. 시게이트 모자이크 4+는 이미 원판 한 장 4TB를 넘었다."
+/>
+
+<Quiz
+  q="고대역폭 플래시(HBF)에 대한 설명으로 맞는 것은?"
+  choices={['D램을 대신해 CPU 안의 캐시 메모리로 쓰려고 만든 새로운 저항 변화 메모리다', '하드디스크 원판에 낸드를 입힌 장치다', '낸드 칩을 쌓아 GPU 옆에 붙여 큰 용량을 빠르게 읽으려는 메모리다', '2020년에 이미 대량 출하됐다']}
+  answer={2}
+  why="HBF는 HBM처럼 낸드 칩을 여러 장 쌓아 GPU 가까이 두려는 메모리다. 2026년 8월 첫 규격(최대 512GB, 초당 0.4~3.0TB)이 나왔고, 견본은 2027~2028년으로 예상된다. 주로 읽기만 하는 모델 가중치 같은 데이터를 노린다."
+/>
+
+<Quiz
+  q="LTO-10 테이프로 1TB를 담는 카트리지 값은 대략 얼마인가(카트리지 275~315달러, 30TB)?"
+  choices={['약 9~10.5달러', '약 30~35달러', '약 90~105달러', '약 0.9~1달러']}
+  answer={0}
+  why="275 ÷ 30 ≈ 9.2달러, 315 ÷ 30 = 10.5달러다. 2026년 11월 소비자용 하드디스크(약 22.5달러)나 SSD(약 72달러)보다 싸지만, 테이프 드라이브 · 라이브러리가 따로 들고 데이터를 꺼내는 데 몇 분이 걸린다."
+/>
+
+[^wd-hamr]: Western Digital Blog, "The HAMR Future"(수직 기록 원판 약 3TB 한계, 열 보조 기록 40TB CMR · 44TB SMR 2026년 말 · 2027년 확대, 원판 10TB 목표, 면밀도 해마다 약 20%). https://blog.westerndigital.com/?p=32863
+[^seagate-m4]: Seagate, "Seagate Delivers Industry's Highest Capacity Hard Drives with Next-Generation Mozaic 4+"(2026-03-03, 최대 44TB 대형 클라우드 두 곳 대량 출하, 원판 4TB 넘게 → 10TB, 드라이브 100TB까지). https://www.seagate.com/stories/articles/seagate-delivers-industrys-highest-capacity-hard-drives-with-next-generation-mozaic-4/
+[^pbx-hamr]: PBX Science, "Seagate ships 44TB HAMR drives and the road to 100TB is now official"(열 보조 기록 비중, 2028년 60TB · 2029년 100TB, 모자이크 5). https://pbxscience.com/seagate-ships-44tb-hamr-drives-and-the-road-to-100tb-is-now-official/
+[^nas-hamr]: NASDrives, "HAMR roadmap"(시게이트 · 웨스턴디지털 열 보조 기록 일정 정리). https://nasdrives.ca/market/hamr-roadmap/
+[^techspot-50]: TechSpot, "Seagate looking to launch 50TB HAMR hard disk drives"(2027년). https://techspot.com/news/113301-seagate-looking-launch-50tb-hamr-hard-disk-drives.html
+[^sr-wd]: StorageReview, "WD bets 8x bandwidth beats more terabytes as 40TB UltraSMR starts shipping"(2026). https://www.storagereview.com/news/wd-bets-8x-bandwidth-beats-more-terabytes-as-40tb-ultrasmr-starts-shipping
+[^toms-14]: Tom's Hardware, "Western Digital details 14-platter 3.5-inch HAMR HDD designs with 140 TB and beyond". https://www.tomshardware.com/pc-components/hdds/western-digital-details-14-platter-3-5-inch-hamr-hdd-designs-with-140-tb-and-beyond
+[^tf-1000]: TrendForce News, 2024-10-29(삼성 2030년 1,000층 목표 보도). https://www.trendforce.com/news/2024/10/29/news-samsung-reportedly-plans-400-layer-vertical-nand-by-2026-targeting-1000-layer-nand-by-2030/
+[^hwb-plc]: HWBusters, "Solidigm fits 2.5 Tb into a 240-layer PLC NAND die"(2027년 2월 ISSCC 발표 예정). https://hwbusters.com/news/solidigm-fits-2-5-tb-into-a-240-layer-plc-nand-die-out-storing-332-layer-qlc/
+[^toms-hbf]: Tom's Hardware, "SanDisk and SK hynix join forces to standardize High Bandwidth Flash memory"(2025-08, HBM 대비 8~16배 용량 주장). https://www.tomshardware.com/tech-industry/sandisk-and-sk-hynix-join-forces-to-standardize-high-bandwidth-flash-memory-a-nand-based-alternative-to-hbm-for-ai-gpus-move-could-enable-8-16x-higher-capacity-compared-to-dram
+[^sndk-hbf]: Sandisk Blog, "Scaling Beyond the Wall: Inside Sandisk's High Bandwidth Flash for AI"(2025). https://www.sandisk.com/company/newsroom/blogs/2025/scaling-beyond-the-wall-inside-sandisks-high-bandwidth-flash-for-ai
+[^techtimes-hbf]: Tech Times, 2026-08-05(OCP 작업 그룹: SK하이닉스 · 샌디스크 · 구글 · 텐스토렌트). https://www.techtimes.com/articles/323109/20260805/high-bandwidth-flash-wins-google-backing-before-any-chip-exists-samsung-left-without-open-spec.htm
+[^forbes-hbf]: Forbes(Tom Coughlin), "High Bandwidth Flash Advances At The 2026 FMS Conference"(2026-08-21, 최대 512GB · 8단 · 16단 · 초당 0.4~3.0TB, 규격 2027년 초 · 견본 2028년 초 전망). https://www.forbes.com/sites/tomcoughlin/2026/08/21/high-bandwidth-flash-advances-at-the-2026-fms-conference/
+[^lto10]: LTO Program 보도자료(Business Wire), "The LTO Program Introduces Generation 10"(2025-08-13, 30TB 압축 전 · 75TB 압축, 초당 400MB). https://www.businesswire.com/news/home/20250813251001/en/The-LTO-Program-Introduces-Generation-10-of-Leading-Tape-Technology-Delivering-Unparalleled-Media-Density
+[^tr-lto]: TechRadar, "Tape is not dead yet, but 300 dollar LTO-10 cartridges and inflated exabyte numbers won't help its cause"(카트리지 275~315달러, 로드맵 48TB에서 36TB로, 압축 수치 비판). https://www.techradar.com/pro/tape-is-not-dead-yet-but-usd300-lto-10-cartridges-and-inflated-exabyte-numbers-wont-help-its-cause
+[^reg-lto]: The Register, 2025-07-23(2024년 LTO 출하 압축 176.5EB, 한 해 전 152.9EB보다 15.4% 증가, 압축 전 약 70.6EB). https://www.theregister.com/2025/07/23/lto_2024_tape_shipment_data/
+[^lto-2025]: LTO Program 보도자료(Business Wire, 2026-09-01, 2025년 출하 160.3EB). https://www.businesswire.com/news/home/20260901165232/en/
+[^tf-2027]: TrendForce, 2026-11-19(2027년 비트 공급 25~30% 증가, 서버가 낸드 비트 수요의 40% 넘게). https://www.trendforce.com/presscenter/news/20261119-13314.html

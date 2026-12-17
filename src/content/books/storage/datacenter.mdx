@@ -1,0 +1,126 @@
+---
+title: "데이터센터: QLC가 하드디스크의 자리를 넘보다"
+part: p4
+order: 15
+question: "하드디스크가 지키던 데이터센터의 대용량 자리에 QLC SSD는 어떻게 들어왔고, 2025~2026년 하드디스크 품귀와 AI 추론은 그 속도를 어떻게 바꿨나?"
+goals:
+  - "245TB급 QLC SSD와 44TB 하드디스크의 용량 · 전력 · 값을 비교할 수 있다"
+  - "2025~2026년 대용량 하드디스크 품귀가 QLC SSD 수요로 번진 과정을 안다"
+  - "AI 추론의 KV 캐시가 SSD의 새 수요가 된 까닭을 안다"
+status: draft
+updated: 2026-12-18
+asOf: 2026-12-18
+---
+
+2018년 마이크론이 첫 QLC SSD 5210 ION을 내놓을 때 내세운 상대는 하드디스크였다(12장). 그때 이 드라이브의 최대 용량은 7.68TB였고, 같은 해 데이터센터 하드디스크는 14TB에 이르렀다. 8년 뒤인 2026년 5월, 마이크론은 245.76TB짜리 6600 ION을 출하했다.[^micron6600] 같은 해 3월 시게이트가 대형 클라우드 회사 두 곳에 대량 출하하기 시작한 가장 큰 하드디스크는 44TB였다.[^seagate-m4] 드라이브 하나의 용량으로는 SSD가 5배 넘게 커졌다. 이 장은 낸드가 하드디스크의 마지막 성인 데이터센터 대용량 시장에 들어오는 이야기다.
+
+## 용량 경주의 역전
+
+데이터센터 SSD의 용량은 2020년대에 빠르게 커졌다. 솔리다임은 2023년 64TB급 D5-P5336을 냈고,[^at-p5336] 2024년 11월 같은 이름의 122.88TB 모델을 발표해 2025년 1분기부터 출하했다. 192층 QLC 낸드와 PCIe 4.0을 썼고, 견디는 쓰기 양은 하루 드라이브 용량의 0.6배(0.6 DWPD)였다.[^sth-p5336] 판매가 1만 2,399달러로 나왔다는 보도가 있다.[^tr-p5336]
+
+2025년 7월 21일 키옥시아는 245.76TB짜리 LC9을 발표했다. 2Tb QLC 칩(BiCS 8세대) 32장을 한 패키지에 쌓아 패키지 하나가 8TB였고, 2.5인치와 E3.L 형태로 PCIe 5.0에 붙였다.[^kioxia-lc9] 2026년 5월 5일 마이크론의 6600 ION이 같은 용량으로 출하에 들어갔다.[^micron6600]
+
+| 해 | 데이터센터 QLC SSD 최대 용량 | 데이터센터 하드디스크 최대 용량 |
+|---|---|---|
+| 2018 | 7.68TB(마이크론 5210 ION) | 14TB 안팎 |
+| 2023 | 61.44TB(솔리다임 D5-P5336) | 24TB(시게이트 Exos X24) |
+| 2025 | 122.88TB(솔리다임) · 245.76TB 발표(키옥시아) | 36TB 견본(시게이트 열 보조 기록) |
+| 2026 | 245.76TB 출하(마이크론) | 44TB 대량 출하(시게이트) |
+
+표의 하드디스크 2018년 값은 일반 자료를 따랐고, 나머지는 각주 자료다.[^micron5210][^at-p5336][^exos-x24][^seagate-36][^seagate-m4] 하드디스크는 2018년부터 8년 동안 약 3배, QLC SSD는 약 32배가 됐다.
+
+하드디스크가 용량에서 지는 까닭은 구조에 있다. 3.5인치 상자 하나에 원판은 10장 안팎만 들어가고, 원판 한 장의 용량은 면밀도에 묶여 있다(2 · 8장). SSD는 같은 크기의 상자에 칩을 더 쌓으면 된다. 칩 한 장의 용량은 층수(18장)와 셀당 비트(12장)로 해마다 커진다.
+
+<Box kind="storage">
+
+**계산서: 1PB를 담는 두 방법.** 1PB(1,000TB)를 담는다고 하자.
+
+- **하드디스크.** 44TB 하드디스크면 23개가 필요하다. 마이크론이 비교에 쓴 하드디스크 전력이 개당 10W이니 약 230W다.[^sr-6600]
+- **QLC SSD.** 245.76TB 6600 ION이면 5개(약 1.23PB)면 된다. 최대 전력 30W로 잡으면 약 150W다. 스토리지리뷰는 이 값으로 SSD가 1W당 약 8.2TB, 하드디스크가 약 4.4TB라고 셈했다.[^sr-6600]
+
+드라이브 칸으로는 23칸 대 5칸, 전력으로는 약 230W 대 약 150W다. 하드디스크는 쉬고 있어도 원판을 돌려야 하고, SSD는 일이 없으면 전력이 크게 준다.
+
+값은 아직 하드디스크 편이다. 2026년 11월 소비자용 20TB 하드디스크는 1TB에 약 22.5달러였다(21장). 솔리다임 122.88TB가 1만 2,399달러였다면 1TB에 약 101달러, 6600 ION이 10만 달러 안팎이라는 보도대로라면[^tr-6600] 1TB에 약 400달러다. 대용량 기업용 SSD는 소비자용 하드디스크보다 1TB당 4~18배 비싸다. 다만 기업용 하드디스크의 거래 값은 소비자용과 다르고 공개되지 않아, 이 비교는 방향만 보여 준다.
+
+</Box>
+
+## 품귀: 하드디스크가 모자라자
+
+2025년 하반기 하드디스크 시장에 이상한 일이 생겼다. AI 추론이 늘면서 클라우드 회사들의 데이터 저장 수요가 급증했다. 트렌드포스는 2025년 9월 대용량(니어라인) 하드디스크의 납기가 몇 주에서 52주 넘게 늘었다고 했고, 그 결과 2026년에 QLC SSD 출하가 크게 늘 것으로 내다봤다.[^tpu-shortage] 대만 디지타임스를 인용한 보도는 기업용 하드디스크 주문이 2년 치 밀렸다고 전했다.[^toms-shortage] 웨스턴디지털은 2026년 물량이 사실상 다 팔렸다고 했다(8장).[^yahoo-wd]
+
+하드디스크 회사들은 생산 능력을 서둘러 늘리지 않았다. 7장에서 본 2012~2023년의 긴 하락을 겪은 회사들은, 공장을 더 짓는 대신 값을 올리고 열 보조 기록(HAMR)으로 원판 한 장의 용량을 늘리는 쪽을 택했다(8장). 모자란 몫을 클라우드 회사들은 QLC SSD로 채우기 시작했다. 값은 더 비싸지만 살 수 있었고, 전력과 공간이 덜 들었다. 하드디스크를 기다리는 대신 SSD를 산 회사들 일부는 다시 돌아오지 않을 수 있다. 이것이 하드디스크 업계가 가장 경계하는 시나리오다.
+
+## AI 추론과 KV 캐시
+
+2026년 낸드 수요의 새 축은 AI 추론의 <Term en="KV cache" tip="키-값 캐시. 대형 언어 모델이 앞서 읽은 문맥의 중간 계산(키 · 값)을 저장해 두는 것. 문맥이 길어질수록 커진다.">KV 캐시</Term>였다. 대형 언어 모델은 앞서 읽은 글의 중간 계산 결과를 저장해 두고 다음 낱말을 낼 때 다시 쓴다. 대화가 길어지고 사용자가 많아질수록 이 저장분이 GPU 메모리(HBM)를 넘친다. 다시 계산하면 GPU 시간이 들고, HBM은 너무 비싸다.
+
+엔비디아는 2026년 1월 블루필드-4 DPU가 관리하는 CMX 플랫폼을 내놓아, 서버 안의 SSD와 공유 저장소 사이에 KV 캐시를 담을 층을 하나 더했다.[^tf-cmx] 트렌드포스는 HBM이 대규모로 깔기엔 너무 비싸고, 하드디스크는 접근 속도와 전력에 묶여 있어 이 자리를 SSD가 맡는다고 봤다.[^tf-insight] 2026년 3분기 트렌드포스 보고서는 KV 캐시와 검색용 데이터베이스가 TLC · QLC 기업용 SSD 수요를 끌어올렸고, 마이크론의 데이터센터 SSD 매출이 한 해 전보다 10배 넘게 늘었다고 적었다.[^tf-3q26] 트렌드포스는 2027년 서버가 낸드 비트 수요의 40% 넘게를 차지할 것으로 본다.[^tf-2027]
+
+AI 학습 · 추론이 저장장치에 주는 영향은 이렇게 두 갈래다. 학습 데이터 · 모델 · 로그 같은 차가운 데이터는 대용량 하드디스크와 QLC SSD로, 추론 중에 자주 꺼내 쓰는 뜨거운 데이터(KV 캐시 · 벡터 데이터베이스)는 TLC · SLC SSD로 간다. 낸드 회사들은 두 갈래 모두에서 수요를 얻었다.
+
+<Box kind="money">
+
+**데이터센터 SSD는 낸드 회사들의 가장 비싼 상품이 됐다.** 소비자용 SSD는 값 경쟁이 심하지만, 수백 TB급 기업용 SSD는 만들 수 있는 회사가 몇 곳뿐이다. 낸드 칩 수십 장을 한 패키지에 쌓는 기술, 큰 용량을 관리하는 컨트롤러 · 펌웨어, 클라우드 회사의 긴 인증 과정이 진입 장벽이다.
+
+2026년 낸드 값이 오른 것(20장)도 기업용 SSD가 끌었다. 트렌드포스는 2026년 1분기 기업용 SSD 계약 값이 53~58% 올라 역대 최대 상승이라고 했다.[^tf-1q26] 대부분의 낸드 회사가 2027년 생산 능력의 절반을 장기 계약으로 미리 배정했다.[^tf-3q26]
+
+하드디스크 회사들에게는 위협과 기회가 함께 왔다. 품귀로 값을 올려 2026 회계연도 매출과 이익률이 크게 늘었다(8장). 그러나 품귀가 길어질수록 고객이 QLC SSD에 익숙해진다. 하드디스크의 마지막 성인 데이터센터 대용량 시장을, 하드디스크 회사들은 원판당 용량을 빨리 늘려 지켜야 한다(22장).
+
+</Box>
+
+<Box kind="check">
+
+**확인할 것.** 2018년 데이터센터 하드디스크의 최대 용량 14TB 안팎은 일반 자료를 따랐다. 솔리다임 122.88TB의 판매가 1만 2,399달러와 마이크론 6600 ION의 10만 달러 안팎은 보도이며 거래 값은 공개되지 않는다. 하드디스크 10W와 SSD 30W는 마이크론 비교 자료의 값이며, 실제 평균 전력은 작업에 따라 다르다. 마이크론 6600 ION에 D램 16GB가 붙었다는 보도[^tr-6600]를 13장의 셈과 맞추면 주소 하나가 약 64KB를 맡는 셈인데, 대용량 QLC SSD가 큰 주소 단위를 쓴다는 해석은 이 책의 셈이며 회사 공식 설명은 확인하지 못했다. 품귀로 SSD로 옮긴 고객이 돌아오지 않을 것이라는 시나리오는 업계 해설이다. 엔비디아 CMX 관련 수요 추정은 트렌드포스 자료이며 2차 보도가 섞여 있다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 데이터센터 QLC SSD의 최대 용량은 2018년 7.68TB에서 2026년 245.76TB(마이크론 6600 ION 출하, 키옥시아 LC9)로 약 32배가 됐다. 같은 기간 하드디스크는 약 14TB에서 44TB로 약 3배였다.
+2. 1PB를 담으려면 44TB 하드디스크 23개(약 230W)나 245TB SSD 5개(약 150W)가 필요하다. 1W당 용량은 SSD 약 8.2TB, 하드디스크 약 4.4TB다.
+3. 1TB당 값은 아직 하드디스크가 훨씬 싸다. 대용량 기업용 SSD는 소비자용 하드디스크보다 1TB당 4~18배 비싸다.
+4. 2025년 하반기 대용량 하드디스크 납기가 52주를 넘으면서, 클라우드 회사들이 모자란 몫을 QLC SSD로 채우기 시작했다.
+5. AI 추론의 KV 캐시가 HBM을 넘치면서 SSD가 그 자리를 맡았다. 엔비디아 CMX(2026년 1월)가 그 층을 만들었고, 2027년 서버가 낸드 비트 수요의 40% 넘게를 차지할 전망이다.
+
+</Box>
+
+<Quiz
+  q="데이터센터에서 QLC SSD가 하드디스크보다 드라이브 하나의 용량을 훨씬 빨리 늘린 까닭으로 가장 알맞은 것은?"
+  choices={['하드디스크는 원판 수 · 면밀도에 묶이지만 SSD는 칩을 더 쌓아서', 'SSD는 쓰기 증폭이 없어서', '하드디스크는 규격상 30TB를 넘을 수 없도록 업계 표준 단체가 상한을 정해 두어서', 'QLC 셀이 TLC보다 오래 견뎌서']}
+  answer={0}
+  why="3.5인치 하드디스크는 원판을 10장 안팎만 넣을 수 있고 원판 한 장의 용량은 면밀도가 정한다. SSD는 같은 상자에 칩을 더 쌓고, 칩 한 장의 용량은 층수와 셀당 비트로 해마다 커진다."
+/>
+
+<Quiz
+  q="2025~2026년 하드디스크 품귀가 낸드 수요에 준 영향으로 맞는 것은?"
+  choices={['하드디스크 회사들이 공장을 크게 늘려 품귀가 반년 만에 풀렸다', '하드디스크를 기다리지 못한 클라우드 회사들이 모자란 몫을 QLC SSD로 채웠다', 'SSD 1TB 값이 하드디스크보다 싸져 품귀와 상관없이 클라우드 회사들의 전환이 이미 끝났다', '품귀로 낸드 수요가 줄었다']}
+  answer={1}
+  why="대용량 하드디스크 납기가 52주를 넘자, 클라우드 회사들은 더 비싸도 살 수 있는 QLC SSD로 모자란 몫을 채웠다. 하드디스크 회사들은 공장을 늘리는 대신 값을 올리고 원판당 용량을 키우는 쪽을 택했다."
+/>
+
+<Quiz
+  q="AI 추론의 KV 캐시를 SSD에 두게 된 까닭으로 트렌드포스가 든 것은?"
+  choices={['SSD가 HBM보다 읽기 · 쓰기가 더 빠르고 지연도 짧아 GPU가 직접 계산에 쓰기 좋아서', '하드디스크가 SSD보다 비싸서', '테이프는 AI 모델을 저장할 수 없어서', 'HBM은 대규모로 깔기에 너무 비싸고 하드디스크는 속도 · 전력에 묶여서']}
+  answer={3}
+  why="KV 캐시는 문맥이 길고 사용자가 많을수록 커져 GPU의 HBM을 넘친다. HBM은 너무 비싸고, 하드디스크는 접근이 느리고 전력에 묶인다. 그 사이를 SSD가 맡는다. 엔비디아는 2026년 1월 CMX로 이 층을 만들었다."
+/>
+
+[^micron6600]: Micron 투자자 보도자료, "Industry-Leading 245TB Micron 6600 ION Data Center SSD Now Shipping"(2026-05-05, 245.76TB, PCIe 5.0, U.2 · E3.L). https://investors.micron.com/news/press-release/2026/Industry-Leading-245TB-Micron-6600-ION-Data-Center-SSD-Now-Shipping/default.aspx
+[^seagate-m4]: Seagate, "Seagate Delivers Industry's Highest Capacity Hard Drives with Next-Generation Mozaic 4+"(2026-03, 최대 44TB, 대형 클라우드 회사 두 곳에 대량 출하). https://www.seagate.com/stories/articles/seagate-delivers-industrys-highest-capacity-hard-drives-with-next-generation-mozaic-4/
+[^at-p5336]: AnandTech, "Solidigm Announces D5-P5336: 64 TB-Class Data Center SSD Sets NVMe Capacity Records"(2023). https://anandtech.com/show/18967
+[^sth-p5336]: ServeTheHome, "Solidigm D5-P5336 122.88TB NVMe SSD Launched Shipping in Q1 2025"(192층 QLC, PCIe 4.0, 0.6 DWPD). https://www.servethehome.com/solidigm-d5-p5336-122-88tb-nvme-ssd-launched-shipping-in-q1-2025/
+[^tr-p5336]: TechRadar, "World's largest SSD is on sale for almost 12,400 dollars"(판매가 1만 2,399달러). https://www.techradar.com/pro/worlds-largest-ssd-is-on-sale-for-almost-usd12-400-and-yes-it-is-quite-a-bargain-if-you-can-afford-it-of-course
+[^kioxia-lc9]: KIOXIA 보도자료, "KIOXIA Announces Industry's First 245.76 TB NVMe SSD Built for the Demands of Generative AI Environments"(2025-07-22, 2Tb QLC BiCS 8세대 32장 적층 패키지 8TB, 2.5인치 · E3.L, PCIe 5.0). https://www.kioxia.com/en-jp/business/news/2025/20250722-1.html
+[^micron5210]: Micron 보도자료(GlobeNewswire), "Micron Ships Industry's First Quad-Level Cell NAND SSD"(2018-05-21, 1.92~7.68TB). https://www.globenewswire.com/news-release/2018/05/21/1509612/14450/en/Micron-Ships-Industry-s-First-Quad-Level-Cell-NAND-SSD.html
+[^exos-x24]: Seagate, Exos X24 데이터시트(24TB). https://www.seagate.com/content/dam/seagate/en_em/content-fragments/products/datasheets/exos-x24/exos-x24-DS2080-2307US-en_EM.pdf
+[^seagate-36]: Seagate 보도자료, Mozaic 3+ 기반 최대 36TB 하드디스크(2025-01, 견본 출하). https://www.seagate.com/news/news-archive/seagate-introduces-hard-drive-capacities-of-up-to-36tb-extending-its-hamr-based-mozaic-3-technology-platform-pr/
+[^sr-6600]: StorageReview, "Micron 6600 ION 245TB SSD Review: A Quarter Petabyte per Drive Bay"(최대 30W 기준 1W당 약 8.2TB, 비교 하드디스크 44TB · 10W로 약 4.4TB). https://www.storagereview.com/review/micron-6600-ion-245tb-ssd-review-a-quarter-petabyte-per-drive-bay
+[^tr-6600]: TechRadar, "245.76TB Micron 6600 ION SSD has a staggering 16GB RAM with a 100,000 dollar price tag"(D램 16GB, 약 10만 달러). https://www.techradar.com/pro/245-76tb-micron-6600-ion-ssd-has-a-staggering-16gb-ram-with-a-usd100-000-price-tag-and-is-the-one-to-beat-in-its-class-reviewer-says
+[^tpu-shortage]: TechPowerUp, TrendForce 인용(2025-09, 니어라인 하드디스크 납기 몇 주에서 52주 넘게, 2026년 QLC SSD 출하 급증 전망). https://www.techpowerup.com/341007/soaring-inference-ai-demand-triggers-severe-nearline-hdd-shortages-qlc-ssd-shipments-poised-for-breakout-in-2026
+[^toms-shortage]: Tom's Hardware, 디지타임스 인용(기업용 하드디스크 주문 2년 치 밀림, 클라우드 회사들의 QLC SSD 전환). https://www.tomshardware.com/pc-components/hdds/ai-triggers-hard-drive-shortage-amidst-dram-squeeze-enterprise-hard-drives-on-backorder-by-2-years-as-hyperscalers-switch-to-qlc-ssds
+[^yahoo-wd]: Yahoo Finance, 웨스턴디지털 실적 발표 보도(2026년 물량 사실상 매진). https://finance.yahoo.com/news/hard-drives-sold-2026-ai-173205634.html
+[^tf-cmx]: TrendForce, "2026 Trends: Memory for New AI Inference Demand"(엔비디아 CMX 2026-01, 블루필드-4 DPU, 로컬 SSD와 공유 저장소 사이의 KV 캐시 층). https://www.trendforce.com/research/download/RP260612EF
+[^tf-insight]: TrendForce Insights, "AI inference drives memory demand"(2026-07-07, HBM은 비싸고 하드디스크는 접근 속도 · 전력에 묶임, KV 캐시용 SSD 층). https://www.trendforce.com/insights/ai-inference-drives-memory-demand
+[^tf-3q26]: TrendForce, 2026-12-02 낸드 3분기 매출 순위 보도(KV 캐시 · 검색 데이터베이스가 TLC · QLC 기업용 SSD 수요를 끌어올림, 마이크론 데이터센터 SSD 매출 전년 대비 10배 넘게, 2027년 생산 능력 절반을 장기 계약으로 배정). https://www.trendforce.com/presscenter/news/20261202-13336.html
+[^tf-2027]: TrendForce, 2026-11-19 보도(2027년 서버가 낸드 비트 수요의 40% 넘게). https://www.trendforce.com/presscenter/news/20261119-13314.html
+[^tf-1q26]: TrendForce, 2026-02-02 보도(2026년 1분기 낸드 계약 값 55~60%, 기업용 SSD 53~58% 상승). https://www.trendforce.com/presscenter/news/20260202-12911.html
