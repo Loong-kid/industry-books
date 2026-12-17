@@ -1,0 +1,55 @@
+---
+title: "SEG라는 세 글자에 남은 숙제"
+part: p2
+order: 7
+question: "유로퓸을 골라낸 다음에도 사마륨의 분리가 끝나지 않는 이유는 무엇일까?"
+goals: ["혼합 제품과 개별 산화물을 구별한다.","전하를 바꾸는 분리와 크기 차이를 쓰는 분리를 비교한다."]
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+미국 MP머티리얼스의 제품 목록에는 SEG+라는 이름이 있다. 사마륨의 S, 유로퓸의 E, 가돌리늄의 G가 붙었다. 세 원소에 다른 희토류까지 들어 있는 농축물이다. 분리 공장 한 곳의 완제품이 다음 공장에는 원료가 된다.<Claim level="press" />[^s26]
+
+## 셋을 함께 빼는 쪽이 쉬운 이유
+
+광물을 분해해 만든 수용액 속에서 Sm³⁺, Eu³⁺, Gd³⁺는 모두 같은 전하를 띤다. 란타넘족에서 원자번호가 커질수록 같은 전하를 가진 이온의 반지름은 대체로 조금씩 줄어든다. 셋은 주기율표에서 차례로 붙어 있어 그 차이가 작다.
+
+<Term en="solvent extraction" tip="서로 잘 섞이지 않는 두 액체 사이에서 성분마다 다르게 분배되는 성질을 쓰는 분리법이다.">용매 추출</Term>에서는 금속을 붙잡는 추출제가 유기상에 들어 있다. 특정 조건에서 Gd가 Sm보다 조금 더 잘 유기상으로 옮겨 간다고 하자. 물 쪽으로 Sm이 몰리지만 Gd가 여전히 남는다. 두 액체를 반대 방향으로 흘려 보내며 여러 단을 통과시키면 농도 차이를 키울 수 있다. [분배비 실습](../../dysprosium/separation/)에서 두 원소의 분배비를 서로 가깝게 놓아 보면 어려움이 보인다.<Claim level="peer" />[^s192]
+
+## 가운데 원소의 전하를 바꾼다
+
+다른 길도 있다. 유로퓸은 수용액에서 비교적 2가 상태를 만들기 쉬운 희토류다. 전기화학적으로 유로퓸을 환원해 Eu²⁺로 만들면 3가 원소들과 추출 거동이 크게 달라질 수 있다. 1992년 연구에서는 전기화학적 환원과 용매 추출을 결합해 Sm과 Gd에서 Eu를 가르는 방법을 검토했다. 개별 연구의 방법을 모든 SEG 공장의 상용 공정으로 일반화하지 않는다.<Claim level="peer" />[^s15]
+
+Eu가 빠진 물에는 여전히 Sm과 Gd가 함께 있을 수 있다. 남은 둘을 다시 가르고 침전물을 걸러 씻은 다음 열을 가해 산화물을 만드는 단계가 이어진다. 공정마다 다른 원소가 조금씩 따라오거나 원하는 원소까지 세정액으로 빠져나간다.<Claim level="peer" />[^s158][^s192]
+
+## 순도와 회수율이 엇갈리는 거래
+
+원료에 든 Sm 100kg 가운데 72kg을 고순도 제품으로 건지고, 순도가 낮은 중간재에 25kg이 남았다고 하자. 합격 제품으로 본 첫 회수율은 72%다. 중간재의 80%를 다시 건져 같은 등급으로 만든 뒤에는 92%가 된다. 원료 100kg을 한 번만 세고 돌아오는 흐름은 따로 기록해야 한다.[^calc]
+
+<Box kind="summary">
+
+1. SEG는 세 원소의 이름에서 왔다.
+2. 인접한 3가 이온은 성질이 가깝다.
+3. 전하 차이를 만들면 분리 거동이 달라진다.
+4. Eu 분리 뒤 Sm과 Gd가 남을 수 있다.
+5. 제품 기준 회수율에는 합격분만 넣는다.
+
+</Box>
+
+<Quiz
+  q="SEG 원료에서 Eu만 선택적으로 제거했다. 그 뒤 남는 분리 과제는 무엇인가?"
+  choices={["Sm과 Gd를 서로 가르는 일","혼합물의 물만 증발시키는 일","Sm과 Co를 다시 분리하는 일","산화물 무게만 재는 일"]}
+  answer={0}
+  why="유로퓸을 골라내도 사마륨과 가돌리늄을 가르지는 못했다. 용액의 물을 없애면 두 원소가 함께 남는다."
+/>
+
+[^s26]: [MP Materials · Heavy rare earth concentrate (SEG+), 제품 설명](https://mpmaterials.com/product/seg/) (2026-12-17 확인).
+
+[^s192]: [Design of Multi-Stage Solvent Extraction Process for Separation of Rare Earth Elements (2023)](https://www.mdpi.com/2673-6489/3/3/31) (2026-12-17 확인).
+
+[^s15]: [Separation of Europium from Samarium and Gadolinium by Combination of Electrochemical Reduction and Solvent Extraction (1992)](https://www.jstage.jst.go.jp/article/jcej/25/6/25_6_644/_article/-char/en) (2026-12-17 확인).
+
+[^s158]: [Sourcing, Refining and Recycling of Rare-Earth Magnets, Sustainability (2023)](https://www.mdpi.com/2071-1050/15/20/14901) (2026-12-17 확인).
+
+[^calc]: 이 책의 비교용 가정과 계산이다. 실측 수율이나 시세를 뜻하지 않는다(2026-12-17).

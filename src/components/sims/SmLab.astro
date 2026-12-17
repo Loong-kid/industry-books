@@ -1,0 +1,150 @@
+---
+const labs = {
+  clock: {title:'¹⁴⁷Sm 원자 10만 개에서 출발하면',guide:'지구 나이에 가까운 46억 년을 지나도 모원소가 얼마나 남는지 살핀다.',fields:[['경과 시간',0,120,46,1,'억 년']],tasks:['시간을 절반으로 줄인다.','새로 생긴 Nd 원자 수도 정확히 절반이 되는지 비교한다.'],note:'¹⁴⁷Sm의 반감기를 1,060억 년으로 놓은 닫힌계의 기댓값이다. 실제 암석은 처음부터 Nd를 포함할 수 있다.'},
+  balance: {title:'먼저 떨어지는 금속',guide:'총투입량을 기준으로 납품받은 두 금속이 각각 몇 대분인지 비교한다.',fields:[['사마륨 재고',10,80,42,0.5,'kg'],['코발트 재고',20,120,64.8,0.1,'kg'],['가공 수율',50,100,80,1,'%']],tasks:['코발트를 72kg까지 늘린다.','수율을 바꿔 1,000대에 필요한 재고를 찾는다.'],note:'완성품 120g, Sm 28%, Co 48%다. 다른 원료는 충분하며 가공 잔재는 다음 주문부터 돌아온다.'},
+  wall:{title:'셀 경계에서 휘는 자구벽',guide:'왼쪽에서 반대 방향으로 자화된 영역이 커진다. 구리 농축 경계와 움직이는 자구벽을 구별해 본다.',fields:[['역방향 장의 상대 세기',0,100,52,1,''],['경계의 고정 강도',10,50,25,1,'']],tasks:['역방향 장을 늘려 벽이 경계를 넘는 순간을 찾는다.','고정 강도를 바꾸고 같은 과정을 반복한다.'],note:'경계별 문턱을 임의로 정한 개념도다. 실제 길이와 자기장, 이력 현상은 재현하지 않는다.'},
+  return:{title:'세 번 잰 자속을 분해한다',guide:'처음 자속을 100으로 놓고 가열과 냉각의 효과를 나눠 본다.',fields:[['가열 중 감소량',0,30,9,1,''],['감소분 중 냉각으로 회복',0,100,66.67,0.01,'%']],tasks:['냉각으로 100%를 회복해 본다.','같은 가열 손실에서 회복률을 0%로 바꾼다.'],note:'같은 측정 위치와 형상을 가정한다. 회복률의 분모는 가열로 줄어든 양이다. 각 수치는 소수 둘째 자리까지 반올림한다.'},
+  grades:{title:'세 자석의 온도별 Br',guide:'공통 비교 범위 안에서 35E와 N42SH 곡선이 만나는 지점을 찾는다.',fields:[['자석 온도',20,150,100,1,'℃']],tasks:['20℃와 100℃에서 순위를 비교한다.','124℃ 부근에서 N42SH와 35E의 차이를 확인한다.'],note:'제조사 표의 Br와 온도계수로 그린 직선이다. 세로축은 1.08T부터 시작한다. 고온 보자력과 비가역 손실은 별도다.'},
+  torque:{title:'동기를 지키는 각도',guide:'극쌍 네 개가 있는 고리에서 바깥쪽이 앞선 각도를 바꿔 본다.',fields:[['기계각 차이',0,45,7.5,0.5,'°'],['최대 전달 토크',6,18,12,0.5,'N·m']],tasks:['7.5°와 37.5°의 토크를 비교한다.','각도 차이를 조금씩 늘려 두 위치에서 토크가 어느 쪽으로 변하는지 본다.'],note:'최대 토크에 전기각의 사인값을 곱한 모형이다. 각도 차이가 고정된 상태를 비교하며 탈조 이후의 시간 변화는 다루지 않는다.'},
+  price:{title:'산화물 두 배와 코발트 10% 인상',guide:'2025년 추정 연평균을 기준으로 각 원료의 단가가 바뀔 때 대당 추가 부담을 비교한다.',fields:[['산화사마륨 가격 변화',-50,150,100,5,'%'],['코발트 가격 변화',-50,150,10,5,'%']],tasks:['두 가격 변화를 0%로 놓는다.','다른 값은 그대로 두고 한쪽만 10% 올려 본다.'],note:'산화물 2.82달러/kg, 코발트 21달러/lb, 금속화 수율 95%다. 다른 원료와 가공·운송비는 제외한다.'},
+  ledger:{title:'다음 주문의 양과 고온 토크',guide:'회수 계약으로 줄일 수 있는 구매량과 시제품의 시험 여유를 따로 확인한다.',fields:[['잔재의 금속 반환율',0,100,75,1,'%'],['가공 수율',50,100,80,1,'%'],['고온 탈조 토크',7,14,10.5,0.1,'N·m'],['요구 여유',0,50,25,1,'%']],tasks:['첫 주문은 반환율을 0%로 둔다.','고온 탈조 토크를 9.8과 10.5로 바꿔 각각 판정한다.'],note:'펌프 1,000대, 대당 완성 자석 120g과 부하 8N·m를 가정한다. 환산 비용은 21장의 두 원료만 반영한다.'}
+} as const
+interface Props { mode: keyof typeof labs }
+const { mode } = Astro.props
+const lab = labs[mode]
+---
+<figure class="sm-lab" data-mode={mode}>
+  <figcaption>{lab.title}</figcaption>
+  <div class="sm-panel">
+    <div>{lab.guide}</div>
+    <div class="sm-controls">
+      {lab.fields.map(([label,min,max,value,step,unit]) =>
+        <label><span>{label}</span><output>{value}{unit}</output>
+          <input type="range" aria-label={label} data-unit={unit} min={min} max={max} value={value} step={step}/>
+        </label>)}
+    </div>
+    <div class="sm-viz" aria-hidden="true"></div>
+    <div class="sm-result" aria-live="polite"></div>
+    <ol class="sm-tasks">{lab.tasks.map(task => <li>{task}</li>)}</ol>
+    <div class="sm-note"><span>{lab.note}</span><button type="button">초기화</button></div>
+  </div>
+</figure>
+<style>
+  .sm-lab{margin:2rem 0;border:1px solid #879ba377;border-radius:12px;overflow:hidden;font-size:1rem;line-height:1.6;word-break:keep-all;font-variant-numeric:tabular-nums}
+  .sm-lab figcaption{background:#343654;color:#fff;text-align:left;margin:0;font-weight:700;font-size:1.15rem;padding:.75rem 1.1rem}
+  .sm-panel{display:grid;gap:1rem;padding:clamp(.7rem,3vw,1.2rem);grid-template-columns:minmax(0,1fr)}
+  .sm-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.7rem 1.6rem}
+  label{display:grid;grid-template-columns:1fr auto;gap:.25rem;font-size:.97rem}
+  output,.sm-result{font-weight:700}
+  input{grid-column:1/-1;width:100%;height:24px;margin:0;accent-color:#138378;cursor:pointer}
+  .sm-viz{background:#222740;border-radius:8px}
+  .sm-viz :global(svg){display:block;width:100%;max-height:300px;margin:auto;font:15px system-ui,sans-serif}
+  .sm-lab .sm-tasks{font-size:.94rem;margin:0;padding-left:1.4rem}
+  .sm-note{display:flex;align-items:center;gap:.8rem;font-size:.91rem}
+  button{font:inherit;padding:.45rem .7rem;color:inherit;background:transparent;border:1px solid #82989a;border-radius:7px;white-space:nowrap;cursor:pointer}
+  button:hover{background:#10685c;color:white}
+</style>
+<script>
+for (const root of document.querySelectorAll<HTMLElement>('.sm-lab')) {
+  const inputs=Array.from(root.querySelectorAll('input'))
+  const viz=root.querySelector<HTMLElement>('.sm-viz')!
+  const result=root.querySelector<HTMLElement>('.sm-result')!
+  const mint='#70e6ca', gold='#ffc273', ink='#f0f7f8'
+  const fmt=(n:number,d=2)=>n.toLocaleString('ko-KR',{maximumFractionDigits:d})
+  const label=(x:number,y:number,s:string,c=ink,anchor='start')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${c}">${s}</text>`
+  const line=(x1:number,y1:number,x2:number,y2:number,c='#54727e')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}"/>`
+  const path=(points:string[],c:string)=>`<polyline points="${points.join(' ')}" stroke="${c}" stroke-width="3" fill="none"/>`
+  function update(){
+    const [a,b,c,d]=inputs.map(i=>{
+      const value=i.value+i.dataset.unit
+      i.closest('label')!.querySelector('output')!.value=value
+      i.setAttribute('aria-valuetext',value)
+      return i.valueAsNumber
+    })
+    let svg='',out='',height=212
+    function bars(rows:[string,number,string][],max:number){
+      height=rows.length*61+15
+      rows.forEach(([name,v,unit],i)=>{
+        const y=29+i*61, color=i===1?gold:mint
+        svg+=label(18,y,name)+label(382,y,fmt(v,3)+unit,color,'end')+
+          `<rect x="18" y="${y+10}" width="364" height="10" rx="5" fill="#414966"/><rect x="18" y="${y+10}" width="${364*v/max}" height="10" rx="5" fill="${color}"/>`
+      })
+    }
+    const oxide=348.72/300.72/.95, coPrice=21/.45359237
+    const dot=(x:number,y:number,color:string)=>`<circle cx="${x}" cy="${y}" r="4" fill="${color}"/>`
+    switch(root.dataset.mode){
+      case 'clock': {
+        const sm=100000*2**(-a/1060),nd=100000-sm
+        bars([['남은 ¹⁴⁷Sm',Math.round(sm),'개'],['새로 생긴 ¹⁴³Nd',Math.round(nd),'개']],100000)
+        out=`${a}억 년 뒤 처음 원자의 ${fmt(nd/1000,3)}%가 바뀐다. 현재 남은 ¹⁴⁷Sm 한 개당 새로 생긴 ¹⁴³Nd는 평균 ${fmt(nd/sm,5)}개다.`
+        break
+      }
+      case 'balance': {
+        const n=Math.floor(a*10*c/33.6+1e-8),m=Math.floor(b*10*c/57.6+1e-8)
+        bars([['Sm으로 가능한 수량',n,'대'],['Co로 가능한 수량',m,'대']],Math.max(n,m))
+        out=`최대 ${fmt(Math.min(n,m))}대다. ${n===m?'두 금속이 같은 대수에서 한계에 이른다.':n<m?'사마륨이 먼저 떨어진다.':'코발트가 먼저 떨어진다.'} 천 대에는 Sm ${fmt(3360/c)}kg, Co ${fmt(5760/c)}kg이 필요하다.`
+        break
+      }
+      case 'wall': {
+        const levels=[b,b+22,b+44],step=levels.filter(v=>a>=v).length
+        const x=step<3?96+step*90:370,pressure=step===0?a/b:step===3?0:(a-levels[step-1])/22
+        const bend=pressure*40
+        const wall=`M${x} 44 q${bend} 31 0 62 q${bend} 31 0 62`
+        svg=`<rect x="16" y="44" width="368" height="124" fill="#344768"/><path d="${wall}H16V44Z" fill="#236462"/>`+label(16,27,'← 역자구',mint)+label(384,27,'원래 자화 →',gold,'end')
+        for(const X of [96,186,276])svg+=`<path d="M${X} 44V168" stroke="#e6976c" stroke-width="6"/>`
+        for(const X of [55,146,236,330])svg+=label(X,112,X<x?'←':'→',ink,'middle')
+        svg+=`<path d="${wall}" stroke="#fff" stroke-width="3" fill="none"/>`+label(16,196,'흰 선 · 자구벽')+label(384,196,'주황 · 고정된 셀 경계','#ffaf8c','end')
+        out=`상대 세기 ${a}에서 경계 ${step}개를 넘었다. ${step<3?'다음 경계의 문턱은 '+levels[step]+'이다.':'표시한 세 경계를 모두 넘었다. 첫 문턱은 '+b+'였다.'}`
+        break
+      }
+      case 'return': {
+        const recovered=a*b/100,loss=a-recovered
+        bars([['가열 전',100,''],['고온',100-a,''],['냉각 뒤',+(100-loss).toFixed(2),'']],100)
+        out=`냉각으로 ${fmt(recovered)}만큼 돌아왔다. 처음 자속의 ${fmt(loss)}%가 회복되지 않았다.`
+        break
+      }
+      case 'grades': {
+        height=232
+        const X=(t:number)=>48+(t-20)*2.53,Y=(v:number)=>193-(v-1.08)*620
+        const rows:[string,number,number,string][]=[['N42SH',1.31,.0012,gold],['35E',1.19,.00035,mint],['33E',1.16,.00035,'#c3b1ff']]
+        for(const y of [1.08,1.16,1.24,1.32])svg+=line(48,Y(y),377,Y(y))+label(42,Y(y)+4,y.toFixed(2),ink,'end')
+        for(const t of [20,60,100,150])svg+=label(X(t),216,t+'°',ink,'middle')
+        svg+=label(15,24,'Br (T)')+line(X(a),40,X(a),193,ink)
+        rows.forEach(([k,br,coef,col],idx)=>{
+          const value=(t:number)=>br*(1-coef*(t-20))
+          svg+=label(104+idx*106,24,k,col)+path([X(20)+','+Y(br),X(150)+','+Y(value(150))],col)+dot(X(a),Y(value(a)),col)
+        })
+        const list=rows.map(([k,v,r])=>({k,v:v*(1-r*(a-20))})).sort((l,r)=>r.v-l.v)
+        out=`${a}℃의 Br 추정값은 `+list.map(s=>s.k+' '+s.v.toFixed(4)+'T').join(', ')+' 순이다.'
+        break
+      }
+      case 'torque': {
+        const X=(v:number)=>42+v*7.5,Y=(t:number)=>176-t*7.8,T=(v:number)=>b*Math.sin(v*Math.PI/45)
+        svg=label(12,24,'N·m')+label(380,24,'기계각 차이',ink,'end')
+        for(const t of [0,6,12,18])svg+=line(42,Y(t),380,Y(t))+label(34,Y(t)+4,String(t),ink,'end')
+        for(const x of [0,7.5,22.5,37.5,45])svg+=label(X(x),199,x+'°',ink,'middle')
+        svg+=line(X(22.5),35,X(22.5),176)+path(Array.from({length:91},(_,i)=>X(i/2)+','+Y(T(i/2))),mint)+line(X(a),Y(T(a)),X(a),176,gold)+dot(X(a),Y(T(a)),gold)
+        out=`전기각 ${4*a}°에서 토크는 ${fmt(T(a))}N·m다. 최대값은 ${b}N·m다. `+(a<22.5?'각도 차이가 더 벌어지면 토크가 커진다.':a===22.5?'최대점에 도달했다.':'최대점을 지나 토크가 줄어드는 구간이다.')
+        break
+      }
+      case 'price': {
+        const s=.042*oxide*2.82,k=.072*coPrice,u=s*(1+a/100),v=k*(1+b/100)
+        bars([['산화사마륨',u,'달러'],['코발트',v,'달러']],u+v)
+        out=`한 대에 ${fmt(u+v,3)}달러다. 기준가 대비 산화물은 ${fmt(u-s,3)}달러, 코발트는 ${fmt(v-k,3)}달러 변했다.`
+        break
+      }
+      case 'ledger': {
+        const required=12000/b,net=required-(required-120)*a/100,sm=net*.28,co=net*.48,limit=8*(1+d/100)
+        bars([['새로 사는 Sm 금속',sm,'kg'],['새로 사는 Co 금속',co,'kg']],required*.48)
+        out=`Sm₂O₃로 환산하면 ${fmt(sm*oxide)}kg이다. 두 원료는 대당 약 ${fmt((sm*oxide*2.82+co*coPrice)/1000)}달러다. 목표 ${fmt(limit)}N·m에 비해 ${fmt(Math.abs(c-limit))}N·m ${c+1e-8<limit?'부족하다.':Math.abs(c-limit)<1e-8?'차이로 기준과 같다.':'여유가 있다.'}`
+        break
+      }
+    }
+    viz.innerHTML=`<svg viewBox="0 0 400 ${height}">${svg}</svg>`
+    result.textContent=out
+  }
+  root.addEventListener('input',update)
+  root.querySelector('button')!.addEventListener('click',()=>{inputs.forEach(i=>i.value=i.defaultValue);update()})
+  update()
+}
+</script>

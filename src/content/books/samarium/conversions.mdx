@@ -1,0 +1,56 @@
+---
+title: "펌프 한 대의 단위와 환산식"
+part: ap
+order: 101
+label: A
+question: "사양표와 현장 계측기, 원료 견적서의 단위를 어떻게 맞출까?"
+goals: ["온도와 자기장 단위를 변환한다.","토크와 회전수로 전달 동력을 검산한다."]
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+## T와 A/m가 나란히 적힌 이유
+
+| 양 | 바꿔 읽는 법 | 예 |
+|---|---|---|
+| 자속밀도 B | 1T = 10,000G | 11.9kG = 1.19T |
+| 자기장 세기 H | 1kOe ≈ 79.577kA/m | −9kOe ≈ −716.2kA/m |
+| 최대 에너지곱 | 1MGOe ≈ 7.958kJ/m³ | 33.3MGOe ≈ 265kJ/m³ |
+| 온도차 | 1K 변화 = 1℃ 변화 | 20℃에서 200℃까지 180K 차이 |
+
+NIST 자성 단위표에 따라 환산했다. 논문에서 보자력이 T로 적혀 있으면 μ₀Hc인지 살핀다. 자기분극 J가 있는 자석 안에서는 B = μ₀H + J다. B와 μ₀H가 늘 같다고 두면 감자곡선의 두 보자력을 구분하기 어렵다.<Claim level="official" /> <Claim level="press" />[^s209][^s6][^s23]
+
+## 토크가 클 때와 동력이 클 때
+
+전달 동력은 토크와 각속도의 곱이다. 분당 회전수를 60으로 나눠 초당 회전수로 고치고 한 바퀴에 2π라디안을 곱한다. 3,000rpm에서 8N·m를 실제로 전달한다면 약 2.51kW다. 막 돌기 직전에는 큰 토크가 걸려 있어도 회전 속도가 0이면 기계적 전달 동력은 0이다.[^calc]
+
+[커플링 실습](../torque/)의 각도는 두 고리의 상대 위치다. 두 고리가 함께 한 바퀴 돌더라도 상대 위치가 일정하면 전달 토크는 그대로일 수 있다.
+
+## 구매 담당자의 계산 순서
+
+| 알고 싶은 값 | 사용하는 식 |
+|---|---|
+| 순수 Sm₂O₃ 속 Sm | 제품 질량 × 300.72 ÷ 348.72 |
+| 필요한 순수 Sm₂O₃ | 목표 Sm × 348.72 ÷ 300.72 ÷ 금속화 수율 |
+| 달러/lb를 달러/kg으로 | 파운드당 가격 ÷ 0.45359237 |
+| 가공 전 투입량 | 완성 질량 ÷ 가공 수율 |
+| 다음 주문의 외부 조달량 | 투입량 − 사용 가능한 반환량 |
+
+산소는 16.00으로 반올림했다. 퍼센트를 식에 넣을 때 80%는 0.80으로 적는다. 수거에 성공해도 납기 뒤에 도착한 재생 금속은 이번 주문의 반환량에서 제외한다.<Claim level="official" />[^s1][^s165][^s65]
+
+[원료 제약](../balance/), [가격 민감도](../price/), [최종 발주](../ledger/)를 차례로 열면 같은 120g의 장부를 서로 다른 단계에서 볼 수 있다.
+
+[^s209]: [미국 NIST · Units for Magnetic Properties](https://www.nist.gov/system/files/documents/pml/electromagnetics/magnetics/magnetic_units.pdf#page=1) (2026-12-17 확인).
+
+[^s6]: [아널드 마그네틱 테크놀로지스 · RECOMA 사마륨·코발트 제품군 등급표](https://www.arnoldmagnetics.com/products/recoma-samarium-cobalt-magnets/) (2026-12-17 확인).
+
+[^s23]: [NASA · 동위원소 스털링 발전 시스템 자석 장기 시험 중간보고, NASA/TM–2008-215196, 15쪽](https://ntrs.nasa.gov/api/citations/20080034882/downloads/20080034882.pdf?attachment=true#page=15) (2026-12-17 확인).
+
+[^calc]: 이 책의 비교용 가정과 계산이다. 실측 수율이나 시세를 뜻하지 않는다(2026-12-17).
+
+[^s1]: [국제원자량위원회(CIAAW) · 사마륨 표준 원자량과 자연 동위원소 조성](https://ciaaw.org/samarium.htm) (2026-12-17 확인).
+
+[^s165]: [CIAAW · Standard Atomic Weights, 산소 원자량 구간](https://www.ciaaw.org/atomic_weights4.htm) (2026-12-17 확인).
+
+[^s65]: [미국 NIST · General Tables of Units of Measurement, 파운드 환산](https://www.nist.gov/system/files/documents/2025/12/23/2026_NIST_HB133_AppendixE-20251222.pdf?v=8#page=19) (2026-12-17 확인).

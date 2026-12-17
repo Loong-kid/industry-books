@@ -1,0 +1,57 @@
+---
+title: "자석 속에 세 종류의 벽이 있다"
+part: p3
+order: 12
+question: "자구벽이 움직이는 일과 결정립의 경계가 생기는 일은 어떻게 다를까?"
+goals: ["결정립계, 셀 경계, 자구벽을 그림에서 구별한다.","핵생성과 자구벽 고정을 두 단계로 이해한다."]
+status: draft
+updated: 2026-12-17
+asOf: 2026-12-17
+---
+
+자석을 갈아 단면을 본다. 둥글거나 모난 큰 알갱이 사이로 선이 보인다. 한 알갱이 안을 더 확대하면 작은 그물 모양이 드러난다. 여기에 자화 방향을 보여 주는 영상을 겹치면 세 번째 선이 나타난다. 역방향 자기장을 바꿀 때 움직일 수 있는 것은 어느 선일까.
+
+## 원자가 바뀌는 선과 자화가 바뀌는 띠
+
+| 이름 | 무엇이 양쪽에서 달라지나 | 위치 |
+|---|---|---|
+| 결정립계 | 결정 격자의 방향 | 서로 다른 결정립 사이 |
+| 셀 경계 | 결정상과 합금 원소 농도 | 2대17형 자석의 한 결정립 안 |
+| 자구벽 | 원자들의 자기 모멘트가 향하는 방향 | 자화 방향이 다른 두 영역 사이 |
+
+<Term en="magnetic domain" tip="자기 모멘트들이 대체로 한 방향으로 정렬된 영역이다.">자구</Term>와 이웃 자구 사이에서 자화가 급하게 한 번에 뒤집히면 이웃 원자끼리 나란해지려는 교환 에너지가 커진다. 천천히 방향을 틀면 이번에는 쉬운 결정축에서 벗어난 원자가 많아진다. 두 비용 사이에서 유한한 두께를 갖는 전이 영역이 생긴다. 이것이 <Term en="domain wall" tip="서로 다른 자화 방향을 이어 주는 유한한 폭의 전이 영역이다.">자구벽</Term>이다.<Claim level="peer" />[^s3][^s43]
+
+## 처음 뒤집히는 일과 뒤집힌 곳이 커지는 일
+
+작은 영역이 역방향으로 바뀌어 살아남는 과정을 <Term en="reverse domain nucleation" tip="원래 자화와 반대인 작은 영역이 생겨 성장할 수 있게 되는 과정이다.">역자구 핵생성</Term>이라 한다. 그다음에는 벽이 움직여 역자구가 커진다. 벽이 어느 상을 지날 때 에너지가 낮아져 그 자리에 머물거나, 다음 상으로 넘어갈 때 높은 에너지가 필요하면 이동이 어려워진다. 이를 <Term en="domain-wall pinning" tip="국소적인 에너지 차이가 자구벽의 진행을 저지하는 현상이다.">자구벽 고정</Term>이라 한다.<Claim level="peer" />[^s5][^s35][^s43]
+
+<SmLab mode="wall" />
+
+1대5형 자석에서는 역자구가 처음 생길 만한 약점을 줄이는 일이 특히 중요하다. 상온의 전형적인 2대17형 자석에서는 내부에 촘촘하게 놓인 셀 경계가 벽의 진행을 막는다. 벽이 이미 생겼는데도 전체 자화가 잘 버틸 수 있는 까닭이다.<Claim level="peer" />[^s5][^s35]
+
+여기서 ‘1대5’는 두 번 쓰였다. 첫 번째는 자석 제품의 계열이고 두 번째는 2대17형 자석 속 얇은 경계의 구조다. 경계에는 구리 등 다른 원소도 농축된다. 순수 SmCo₅ 자석 조각을 잘라 경계에 끼운 그림으로 생각하면 온도에 따른 차이를 설명하기 어렵다.
+
+<Box kind="summary">
+
+1. 결정립계는 결정 방향이 바뀌는 자리다.
+2. 셀 경계는 한 결정립 안에도 있다.
+3. 자구벽은 자화가 변하는 띠다.
+4. 핵생성과 벽 이동은 서로 다른 단계다.
+5. 경계의 국소 조성이 고정 효과를 바꾼다.
+
+</Box>
+
+<Quiz
+  q="역방향 자기장을 바꾸자 한 결정립 안에서 선이 이동했다. 원자의 배치는 그대로다. 어떤 선일 가능성이 큰가?"
+  choices={["자화 방향을 잇는 자구벽","두 결정립 사이의 경계","구리가 풍부한 셀 경계","지르코늄이 모인 판상 조직"]}
+  answer={0}
+  why="자구벽은 자화 방향의 변화만으로도 움직인다. 다른 세 구조가 움직이려면 원자 배치나 조성 분포가 변해야 한다."
+/>
+
+[^s3]: [Liu · Sm–Co high-temperature permanent magnet materials, Chinese Physics B (2019), 역사와 물성에 관한 문헌고찰](https://cpb.cpsjournals.org/article/2019/1969/cpb_28_1_017501.html) (2026-12-17 확인).
+
+[^s43]: [Unconventional magnetization textures and domain-wall pinning in Sm–Co magnets, Scientific Reports (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7713442/) (2026-12-17 확인).
+
+[^s5]: [Manufacturing Processes for Permanent Magnets, Part I — Sintering and Casting, JOM (2022)](https://link.springer.com/article/10.1007/s11837-022-05156-9) (2026-12-17 확인).
+
+[^s35]: [Pierobon 외 · Temperature dependence of magnetization processes in Sm(Co,Fe,Cu,Zr)z magnets with different nanoscale microstructures (2021)](https://doi.org/10.1063/5.0048047) (2026-12-17 확인).
