@@ -1,0 +1,168 @@
+---
+const labs = {
+  vial:{title:'약병에서 원소만 꺼내 세기',guide:'남은 용액의 부피와 그 안에 든 가돌리늄을 비교한다.',fields:[['용기 수',1000,30000,10000,1000,'개'],['평균 잔량',0.1,5,2,0.1,'mL'],['용액 농도',0.5,1,0.5,0.5,'mmol/mL']],tasks:['농도를 두 배로 바꾼다.','잔량을 절반으로 줄이면 어느 값이 처음과 같아지는가?'],note:'한 분자에 Gd 한 개를 가정한 잔량 계산이다. 환자 투여량은 다루지 않는다.'},
+  ore:{title:'원광 1톤의 세 가지 비율',guide:'품위와 원소의 분포는 서로 다른 집단의 비율이다.',fields:[['총희토류 품위',0.5,10,2,0.5,'%'],['희토류 중 Gd',0.2,8,3,0.2,'%'],['전체 회수율',10,100,80,1,'%']],tasks:['Gd 비율을 6.6%로 설정한다.','품위와 회수율을 따로 바꿔 원광 속 Gd 양을 비교한다.'],note:'희토류를 모두 원소 질량으로 센 가상의 광석이다.'},
+  echo:{title:'두 물질의 밝기가 뒤집히는 순간',guide:'가상 시료 A와 B에서 같은 수의 수소핵이 내는 신호를 비교한다.',fields:[['반복시간 TR',300,5000,500,50,'ms'],['에코시간 TE',5,200,15,5,'ms']],tasks:['TR을 4,000ms로 늘린다.','TE를 늘려 어느 쪽 신호가 더 오래 남는지 살펴본다.'],note:'A의 T1과 T2는 600·60ms, B는 1,800·150ms다. 이상적인 스핀 에코 식에서 ρ를 1로 놓았다.'},
+  relax:{title:'농도와 신호를 한 곡선에 놓으면',guide:'가로축은 가상 시료의 농도, 세로축은 상대 신호다. 점이 선택한 시료다.',fields:[['시료 농도',0,10,0.25,0.05,'mmol/L'],['에코시간 TE',5,120,20,5,'ms']],tasks:['농도를 0.5로 바꿔 T1을 읽는다.','TE를 늘려 가장 밝게 보이는 농도가 어떻게 움직이는지 확인한다.'],note:'예시로 TR 500ms, R1 = 1 + 4C, R2 = 10 + 6C를 썼다. 시간 단위는 초다. 특정 의약품의 실측값과 구별한다.'},
+  subtract:{title:'움직임이 만든 가짜 경계',guide:'두 영역의 신호 차이를 본다. 오른쪽 그림에서 민트색은 증가, 주황색은 감소다.',fields:[['새 신호의 크기',0,100,100,5,'%'],['오른쪽 이동',0,2,0,1,'칸']],tasks:['새 신호를 0%로 줄인다.','오른쪽으로 한 칸 움직였다가 다시 맞춘다. 테두리는 어디로 갔을까?'],note:'원래 신호는 위 150, 아래 60이다. 최대 증가량은 각각 5와 45다. 뇌 영상의 원리를 보이는 가상 격자다.'},
+  exchange:{title:'공급이 끝난 뒤 남은 농도',guide:'혈장의 공급이 멈춘 뒤, 혈장으로 빠져나가는 속도를 비교한다.',fields:[['전달상수 Ktrans',0.01,0.4,0.1,0.01,'/분'],['세포 사이 분율',10,60,30,1,'%'],['경과 시간',0.5,10,3,0.5,'분']],tasks:['세포 사이 분율을 두 배로 늘린다.','전달상수도 두 배로 늘리면 곡선이 어떻게 달라질까?'],note:'초기 농도를 100%로 두었다. 혈장에서 새로 유입되는 물질이 없을 때에만 성립하는 단순 지수 감소다.'},
+  heat:{title:'열교환기에서 옮긴 열과 소비 전력',guide:'찬 쪽 열교환기의 입출구 온도차로 열이 이동한 속도를 계산한다.',fields:[['질량 유량',5,50,20,1,'g/s'],['입출구 온도차',0.5,5,3,0.1,'K'],['전체 입력 전력',50,400,100,5,'W']],tasks:['입력 전력만 두 배로 높인다.','온도차를 절반으로 바꾸고 냉각 능력을 비교한다.'],note:'유체의 비열은 4.18kJ/(kg·K)로 두었다. 시제품의 운전점을 예측하는 모형은 아니다.'},
+  tank:{title:'수조에 더한 가돌리늄',guide:'팔수화물과 물의 양으로 추가 투입에 따른 농도 증가를 구한다.',fields:[['더한 팔수화물',1,50,26.1,0.1,'톤'],['물의 질량',10000,80000,50000,1000,'톤']],tasks:['물의 양을 절반으로 바꾼다.','원래 들어 있던 가돌리늄 농도까지 알 수 있을까?'],note:'Gd 질량분율은 314.498/746.806이다. 희석 근사로 분모는 물의 질량만 쓴다.'},
+  price:{title:'같은 원소량의 산화물 환산가',guide:'용액 1mL와 전체 잔량에 같은 단가를 적용한다.',fields:[['잔량 합계',1,100,20,1,'L'],['산화물 단가',10,100,30,1,'달러/kg']],tasks:['2022년 연평균인 75달러로 바꾼다.','잔량을 늘려도 1mL당 환산가가 일정한지 확인한다.'],note:'농도 0.5mmol/mL, 산화물 순도와 공정 수율을 100%로 둔다. 실제 약품 구매 가격은 계산하지 않는다.'},
+  ledger:{title:'두 해의 잔량 장부 맞추기',guide:'기준안의 잔량을 네 부분으로 나눈다. 모든 값은 원소 Gd 기준이다.',fields:[['B의 용기당 잔량',0,2,1,0.1,'mL'],['별도 수거율',0,100,80,1,'%'],['분리 회수율',0,100,75,1,'%']],tasks:['잔량을 0.5mL로 줄이고 회수한 양과 미회수량을 대조한다.','잔량을 2mL로 되돌려 수거와 분리만의 효과를 살핀다.'],note:'두 해 모두 1만 개와 0.5mmol/mL를 적용했다. 폐기물에서 원소를 회수하는 가상 사례다.'},
+} as const
+interface Props { mode: keyof typeof labs }
+const { mode } = Astro.props
+const lab = labs[mode]
+---
+<figure class="gd-lab" data-mode={mode}>
+  <figcaption>{lab.title}</figcaption>
+  <div class="gd-panel">
+    <div>{lab.guide}</div>
+    <div class="gd-controls">
+      {lab.fields.map(([label,min,max,value,step,unit]) =>
+        <label><span>{label}</span><output>{value}{unit}</output>
+          <input type="range" aria-label={label} data-unit={unit} min={min} max={max} value={value} step={step}/>
+        </label>)}
+    </div>
+    <div class="gd-viz" aria-hidden="true"></div>
+    <div class="gd-result" aria-live="polite"></div>
+    <ol class="gd-tasks">{lab.tasks.map(task => <li>{task}</li>)}</ol>
+    <div class="gd-note"><span>{lab.note}</span><button type="button">초기화</button></div>
+  </div>
+</figure>
+<style>
+  .gd-lab{margin:2rem 0;border:1px solid #879ba377;border-radius:12px;overflow:hidden;font-size:1rem;line-height:1.6;word-break:keep-all;font-variant-numeric:tabular-nums}
+  .gd-lab figcaption{background:#343654;color:#fff;text-align:left;margin:0;font-weight:700;font-size:1.15rem;padding:.75rem 1.1rem}
+  .gd-panel{display:grid;gap:1rem;padding:clamp(.7rem,3vw,1.2rem);grid-template-columns:minmax(0,1fr)}
+  .gd-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.7rem 1.6rem}
+  label{display:grid;grid-template-columns:1fr auto;gap:.25rem;font-size:.97rem}
+  output,.gd-result{font-weight:700}
+  input{grid-column:1/-1;width:100%;height:24px;margin:0;accent-color:#138378;cursor:pointer}
+  .gd-viz{background:#222740;border-radius:8px}
+  .gd-viz :global(svg){display:block;width:100%;max-height:300px;margin:auto;font:15px system-ui,sans-serif}
+  .gd-lab .gd-tasks{font-size:.94rem;margin:0;padding-left:1.4rem}
+  .gd-note{display:flex;align-items:center;gap:.8rem;font-size:.91rem}
+  button{font:inherit;padding:.45rem .7rem;color:inherit;background:transparent;border:1px solid #82989a;border-radius:7px;white-space:nowrap;cursor:pointer}
+  button:hover{background:#10685c;color:white}
+</style>
+<script>
+for (const root of document.querySelectorAll<HTMLElement>('.gd-lab')) {
+  const inputs=Array.from(root.querySelectorAll('input'))
+  const viz=root.querySelector<HTMLElement>('.gd-viz')!
+  const result=root.querySelector<HTMLElement>('.gd-result')!
+  const mint='#70e6ca', gold='#ffc273', ink='#f0f7f8'
+  const fmt=(n:number,d=2)=>n.toLocaleString('ko-KR',{maximumFractionDigits:d})
+  const label=(x:number,y:number,s:string,c=ink,anchor='start')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${c}">${s}</text>`
+  const line=(x1:number,y1:number,x2:number,y2:number,c='#54727e')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}"/>`
+  const path=(points:string[],c:string)=>`<polyline points="${points.join(' ')}" stroke="${c}" stroke-width="3" fill="none"/>`
+  function update(){
+    const [a,b,c]=inputs.map(i=>{
+      const value=i.value+i.dataset.unit
+      i.closest('label')!.querySelector('output')!.value=value
+      i.setAttribute('aria-valuetext',value)
+      return i.valueAsNumber
+    })
+    let svg='',out='',height=212
+    function bars(rows:[string,number,string][],max:number){
+      height=rows.length*61+15
+      rows.forEach(([name,v,unit],i)=>{
+        const y=29+i*61, color=i===1?gold:mint
+        svg+=label(18,y,name)+label(382,y,fmt(v,3)+unit,color,'end')+
+          `<rect x="18" y="${y+10}" width="364" height="10" rx="5" fill="#414966"/><rect x="18" y="${y+10}" width="${364*v/max}" height="10" rx="5" fill="${color}"/>`
+      })
+    }
+
+    const gd=157.249,oxide=362.498
+    function plot(f:(x:number)=>number,x:number,end:string){
+      svg=line(51,19,51,175)+line(51,175,377,175)+line(51,97,377,97)+label(43,24,'100%',ink,'end')+label(43,102,'50%',ink,'end')+label(51,197,'0')+label(377,197,end,ink,'end')
+      svg+=path(Array.from({length:161},(_,i)=>(51+i*326/160)+','+(175-156*f(i/16))),mint)
+      const px=51+x*32.6,py=175-156*f(x)
+      svg+=line(px,py,px,175,gold)+'<circle cx="'+px+'" cy="'+py+'" r="5" fill="'+gold+'"/>'
+    }
+    switch(root.dataset.mode){
+      case 'vial': {
+        const total=a*b*c/1000
+        bars([['가돌리늄',total*gd/1000,'kg']],150*gd/1000)
+        out='한 용기에 Gd '+fmt(b*c*gd,3)+'mg이 남는다. 전체 '+fmt(a*b/1000)+'L에 '+fmt(total)+'mol, 원소 질량은 '+fmt(total*gd/1000,6)+'kg이다.'
+        break
+      }
+      case 'ore': {
+        const v=a*b/10, got=v*c/100
+        bars([['원광 안의 Gd',v,'kg'],['제품으로 간 Gd',got,'kg'],['손실',v-got,'kg']],v)
+        out='희토류 '+fmt(a*10)+'kg 중 가돌리늄은 '+fmt(v,4)+'kg이다. 그중 '+fmt(got*1000,2)+'g을 얻는다.'
+        break
+      }
+      case 'echo': {
+        const signal=(u:number,v:number)=>(1-Math.exp(-a/u))*Math.exp(-b/v)
+        const x=signal(600,60),y=signal(1800,150)
+        ;[x,y].forEach((v,i)=>{
+          const k=String(Math.round(v*255)),cx=108+i*184
+          svg+='<rect x="'+(cx-79)+'" y="14" width="158" height="148" rx="12" fill="black"/><circle cx="'+cx+'" cy="88" r="58" fill="rgb('+k+','+k+','+k+')"/>'+label(cx,190,(i?'B   ':'A   ')+fmt(100*v,2)+'%',ink,'middle')
+        })
+        out='A의 신호는 '+fmt(x,4)+', B는 '+fmt(y,4)+'다. '+(x>y?'A':'B')+'가 더 밝다. 두 신호의 차이는 '+fmt(Math.abs(x-y),4)+'다.'
+        break
+      }
+      case 'relax': {
+        const f=(x:number)=>(1-Math.exp(-0.5*(1+4*x)))*Math.exp(-b*(10+6*x)/1000)
+        plot(f,a,'10 mmol/L')
+        out='R1은 초당 '+fmt(1+4*a)+', T1은 '+fmt(1000/(1+4*a),1)+'ms다. TE '+b+'ms에서 신호는 기준 최대치의 '+fmt(100*f(a),3)+'%다.'
+        break
+      }
+      case 'subtract': {
+        const val=(x:number,y:number,g:number)=>x>=2&&x<=6?(y>=1&&y<=3?150+5*g:y>=5&&y<=7?60+45*g:0):0
+        let hi=0,lo=0
+        for(let i=0;i<3;i++){
+          const left=10+130*i
+          svg+=label(left+59,30,['조영 전','조영 후','후 − 전'][i],ink,'middle')
+          for(let y=0;y<9;y++)for(let x=0;x<9;x++){
+            const pre=val(x,y,0),post=val(x-b,y,a/100),diff=post-pre
+            hi=Math.max(hi,diff);lo=Math.min(lo,diff)
+            const k=Math.round(i?post:pre)
+            const fill=i===2?(diff>0?mint:gold):'rgb('+k+','+k+','+k+')'
+            svg+='<rect x="'+(left+x*13)+'" y="'+(45+y*13)+'" width="13" height="13" fill="'+fill+'" opacity="'+(i===2?Math.sqrt(Math.abs(diff)/155):1)+'"/>'
+          }
+        }
+        svg+=label(200,191,'최솟값 '+fmt(lo)+'    /    최댓값 +'+fmt(hi),ink,'middle')
+        out='같은 조직의 실제 증가는 위 +'+fmt(5*a/100)+', 아래 +'+fmt(45*a/100)+'다. '+(b?b+'칸 밀리면서 격자의 차이는 '+fmt(lo)+'에서 +'+fmt(hi)+'까지 벌어진다.':'위치가 맞아 경계에 이동 흔적이 없다.')
+        break
+      }
+      case 'exchange': {
+        const k=100*a/b,f=(x:number)=>Math.exp(-k*x)
+        plot(f,c,'10분')
+        out='되돌아오는 속도상수는 분당 '+fmt(k,4)+'다. '+fmt(Math.log(2)/k,3)+'분 뒤에 절반이 된다. '+c+'분 뒤에는 '+fmt(100*f(c),4)+'%가 남는다.'
+        break
+      }
+      case 'heat': {
+        const q=4.18*a*b
+        bars([['냉장실에서 옮긴 열률',q,'W'],['입력 전력',c,'W'],['밖으로 나간 열률',q+c,'W']],q+c)
+        out='냉각 능력 '+fmt(q)+'W를 전력 '+fmt(c)+'W로 나눈 성능계수는 '+fmt(q/c)+'다. 더운 쪽으로 '+fmt(q+c)+'W가 나간다.'
+        break
+      }
+      case 'tank': {
+        const v=a*2*gd/746.806
+        bars([['팔수화물',a,'톤'],['그 안의 Gd',v,'톤'],['나머지 성분',a-v,'톤']],a)
+        out='Gd '+fmt(v,3)+'톤을 물 '+fmt(b)+'톤에 더하면 농도는 약 '+fmt(1e6*v/b,2)+'ppm 증가한다.'
+        break
+      }
+      case 'price': {
+        const mass=a*oxide/4000
+        bars([['Gd',a*gd/2000,'kg'],['산화물 환산량',mass,'kg']],mass)
+        out='1mL당 '+fmt(oxide*b/4000000,6)+'달러다. 전체는 산화물 '+fmt(mass,6)+'kg에 해당하며 약 '+fmt(mass*b)+'달러다.'
+        break
+      }
+      case 'ledger': {
+        const base=10*gd,left=base*a/2,taken=left*b/100,got=taken*c/100
+        bars([['발생을 피한 양',base-left,'g'],['별도 수거 밖',left-taken,'g'],['분리하지 못한 양',taken-got,'g'],['원료로 회수',got,'g']],base)
+        out='회수한 양은 '+fmt(got,3)+'g, 미회수량은 '+fmt(left-got,3)+'g이다. 예방과 회수를 합하면 기준안의 '+fmt(100*(base-left+got)/base,2)+'%다. 수거율 '+b+'%와 분리율 '+c+'%를 차례로 적용했다.'
+        break
+      }
+    }
+    viz.innerHTML=`<svg viewBox="0 0 400 ${height}">${svg}</svg>`
+    result.textContent=out
+  }
+  root.addEventListener('input',update)
+  root.querySelector('button')!.addEventListener('click',()=>{inputs.forEach(i=>i.value=i.defaultValue);update()})
+  update()
+}
+</script>

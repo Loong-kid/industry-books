@@ -1,0 +1,49 @@
+---
+title: "부피에서 원소량으로, 원소량에서 가격으로"
+part: ap
+order: 101
+label: A
+question: "계산기의 결과를 종이 한 장으로 검산하려면 어디서 시작할까?"
+goals: ["질량과 물질량의 배율을 직접 점검한다.","원소와 화합물 사이의 환산 방향을 고른다."]
+status: draft
+updated: 2026-12-18
+asOf: 2026-12-18
+---
+
+## 단위가 지워지는 순서
+
+Gd 한 원자를 포함한 착물의 농도가 0.5mmol/mL라고 하자. 1몰은 1,000밀리몰이다. 몰질량을 g/mol로 적은 수치는 mg/mmol로 적어도 같다. 따라서 1mL × 0.5mmol/mL × 157.249mg/mmol = 78.6245mg이다. 이 계산에는 약병에 표시된 착물 전체의 질량을 넣지 않는다.<Claim level="official" />[^s1][^s17]
+
+| 출발점 | 곱하거나 나눌 값 | 도착점 |
+|---|---|---|
+| 잔량 mL × 용기 수 | 농도 mmol/mL를 곱한다 | Gd mmol |
+| Gd mmol | 157.249를 곱한다 | Gd mg |
+| Gd mg | 1,000,000으로 나눈다 | Gd kg |
+| Gd kg | 362.498 ÷ 314.498을 곱한다 | 순수 Gd₂O₃ kg |
+| Gd₂O₃ kg | 산화물 1kg당 가격을 곱한다 | 원료 환산액 |
+
+산소 16, 수소 1.008, 황 32.06으로 놓으면 팔수화물의 몰질량은 314.498 + 3 × (32.06 + 64) + 8 × 18.016 = 746.806g/mol이다. 1kg을 사면 Gd는 약 421g이다. 산화물 1kg의 약 868g과 차이가 난다.<Claim level="official" />[^s1][^s200]
+
+## 서로 바꾸면 안 되는 두 농도
+
+[19장](../tank/)의 질량 ppm은 용액 1kg에 들어 있는 원소 mg이다. [7장](../relaxivity/)의 mmol/L는 용액 1L에 든 물질량이다. 질량 ppm을 mmol/L로 만들려면 용액의 밀도 kg/L를 곱하고 Gd의 mg/mmol로 나눈다. 묽은 수용액에서 밀도를 1kg/L로 가정하는 경우와 농축 제품을 구별한다.[^calc]
+
+## 시간과 에너지
+
+- T1을 ms로 읽었으면 1,000으로 나누어 초로 바꾼 뒤 역수를 취한다. 500ms이면 R1은 초당 2다. 스핀 에코의 지수 안에서는 TR과 T1, TE와 T2의 단위끼리 맞춘다.<Claim level="peer" />[^s62]
+- 온도 **차이** 1K는 섭씨 온도 차이 1도다. 절대 온도 293K를 섭씨로 적으면 19.85℃다. 냉각 능력 1W는 매초 옮기는 열 1J에 해당한다.<Claim level="peer" />[^s32][^s123]
+- 하천의 ng/L와 L/s를 곱한 뒤 86,400초를 곱하고 10억으로 나누면 g/일이다. 하루 내내 농도와 유량이 일정할 때의 식이다.[^calc]
+
+[^s1]: [국제원자량위원회(CIAAW) · Gadolinium, 2024년 개정 원자량과 동위원소 조성](https://www.ciaaw.org/gadolinium.htm) (2026-12-18 확인).
+
+[^s17]: [DailyMed · DOTAREM, 가도테레이트 메글루민 허가 설명서, 함량과 일회용 용기](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=82b83e61-6af8-4225-aa39-8cbf206f65b0) (2026-12-18 확인).
+
+[^s200]: [CIAAW · Standard Atomic Weights, 산소 원자량 구간](https://www.ciaaw.org/atomic_weights4.htm) (2026-12-18 확인).
+
+[^calc]: 본문에 명시한 조건에 따른 예시 계산이다. 실제 생산·측정 자료나 거래 견적과 구별한다(2026-12-18).
+
+[^s62]: [Neural Network in the Analysis of the MR Signal, 스핀 에코와 TR·TE](https://pmc.ncbi.nlm.nih.gov/articles/PMC9861169/) (2026-12-18 확인).
+
+[^s32]: [A Short Review on the Evolution of Magnetocaloric La(Fe,Si)₁₃, 금속 Gd 기준 물성에 관한 문헌고찰](https://pmc.ncbi.nlm.nih.gov/articles/PMC10938420/) (2026-12-18 확인).
+
+[^s123]: [Development and experimental results from a 1 kW prototype AMR, 구형 Gd 충전층의 시험 결과](https://www.sciencedirect.com/science/article/pii/S014070071300234X) (2026-12-18 확인).

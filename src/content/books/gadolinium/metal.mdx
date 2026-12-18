@@ -1,0 +1,64 @@
+---
+title: "손바닥의 온도에서 달라지는 금속"
+part: p4
+order: 16
+question: "같은 가돌리늄에 자석을 가까이했는데 왜 온도계 눈금이 올라갈까?"
+goals: ["가돌리늄 금속과 용액 속 이온의 자성을 구별한다.","자기장을 바꿀 때 열이 드나드는 조건을 설명한다."]
+status: draft
+updated: 2026-12-18
+asOf: 2026-12-18
+---
+
+20℃ 안팎의 금속 조각 두 개를 생각해 보자. 하나는 약간 차갑고 하나는 따뜻하다. 손에 올리면 두 조각 모두 단단하지만 가돌리늄 내부에서 수많은 전자가 서로 방향을 맞추는 방식은 이미 달라졌을 수 있다. 가돌리늄의 녹는점은 1,313℃인데 강자성 질서가 사라지는 온도는 약 293K, 섭씨로 약 20℃다. <Claim level="peer" />[^s2][^s32]
+
+## 한 원자의 자석이 금속 전체로 이어질 때
+
+[3장](../electrons/)의 4f 전자는 원자 가까이에 머물며 큰 자기 모멘트를 만든다. 금속에서는 여러 원자 사이로 퍼져 움직이는 전자들이 멀리 떨어진 모멘트 사이의 상호작용을 매개한다. 충분히 차가우면 외부에서 방향을 지정하지 않아도 많은 모멘트가 같은 쪽을 향하는 영역이 생긴다. 이런 영역을 <Term en="magnetic domain" tip="자화 방향이 내부에서 대체로 일치하는 영역이다.">자구</Term>라 한다.<Claim level="peer" />[^s79][^s32]
+
+자구마다 방향이 다르면 금속 전체의 자화는 작을 수 있다. 온도를 높이면 열운동이 질서를 흐트러뜨린다. 자발적인 강자성 질서가 사라지는 경계가 <Term en="Curie temperature" tip="강자성체의 자발적인 장거리 자기 질서가 사라지는 온도다.">퀴리 온도</Term>다. 그 위에서도 외부 자기장을 걸면 자화가 생긴다. 묽은 조영제 속 이온에는 금속 결정처럼 정렬을 매개할 전자 구조가 없다.<Claim level="peer" />[^s32][^s79][^s70]
+
+## 같은 방향으로 줄을 세우는 비용
+
+퀴리 온도 근처에서는 자기장을 바꾸면 모멘트가 정렬되는 정도도 크게 달라진다. 방향을 제각기 고를 수 있는 경우의 수가 줄어들면 자기적 엔트로피가 작아진다. 이때 밖으로 열을 내보낼 시간이 있었는지가 온도계의 눈금을 결정한다.<Claim level="peer" /> <Claim level="official" />[^s32][^s124]
+
+- 열교환을 거의 막고 손실도 작게 유지하면 전체 엔트로피는 대략 일정하다. 자기적 몫이 줄어든 만큼 격자 진동 등의 몫이 커지면서 온도가 올라간다.
+- 온도가 일정하도록 외부와 열을 교환시키면 정렬되는 동안 열을 밖으로 내보낼 수 있다. 그 뒤 열길을 끊고 자기장을 낮추면 재료가 차가워진다.
+
+이처럼 자기장 변화에 따라 온도나 엔트로피가 달라지는 현상이 <Term en="magnetocaloric effect" tip="자성 물질의 자기장을 바꿀 때 나타나는 열역학적 변화다.">자기열량 효과</Term>다. 자석을 고정해 둔 채 기다리기만 해서는 냉각을 반복할 수 없다.<Claim level="official" />[^s76][^s124]
+
+## 기록이 큰 합금이 냉장고에서도 앞설까
+
+1997년 페차르스키와 그슈나이드너는 Gd₅Si₂Ge₂에서 거대한 자기열량 효과를 보고했다. 이런 계열에서는 결정 구조와 자기 질서가 함께 바뀌며 큰 변화를 얻을 수 있다. 다만 자기장을 올릴 때와 내릴 때 변화가 서로 다른 지점에서 일어나는 이력이 있으면 한 주기에서 에너지가 소모된다. 냉장고에는 한 번의 큰 온도 변화와 매초 되풀이할 수 있는 변화가 둘 다 중요하다.<Claim level="peer" />[^s75][^s122]
+
+<Box kind="summary">
+
+1. 순금속의 퀴리 온도는 실온에 가깝다.
+2. 자구끼리 자화가 상쇄될 수 있다.
+3. 자기장은 모멘트의 방향을 정돈한다.
+4. 열교환 조건에 따라 온도 변화가 달라진다.
+5. 반복 작동에서는 이력 손실도 중요하다.
+
+</Box>
+
+<Quiz
+  q="가돌리늄 금속이 퀴리 온도를 조금 넘었을 때 사라지는 것은?"
+  choices={["자발적인 장거리 자기 질서","금속을 구성하는 결정 격자","원자핵의 양성자와 중성자","외부 자기장에 대한 모든 반응"]}
+  answer={0}
+  why="정렬이 열운동에 무너져도 개별 모멘트는 남는다. 녹는점은 훨씬 높으며 외부 자기장에 반응할 수 있다."
+/>
+
+[^s2]: [영국 왕립화학회 · Gadolinium, 발견과 명명, 물성](https://periodic-table.rsc.org/element/64/) (2026-12-18 확인).
+
+[^s32]: [A Short Review on the Evolution of Magnetocaloric La(Fe,Si)₁₃, 금속 Gd 기준 물성에 관한 문헌고찰](https://pmc.ncbi.nlm.nih.gov/articles/PMC10938420/) (2026-12-18 확인).
+
+[^s79]: [Magnetic ordering temperature of nanocrystalline Gd, 가돌리늄의 자기적 상호작용](https://pmc.ncbi.nlm.nih.gov/articles/PMC4773832/) (2026-12-18 확인).
+
+[^s70]: [Structure–relaxivity relationships, 물 교환 속도와 분자 회전의 역할](https://pmc.ncbi.nlm.nih.gov/articles/PMC3381435/) (2026-12-18 확인).
+
+[^s124]: [미국 에너지부 · Magnetocaloric Refrigerator Freezer, 자화와 열교환 주기](https://www.energy.gov/sites/prod/files/2016/04/f30/32210b_Momen_040616-1435.pdf#page=3) (2026-12-18 확인).
+
+[^s76]: [미국 에너지부 · Energy Savings Potential and R&D Opportunities for Commercial Refrigeration, 자기냉각 장치](https://www1.eere.energy.gov/buildings/publications/pdfs/corporate/commercial_refrig_report_10-09.pdf#page=159) (2026-12-18 확인).
+
+[^s75]: [Pecharsky와 Gschneidner · Giant Magnetocaloric Effect in Gd₅(Si₂Ge₂), Physical Review Letters (1997)](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.78.4494) (2026-12-18 확인).
+
+[^s122]: [Mastering hysteresis in magnetocaloric materials, 자기열량 재료의 이력과 가역성](https://pmc.ncbi.nlm.nih.gov/articles/PMC4938067/) (2026-12-18 확인).

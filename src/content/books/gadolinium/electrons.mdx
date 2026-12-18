@@ -1,0 +1,71 @@
+---
+title: "홀전자 일곱 개와 원자핵 하나"
+part: p1
+order: 3
+question: "MRI와 원자로에서 유용한 성질은 같은 곳에서 나올까?"
+goals: ["중성 원자와 3가 이온의 전자를 센다.","이온 하나의 자기 모멘트와 물질 전체의 자성을 구분한다."]
+status: draft
+updated: 2026-12-18
+asOf: 2026-12-18
+---
+
+가돌리늄 금속 덩어리와 투명한 조영제 용액, 원자로 연료에 들어가는 산화물 분말을 나란히 놓아 보자. 세 병에 모두 Gd가 적혀 있어도 서로를 대신할 수 없다. 무엇이 공통으로 남고 무엇이 주변 원자에 따라 달라지는지 보자.
+
+## 제논 다음의 전자 열 개
+
+중성 가돌리늄의 전자는 64개다. 제논까지의 전자 54개를 대괄호로 묶어 쓰면 바닥상태는 [Xe] 4f⁷ 5d¹ 6s²이다. 전자 세 개를 내놓은 Gd³⁺에는 전자가 61개 남고 제논 바깥의 배치는 4f⁷이다. [터븀의 Tb³⁺](../../terbium/electrons/)보다 4f 전자가 하나 적다.<Claim level="official" /> <Claim level="peer" />[^s3][^s4]
+
+4f 부껍질에는 궤도 일곱 개가 있다. 일곱 전자가 서로 다른 궤도를 하나씩 차지하면서 스핀의 방향을 맞춘다. 짝이 없는 전자를 홀전자라 한다. 일곱 스핀이 함께 기여하므로 이온 하나의 <Term en="magnetic moment" tip="자기장과 상호작용하는 세기와 방향을 나타내는 양이다.">자기 모멘트</Term>가 크다.<Claim level="peer" />[^s4]
+
+## 왜 용액이 영구자석이 되지 않을까
+
+작은 나침반을 탁자 위에 무작위 방향으로 고정하면 바늘은 각각 방향을 가리켜도 전체로 더한 값은 작아진다. 용액 속 가돌리늄 착물에서도 개별 모멘트와 전체의 합을 따로 본다. 외부 자기장이 있으면 열운동을 거슬러 어느 정도 정렬하지만 장을 치운 뒤에도 같은 방향을 유지하는 질서는 없다. 이런 반응이 상자성이다.<Claim level="peer" />[^s27]
+
+금속에서는 이웃 원자들이 규칙적으로 자리 잡고 서로 영향을 주면서 특정 온도 아래에서 자발적으로 같은 방향을 선호할 수 있다. [자기냉각](../metal/)에서는 이 질서가 흔들리기 쉬운 온도 부근을 이용한다.<Claim level="peer" />[^s32][^s79]
+
+## 세 가지 측정
+
+| 장치 | 중요한 부분 | 최종적으로 읽는 것 |
+|---|---|---|
+| 뇌 MRI | 이온 전자의 자기 모멘트 | 주변 수소핵의 신호 |
+| 자기냉각 실험 | 금속 원자들 사이의 자기 질서 | 온도와 이동한 열량 |
+| 수조형 입자 검출기 | 일부 동위원소의 원자핵 | 중성자 포획에 뒤따르는 빛 |
+
+Gd³⁺라는 기호는 전하 상태를 알려 준다. ¹⁵⁷Gd는 핵의 종류를 알려 준다. 앞에 붙인 157은 화학 결합으로 전자 셋을 잃어도 변하지 않는다. 3가 이온을 만들었다고 특정 동위원소만 골라낸 것도 아니다.<Claim level="official" /> [^s1][^s34][^s72]
+
+홀전자가 많아도 주변 물과 상호작용하기 어렵다면 조영 효과가 작아질 수 있다. 물이 어느 거리까지 가까워지고 얼마나 빨리 떠나는지까지 함께 정하는 것이 분자 설계의 과제다.<Claim level="peer" />[^s70]
+
+<Box kind="summary">
+
+1. 중성 가돌리늄은 전자가 64개다.
+2. 3가 이온은 4f 전자 일곱 개를 갖는다.
+3. 이온의 자기 모멘트와 영구자석의 질서는 다르다.
+4. 중성자 포획은 원자핵의 성질이다.
+5. 조영 효과에는 주변 물의 움직임도 관여한다.
+
+</Box>
+
+<Quiz
+  q="¹⁵⁷Gd가 Gd³⁺ 상태가 됐다. 양성자 수와 전자 수는 각각 얼마인가?"
+  choices={["64개와 61개","61개와 64개","64개와 67개","64개와 93개"]}
+  answer={0}
+  why="양성자는 64개로 유지되고 전자가 세 개 줄었다. 93개는 이 동위원소의 중성자 수다."
+/>
+
+[^s3]: [NIST · 원자번호 64번 가돌리늄의 바닥상태 전자배치](https://physics.nist.gov/cgi-bin/Elements/elInfo.pl?context=noframes&element=64) (2026-12-18 확인).
+
+[^s4]: [Tuning the Coordination Number of Hydroxypyridinonate-Based Gadolinium Complexes, 홀전자와 배위수](https://pmc.ncbi.nlm.nih.gov/articles/PMC3188315/) (2026-12-18 확인).
+
+[^s27]: [Safe and Informed Use of Gadolinium-Based Contrast Agents, 조영 효과와 이완율](https://pmc.ncbi.nlm.nih.gov/articles/PMC11051151/) (2026-12-18 확인).
+
+[^s32]: [A Short Review on the Evolution of Magnetocaloric La(Fe,Si)₁₃, 금속 Gd 기준 물성에 관한 문헌고찰](https://pmc.ncbi.nlm.nih.gov/articles/PMC10938420/) (2026-12-18 확인).
+
+[^s79]: [Magnetic ordering temperature of nanocrystalline Gd, 가돌리늄의 자기적 상호작용](https://pmc.ncbi.nlm.nih.gov/articles/PMC4773832/) (2026-12-18 확인).
+
+[^s1]: [국제원자량위원회(CIAAW) · Gadolinium, 2024년 개정 원자량과 동위원소 조성](https://www.ciaaw.org/gadolinium.htm) (2026-12-18 확인).
+
+[^s34]: [NIST 중성자연구센터 · Neutron Cross Sections, 동위원소별 열중성자 흡수 단면적 취합표](https://www.ncnr.nist.gov/resources/activation/scattering_table.html) (2026-12-18 확인).
+
+[^s72]: [도쿄대 카블리 IPMU · 2020 연차보고서, 슈퍼카미오칸데의 첫 가돌리늄 투입](https://www.ipmu.jp/sites/default/files/imce/press/KavliIPMU_AnnualReport_2020.pdf#page=18) (2026-12-18 확인).
+
+[^s70]: [Structure–relaxivity relationships, 물 교환 속도와 분자 회전의 역할](https://pmc.ncbi.nlm.nih.gov/articles/PMC3381435/) (2026-12-18 확인).
