@@ -43,7 +43,7 @@
   <p class="sim-assume">정n각형의 꼭짓점을 0 ~ n-1로 두고, 회전 Rθ는 꼭짓점 v를 v + k(mod n)로, 뒤집기 Fk는 v를 k - v(mod n)로 옮긴다. 곧 Fk는 꼭짓점 번호의 합이 k인 쌍을 맞바꾸는 뒤집기이고, 번호 k가 축이 지나는 꼭짓점을 뜻하지는 않는다(정3각형의 F1은 0과 1을 맞바꾸고 꼭짓점 2를 지나는 축이다). 목록과 그림 아래에 축이 지나는 곳을 적었다. 표의 칸 = 행의 원소를 먼저, 열의 원소를 그다음에 한 결과. 시계 산술 mod n은 덧셈 군이다. 색은 원소마다 하나씩이다.</p>
 </div>
 <style is:global>
-  #grp-sim .grp-svg { width: 100%; height: auto; }
+  #grp-sim .grp-svg { width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
   #grp-sim .grp-svg text { font-size: 10px; fill: var(--ink-2); font-family: var(--sans); }
   #grp-sim select { width: 100%; padding: 0.3rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
   #grp-sim .grp-cell { cursor: pointer; }
@@ -67,7 +67,7 @@
       for (let k = 0; k < m; k++) { perms.push([...Array(m)].map((_, v) => (v + k) % m)); names.push(`${k}`); }
       return { n: m, perms, names, poly: m, dihedral: false };
     }
-    let g = build('D3'), sel = 1;
+    let g = build('D3'), sel = 1, hl = false; // hl: 표 강조(검은 테두리)는 칸을 누르거나 목록에서 고를 때만, 다른 곳을 누르면 끈다
     const key = (p: number[]) => p.join(',');
     function compose(a: number, b: number) { const pa = g.perms[a], pb = g.perms[b]; const r = pa.map((v) => pb[v]); return g.perms.findIndex((p) => key(p) === key(r)); }
     function table() { const T: number[][] = []; for (let a = 0; a < g.n; a++) { T.push([]); for (let b = 0; b < g.n; b++) T[a].push(compose(a, b)); } return T; }
@@ -95,24 +95,26 @@
       const dr = $('grp-draw'); dr.innerHTML = '';
       const X0 = 52, Y0 = 34, S = Math.min(38, 290 / g.n);
       const hw = 46, bw = g.names[sel].length * 9 + 10; // 행 머리글 칸 폭, 고른 이름 배지 폭
-      dr.appendChild(el('rect', { x: X0 + sel * S + (S - 1 - bw) / 2, y: Y0 - 20, width: bw, height: 17, rx: 4, fill: 'var(--ink)' }));
-      dr.appendChild(el('rect', { x: X0 - 4 - hw / 2 - bw / 2, y: Y0 + sel * S + (S - 18) / 2, width: bw, height: 17, rx: 4, fill: 'var(--ink)' }));
+      if (hl) {
+        dr.appendChild(el('rect', { x: X0 + sel * S + (S - 1 - bw) / 2, y: Y0 - 20, width: bw, height: 17, rx: 4, fill: 'var(--ink)' }));
+        dr.appendChild(el('rect', { x: X0 - 4 - hw / 2 - bw / 2, y: Y0 + sel * S + (S - 18) / 2, width: bw, height: 17, rx: 4, fill: 'var(--ink)' }));
+      }
       g.names.forEach((nm, i) => {
-        const on = i === sel;
-        dr.appendChild(el('text', { x: X0 + i * S + S / 2, y: Y0 - 7, 'text-anchor': 'middle', style: on ? 'font-weight:700;fill:var(--bg)' : 'opacity:.6' }, nm));
-        dr.appendChild(el('text', { x: X0 - 4 - hw / 2, y: Y0 + i * S + S * 0.62, 'text-anchor': 'middle', style: on ? 'font-weight:700;fill:var(--bg)' : 'opacity:.6' }, nm));
+        const on = hl && i === sel;
+        dr.appendChild(el('text', { x: X0 + i * S + S / 2, y: Y0 - 7, 'text-anchor': 'middle', style: on ? 'font-weight:700;fill:var(--bg)' : '' }, nm));
+        dr.appendChild(el('text', { x: X0 - 4 - hw / 2, y: Y0 + i * S + S * 0.62, 'text-anchor': 'middle', style: on ? 'font-weight:700;fill:var(--bg)' : '' }, nm));
       });
       for (let a = 0; a < g.n; a++) for (let b = 0; b < g.n; b++) {
         const v = T[a][b];
-        const on = a === sel || b === sel;
-        const r = el('rect', { x: X0 + b * S, y: Y0 + a * S, width: S - 1, height: S - 1, fill: col(v), class: 'grp-cell', opacity: on ? 1 : 0.22 });
-        r.addEventListener('click', () => { sel = v; ES.value = String(sel); upd(); });
+        const on = hl && (a === sel || b === sel);
+        const r = el('rect', { x: X0 + b * S, y: Y0 + a * S, width: S - 1, height: S - 1, fill: col(v), class: 'grp-cell' });
+        r.addEventListener('click', () => { sel = v; hl = true; ES.value = String(sel); upd(); });
         dr.appendChild(r);
-        if (S >= 22) dr.appendChild(el('text', { x: X0 + b * S + S / 2, y: Y0 + a * S + S * 0.65, 'text-anchor': 'middle', style: `fill:#222;pointer-events:none;${a === sel || b === sel ? 'font-weight:700' : 'opacity:.45'}` }, g.names[v]));
+        if (S >= 22) dr.appendChild(el('text', { x: X0 + b * S + S / 2, y: Y0 + a * S + S * 0.65, 'text-anchor': 'middle', style: `fill:#222;pointer-events:none;${on ? 'font-weight:700' : ''}` }, g.names[v]));
       }
       // 고른 행 · 열 띠에 굵은 테두리
-      dr.appendChild(el('rect', { x: X0 - 1.5, y: Y0 + sel * S - 1.5, width: g.n * S + 2, height: S + 2, fill: 'none', stroke: '#000', 'stroke-width': 4, rx: 3, style: 'pointer-events:none' }));
-      dr.appendChild(el('rect', { x: X0 + sel * S - 1.5, y: Y0 - 1.5, width: S + 2, height: g.n * S + 2, fill: 'none', stroke: '#000', 'stroke-width': 4, rx: 3, style: 'pointer-events:none' }));
+      if (hl) dr.appendChild(el('rect', { x: X0 - 1.5, y: Y0 + sel * S - 1.5, width: g.n * S + 2, height: S + 2, fill: 'none', stroke: '#000', 'stroke-width': 4, rx: 3, style: 'pointer-events:none' }));
+      if (hl) dr.appendChild(el('rect', { x: X0 + sel * S - 1.5, y: Y0 - 1.5, width: S + 2, height: g.n * S + 2, fill: 'none', stroke: '#000', 'stroke-width': 4, rx: 3, style: 'pointer-events:none' }));
       dr.appendChild(el('text', { x: 4, y: 10, style: 'font-size:11px;opacity:.7' }, '행 = 먼저, 열 = 그다음'));
       // 다각형 그림: 원래와 옮긴 뒤
       const cx1 = 420, cx2 = 552, cy = 140, R = 50, m = g.poly;
@@ -138,8 +140,14 @@
         dr.appendChild(el('text', { x: (cx1 + cx2) / 2, y: cy + R + 54, 'text-anchor': 'middle', style: 'font-size:12px;fill:var(--ink-2)' }, `점선 = ${f.axis} · ${f.pairs} 맞바꿈`));
       }
     }
-    K.addEventListener('input', () => { g = build(K.value); sel = Math.min(1, g.n - 1); fillSel(); upd(); });
-    ES.addEventListener('input', () => { sel = +ES.value; upd(); });
+    K.addEventListener('input', () => { g = build(K.value); sel = Math.min(1, g.n - 1); hl = false; fillSel(); upd(); });
+    ES.addEventListener('input', () => { sel = +ES.value; hl = true; upd(); });
+    // 표 칸 · 원소 목록 밖을 누르면 강조를 끈다
+    document.addEventListener('click', (e) => {
+      const t = e.target as Element;
+      if (!hl || t.closest('.grp-cell, #grp-e')) return;
+      hl = false; upd();
+    });
     fillSel(); upd();
   }
 </script>
