@@ -1,0 +1,56 @@
+---
+title: "실제 견적과 인수 시험에 남은 질문"
+part: ap
+order: 104
+label: D
+question: "어떤 자료가 들어오면 마지막 장의 결론을 바꿔야 할까?"
+goals: ["가정으로 계산한 항목을 실측값으로 교체한다.","구매와 현장 시험의 근거를 기록한다."]
+status: draft
+updated: 2026-12-19
+asOf: 2026-12-19
+---
+
+## 공급사에 요청할 자료
+
+| 지금 아는 것 | 빠진 자료 | 다시 할 계산 |
+|---|---|---|
+| 특정 시료의 희토류 분포 | 채굴량, 대표 시료 품위, 단계별 회수율 | 연간 어븀 산출량 |
+| 유리의 흡수와 모드필드 지름 | 어븀 농도 단면도, 도핑 지름, 모듈별 섬유 길이 | 설치된 어븀 질량 |
+| 산화물 연평균 가격 | 원료 등급, 순도, 수율, 최소 발주량, 제조·검사 비용 | 모듈별 구입비 |
+| 폐기물 속 이론적 원소량 | 실수거량, 분석표, 재사용 가능 비율, 처리비 | 재사용과 원소 회수의 손익 |
+
+제조 이력이 없을 때는 광섬유 전체의 무게에 코어의 농도를 곱하지 않는다. 제조사의 공개 사양과 연구용 시료의 농도를 결합해 개별 제품의 조성을 확정할 수도 없다.<Claim level="peer" /> <Claim level="press" />[^s10][^s46]
+
+## 선적일에 다시 확인할 문서
+
+[21장](../controls/)의 근거는 중국의 2025년 제57호·제70호와 2026년 제58호다. 선적 시점에 유효한 원문과 후속 문서, 수출국·경유국·수입국, 품목의 형태와 조성, 최종 사용자와 용도를 거래별로 기록한다. 2027년 1월 10일 이후 상태는 이 세 문서에서 추정하지 않았다.<Claim level="official" />[^s41][^s44][^s42]
+
+## 광망을 인수하기 전
+
+1. 실제 중계소 좌표와 수동 구간의 양방향 접속 기록을 받는다. 거리마다 다른 손실로 [부록 A](../units/)의 표를 다시 채운다.
+2. 최저·최고 온도와 부하 상태별로 채널당 이득, 잡음지수, 총출력 한도를 요청한다. 규격의 전형값과 보증 상한을 구분한다.
+3. 채널을 빼고 넣을 때 남은 채널의 순간 최고·최저 출력과 회복 시간을 확인한다.
+4. 송신기 자체의 잡음, 필터를 통과한 대역 내 잡음, 최소 허용 OSNR의 기준 폭을 통일한다.
+5. 실제 변조와 오류 정정 조건에서 채널별 오류율을 측정한다. 최악의 채널을 따로 기록한다.<Claim level="official" /> [^s14][^s15][^s22][^s24]
+
+[25장](../ledger/)의 아홉 대 안은 동일 잡음지수 5.2dB에서 여유가 약 0.04dB에 불과하다. 반올림한 상수나 계측 불확도가 결론을 바꿀 수 있는 크기다. 실측 오차 범위가 합격선에 걸친다면 계산기에 뜬 통과 표시만으로 인수하지 않는다.[^calc]
+
+[^s10]: [Benefit of Rare-Earth Smart Doping and Material Nanostructuring, 어븀 첨가 광섬유의 제조와 비교](https://pmc.ncbi.nlm.nih.gov/articles/PMC5359192/) (2026-12-19 확인).
+
+[^s46]: [코히런트 · L-Band Erbium Doped Fibers, 코어 흡수와 모드필드 지름](https://www.coherent.com/resources/datasheet/components-and-accessories/specialty-optical-fibers/edfl-980-hp-spec-202011122120.pdf#page=1) (2026-12-19 확인).
+
+[^s41]: [중국 상무부·해관총서 · 2025년 제57호, 어븀 관련 품목 1C910](https://www.mofcom.gov.cn/zcfb/blgg/art/2025/art_1ace3f9f948845758206ad0be6869161.html) (2026-12-19 확인).
+
+[^s44]: [중국 상무부·해관총서 · 2025년 제70호, 제57호 등의 시행 중단](https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/art/2025/art_da147202d0934ddebe252772e95ed7b3.html) (2026-12-19 확인).
+
+[^s42]: [중국 상무부·해관총서 · 2026년 제58호, 일부 공고의 시행 중단 연장](https://www.mofcom.gov.cn/zfxxgk/gkml/art/2026/art_49ee4b8ac7f14aa892b9e66c14f7a328.html) (2026-12-19 확인).
+
+[^s14]: [ITU-T G.661 (2025) · 광증폭기의 정의와 시험 방법](https://www.itu.int/rec/dologin_pub.asp?id=T-REC-G.661-202505-I%21%21PDF-E&lang=e&type=items#page=11) (2026-12-19 확인).
+
+[^s15]: [ITU-T G Supplement 39 (2025년 10월) · 광시스템 설계와 공학적 고려 사항](https://www.itu.int/epublications/en/publication/itu-t-g-suppl-39-2025-10-optical-system-design-and-engineering-considerations) (2026-12-19 확인).
+
+[^s22]: [ITU-T G.698.2 (2018) · 증폭 다채널 광망과 광신호 대 잡음비의 기준 대역폭](https://www.itu.int/rec/dologin_pub.asp?id=T-REC-G.698.2-201811-I%21%21PDF-E&lang=e&type=items#page=29) (2026-12-19 확인).
+
+[^s24]: [Optica OFC · 광증폭기 연쇄에서 채널 변화에 따른 과도응답](https://opg.optica.org/abstract.cfm?origin=search&uri=ofc-1998-WJ5) (2026-12-19 확인).
+
+[^calc]: 본문에 명시한 조건에 따른 예시 계산이다. 실제 생산·측정 자료나 거래 견적과 구별한다(2026-12-19).

@@ -1,0 +1,61 @@
+---
+title: "유리 한 가닥을 함께 쓰는 마흔 개의 빛"
+part: p3
+order: 11
+question: "단일모드 광섬유에 어떻게 신호를 마흔 개나 보낼까?"
+goals: ["공간 모드와 채널의 차이를 설명한다.","주파수 간격을 파장 간격으로 바꾼다."]
+status: draft
+updated: 2026-12-19
+asOf: 2026-12-19
+---
+
+해진은 광섬유 단면도에 동그라미를 하나 그렸다. 영업팀이 팔 수 있다는 회선은 마흔 개다. 마흔 개를 그리려면 단면도에서 눈을 돌려 빛의 스펙트럼을 그려야 한다.
+
+단일모드라는 말은 사용하는 파장에서 코어를 따라갈 수 있는 빛의 공간 분포에 관한 말이다. 중심 주파수가 다른 여러 빛이 각자 기본 공간 모드로 진행할 수 있다. 송신 쪽에서 여러 빛을 한 가닥에 합치고 수신 쪽에서 파장에 따라 가르는 기술을 <Term en="wavelength division multiplexing, WDM" tip="서로 다른 파장의 빛에 각각 정보를 실어 한 광경로로 보내는 방식이다.">파장분할다중화</Term>라고 부른다.<Claim level="official" />[^s11][^s13][^s15]
+
+## 좌표의 원점은 193.1THz
+
+국제전기통신연합의 고밀도 파장분할다중화 규격은 193.1THz를 기준으로 삼는다. 고정 간격이 50GHz인 격자라면 중심 주파수는 **193.1 + 0.05 × n** THz다. n은 음수도 포함하는 정수다. 서로 다른 회사의 필터와 레이저가 어느 주파수에서 만나야 할지 정하는 약속이다.<Claim level="official" />[^s13]
+
+해진은 n을 0부터 39까지 배정했다. 마지막 중심은 195.05THz다. 원점에서 끝까지는 간격이 서른아홉 번 들어가므로 두 중심의 차는 1.95THz다. 채널마다 폭 50GHz짜리 칸 하나를 온전히 배정한다면 바깥 경계 사이의 폭은 2THz다.[^calc]
+
+<ErLab mode="grid" />
+
+진공 파장을 nm로 구하려면 299,792.458을 THz 단위 주파수로 나눈다. 양 끝은 약 1,552.52nm와 1,537.00nm다. 주파수가 올라갈수록 파장은 짧아진다. 1,550nm 근처의 50GHz는 약 0.40nm이고 다른 파장에서는 이 값도 달라진다.<Claim level="official" />[^s90][^calc]
+
+## 칸의 폭과 정보량
+
+통상 C대역은 1,530~1,565nm, 그 옆 L대역은 1,565~1,625nm를 가리킨다. 해진의 중심 주파수들은 C대역 안에 든다. 같은 어븀을 써도 증폭 섬유의 길이와 반전 분포, 필터에 따라 실용적인 이득을 내는 범위가 달라진다. L대역을 더 쓰려면 그쪽의 이득과 잡음도 따로 확인한다.<Claim level="official" />  <Claim level="press" />[^s15][^s18][^s46]
+
+50GHz라는 칸 하나가 초당 500억 비트를 보장할까. 초당 심벌 수와 한 심벌에 싣는 비트 수, 오류 정정에 쓴 몫을 알아야 순수한 전송률이 나온다. 신호의 양쪽 끝이 필터를 거치며 잘리지 않는지도 봐야 한다. 해진은 이 단계에서 채널의 위치만 확정했다.<Claim level="official" />[^s15]
+
+<Box kind="summary">
+
+1. 한 공간 모드에 여러 파장을 실을 수 있다.
+2. 고밀도 격자의 기준은 193.1THz다.
+3. 중심 40개 사이에는 간격이 39개다.
+4. 같은 주파수 간격도 파장 간격은 달라진다.
+5. 순전송률에는 변조와 오류 정정 조건이 필요하다.
+
+</Box>
+
+<Quiz
+  q="50GHz 간격으로 연속한 40개 채널에서 처음과 마지막 중심의 주파수 차는?"
+  choices={["1.95THz","2.00THz","2.05THz","1.90THz"]}
+  answer={0}
+  why="간격은 39개다. 2.00THz는 양 끝의 반 칸씩도 포함해 40칸을 모두 센 폭이다."
+/>
+
+[^s11]: [국제전기통신연합 · ITU-T G.652 (2024), 단일모드 광섬유와 케이블 특성](https://www.itu.int/epublications/publication/itu-t-g-652-2024-08-characteristics-of-a-single-mode-optical-fibre-and-cable) (2026-12-19 확인).
+
+[^s13]: [ITU-T G.694.1 (2020) · 고밀도 파장분할다중화의 주파수 격자](https://www.itu.int/rec/dologin_pub.asp?id=T-REC-G.694.1-202010-I%21%21PDF-E&lang=e&type=items#page=11) (2026-12-19 확인).
+
+[^s15]: [ITU-T G Supplement 39 (2025년 10월) · 광시스템 설계와 공학적 고려 사항](https://www.itu.int/epublications/en/publication/itu-t-g-suppl-39-2025-10-optical-system-design-and-engineering-considerations) (2026-12-19 확인).
+
+[^calc]: 본문에 명시한 조건에 따른 예시 계산이다. 실제 생산·측정 자료나 거래 견적과 구별한다(2026-12-19).
+
+[^s90]: [NIST · 국제단위계의 기본 상수, 빛의 속도와 플랑크 상수](https://www.nist.gov/si-redefinition/meet-constants) (2026-12-19 확인).
+
+[^s18]: [RP Photonics Encyclopedia · Erbium-doped Fiber Amplifiers, 펌프와 이득 대역](https://www.rp-photonics.com/erbium_doped_fiber_amplifiers.html) (2026-12-19 확인).
+
+[^s46]: [코히런트 · L-Band Erbium Doped Fibers, 코어 흡수와 모드필드 지름](https://www.coherent.com/resources/datasheet/components-and-accessories/specialty-optical-fibers/edfl-980-hp-spec-202011122120.pdf#page=1) (2026-12-19 확인).

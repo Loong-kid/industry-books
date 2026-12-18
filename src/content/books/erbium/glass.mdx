@@ -1,0 +1,63 @@
+---
+title: "유리관 안쪽에 어븀을 심는 법"
+part: p2
+order: 6
+question: "같은 양을 넣고도 한쪽 섬유의 성능이 떨어지는 이유는 무엇일까?"
+goals: ["유리 모재에서 증폭용 광섬유가 만들어지는 과정을 설명한다.","코어 지름과 모드필드 지름과 흡수계수를 구분한다."]
+status: draft
+updated: 2026-12-19
+asOf: 2026-12-19
+---
+
+해진이 받은 규격서에는 한쪽에 1,530nm 부근에서 미터당 25dB, 다른 쪽에 1,550nm에서 5.5μm라고 적혀 있다. 두 숫자로 어븀 함량을 구하려던 구매팀은 막혔다. 하나는 빛이 얼마나 줄었는지, 다른 하나는 빛이 얼마나 넓게 퍼지는지 적은 값이었다.<Claim level="press" />[^s46]
+
+## 가운데가 나중에 채워지는 유리봉
+
+광섬유 가운데에서 빛을 주로 안내하는 부분을 <Term en="core" tip="주변과 굴절률이 달라 빛을 가두고 전달하는 광섬유의 중심 영역이다.">코어</Term>, 주위를 둘러싼 유리를 클래딩이라 한다. 처음부터 머리카락만 한 실에 어븀을 주입하는 대신 굵은 유리 모재에 원하는 단면을 만들고 가열해 가늘게 뽑을 수 있다. <Claim level="peer" />[^s77][^s10]
+
+대표적인 제조법 하나는 회전하는 실리카 유리관 안에 기체 원료를 흘려보내며 바깥에서 가열하는 변형 화학기상증착법이다. 관 안쪽에 유리층을 쌓다가 코어가 될 부분에는 미세한 구멍이 있는 층을 만든다. 여기에 어븀 성분이 든 용액을 스며들게 한다. 이후 치밀한 유리로 만들고 가운데 구멍을 닫으면 관의 안쪽이 봉의 중심이 된다.<Claim level="peer" />[^s10]
+
+## 더 많이 넣을수록 손해가 나는 구간
+
+어븀 이온을 더 넣으면 같은 길이에서 더 많은 펌프 빛을 흡수할 수 있다. 그러나 들뜬 이온 둘이 아주 가까우면 한쪽이 에너지를 잃고 다른 쪽이 더 높은 상태로 올라가기도 한다. 신호를 키울 수 있던 이온 둘이 같은 순간에 줄어든다. 농도가 높아지면서 유용한 발광이 약해지는 현상이 <Term en="concentration quenching" tip="발광 중심이 가까워지며 원하지 않는 에너지 이동과 손실이 커지는 현상이다.">농도 소광</Term>이다.<Claim level="peer" /> [^s61][^s71]
+
+알루미늄을 함께 넣으면 희토류가 유리에 잘 분산되도록 돕고 국소 환경과 이득 대역도 바꿀 수 있다. 나노입자를 이용해 주변 구조를 조절하는 연구도 있다. 특정 연구용 섬유들의 코어에서 보고한 어븀 농도는 질량 기준 160~470ppm이었다. 모든 상용 섬유의 규격을 이 범위로 정할 근거는 없다. <Claim level="peer" />[^s100][^s10]
+
+## 규격서의 두 숫자로 돌아가기
+
+코히런트의 L대역용 제품 자료에는 1,530nm 부근 코어 흡수 25.0 ± 2.0dB/m와 1,550nm의 모드필드 지름 5.5 ± 0.5μm가 함께 적힌 예가 있다. 흡수는 펌프로 들뜨게 하기 전 그 파장의 빛을 얼마나 빼앗는지 보여 준다. 작동 중 이득과 부호만 바꿔 끼울 수 없다.<Claim level="press" /> [^s46][^s82]
+
+모드필드는 빛의 공간 분포다. 가장자리가 코어 밖까지 이어질 수 있고 파장에 따라서도 달라진다. [원소 재고](../inventory/)를 계산하려면 어븀이 실제로 퍼진 물리적 영역과 농도 분포가 따로 필요하다. 접속할 때는 오히려 양쪽의 빛 분포가 얼마나 잘 겹치는지가 중요하다.[^s116]
+
+<Box kind="summary">
+
+1. 유리관 안쪽이 모재 중심이 될 수 있다.
+2. 어븀의 분포는 제조 공정에 달려 있다.
+3. 가까운 이온끼리는 에너지를 주고받는다.
+4. 흡수계수는 작동 중 이득과 다르다.
+5. 모드필드 지름은 빛의 크기를 나타낸다.
+
+</Box>
+
+<Quiz
+  q="규격서의 모드필드 지름 5.5μm로 가장 직접적으로 비교할 대상은?"
+  choices={["다른 섬유에서 같은 파장의 빛이 퍼진 폭","어븀이 첨가된 부분의 실제 지름","유리를 뽑기 전 모재의 외경","완성된 광섬유의 보호 피복 두께"]}
+  answer={0}
+  why="모드필드는 빛의 분포를 나타낸다. 유리 속에 어븀 원자가 들어간 영역과 정확히 일치할 필요가 없다."
+/>
+
+[^s46]: [코히런트 · L-Band Erbium Doped Fibers, 코어 흡수와 모드필드 지름](https://www.coherent.com/resources/datasheet/components-and-accessories/specialty-optical-fibers/edfl-980-hp-spec-202011122120.pdf#page=1) (2026-12-19 확인).
+
+[^s77]: [FOA · Optical Fiber, 코어와 클래딩, 감쇠와 분산](https://www.foa.org/tech/ref/basic/fiber.html) (2026-12-19 확인).
+
+[^s10]: [Benefit of Rare-Earth Smart Doping and Material Nanostructuring, 어븀 첨가 광섬유의 제조와 비교](https://pmc.ncbi.nlm.nih.gov/articles/PMC5359192/) (2026-12-19 확인).
+
+[^s61]: [Comparison of 1480 nm and 980 nm-pumped Gallium-Erbium fiber amplifier, 준안정 상태와 이온 간 상호작용](https://pmc.ncbi.nlm.nih.gov/articles/PMC11116936/) (2026-12-19 확인).
+
+[^s71]: [Optica · 어븀을 첨가한 규산염에서 가까운 이온 쌍에 의한 소광](https://opg.optica.org/abstract.cfm?uri=oaa-1992-WE4) (2026-12-19 확인).
+
+[^s100]: [Optica · 광증폭기용 희토류 첨가 유리와 알루미나의 역할](https://opg.optica.org/abstract.cfm?uri=OAM-1991-MT2) (2026-12-19 확인).
+
+[^s82]: [RP Photonics · Fiber Amplifiers 2, 흡수·방출 단면적과 모드의 중첩](https://www.rp-photonics.com/tutorial_fiber_amplifiers2.html) (2026-12-19 확인).
+
+[^s116]: [RP Photonics Encyclopedia · Fiber Joints, 광섬유의 모드 불일치와 접속 손실](https://www.rp-photonics.com/fiber_joints.html) (2026-12-19 확인).

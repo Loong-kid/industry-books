@@ -1,0 +1,188 @@
+---
+const labs = {
+  span:{title:'구간 끝에서 돌아오는 신호',guide:'640km를 같은 길이로 나누고 매번 손실만큼 이득을 준다.',fields:[['구간 수',5,12,8,1,'개'],['섬유 감쇠',0.16,0.25,0.2,0.01,'dB/km'],['접속 등 손실',0,4,2,0.5,'dB']],tasks:['여덟 구간을 열 구간으로 바꿔 본다.','도착 출력이 같은데도 가장 약해진 순간의 전력은 어떻게 달라질까?'],note:'한 채널의 신호만 그렸다. 세로선은 증폭기, 빗금은 선로와 접속부의 손실이다.'},
+  ore:{title:'원광 1톤에서 어븀까지',guide:'희토류 전체의 함량과 그 안에서 어븀이 차지하는 비중을 차례로 적용한다.',fields:[['원광 중 희토류',0.5,5,2,0.5,'%'],['희토류 중 어븀',1,10,5,0.5,'%'],['어븀 회수율',10,100,75,5,'%']],tasks:['회수율을 100%로 높여 본다.','어븀 비중을 절반으로 줄이면 처음 회수량에 도달할 수 있을까?'],note:'원소 질량을 기준으로 한 가상 광석이다. 막대는 원광에 든 어븀만 나눈다.'},
+  pump:{title:'같은 펌프 전력에서 얻는 두 상한',guide:'흡수한 펌프 광자 하나에서 신호 광자가 하나씩 나온다고 가정한다.',fields:[['흡수한 펌프광',20,300,100,10,'mW'],['신호 파장',1530,1600,1550,5,'nm']],tasks:['신호 파장을 바꾸며 두 막대의 길이를 비교한다.','펌프광이 모두 흡수되지 않으면 입력과 흡수량 중 어느 값을 넣어야 할까?'],note:'막대 전체 폭은 흡수 전력이다. 증폭 전에 들어온 신호 전력은 제외했다.'},
+  inversion:{title:'흡수와 방출의 균형점',guide:'같은 파장의 가상 단면적을 조절해 두 항이 같아지는 지점을 찾는다.',fields:[['들뜬 이온',0,100,55,1,'%'],['흡수 단면적',1,6,3,0.5,''],['방출 단면적',1,6,2,0.5,'']],tasks:['들뜬 비율을 60%로 옮긴다.','흡수 단면적만 1로 줄이면 어느 쪽이 커질까?'],note:'같은 상대 단위로 표시했다. 배경 손실과 길이 방향 변화는 생략했다.'},
+  grid:{title:'주파수 격자 위의 채널',guide:'193.1THz에서 시작해 주파수가 높아지는 방향으로 채널을 놓는다.',fields:[['채널 수',2,48,40,1,'개'],['중심 간격',25,50,50,25,'GHz']],tasks:['채널 두 개의 중심 간 거리를 확인한다.','40개로 늘리면 간격은 몇 번 들어갈까?'],note:'세로선 하나가 중심 주파수 하나다. 그림의 가로축은 시작점부터 2.4THz까지 고정한다.'},
+  power:{title:'신호 예산 100mW 나누기',guide:'모든 채널의 출력이 같다고 놓고 합계와 남는 전력을 비교한다.',fields:[['채널 수',1,160,40,1,'개'],['채널당 출력',-5,2,-1,0.5,'dBm']],tasks:['80개로 늘릴 때 합계 출력이 얼마나 오를까?','125개와 126개를 차례로 비교한다.'],note:'잡음과 주파수 칸 수를 제외한 전력 한도만 계산한다.'},
+  ripple:{title:'한쪽으로 쌓이는 이득 차이',guide:'가장 강한 채널과 약한 채널이 매번 같은 위치에 있다고 가정한다.',fields:[['구간 수',1,12,8,1,'개'],['구간별 최대·최소 차이',0,1,0.5,0.1,'dB']],tasks:['한 구간과 여덟 구간의 끝을 비교한다.','매번 최대·최소 파장이 뒤바뀌면 차이가 어떻게 될까?'],note:'두 선은 계획값을 중심으로 절반씩 위아래로 벌어지는 두 채널의 상대 출력이다.'},
+  osnr:{title:'증폭기 수와 신호 대 잡음비',guide:'같은 640km에서 구간 수에 따른 OSNR을 계산한다. 점은 선택한 설계다.',fields:[['구간 수',6,12,8,1,'개'],['잡음지수',4,7,5,0.1,'dB'],['채널당 출력',-3,1,-1,0.5,'dBm']],tasks:['8대와 10대의 이득과 OSNR을 비교한다.','채널당 출력을 1dB 올리면 결과가 얼마나 달라질까?'],note:'가로선은 운용 여유를 포함한 26dB다. 0.1nm 기준, 구간별 추가 손실은 2dB로 고정한다.'},
+  inventory:{title:'유리 안쪽의 어븀 무게',guide:'도핑 영역을 원기둥으로 보고 동일한 모듈을 여덟 대 쓴다.',fields:[['도핑 영역 지름',3,10,6,0.5,'µm'],['한 대의 증폭 섬유',2,20,10,1,'m'],['원소 질량 농도',100,600,400,10,'ppm']],tasks:['지름을 3µm로 줄여 본다.','길이를 절반으로 줄인 경우와 결과가 어떻게 다를까?'],note:'균일한 농도, 유리 밀도 2.20g/cm³를 가정한다. 산화물 환산에는 산소가 포함된다.'},
+  ledger:{title:'세 후보 중 몇 대를 고를까',guide:'모든 장치의 보증 상한으로 잡음지수를 놓고 필요한 최소 대수를 고른다.',fields:[['잡음지수 상한',4,7,5.5,0.1,'dB'],['운용 여유',0,2,1,0.1,'dB'],['한 곳의 연간 비용',600,2400,1200,100,'만원']],tasks:['잡음지수 상한을 5.2dB로 낮춰 본다.','운용 여유를 2dB로 늘리면 몇 대가 필요할까?'],note:'세로선은 최소 25dB에 운용 여유를 더한 값이다. 비용은 8대 기준으로 늘어나는 연간 비용이다.'},
+} as const
+
+interface Props { mode: keyof typeof labs }
+const { mode } = Astro.props
+const lab = labs[mode]
+---
+<figure class="er-lab" data-mode={mode}>
+  <figcaption>{lab.title}</figcaption>
+  <div class="er-panel">
+    <div>{lab.guide}</div>
+    <div class="er-controls">
+      {lab.fields.map(([label,min,max,value,step,unit]) =>
+        <label><span>{label}</span><output>{value}{unit}</output>
+          <input type="range" aria-label={label} data-unit={unit} min={min} max={max} value={value} step={step}/>
+        </label>)}
+    </div>
+    <div class="er-viz" aria-hidden="true"></div>
+    <div class="er-result" aria-live="polite"></div>
+    <ol class="er-tasks">{lab.tasks.map(task => <li>{task}</li>)}</ol>
+    <div class="er-note"><span>{lab.note}</span><button type="button">초기화</button></div>
+  </div>
+</figure>
+<style>
+  .er-lab{margin:2rem 0;border:1px solid #879ba377;border-radius:12px;overflow:hidden;font-size:1rem;line-height:1.6;word-break:keep-all;font-variant-numeric:tabular-nums}
+  .er-lab figcaption{background:#293855;color:#fff;text-align:left;margin:0;font-weight:700;font-size:1.15rem;padding:.75rem 1.1rem}
+  .er-panel{display:grid;gap:1rem;padding:clamp(.7rem,3vw,1.2rem);grid-template-columns:minmax(0,1fr)}
+  .er-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.7rem 1.6rem}
+  label{display:grid;grid-template-columns:1fr auto;gap:.25rem;font-size:.97rem}
+  output,.er-result{font-weight:700}
+  input{grid-column:1/-1;width:100%;height:24px;margin:0;accent-color:#356398;cursor:pointer}
+  .er-viz{background:#222740;border-radius:8px}
+  .er-viz :global(svg){display:block;width:100%;max-height:300px;margin:auto;font:15px system-ui,sans-serif}
+  .er-lab .er-tasks{font-size:.94rem;margin:0;padding-left:1.4rem}
+  .er-note{display:flex;align-items:center;gap:.8rem;font-size:.91rem}
+  button{font:inherit;padding:.45rem .7rem;color:inherit;background:transparent;border:1px solid #82989a;border-radius:7px;white-space:nowrap;cursor:pointer}
+  button:hover{background:#8d2a50;color:white}
+</style>
+<script>
+for (const root of document.querySelectorAll<HTMLElement>('.er-lab')) {
+  const inputs=Array.from(root.querySelectorAll('input'))
+  const viz=root.querySelector<HTMLElement>('.er-viz')!
+  const result=root.querySelector<HTMLElement>('.er-result')!
+  const rose='#ff7894', blue='#81ceff', ink='#f0f7f8'
+  const fmt=(n:number,d=2)=>n.toLocaleString('ko-KR',{maximumFractionDigits:d})
+  const label=(x:number,y:number,s:string,c=ink,anchor='start')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${c}">${s}</text>`
+  const line=(x1:number,y1:number,x2:number,y2:number,c='#54727e')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}"/>`
+  const path=(points:string[],c:string)=>`<polyline points="${points.join(' ')}" stroke="${c}" stroke-width="3" fill="none"/>`
+  function update(){
+    const [a,b,c]=inputs.map(i=>{
+      const value=i.value+i.dataset.unit
+      i.closest('label')!.querySelector('output')!.value=value
+      i.setAttribute('aria-valuetext',value)
+      return i.valueAsNumber
+    })
+    let svg='',out='',height=212
+    function bars(rows:[string,number,string][],max:number){
+      height=rows.length*61+15
+      rows.forEach(([name,v,unit],i)=>{
+        const y=29+i*61, color=i===1?blue:rose
+        svg+=label(18,y,name)+label(382,y,fmt(v,3)+unit,color,'end')+
+          `<rect x="18" y="${y+10}" width="364" height="10" rx="5" fill="#414966"/><rect x="18" y="${y+10}" width="${364*v/max}" height="10" rx="5" fill="${color}"/>`
+      })
+    }
+
+
+
+    const db=(x:number)=>10*Math.log10(x)
+    const osnr=(n:number,nf:number,p=-1)=>p-(128/n+2)-nf+58-db(n)
+    const pt=(x:number,y:number,col:string)=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+col+'"/>'
+    const sign=(x:number)=>(x>0?'+':'')+fmt(x)
+    switch(root.dataset.mode){
+      case 'span': {
+        const loss=640*b/a+c
+        const bottom=40+loss*3.95
+        svg+=label(16,24,'송신 −1dBm')+label(384,24,'수신 −1dBm',blue,'end')
+        for(let i=0;i<a;i++){
+          const x=18+364*i/a, end=18+364*(i+1)/a
+          svg+=path([x+',40',end+','+bottom],blue)+path([end+','+bottom,end+',40'],rose)
+        }
+        svg+=label(16,201,'0km')+label(200,201,'최저 '+fmt(-1-loss)+'dBm',rose,'middle')+label(384,201,'640km',ink,'end')
+        out='한 구간 '+fmt(640/a)+'km · 증폭 직전 '+fmt(-1-loss)+'dBm · 필요한 이득 '+fmt(loss)+'dB'
+        break
+      }
+      case 'ore': {
+        const g=100*a*b, take=g*c/100
+        bars([['원광 속 어븀',g,'g'],['제품으로 간 어븀',take,'g'],['남은 어븀',g-take,'g']],g)
+        out='총희토류 '+fmt(10*a)+'kg 중 어븀 '+fmt(g)+'g · 회수량 '+fmt(take)+'g'
+        break
+      }
+      case 'pump': {
+        const lo=a*980/b,hi=a*1480/b
+        bars([['980nm 펌프',lo,'mW'],['1,480nm 펌프',hi,'mW']],a)
+        out='추가 신호 전력의 상한은 각각 '+fmt(lo,1)+'mW와 '+fmt(hi,1)+'mW다. 차이는 '+fmt(hi-lo,1)+'mW다.'
+        break
+      }
+      case 'inversion': {
+        const absorb=b*(100-a)/100,emit=c*a/100,net=emit-absorb
+        bars([['흡수',absorb,''],['유도 방출',emit,'']],Math.max(b,c))
+        out='투명 조건 '+fmt(100*b/(b+c))+'% · 방출 − 흡수 = '+fmt(net,3)+' · '+(net===0?'균형':net>0?'증폭':'감쇠')
+        break
+      }
+      case 'grid': {
+        const w=(a-1)*b/1000, end=193.1+w
+        svg+=label(16,30,'193.1THz',blue)+label(384,30,fmt(end,3)+'THz',rose,'end')
+        for(let i=0;i<a;i++){
+          const x=20+360*i*b/2400
+          svg+=path([x+',55',x+',145'],i===a-1?rose:blue)
+        }
+        svg+=line(20,146,380,146)+label(20,175,'0')+label(200,175,'+1.2THz',ink,'middle')+label(380,175,'+2.4THz',ink,'end')
+        out=fmt(a-1)+'개 간격 · 중심 사이 '+fmt(w,3)+'THz · 진공 파장 1,552.52nm에서 '+fmt(299792.458/end)+'nm까지'
+        break
+      }
+      case 'power': {
+        const p=10**(b/10),total=a*p
+        bars([['신호 예산',100,'mW'],['합계 신호',total,'mW']],Math.max(100,total))
+        out=fmt(db(total))+'dBm · '+fmt(Math.abs(100-total))+'mW '+(total>100?'초과':'남음')+' · 전력 기준 최대 '+Math.floor(100/p)+'개'
+        break
+      }
+      case 'ripple': {
+        const gap=a*b
+        svg+=line(20,106,378,106)+label(18,29,'강한 쪽 '+sign(gap/2)+'dB',blue)+label(18,198,'약한 쪽 '+fmt(-gap/2)+'dB',rose)
+        for(const d of [1,-1]){
+          const pts=[],color=d===1?blue:rose
+          for(let i=0;i<=a;i++){
+            const x=20+356*i/a,y=106-d*i*b*6
+            pts.push(x+','+y)
+            svg+=pt(x,y,color)
+          }
+          svg+=path(pts,color)
+        }
+        svg+=label(380,198,a+'구간 뒤',ink,'end')
+        out='최대 차이 '+fmt(gap)+'dB · 전력비 약 '+fmt(10**(gap/10))+'배'
+        break
+      }
+      case 'osnr': {
+        const y=(v:number)=>174-(v-14)*8, pts=[]
+        svg+=label(16,24,'OSNR (dB)')+label(385,24,'기준 26dB',rose,'end')+line(26,y(26),378,y(26),rose)
+        for(let n=6;n<=12;n++){
+          const x=32+(n-6)*56,v=osnr(n,b,c)
+          pts.push(x+','+y(v))
+          svg+=pt(x,y(v),n===a?rose:blue)+label(x,198,n+'대',n===a?rose:ink,'middle')
+          if(n===a) svg+=label(x,y(v)-12,v.toFixed(2),ink,'middle')
+        }
+        svg=path(pts,blue)+svg
+        out='필요 이득 '+fmt(128/a+2)+'dB · OSNR '+osnr(a,b,c).toFixed(2)+'dB · 26dB 대비 '+sign(osnr(a,b,c)-26)+'dB'
+        break
+      }
+      case 'inventory': {
+        const er=Math.PI*(a/2)**2*b*2200*c*1e-9,oxide=er*8*382.518/334.518
+        bars([['한 대의 어븀',er,'µg'],['여덟 대의 어븀',8*er,'µg'],['여덟 대의 산화물 환산량',oxide,'µg']],oxide)
+        out='한 대 '+fmt(er,4)+'µg · 여덟 대 '+fmt(8*er,4)+'µg · 산화물로 '+fmt(oxide,4)+'µg'
+        break
+      }
+      case 'ledger': {
+        const target=25+b,x=(v:number)=>85+(v-22)*30
+        let best=0
+        const results=[]
+        for(let n=8;n<=10;n++){
+          const v=osnr(n,a),pass=v>=target,y=38+(n-8)*56,col=pass?blue:rose
+          if(pass&&!best) best=n
+          svg+=label(16,y+5,n+'대')+line(85,y,302,y)+pt(x(v),y,col)+label(384,y+5,v.toFixed(2)+'dB',col,'end')
+          results.push(n+'대 '+v.toFixed(2)+'dB')
+        }
+        svg+=line(x(target),14,x(target),172,ink)+label(x(target),198,'기준 '+fmt(target)+'dB',ink,'middle')
+        out=results.join(' · ')+' / '+(best?'최소 '+best+'대, 연 '+fmt((best-8)*c)+'만원 추가':'세 후보 모두 미달')+' (추가 한 곳당 연 '+fmt(c)+'만원)'
+        break
+      }
+    }
+    viz.innerHTML=`<svg viewBox="0 0 400 ${height}">${svg}</svg>`
+    result.textContent=out
+  }
+  root.addEventListener('input',update)
+  root.querySelector('button')!.addEventListener('click',()=>{inputs.forEach(i=>i.value=i.defaultValue);update()})
+  update()
+}
+</script>

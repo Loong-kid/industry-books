@@ -1,0 +1,63 @@
+---
+title: "입력 신호를 껐는데도 빛이 나온다"
+part: p3
+order: 14
+question: "신호가 없을 때 스펙트럼에 깔리는 넓은 띠는 어디서 올까?"
+goals: ["증폭된 자발 방출의 기원을 설명한다.","기준 대역폭을 명시해 잡음 전력을 계산한다."]
+status: draft
+updated: 2026-12-19
+asOf: 2026-12-19
+---
+
+먼저 펌프만 켜 놓은 증폭기의 출력 스펙트럼을 생각하자. 들뜬 어븀 이온 중에는 통신 광자가 도착하기 전에 저절로 빛을 내는 것도 있다. 그중 일부가 광섬유의 안내 모드로 들어가면 뒤에 있는 이온들을 만나 유도 방출을 일으킨다. 이 빛이 <Term en="amplified spontaneous emission, ASE" tip="이온에서 저절로 나온 빛이 이득 매질을 지나며 커진 잡음광이다.">증폭된 자발 방출</Term>이다.[^s18][^s54]
+
+## 신호 바로 아래에 남는 빛
+
+신호를 다시 켜면 넓은 잡음 위로 채널들이 솟는다. 채널 밖 잡음은 필터로 줄일 수 있다. 신호가 차지하는 주파수 안에도 잡음이 섞여 있어서 같은 필터를 좁힐수록 신호의 일부까지 잃는다. 신호를 끄면 반전율도 바뀌므로 꺼진 상태의 잡음 스펙트럼을 운전 중 값으로 곧장 대입하기 어렵다.<Claim level="official" /> [^s14][^s22][^s73]
+
+<Term en="noise figure, NF" tip="규정된 입력과 검출 조건에서 증폭 전후의 신호 대 잡음비가 나빠지는 정도를 데시벨로 나타낸 값이다.">잡음지수</Term>는 증폭기 자체를 비교하는 지표다. 임의의 위상으로 들어오는 빛을 똑같이 키우는 선형 광증폭기는 이득이 충분히 클 때 이상적인 경우에도 약 3dB의 양자 한계가 있다. 해진은 장치마다 5dB를 가정한다. 이 5dB를 경로 손실에 더하면 증폭기 출력 계산이 틀린다. <Claim level="peer" />[^s54][^s70][^calc]
+
+## 계산식의 58은 어디에서 올까
+
+1,550nm에서 폭 0.1nm를 주파수 폭으로 바꾸면 약 12.48GHz다. 한 광자의 에너지는 플랑크 상수에 광주파수를 곱한 약 1.28 × 10⁻¹⁹J이다. 여기에 주파수 폭을 곱하면 약 1.60 × 10⁻⁹W, 곧 −57.96dBm이다. 이 책은 ITU의 근사식에 맞춰 −58로 반올림한다.<Claim level="official" />[^s90][^s69]
+
+이득이 큰 조건에서 두 편광을 합쳐 증폭기 한 대가 출력에 새로 보태는 잡음을 이렇게 추산한다. 이득과 잡음지수는 dB로 넣는다.<Claim level="official" />[^s69]
+
+**0.1nm 안의 새 잡음(dBm) ≈ 이득 + 잡음지수 − 58**
+
+첫 장치라면 18 + 5 − 58 = −35dBm, 약 0.316µW다. 채널 신호 −1dBm과의 차는 34dB다. 같은 평탄한 잡음 바닥을 두 배 넓은 폭으로 모으면 잡음이 약 3dB 늘어난다. 성적서에 적힌 기준 폭을 먼저 보는 이유다.[^calc]
+
+<Box kind="summary">
+
+1. 펌프만으로도 자발 방출이 생긴다.
+2. 일부 자발 방출이 증폭된다.
+3. 신호 주파수에도 잡음이 섞인다.
+4. 잡음지수는 신호에 적용할 감쇠량이 아니다.
+5. 한 대가 더한 잡음은 예시에서 −35dBm이다.
+
+</Box>
+
+<Quiz
+  q="잡음 스펙트럼이 평탄하다. 신호는 그대로 두고 잡음을 적분하는 폭만 두 배로 넓히면 잡음 전력은?"
+  choices={["약 3dB 커진다","약 3dB 작아진다","기존 값과 같다","약 6dB 커진다"]}
+  answer={0}
+  why="같은 밀도에서 폭이 두 배면 모은 전력도 두 배다. 잡음 밀도 자체는 그대로다."
+/>
+
+[^s18]: [RP Photonics Encyclopedia · Erbium-doped Fiber Amplifiers, 펌프와 이득 대역](https://www.rp-photonics.com/erbium_doped_fiber_amplifiers.html) (2026-12-19 확인).
+
+[^s54]: [RP Photonics Encyclopedia · Noise Figure, 광증폭기의 양자 한계](https://www.rp-photonics.com/noise_figure.html) (2026-12-19 확인).
+
+[^s14]: [ITU-T G.661 (2025) · 광증폭기의 정의와 시험 방법](https://www.itu.int/rec/dologin_pub.asp?id=T-REC-G.661-202505-I%21%21PDF-E&lang=e&type=items#page=11) (2026-12-19 확인).
+
+[^s22]: [ITU-T G.698.2 (2018) · 증폭 다채널 광망과 광신호 대 잡음비의 기준 대역폭](https://www.itu.int/rec/dologin_pub.asp?id=T-REC-G.698.2-201811-I%21%21PDF-E&lang=e&type=items#page=29) (2026-12-19 확인).
+
+[^s73]: [RP Photonics Encyclopedia · Gain Saturation, 입력 세기에 따른 이득과 포화](https://www.rp-photonics.com/gain_saturation.html) (2026-12-19 확인).
+
+[^s70]: [광증폭기의 잡음지수 스펙트럼과 양자 한계에 관한 연구](https://opg.optica.org/ao/abstract.cfm?uri=ao-29-21-3118) (2026-12-19 확인).
+
+[^calc]: 본문에 명시한 조건에 따른 예시 계산이다. 실제 생산·측정 자료나 거래 견적과 구별한다(2026-12-19).
+
+[^s90]: [NIST · 국제단위계의 기본 상수, 빛의 속도와 플랑크 상수](https://www.nist.gov/si-redefinition/meet-constants) (2026-12-19 확인).
+
+[^s69]: [ITU-T G Supplement 39 (2025년 3월) · 9.5절, 식 9-24와 9-25의 단일 구간 OSNR](https://www.itu.int/rec/dologin_pub.asp?id=T-REC-G.Sup39-202503-S%21%21PDF-E&lang=e&type=items#page=79) (2026-12-19 확인).
