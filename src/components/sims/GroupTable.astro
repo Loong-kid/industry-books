@@ -105,14 +105,14 @@
       for (let a = 0; a < g.n; a++) for (let b = 0; b < g.n; b++) {
         const v = T[a][b];
         const on = a === sel || b === sel;
-        const r = el('rect', { x: X0 + b * S, y: Y0 + a * S, width: S - 1, height: S - 1, fill: col(v), class: 'grp-cell', opacity: on ? 1 : 0.28 });
+        const r = el('rect', { x: X0 + b * S, y: Y0 + a * S, width: S - 1, height: S - 1, fill: col(v), class: 'grp-cell', opacity: on ? 1 : 0.22 });
         r.addEventListener('click', () => { sel = v; ES.value = String(sel); upd(); });
         dr.appendChild(r);
         if (S >= 22) dr.appendChild(el('text', { x: X0 + b * S + S / 2, y: Y0 + a * S + S * 0.65, 'text-anchor': 'middle', style: `fill:#222;pointer-events:none;${a === sel || b === sel ? 'font-weight:700' : 'opacity:.45'}` }, g.names[v]));
       }
       // 고른 행 · 열 띠에 굵은 테두리
-      dr.appendChild(el('rect', { x: X0 - 1.5, y: Y0 + sel * S - 1.5, width: g.n * S + 2, height: S + 2, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2.5, rx: 3, style: 'pointer-events:none' }));
-      dr.appendChild(el('rect', { x: X0 + sel * S - 1.5, y: Y0 - 1.5, width: S + 2, height: g.n * S + 2, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2.5, rx: 3, style: 'pointer-events:none' }));
+      dr.appendChild(el('rect', { x: X0 - 1.5, y: Y0 + sel * S - 1.5, width: g.n * S + 2, height: S + 2, fill: 'none', stroke: '#000', 'stroke-width': 4, rx: 3, style: 'pointer-events:none' }));
+      dr.appendChild(el('rect', { x: X0 + sel * S - 1.5, y: Y0 - 1.5, width: S + 2, height: g.n * S + 2, fill: 'none', stroke: '#000', 'stroke-width': 4, rx: 3, style: 'pointer-events:none' }));
       dr.appendChild(el('text', { x: 4, y: 10, style: 'font-size:11px;opacity:.7' }, '행 = 먼저, 열 = 그다음'));
       // 다각형 그림: 원래와 옮긴 뒤
       const cx1 = 420, cx2 = 552, cy = 140, R = 50, m = g.poly;
