@@ -76,7 +76,8 @@
     function flipInfo(k: number) {
       const m = g.poly, fixed: number[] = [], pairs: string[] = [];
       for (let v = 0; v < m; v++) { const w = (((k - v) % m) + m) % m; if (w === v) fixed.push(v); else if (v < w) pairs.push(`${v}↔${w}`); }
-      const axis = fixed.length ? `꼭짓점 ${fixed.join(' · ')}을 지나는 축` : '변의 가운데를 지나는 축';
+      const josa = fixed.length && '2459'.includes(String(fixed[fixed.length - 1]).slice(-1)) ? '를' : '을'; // 이 · 사 · 오 · 구로 끝나면 '를'
+      const axis = fixed.length ? `꼭짓점 ${fixed.join(' · ')}${josa} 지나는 축` : '변의 가운데를 지나는 축';
       return { axis, pairs: pairs.join(' · ') };
     }
     function fillSel() { ES.innerHTML = ''; g.names.forEach((nm, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = g.dihedral ? (i < g.n / 2 ? `${nm}: ${nm.slice(1)}° 회전` : (() => { const f = flipInfo(+nm.slice(1)); return `${nm}: 뒤집기(${f.axis}, ${f.pairs})`; })()) : `${nm}: ${nm}시간 더하기`; ES.appendChild(o); }); ES.value = String(sel); }
