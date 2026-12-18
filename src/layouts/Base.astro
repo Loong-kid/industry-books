@@ -45,7 +45,34 @@ const base = import.meta.env.BASE_URL;
       </button>
     </header>
     <slot />
-    <footer class="site">개인 학습 기록입니다. 투자 권유가 아니며, 숫자는 표기된 기준일과 출처를 따릅니다.</footer>
+    <footer class="site">개인 학습 기록입니다. 투자 권유가 아니며, 숫자는 표기된 기준일과 출처를 따릅니다.<span id="offline-status"></span></footer>
+    <script is:inline define:vars={{ base }}>
+      // 오프라인 저장: 책 페이지를 열면 같은 책의 모든 장을 이 기기에 받아 둔다(public/sw.js).
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register(base + 'sw.js').then(() => navigator.serviceWorker.ready).then((reg) => {
+          const book = location.pathname.slice(base.length).split('/')[0];
+          if (!book || (navigator.connection && navigator.connection.saveData)) return;
+          const prefix = base + book + '/';
+          const urls = new Set([location.origin + location.pathname, location.origin + prefix]);
+          document.querySelectorAll('a[href]').forEach((a) => {
+            const u = new URL(a.href, location.href);
+            if (u.origin === location.origin && u.pathname.startsWith(prefix) && u.pathname.endsWith('/')) urls.add(u.origin + u.pathname);
+          });
+          const key = 'offline:' + book;
+          let last = 0;
+          try { last = Number(localStorage.getItem(key)) || 0; } catch (e) {}
+          const refresh = Date.now() - last > 3 * 864e5; // 사흘마다 책 전체를 새로 받는다(읽은 장은 열 때마다 새로 받음)
+          const st = document.getElementById('offline-status');
+          navigator.serviceWorker.addEventListener('message', (e) => {
+            const d = e.data || {};
+            if (d.type !== 'save-progress') return;
+            if (st) st.textContent = d.done < d.total ? ` · 이 책 오프라인 저장 중 ${d.done}/${d.total}` : ` · 이 책은 오프라인에서도 읽을 수 있음(${d.total}쪽 저장)`;
+            if (d.done === d.total) try { localStorage.setItem(key, String(Date.now())); } catch (e) {}
+          });
+          if (reg.active) reg.active.postMessage({ type: 'save-book', urls: [...urls], refresh });
+        }).catch(() => {});
+      }
+    </script>
     <script is:inline>
       document.getElementById('theme-btn')?.addEventListener('click', () => {
         const root = document.documentElement;
