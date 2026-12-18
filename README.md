@@ -46,6 +46,7 @@
 | 광물과 금속 | [이트륨](https://loong-kid.github.io/industry-books/yttrium/) | 반도체 공장의 벽에서 터빈 날개와 초전도 자석까지 |
 | 광물과 금속 | [터븀](https://loong-kid.github.io/industry-books/terbium/) | 모터 한 대의 2.5그램, 자석의 가장자리와 녹색 빛 |
 | 광물과 금속 | [가돌리늄](https://loong-kid.github.io/industry-books/gadolinium/) | 뇌 MRI를 밝힌 원소, 약병에 남은 2밀리리터 |
+| 광물과 금속 | [유로퓸](https://loong-kid.github.io/industry-books/europium/) | 빨강과 파랑을 모두 내는 원소, 폐형광등 분말 1톤의 값 |
 | 광물과 금속 | [리튬](https://loong-kid.github.io/industry-books/lithium/) | 가장 가벼운 금속, 소금 사막과 돌산에서 배터리 양극재까지 |
 | 광물과 금속 | [니켈](https://loong-kid.github.io/industry-books/nickel/) | 열대의 붉은 흙에서 스테인리스와 배터리까지 |
 | 광물과 금속 | [은](https://loong-kid.github.io/industry-books/silver/) | 은본위의 돈에서 태양전지의 선까지 |

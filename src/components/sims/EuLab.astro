@@ -1,0 +1,169 @@
+---
+const labs = {
+  mix:{title:'폐분말을 두 색으로 나누기',guide:'전체 분말에서 붉은 재료와 푸른 재료가 얼마나 되는지 계산한다.',fields:[['혼합 분말',100,3000,1000,100,'kg'],['YOX 비율',5,40,20,1,'%'],['BAM 비율',1,20,5,1,'%']],tasks:['푸른 재료 비율만 두 배로 높여 본다.','전체 무게가 같다면 나머지 성분의 합은 얼마나 바뀔까?'],note:'시작값은 본문의 문헌 조성이다. 막대는 형광체의 무게를 나타낸다. 원소량은 22장에서 계산한다.'},
+  anomaly:{title:'달 암석의 가운데 점',guide:'점선을 이은 높이는 이웃 원소로 예상한 값이다. 실선은 유로퓸을 넣어 그린다.',fields:[['사마륨 Sm',1,20,4,1,'배'],['유로퓸 Eu',1,20,12,1,'배'],['가돌리늄 Gd',1,20,9,1,'배']],tasks:['Eu를 6으로 옮겨 점선과 겹쳐 본다.','Eu를 3으로 낮추면 지표는 얼마일까?'],note:'기준 물질로 정규화한 가상 시료다. 세로축은 로그 눈금이며 배수는 각 원소의 기준 농도에 대한 값이다.'},
+  ore:{title:'원광과 제품 사이의 세 비율',guide:'원광 1톤에 있는 원소와 공정 뒤에 남은 양을 나란히 놓는다.',fields:[['총희토류 품위',1,10,5,0.5,'%'],['희토류 중 Eu',0.05,1,0.1,0.05,'%'],['종합 회수율',10,100,80,1,'%']],tasks:['회수율이 100%일 때도 12kg을 받으려면 얼마나 캐야 할까?','유로퓸의 비중만 두 배로 놓고 비교한다.'],note:'원소 질량 기준의 가상 광석이다. 실제 광산의 생산 예측에는 품위와 수율의 변동도 들어간다.'},
+  photon:{title:'광자 100개와 에너지 100단위',guide:'자외선 254nm에서 시작해 개수와 에너지를 따로 센다.',fields:[['흡수율',10,100,80,1,'%'],['내부 양자효율',10,100,90,1,'%'],['방출 파장',400,700,611,1,'nm']],tasks:['두 효율을 100%로 설정하고 에너지 막대를 본다.','방출 파장을 450nm로 바꾸면 어느 막대가 움직일까?'],note:'단일 파장과 일대일 변환을 가정했다. 첫 두 막대의 분모는 입사 광자 수, 마지막은 입사 에너지다.'},
+  decay:{title:'불을 끈 뒤 남은 세기',guide:'가로축은 시간, 세로축은 각 시료의 처음 세기에 대한 비율이다.',fields:[['시료 A 수명',0.1,3,1.5,0.1,'ms'],['시료 B 수명',0.1,3,0.5,0.1,'ms'],['읽는 시점',0.1,6,1.5,0.1,'ms']],tasks:['읽는 시점을 A의 수명에 맞춘다.','두 수명을 같게 하면 처음의 절대 밝기까지 같다고 할 수 있을까?'],note:'주어진 수명 하나로 감쇠하는 가상 시료 두 개다. 다시 공급되는 에너지와 바탕 신호는 제외했다.'},
+  spectrum:{title:'붉은빛의 중심을 옮겨 보기',guide:'점선은 650nm에 중심을 둔 기준 곡선이다. 색칠한 쪽은 선택한 경계보다 긴 파장이다.',fields:[['중심 파장',580,670,614,1,'nm'],['반치전폭',24,90,48,1,'nm'],['비교 경계',600,690,650,1,'nm']],tasks:['중심 650nm와 폭 50nm를 선택해 두 곡선을 포갠다.','폭을 유지한 채 중심을 614nm로 옮긴 뒤 경계 너머 면적을 본다.'],note:'면적이 같은 정규분포 두 개를 그린 교육용 근사다. 측정 스펙트럼과 구별한다. 경계는 시감도의 한계가 아니다.'},
+  gate:{title:'표지와 배경 사이에서 여는 시간 창',guide:'막대는 각 성분이 낼 전체 광자 중 검출 창에 들어오는 비율이다.',fields:[['기다리는 시간',0,250,25,5,'μs'],['검출 창 길이',5,500,100,5,'μs'],['표지 수명',100,900,500,25,'μs']],tasks:['대기 시간을 0으로 바꿔 배경의 크기를 확인한다.','창 길이를 유지하고 다시 늦게 열어 표지가 줄어드는 정도를 본다.'],note:'배경 수명 5μs인 단일 지수 두 개를 가정했다. 실제 신호 대 잡음비에는 초기 광자 수와 검출기 잡음도 필요하다.'},
+  assay:{title:'자리 100개에서 저울 위의 그램으로',guide:'각 결정에서 유로퓸이 대신 차지한 자리의 비율을 바꾼다.',fields:[['Y 자리 중 Eu',1,12,4,0.5,'%'],['Ba 자리 중 Eu',2,25,14,1,'%'],['혼합 분말',100,3000,1000,100,'kg']],tasks:['붉은 쪽과 푸른 쪽의 점유율을 8%로 맞춘다.','같은 비율로 치환해도 왜 원소 질량분율은 다를까?'],note:'분말 중 YOX 20%, BAM 5%다. 동일 전하로 치환하는 경우의 화학식량을 계산한다. 실제 고용 한도는 반영하지 않았다.'},
+  price:{title:'원소량과 산화물 환산가',guide:'같은 유로퓸을 원소와 산화물 두 가지 질량으로 표시한다.',fields:[['유로퓸 원소량',0.1,20,12.04,0.01,'kg'],['산화물 단가',10,100,27,1,'달러/kg']],tasks:['원소량을 1kg으로 맞춰 단가의 분모를 확인한다.','2021년 연평균 31달러를 적용해 차액을 비교한다.'],note:'순수한 Eu₂O₃로 질량을 환산했다. 산소가 더해지는 것 외에 손실과 불순물은 없다고 가정한다.'},
+  ledger:{title:'푸른 가루의 손익분기점',guide:'붉은 쪽은 두 안 모두 85%를 회수한다. 아래 금액은 혼합 분말 1톤 기준이다.',fields:[['푸른 쪽 회수율',0,100,60,1,'%'],['산화물 단가',10,100,27,1,'달러/kg'],['순추가비',0,100,40,1,'달러']],tasks:['순추가비를 25달러로 낮춰 유리한 안을 확인한다.','초기화한 뒤 회수율이 84%와 85%일 때를 비교한다.'],note:'회수한 원소를 모두 규격에 맞는 산화물로 판매할 수 있다고 가정한다. 공통 비용은 양쪽에서 뺐다.'},
+} as const
+interface Props { mode: keyof typeof labs }
+const { mode } = Astro.props
+const lab = labs[mode]
+---
+<figure class="eu-lab" data-mode={mode}>
+  <figcaption>{lab.title}</figcaption>
+  <div class="eu-panel">
+    <div>{lab.guide}</div>
+    <div class="eu-controls">
+      {lab.fields.map(([label,min,max,value,step,unit]) =>
+        <label><span>{label}</span><output>{value}{unit}</output>
+          <input type="range" aria-label={label} data-unit={unit} min={min} max={max} value={value} step={step}/>
+        </label>)}
+    </div>
+    <div class="eu-viz" aria-hidden="true"></div>
+    <div class="eu-result" aria-live="polite"></div>
+    <ol class="eu-tasks">{lab.tasks.map(task => <li>{task}</li>)}</ol>
+    <div class="eu-note"><span>{lab.note}</span><button type="button">초기화</button></div>
+  </div>
+</figure>
+<style>
+  .eu-lab{margin:2rem 0;border:1px solid #879ba377;border-radius:12px;overflow:hidden;font-size:1rem;line-height:1.6;word-break:keep-all;font-variant-numeric:tabular-nums}
+  .eu-lab figcaption{background:#4b2540;color:#fff;text-align:left;margin:0;font-weight:700;font-size:1.15rem;padding:.75rem 1.1rem}
+  .eu-panel{display:grid;gap:1rem;padding:clamp(.7rem,3vw,1.2rem);grid-template-columns:minmax(0,1fr)}
+  .eu-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.7rem 1.6rem}
+  label{display:grid;grid-template-columns:1fr auto;gap:.25rem;font-size:.97rem}
+  output,.eu-result{font-weight:700}
+  input{grid-column:1/-1;width:100%;height:24px;margin:0;accent-color:#a82d50;cursor:pointer}
+  .eu-viz{background:#222740;border-radius:8px}
+  .eu-viz :global(svg){display:block;width:100%;max-height:300px;margin:auto;font:15px system-ui,sans-serif}
+  .eu-lab .eu-tasks{font-size:.94rem;margin:0;padding-left:1.4rem}
+  .eu-note{display:flex;align-items:center;gap:.8rem;font-size:.91rem}
+  button{font:inherit;padding:.45rem .7rem;color:inherit;background:transparent;border:1px solid #82989a;border-radius:7px;white-space:nowrap;cursor:pointer}
+  button:hover{background:#8d2a50;color:white}
+</style>
+<script>
+for (const root of document.querySelectorAll<HTMLElement>('.eu-lab')) {
+  const inputs=Array.from(root.querySelectorAll('input'))
+  const viz=root.querySelector<HTMLElement>('.eu-viz')!
+  const result=root.querySelector<HTMLElement>('.eu-result')!
+  const rose='#ff7894', blue='#81ceff', ink='#f0f7f8'
+  const fmt=(n:number,d=2)=>n.toLocaleString('ko-KR',{maximumFractionDigits:d})
+  const label=(x:number,y:number,s:string,c=ink,anchor='start')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${c}">${s}</text>`
+  const line=(x1:number,y1:number,x2:number,y2:number,c='#54727e')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}"/>`
+  const path=(points:string[],c:string)=>`<polyline points="${points.join(' ')}" stroke="${c}" stroke-width="3" fill="none"/>`
+  function update(){
+    const [a,b,c]=inputs.map(i=>{
+      const value=i.value+i.dataset.unit
+      i.closest('label')!.querySelector('output')!.value=value
+      i.setAttribute('aria-valuetext',value)
+      return i.valueAsNumber
+    })
+    let svg='',out='',height=212
+    function bars(rows:[string,number,string][],max:number){
+      height=rows.length*61+15
+      rows.forEach(([name,v,unit],i)=>{
+        const y=29+i*61, color=i===1?blue:rose
+        svg+=label(18,y,name)+label(382,y,fmt(v,3)+unit,color,'end')+
+          `<rect x="18" y="${y+10}" width="364" height="10" rx="5" fill="#414966"/><rect x="18" y="${y+10}" width="${364*v/max}" height="10" rx="5" fill="${color}"/>`
+      })
+    }
+
+
+    const eu=151.964,ratio=(2*eu+48)/(2*eu)
+    const redFrac=(x:number)=>2*x*eu/(2*(1-x)*88.905838+2*x*eu+48)
+    const blueFrac=(x:number)=>x*eu/((1-x)*137.327+x*eu+24.305+10*26.98154+17*16)
+    const red=200*redFrac(.04),cyan=50*blueFrac(.14)
+    const pt=(x:number,y:number,col:string)=>'<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="'+col+'"/>'
+    switch(root.dataset.mode){
+      case 'mix': {
+        const x=a*b/100,y=a*c/100
+        bars([['빨강 YOX',x,'kg'],['파랑 BAM',y,'kg'],['그 밖의 분말',a-x-y,'kg']],a)
+        out='YOX '+fmt(x)+'kg과 BAM '+fmt(y)+'kg을 합하면 '+fmt(x+y)+'kg이다. 나머지 '+fmt(a-x-y)+'kg도 전체 무게에 들어간다.'
+        break
+      }
+      case 'anomaly': {
+        const base=Math.sqrt(a*c),r=b/base
+        const y=(v:number)=>168-137*Math.log(v)/Math.log(20)
+        for(const v of [1,2,5,10,20])svg+=label(32,y(v)+5,String(v),ink,'end')+line(40,y(v),376,y(v),'#394a61')
+        svg+='<g stroke-dasharray="6 4">'+line(67,y(a),361,y(c),blue)+'</g>'+pt(214,y(base),blue)
+        svg+=path(['67,'+y(a),'214,'+y(b),'361,'+y(c)],rose)
+        ;[a,b,c].forEach((v,i)=>{const x=67+i*147;svg+=pt(x,y(v),rose)+label(x,195,['Sm','Eu','Gd'][i],ink,'middle')})
+        out='기대값 '+fmt(base,3)+'배, 관측값 '+b+'배다. Eu/Eu* = '+fmt(r,3)+'. '+(r>1?'양의 이상이 보인다.':r<1?'음의 이상이 보인다.':'기대값과 일치한다.')
+        break
+      }
+      case 'ore': {
+        const x=a*b*100,got=x*c/100
+        bars([['원광 속 Eu',x,'g'],['제품 속 Eu',got,'g'],['공정 손실',x-got,'g']],x)
+        out='원광 속 '+fmt(x)+'g 중 '+fmt(got,3)+'g이 제품으로 간다. 원소 12kg을 얻는 데 원광 약 '+fmt(12000/got,2)+'톤이 필요하다.'
+        break
+      }
+      case 'photon': {
+        const count=a*b/100,energy=count*254/c
+        bars([['흡수한 광자',a,'%'],['방출한 광자',count,'%'],['방출한 에너지',energy,'%']],100)
+        out='입사 광자 100개당 평균 '+fmt(count)+'개가 나온다. 광자 한 개의 에너지는 '+fmt(1239.842/c,3)+'eV이며, 방출된 총에너지는 입사 에너지의 약 '+fmt(energy,2)+'%다.'
+        break
+      }
+      case 'decay': {
+        const col=[rose,blue],px=53+c*54
+        for(const v of [0,50,100])svg+=label(49,179-v*1.32,v+'%',ink,'end')+line(53,174-v*1.32,377,174-v*1.32)
+        svg+=label(54,23,'A',rose)+label(93,23,'B',blue)+label(54,197,'0')+label(377,197,'6ms',ink,'end')+line(px,38,px,174,ink)
+        ;[a,b].forEach((tau,i)=>{
+          const y=(t:number)=>174-132*Math.exp(-t/tau)
+          svg+=path(Array.from({length:181},(_,j)=>(53+j*1.8)+','+y(j/30)),col[i])+pt(px,y(c),col[i])
+        })
+        out=c+'ms 뒤에 A는 '+fmt(100*Math.exp(-c/a),3)+'%, B는 '+fmt(100*Math.exp(-c/b),3)+'%가 남는다. 반감기는 각각 '+fmt(a*Math.LN2,3)+'ms와 '+fmt(b*Math.LN2,3)+'ms다.'
+        break
+      }
+      case 'spectrum': {
+        const f=(w:number,m:number,width:number)=>Math.exp(-4*Math.LN2*((w-m)/width)**2)/width
+        const x=(w:number)=>30+(w-480)*1.12
+        const y=(w:number,m:number,width:number)=>176-135*Math.min(50,b)*f(w,m,width)
+        const trace=(m:number,width:number)=>Array.from({length:311},(_,i)=>x(480+i)+','+y(480+i,m,width))
+        let all=0,tail=0
+        for(let i=300;i<1000;i++){const v=f(i+0.5,a,b);all+=v;if(i>=c)tail+=v}
+        svg=line(30,176,378,176)+label(30,22,'선택한 발광띠',rose)+label(377,22,'기준 650nm',blue,'end')
+        svg+='<polygon fill="#ff789448" points="'+x(c)+',176 '+trace(a,b).slice(c-480).join(' ')+' '+x(790)+',176"/>'
+        svg+='<g stroke-dasharray="5 5">'+path(trace(650,50),blue)+'</g>'+path(trace(a,b),rose)+line(x(c),31,x(c),176,ink)
+        for(const v of [500,550,600,650,700,750])svg+=label(x(v),198,String(v),ink,'middle')
+        out='중심 '+a+'nm, 폭 '+b+'nm일 때 '+c+'nm보다 긴 쪽이 전체 면적의 약 '+fmt(100*tail/all,2)+'%다. 가로축의 단위는 nm다.'
+        break
+      }
+      case 'gate': {
+        const f=(t:number)=>100*Math.exp(-a/t)*(1-Math.exp(-b/t))
+        bars([['표지에서 수집',f(c),'%'],['배경에서 수집',f(5),'%']],100)
+        out=a+'μs부터 '+(a+b)+'μs까지 검출한 비율은 표지 '+fmt(f(c),3)+'%, 배경 '+(f(5)<0.001?'0.001% 미만':fmt(f(5),3)+'%')+'이다. 표지 수명은 '+c+'μs다.'
+        break
+      }
+      case 'assay': {
+        const r=redFrac(a/100),u=blueFrac(b/100),rx=c*.2*r,ux=c*.05*u
+        bars([['YOX 속 Eu',rx,'kg'],['BAM 속 Eu',ux,'kg']],rx+ux)
+        out='Eu 질량비는 빨강 '+fmt(100*r,3)+'%, 파랑 '+fmt(100*u,3)+'%다. 합계 '+fmt(rx+ux,3)+'kg 중 푸른 쪽의 몫은 '+fmt(100*ux/(rx+ux),2)+'%다.'
+        break
+      }
+      case 'price': {
+        const mass=a*ratio
+        bars([['원소 Eu',a,'kg'],['산화물 Eu₂O₃',mass,'kg']],mass)
+        out='산화물 '+fmt(mass,4)+'kg에 해당한다. '+fmt(b)+'달러/kg을 적용한 환산액은 '+fmt(mass*b)+'달러다. 원소량에 바로 곱한 값과 '+fmt((mass-a)*b)+'달러 차이가 난다.'
+        break
+      }
+      case 'ledger': {
+        const extra=cyan*a/100,amount=extra*ratio,income=amount*b,diff=income-c
+        bars([['추가 산화물 환산액',income,'달러'],['순추가비',c,'달러']],Math.max(income,c,1))
+        const winner=Math.abs(diff)<1e-9?'두 안이 같다.':(diff>0?'B':'A')+'안이 '+fmt(Math.abs(diff),2)+'달러 유리하다.'
+        out='B의 전체 회수율은 '+fmt(100*(red*.85+extra)/(red+cyan))+'%다. Eu '+fmt(extra,3)+'kg이 추가 회수량이다. 산화물 단가가 kg당 '+b+'달러이면 '+winner+' '+(amount>0?'손익분기 단가는 kg당 '+fmt(c/amount)+'달러다.':'추가 회수량이 없어 손익분기 단가를 구할 수 없다.')
+        break
+      }
+    }
+    viz.innerHTML=`<svg viewBox="0 0 400 ${height}">${svg}</svg>`
+    result.textContent=out
+  }
+  root.addEventListener('input',update)
+  root.querySelector('button')!.addEventListener('click',()=>{inputs.forEach(i=>i.value=i.defaultValue);update()})
+  update()
+}
+</script>
