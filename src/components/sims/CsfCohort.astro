@@ -1,0 +1,65 @@
+---
+const panels = [
+  {
+    name: '인지검사',
+    metric: '간이정신상태검사(MMSE)',
+    counts: [['48시간',139], ['1개월',126], ['3개월',108], ['6개월',95]],
+    note: '6개월 평가는 95명이 마쳤다. 나머지 44명의 점수가 어떻게 변했는지는 이 막대로 알 수 없다.'
+  },
+  {
+    name: '단백질 검사',
+    metric: '아밀로이드 베타 42(Aβ42)',
+    counts: [['뇌척수액 · 48시간',29], ['혈장 · 48시간',72], ['혈장 · 6개월',22]],
+    note: '각 막대는 검사별 분석 인원이다. 같은 사람이 여러 검사에 참여할 수 있다. 어떤 사람이 두 검사에 모두 들어갔는지는 인원수만으로 알 수 없다.'
+  }
+] as const
+const total = 139
+---
+<figure class="csf-cohort">
+  <figcaption>같은 논문에서 검사마다 달라지는 인원</figcaption>
+  <div class="csf-controls" role="group" aria-label="검사 선택" hidden>
+    {panels.map((p,i)=><button type="button" aria-controls={'csf-group-'+i} aria-pressed={i===0?'true':'false'}>{p.name}</button>)}
+  </div>
+  <div aria-live="polite">
+    {panels.map((p,i)=><div id={'csf-group-'+i} class="csf-group">
+      <strong>{p.metric}</strong>
+      {p.counts.map(([label,count])=><div class="csf-row">
+        <span>{label}</span><b>{count}명 / {total}명</b>
+        <span class="csf-track" aria-hidden="true"><span style={{width:(100*count/total)+'%'}}></span></span>
+      </div>)}
+      <div class="csf-comment">{p.note}</div>
+    </div>)}
+  </div>
+  <div class="csf-credit">수술을 받은 139명을 전체 폭으로 잡았다. 색을 채운 길이는 분석에 포함된 인원을 나타낸다. 출처는 쭌이의대 연구진의 논문 그림 3이다.</div>
+</figure>
+
+<style>
+  .csf-cohort{margin:2em 0;padding:clamp(.85rem,3vw,1.5rem);border:1px solid #7e979b77;border-radius:.85rem;font-size:1rem;line-height:1.6;word-break:keep-all}
+  .csf-cohort figcaption{font-size:1.14em;font-weight:700;color:inherit;margin:0 0 .9rem;text-align:left}
+  .csf-controls:not([hidden]){display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+  .csf-controls button{padding:.45rem .95rem;font:inherit;color:inherit;cursor:pointer;border-radius:2rem;border:1px solid #8096929a;background:transparent}
+  .csf-controls button[aria-pressed=true]{color:white;background:#1b6269;border-color:#1b6269}
+  .csf-group{font-variant-numeric:tabular-nums}
+  .csf-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25rem .45rem;margin-top:.7rem}
+  .csf-track{width:100%;background:#82959933;border-radius:.25rem;overflow:hidden}
+  .csf-track span{height:.72rem;display:block;background:#27828b}
+  .csf-group:nth-child(2) .csf-track span{background:#b37044}
+  .csf-comment{margin-top:1rem}
+  .csf-credit{margin-top:.9rem;border-top:1px solid #83969866;padding-top:.75rem;font-size:.9em;opacity:.85}
+  @media print{.csf-controls:not([hidden]){display:none}.csf-group[hidden]{display:block}.csf-group{margin-top:1em}}
+</style>
+
+<script>
+  for(const root of document.querySelectorAll<HTMLElement>('.csf-cohort')){
+    const controls=root.querySelector<HTMLElement>('.csf-controls')!
+    const buttons=controls.querySelectorAll('button')
+    const sections=root.querySelectorAll<HTMLElement>('.csf-group')
+    const select=(i:number)=>{
+      sections.forEach((panel,n)=>panel.hidden=n!==i)
+      buttons.forEach((btn,n)=>btn.setAttribute('aria-pressed',String(i===n)))
+    }
+    buttons.forEach((btn,i)=>btn.addEventListener('click',()=>select(i)))
+    select(0)
+    controls.hidden=false
+  }
+</script>
