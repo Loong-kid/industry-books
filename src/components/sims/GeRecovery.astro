@@ -1,0 +1,99 @@
+---
+// 저마늄 4 · 5장: 원료(아연 정광 · 갈탄)의 저마늄 함량 · 처리량 · 회수율 · 값으로 한 공장이 건지는 저마늄과, 원료 1t이 품은 저마늄의 값을 셈한다.
+---
+<div class="sim" id="gzr-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>원료 속 저마늄 회수 계산기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gzr-btns"></div>
+    <div class="sim-controls">
+      <label>원료의 저마늄 함량(ppm = g/t)<output id="gzr-c-out"></output><input id="gzr-c" type="range" min="10" max="1000" step="5" value="400" /></label>
+      <label>연간 처리량(만 t)<output id="gzr-f-out"></output><input id="gzr-f" type="range" min="0.5" max="200" step="0.5" value="10.9" /></label>
+      <label>회수율<output id="gzr-r-out"></output><input id="gzr-r" type="range" min="1" max="90" step="1" value="50" /></label>
+      <label>저마늄값(달러/kg)<output id="gzr-p-out"></output><input id="gzr-p" type="range" min="500" max="9000" step="50" value="4100" /></label>
+    </div>
+    <svg viewBox="0 0 620 160" role="img" aria-label="원료 속 저마늄과 건지는 저마늄의 막대">
+      <g id="gzr-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>원료에 든 저마늄(연)</span><strong id="gzr-in"></strong></div>
+      <div><span>건지는 저마늄(연)</span><strong id="gzr-out"></strong></div>
+      <div><span>건진 저마늄의 값(연)</span><strong id="gzr-v"></strong></div>
+      <div><span>원료 1t이 품은 저마늄 값(회수분)</span><strong id="gzr-vt"></strong></div>
+      <div><span>저마늄 1kg을 건지는 데 드는 원료</span><strong id="gzr-kg"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"테네시 정광"을 누르자. 2012년 미들테네시 광산의 아연 정광 10만 9,000t에 저마늄이 400ppm이면 정광 속 저마늄은 약 44t이다. 절반만 건져도 약 22t, 2022년 중국 밖 1차 생산(약 30t)에 맞먹는다.</li>
+      <li>같은 상태에서 회수율을 3%로 내려 보자. 미국 지질조사국이 "세계적으로 아연 정광 속 저마늄의 3%만 건진다"고 본 수준이다. 건지는 양이 1.3t으로 줄어든다.</li>
+      <li>"린창 갈탄"을 누르자. 850ppm 갈탄은 1t에 저마늄이 0.85kg 들어 있다. 회수분만 따져도 갈탄 1t이 품은 저마늄 값이 2,000달러가 넘어, 같은 무게의 석탄값을 훨씬 넘는다. 이 탄은 연료가 아니라 광석이다(5장).</li>
+      <li>값을 1,400달러(2023년 평균)에서 5,000달러로 올려 보자. 원료 1t이 품은 저마늄 값이 3배 넘게 뛴다. 값이 오를 때 버려 두던 잔재 연못과 슬래그 더미를 다시 보는 까닭이다(18장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 원료 속 저마늄(t) = 처리량(t) × 함량(g/t) ÷ 10⁶, 건지는 양 = 원료 속 저마늄 × 회수율. 함량은 미국 지질조사국 전문 보고서(PP 1802-I)와 학술 자료의 값이다. 테네시 정광 400ppm · 2012년 정광 10만 9,000t, 레드도그 섬아연석 104~249ppm, 린창 갈탄 850ppm, 우란투가 석탄 244g/t. 프리셋의 처리량 · 회수율은 이 책의 가정이다. 함량은 정광 · 섬아연석 · 석탄마다 기준이 달라 서로 바로 견줄 수 없다.</p>
+</div>
+<style is:global>
+  #gzr-sim svg { width: 100%; height: auto; }
+  #gzr-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #gzr-sim svg text.big { font-size: 12px; fill: var(--ink); }
+  #gzr-sim .gzr-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
+  #gzr-sim .gzr-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gzr-sim .gzr-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gzr-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['c', 'f', 'r', 'p'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $(`gzr-${k}`) as HTMLInputElement));
+    type P = { n: string; c: number; f: number; r: number; p: number };
+    const PR: P[] = [
+      { n: '레드도그급 섬아연석', c: 175, f: 100, r: 30, p: 4100 },
+      { n: '린창 갈탄', c: 850, f: 2, r: 60, p: 4100 },
+      { n: '우란투가 석탄', c: 245, f: 10, r: 50, p: 4100 },
+      { n: '테네시 정광', c: 400, f: 10.9, r: 50, p: 1400 },
+    ];
+    const fmt = (v: number, d = 0) => v.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d });
+    function upd() {
+      const c = +E.c.value, f = +E.f.value, r = +E.r.value, p = +E.p.value;
+      $('gzr-c-out').textContent = `${fmt(c)}ppm`;
+      $('gzr-f-out').textContent = `${fmt(f, 1)}만 t`;
+      $('gzr-r-out').textContent = `${r}%`;
+      $('gzr-p-out').textContent = `${fmt(p)}달러`;
+      const inT = (f * 1e4 * c) / 1e6;
+      const outT = inT * (r / 100);
+      const val = outT * 1000 * p;
+      const vt = (c / 1000) * (r / 100) * p;
+      const feedPerKg = 1000 / (c * (r / 100));
+      $('gzr-in').textContent = `약 ${fmt(inT, inT < 10 ? 1 : 0)}t`;
+      $('gzr-out').textContent = `약 ${fmt(outT, outT < 10 ? 1 : 0)}t`;
+      $('gzr-v').textContent = `약 ${fmt(val / 1e6, val < 1e8 ? 1 : 0)}백만 달러`;
+      $('gzr-vt').textContent = `약 ${fmt(vt)}달러`;
+      $('gzr-kg').textContent = `약 ${fmt(feedPerKg, feedPerKg < 10 ? 1 : 0)}t`;
+      const dr = $('gzr-draw'); dr.innerHTML = '';
+      const max = Math.max(inT, 1);
+      const W = 520, X0 = 90;
+      dr.appendChild(el('text', { x: 10, y: 22 }, '한 해 원료를 지나가는 저마늄과 실제로 건지는 저마늄'));
+      dr.appendChild(el('text', { x: 10, y: 60 }, '원료 속'));
+      dr.appendChild(el('rect', { x: X0, y: 46, width: W, height: 22, rx: 4, fill: 'var(--accent)', opacity: 0.2 }));
+      dr.appendChild(el('text', { x: X0 + 6, y: 61, class: 'big' }, `${fmt(inT, 1)}t`));
+      dr.appendChild(el('text', { x: 10, y: 100 }, '건지는 양'));
+      dr.appendChild(el('rect', { x: X0, y: 86, width: Math.max(2, (W * outT) / max), height: 22, rx: 4, fill: 'var(--accent)', opacity: 0.85 }));
+      dr.appendChild(el('text', { x: X0 + Math.max(2, (W * outT) / max) + 6, y: 101, class: 'big' }, `${fmt(outT, 1)}t`));
+      dr.appendChild(el('text', { x: 10, y: 140 }, `버려지는 몫 ${100 - r}%: 약 ${fmt(inT - outT, 1)}t이 잔재 · 슬래그 · 재로 남는다`));
+    }
+    const box = root.querySelector('.gzr-btns')!;
+    PR.forEach((x) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = x.n;
+      bt.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); bt.classList.add('on'); ids.forEach((k) => (E[k].value = String((x as unknown as Record<string, number>)[k]))); upd(); });
+      box.appendChild(bt);
+    });
+    ids.forEach((k) => E[k].addEventListener('input', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); upd(); }));
+    upd();
+    (box.lastElementChild as HTMLButtonElement)?.click();
+  }
+</script>

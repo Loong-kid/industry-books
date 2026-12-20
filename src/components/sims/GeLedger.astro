@@ -1,0 +1,108 @@
+---
+// 저마늄 20장: 저마늄 1kg이 우주 태양전지 웨이퍼 · 적외선 렌즈 · 광섬유로 각각 몇 단위가 되고, 한 단위에 저마늄값이 얼마 드는지 셈한다.
+---
+<div class="sim" id="gel-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>저마늄 1kg 계산서</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gel-btns"></div>
+    <div class="sim-controls">
+      <label>저마늄값(달러/kg)<output id="gel-p-out"></output><input id="gel-p" type="range" min="200" max="9000" step="50" value="4100" /></label>
+      <label>4인치 웨이퍼 두께(µm)<output id="gel-t-out"></output><input id="gel-t" type="range" min="60" max="200" step="5" value="140" /></label>
+      <label>잉곳 → 완성 웨이퍼 수율<output id="gel-w-out"></output><input id="gel-w" type="range" min="10" max="100" step="1" value="40" /></label>
+      <label>렌즈 한 장의 저마늄(g)<output id="gel-l-out"></output><input id="gel-l" type="range" min="5" max="200" step="1" value="20" /></label>
+      <label>렌즈 블랭크 → 완성 렌즈 수율<output id="gel-m-out"></output><input id="gel-m" type="range" min="10" max="100" step="1" value="40" /></label>
+    </div>
+    <svg viewBox="0 0 620 170" role="img" aria-label="저마늄 1kg이 되는 제품 수">
+      <g id="gel-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>4인치 웨이퍼 한 장의 저마늄</span><strong id="gel-wg"></strong></div>
+      <div><span>1kg으로: 우주 태양전지 웨이퍼 · 출력(장당 약 3.2W)</span><strong id="gel-wn"></strong></div>
+      <div><span>1kg으로: 적외선 렌즈</span><strong id="gel-ln"></strong></div>
+      <div><span>1kg으로: 단일모드 광섬유(유리 속 5.5mg/km)</span><strong id="gel-fk"></strong></div>
+      <div><span>한 단위의 저마늄값: 웨이퍼 · 렌즈 · 광섬유 1,000km</span><strong id="gel-v"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"2025년 유럽값"을 누르자. 140µm 4인치 웨이퍼 한 장의 저마늄은 약 5.9g이다. 수율 40%면 1kg으로 약 68장, 위성 태양전지로 약 220W다. 웨이퍼 한 장 뒤의 저마늄값은 60달러 안팎이다.</li>
+      <li>"2003년 바닥값"을 누르자. kg당 380달러였던 해에는 같은 웨이퍼 뒤의 저마늄값이 6달러도 안 됐다. 값이 10배 넘게 뛰어도 위성 한 대값에 견주면 작다. 문제는 값보다 물건을 구할 수 있느냐다(14 · 15장).</li>
+      <li>웨이퍼 두께를 80µm로 줄여 보자(아주르 스페이스 · 프라운호퍼가 시험한 두께). 같은 1kg으로 만드는 웨이퍼가 1.75배가 된다. 웨이퍼를 얇게 깎는 일이 곧 공급을 늘리는 일이다(11장).</li>
+      <li>렌즈 수율을 40%에서 80%로 올려 보자. 깎여 나간 저마늄을 되살리는 공장(17장)이 있는 이유가 보인다. 깎인 몫은 버려지지 않고 새 스크랩으로 돌아간다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 웨이퍼 저마늄 = π × 5cm² × 두께 × 5.327g/cm³(저마늄 밀도). 장당 출력 3.2W는 지름 100mm 전체 면적 · 효율 30% · 우주 햇빛 0.137W/cm²로 잡은 이 책의 어림이다(실제 전지는 가장자리를 잘라 더 작다). 렌즈 한 장 20g, 블랭크 → 렌즈 수율 40%는 이 책의 가정이다. 미국 지질조사국은 광학 부품을 만들 때 저마늄의 60% 넘게가 새 스크랩으로 재활용된다고 적는다. 광섬유 1km 5.5mg은 9장 계산기의 값(코어 8.2µm · GeO2 4mol%)이고 공정 손실은 넣지 않았다. 값은 미국 지질조사국 연평균(2003년 380달러, 2023년 1,392달러, 2025년 4,100달러)이다.</p>
+</div>
+<style is:global>
+  #gel-sim svg { width: 100%; height: auto; }
+  #gel-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #gel-sim svg text.big { font-size: 12px; fill: var(--ink); }
+  #gel-sim .gel-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
+  #gel-sim .gel-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gel-sim .gel-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gel-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['p', 't', 'w', 'l', 'm'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $(`gel-${k}`) as HTMLInputElement));
+    type P = { n: string; p: number; t: number; w: number; l: number; m: number };
+    const PR: P[] = [
+      { n: '2003년 바닥값', p: 380, t: 140, w: 40, l: 20, m: 40 },
+      { n: '2023년 값', p: 1392, t: 140, w: 40, l: 20, m: 40 },
+      { n: '2025년 유럽값', p: 4100, t: 140, w: 40, l: 20, m: 40 },
+    ];
+    const fmt = (v: number, d = 0) => v.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d });
+    function upd() {
+      const p = +E.p.value, t = +E.t.value, w = +E.w.value / 100, l = +E.l.value, m = +E.m.value / 100;
+      $('gel-p-out').textContent = `${fmt(p)}달러`;
+      $('gel-t-out').textContent = `${t}µm`;
+      $('gel-w-out').textContent = `${fmt(w * 100)}%`;
+      $('gel-l-out').textContent = `${l}g`;
+      $('gel-m-out').textContent = `${fmt(m * 100)}%`;
+      const wg = Math.PI * 25 * (t / 1e4) * 5.327;
+      const wn = (1000 * w) / wg;
+      const watts = wn * 3.2;
+      const ln = (1000 * m) / l;
+      const fk = 1000 / 0.0055;
+      const vW = (wg / w / 1000) * p;
+      const vL = (l / m / 1000) * p;
+      const vF = (0.0055 * 1000 / 1000) * p;
+      $('gel-wg').textContent = `약 ${fmt(wg, 1)}g`;
+      $('gel-wn').textContent = `약 ${fmt(wn)}장 · 약 ${fmt(watts)}W`;
+      $('gel-ln').textContent = `약 ${fmt(ln)}장`;
+      $('gel-fk').textContent = `약 ${fmt(fk / 1e4)}만 km`;
+      $('gel-v').textContent = `${fmt(vW, vW < 10 ? 1 : 0)}달러 · ${fmt(vL, vL < 10 ? 1 : 0)}달러 · ${fmt(vF, 2)}달러`;
+      const dr = $('gel-draw'); dr.innerHTML = '';
+      const items: [string, string][] = [
+        ['저마늄', '1kg'],
+        ['우주 태양전지 웨이퍼', `${fmt(wn)}장`],
+        ['적외선 렌즈', `${fmt(ln)}장`],
+        ['광섬유(유리 속)', `${fmt(fk / 1e4)}만 km`],
+      ];
+      const W = 138, G = 14, X0 = 10;
+      items.forEach(([n, val], i) => {
+        const x = X0 + i * (W + G);
+        dr.appendChild(el('rect', { x, y: 40, width: W, height: 64, rx: 6, fill: 'var(--accent)', opacity: i === 0 ? 0.6 : 0.2 }));
+        dr.appendChild(el('text', { x: x + W / 2, y: 64, 'text-anchor': 'middle' }, n));
+        dr.appendChild(el('text', { x: x + W / 2, y: 86, 'text-anchor': 'middle', class: 'big' }, val));
+      });
+      dr.appendChild(el('text', { x: X0, y: 24 }, '저마늄 1kg을 한 가지 제품에 다 쓴다면'));
+      dr.appendChild(el('text', { x: X0, y: 134 }, `값 ${fmt(p)}달러/kg일 때 1kg의 값은 ${fmt(p)}달러. 셋 가운데 저마늄이 가장 묽게 퍼지는 쓰임은 광섬유다.`));
+    }
+    const box = root.querySelector('.gel-btns')!;
+    PR.forEach((x) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = x.n;
+      bt.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); bt.classList.add('on'); ids.forEach((k) => (E[k].value = String((x as unknown as Record<string, number>)[k]))); upd(); });
+      box.appendChild(bt);
+    });
+    ids.forEach((k) => E[k].addEventListener('input', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); upd(); }));
+    upd();
+    (box.lastElementChild as HTMLButtonElement)?.click();
+  }
+</script>

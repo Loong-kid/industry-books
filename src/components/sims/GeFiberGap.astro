@@ -1,0 +1,107 @@
+---
+// 저마늄 9장: 광섬유 생산량 · 코어 지름 · GeO2 농도 · 공정에서 유리에 남는 몫으로, 유리 속에 들어가는 저마늄과 공장이 사야 하는 저마늄을 견준다.
+---
+<div class="sim" id="gfg-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>광섬유 속 저마늄 수지 계산기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gfg-btns"></div>
+    <div class="sim-controls">
+      <label>세계 광섬유 생산(억 코어-km)<output id="gfg-k-out"></output><input id="gfg-k" type="range" min="1" max="12" step="0.1" value="6.5" /></label>
+      <label>단일모드 코어 지름(µm)<output id="gfg-d-out"></output><input id="gfg-d" type="range" min="6" max="12" step="0.1" value="8.2" /></label>
+      <label>코어의 GeO2 농도(mol%)<output id="gfg-m-out"></output><input id="gfg-m" type="range" min="2" max="10" step="0.5" value="4" /></label>
+      <label>다중모드 몫(코어 50µm)<output id="gfg-x-out"></output><input id="gfg-x" type="range" min="0" max="20" step="1" value="0" /></label>
+      <label>사들인 저마늄 가운데 유리에 남는 몫<output id="gfg-y-out"></output><input id="gfg-y" type="range" min="2" max="100" step="1" value="100" /></label>
+    </div>
+    <svg viewBox="0 0 620 160" role="img" aria-label="유리에 든 저마늄과 사들이는 저마늄의 막대">
+      <g id="gfg-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>단일모드 1km 코어에 든 저마늄</span><strong id="gfg-km"></strong></div>
+      <div><span>세계 광섬유 유리에 든 저마늄(연)</span><strong id="gfg-glass"></strong></div>
+      <div><span>공장이 사들여야 하는 저마늄(연)</span><strong id="gfg-buy"></strong></div>
+      <div><span>광섬유 쪽 수요 어림(약 115t)과 맞추려면 유리에 남는 몫이</span><strong id="gfg-imp"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>처음 상태(유리에 남는 몫 100%)를 보자. 코어 8.2µm · GeO2 4mol%면 1km 코어에 저마늄이 약 5.5mg 든다. 세계 6.5억 코어-km를 다 합쳐도 유리 속 저마늄은 4t이 안 된다.</li>
+      <li>그런데 광섬유는 세계 저마늄 수요(2025년 약 343t, S&P 글로벌)의 3분의 1쯤을 쓴다고 알려져 있다. "100t대"를 맞추려면 유리에 남는 몫이 몇 %여야 하는지 아래 줄이 보여 준다.</li>
+      <li>"MCVD 손실식"을 누르자. 연구에 따르면 MCVD에서는 처음 넣은 저마늄의 70%까지가 반응하지 않고 배기로 빠져나간다. 남는 몫을 30%로 두어도 사들일 양은 10t대다. 나머지 차이는 무엇일까(9장 확인 상자).</li>
+      <li>다중모드 몫을 10%로 올려 보자. 코어가 50µm면 단면적이 37배라, 몇 %만 섞여도 유리 속 저마늄이 크게 는다. 데이터센터용 짧은 선이 다중모드를 많이 쓴다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 1km 코어의 저마늄 = 코어 단면적 × 10⁵cm × 유리 밀도 2.2g/cm³ × GeO2 무게 비율 × 0.694(GeO2 속 저마늄 몫). GeO2 무게 비율 = m·104.6 ÷ (m·104.6 + (1−m)·60.1). 코어-km 6.52억은 CRU 집계(2025년)를 인용한 기사의 값이고, GeO2 3~10mol%는 특허 문헌의 범위다. 광섬유 쪽 수요 약 115t은 S&P 글로벌의 세계 수요 343t에 광섬유 몫 약 3분의 1을 곱한 이 책의 어림이다. 클래딩 · 프리폼 손실 · 다중모드의 실제 농도 분포는 넣지 않았다.</p>
+</div>
+<style is:global>
+  #gfg-sim svg { width: 100%; height: auto; }
+  #gfg-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #gfg-sim svg text.big { font-size: 12px; fill: var(--ink); }
+  #gfg-sim .gfg-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
+  #gfg-sim .gfg-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gfg-sim .gfg-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gfg-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['k', 'd', 'm', 'x', 'y'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $(`gfg-${k}`) as HTMLInputElement));
+    type P = { n: string; k: number; d: number; m: number; x: number; y: number };
+    const PR: P[] = [
+      { n: 'MCVD 손실식', k: 6.5, d: 8.2, m: 4, x: 0, y: 30 },
+      { n: '다중모드 10%', k: 6.5, d: 8.2, m: 4, x: 10, y: 30 },
+      { n: '유리에 다 남는다면', k: 6.5, d: 8.2, m: 4, x: 0, y: 100 },
+    ];
+    const fmt = (v: number, d = 0) => v.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d });
+    const gePerKm = (dUm: number, m: number) => {
+      const area = Math.PI * Math.pow((dUm / 2) * 1e-4, 2);
+      const vol = area * 1e5;
+      const wt = (m * 104.6) / (m * 104.6 + (1 - m) * 60.1);
+      return vol * 2.2 * wt * 0.694 * 1000; // mg
+    };
+    function upd() {
+      const k = +E.k.value, d = +E.d.value, m = +E.m.value / 100, x = +E.x.value / 100, y = +E.y.value / 100;
+      $('gfg-k-out').textContent = `${fmt(k, 1)}억`;
+      $('gfg-d-out').textContent = `${fmt(d, 1)}µm`;
+      $('gfg-m-out').textContent = `${fmt(m * 100, 1)}%`;
+      $('gfg-x-out').textContent = `${fmt(x * 100)}%`;
+      $('gfg-y-out').textContent = `${fmt(y * 100)}%`;
+      const smf = gePerKm(d, m);
+      const mmf = gePerKm(50, m);
+      const avg = smf * (1 - x) + mmf * x;
+      const glassT = (k * 1e8 * avg) / 1e9;
+      const buyT = glassT / y;
+      const imp = (glassT / 115) * 100;
+      $('gfg-km').textContent = `약 ${fmt(smf, 1)}mg`;
+      $('gfg-glass').textContent = `약 ${fmt(glassT, 1)}t`;
+      $('gfg-buy').textContent = `약 ${fmt(buyT, buyT < 10 ? 1 : 0)}t`;
+      $('gfg-imp').textContent = `약 ${fmt(imp, 1)}%`;
+      const dr = $('gfg-draw'); dr.innerHTML = '';
+      const max = Math.max(buyT, 115);
+      const W = 470, X0 = 140;
+      const bar = (y0: number, label: string, v: number, op: number) => {
+        dr.appendChild(el('text', { x: 10, y: y0 + 15 }, label));
+        const w = Math.max(2, (W * v) / max);
+        dr.appendChild(el('rect', { x: X0, y: y0, width: w, height: 20, rx: 4, fill: 'var(--accent)', opacity: op }));
+        dr.appendChild(el('text', { x: X0 + w + 6, y: y0 + 15, class: 'big' }, `${fmt(v, v < 10 ? 1 : 0)}t`));
+      };
+      dr.appendChild(el('text', { x: 10, y: 20 }, '한 해 세계 광섬유의 저마늄 수지'));
+      bar(34, '유리에 든 저마늄', glassT, 0.9);
+      bar(66, '사들이는 저마늄', buyT, 0.5);
+      bar(98, '수요 어림(약 115t)', 115, 0.2);
+      dr.appendChild(el('text', { x: 10, y: 146 }, `수요 어림과 유리 속 저마늄의 차이: 약 ${fmt(Math.max(0, 115 - glassT))}t, 공정 손실 · 재고 · 분류 차이가 메워야 하는 몫`));
+    }
+    const box = root.querySelector('.gfg-btns')!;
+    PR.forEach((x) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = x.n;
+      bt.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); bt.classList.add('on'); ids.forEach((k) => (E[k].value = String((x as unknown as Record<string, number>)[k]))); upd(); });
+      box.appendChild(bt);
+    });
+    ids.forEach((k) => E[k].addEventListener('input', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); upd(); }));
+    upd();
+  }
+</script>

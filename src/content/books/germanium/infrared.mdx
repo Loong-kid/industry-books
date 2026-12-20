@@ -1,0 +1,136 @@
+---
+title: "적외선 광학: 열을 보는 창"
+part: p3
+order: 10
+question: "열화상 카메라는 왜 저마늄 렌즈를 쓰고, 드론 전쟁은 이 수요를 얼마나 바꿨나?"
+goals:
+  - "저마늄이 장파 적외선 렌즈 재료로 쓰이는 물리적 이유를 안다"
+  - "반사 손실과 반사 방지 코팅을 숫자로 이해한다"
+  - "드론 수요와 저마늄을 줄인 광학 · 칼코게나이드 유리 대체를 안다"
+status: draft
+updated: 2026-12-21
+asOf: 2026-12-21
+---
+
+사람의 몸은 약 37°C, 곧 310K다. 빈의 변위 법칙으로 이 온도의 물체가 가장 세게 내는 빛의 파장은 2,898µm·K ÷ 310K ≈ 9.3µm다(이 책의 계산). 공기는 8~14µm 적외선을 잘 통과시킨다. 그래서 열화상 카메라는 대부분 이 장파 적외선을 본다. 저마늄은 이 대역을 잘 통과시키는 몇 안 되는 단단한 재료다.[^fluke] <Claim level="press" />
+
+## 왜 저마늄인가
+
+| 성질 | 저마늄 | 렌즈에 주는 뜻 |
+|---|---|---|
+| 투과 대역 | 장파 적외선 8~14µm를 잘 통과 | 열화상의 주 대역과 맞는다 |
+| 굴절률 | 적외선에서 약 4.0 | 빛을 세게 꺾어 렌즈를 얇게, 장수를 적게 |
+| 색 분산 | 작다 | 상이 덜 번진다 |
+| 기계적 성질 | 모스 굳기 6.0, 깎고 연마할 수 있다 | 정밀 가공 가능, 바깥 창으로도 쓴다 |
+| 약점 | 보이는 빛을 막고, 온도가 오르면 투과가 떨어진다 | 뜨거운 환경에서는 한계 |
+
+출처: 플루크, 위키백과, 미국 지질조사국 PP 1802-I.[^fluke][^wiki][^pp] <Claim level="official" /> 마지막 줄은 2장의 띠틈 설명과 같은 이유다. 띠틈이 0.67eV로 작아 온도가 오르면 열로 생긴 자유 전자가 적외선을 흡수한다.
+
+렌즈는 단결정이나 다결정 저마늄을 주조 블랭크로 만든 뒤 깎고 연마한다(8장).[^pp] 플루크는 열화상 렌즈를 통짜 저마늄에 반사 방지 코팅을 입혀 만든다고 설명한다.[^fluke]
+
+## 반사 손실과 코팅
+
+굴절률이 높으면 표면에서 빛이 많이 반사된다. 수직으로 들어오는 빛의 반사율은 ((n − 1) ÷ (n + 1))²다.
+
+| 재료 | 굴절률 n | 한 면 반사율 | 두 면을 지난 뒤 남는 빛(흡수 · 다중 반사 무시) |
+|---|---|---|---|
+| 보통 유리(보이는 빛) | 1.5 | 4% | 약 92% |
+| 저마늄(적외선) | 4.0 | 36% | 약 41% |
+
+이 책의 계산이다. 코팅하지 않은 저마늄 렌즈 한 장은 빛의 절반 넘게를 반사해 버린다. 렌즈를 여러 장 쓰면 거의 남지 않는다. 그래서 저마늄 렌즈에는 반사 방지 코팅이 필수이고, 바깥쪽 창에는 모래 · 비를 견디는 단단한 코팅을 더한다.
+
+## 역사와 몫
+
+적외선 광학은 트랜지스터가 규소로 넘어간 뒤 저마늄 수요를 받친 기둥이다. 미국 지질조사국은 1975년 무렵 야간 투시 장비가 새 수요로 등장했고, 2001년 9 · 11 뒤 군용 적외선 수요가 늘었다고 적었다(3장).[^sir] <Claim level="official" />
+
+| 집계 | 적외선 몫 |
+|---|---|
+| 세계 2012년 | 25% |
+| 미국 2012년 | 50%(1위) |
+| 세계 2023년(위키백과) | 22% |
+
+출처: 미국 지질조사국 PP 1802-I, 위키백과.[^pp][^wiki] 미국에서 적외선 몫이 큰 것은 군용 수요 때문이다. 미국 지질조사국은 미국의 저마늄 쓰임을 광섬유, 적외선 광학, 반도체 · 태양전지, 방사선 검출기 순으로 적는다.[^mcs26] <Claim level="official" />
+
+렌즈를 깎으면 부스러기가 많이 나온다. 미국 지질조사국은 광학 부품 제조에서 쓰는 저마늄 금속의 60% 넘게가 새 스크랩으로 재활용된다고 적었다(17장).[^mcs20] <Claim level="official" />
+
+## 드론 전쟁
+
+열화상 카메라는 밤에도 사람과 차량을 찾는다. 우크라이나 전쟁에서 드론과 열상 조준경이 대량으로 쓰이면서 저마늄 수요의 새 축이 되었다. 한 업계 분석은 S&P 글로벌을 인용해, 올해(2026년) 우크라이나 전쟁용 드론 제조에 새 저마늄 약 15t이 필요하다고 전했다. 2025년 세계 수요 343t의 약 4%다.[^mmx] <Claim level="press" />
+
+| 움직임 | 내용 |
+|---|---|
+| 우크라이나 | 열화상 카메라 회사가 "중국 공급망에 기댈 수 없다"고 말함[^kyiv] |
+| 시크 UAV(우크라이나) | 중국산 렌즈를 국산으로 바꾸는 중, 2026년 생산 목표[^mil] |
+| 라이트패스(미국) | 저마늄 렌즈를 자체 블랙다이아몬드 유리로 차츰 바꿀 계획[^lp] · 대드론 적외선 카메라 사업 1,100만 달러 보도[^lp2] |
+
+출처: 각 행의 각주.<Claim level="press" /> 같은 해 중국은 일본 군 최종 사용자에게 이중 용도 품목 수출을 금지했다(15장). 드론 1대에 들어가는 저마늄의 양은 렌즈 크기에 따라 몇 g에서 수십 g까지 달라질 수 있다. 이 책은 신뢰할 만한 대당 숫자를 찾지 못했다(부록 D).
+
+## 저마늄을 줄이는 광학
+
+미국 지질조사국은 적외선 광학에서 저마늄을 대신할 재료로 <Term en="Chalcogenide glass" tip="황 · 셀레늄 · 텔루륨 같은 칼코겐 원소로 만든 유리. 장파 적외선을 통과시키고 틀에 눌러 성형할 수 있다">칼코게나이드 유리</Term>를 꼽는다.[^mcs26] <Claim level="official" /> 칼코게나이드 유리에도 저마늄이 들어가는 조성이 많지만 그 양이 적고, 깎는 대신 틀로 눌러 만들 수 있어 버리는 부스러기가 적다.
+
+| 회사 | 접근 | 비고 |
+|---|---|---|
+| MKS 오필 | 저마늄을 줄인 장파 적외선 광학 | LightIR 15~75mm f/1.2 줌 렌즈 349g[^oph][^ust] |
+| 라이트패스 | 저마늄 대신 블랙다이아몬드(칼코게나이드) 유리 | [^lp] |
+| 옵트리스 | 저마늄을 아예 빼낸 광학 설계 | 주로 산업용 온도계[^opt] |
+
+<Claim level="press" /> 모두 회사가 발표한 내용이다. 저마늄은 굴절률이 높아 렌즈를 적게 써도 되므로, 고성능 군용 렌즈에서는 여전히 대체가 어렵다. 대체는 가격에 민감한 산업용 · 민수용부터 진행된다.
+
+<Box kind="germanium" title="저마늄 1kg 계산서: 렌즈로 쓰면">
+
+열화상 렌즈 하나에 저마늄 20g이 들고, 블랭크에서 깎아 렌즈로 남는 몫이 40%라고 가정하면(이 책의 가정, 부록 D)
+
+- 렌즈 하나에 사들일 저마늄: 20g ÷ 0.4 = 50g
+- 저마늄 1kg으로: 렌즈 약 20개
+- 2025년 유럽값 4,100달러로 렌즈 하나의 저마늄값: 약 205달러
+
+깎인 60%는 대부분 스크랩으로 돌아가 다시 정제된다. 그래서 실제 소비는 사들이는 양보다 적다. 드론용 15t은 이 가정으로 렌즈 약 30만 개분이다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 체온의 열복사는 약 9.3µm에 몰리고, 저마늄은 8~14µm 장파 적외선을 잘 통과시킨다.
+2. 굴절률 약 4.0이라 렌즈를 얇게, 장수를 적게 쓸 수 있지만, 한 면 반사율이 36%라 반사 방지 코팅이 필수다.
+3. 적외선은 세계 저마늄 쓰임의 22~25%, 미국에서는 절반이다. 광학 가공 스크랩의 60% 넘게가 재활용된다.
+4. 우크라이나 드론 제조에 2026년 새 저마늄 약 15t이 필요하다고 S&P 글로벌은 봤다.
+5. 칼코게나이드 유리와 저마늄을 줄인 설계가 산업용부터 대체를 넓히고 있다.
+
+</Box>
+
+<Quiz
+  q="굴절률 4.0인 저마늄 표면에서 수직으로 들어온 적외선이 반사되는 비율은?"
+  choices={['약 4%', '약 12%', '약 36%', '약 80%']}
+  answer={2}
+  why="((4 − 1) ÷ (4 + 1))² = 0.36이다. 두 면을 지나면 0.64² ≈ 41%만 남으니 반사 방지 코팅이 필수다."
+/>
+
+<Quiz
+  q="열화상 카메라가 주로 8~14마이크로미터 적외선을 보는 이유로 알맞은 것은?"
+  choices={['그 대역에서 사람의 눈이 가장 예민하게 빛을 느끼기 때문에', '체온의 열복사가 그 근처에 몰리고 공기도 잘 통과시켜서', '저마늄이 그 대역에서만 전기를 통해 신호를 만들어서', '국제 협약으로 열화상 대역을 그렇게 정해 두었기 때문에']}
+  answer={1}
+  why="빈의 법칙으로 310K 물체의 복사는 약 9.3마이크로미터에 몰린다. 공기도 이 대역을 잘 통과시키고, 저마늄이 이 대역에 투명하다."
+/>
+
+<Quiz
+  q="미국 지질조사국이 적외선 광학에서 저마늄의 대체재로 꼽은 것은?"
+  choices={['납이 든 크리스털 유리', '알루미늄 판', '보통 창유리', '칼코게나이드 유리']}
+  answer={3}
+  why="황 · 셀레늄 · 텔루륨 계열의 칼코게나이드 유리는 장파 적외선을 통과시키고 틀로 눌러 성형할 수 있다. 라이트패스의 블랙다이아몬드도 이 계열이다."
+/>
+
+[^fluke]: 플루크(Fluke), "A closer look at germanium lenses for thermal cameras": 저마늄 렌즈, 8~14µm 투과, 통짜 저마늄에 반사 방지 코팅. https://fluke.com/en-us/learn/blog/thermal-imaging/use-the-infrared-camera-lens-that-goes-the-distance-0
+[^wiki]: 위키백과, "Germanium": 모스 굳기 6.0, 적외선 굴절률, 2023년 쓰임(적외선 22%). https://en.wikipedia.org/wiki/Germanium
+[^pp]: Shanks 외(2017), 미국 지질조사국 PP 1802-I: 적외선 투과 · 높은 굴절률 · 작은 색 분산, 렌즈 · 창 블랭크 주조, 2012년 쓰임(세계 적외선 25%, 미국 50%). https://pubs.usgs.gov/pp/1802/i/pp1802i.pdf
+[^sir]: Guberman(2013), 미국 지질조사국 SIR 2012-5188: 1975년 야간 투시, 9 · 11 뒤 적외선 수요. https://pubs.usgs.gov/sir/2012/5188/sir2012-5188.pdf
+[^mcs26]: 미국 지질조사국, Mineral Commodity Summaries 2026, "Germanium": 미국 쓰임 순서, 대체재(칼코게나이드 유리). https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-germanium.pdf
+[^mcs20]: 미국 지질조사국, Mineral Commodity Summaries 2020, "Germanium": 광학 부품 제조 저마늄의 60% 넘게가 새 스크랩으로 재활용. https://pubs.usgs.gov/periodicals/mcs2020/mcs2020-germanium.pdf
+[^mmx]: Miningmx(2026-10-02), "How little-known germanium became crucial to warfare": S&P 글로벌 인용, 우크라이나 전쟁용 드론 제조에 새 저마늄 약 15t, 2025년 세계 수요 343t. https://miningmx.com/news/2026-10-02-how-little-known-germanium-became-crucial-to-warfare/
+[^kyiv]: Kyiv Independent, "As China weaponizes the drone supply chain, Ukraine is building more parts at home". https://kyivindependent.com/as-china-weaponizes-the-drone-supply-chain-ukraine-is-building-more-parts-at-home
+[^mil]: Militarnyi, 시크 UAV의 열화상 렌즈 국산화. https://militarnyi.com/?p=415784
+[^lp]: 라이트패스, "How to strengthen your infrared optics supply chain in 2026". https://www.lightpath.com/blog/how-to-strengthen-your-infrared-optics-supply-chain-in-2026
+[^lp2]: The Defense Post(2026-07-20), 라이트패스 대드론 적외선 카메라. https://thedefensepost.com/2026/07/20/lightpath-counter-drone-infrared-cameras/
+[^oph]: MKS 오필, "Lightweight 15-75mm f/1.2 LWIR zoom lens": 349g. https://www.ophiropt.com/f/lightweight-15-75mm-f-1.2-lwir-zoom-lens
+[^ust]: Unmanned Systems Technology, "Germanium-reduced LWIR optics for autonomous defense platforms". https://www.unmannedsystemstechnology.com/feature/germanium-reduced-lwir-optics-for-autonomous-defense-platforms/
+[^opt]: 옵트리스, "Optris introduces germanium-free infrared optics". https://optris.com/optris-introduces-germanium-free-infrared-optics/
