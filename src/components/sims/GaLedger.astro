@@ -1,0 +1,109 @@
+---
+// 갈륨 20장: 바이어 액의 갈륨 · 회수율 · 정제 수율 · 값으로 고순도 갈륨 1kg 뒤의 알루미나 · 보크사이트와, 공장 하나가 만드는 갈륨이 되는 제품 수를 셈한다.
+---
+<div class="sim" id="gld-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>갈륨 1kg 계산서</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gld-btns"></div>
+    <div class="sim-controls">
+      <label>알루미나 1t당 바이어 액을 지나가는 갈륨(g)<output id="gld-g-out"></output><input id="gld-g" type="range" min="40" max="200" step="5" value="100" /></label>
+      <label>회수율<output id="gld-r-out"></output><input id="gld-r" type="range" min="2" max="60" step="0.5" value="34" /></label>
+      <label>정제 수율(4N → 6N)<output id="gld-y-out"></output><input id="gld-y" type="range" min="50" max="100" step="1" value="90" /></label>
+      <label>고순도 갈륨값(달러/kg)<output id="gld-p-out"></output><input id="gld-p" type="range" min="100" max="3000" step="10" value="2000" /></label>
+      <label>공장 하나의 알루미나 생산(연, 만 t)<output id="gld-a-out"></output><input id="gld-a" type="range" min="50" max="1000" step="5" value="290" /></label>
+    </div>
+    <svg viewBox="0 0 620 170" role="img" aria-label="보크사이트에서 고순도 갈륨까지의 무게 사슬">
+      <g id="gld-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>고순도 갈륨 1kg 뒤의 알루미나 · 보크사이트</span><strong id="gld-al"></strong></div>
+      <div><span>알루미나 1t당 갈륨 값 · 알루미나값(380달러/t) 대비</span><strong id="gld-v"></strong></div>
+      <div><span>공장 하나의 고순도 갈륨(연)</span><strong id="gld-ga"></strong></div>
+      <div><span>그 갈륨으로: 6인치 GaAs 웨이퍼(장당 30g)</span><strong id="gld-wf"></strong></div>
+      <div><span>그 갈륨으로: 모터 자석(대당 3.6g)</span><strong id="gld-mg"></strong></div>
+      <div><span>그 갈륨으로: 휴대폰 PA 칩(개당 0.26mg)</span><strong id="gld-pa"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"와저럽식"을 누르자. 고순도 1kg 뒤에 알루미나 약 33t, 보크사이트 약 65t이 있다. 공장 하나(알루미나 290만 t)가 연 약 89t의 고순도 갈륨을 내고, 그것은 GaAs 웨이퍼 약 300만 장 분이다.</li>
+      <li>"중국 평균식"을 누르자. 회수율이 10%도 안 되어 1kg 뒤의 보크사이트가 200t을 넘는다. 값도 중국 안 값이면 알루미나 1t당 갈륨 값이 알루미나값의 1%도 안 된다.</li>
+      <li>정제 수율을 90%에서 60%로 내려 보자. 같은 저순도 갈륨에서 고순도가 3분의 1 줄고, 1kg 뒤의 보크사이트가 1.5배로 는다. 고순도 정제가 중국 밖에서도 병목인 까닭이다(8장).</li>
+      <li>값을 2,000달러에 두고 회수율을 올려 보자. 알루미나 1t당 갈륨 값이 알루미나값의 2할을 넘어가면, 갈륨은 더 이상 "덤"이 아니다. 새 사업들이 회수율 30~50%를 목표로 잡는 이유다(18장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 알루미나 1t당 고순도 갈륨(g) = 지나가는 갈륨 × 회수율 × 정제 수율. 보크사이트는 알루미나 1t당 2t으로 셈했다. 지나가는 갈륨 약 100g/t는 4장의 어림, 정제 수율 90%와 제품 한 단위의 갈륨(웨이퍼 · 자석 · 칩)은 이 책의 가정이다. 알루미나값 약 380달러/t는 「알루미늄」 책의 값이다. 실제로는 정제 손실 일부가 재활용으로 돌아오고, 저순도 갈륨의 상당량(2022년 약 210t)은 정제 없이 자석 등에 바로 쓰인다.</p>
+</div>
+<style is:global>
+  #gld-sim svg { width: 100%; height: auto; }
+  #gld-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #gld-sim svg text.big { font-size: 12px; fill: var(--ink); }
+  #gld-sim .gld-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
+  #gld-sim .gld-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gld-sim .gld-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gld-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['g', 'r', 'y', 'p', 'a'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $(`gld-${k}`) as HTMLInputElement));
+    type P = { n: string; g: number; r: number; y: number; p: number; a: number };
+    const PR: P[] = [
+      { n: '중국 평균식', g: 100, r: 9.7, y: 90, p: 250, a: 290 },
+      { n: '와저럽식', g: 100, r: 34, y: 90, p: 2000, a: 290 },
+    ];
+    const fmt = (v: number, d = 0) => v.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d });
+    function upd() {
+      const g = +E.g.value, r = +E.r.value, y = +E.y.value, p = +E.p.value, a = +E.a.value;
+      $('gld-g-out').textContent = `${g}g`;
+      $('gld-r-out').textContent = `${r}%`;
+      $('gld-y-out').textContent = `${y}%`;
+      $('gld-p-out').textContent = `${fmt(p)}달러`;
+      $('gld-a-out').textContent = `${fmt(a)}만 t`;
+      const low = g * (r / 100);
+      const hi = low * (y / 100);
+      const alPerKg = 1000 / hi;
+      const bxPerKg = alPerKg * 2;
+      const v = (hi / 1000) * p;
+      const gaT = (a * 1e4 * hi) / 1e6;
+      $('gld-al').textContent = `약 ${fmt(alPerKg, alPerKg < 100 ? 1 : 0)}t · 약 ${fmt(bxPerKg, bxPerKg < 100 ? 1 : 0)}t`;
+      $('gld-v').textContent = `${fmt(v, 1)}달러 · ${fmt((v / 380) * 100, 1)}%`;
+      $('gld-ga').textContent = `약 ${fmt(gaT, gaT < 10 ? 1 : 0)}t`;
+      $('gld-wf').textContent = `약 ${fmt((gaT * 1000) / 0.03 / 1e4)}만 장`;
+      $('gld-mg').textContent = `약 ${fmt((gaT * 1e6) / 3.6 / 1e4)}만 대`;
+      $('gld-pa').textContent = `약 ${fmt((gaT * 1e9) / 0.26 / 1e8)}억 개`;
+      const dr = $('gld-draw'); dr.innerHTML = '';
+      const steps: [string, string][] = [
+        ['보크사이트', `${fmt(bxPerKg, bxPerKg < 100 ? 1 : 0)}t`],
+        ['알루미나', `${fmt(alPerKg, alPerKg < 100 ? 1 : 0)}t`],
+        ['액을 지나간 갈륨', `${fmt((alPerKg * g) / 1000, 1)}kg`],
+        ['저순도(4N)', `${fmt((alPerKg * low) / 1000, 2)}kg`],
+        ['고순도(6N)', '1kg'],
+      ];
+      const W = 104, G = 14, X0 = 10;
+      steps.forEach(([n, val], i) => {
+        const x = X0 + i * (W + G);
+        dr.appendChild(el('rect', { x, y: 40, width: W, height: 64, rx: 6, fill: 'var(--accent)', opacity: 0.15 + i * 0.15 }));
+        dr.appendChild(el('text', { x: x + W / 2, y: 64, 'text-anchor': 'middle' }, n));
+        dr.appendChild(el('text', { x: x + W / 2, y: 86, 'text-anchor': 'middle', class: 'big' }, val));
+        if (i < steps.length - 1) dr.appendChild(el('text', { x: x + W + G / 2, y: 77, 'text-anchor': 'middle' }, '→'));
+      });
+      dr.appendChild(el('text', { x: X0, y: 24 }, '고순도 갈륨 1kg을 얻기까지 지나가는 무게'));
+      dr.appendChild(el('text', { x: X0, y: 134 }, `회수율 ${r}% · 정제 수율 ${y}%: 지나간 갈륨 중 고순도로 남는 몫 ${fmt((hi / g) * 100, 1)}%`));
+    }
+    const box = root.querySelector('.gld-btns')!;
+    PR.forEach((x) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = x.n;
+      bt.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); bt.classList.add('on'); ids.forEach((k) => (E[k].value = String((x as unknown as Record<string, number>)[k]))); upd(); });
+      box.appendChild(bt);
+    });
+    ids.forEach((k) => E[k].addEventListener('input', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); upd(); }));
+    upd();
+    (box.lastElementChild as HTMLButtonElement)?.click();
+  }
+</script>

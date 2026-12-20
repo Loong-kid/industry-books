@@ -1,0 +1,100 @@
+---
+// 갈륨 14장: 중국 안 값(위안) · 환율 · 중국 밖 값(달러)으로 두 가격의 비율과, 웨이퍼 · 자석 · 칩 한 단위의 갈륨 원가 차이를 셈한다.
+---
+<div class="sim" id="gtp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>두 가격이 원가에 주는 차이</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gtp-btns"></div>
+    <div class="sim-controls">
+      <label>중국 안 값(위안/kg)<output id="gtp-c-out"></output><input id="gtp-c" type="range" min="1000" max="4500" step="25" value="1700" /></label>
+      <label>환율(위안/달러)<output id="gtp-f-out"></output><input id="gtp-f" type="range" min="6.3" max="7.6" step="0.05" value="7.2" /></label>
+      <label>중국 밖 값(달러/kg)<output id="gtp-x-out"></output><input id="gtp-x" type="range" min="100" max="3000" step="10" value="2000" /></label>
+    </div>
+    <svg viewBox="0 0 620 210" role="img" aria-label="제품 한 단위의 갈륨 원가, 중국 안과 밖 비교">
+      <g id="gtp-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>중국 안 값(달러/kg)</span><strong id="gtp-cd"></strong></div>
+      <div><span>밖 ÷ 안</span><strong id="gtp-ratio"></strong></div>
+      <div><span>6인치 GaAs 웨이퍼 한 장의 갈륨(30g): 안 · 밖</span><strong id="gtp-wf"></strong></div>
+      <div><span>모터 자석 하나의 갈륨(3.6g): 안 · 밖</span><strong id="gtp-mg"></strong></div>
+      <div><span>휴대폰 PA 칩 하나의 갈륨(0.26mg): 안 · 밖</span><strong id="gtp-pa"></strong></div>
+      <div><span>갈륨 1t의 값 차이</span><strong id="gtp-arb"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"통제 전(같은 값 가정)"을 누르자. 두 값이 같으면 어디서 사도 웨이퍼 원가가 같다. 2023년 8월 전 세계 시장은 대체로 이런 모양이었다.</li>
+      <li>"2024년 2월"을 누르자. 중국 안 약 300달러, 로테르담 약 525달러로 1.7배다. 수출 통제 반년 만에 두 값이 갈라졌다.</li>
+      <li>"2026년 5월"을 누르자. 밖 값이 안 값의 10배 가까이 된다. 웨이퍼 한 장의 갈륨이 중국 공장에서는 7달러, 밖에서는 70달러 남짓이다. 6인치 GaAs 웨이퍼 값에 견주면 무시하기 어려운 차이다.</li>
+      <li>같은 설정에서 휴대폰 칩 줄을 보자. 밖 값으로도 칩 하나에 0.1센트가 안 된다. 칩 회사에게 위험은 값이 아니라 원료를 못 구하는 것이다(9장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 제품 한 단위의 갈륨 원가 = 갈륨 무게 × kg당 값. 웨이퍼(지름 150mm, 두께 675µm, 갈륨 약 30g), 자석(1.8kg × 0.2%), 칩(1mm² × 100µm)은 이 책의 가정이다. 2024년 2월 값은 패스트마켓(로테르담 500~550달러, 중국 2,150~2,250위안)의 가운데, 2025년 7월은 Argus 유럽 850~900달러와 산먼샤 입찰 약 1,650위안, 2026년 5월은 SMM 유럽 6N 현물 약 2,350달러와 2025년 입찰가 범위의 중국 값이다. 순도(4N · 6N)와 인도 조건이 달라 엄밀한 비교가 아니다. 정제 · 결정 성장 · 가공 손실은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #gtp-sim svg { width: 100%; height: auto; }
+  #gtp-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #gtp-sim .gtp-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
+  #gtp-sim .gtp-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gtp-sim .gtp-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gtp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['c', 'f', 'x'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $(`gtp-${k}`) as HTMLInputElement));
+    type P = { n: string; c: number; f: number; x: number };
+    const PR: P[] = [
+      { n: '통제 전(같은 값 가정)', c: 2200, f: 7.2, x: 306 },
+      { n: '2025년 7월', c: 1650, f: 7.2, x: 875 },
+      { n: '2024년 2월', c: 2200, f: 7.2, x: 525 },
+      { n: '2026년 5월', c: 1700, f: 7.2, x: 2350 },
+    ];
+    const fmt = (v: number, d = 0) => v.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d });
+    const usd = (v: number) => (v >= 10 ? `${fmt(v)}달러` : v >= 0.1 ? `${fmt(v, 2)}달러` : `${fmt(v * 100, 3)}센트`);
+    const items: [string, number][] = [['GaAs 웨이퍼 한 장', 30], ['모터 자석 하나', 3.6]];
+    function upd() {
+      const c = +E.c.value, f = +E.f.value, x = +E.x.value;
+      const cd = c / f;
+      $('gtp-c-out').textContent = `${fmt(c)}위안`;
+      $('gtp-f-out').textContent = f.toFixed(2);
+      $('gtp-x-out').textContent = `${fmt(x)}달러`;
+      $('gtp-cd').textContent = `${fmt(cd)}달러`;
+      $('gtp-ratio').textContent = `${(x / cd).toFixed(1)}배`;
+      $('gtp-wf').textContent = `${usd(0.03 * cd)} · ${usd(0.03 * x)}`;
+      $('gtp-mg').textContent = `${usd(0.0036 * cd)} · ${usd(0.0036 * x)}`;
+      $('gtp-pa').textContent = `${usd(2.6e-7 * cd)} · ${usd(2.6e-7 * x)}`;
+      $('gtp-arb').textContent = `약 ${fmt(Math.abs(x - cd) * 1000 / 1e4)}만 달러`;
+      const dr = $('gtp-draw'); dr.innerHTML = '';
+      const X0 = 120, X1 = 540;
+      dr.appendChild(el('rect', { x: X0, y: 4, width: 10, height: 10, fill: 'var(--accent)', opacity: 0.4 })); dr.appendChild(el('text', { x: X0 + 14, y: 13 }, '중국 안 값'));
+      dr.appendChild(el('rect', { x: X0 + 100, y: 4, width: 10, height: 10, fill: 'var(--accent)', opacity: 1 })); dr.appendChild(el('text', { x: X0 + 114, y: 13 }, '중국 밖 값'));
+      const rows: [string, number, number][] = [['갈륨 1kg', cd, x], ...items.map(([n, g]) => [n, (g / 1000) * cd, (g / 1000) * x] as [string, number, number])];
+      rows.forEach(([n, a, b], i) => {
+        const y = 26 + i * 60;
+        const m = Math.max(a, b, 1e-9) * 1.1;
+        dr.appendChild(el('text', { x: X0 - 6, y: y + 24, 'text-anchor': 'end' }, n));
+        const wa = (a / m) * (X1 - X0), wb = (b / m) * (X1 - X0);
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(1, wa), height: 20, fill: 'var(--accent)', opacity: 0.4 }));
+        dr.appendChild(el('text', { x: X0 + wa + 5, y: y + 14 }, usd(a)));
+        dr.appendChild(el('rect', { x: X0, y: y + 24, width: Math.max(1, wb), height: 20, fill: 'var(--accent)', opacity: 1 }));
+        dr.appendChild(el('text', { x: X0 + wb + 5, y: y + 38 }, usd(b)));
+      });
+    }
+    const box = root.querySelector('.gtp-btns')!;
+    PR.forEach((p) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = p.n;
+      bt.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); bt.classList.add('on'); ids.forEach((k) => (E[k].value = String((p as unknown as Record<string, number>)[k]))); upd(); });
+      box.appendChild(bt);
+    });
+    ids.forEach((k) => E[k].addEventListener('input', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); upd(); }));
+    upd();
+    (box.lastElementChild as HTMLButtonElement)?.click();
+  }
+</script>

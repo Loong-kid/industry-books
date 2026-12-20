@@ -1,0 +1,105 @@
+---
+// 갈륨 4장: 알루미나 공장의 생산량 · 알루미나 1t당 지나가는 갈륨 · 회수율로 연간 갈륨 생산을 셈하고, 사업별 회수 비율을 비교한다.
+---
+<div class="sim" id="gby-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>알루미나 공장에서 건지는 갈륨</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gby-btns"></div>
+    <div class="sim-controls">
+      <label>알루미나 생산(연, 만 t)<output id="gby-a-out"></output><input id="gby-a" type="range" min="50" max="15000" step="5" value="290" /></label>
+      <label>알루미나 1t당 바이어 액을 지나가는 갈륨(g)<output id="gby-g-out"></output><input id="gby-g" type="range" min="40" max="200" step="5" value="100" /></label>
+      <label>회수율(지나가는 갈륨 중 건지는 몫)<output id="gby-r-out"></output><input id="gby-r" type="range" min="1" max="60" step="0.5" value="34" /></label>
+      <label>갈륨값(달러/kg)<output id="gby-p-out"></output><input id="gby-p" type="range" min="100" max="3000" step="10" value="2000" /></label>
+    </div>
+    <svg viewBox="0 0 620 230" role="img" aria-label="사업별 알루미나 1t당 회수 갈륨 막대">
+      <g id="gby-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>연간 갈륨 생산</span><strong id="gby-ga"></strong></div>
+      <div><span>필요한 보크사이트(알루미나 1t당 2t)</span><strong id="gby-bx"></strong></div>
+      <div><span>알루미나 1t당 회수 갈륨</span><strong id="gby-gt"></strong></div>
+      <div><span>알루미나 1t당 갈륨의 값 · 알루미나값(380달러/t) 대비</span><strong id="gby-v"></strong></div>
+      <div><span>연간 갈륨 매출</span><strong id="gby-rev"></strong></div>
+      <div><span>6인치 GaAs 웨이퍼로 치면(장당 갈륨 30g)</span><strong id="gby-wf"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"와저럽"을 누르자. 알루미나 290만 t에서 34%를 건지면 연 약 100t이다. 알코아 · 일본 · 미국 · 오스트레일리아가 함께 짓는 공장의 목표와 같다.</li>
+      <li>"중국 전체"를 누르자. 알루미나 9,300만 t에서 회수율은 10%도 안 되지만 갈륨은 약 900t이다. 세계 생산의 99%다. 공장이 크고 많으면 회수율이 낮아도 양이 나온다.</li>
+      <li>"세계 전체"에서 회수율을 6%에서 30%로 올려 보자. 같은 알루미나에서 갈륨이 5배, 4,000t대가 된다. 갈륨이 모자란 것은 땅이 아니라 회수 설비 탓이다.</li>
+      <li>갈륨값을 2,000달러에서 250달러(중국 안 값)로 내려 보자. 알루미나 1t당 갈륨 값이 알루미나값의 2% 안팎으로 떨어진다. 2016년 중국 밖 공장들이 회수 설비를 끈 까닭이다(7장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 연간 갈륨(t) = 알루미나(t) × 지나가는 갈륨(g/t) × 회수율 ÷ 100만. 알루미나 1t당 지나가는 갈륨 약 100g은 세계 알루미나 약 1억 5,000만 t과 바이어 액 속 약 1만 5,000t 추정(4장)에서 나온 어림이다. 사업별 알루미나 · 갈륨 목표는 회사 발표(와저럽 약 290만 t · 100t, 메틀렌 126.5만 t · 50t, 아탈코 100만 t · 최대 50t)이고, 회수율은 그 목표를 맞추도록 거꾸로 정했다. ERG의 알루미나 규모와 중국 · 세계 회수율은 이 책의 어림이다. 정제 손실과 설비 가동률은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #gby-sim svg { width: 100%; height: auto; }
+  #gby-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #gby-sim .gby-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
+  #gby-sim .gby-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gby-sim .gby-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gby-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['a', 'g', 'r', 'p'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $(`gby-${k}`) as HTMLInputElement));
+    type P = { n: string; a: number; g: number; r: number; p: number };
+    const PR: P[] = [
+      { n: '중국 전체', a: 9300, g: 100, r: 9.7, p: 250 },
+      { n: '세계 전체', a: 15000, g: 100, r: 6, p: 2000 },
+      { n: 'ERG 파블로다르', a: 150, g: 100, r: 10, p: 2000 },
+      { n: '아탈코', a: 100, g: 100, r: 50, p: 2000 },
+      { n: '메틀렌', a: 126.5, g: 100, r: 39.5, p: 2000 },
+      { n: '와저럽', a: 290, g: 100, r: 34.5, p: 2000 },
+    ];
+    const fmt = (v: number, d = 0) => v.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d });
+    function calc(x: P) {
+      const gt = x.g * (x.r / 100);
+      const ga = (x.a * 1e4 * gt) / 1e6;
+      return { gt, ga, bx: x.a * 2, v: (gt / 1000) * x.p };
+    }
+    const cur = (): P => ({ n: '지금 설정', a: +E.a.value, g: +E.g.value, r: +E.r.value, p: +E.p.value });
+    function upd() {
+      const x = cur(), r = calc(x);
+      $('gby-a-out').textContent = `${fmt(x.a, x.a < 1000 ? 1 : 0)}만 t`;
+      $('gby-g-out').textContent = `${x.g}g`;
+      $('gby-r-out').textContent = `${x.r}%`;
+      $('gby-p-out').textContent = `${fmt(x.p)}달러`;
+      $('gby-ga').textContent = `약 ${fmt(r.ga, r.ga < 10 ? 1 : 0)}t`;
+      $('gby-bx').textContent = `약 ${fmt(r.bx)}만 t`;
+      $('gby-gt').textContent = `${fmt(r.gt, 1)}g`;
+      $('gby-v').textContent = `${fmt(r.v, 1)}달러 · ${fmt((r.v / 380) * 100, 1)}%`;
+      const rev = r.ga * 1000 * x.p;
+      $('gby-rev').textContent = rev >= 1e8 ? `약 ${fmt(rev / 1e8, 1)}억 달러` : `약 ${fmt(rev / 1e4)}만 달러`;
+      $('gby-wf').textContent = `약 ${fmt((r.ga * 1000) / 0.03 / 1e4)}만 장`;
+      const dr = $('gby-draw'); dr.innerHTML = '';
+      const rows = [...PR.map((p) => ({ n: p.n, r: calc(p) })), { n: '지금 설정', r }];
+      const maxV = Math.max(60, ...rows.map((q) => q.r.gt)) * 1.05;
+      const X0 = 110, X1 = 520;
+      dr.appendChild(el('text', { x: X0, y: 12 }, '알루미나 1t당 회수 갈륨(g) · 막대 끝 숫자는 연간 생산'));
+      rows.forEach((q, i) => {
+        const y = 22 + i * 29;
+        dr.appendChild(el('text', { x: X0 - 6, y: y + 14, 'text-anchor': 'end' }, q.n));
+        const w = ((q.r.gt / maxV) * (X1 - X0));
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(1, w), height: 19, fill: 'var(--accent)', opacity: q.n === '지금 설정' ? 1 : 0.55 }));
+        dr.appendChild(el('text', { x: X0 + w + 5, y: y + 14 }, `${fmt(q.r.gt, 1)}g · ${fmt(q.r.ga, q.r.ga < 10 ? 1 : 0)}t`));
+      });
+    }
+    const box = root.querySelector('.gby-btns')!;
+    PR.forEach((x) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = x.n;
+      bt.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); bt.classList.add('on'); ids.forEach((k) => (E[k].value = String((x as unknown as Record<string, number>)[k]))); upd(); });
+      box.appendChild(bt);
+    });
+    ids.forEach((k) => E[k].addEventListener('input', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); upd(); }));
+    upd();
+    (box.lastElementChild as HTMLButtonElement)?.click();
+  }
+</script>
