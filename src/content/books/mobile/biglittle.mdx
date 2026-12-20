@@ -1,0 +1,133 @@
+---
+title: "코어 수 전쟁과 big.LITTLE: 옥타코어와 스냅드래곤 810"
+part: p4
+order: 12
+question: "스마트폰 칩은 왜 크기가 다른 코어를 섞게 됐고, 코어 수 경쟁과 발열 논란은 그 설계에서 무엇을 배웠나?"
+goals:
+  - "big.LITTLE의 원리와 ARM이 내세운 절약 폭을 안다"
+  - "옥타코어 경쟁과 2015년 스냅드래곤 810 발열 논란의 경위와 해석의 차이를 안다"
+  - "퀄컴이 자체 코어(크레이트 · 크라이오)에서 ARM 코어 변형으로, 다시 자체 코어로 오간 과정을 안다"
+status: draft
+updated: 2026-12-20
+asOf: 2026-12-20
+---
+
+2011년 가을 ARM은 이상한 제안을 했다. 칩 하나에 **크기가 다른 두 종류의 CPU**를 넣자는 것이다. 무거운 일은 크고 빠른 코어가, 가벼운 일은 작고 느린 코어가 맡는다. 명령어는 같으니 운영체제가 일을 이리저리 옮기면 된다. 이름은 big.LITTLE이었다.[^eweek-bl]
+
+2장에서 본 에너지 곡선을 칩 설계로 옮긴 셈이다. 큰 코어 하나로 클럭만 오르내리면 낮은 클럭에서도 큰 코어의 정전 용량을 끌고 다녀야 한다. 아예 작은 코어로 바꾸면 같은 일을 몇 분의 일 에너지로 끝낸다. 이 아이디어는 10년 뒤 애플의 맥과 인텔의 PC 칩까지 퍼진다. 그 사이 스마트폰 칩은 코어 수를 여덟 개까지 늘렸고, 한 칩은 뜨거워서 역사에 이름을 남겼다.
+
+## 큰 코어와 작은 코어
+
+ARM은 2011년 10월 작은 코어 코텍스-A7을 발표하면서 big.LITTLE을 함께 내놓았다. 큰 코어는 코텍스-A15였다. 작은 A7이 운영체제와 소셜 미디어 · 음악 재생 · 통화 같은 가벼운 일을, 큰 A15가 내비게이션과 게임 같은 무거운 일을 맡는 그림이었다.[^eweek-bl]
+
+| 비교 | ARM의 설명 |
+|---|---|
+| A7 대 이전 코텍스-A8 | 에너지 효율 5배 |
+| A15 대 A7 | 성능은 두 배 남짓, 전력은 A7이 3.5분의 1 |
+| big.LITTLE 칩 전체 | 애플리케이션 프로세서의 평균 전력을 최대 70% 줄인다 |
+
+출처: 이위크 · CNX 소프트웨어 · ARM.[^eweek-bl][^cnx-bl][^arm-linley] "최대"는 ARM 자신의 시험 조건에서의 상한이다. <Claim level="press" />
+
+숫자를 2장의 식으로 읽으면 이렇다. 큰 코어는 성능이 두 배지만 전력이 3.5배이므로 같은 일에 드는 에너지는 약 1.75배다. 화면을 켜 두고 메신저를 보는 시간처럼 성능이 필요 없는 시간이 하루의 대부분이라면, 그 시간을 작은 코어로 돌리는 것만으로 배터리가 크게 는다.
+
+<Box kind="note">
+
+**비유와 그 한계.** big.LITTLE을 흔히 "트럭과 스쿠터를 함께 가진 집"에 비유한다. 짐이 많으면 트럭, 혼자 장 보러 가면 스쿠터다. 비유가 틀리는 지점도 있다. 스마트폰은 1초에도 여러 번 어떤 코어를 쓸지 다시 정하고, 일을 옮기는 데도 시간과 에너지가 든다. 그래서 운영체제가 일을 잘못 배정하면 오히려 손해다. big.LITTLE의 성패는 칩보다 운영체제의 스케줄러에 달려 있었다.
+
+</Box>
+
+## 옥타코어
+
+2013년 삼성은 갤럭시 S4 일부 모델에 엑시노스 5 옥타(5410)를 넣었다. A15 넷과 A7 넷, 모두 여덟 코어였다. 그러나 초기 big.LITTLE 칩은 여덟 코어를 동시에 쓰지 못하고 큰 묶음과 작은 묶음을 통째로 바꿔 쓰는 방식이었다. 여덟 개를 함께 쓰는 방식은 뒤에 소프트웨어와 칩이 함께 바뀐 뒤에야 자리 잡았다.
+
+그런데도 "옥타코어"는 광고 문구로 강력했다. 9장의 듀얼코어 경쟁이 쿼드코어를 거쳐 옥타코어로 이어졌고, 중국 미디어텍은 2014년 무렵 보급형 칩에도 코어 여덟 개를 넣었다. 코어 수가 많을수록 좋다는 인상은 2010년대 중반 내내 스마트폰 판매대를 지배했다.
+
+## 스냅드래곤 810
+
+10장에서 본 애플 A7의 64비트 충격 뒤, 퀄컴은 자체 64비트 코어가 준비되지 않은 상태로 2015년을 맞았다. 그해 플래그십 스냅드래곤 810은 ARM의 64비트 코어 코텍스-A57 넷과 A53 넷을 그대로 썼고, TSMC 20나노 공정으로 만들었다.
+
+2015년 초 블룸버그는 삼성이 발열 문제로 갤럭시 S6에서 스냅드래곤 810을 빼기로 했다고 보도했다. 퀄컴은 발열 문제를 부인했다.[^gsm-810] 갤럭시 S6는 결국 전 세계에서 삼성 자체 칩 엑시노스 7420을 썼다. 엑시노스 7420은 삼성의 14나노 핀펫 공정으로 만든 칩이었다.[^ttr-810]
+
+| 칩 | 공정 | CPU | 2015년 플래그십 |
+|---|---|---|---|
+| 스냅드래곤 810 | TSMC 20nm | A57 4 + A53 4 | LG G 플렉스 2, HTC 원 M9 등 |
+| 엑시노스 7420 | 삼성 14nm 핀펫 | A57 4 + A53 4 | 갤럭시 S6 |
+
+같은 코어 구성에 공정만 달랐다. 독립 시험에서는 810이 일찍 · 자주 · 크게 클럭을 낮췄다는 결과가 나왔다.[^techspot-810] <Claim level="press" /> 그러나 삼성이 810을 뺀 진짜 이유가 발열인지는 분명하지 않다. 자기 칩을 쓰면 원가가 줄고 자기 파운드리의 14나노를 알릴 수 있다는 사업상의 이유를 드는 분석도 나왔다.[^gsm-biz] 이 책은 "810이 지속 성능에서 불리했다"는 것까지만 쓰고, "그래서 삼성이 뺐다"는 인과는 확인되지 않은 것으로 둔다.
+
+810의 교훈은 2장의 그것이다. 손에 쥐는 폰은 몇 와트밖에 내보내지 못한다. 20나노의 A57 넷을 높은 클럭으로 돌리는 칩은 그 한도에 너무 일찍 닿았다. 최고 성능 숫자보다 지속 성능이 중요하다는 것을 업계 전체가 배웠다.
+
+## 퀄컴의 왕복
+
+| 해 | 퀄컴의 CPU 코어 | 방식 |
+|---|---|---|
+| 2008 | 스콜피언 | 자체 설계(ARMv7) |
+| 2011~2012 | 크레이트(스냅드래곤 S4 · 800) | 자체 설계(ARMv7) |
+| 2015 | 스냅드래곤 810 | ARM 코텍스 그대로 |
+| 2016 | 크라이오(스냅드래곤 820) | 첫 자체 64비트 쿼드코어 |
+| 2017~2023 | 크라이오 280 이후 | ARM 코텍스를 고친 변형 |
+| 2024~ | 오라이온(스냅드래곤 8 엘리트) | 누비아 팀의 자체 설계(21장) |
+
+출처: 위키백과 · 퀄컴 · 안드로이드 어소리티.[^krait][^qc820][^kryo280] <Claim level="press" />
+
+퀄컴은 2016년 스냅드래곤 820에서 첫 자체 64비트 코어 크라이오를 냈다.[^qc820] 그러나 1년 만에 스냅드래곤 835의 크라이오 280부터는 ARM 코텍스 코어를 바탕으로 조금 고친 "반자체" 방식으로 돌아섰다.[^kryo280] 자체 코어를 설계하는 비용과 시간에 비해 ARM 코어보다 나은 점이 크지 않았기 때문이다. 퀄컴이 다시 완전한 자체 코어로 돌아온 것은 2021년 애플 출신 엔지니어들의 회사 누비아를 사고 나서다. 그 결정이 ARM과의 소송으로 이어진다(21장).
+
+## 섞는 방식의 진화
+
+2017년 ARM은 다이나믹IQ로 big.LITTLE을 고쳐, 크기가 다른 코어를 한 묶음 안에 자유롭게 섞을 수 있게 했다.[^dynamiq] 그 뒤 플래그십 칩의 표준 구성은 "가장 큰 코어 1 + 중간 3 + 작은 4"가 됐다(3장 디멘시티 9000). 2020년대 중반에는 다시 바뀌었다. 2026년 9월 미디어텍의 디멘시티 9600 프로는 9to5Google 보도로는 작은 코어 없이 큰 코어만 2 + 3 + 3으로 쓰는 "올 빅 코어" 구성이다.[^9600] 다른 보도는 C2 울트라 둘과 C2 프로 여섯으로 적어 세부가 엇갈리지만, 전통적인 작은 코어가 빠졌다는 점은 같다. 공정이 좋아져 큰 코어를 낮은 클럭으로 돌려도 충분히 효율적이 되면 작은 코어의 몫이 줄어든다는 계산으로 읽힌다(이 책의 해석).
+
+<Box kind="mobile">
+
+**AP 계산서: 에너지 1.75배.** ARM의 설명대로 큰 코어(A15)가 작은 코어(A7)보다 성능 2배 · 전력 3.5배라면, 같은 일에 드는 에너지는 3.5 ÷ 2 = **약 1.75배**다(이 책 계산).[^cnx-bl] 하루 중 화면을 켜 두고 가벼운 일만 하는 시간이 길수록 작은 코어의 이득이 커진다. 2장의 계산기에서 "작은 코어 1.2GHz"와 "큰 코어 2GHz"를 비교해 보면 같은 일에 드는 에너지 차이가 몇 배로 벌어진다. 계산기는 작은 코어의 한 클럭당 일을 큰 코어의 45%로 가정했다.
+
+</Box>
+
+<Box kind="check">
+
+스냅드래곤 810 발열이 삼성의 채택 거부 원인이었는지는 확인되지 않았다. 엑시노스 5410이 여덟 코어를 동시에 쓰지 못한 구체적 원인(코어 간 연결 장치 설정 등)은 이 장이 읽은 자료로 확인하지 않았다. 갤럭시 S6가 모든 지역에서 엑시노스를 썼다는 것은 당시 보도에 기댄다. 디멘시티 9600 프로의 코어 구성(2 + 3 + 3 대 2 + 6)은 보도마다 다르다(부록 D).
+
+</Box>
+
+<Box kind="summary">
+
+1. ARM은 2011년 10월 작은 코어 A7과 함께 big.LITTLE을 발표했다. 같은 명령어의 크고 작은 코어를 섞어 평균 전력을 최대 70% 줄인다고 했다.
+2. 큰 코어가 성능 2배 · 전력 3.5배면 같은 일에 에너지 약 1.75배다. 가벼운 일을 작은 코어로 돌리는 것이 배터리를 늘린다.
+3. 2013년 엑시노스 5 옥타 이후 옥타코어가 광고 문구가 됐지만, 초기 칩은 여덟 코어를 동시에 쓰지 못했다.
+4. 2015년 스냅드래곤 810(TSMC 20nm, A57 + A53)은 지속 성능에서 불리했고, 갤럭시 S6는 엑시노스 7420(14nm)을 썼다. 발열이 원인이었는지는 논쟁이 있다.
+5. 퀄컴은 자체 코어와 ARM 코어 변형 사이를 오갔고, 2024년 오라이온으로 자체 코어에 돌아왔다. 2026년에는 작은 코어 없는 구성도 나왔다.
+
+</Box>
+
+<Quiz
+  q="ARM의 설명대로 큰 코어가 작은 코어보다 성능 2배, 전력 3.5배라면 같은 일을 할 때 큰 코어의 에너지는?"
+  choices={['약 0.6배', '약 1.75배', '약 3.5배', '약 7배']}
+  answer={1}
+  why="에너지는 전력 × 시간이다. 큰 코어는 전력이 3.5배지만 두 배 빨리 끝내므로 시간이 절반이다. 3.5 ÷ 2 = 약 1.75배다."
+/>
+
+<Quiz
+  q="2015년 스냅드래곤 810과 엑시노스 7420을 비교한 것으로 맞는 것은?"
+  choices={['810은 퀄컴이 직접 설계한 크라이오 코어를, 7420은 ARM 코어를 그대로 썼다', '두 칩 모두 A57 + A53 구성이었고 공정이 20나노와 14나노로 달랐다', '두 칩 모두 같은 공장의 같은 공정이었다', '7420이 더 높은 클럭으로 더 뜨거웠다']}
+  answer={1}
+  why="두 칩은 같은 ARM 코어 구성(A57 넷 + A53 넷)이었고, 810은 TSMC 20나노, 7420은 삼성 14나노 핀펫이었다. 독립 시험에서 810이 더 일찍 클럭을 낮췄다."
+/>
+
+<Quiz
+  q="퀄컴이 2017년 무렵 완전 자체 코어(크라이오) 대신 ARM 코어 변형으로 돌아선 이유로 가장 알맞은 것은?"
+  choices={['ARM이 아키텍처 라이선스를 취소해서', '자체 설계의 비용과 시간에 비해 ARM 코어보다 나은 점이 크지 않아서', '64비트 명령어를 쓸 수 없어서', '삼성 파운드리 공정에서는 퀄컴 자체 코어의 클럭을 충분히 올릴 수 없어서']}
+  answer={1}
+  why="자체 코어는 설계 비용과 시간이 많이 드는데, 당시 ARM 코어보다 확실히 낫지 않았다. 퀄컴은 2021년 누비아를 사고 나서야 완전 자체 코어(오라이온)로 돌아왔다."
+/>
+
+[^eweek-bl]: eWeek, "ARM Unveils Low-Power Cortex-A7 Design, big.Little Architecture"(2011-10, A7과 A15의 역할, A7은 A8 대비 에너지 효율 5배). https://www.eweek.com/mobile/arm-unveils-low-power-cortex-a7-design-big-little-architecture/
+[^cnx-bl]: CNX Software, "ARM unveils Cortex A7 and big.LITTLE processing"(2011-10-20, A15 성능 두 배 남짓, A7 전력 3.5분의 1). https://www.cnx-software.com/2011/10/20/arm-unveils-cortex-a7-and-big-little-processing/?amp=1
+[^arm-linley]: ARM, "MEDIA ALERT: ARM big.LITTLE Technology Wins Linley Analysts' Choice Award"(2012-01, 평균 전력 최대 70% 절감). https://www.arm.com/company/news/2012/01/media-alert-arm-biglittle-technology-wins-linley-analysts-choice-award
+[^gsm-810]: GSMArena, "Galaxy S6 to ditch Snapdragon 810 over overheating fears"(2015-01, 블룸버그 보도, 퀄컴 부인). https://www.gsmarena.com/galaxy_s6_could_ditch_snapdragon_810_over_overheating_fears-news-10771.php
+[^ttr-810]: TechRadar, "Exynos chip takes on Snapdragon 810 - which will make the Samsung Galaxy S6 better?"(810 20nm, 엑시노스 14nm). https://techradar.com/news/phone-and-communications/mobile-phones/exynos-chip-takes-on-snapdragon-810-which-will-make-the-samsung-galaxy-s6-better-1282286
+[^techspot-810]: TechSpot 커뮤니티, "Independent testing confirms Snapdragon 810 SoC runs hot and throttles early, often and severely". https://www.techspot.com/community/topics/independent-testing-confirms-snapdragon-810-soc-runs-hot-and-throttles-early-often-and-severely.212494/
+[^gsm-biz]: GSMArena, "New theory: Samsung ditching S810 for business reasons". https://m.gsmarena.com/samsung_may_be_shying_away_from_snapdragon_810_for_business_reasons-news-10936.php
+[^krait]: Wikipedia, "Krait (processor)"(2011년 초 발표, 스냅드래곤 S4 · 400 · 600 · 800, 자체 설계). https://en.wikipedia.com/wiki/Krait_(CPU)
+[^qc820]: Qualcomm, "Snapdragon 820 and Kryo CPU: heterogeneous computing and the role of custom compute"(2015-09, 첫 자체 64비트 쿼드코어). https://www.qualcomm.com/news/onq/2015/09/snapdragon-820-and-kryo-cpu-heterogeneous-computing-and-role-custom-compute
+[^kryo280]: Android Authority, "Kryo 280 and semi-custom ARM CPU cores"(스냅드래곤 835는 ARM 코텍스 라이선스 바탕의 반자체 코어). https://www.google.ro/amp/www.androidauthority.com/kryo-280-and-semi-custom-arm-cpu-cores-740584/amp/
+[^dynamiq]: Wikipedia, "ARM big.LITTLE"(다이나믹IQ). https://en.wikipedia.com/wiki/DynamIQ
+[^9600]: 9to5Google, "MediaTek Dimensity 9600 Pro chip"(2026-09-15, TSMC 2nm, 2 + 3 + 3 큰 코어 구성, 최대 4.55GHz). https://9to5google.com/2026/09/15/mediatek-dimensity-9600-pro-chip/

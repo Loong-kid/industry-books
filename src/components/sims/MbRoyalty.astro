@@ -1,0 +1,95 @@
+---
+// 모바일 칩과 ARM의 역사 20장: 로열티를 칩 값에 매길 때와 기기 값에 매길 때, 한 대당 · 한 해 로열티가 어떻게 달라지는지 본다.
+---
+<div class="sim" id="mry-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>칩 하나에 몇 센트, 기기 하나에 몇 달러</h4>
+  </div>
+  <div class="sim-body">
+    <div class="mry-btns"></div>
+    <div class="sim-controls">
+      <label>로열티를 매기는 기준 값(칩 값 또는 기기 값, 달러)<output id="mry-v-out"></output><input id="mry-v" type="range" min="1" max="1500" step="1" value="24" /></label>
+      <label>요율(%, ARM 실제 요율은 비공개)<output id="mry-r-out"></output><input id="mry-r" type="range" min="0.1" max="6" step="0.1" value="1" /></label>
+      <label>한 해 개수(백만 개)<output id="mry-u-out"></output><input id="mry-u" type="range" min="10" max="3000" step="10" value="1000" /></label>
+    </div>
+    <svg viewBox="0 0 620 220" role="img" aria-label="기준별 한 대당 로열티 막대">
+      <g id="mry-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>한 대당 로열티</span><strong id="mry-one"></strong></div>
+      <div><span>한 해 로열티 합계</span><strong id="mry-year"></strong></div>
+      <div><span>ARM 2026 회계연도 로열티 26.1억 달러 대비</span><strong id="mry-arm"></strong></div>
+      <div><span>ARM 실제 평균(칩당 약 9센트) 대비</span><strong id="mry-avg"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"보급형 칩 5달러"를 누르자. 요율 1%면 칩 하나에 5센트다. ARM 칩 대부분이 이런 싼 칩이라 평균이 9센트 언저리에 머문다.</li>
+      <li>"퀄컴 평균 칩 24달러"와 "기기 값 299달러"를 번갈아 누르자. 같은 1%라도 기준을 칩에서 기기로 바꾸면 한 대당 로열티가 12배가 된다. 2023년 FT가 보도한 ARM의 검토안이 바로 이 차이다.</li>
+      <li>"플래그십 칩 250달러"를 누르자. 1%면 2.5달러로, 애플이 칩 하나에 낸다는 30센트 미만(17장)의 열 배 가까이 된다. 아키텍처 라이선스를 가진 회사가 왜 유리한지 보인다.</li>
+      <li>"기기 값 299달러"에서 요율을 3%로 올리고 개수를 3,000(30억 개)으로 늘려 보자. 한 해 합계가 ARM의 실제 로열티의 열 배쯤 된다. ARM이 몫을 키울 여지는 크지만, 고객이 그 값을 받아들일지는 다른 문제다(21장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모델: 한 대당 로열티 = 기준 값 × 요율, 한 해 합계 = 한 대당 로열티 × 개수. ARM의 실제 요율과 고객별 개수는 공개되지 않아 모두 가정이다. 퀄컴 스마트폰 칩 평균 24달러와 2022년 미국 스마트폰 평균 299달러는 2023년 FT 보도(테크스폿 인용), 칩당 평균 9센트는 ARM 2026 회계연도 로열티 26.1억 달러를 한 해 출하 약 300억 개(누적 출하에서 이 책이 계산)로 나눈 값이다.</p>
+</div>
+<style is:global>
+  #mry-sim svg { width: 100%; height: auto; }
+  #mry-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #mry-sim .mry-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
+  #mry-sim .mry-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #mry-sim .mry-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('mry-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['v', 'r', 'u'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $(`mry-${k}`) as HTMLInputElement));
+    type P = { n: string; v: number; r: number; u: number };
+    const PR: P[] = [
+      { n: '보급형 칩 5달러', v: 5, r: 1, u: 2000 },
+      { n: '플래그십 칩 250달러', v: 250, r: 1, u: 100 },
+      { n: '기기 값 299달러', v: 299, r: 1, u: 1000 },
+      { n: '퀄컴 평균 칩 24달러', v: 24, r: 1, u: 1000 },
+    ];
+    const ARM = 2.61e9, AVG = 0.087;
+    const money = (d: number) => (d < 1 ? `${(d * 100).toFixed(1)}센트` : `${d.toFixed(2)}달러`);
+    const big = (d: number) => (d >= 1e9 ? `${(d / 1e8).toFixed(1)}억 달러` : `${(d / 1e6).toFixed(1)}백만 달러`);
+    function upd() {
+      const v = +E.v.value, r = +E.r.value, u = +E.u.value;
+      const one = (v * r) / 100, year = one * u * 1e6;
+      $('mry-v-out').textContent = `${v.toLocaleString('ko-KR')}달러`;
+      $('mry-r-out').textContent = `${r.toFixed(1)}%`;
+      $('mry-u-out').textContent = `${u.toLocaleString('ko-KR')}백만 개`;
+      $('mry-one').textContent = money(one);
+      $('mry-year').textContent = big(year);
+      $('mry-arm').textContent = `${(year / ARM).toFixed(2)}배`;
+      $('mry-avg').textContent = `${(one / AVG).toFixed(1)}배`;
+      const dr = $('mry-draw'); dr.innerHTML = '';
+      const rows = [...PR.map((p) => ({ n: p.n, one: (p.v * p.r) / 100 })), { n: '지금 설정', one }];
+      const maxV = Math.max(3.2, ...rows.map((q) => q.one)) * 1.1;
+      const X0 = 150, X1 = 560;
+      const xs = (x: number) => X0 + (x / maxV) * (X1 - X0);
+      rows.forEach((q, i) => {
+        const y = 14 + i * 36;
+        dr.appendChild(el('text', { x: X0 - 6, y: y + 15, 'text-anchor': 'end' }, q.n));
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(1, xs(q.one) - X0), height: 22, fill: 'var(--accent)', opacity: q.n === '지금 설정' ? 1 : 0.6 }));
+        dr.appendChild(el('text', { x: xs(q.one) + 5, y: y + 15 }, money(q.one)));
+      });
+      const ax = xs(AVG);
+      dr.appendChild(el('line', { x1: ax, y1: 8, x2: ax, y2: 196, stroke: 'var(--ink-2)', 'stroke-dasharray': '4 3' }));
+      dr.appendChild(el('text', { x: ax + 4, y: 210 }, 'ARM 실제 평균 약 9센트'));
+    }
+    const box = root.querySelector('.mry-btns')!;
+    PR.forEach((x) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = x.n;
+      bt.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); bt.classList.add('on'); E.v.value = String(x.v); E.r.value = String(x.r); E.u.value = String(x.u); upd(); });
+      box.appendChild(bt);
+    });
+    ids.forEach((k) => E[k].addEventListener('input', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); upd(); }));
+    upd();
+    (box.lastElementChild as HTMLButtonElement)?.click();
+  }
+</script>

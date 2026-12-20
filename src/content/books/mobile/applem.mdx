@@ -1,0 +1,150 @@
+---
+title: "애플 A 시리즈의 정점: GPU 독립에서 A20 프로까지"
+part: p4
+order: 17
+question: "애플은 CPU에 이어 GPU · 신경망 엔진 · 모뎀까지 왜 하나씩 직접 만들게 됐고, 그 칩은 아이폰 원가에서 얼마를 차지하나?"
+goals:
+  - "2017년 애플이 자체 GPU로 바꾸며 이매지네이션 테크놀로지스에 일어난 일을 안다"
+  - "신경망 엔진이 A11의 6천억 연산에서 A17 프로의 35조 연산으로 커진 과정을 안다"
+  - "A19 프로 · A20 프로의 원가 추정과 애플이 ARM에 내는 로열티의 크기를 안다"
+status: draft
+updated: 2026-12-20
+asOf: 2026-12-20
+---
+
+10장에서 애플은 2012년 A6로 자체 CPU를 만들고 2013년 A7로 64비트를 먼저 열었다. 그러나 그때 아이폰 칩 안에는 아직 남의 설계가 많았다. GPU는 영국 이매지네이션의 파워VR이었고, 모뎀은 퀄컴이나 인텔의 칩이었다. 2017년부터 애플은 이것들을 하나씩 걷어 냈다. GPU를 직접 만들고, 신경망 엔진을 새로 넣고, 마지막으로 모뎀까지 바꿨다(19장).
+
+이 장은 그 과정과 그 결과물인 지금의 A 시리즈를 본다. 끝으로 이 칩 한 장이 아이폰 원가에서 얼마인지, 그리고 그 안에서 ARM이 받는 몫이 얼마인지 셈한다.
+
+## 2017년 4월 3일
+
+2017년 4월 3일 런던 증시에서 이매지네이션 테크놀로지스의 주가가 하루에 약 70% 떨어졌다. 애플이 15~24개월 안에 새 제품에서 이매지네이션의 그래픽 기술을 쓰지 않겠다고 통보했다고 회사가 밝힌 날이었다.[^mr-img] 애플은 첫 아이팟 이후 이매지네이션의 가장 큰 고객이었고 매출의 약 절반을 차지했다. 애플은 지분도 약 8% 갖고 있었다.[^reg-img]
+
+이매지네이션은 애플이 자기 특허를 침해하지 않고 새 GPU를 설계하기는 매우 어렵다고 맞섰다.[^reg-img] 그러나 고객을 잃은 회사는 버티지 못했다. 그해 9월 25일 이매지네이션은 중국 정부 자금이 뒤에 있는 사모펀드 캐니언 브리지에 팔리기로 했다. 값은 5억 5천만 파운드였다. MIPS 프로세서 사업은 따로 떼어 탈우드에 6,500만 달러에 팔렸다.[^mwl-img]
+
+이야기는 거기서 끝나지 않았다. 2020년 1월 2일 이매지네이션은 애플과 새 여러 해 라이선스 계약을 맺었다고 발표했다. 애플이 이매지네이션의 더 넓은 지식재산을 쓰는 대가로 사용료를 낸다는 내용이었다.[^bb-img] 자체 GPU를 만들어도 오래된 그래픽 특허를 완전히 피하기는 어려웠다는 뜻으로 읽힌다.
+
+| 애플과 이매지네이션 | 내용 |
+|---|---|
+| 2007~2016 | 아이폰 · 아이패드 GPU는 파워VR |
+| 2017-04-03 | 애플의 결별 통보, 주가 약 70% 하락 |
+| 2017-09 | A11, 애플 첫 자체 GPU |
+| 2017-09-25 | 캐니언 브리지에 5억 5천만 파운드 매각 합의 |
+| 2020-01-02 | 애플과 새 라이선스 계약 |
+
+## A11과 신경망 엔진
+
+2017년 9월 12일 애플은 아이폰 8과 아이폰 X에 A11 바이오닉을 넣었다. 처음으로 애플이 설계한 GPU를 쓴 칩이었다. 애플은 3코어라는 것 말고 자세한 내용은 밝히지 않았고, A10보다 30% 빠르거나 같은 성능을 절반 전력으로 낸다고 발표했다.[^ai-a11]
+
+A11에는 새 블록도 들어갔다. **신경망 엔진**(Neural Engine)이다. 초당 최대 6천억 번 연산으로, 얼굴 인식(페이스 ID)과 애니모지 같은 기계 학습 작업을 맡았다.[^a11-wiki] 18장에서 다룰 NPU의 애플판이다.
+
+신경망 엔진은 6년 만에 60배 가까이 커졌다.
+
+| 칩 | 해 | 신경망 엔진 | 비고 |
+|---|---|---|---|
+| A11 바이오닉 | 2017 | 초당 6천억 연산(약 0.6 TOPS) | 첫 신경망 엔진, 첫 자체 GPU |
+| A16 바이오닉 | 2022 | 17 TOPS | |
+| A17 프로 | 2023 | 35 TOPS, 16코어 | 3나노, 트랜지스터 190억 개 |
+| A20 프로 | 2026 | 16코어 두 벌 | 2나노 |
+
+출처: 위키백과 · 톰스하드웨어 · 애플.[^a17-wiki][^a17-th][^apple-a20] TOPS는 칩 회사마다 세는 방식(정밀도)이 달라 회사끼리 바로 비교하기 어렵다.
+
+2024년 애플이 내놓은 생성형 AI 기능 애플 인텔리전스는 A17 프로와 8GB 메모리를 최소 조건으로 걸었다. 같은 해 나온 A16 칩의 아이폰 15는 쓸 수 없었다.[^mr-ai] 신경망 엔진의 크기뿐 아니라 그 옆의 메모리 용량이 기능을 가르는 시대가 됐다(18장).
+
+## A17 프로에서 A20 프로까지
+
+2023년부터 애플은 프로 모델용 칩에 "프로"를 붙였다. 3장에서 본 것처럼 A18과 A18 프로는 따로 설계한 다른 칩이었다.
+
+| 칩 | 해 | 공정 | 넓이 | 특징 |
+|---|---|---|---|---|
+| A17 프로 | 2023 | TSMC N3B | 약 104mm² | 190억 개, 첫 3나노 폰 칩 |
+| A18 프로 | 2024 | TSMC N3E | 약 105mm² | |
+| A19 프로 | 2025 | TSMC N3P | 약 98.6mm² | 캐시 설계로 넓이 줄임 |
+| A20 프로 | 2026 | 2나노 | (확인 못 함) | CPU 6 · GPU 7 · 신경망 16코어 두 벌, 메모리를 열 경로 밖으로 |
+
+출처: 톰스하드웨어 · 트윅타운 · 테크인사이츠 · 애플.[^a17-th][^a18die][^apple-a20] 넓이는 분해 분석 기준이다(3장). <Claim level="press" />
+
+A20 프로의 가장 큰 변화는 패키지였다. 애플은 M 시리즈 칩에서 가져온 방식으로 메모리를 열이 빠지는 길 밖으로 옮겨, 칩이 새 베이퍼 챔버에 바로 붙게 했다고 설명했다.[^apple-a20] 3장에서 본 PoP(칩 위에 메모리를 얹는 구조)가 15년 넘게 이어진 끝에 바뀐 것이다. 아이폰 18 프로에는 애플 자체 모뎀 C2도 함께 들어갔다(19장).
+
+맥의 M 시리즈는 이 A 시리즈의 형제다. 2020년 M1은 A14와 같은 CPU · GPU 설계를 더 크게 키운 칩이었다. 그 이야기는 "CPU의 역사"에서 했다.
+
+## 칩 한 장이 아이폰 원가에서 차지하는 몫
+
+테크인사이츠는 아이폰 17 프로 맥스 분해 분석에서 카메라가 제조 원가의 27% 넘게로 가장 비싸고, A19 프로가 추정 원가의 약 15%로 두 번째라고 밝혔다.[^ti-bom] 전체 원가 숫자는 유료 보고서에 있다. 다른 매체들은 전체 원가를 약 408달러, A19 프로를 90.85달러로 적었지만 출처를 밝히지 않았다.[^scb-bom] 공개된 다른 분석들은 전체 원가를 약 400~560달러로 본다.
+
+| 아이폰 17 프로 맥스 | 추정 |
+|---|---|
+| 카메라 | 원가의 27% 넘게(테크인사이츠) |
+| A19 프로 | 원가의 약 15%(테크인사이츠) |
+| 전체 원가 | 약 400~560달러(여러 분석) |
+| A19 프로 금액 | 90.85달러(출처 불명 보도) |
+
+## ARM이 받는 몫
+
+애플은 ARM에 얼마를 낼까. 애플은 ARM의 아키텍처 라이선스(5장)를 가진 회사로, 코어 설계는 직접 하고 명령어만 빌린다. 톰스하드웨어가 전한 보도에 따르면 애플이 ARM에 내는 로열티는 **칩 하나에 30센트가 안 된다**.[^th-30c] <Claim level="press" />
+
+A19 프로 값을 수십 달러로 놓으면 30센트는 칩 값의 1% 남짓이다. 아이폰 한 대 값으로 보면 0.03% 정도다. 이것이 20장에서 볼 ARM 사업의 핵심 문제다. ARM 명령어는 수십억 대의 기기에 들어가지만 한 대에서 받는 돈은 매우 작다.
+
+<Box kind="mobile">
+
+**AP 계산서: A19 프로는 얼마인가.** 테크인사이츠의 "원가의 약 15%"를 공개된 원가 범위 400~560달러에 곱하면 A19 프로는 약 **60~84달러**다(이 책 계산). 22장 계산기의 방식(98.6mm², 3나노 웨이퍼 약 2만 달러, 결함 밀도 · 패키지 가정)으로 원가를 거꾸로 맞춰 보면 수율과 패키지에 따라 40~60달러대가 나온다. 둘 사이의 차이가 애플이 칩에 매기는 내부 값(설계비 상각 등)을 어떻게 잡느냐의 차이다. 애플은 칩을 남에게 팔지 않으므로 "칩 값"은 원가 추정일 뿐이다.
+
+| 갈래 | 계산 | 금액 |
+|---|---|---|
+| 원가 비중 방식 | 400~560달러 × 15% | 약 60~84달러 |
+| 출처 불명 보도 | | 90.85달러 |
+| ARM 로열티 | 보도 | 30센트 미만 |
+
+</Box>
+
+<Box kind="check">
+
+A11 신경망 엔진이 2코어였다는 것은 한 출처에만 있어 본문에 넣지 않았다. A20 프로의 다이 넓이와 정확한 공정 이름(N2 등)은 애플이 밝히지 않았다. 아이폰 17 프로 맥스의 전체 원가와 A19 프로 금액(90.85달러)은 출처가 분명하지 않다. 애플이 ARM에 내는 칩당 로열티(30센트 미만)는 보도이며 계약은 비공개다. 2020년 이매지네이션 재계약을 "특허를 피하기 어려웠다"로 읽은 것은 이 책의 해석이다(부록 D).
+
+</Box>
+
+<Box kind="summary">
+
+1. 2017년 4월 3일 애플이 GPU 결별을 통보하자 이매지네이션 주가가 약 70% 떨어졌고, 회사는 그해 캐니언 브리지에 5억 5천만 파운드에 팔렸다. 2020년 애플과 새 라이선스를 맺었다.
+2. 2017년 A11은 첫 자체 GPU(3코어)와 첫 신경망 엔진(초당 6천억 연산)을 넣었다.
+3. 신경망 엔진은 A17 프로에서 35 TOPS가 됐고, 애플 인텔리전스는 A17 프로와 8GB 메모리를 조건으로 걸었다.
+4. A17 프로(N3B, 190억 개), A18 프로, A19 프로(98.6mm²)를 거쳐 2026년 2나노 A20 프로는 메모리를 열 경로 밖으로 옮기고 자체 모뎀 C2와 짝을 이뤘다.
+5. 테크인사이츠는 A19 프로를 아이폰 17 프로 맥스 원가의 약 15%로 봤다. 애플이 ARM에 내는 로열티는 칩당 30센트 미만으로 보도됐다.
+
+</Box>
+
+<Quiz
+  q="2017년 애플의 결별 통보 뒤 이매지네이션 테크놀로지스에 일어난 일로 맞는 것은?"
+  choices={['애플이 이매지네이션을 인수했다', '주가가 약 70% 떨어지고 그해 캐니언 브리지에 팔리기로 했다', 'ARM과 합병해 말리 GPU를 만들었다', '애플이 지분을 늘려 최대 주주가 된 뒤 GPU 사업을 따로 떼어 인수했다']}
+  answer={1}
+  why="애플은 매출의 약 절반을 차지한 최대 고객이었다. 통보 당일 주가가 약 70% 떨어졌고, 그해 9월 중국 자금의 사모펀드 캐니언 브리지에 5억 5천만 파운드에 팔리기로 했다."
+/>
+
+<Quiz
+  q="애플 신경망 엔진이 A11(2017)에서 A17 프로(2023)까지 커진 폭은 대략 몇 배인가?"
+  choices={['약 2배', '약 6배', '약 60배', '약 600배']}
+  answer={2}
+  why="A11은 초당 6천억 연산(약 0.6 TOPS), A17 프로는 35 TOPS다. 35 ÷ 0.6 ≈ 58, 약 60배다. 다만 TOPS는 세는 정밀도에 따라 달라질 수 있다."
+/>
+
+<Quiz
+  q="보도된 대로 애플이 ARM에 칩 하나당 30센트 미만을 낸다면, 이것이 보여 주는 ARM 사업의 특징은?"
+  choices={['ARM이 애플 칩을 직접 만들어 판다', '애플이 ARM의 최대 주주다', 'ARM 명령어는 수많은 기기에 들어가지만 한 대에서 받는 돈은 매우 작다', 'ARM은 애플 칩 값의 절반 가까이를 로열티로 받아서 애플이 가장 큰 고객이다']}
+  answer={2}
+  why="수십 달러짜리 칩에서 30센트는 1% 남짓, 1,000달러 폰 값의 0.03% 정도다. ARM은 출하량이 많지만 한 대에서 받는 돈이 작아, 로열티를 올리려 한다(20장)."
+/>
+
+[^mr-img]: MacRumors, "Imagination Tech Shares Plunge as Apple Ends Deal With British Firm"(2017-04-03, 약 70% 하락, 15~24개월). https://www.macrumors.com/2017/04/03/imagination-shares-dive-apple-ends-deal/
+[^reg-img]: The Register, "Imagination Technologies: Apple to stop using its GPU IP"(2017-04-03, 매출의 약 절반, 지분 약 8%, 특허 침해 주장). https://www.theregister.com/2017/04/03/imagination_technologies_apple_ip_gpu/
+[^mwl-img]: Mobile World Live, "Beijing-backed Canyon strikes \$550M Imagination deal"(2017-09, 5억 5천만 파운드, MIPS는 탈우드에 6,500만 달러). https://www.mobileworldlive.com/apple/beijing-backed-canyon-strikes-550m-imagination-deal/
+[^bb-img]: Bloomberg, "Apple Strikes New Deal with U.K. Chip Designer It Sidelined in 2017"(2020-01-02). https://www.bloomberg.com/news/articles/2020-01-02/apple-strikes-new-deal-with-u-k-chipmaker-it-sidelined-in-2017
+[^ai-a11]: Yahoo(Mashable), "The inside story of the iPhone X 'brain,' the A11 Bionic chip"(3코어 자체 GPU). https://uk.news.yahoo.com/inside-story-iphone-x-apos-194714158.html 및 WikiChip, "A11"(첫 자체 설계 GPU). https://en.wikichip.org/wiki/A11
+[^a11-wiki]: Wikipedia, "Apple A11"(신경망 엔진 초당 최대 6천억 연산, 2017-09-12 발표). https://en.wikipedia.org/wiki/Apple_A11
+[^a17-wiki]: Wikipedia, "Apple A17 Pro"(16코어 신경망 엔진 35 TOPS, A16의 17 TOPS). https://en.wikipedia.org/wiki/Apple_A17_Pro
+[^a17-th]: Tom's Hardware, "Apple's A17 Pro Is a 3nm Chip Powering iPhone 15 Pro, Pro Max"(190억 개, N3B). https://tomshardware.com/news/apple-a17-pro-3nm-iphone-15-pro
+[^a18die]: TweakTown, "Apple A18 Pro, A18 SoC die sizes compared"(A17 프로 103.8mm², A18 프로 105mm²). https://www.tweaktown.com/news/100836/apple-a18-pro-soc-die-sizes-compared-bit-bigger-than-a17-built-on-tsmc-n3e-node/index.html
+[^apple-a20]: Apple Newsroom, "Apple debuts iPhone 18 Pro and iPhone 18 Pro Max"(2026-09, A20 프로 6코어 CPU · 7코어 GPU · 16코어 신경망 엔진 두 벌, 2나노, M 시리즈식 패키지, C2). https://www.apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/
+[^mr-ai]: MacRumors, "Apple Explains iPhone 15 Pro Requirement for Apple Intelligence"(2024-06-19). https://www.macrumors.com/2024/06/19/apple-iphone-15-pro-requirement-apple-intelligence
+[^ti-bom]: TechInsights, "Apple iPhone 17 Pro Max Teardown: A19 Pro, New mmWave System, and Upgraded Cameras Revealed"(카메라 27% 넘게, A19 프로 약 15%). https://www.techinsights.com/blog/apple-iphone-17-pro-max-teardown-a19-pro-new-mmwave-system-bom-analysis
+[^scb-bom]: Supercar Blondie, "Adding up how much every major iPhone 17 part really costs"(전체 408.13달러, A19 프로 90.85달러, 출처 불명). https://supercarblondie.com/tech/iphone-17-pro-max-apple-iphone-cost/
+[^th-30c]: Tom's Hardware, "Apple pays Arm less than 30 cents per chip in royalties, new report says". https://www.tomshardware.com/news/apple-pays-arm-less-than-30-cents-per-chip-in-royalties-new-report-says

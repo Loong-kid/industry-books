@@ -1,0 +1,117 @@
+---
+// 모바일 칩과 ARM의 역사 2장: 클럭 · 전압 · 코어 종류 · 코어 수를 바꿔 전력, 일 하나의 에너지, 배터리 시간, 3.5와트 열 한도를 본다.
+---
+<div class="sim" id="mdv-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>클럭을 올리면 무엇을 잃나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="mdv-btns"></div>
+    <div class="sim-controls">
+      <label>코어 종류(0 = 큰 코어, 1 = 작은 코어)<output id="mdv-t-out"></output><input id="mdv-t" type="range" min="0" max="1" step="1" value="0" /></label>
+      <label>클럭(GHz)<output id="mdv-f-out"></output><input id="mdv-f" type="range" min="0.3" max="4.2" step="0.1" value="4.2" /></label>
+      <label>동시에 일하는 코어 수<output id="mdv-n-out"></output><input id="mdv-n" type="range" min="1" max="8" step="1" value="1" /></label>
+      <label>배터리 용량(Wh)<output id="mdv-b-out"></output><input id="mdv-b" type="range" min="5" max="25" step="0.5" value="20" /></label>
+    </div>
+    <svg viewBox="0 0 620 230" role="img" aria-label="클럭에 따른 일 하나의 에너지 곡선">
+      <g id="mdv-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>전압</span><strong id="mdv-v"></strong></div>
+      <div><span>칩 전체 전력</span><strong id="mdv-p"></strong></div>
+      <div><span>일 하나(큰 코어 100억 사이클 분량)를 끝내는 시간</span><strong id="mdv-time"></strong></div>
+      <div><span>일 하나에 드는 에너지</span><strong id="mdv-e"></strong></div>
+      <div><span>이 전력으로 계속 돌리면 배터리 시간</span><strong id="mdv-h"></strong></div>
+      <div><span>3.5와트 열 한도</span><strong id="mdv-th"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"큰 코어 4.2GHz"를 누르자. 코어 하나가 약 6와트를 쓴다. 폰이 오래 내보낼 수 있는 3.5와트를 혼자 넘는다. 최고 클럭은 몇 초 동안만 쓸 수 있는 숫자다.</li>
+      <li>"큰 코어 2GHz"를 누르자. 시간은 두 배 남짓 걸리지만 같은 일의 에너지는 약 40% 준다. 곡선의 아래쪽 바닥이 에너지가 가장 적은 클럭이다.</li>
+      <li>"작은 코어 1.2GHz"를 누르자. 한 클럭에 하는 일이 큰 코어의 45%라 시간은 훨씬 길지만, 같은 일의 에너지는 큰 코어 2GHz의 5분의 1쯤이다. 12장의 big.LITTLE이 나온 이유다.</li>
+      <li>"큰 코어 8개 4.2GHz"를 누르자. 일은 8배 빨리 끝나지만 전력이 40와트를 넘는다. 일 하나의 에너지는 코어 하나일 때와 같다. 코어 수 광고가 열 한도 앞에서 의미를 잃는 까닭이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 큰 코어 전력 = 1.188 × V² × f + 0.3 × V, V = 0.55 + 0.12 × f. 작은 코어 전력 = 0.12 × V² × f + 0.03 × V, V = 0.5 + 0.15 × f, 한 클럭의 일은 큰 코어의 45%, 최고 클럭 2.2GHz(f는 GHz, 전력은 와트). 정전 용량 · 전압 곡선 · 누설은 실제 칩의 값이 아니라 모양을 보여 주기 위한 가정이다. 열 한도 3.5와트는 2010년대 후반 기기를 다룬 연구 값이다. 화면 · 모뎀 · 메모리 전력은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #mdv-sim svg { width: 100%; height: auto; }
+  #mdv-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #mdv-sim .mdv-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
+  #mdv-sim .mdv-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #mdv-sim .mdv-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('mdv-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['t', 'f', 'n', 'b'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $(`mdv-${k}`) as HTMLInputElement));
+    const CORE = [
+      { name: '큰 코어', k: 1.188, v0: 0.55, dv: 0.12, lk: 0.3, ipc: 1, fmax: 4.2 },
+      { name: '작은 코어', k: 0.12, v0: 0.5, dv: 0.15, lk: 0.03, ipc: 0.45, fmax: 2.2 },
+    ];
+    const CYC = 10;
+    function core(t: number, f: number) {
+      const c = CORE[t];
+      const ff = Math.min(f, c.fmax);
+      const v = c.v0 + c.dv * ff;
+      const p = c.k * v * v * ff + c.lk * v;
+      const time = CYC / (ff * c.ipc);
+      return { ff, v, p, time, e: p * time };
+    }
+    type P = { n: string; t: number; f: number; c: number; b: number };
+    const PR: P[] = [
+      { n: '큰 코어 2GHz', t: 0, f: 2, c: 1, b: 20 },
+      { n: '작은 코어 1.2GHz', t: 1, f: 1.2, c: 1, b: 20 },
+      { n: '큰 코어 8개 4.2GHz', t: 0, f: 4.2, c: 8, b: 20 },
+      { n: '큰 코어 4.2GHz', t: 0, f: 4.2, c: 1, b: 20 },
+    ];
+    function upd() {
+      const t = +E.t.value, f = +E.f.value, n = +E.n.value, b = +E.b.value;
+      const r = core(t, f);
+      const P = r.p * n, time = r.time / n;
+      $('mdv-t-out').textContent = CORE[t].name;
+      $('mdv-f-out').textContent = r.ff < f ? `${r.ff.toFixed(1)}GHz(작은 코어 최고)` : `${f.toFixed(1)}GHz`;
+      $('mdv-n-out').textContent = `${n}개`;
+      $('mdv-b-out').textContent = `${b.toFixed(1)}Wh`;
+      $('mdv-v').textContent = `${r.v.toFixed(3)}V`;
+      $('mdv-p').textContent = `${P.toFixed(2)}W(코어 하나 ${r.p.toFixed(2)}W)`;
+      $('mdv-time').textContent = `${time.toFixed(2)}초`;
+      $('mdv-e').textContent = `${r.e.toFixed(2)}J`;
+      $('mdv-h').textContent = `${(b / P).toFixed(1)}시간`;
+      $('mdv-th').textContent = P > 3.5 ? `넘음(${(P / 3.5).toFixed(1)}배), 곧 클럭을 낮춘다` : `안쪽(${((P / 3.5) * 100).toFixed(0)}%)`;
+      const dr = $('mdv-draw'); dr.innerHTML = '';
+      const X0 = 60, X1 = 590, Y0 = 200, Y1 = 20, FM = 4.2;
+      const curves = [0, 1].map((tt) => { const pts: [number, number][] = []; for (let x = 0.3; x <= CORE[tt].fmax + 1e-9; x += 0.05) pts.push([x, core(tt, x).e]); return pts; });
+      const EM = Math.max(...curves.flat().map((q) => q[1])) * 1.08;
+      const xs = (x: number) => X0 + (x / FM) * (X1 - X0);
+      const ys = (y: number) => Y0 - (y / EM) * (Y0 - Y1);
+      dr.appendChild(el('line', { x1: X0, y1: Y0, x2: X1, y2: Y0, stroke: 'var(--line)' }));
+      dr.appendChild(el('line', { x1: X0, y1: Y0, x2: X0, y2: Y1, stroke: 'var(--line)' }));
+      for (let g = 1; g <= 4; g++) dr.appendChild(el('text', { x: xs(g), y: Y0 + 14, 'text-anchor': 'middle' }, `${g}GHz`));
+      dr.appendChild(el('text', { x: X0 - 6, y: Y1 + 4, 'text-anchor': 'end' }, `${EM.toFixed(0)}J`));
+      dr.appendChild(el('text', { x: X0 - 6, y: Y0, 'text-anchor': 'end' }, '0'));
+      dr.appendChild(el('text', { x: X0 + 4, y: Y1 - 6 }, '일 하나에 드는 에너지(줄)'));
+      curves.forEach((pts, tt) => {
+        const d = pts.map((q, i) => `${i ? 'L' : 'M'}${xs(q[0]).toFixed(1)},${ys(q[1]).toFixed(1)}`).join(' ');
+        dr.appendChild(el('path', { d, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2, opacity: tt ? 0.5 : 1, 'stroke-dasharray': tt ? '5 4' : '' }));
+        const last = pts[pts.length - 1];
+        dr.appendChild(el('text', { x: xs(last[0]) + 6, y: ys(last[1]) + 4 }, CORE[tt].name));
+      });
+      dr.appendChild(el('circle', { cx: xs(r.ff), cy: ys(r.e), r: 5, fill: 'var(--accent)' }));
+    }
+    const box = root.querySelector('.mdv-btns')!;
+    PR.forEach((x) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = x.n;
+      bt.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); bt.classList.add('on'); E.t.value = String(x.t); E.f.value = String(x.f); E.n.value = String(x.c); E.b.value = String(x.b); upd(); });
+      box.appendChild(bt);
+    });
+    ids.forEach((k) => E[k].addEventListener('input', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); upd(); }));
+    upd();
+    (box.lastElementChild as HTMLButtonElement)?.click();
+  }
+</script>

@@ -1,0 +1,120 @@
+---
+title: "애플이 칩 회사가 되다: PA 세미에서 A7까지"
+part: p3
+order: 10
+question: "칩을 사서 쓰던 애플은 어떻게 5년 만에 퀄컴보다 먼저 64비트 모바일 칩을 내놓는 설계 회사가 됐나?"
+goals:
+  - "PA 세미와 인트린시티 인수가 애플 칩 팀의 바탕이 된 과정을 안다"
+  - "A4 · A5 · A6 · A7의 사양과, A6 스위프트 · A7 사이클론이 갖는 의미를 안다"
+  - "A7 64비트가 업계에 준 충격과, 애플이 제조를 삼성에서 TSMC로 옮긴 과정을 안다"
+status: draft
+updated: 2026-12-20
+asOf: 2026-12-20
+---
+
+2013년 9월 10일 애플은 아이폰 5s의 칩 A7을 발표했다. 첫 64비트 스마트폰 칩이었다.[^a7wiki] ARM 자신의 64비트 코어가 아직 폰에 들어가기 전이었다. 퀄컴의 마케팅 책임자는 공개적으로 "마케팅용 꼼수"라고 깎아내렸다. 석 달 뒤 퀄컴의 한 직원은 익명으로 이렇게 털어놓았다. "애플의 64비트 칩이 우리 배를 쳤다. 우리는 입을 벌린 채 넋이 나갔고 아무 준비도 없었다."[^mr-gut] <Claim level="press" />
+
+8장의 애플은 삼성이 설계한 칩을 사서 쓰는 회사였다. 그로부터 6년 만에 업계 최고의 모바일 CPU 설계 회사가 됐다. 이 장은 그 6년이다.
+
+## 사람을 사다
+
+애플은 2008년 4월 미국 칩 설계 회사 PA 세미를 2억 7,800만 달러에 샀다. 직원은 약 150명이었다.[^pasemi] PA 세미는 원래 저전력 파워PC 칩을 만들던 회사였고, 그 팀은 애플 실리콘 그룹으로 흡수되어 애플 자체 칩 설계의 바탕이 됐다.[^pasemi][^cb-pasemi]
+
+2010년 4월에는 인트린시티를 샀다. 9장에서 본 대로 삼성과 함께 코텍스-A8을 1GHz로 끌어올린 패스트코어 기술을 가진 회사였다. 인수가는 「뉴욕 타임스」가 인용한 분석가 추정으로 1억 2,100만 달러였지만, 실제로는 그보다 적었을 수 있다는 분석도 있다.[^anand3665] <Claim level="press" />
+
+같은 무렵 애플은 ARM의 **아키텍처 라이선스**를 갖고 있었다(5장). 1990년 ARM을 공동 창업한 회사로서 명령어만 빌려 코어를 직접 설계할 권리가 있었다. 사람과 권리가 갖춰졌다.
+
+## A4에서 A6까지
+
+| 칩 | 해 · 첫 기기 | CPU | GPU | 공정 · 넓이 |
+|---|---|---|---|---|
+| A4 | 2010 · 아이패드, 아이폰 4 | 코텍스-A8 1코어, 아이패드 1GHz · 아이폰 800MHz | 파워VR SGX535 | 삼성 45nm · 53.3mm² |
+| A5 | 2011 · 아이패드 2, 아이폰 4S | 코텍스-A9 2코어 | 파워VR SGX543MP2 | 삼성 45nm(뒤에 32nm) |
+| A6 | 2012 · 아이폰 5 | 스위프트(자체 설계) 2코어 1.3GHz | 파워VR SGX543MP3 | 삼성 32nm · 약 97mm² |
+| A7 | 2013 · 아이폰 5s | 사이클론(자체, 64비트) 2코어 1.3GHz | 파워VR | 삼성 28nm · 102mm², 10억 개 이상 |
+
+출처: 위키백과 · 위키칩 · 아난드텍 · 맥루머스.[^a4wiki][^a5wiki][^a6wikichip][^anand6292][^anand7355] <Claim level="press" />
+
+A4는 애플이 처음 직접 설계한 SoC였지만 CPU 코어는 ARM 것이었다.[^a4wiki] A5도 ARM의 코텍스-A9를 썼다. 다른 회사의 칩과 무엇이 달랐을까. 애플은 GPU에 넓이를 아끼지 않았다. A5의 GPU는 파워VR 코어 두 개짜리였다. 아이패드의 큰 화면과 게임을 위해서였다. 그리고 A5는 A4와 달리 일이 적을 때 클럭을 낮춰 전력을 아낄 수 있었다(2장의 DVFS).[^a5wiki]
+
+전환점은 2012년 A6다. 아난드텍은 A6의 CPU가 ARM의 코텍스-A9도 A15도 아닌 **애플 자체 설계**라는 것을 밝혀냈다.[^anand6292] 코드명 스위프트였다. 분해 분석 회사 칩웍스는 A6의 CPU 부분이 자동 배치 도구가 아니라 손으로 배치됐다고 분석했다. 시장에 나온 칩에서 몇 년 만에 보는 수작업 배치였다.[^mr-a6] 1.3GHz 듀얼코어로 클럭은 높지 않았지만 한 클럭에 하는 일이 많았다.
+
+## A7: 64비트
+
+A7의 CPU 사이클론은 ARMv8, 곧 ARM의 64비트 명령어를 쓴 첫 칩이었다.[^a7wikichip] 애플은 발표 무대에서 넓이 102mm²와 트랜지스터 "10억 개 이상"을 밝혔다.[^anand7355] 삼성의 28나노 공정으로 만들었다.[^a7wiki]
+
+왜 2013년에 휴대전화가 64비트를 필요로 했나. 당시 아이폰의 메모리는 1GB였으니 32비트 주소(4GB)로도 충분했다. 그래서 퀄컴의 "꼼수" 발언이 나왔다. 그러나 ARMv8은 주소 폭만 넓힌 것이 아니었다. 레지스터가 두 배로 늘고, 명령어 집합이 깨끗하게 정리되어 같은 클럭에서 더 빨랐다. 더 중요한 것은 애플이 그 명령어로 **넓고 깊은 코어**를 설계했다는 점이다. 한 클럭에 여러 명령어를 해석하는 사이클론의 폭은 당시 데스크톱 CPU에 견줄 만했다(「CPU의 역사」 20장).
+
+업계는 허를 찔렸다. 퀄컴은 마케팅 책임자의 발언을 거둬들였다.[^gsm-retract] 안드로이드 진영은 ARM이 설계한 64비트 코어(코텍스-A57 · A53)가 나오기를 기다려야 했고, 퀄컴은 자체 64비트 코어가 늦어지자 2015년 스냅드래곤 810에 ARM 코어를 그대로 쓰다가 발열 논란을 겪는다(12장).
+
+## 삼성에서 TSMC로
+
+A7까지 애플 칩은 모두 삼성 공장에서 만들었다. 그러나 애플과 삼성은 2011년부터 스마트폰 디자인 특허 소송으로 세계 곳곳에서 싸우고 있었다. 최대 경쟁사의 공장에 가장 중요한 부품을 맡기는 일은 불편했다.
+
+2014년 A8부터 애플은 TSMC로 옮겼다. 2015년 A9는 삼성 14나노와 TSMC 16나노에서 반반씩 만들었다. 두 공장의 칩이 들어간 아이폰 6s의 배터리 시간이 다르다는 이른바 "칩게이트"가 일었다. 개인 시험에서는 TSMC 칩이 낫다는 결과가 많았고, 톰스하드웨어의 통제 시험에서는 오히려 삼성 칩이 조금 나았다. 애플은 두 칩의 실제 배터리 차이가 2~3% 안이라고 발표했다.[^toms-a9][^tc-a9] <Claim level="press" /> 2016년 A10부터 애플 칩은 TSMC가 혼자 만든다. TSMC는 이 물량을 발판으로 첨단 공정의 맨 앞을 지켰고, 삼성 파운드리는 가장 큰 고객을 잃었다(「반도체 미세화의 역사」).
+
+<Box kind="money">
+
+**칩 팀의 값.** 애플이 PA 세미(2억 7,800만 달러)와 인트린시티(최대 1억 2,100만 달러 추정)에 쓴 돈은 4억 달러가 안 된다.[^pasemi][^anand3665] 2012년 한 보도는 A6 개발에 약 5억 달러가 들었다고 전했다.[^vb-a6] 이 칩들 덕에 애플은 아이폰마다 칩 회사의 이익을 내지 않고, 칩과 운영체제를 함께 다듬었다. 2020년 맥을 인텔에서 자체 칩으로 바꾼 것도 이 팀이다(17장).
+
+</Box>
+
+<Box kind="mobile">
+
+**AP 계산서: 같은 넓이, 20배 트랜지스터.** A4(2010)는 53.3mm², A7(2013)은 102mm²에 10억 개 이상이었다.[^a4wiki][^anand7355] 2023년 A17 프로는 A7과 거의 같은 약 104mm²에 190억 개를 담았다(1장). **넓이는 그대로 두고 트랜지스터를 19배로 늘린 10년**이다. 22장에서 A7과 A17 프로를 같은 넓이의 칩으로 놓고 원가를 비교한다. 웨이퍼 값이 28나노 약 2,900달러에서 3나노 약 2만 달러로 7배 가까이 뛴 것이 핵심 변수다.
+
+</Box>
+
+<Box kind="check">
+
+인트린시티 인수가(1억 2,100만 달러)는 분석가 추정이다. A6 개발비 약 5억 달러는 한 보도에 기댄다. A7의 '10억 개 이상'이 설계도 기준인지 배치 기준인지 아난드텍도 확인하지 못했다. A8이 TSMC 20나노에서 만들어졌다는 것은 널리 알려졌지만 이 장이 읽은 자료로 확인하지 않았다(부록 D).
+
+</Box>
+
+<Box kind="summary">
+
+1. 애플은 2008년 PA 세미(2억 7,800만 달러, 약 150명), 2010년 인트린시티를 사서 칩 팀을 꾸렸고, ARM 아키텍처 라이선스로 코어를 직접 설계할 수 있었다.
+2. A4(2010, 53.3mm²)와 A5(2011)는 ARM 코어를 쓰되 GPU에 넓이를 아끼지 않았다.
+3. A6(2012)의 스위프트가 애플 첫 자체 설계 코어였고, CPU를 손으로 배치했다.
+4. A7(2013, 102mm², 10억 개 이상)은 첫 64비트 스마트폰 칩으로, 넓은 코어 사이클론으로 업계를 놀라게 했다.
+5. 애플은 2014년 A8부터 TSMC로 옮겼고, 2015년 A9 이중 생산의 칩게이트를 거쳐 2016년 A10부터 TSMC 단독이 됐다.
+
+</Box>
+
+<Quiz
+  q="애플이 직접 설계한 첫 CPU 코어가 들어간 칩은?"
+  choices={['A4', 'A5', 'A6', 'A7']}
+  answer={2}
+  why="A4와 A5는 애플이 설계한 SoC였지만 CPU 코어는 ARM의 코텍스-A8 · A9였다. 2012년 A6의 스위프트가 첫 자체 코어이고, A7의 사이클론은 첫 64비트 자체 코어다."
+/>
+
+<Quiz
+  q="2013년 A7의 64비트가 메모리 1GB짜리 폰에서도 의미가 있었던 까닭으로 가장 알맞은 것은?"
+  choices={['64비트 주소 덕분에 1GB 폰도 4GB가 넘는 메모리처럼 쓸 수 있어 앱이 바로 빨라졌기 때문에', 'ARMv8이 레지스터를 늘리고 명령어를 정리했고, 애플이 그 위에 넓은 코어를 설계해서', '64비트 칩이 전력을 절반만 써서', '앱 스토어가 64비트 앱만 받기 시작해서']}
+  answer={1}
+  why="당시 1GB 메모리에는 32비트 주소로 충분했다. 그러나 ARMv8은 레지스터를 두 배로 늘리고 명령어를 정리했고, 애플은 그 위에 데스크톱급 폭의 사이클론을 설계했다. 그래서 '꼼수'가 아니었다."
+/>
+
+<Quiz
+  q="2015년 A9 칩게이트에 대한 설명으로 맞는 것은?"
+  choices={['A9를 삼성과 TSMC가 나눠 만들었고 배터리 시간 차이 논란이 일었다', 'A9를 처음으로 인텔 공장에 맡겨 만들었는데 발열이 심해 리콜 논란까지 일었다', 'A9의 64비트 기능이 꺼져서 생긴 논란이다', 'A9가 퀄컴 특허를 침해해 판매가 금지됐다']}
+  answer={0}
+  why="A9는 삼성 14나노와 TSMC 16나노에서 반반씩 만들었다. 개인 시험에선 TSMC가, 톰스하드웨어 통제 시험에선 삼성이 조금 나았고, 애플은 실제 차이가 2~3% 안이라고 발표했다."
+/>
+
+[^a7wiki]: Wikipedia, "Apple A7"(2013-09-10, 첫 64비트 스마트폰 칩, 삼성 28nm HKMG). https://wikipedia.com/wiki/Apple_A7
+[^mr-gut]: MacRumors, "Qualcomm Employee: 64-Bit A7 Chip 'Hit Us In The Gut'"(2013-12-16, 익명 직원 발언, 마케팅 책임자의 '꼼수' 발언). https://www.macrumors.com/2013/12/16/qualcomm-employee-64-bit-a7-chip-hit-us-in-the-gut/
+[^pasemi]: Wikipedia, "P.A. Semi"(2008-04-23, 2억 7,800만 달러, 약 150명). https://en.wikipedia.org/wiki/P.A._Semi
+[^cb-pasemi]: CB Insights, "P.A. Semi"(애플 실리콘 그룹에 흡수, 자체 칩 설계의 바탕). https://www.cbinsights.com/company/pa-semi
+[^anand3665]: AnandTech, "Apple's Intrinsity Acquisition: Winners and Losers"(뉴욕 타임스가 인용한 분석가 추정 1억 2,100만 달러, 더 적었을 가능성). https://www.anandtech.com/show/3665
+[^a4wiki]: Wikipedia, "Apple A4"(첫 자체 설계 SoC, 코텍스-A8, 파워VR SGX535, 삼성 45nm, 53.3mm², 아이패드 1GHz · 아이폰 4 800MHz). https://en.wikipedia.org/wiki/Apple_A4
+[^a5wiki]: Wikipedia, "Apple A5"(코텍스-A9 2코어, 파워VR SGX543MP2, 45nm에서 32nm로, 낮은 클럭으로 전력 절약). https://en.wikipedia.org/wiki/Apple_A5
+[^a6wikichip]: WikiChip, "A6 - Apple"(97mm², 2012-09-21). https://en.wikichip.org/wiki/apple/ax/a6
+[^anand6292]: AnandTech, "The iPhone 5's A6 SoC: Not A15 or A9, a Custom Apple Core Instead". https://www.anandtech.com/show/6292
+[^mr-a6]: MacRumors, "Teardown of Apple's A6 Chip Reveals Manual Layout of Custom Dual-Core CPU"(2012-09-25, 칩웍스 분석). https://www.macrumors.com/2012/09/25/teardown-of-apples-a6-chip-reveals-manual-layout-of-custom-dual-core-cpu/
+[^anand7355]: AnandTech, "Chipworks Provides First Apple A7 Die Shot"(102mm², 10억 개 이상, 애플 발표). https://www.anandtech.com/show/7355
+[^a7wikichip]: WikiChip, "A7 - Apple"(사이클론, 102mm², 첫 ARM64 칩). https://en.wikichip.org/wiki/apple/ax/a7
+[^toms-a9]: Tom's Hardware, "iPhone 6s: Samsung And TSMC A9 SoCs Tested"(삼성 14nm LPE · TSMC 16nm, 한 시험에서 삼성 칩이 10.8% 더 오래). https://www.tomshardware.com/news/iphone-6s-a9-samsung-vs-tsmc,30306.html
+[^tc-a9]: TechCrunch, "Apple Says Battery Performance Of New iPhones' A9 Chips Vary Only 2-3%"(2015-10-08). https://techcrunch.com/2015/10/08/apple-says-battery-performance-of-new-iphones-a9-chips-vary-only-2-3
+[^vb-a6]: VentureBeat, "More details shake loose on Apple's A6 chip, including a 500M development effort"(약 96mm², 약 5억 달러). https://venturebeat.com/mobile/more-details-shake-loose-on-apples-a6-chip-including-a-500m-development-effort
+[^gsm-retract]: GSMArena, "Qualcomm retracts its SVP's comment on Apple A7 chip". https://m.gsmarena.com/qualcomm_retracks_its_svps_comment_on_apple_a7_chip-news-6946.php

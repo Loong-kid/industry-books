@@ -1,0 +1,76 @@
+---
+title: "용어집"
+part: ap
+order: 103
+label: "C"
+question: "이 책에 나오는 용어를 한 줄로 풀면?"
+goals:
+  - "처음 보는 용어를 빠르게 찾는다"
+status: draft
+updated: 2026-12-20
+---
+본문에서 처음 나올 때 풀이한 용어와 자주 나오는 업계 용어를 모았다. 오른쪽 열은 처음 나온 장이다. 공정 · 노광 용어는 「반도체 미세화의 역사」 부록에, CPU 구조 용어는 「CPU의 역사」 부록에, 패키징 용어는 「HBM과 첨단 패키징」 부록에 있다.
+
+## 칩의 구성
+
+| 용어 | 영문 | 풀이 | 장 |
+|---|---|---|---|
+| AP | Application Processor | 스마트폰의 주 칩. CPU · GPU · NPU · ISP · 메모리 컨트롤러를 한 장에 모은다 | 1 |
+| SoC | System on Chip | 컴퓨터 시스템 전체를 칩 하나에 담은 것. AP는 SoC의 한 종류 | 1 |
+| CPU 코어 | CPU core | 명령어를 읽고 실행하는 계산 장치 하나 | 1 |
+| GPU | Graphics Processing Unit | 화면을 그리는 병렬 계산 장치 | 18 |
+| NPU | Neural Processing Unit | 신경망 계산 전용 장치. 애플은 신경망 엔진이라 부른다 | 17 · 18 |
+| ISP | Image Signal Processor | 카메라 센서 신호를 사진으로 바꾸는 장치 | 3 |
+| 모뎀 · 베이스밴드 | Modem, Baseband | 무선 신호를 데이터로 바꾸는 장치. 피처폰 시절에는 주 칩이었다 | 6 · 19 |
+| PoP | Package on Package | AP 위에 메모리 패키지를 얹는 구조. 2026년 A20 프로가 바꿨다 | 3 |
+| 다이 | Die | 웨이퍼에서 잘라 낸 칩 한 조각 | 3 |
+
+## 전력과 열
+
+| 용어 | 영문 | 풀이 | 장 |
+|---|---|---|---|
+| DVFS | Dynamic Voltage and Frequency Scaling | 일의 양에 따라 전압과 클럭을 오르내리는 기법 | 2 |
+| 누설 전력 | Leakage power | 스위칭하지 않아도 트랜지스터로 새는 전력 | 2 |
+| 스로틀링 | Throttling | 열이 한도에 닿으면 클럭을 낮추는 것 | 2 · 12 |
+| 지속 성능 | Sustained performance | 열이 쌓인 뒤에도 유지되는 성능. 최고 성능과 다르다 | 2 · 12 |
+| 베이퍼 챔버 | Vapor chamber | 안의 액체가 증발 · 응축하며 열을 퍼뜨리는 얇은 판 | 17 |
+| 열 통로 블록 | Heat Path Block | 엑시노스 2600의 열을 빼는 구조(삼성) | 2 · 14 |
+
+## ARM과 라이선스
+
+| 용어 | 영문 | 풀이 | 장 |
+|---|---|---|---|
+| RISC | Reduced Instruction Set Computer | 단순한 명령어를 빠르게 실행하는 설계 방식. ARM의 뿌리 | 4 |
+| 명령어 집합 · 아키텍처 | ISA, Architecture | 칩이 알아듣는 명령어의 목록과 규칙. ARMv7 · v8 · v9 | 4 · 10 |
+| 썸 | Thumb | 자주 쓰는 ARM 명령어를 16비트로 줄인 명령어. 코드 크기 약 65% | 6 |
+| 코어 라이선스 | Core license | ARM이 설계한 코어를 그대로 쓰는 계약 | 5 |
+| 아키텍처 라이선스 | Architecture license, ALA | 명령어만 빌리고 코어는 직접 설계하는 계약. 애플 · 퀄컴 | 5 · 21 |
+| 라이선스료 | License fee | 설계를 쓸 권리를 살 때 처음 내는 돈 | 5 · 20 |
+| 로열티 | Royalty | 그 설계로 만든 칩이 팔릴 때마다 내는 돈 | 5 · 20 |
+| CSS | Compute Subsystems | CPU · GPU · 연결 장치를 미리 묶어 검증한 ARM 설계 묶음. 로열티가 더 높다 | 20 |
+| 코텍스 · C1 | Cortex, C1 | ARM 코어 이름. 2025년 "코텍스"를 버리고 C1 · C2로 바꿨다 | 7 · 21 |
+| big.LITTLE · 다이나믹IQ | big.LITTLE, DynamIQ | 크기가 다른 코어를 섞어 쓰는 ARM 방식과 그 개선판 | 12 |
+
+## 이동통신과 특허
+
+| 용어 | 영문 | 풀이 | 장 |
+|---|---|---|---|
+| CDMA | Code Division Multiple Access | 각자 다른 부호로 섞어 보내는 무선 방식. 퀄컴의 출발점 | 13 |
+| SEP | Standard Essential Patent | 표준을 쓰려면 피할 수 없는 특허 | 13 |
+| QCT · QTL | Qualcomm CDMA Technologies, Qualcomm Technology Licensing | 퀄컴의 칩 사업과 특허 라이선스 사업 | 13 |
+| 밀리미터파 | mmWave | 아주 높은 주파수의 5G. 빠르지만 멀리 못 간다 | 19 |
+| 턴키 | Turnkey | 칩에 기판 설계와 소프트웨어를 묶어 파는 방식(미디어텍) | 15 |
+| 산자이 | Shanzhai(山寨) | 중국의 작은 공장들이 만든 저가 · 모방 휴대전화 | 15 |
+
+## 원가와 시장
+
+| 용어 | 영문 | 풀이 | 장 |
+|---|---|---|---|
+| 수율 | Yield | 웨이퍼에서 나온 다이 가운데 멀쩡한 비율 | 16 · 22 |
+| 결함 밀도 | Defect density | 1cm²당 결함 수. 수율 공식의 D | 22 |
+| 이익률 | Gross margin | 값에서 원가를 뺀 몫의 비율 | 22 |
+| 역매출 | Contra revenue | 고객에게 준 현금 대가를 매출에서 빼는 회계(인텔) | 11 |
+| 분해 분석 | Teardown | 기기를 뜯어 부품 · 칩 구조를 분석하는 일. 테크인사이츠 등 | 3 · 16 |
+| EUV · DUV | Extreme / Deep Ultraviolet | 극자외선 · 심자외선 노광. SMIC는 EUV를 살 수 없다 | 16 |
+| GAA | Gate-All-Around | 게이트가 채널을 사방에서 감싸는 트랜지스터. 삼성 3 · 2나노 | 14 |
+| TOPS | Tera Operations Per Second | 초당 조 번 연산. NPU 성능 숫자 | 17 · 18 |

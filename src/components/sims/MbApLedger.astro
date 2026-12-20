@@ -1,0 +1,114 @@
+---
+// 모바일 칩과 ARM의 역사 22장: AP 한 장의 원가와 값을 다이 넓이 · 웨이퍼 값 · 결함 밀도 · 패키지 · 이익률로 셈하고, 폰 값에서 칩의 몫을 본다.
+---
+<div class="sim" id="mal-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>AP 한 장의 계산서</h4>
+  </div>
+  <div class="sim-body">
+    <div class="mal-btns"></div>
+    <div class="sim-controls">
+      <label>다이 넓이(mm²)<output id="mal-a-out"></output><input id="mal-a" type="range" min="30" max="200" step="0.1" value="103.8" /></label>
+      <label>300mm 웨이퍼 한 장 값(달러)<output id="mal-w-out"></output><input id="mal-w" type="range" min="1000" max="35000" step="1" value="20000" /></label>
+      <label>결함 밀도(cm²당 개)<output id="mal-d-out"></output><input id="mal-d" type="range" min="0.02" max="0.4" step="0.01" value="0.1" /></label>
+      <label>패키지 · 시험 값(달러)<output id="mal-k-out"></output><input id="mal-k" type="range" min="1" max="25" step="0.5" value="6" /></label>
+      <label>칩 회사의 이익률(애플처럼 직접 쓰면 0)<output id="mal-m-out"></output><input id="mal-m" type="range" min="0" max="90" step="1" value="0" /></label>
+      <label>그 칩이 들어간 폰 값(달러, 대략)<output id="mal-p-out"></output><input id="mal-p" type="range" min="100" max="2000" step="10" value="1000" /></label>
+    </div>
+    <svg viewBox="0 0 620 300" role="img" aria-label="칩별 원가 · 이익 누적 막대">
+      <g id="mal-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>웨이퍼 한 장의 다이 후보 · 그중 멀쩡한 것</span><strong id="mal-dpw"></strong></div>
+      <div><span>수율</span><strong id="mal-y"></strong></div>
+      <div><span>멀쩡한 다이 하나의 원가</span><strong id="mal-die"></strong></div>
+      <div><span>패키지 · 시험까지 더한 원가</span><strong id="mal-cost"></strong></div>
+      <div><span>칩 값(원가 ÷ (1 − 이익률))</span><strong id="mal-price"></strong></div>
+      <div><span>폰 값에서 칩의 몫</span><strong id="mal-share"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"A7(2013)"과 "A17 프로(2023)"를 번갈아 누르자. 넓이는 거의 같은데 다이 원가가 약 5달러에서 약 36달러로 뛴다. 바뀐 것은 웨이퍼 값뿐이다.</li>
+      <li>"안드로이드 플래그십(가정)"을 누르자. 원가는 약 53달러로 A20 프로와 비슷한데, 이익률 80%를 붙이면 값이 약 264달러가 된다. 유출된 스냅드래곤 8 엘리트 Gen 5 공급가 240~280달러가 이 범위다.</li>
+      <li>"보급형 6나노(가정)"를 누르자. 원가 약 13달러, 값 약 25달러로, FT가 전한 퀄컴 스마트폰 칩 평균 24달러와 비슷하다.</li>
+      <li>A17 프로에서 결함 밀도를 0.1에서 0.3으로 올려 보자. 수율이 떨어지며 다이 원가가 크게 오른다. 16장의 SMIC처럼 수율이 낮은 공정은 같은 칩을 훨씬 비싸게 만든다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 웨이퍼당 다이 수 = π·150²/A − π·300/√(2A), 수율 = exp(−결함 밀도 × 넓이(cm²)), 다이 원가 = 웨이퍼 값 ÷ (다이 수 × 수율), 값 = (다이 원가 + 패키지) ÷ (1 − 이익률)로 셈했다. 웨이퍼 값은 CSET 2020 모델과 언론 보도(40nm급 2,274달러, 28nm급 2,891달러, 7nm급 9,346달러, 3nm 약 2만 달러, 2nm 약 3만 달러)를 따랐다. 결함 밀도 · 패키지 값 · 이익률 · 폰 값과 A20 프로 넓이(100mm²) · 안드로이드 플래그십 넓이(125mm²) · 보급형 넓이(70mm²)는 이 책의 가정이다. 설계비 · 마스크 · 소프트웨어 · 특허료는 넣지 않았다.</p>
+</div>
+<style is:global>
+  #mal-sim svg { width: 100%; height: auto; }
+  #mal-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #mal-sim .mal-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
+  #mal-sim .mal-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #mal-sim .mal-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('mal-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['a', 'w', 'd', 'k', 'm', 'p'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $(`mal-${k}`) as HTMLInputElement));
+    type P = { n: string; a: number; w: number; d: number; k: number; m: number; p: number };
+    const PR: P[] = [
+      { n: 'A4(2010)', a: 53.3, w: 2274, d: 0.2, k: 3, m: 0, p: 600 },
+      { n: 'A7(2013)', a: 102, w: 2891, d: 0.15, k: 4, m: 0, p: 650 },
+      { n: '보급형 6나노(가정)', a: 70, w: 9346, d: 0.08, k: 2, m: 50, p: 200 },
+      { n: '안드로이드 플래그십(가정)', a: 125, w: 20000, d: 0.1, k: 8, m: 80, p: 1200 },
+      { n: 'A20 프로(넓이 가정)', a: 100, w: 30000, d: 0.12, k: 10, m: 0, p: 1100 },
+      { n: 'A17 프로(2023)', a: 103.8, w: 20000, d: 0.1, k: 6, m: 0, p: 1000 },
+    ];
+    const $usd = (v: number) => (v < 100 ? `${v.toFixed(1)}달러` : `${Math.round(v).toLocaleString('ko-KR')}달러`);
+    function calc(x: P) {
+      const dpw = Math.max(1, Math.floor((Math.PI * 150 * 150) / x.a - (Math.PI * 300) / Math.sqrt(2 * x.a)));
+      const y = Math.exp(-x.d * (x.a / 100));
+      const good = dpw * y;
+      const die = x.w / good;
+      const cost = die + x.k;
+      const price = cost / (1 - x.m / 100);
+      return { dpw, y, good, die, pack: x.k, margin: price - cost, cost, price, share: price / x.p };
+    }
+    const cur = (): P => ({ n: '지금 설정', a: +E.a.value, w: +E.w.value, d: +E.d.value, k: +E.k.value, m: +E.m.value, p: +E.p.value });
+    function upd() {
+      const x = cur(), r = calc(x);
+      $('mal-a-out').textContent = `${x.a.toFixed(1)}mm²`;
+      $('mal-w-out').textContent = `${Math.round(x.w).toLocaleString('ko-KR')}달러`;
+      $('mal-d-out').textContent = x.d.toFixed(2);
+      $('mal-k-out').textContent = `${x.k.toFixed(1)}달러`;
+      $('mal-m-out').textContent = `${x.m}%`;
+      $('mal-p-out').textContent = `${x.p.toLocaleString('ko-KR')}달러`;
+      $('mal-dpw').textContent = `${r.dpw}개 · ${Math.round(r.good)}개`;
+      $('mal-y').textContent = `${(r.y * 100).toFixed(1)}%`;
+      $('mal-die').textContent = $usd(r.die);
+      $('mal-cost').textContent = $usd(r.cost);
+      $('mal-price').textContent = $usd(r.price);
+      $('mal-share').textContent = `${(r.share * 100).toFixed(1)}%`;
+      const dr = $('mal-draw'); dr.innerHTML = '';
+      const rows = [...PR.map((p) => ({ n: p.n, r: calc(p) })), { n: '지금 설정', r }];
+      const maxV = Math.max(100, ...rows.map((q) => q.r.price)) * 1.05;
+      const X0 = 150, X1 = 560;
+      const xs = (v: number) => X0 + (v / maxV) * (X1 - X0);
+      const parts: ['die' | 'pack' | 'margin', string, number][] = [['die', '다이 원가', 1], ['pack', '패키지 · 시험', 0.55], ['margin', '칩 회사 이익', 0.25]];
+      parts.forEach(([, name, op], i) => { dr.appendChild(el('rect', { x: X0 + i * 120, y: 4, width: 10, height: 10, fill: 'var(--accent)', opacity: op })); dr.appendChild(el('text', { x: X0 + i * 120 + 14, y: 13 }, name)); });
+      rows.forEach((q, i) => {
+        const y = 26 + i * 38;
+        dr.appendChild(el('text', { x: X0 - 6, y: y + 15, 'text-anchor': 'end' }, q.n));
+        let acc = 0;
+        parts.forEach(([key, , op]) => { const v = q.r[key]; dr.appendChild(el('rect', { x: xs(acc), y, width: Math.max(0, xs(acc + v) - xs(acc)), height: 22, fill: 'var(--accent)', opacity: op })); acc += v; });
+        dr.appendChild(el('text', { x: xs(acc) + 5, y: y + 15 }, $usd(q.r.price)));
+      });
+    }
+    const box = root.querySelector('.mal-btns')!;
+    PR.forEach((x) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = x.n;
+      bt.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); bt.classList.add('on'); ids.forEach((k) => (E[k].value = String((x as unknown as Record<string, number>)[k]))); upd(); });
+      box.appendChild(bt);
+    });
+    ids.forEach((k) => E[k].addEventListener('input', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); upd(); }));
+    upd();
+    (box.lastElementChild as HTMLButtonElement)?.click();
+  }
+</script>
