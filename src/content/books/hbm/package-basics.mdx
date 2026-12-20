@@ -1,0 +1,114 @@
+---
+title: "껍데기의 60년: 금선에서 범프와 필름까지"
+part: p1
+order: 3
+question: "다 만든 칩을 싸서 기판에 꽂는 '뒷일'이던 패키지는 60년 동안 무엇이 바뀌었고, 그 변화의 단위는 왜 '선 사이 간격'인가?"
+goals:
+  - "DIP, 와이어 본딩, 플립칩(C4 범프), BGA, 빌드업 기판이 각각 무엇을 해결했는지 안다"
+  - "패키지 연결의 진보를 피치(단자 간격)와 단위 넓이당 연결 수로 잴 수 있다"
+  - "아지노모토의 절연 필름 ABF가 왜 모든 고성능 칩 밑에 깔리는지 안다"
+status: draft
+updated: 2026-12-20
+asOf: 2026-12-20
+---
+
+1장에서 패키지를 "다이를 보호하고, 단자를 기판에 잇고, 열을 빼는 껍데기"라고 했다. 이 세 가지 일 가운데 60년 동안 가장 많이 바뀐 것은 두 번째, **잇는 일**이다. 다이 위 단자는 점점 많아지고 촘촘해지는데, 그것을 받아 줄 기판의 배선은 훨씬 굵다. 패키지의 역사는 이 둘 사이의 간격을 메우는 역사다.
+
+그 진보를 재는 자는 <Term en="Pitch" tip="피치. 이웃한 단자(범프 · 패드) 중심 사이의 거리. 피치가 절반이 되면 같은 넓이에 놓을 수 있는 연결 수는 네 배가 된다.">피치</Term>, 곧 이웃한 단자 사이의 간격이다. 피치가 절반이 되면 같은 넓이에 놓을 수 있는 연결은 네 배가 된다. 이 책의 2부와 4부는 결국 피치를 줄이는 이야기다.
+
+## 다리 두 줄의 상자: DIP
+
+1964~1965년 무렵 페어차일드 연구소의 돈 포브스, 렉스 라이스, 브라이언트 로저스는 다이를 세라믹 상자에 넣고 양옆으로 다리를 두 줄 뽑은 14핀 패키지를 만들었다. <Term en="Dual In-line Package" tip="DIP. 직사각형 몸체 양옆으로 핀을 두 줄 뽑은 패키지. 기판 구멍에 꽂아 납땜한다. 1960~80년대의 표준.">DIP</Term>이다. 컴퓨터 역사 박물관은 이 패키지가 기판 배치를 단순하게 하고 기계로 조립할 수 있게 해 시스템 설계를 처음으로 고려한 패키지였다고 평가한다.[^chm-dip] 발명자와 연도를 두고는 이견이 있다.[^hackaday] 1971년 인텔 4004도, 1980년대 PC의 칩들도 이 지네 모양 상자에 담겼다.
+
+DIP 안에서 다이와 다리를 잇는 것은 머리카락보다 가는 금선이었다. <Term en="Wire Bonding" tip="와이어 본딩. 다이 가장자리의 패드와 패키지 단자를 가는 금속선(금 · 구리)으로 하나씩 잇는 방식. 지금도 가장 흔한 연결 방식이다.">와이어 본딩</Term>은 열과 압력, 나중에는 초음파를 더해 선을 패드에 붙인다. 열압착 방식은 1957년에 처음 소개됐고, 업계는 2010년 무렵까지 주로 금선을 쓰다가 금값이 뛰자 구리선으로 옮겨 갔다.[^wire] 지금도 세상 칩 대부분은 와이어 본딩으로 잇는다.[^se-wire] 낸드 플래시를 여러 장 쌓을 때도 계단처럼 어긋나게 쌓고 가장자리를 금선으로 잇는다(「HDD와 낸드의 역사」).
+
+와이어 본딩의 한계는 **가장자리**다. 선은 다이 가장자리의 패드에서만 뽑을 수 있다. 다이의 넓이는 한 변의 제곱으로 늘지만 가장자리 길이는 한 변에 비례해서만 는다. 트랜지스터가 많아질수록 단자가 모자란다.
+
+## 다이를 뒤집다: IBM의 C4 범프
+
+해법은 1960년대 IBM에서 이미 나왔다. 다이를 뒤집어 회로 면이 아래를 보게 하고, 다이 **표면 전체**에 작은 땜납 공을 깔아 기판에 바로 붙이는 것이다. IBM의 폴 토타는 1962년 여름 유리 보호막을 입힌 트랜지스터에 땜납 범프를 달아 뒤집어 붙이는 데 성공했고, 이 방식은 1964년 4월 발표된 시스템/360 컴퓨터의 SLT 모듈에 쓰였다.[^totta][^handbook]
+
+이름은 <Term en="Controlled Collapse Chip Connection" tip="C4. IBM이 개발한 플립칩 범프 방식. 녹은 땜납 공이 칩 무게와 표면장력의 균형으로 일정 높이까지만 주저앉으며 붙는다.">C4</Term>, 우리말로 '조절된 주저앉음 칩 연결'이다. 땜납 공이 녹으면 칩의 무게에 눌려 조금 주저앉는데, 녹은 땜납의 표면장력이 그 무게와 균형을 이루는 높이에서 멈춘다. 그래서 수천 개의 공이 모두 같은 높이로 붙는다.[^handbook] 이렇게 다이를 뒤집어 붙이는 방식을 통틀어 <Term en="Flip Chip" tip="플립칩. 다이를 뒤집어 회로 면의 범프로 기판에 직접 붙이는 방식. 다이 표면 전체를 단자로 쓸 수 있다.">플립칩</Term>이라 한다. 가장자리가 아니라 넓이 전체를 단자로 쓰니, 단자 수가 다이 넓이에 비례해 는다.
+
+플립칩은 오랫동안 IBM 대형 컴퓨터의 비싼 기술이었다. 1990년대 후반 인텔과 AMD의 PC 프로세서가 단자 수와 전력의 압박을 받자 플립칩이 주류로 내려왔다. 오늘날 C4 범프의 피치는 100~150µm, AMD 자료 기준으로 약 130µm다.[^amd-pitch]
+
+## 기판 밑면도 공으로: BGA
+
+다이를 기판(패키지 기판)에 붙였으면, 그 기판을 다시 컴퓨터의 메인보드에 붙여야 한다. DIP의 다리 두 줄은 수십 개가 한계였고, 사방으로 다리를 뽑은 QFP도 수백 개에서 막혔다. 1990년대에 패키지 기판의 밑면 전체에 땜납 공을 바둑판처럼 까는 <Term en="Ball Grid Array" tip="BGA. 패키지 밑면 전체에 땜납 공을 격자로 깔아 메인보드에 붙이는 방식. 다리 대신 넓이로 단자를 늘린다.">BGA</Term>가 퍼졌다. 플립칩이 다이와 기판 사이에서 한 일을, BGA는 기판과 메인보드 사이에서 했다. 모토로라와 시티즌이 함께 개발한 것으로 알려져 있다.[^ufl]
+
+그래서 오늘날 고성능 칩의 연결은 세 층이다. 다이 → (범프) → 패키지 기판 → (BGA 공) → 메인보드. 첨단 패키징은 이 맨 위층, 다이와 다이 사이를 다시 잘게 쪼갠다.
+
+## 조미료 회사의 필름: ABF
+
+플립칩 다이의 수천 개 범프를 받아 메인보드의 굵은 간격으로 넓혀 주는 것이 패키지 기판이다. 기판 안에는 구리 배선 층이 여러 겹 있고, 층과 층 사이를 전기가 통하지 않는 절연막이 가른다. 고성능 칩 기판의 이 절연막을 거의 한 회사가 만든다. 일본의 조미료 회사 아지노모토다.
+
+아지노모토는 아미노산을 다루며 쌓은 화학 기술로 1996년 필름형 절연재 개발을 시작했고, 1999년 양산에 들어갔다. 이것이 <Term en="Ajinomoto Build-up Film" tip="ABF. 아지노모토가 만드는 필름형 절연재. 고성능 칩 패키지 기판의 배선 층 사이를 가른다. 세계 점유율이 95%를 넘는 것으로 알려져 있다.">ABF</Term>다. 첫 고객은 인텔이었다고 알려져 있다.[^nikhs] 액체를 바르는 대신 필름을 겹쳐 붙이니 두께가 고르고, 레이저로 미세한 구멍을 뚫어 층과 층을 잇기 좋았다. 아지노모토는 이 시장의 95% 넘게를 차지한다고 밝히고 있고, 2위인 세키스이 화학의 몫은 한 자릿수 초반으로 전해진다.[^techradar][^nikhs]
+
+ABF로 만든 기판은 대만의 유니마이크론 · 난야 PCB, 일본의 이비덴 · 신코, 한국의 삼성전기 같은 회사가 찍어 낸다. AI 가속기가 커지면서 기판도 커지고 층수도 늘어, 2026년에는 ABF 기판 공급이 다시 빠듯해졌다.[^toms-abf] 기판의 한계와 그다음 재료인 유리는 15장에서 다룬다.
+
+## 피치의 사다리
+
+| 연결 | 무엇과 무엇을 | 피치(대략) | 1mm²에 놓이는 연결 |
+|---|---|---|---|
+| BGA 공 | 패키지 기판 ↔ 메인보드 | 약 1mm | 약 1개 |
+| C4 범프 | 다이 ↔ 패키지 기판 | 약 130µm | 약 59개 |
+| 마이크로범프 | 다이 ↔ 인터포저, HBM 다이 ↔ 다이 | 약 50µm 이하 | 약 400개 |
+| 하이브리드 본딩 | 다이 ↔ 다이(구리끼리 직접) | 약 9µm(2022년 AMD) | 약 1만 2,000개 |
+
+C4에서 하이브리드 본딩까지 피치는 약 14분의 1, 같은 넓이의 연결 수는 약 200배다.[^amd-pitch] 4~6장과 12장은 이 사다리의 아래 칸을 하나씩 내려가는 이야기다.
+
+<Box kind="hbm">
+**연결 칸.** B200 한 장 안에는 세 종류의 연결이 다 있다.
+
+- HBM3E 더미 하나 안: D램 다이 8장이 마이크로범프와 TSV로 위아래 연결(5장)
+- 더미와 GPU 사이: 실리콘 인터포저 · 브리지 위의 미세 배선(12장)
+- 패키지 전체와 서버 보드 사이: 패키지 기판과 BGA
+
+피치 130µm인 C4 범프로 HBM 더미 하나의 데이터 선 1,024가닥만 받으려 해도 약 17mm²가 든다. 명령 · 전원 · 접지까지 합치면 단자 수는 몇 배가 된다. 그래서 HBM과 GPU를 잇는 층은 기판이 아니라 실리콘이어야 했다.
+</Box>
+
+<Box kind="check">
+**확인할 것.** BGA를 모토로라와 시티즌이 공동 개발했다는 설명은 강의 자료에서만 확인했고, 처음 나온 해(흔히 1989년으로 소개된다)는 1차 자료로 확인하지 못했다. 아지노모토 ABF의 첫 고객이 인텔이었다는 설명도 2차 출처 한 곳에 기댄다.
+</Box>
+
+<Box kind="summary">
+1. 패키지 60년의 핵심은 다이의 촘촘한 단자와 기판의 굵은 배선 사이 간격을 메우는 일이었고, 그 진보는 피치로 잰다.
+2. DIP(1964~65년 페어차일드)는 기계 조립을 가능하게 했고, 와이어 본딩은 지금도 가장 흔한 연결 방식이다.
+3. 와이어 본딩은 가장자리에서만 단자를 뽑아 한계가 있었다. IBM의 C4 플립칩은 다이를 뒤집어 넓이 전체를 단자로 썼다.
+4. BGA는 같은 일을 패키지 기판과 메인보드 사이에서 했다.
+5. 고성능 칩 기판의 절연 필름 ABF는 아지노모토가 95% 넘게 만든다.
+6. C4(약 130µm)에서 하이브리드 본딩(약 9µm)까지 같은 넓이의 연결 수는 약 200배가 됐다.
+</Box>
+
+<Quiz
+  q="와이어 본딩이 트랜지스터가 많은 고성능 칩에서 한계에 부딪힌 까닭은?"
+  choices={['금선의 전기 저항이 너무 커서 신호가 전혀 전달되지 않아서', '선을 다이 가장자리에서만 뽑을 수 있어 단자 수가 넓이만큼 늘지 않아서', '와이어 본딩은 세라믹 패키지에서만 쓸 수 있어서', '열압착 방식이 1990년대에 특허로 금지돼서']}
+  answer={1}
+  why="다이 넓이는 한 변의 제곱으로 늘지만 가장자리는 한 변에 비례해서만 는다. 플립칩은 다이 표면 전체를 단자로 써서 이 한계를 넘었다. 와이어 본딩 자체는 지금도 가장 흔한 방식이다."
+/>
+
+<Quiz
+  q="IBM이 C4라는 이름을 붙인 '조절된 주저앉음'은 무엇을 가리키나?"
+  choices={['칩이 뜨거워지면 범프가 저절로 녹아 회로를 끊는 안전장치', '녹은 땜납이 칩 무게와 표면장력이 균형을 이루는 높이까지만 주저앉는 현상', '다이를 얇게 갈아 낼 때 일정 두께에서 멈추는 공정', '불량 칩을 기판에서 떼어 내기 쉽게 범프를 약하게 만드는 기법']}
+  answer={1}
+  why="녹은 땜납 공은 칩 무게에 눌려 주저앉지만 표면장력과 균형을 이루는 높이에서 멈춘다. 그래서 수천 개의 범프가 모두 같은 높이로 붙는다."
+/>
+
+<Quiz
+  q="피치가 130µm에서 9µm로 줄면 같은 넓이에 놓을 수 있는 연결 수는 대략 몇 배가 되나?"
+  choices={['약 14배', '약 50배', '약 200배', '약 2,000배']}
+  answer={2}
+  why="연결 수는 피치의 제곱에 반비례한다. (130 ÷ 9)² ≈ 209, 곧 약 200배다. 피치가 줄어든 비율 약 14배를 그대로 답하는 것이 흔한 실수다."
+/>
+
+[^chm-dip]: Computer History Museum, "1965: Package is the First to Accommodate System Design Considerations"(페어차일드 포브스 · 라이스 · 로저스의 14핀 세라믹 DIP). https://www.computerhistory.org/siliconengine/package-is-the-first-to-accommodate-system-design-considerations/
+[^hackaday]: Hackaday, "The Dual In-Line Package And How It Got That Way"(2018-11-08, 발명자와 연도를 둘러싼 이견, 군용 세라믹 플랫팩의 후손). https://hackaday.com/2018/11/08/the-dual-in-line-package-and-how-it-got-that-way
+[^wire]: Wikipedia, "Wire bonding"(열압착 1957년, 2010년 무렵까지 금선 주류 → 금값 상승으로 구리선 전환). https://en.wikipedia.org/wiki/Wire_bonding
+[^se-wire]: Semiconductor Engineering, "Wirebonding Is Here To Stay". https://semiengineering.com/wirebonding-is-here-to-stay
+[^totta]: Paul Totta, "Forty Years of Flip Chips with Solder Bumps"(1962년 여름 유리 보호막 플립칩 트랜지스터, 구리 공 받침에서 유리 둑으로, C4 명명). https://www.seas.ucla.edu/ethinfilm/Pb-freeWorkshop/abs/totta.html
+[^handbook]: Area Array Packaging Handbook, 18장 "Flip Chip Assembly and Underfilling"(1964년 시스템/360 SLT 모듈, 칩 무게와 표면장력의 균형). https://www.globalspec.com/reference/53539/203279/chapter-18-flip-chip-assembly-and-underfilling
+[^amd-pitch]: Tom's Hardware, "AMD Unveils More Ryzen 3D Packaging and V-Cache Details at Hot Chips"(C4 130µm, 마이크로범프 50µm, 하이브리드 본딩 9µm 피치 비교). https://tomshardware.com/news/amd-unveils-more-ryzen-3d-packaging-and-v-cache-details-at-hot-chips
+[^ufl]: University of Florida 강의 자료, "Lecture 9 Packaging"(BGA를 모토로라와 시티즌이 공동 개발). https://faculty.eng.ufl.edu/navid-asadi/wp-content/uploads/sites/84/2021/09/Lecture-9-Packaging-1-3.pdf
+[^nikhs]: "ABF: The Material Beneath the Model"(1996년 개발 시작, 1999년 양산, 첫 고객 인텔, 세키스이의 한 자릿수 점유율). https://nikhs.substack.com/p/abf-the-material-beneath-the-model
+[^techradar]: TechRadar, "Japanese firm behind ubiquitous MSG is ramping up production of key material in semiconductor packaging"(아지노모토 ABF 점유율 95% 넘음, 회사 발표). https://www.techradar.com/pro/japanese-firm-behind-ubiquitous-msg-is-ramping-up-production-of-key-material-in-semiconductor-packaging
+[^toms-abf]: Tom's Hardware, "The state of ABF substrates in data center silicon in 2026". https://www.tomshardware.com/tech-industry/semiconductors/the-state-of-abf-substrates-in-data-center-silicon-in-2026-solving-the-supply-crunch-and-material-wall-beneath-every-ai-accelerator

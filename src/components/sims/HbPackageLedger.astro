@@ -1,0 +1,118 @@
+---
+// HBM과 첨단 패키징 20장: 가속기 한 장의 원가를 로직 다이 · HBM · 패키징 · 조립 손실로 나눠 셈하고, 인터포저 넓이를 레티클 배수로 본다.
+---
+<div class="sim" id="hpl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>가속기 한 장의 패키지 계산서</h4>
+  </div>
+  <div class="sim-body">
+    <div class="hpl-btns"></div>
+    <div class="sim-controls">
+      <label>로직 다이 하나의 넓이(mm²)<output id="hpl-a-out"></output><input id="hpl-a" type="range" min="100" max="850" step="1" value="800" /></label>
+      <label>로직 다이 수<output id="hpl-m-out"></output><input id="hpl-m" type="range" min="1" max="4" step="1" value="2" /></label>
+      <label>300mm 로직 웨이퍼 한 장 값(달러)<output id="hpl-w-out"></output><input id="hpl-w" type="range" min="4000" max="30000" step="500" value="18000" /></label>
+      <label>결함 밀도(cm²당 개)<output id="hpl-d-out"></output><input id="hpl-d" type="range" min="0.02" max="0.3" step="0.01" value="0.08" /></label>
+      <label>HBM 더미 수<output id="hpl-s-out"></output><input id="hpl-s" type="range" min="0" max="16" step="1" value="8" /></label>
+      <label>더미 하나의 용량(GB)<output id="hpl-c-out"></output><input id="hpl-c" type="range" min="1" max="64" step="1" value="24" /></label>
+      <label>HBM 1GB 값(달러)<output id="hpl-p-out"></output><input id="hpl-p" type="range" min="3" max="30" step="0.5" value="15" /></label>
+      <label>패키징 값(인터포저 · 기판 · 조립, 달러)<output id="hpl-k-out"></output><input id="hpl-k" type="range" min="100" max="2500" step="50" value="1100" /></label>
+      <label>조립 수율(다 붙인 뒤 멀쩡할 확률)<output id="hpl-y-out"></output><input id="hpl-y" type="range" min="70" max="100" step="1" value="90" /></label>
+    </div>
+    <svg viewBox="0 0 620 200" role="img" aria-label="가속기별 원가 구성 누적 막대">
+      <g id="hpl-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>웨이퍼 한 장에서 나오는 로직 다이 · 그중 멀쩡한 것</span><strong id="hpl-dpw"></strong></div>
+      <div><span>멀쩡한 로직 다이 하나의 값</span><strong id="hpl-ld"></strong></div>
+      <div><span>HBM 값(전체 용량)</span><strong id="hpl-hb"></strong></div>
+      <div><span>가속기 한 장 원가(조립 손실 포함)</span><strong id="hpl-tot"></strong></div>
+      <div><span>원가 중 메모리 몫</span><strong id="hpl-ms"></strong></div>
+      <div><span>필요한 인터포저 넓이(레티클 한 장 = 858mm²)</span><strong id="hpl-ip"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"H100(2022)"을 누르자. 814mm² 다이는 웨이퍼 한 장에 63개 들어가지만 결함 탓에 절반 넘게 버려진다. 그래도 로직 다이 값은 600달러 남짓이고, HBM3 80GB가 그 두 배를 넘는다.</li>
+      <li>"B200(2024)"을 누르자. 다이가 두 개로 늘어도 로직 값은 1,000달러 남짓인데 HBM은 192GB · 2,880달러다. 원가의 절반 넘게가 메모리다. 엔비디아가 메모리 회사와 TSMC 패키징 라인을 몇 년 치 미리 잡아 두는 까닭이다.</li>
+      <li>"루빈(가정)"을 누르자. 메모리가 288GB로 늘고 1GB 값도 오르면 메모리 몫이 3분의 2를 넘는다. 실리콘을 줄이는 공정보다 메모리를 쌓고 붙이는 일이 원가를 정한다.</li>
+      <li>B200에서 결함 밀도를 0.08에서 0.2로 올려 보자. 로직 다이 값이 두 배 넘게 뛴다. 큰 다이 하나 대신 작은 다이 여럿을 붙이는 칩렛이 나온 까닭이다(14장). 조립 수율을 70%로 낮추면, 이미 산 HBM까지 함께 버려 원가가 크게 오른다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 웨이퍼당 다이 수 = π·150²/A − π·300/√(2A), 다이 수율 = exp(−결함 밀도 × 넓이)로 셈했다. 웨이퍼 값 · 결함 밀도 · HBM 1GB 값 · 패키징 값은 공개되지 않아 언론 · 분석 회사 추정의 범위에서 고른 가정이다(B200의 HBM3E 1GB 15달러, CoWoS-L 약 1,100달러는 에포크 AI · 실리콘 애널리스트 추정). 루빈의 다이 넓이 · 웨이퍼 값 · HBM4 값은 이 책의 가정이다. 인터포저 넓이는 (로직 다이 넓이 합 + HBM 더미 하나당 110mm²) × 1.25로 근사했다. 시험 · 기판 · 전력 부품 · 연구개발비는 넣지 않았다.</p>
+</div>
+<style is:global>
+  #hpl-sim svg { width: 100%; height: auto; }
+  #hpl-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #hpl-sim .hpl-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
+  #hpl-sim .hpl-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #hpl-sim .hpl-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('hpl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['a', 'm', 'w', 'd', 's', 'c', 'p', 'k', 'y'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $(`hpl-${k}`) as HTMLInputElement));
+    type P = { n: string; a: number; m: number; w: number; d: number; s: number; c: number; p: number; k: number; y: number };
+    const PR: P[] = [
+      { n: 'H100(2022)', a: 814, m: 1, w: 17000, d: 0.1, s: 5, c: 16, p: 17, k: 750, y: 95 },
+      { n: '루빈(가정)', a: 800, m: 2, w: 22000, d: 0.08, s: 8, c: 36, p: 20, k: 1400, y: 90 },
+      { n: 'B200(2024)', a: 800, m: 2, w: 18000, d: 0.08, s: 8, c: 24, p: 15, k: 1100, y: 90 },
+    ];
+    const $usd = (v: number) => `${Math.round(v).toLocaleString('ko-KR')}달러`;
+    function calc(x: P) {
+      const dpw = Math.max(1, Math.floor((Math.PI * 150 * 150) / x.a - (Math.PI * 300) / Math.sqrt(2 * x.a)));
+      const yl = Math.exp(-x.d * (x.a / 100));
+      const good = dpw * yl;
+      const ld = x.w / good;
+      const logic = ld * x.m, hbm = x.s * x.c * x.p, pre = logic + hbm + x.k;
+      const tot = pre / (x.y / 100);
+      const ip = (x.m * x.a + x.s * 110) * 1.25;
+      return { dpw, good, ld, logic, hbm, pack: x.k, loss: tot - pre, tot, ip };
+    }
+    const cur = (): P => ({ n: '지금 설정', a: +E.a.value, m: +E.m.value, w: +E.w.value, d: +E.d.value, s: +E.s.value, c: +E.c.value, p: +E.p.value, k: +E.k.value, y: +E.y.value });
+    function upd() {
+      const x = cur(), r = calc(x);
+      $('hpl-a-out').textContent = `${x.a}mm²`;
+      $('hpl-m-out').textContent = `${x.m}개`;
+      $('hpl-w-out').textContent = $usd(x.w);
+      $('hpl-d-out').textContent = x.d.toFixed(2);
+      $('hpl-s-out').textContent = `${x.s}개`;
+      $('hpl-c-out').textContent = `${x.c}GB`;
+      $('hpl-p-out').textContent = `${x.p.toFixed(1)}달러`;
+      $('hpl-k-out').textContent = $usd(x.k);
+      $('hpl-y-out').textContent = `${x.y}%`;
+      $('hpl-dpw').textContent = `${r.dpw}개 · ${r.good.toFixed(1)}개`;
+      $('hpl-ld').textContent = $usd(r.ld);
+      $('hpl-hb').textContent = `${$usd(r.hbm)}(${x.s * x.c}GB)`;
+      $('hpl-tot').textContent = $usd(r.tot);
+      $('hpl-ms').textContent = `${((r.hbm / (r.tot - r.loss)) * 100).toFixed(0)}%`;
+      $('hpl-ip').textContent = `약 ${Math.round(r.ip).toLocaleString('ko-KR')}mm²(레티클의 ${(r.ip / 858).toFixed(1)}배)`;
+      const dr = $('hpl-draw'); dr.innerHTML = '';
+      const rows = [...PR.map((p) => ({ n: p.n, r: calc(p) })), { n: '지금 설정', r }];
+      const maxV = Math.max(10000, ...rows.map((q) => q.r.tot)) * 1.02;
+      const X0 = 90, X1 = 590;
+      const xs = (v: number) => X0 + (v / maxV) * (X1 - X0);
+      const parts: [keyof typeof r, string, number][] = [['logic', '로직 다이', 0.85], ['hbm', 'HBM', 1], ['pack', '패키징', 0.5], ['loss', '조립 손실', 0.25]];
+      parts.forEach(([, name, op], i) => { dr.appendChild(el('rect', { x: X0 + i * 100, y: 4, width: 10, height: 10, fill: 'var(--accent)', opacity: op })); dr.appendChild(el('text', { x: X0 + i * 100 + 14, y: 13 }, name)); });
+      rows.forEach((q, i) => {
+        const y = 26 + i * 36;
+        dr.appendChild(el('text', { x: X0 - 6, y: y + 15, 'text-anchor': 'end' }, q.n));
+        let acc = 0;
+        parts.forEach(([key, , op]) => { const v = q.r[key] as number; dr.appendChild(el('rect', { x: xs(acc), y, width: Math.max(0, xs(acc + v) - xs(acc)), height: 22, fill: 'var(--accent)', opacity: op })); acc += v; });
+        dr.appendChild(el('text', { x: xs(acc) + 5, y: y + 15 }, $usd(q.r.tot)));
+      });
+    }
+    const box = root.querySelector('.hpl-btns')!;
+    PR.forEach((x) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = x.n;
+      bt.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); bt.classList.add('on'); ids.forEach((k) => (E[k].value = String((x as unknown as Record<string, number>)[k]))); upd(); });
+      box.appendChild(bt);
+    });
+    ids.forEach((k) => E[k].addEventListener('input', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); upd(); }));
+    upd();
+    (box.lastElementChild as HTMLButtonElement)?.click();
+  }
+</script>

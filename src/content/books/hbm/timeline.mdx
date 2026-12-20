@@ -1,0 +1,58 @@
+---
+title: "연표"
+part: ap
+order: 102
+label: "B"
+question: "칩 패키징과 HBM은 어떤 순서로 60년을 지나왔나?"
+goals:
+  - "패키징 · 적층 · HBM의 주요 사건을 시간 순으로 본다"
+status: draft
+updated: 2026-12-20
+asOf: 2026-12-20
+---
+
+본문에 나온 사건을 시간 순으로 모았다. 괄호는 다룬 장이다.
+
+<Timeline items={[
+  { when: '1957', what: '열압착 와이어 본딩', detail: '칩과 리드를 가는 금속선으로 잇는 방식의 출발(3장).' },
+  { when: '1958-10', what: '쇼클리, 실리콘 관통 연결 특허 출원', detail: '1962년 등록, US 3,044,909(4장).' },
+  { when: '1962', what: 'IBM, 솔더 범프 플립칩', detail: '1964년 System/360 SLT 모듈. 뒤에 C4라 불림(3장).' },
+  { when: '1964~1965', what: '페어차일드 DIP', detail: '양쪽에 다리가 늘어선 패키지, 자동 조립 가능(3장).' },
+  { when: '1996', what: '아지노모토 ABF 개발 시작', detail: '1999년 양산, 첫 고객 인텔(3 · 15장).' },
+  { when: '2007~2008', what: '이미지 센서에 TSV', detail: '도시바 · 앱티나 · ST(4장).' },
+  { when: '2008', what: 'AMD, HBM 개발 시작', detail: 'SK하이닉스 · UMC · 앰코 · ASE와 협력(7장).' },
+  { when: '2011', what: 'HMC 공동 개발 · TSMC CoWoS 발표', detail: '삼성 · 마이크론 HMC. CoWoS는 ECTC 발표, 2012년 양산(4 · 12장).' },
+  { when: '2011', what: '집트로닉스, 소니에 ZiBond 라이선스', detail: '2015년 DBI 하이브리드 라이선스(6장).' },
+  { when: '2012', what: '자일링스 버텍스-7 7V2000T', detail: '28nm FPGA 조각 넷을 인터포저 위에, CoWoS 첫 제품(12장).' },
+  { when: '2013', what: '소니 적층 이미지 센서', detail: '산화막 접합과 TSV로 두 칩을 쌓음(6장).' },
+  { when: '2013-10', what: 'JEDEC HBM 표준 JESD235', detail: '(7장).' },
+  { when: '2015-06', what: 'AMD 라데온 R9 퓨리 X', detail: '첫 HBM GPU, 4GB · 512GB/s, UMC 인터포저 1,011mm²(7장).' },
+  { when: '2016-01', what: '삼성 HBM2 양산', detail: '4GB, 256GB/s(8장).' },
+  { when: '2016-04', what: '엔비디아 P100', detail: 'CoWoS에 HBM2 16GB · 720GB/s(8장).' },
+  { when: '2016', what: '아이폰 7 A10, TSMC InFO', detail: 'TSMC 단독 수주(13장).' },
+  { when: '2017', what: '인텔 EMIB 첫 제품 · AMD 에픽 나폴리', detail: '카비레이크-G · 스트라틱스 10. 나폴리는 칩렛 4개(13 · 14장).' },
+  { when: '2018-08', what: '마이크론, HMC 포기', detail: 'GDDR6 · HBM으로(4장).' },
+  { when: '2019', what: 'AMD 에픽 로마 · 인텔 레이크필드 공개 · 삼성 HBM팀 해체', detail: '7nm CCD + 14nm I/O 다이. 포베로스(8 · 13 · 14장).' },
+  { when: '2020-07', what: 'SK하이닉스 HBM2E 양산', detail: '3.6Gb/s(8장).' },
+  { when: '2022-03', what: 'UCIe 결성', detail: '창립 10곳(14장).' },
+  { when: '2022', what: 'AMD 5800X3D · 인텔 폰테 베키오 공개', detail: '하이브리드 본딩 9µm. 63타일(6 · 13장).' },
+  { when: '2022-06', what: 'SK하이닉스 HBM3 양산', detail: '엔비디아 H100에 공급(9장).' },
+  { when: '2023', what: 'AMD MI300X', detail: '3.5D, 1,530억 트랜지스터(14장).' },
+  { when: '2024-02', what: '마이크론 HBM3E 양산', detail: '엔비디아 H200용(10장).' },
+  { when: '2024-03', what: 'JEDEC HBM4 높이 775µm 합의 · 삼성 HBM팀 재신설', detail: '(5 · 8장).' },
+  { when: '2024-08', what: '블랙웰 지연 보도', detail: '엔비디아는 수율 위한 마스크 변경만 확인(12장).' },
+  { when: '2024-09', what: 'SK하이닉스 12단 HBM3E 양산', detail: '36GB(10장).' },
+  { when: '2024-12', what: '미국, 고급 HBM 대중국 수출 통제', detail: '약 140곳 엔티티 리스트. 한미, 한화세미텍에 특허 소송(16 · 19장).' },
+  { when: '2025-03', what: 'SK하이닉스, TC 본더 공급처 이원화', detail: '한화세미텍 추가(16장).' },
+  { when: '2025-04', what: 'JEDEC HBM4 표준 JESD270-4 · 어플라이드, 베시 지분 9%', detail: '(6 · 11 · 16장).' },
+  { when: '2025-09', what: 'SK하이닉스 HBM4 개발 완료 · 삼성 12단 HBM3E 엔비디아 통과 보도', detail: '(10 · 11장).' },
+  { when: '2025-10', what: '앰코 애리조나 착공 · CXMT HBM3 샘플', detail: '(17 · 19장).' },
+  { when: '2026-01', what: 'SK하이닉스 2025년 영업이익 47.21조 원', detail: '삼성전자 전체를 처음 넘음(18장).' },
+  { when: '2026-02', what: '삼성 HBM4 양산 출하 · SK하이닉스 16단 HBM4 양산', detail: '(11장).' },
+  { when: '2026-04', what: 'SK하이닉스 인디애나 착공', detail: '2028년 하반기 양산 목표(17장).' },
+  { when: '2026-08', what: 'CXMT HBM3E 위험 생산', detail: '보도(19장).' },
+  { when: '2026-10', what: 'SK하이닉스 3분기 영업이익 83.33조 원 · 삼성 107.4조 원', detail: '2029년까지 사실상 매진 발언(18장).' },
+  { when: '2027(계획)', what: '엔비디아 루빈 울트라', detail: 'HBM4E, 1TB 또는 768GB(보도)(21장).' },
+  { when: '2028(계획)', what: 'CoWoS 월 26만 장 · 인디애나 · 애리조나 가동 · CoPoS 양산 시작', detail: '(12 · 15 · 17장).' },
+  { when: '2030(목표)', what: '유리 기판 상용화', detail: '인텔 목표(15장).' },
+]} />

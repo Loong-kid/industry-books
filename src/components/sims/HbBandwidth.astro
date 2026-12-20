@@ -1,0 +1,97 @@
+---
+// HBM과 첨단 패키징 2장: 메모리 대역폭 = 버스 폭 × 핀 속도 × 장치 수. GDDR 카드와 HBM 세대별 가속기를 같은 식으로 비교한다.
+---
+<div class="sim" id="hbw-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>메모리 대역폭은 무엇의 곱인가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="hbw-btns"></div>
+    <div class="sim-controls">
+      <label>장치 하나의 데이터 버스 폭<output id="hbw-w-out"></output><input id="hbw-w" type="range" min="0" max="7" step="1" value="6" /></label>
+      <label>핀 하나가 1초에 보내는 비트(Gb/s)<output id="hbw-r-out"></output><input id="hbw-r" type="range" min="0.5" max="30" step="0.01" value="7.8" /></label>
+      <label>장치 수(GDDR 칩 또는 HBM 더미)<output id="hbw-n-out"></output><input id="hbw-n" type="range" min="1" max="16" step="1" value="8" /></label>
+    </div>
+    <svg viewBox="0 0 620 250" role="img" aria-label="가속기와 그래픽카드별 메모리 대역폭 막대 그래프">
+      <g id="hbw-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>장치 하나의 대역폭</span><strong id="hbw-dev"></strong></div>
+      <div><span>전체 대역폭</span><strong id="hbw-tot"></strong></div>
+      <div><span>데이터 선 가닥 수(버스 폭 × 장치 수)</span><strong id="hbw-pins"></strong></div>
+      <div><span>같은 선 수로 1TB/s를 내려면 필요한 핀 속도</span><strong id="hbw-need"></strong></div>
+      <div><span>80GB를 한 번 다 읽는 데 걸리는 시간</span><strong id="hbw-read"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"GDDR7 카드"를 누르자. 칩 하나는 32가닥 선으로 핀마다 초당 28Gb를 보낸다. 핀은 빠르지만 선이 적어, 칩 16개를 둘러 붙여도 1.8TB/s에 조금 못 미친다.</li>
+      <li>"퓨리 X(HBM1)"를 누르자. 핀 속도는 GDDR의 28분의 1인 1Gb/s뿐인데 더미 하나가 1,024가닥이다. 선 4,096가닥으로 512GB/s를 냈다. 느린 선을 아주 많이 까는 쪽을 고른 것이다.</li>
+      <li>"H100"과 "B200"을 차례로 누르자. 버스 폭은 1,024비트 그대로인데 핀 속도가 5Gb/s에서 8Gb/s 가까이 오르고 더미가 5개에서 8개로 늘었다. 대역폭은 2.4배가 됐다.</li>
+      <li>"루빈(HBM4)"을 누르자. 더미 하나의 버스 폭이 2,048비트로 두 배가 됐다. 선이 1만 6,384가닥이다. 이 많은 선을 기판으로는 깔 수 없어서 실리콘 인터포저가 필요하다(12장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 대역폭 = 버스 폭(비트) × 핀 속도(Gb/s) × 장치 수 ÷ 8로 셈했다(GB/s). 명령 · 주소 선, 오류 정정 비트, 리프레시로 쉬는 시간은 넣지 않았다. 버튼의 핀 속도는 제품 발표 대역폭을 이 식으로 거꾸로 나눈 값이다(퓨리 X 512GB/s, P100 720GB/s, H100 3.35TB/s, B200 8TB/s, 루빈 22TB/s). GDDR7 카드는 32비트 칩 16개 · 28Gb/s로 놓은 예시다. 실제로 쓸 수 있는 대역폭은 발표값의 70~90%쯤이다.</p>
+</div>
+<style is:global>
+  #hbw-sim svg { width: 100%; height: auto; }
+  #hbw-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #hbw-sim .hbw-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
+  #hbw-sim .hbw-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #hbw-sim .hbw-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('hbw-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const WIDTHS = [16, 32, 64, 128, 256, 512, 1024, 2048];
+    const wE = $('hbw-w') as HTMLInputElement, rE = $('hbw-r') as HTMLInputElement, nE = $('hbw-n') as HTMLInputElement;
+    const PR = [
+      { n: 'GDDR7 카드', w: 1, r: 28, k: 16 },
+      { n: '퓨리 X(HBM1)', w: 6, r: 1, k: 4 },
+      { n: 'P100(HBM2)', w: 6, r: 1.41, k: 4 },
+      { n: 'H100(HBM3)', w: 6, r: 5.23, k: 5 },
+      { n: '루빈(HBM4)', w: 7, r: 10.74, k: 8 },
+      { n: 'B200(HBM3E)', w: 6, r: 7.81, k: 8 },
+    ];
+    const bwOf = (w: number, r: number, k: number) => (w * r * k) / 8; // GB/s
+    const fmt = (gb: number) => (gb >= 1000 ? `${(gb / 1000).toFixed(2)}TB/s` : `${Math.round(gb).toLocaleString('ko-KR')}GB/s`);
+    function upd() {
+      const w = WIDTHS[+wE.value], r = +rE.value, k = +nE.value;
+      const dev = (w * r) / 8, tot = dev * k, pins = w * k;
+      $('hbw-w-out').textContent = `${w.toLocaleString('ko-KR')}비트`;
+      $('hbw-r-out').textContent = `${r.toFixed(2)}Gb/s`;
+      $('hbw-n-out').textContent = `${k}개`;
+      $('hbw-dev').textContent = fmt(dev);
+      $('hbw-tot').textContent = fmt(tot);
+      $('hbw-pins').textContent = `${pins.toLocaleString('ko-KR')}가닥`;
+      $('hbw-need').textContent = `${((1000 * 8) / pins).toFixed(2)}Gb/s`;
+      const sec = 80 / tot;
+      $('hbw-read').textContent = sec >= 1 ? `${sec.toFixed(2)}초` : `${(sec * 1000).toFixed(1)}밀리초`;
+      const dr = $('hbw-draw'); dr.innerHTML = '';
+      const rows = PR.map((p) => ({ n: p.n, v: bwOf(WIDTHS[p.w], p.r, p.k), me: false }));
+      rows.sort((a, b) => a.v - b.v);
+      rows.push({ n: '지금 설정', v: tot, me: true });
+      const X0 = 120, X1 = 560, maxV = Math.max(24000, tot * 1.05);
+      const xs = (v: number) => X0 + (v / maxV) * (X1 - X0);
+      dr.appendChild(el('text', { x: X0, y: 12 }, '전체 대역폭(TB/s)'));
+      for (const t of [0, 5000, 10000, 15000, 20000]) { dr.appendChild(el('line', { x1: xs(t), x2: xs(t), y1: 20, y2: 230, stroke: 'var(--line)', opacity: 0.5 })); dr.appendChild(el('text', { x: xs(t), y: 244, 'text-anchor': 'middle' }, `${t / 1000}`)); }
+      rows.forEach((row, i) => {
+        const y = 26 + i * 29;
+        dr.appendChild(el('text', { x: X0 - 6, y: y + 14, 'text-anchor': 'end' }, row.n));
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(1, xs(row.v) - X0), height: 18, fill: row.me ? 'var(--accent)' : 'var(--ink)', opacity: row.me ? 1 : 0.35, rx: 2 }));
+        dr.appendChild(el('text', { x: xs(row.v) + 5, y: y + 14 }, fmt(row.v)));
+      });
+    }
+    const box = root.querySelector('.hbw-btns')!;
+    PR.forEach((x) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = x.n;
+      bt.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); bt.classList.add('on'); wE.value = String(x.w); rE.value = String(x.r); nE.value = String(x.k); upd(); });
+      box.appendChild(bt);
+    });
+    [wE, rE, nE].forEach((x) => x.addEventListener('input', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); upd(); }));
+    upd();
+    (box.lastElementChild as HTMLButtonElement)?.click();
+  }
+</script>

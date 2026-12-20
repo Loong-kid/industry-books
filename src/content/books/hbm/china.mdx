@@ -1,0 +1,100 @@
+---
+title: "수출 통제와 중국의 HBM"
+part: p5
+order: 19
+question: "미국은 왜 HBM을 수출 통제 대상으로 삼았고, 중국은 CXMT와 화웨이를 앞세워 얼마나 따라왔나?"
+goals:
+  - "2024년 12월 미국의 HBM 수출 통제 내용을 안다"
+  - "CXMT의 HBM3 · HBM3E 개발 상황과 수율 보도를 안다"
+  - "HBM이 화웨이 AI 칩 생산의 병목이라는 분석의 근거를 안다"
+status: draft
+updated: 2026-12-20
+asOf: 2026-12-20
+---
+
+AI 가속기를 만들려면 GPU 다이, HBM, CoWoS가 함께 있어야 한다. 미국은 2022년부터 첨단 GPU와 반도체 장비의 대중국 수출을 막았다. 중국은 화웨이의 어센드 칩을 자국 파운드리 SMIC에서 만들며 버텼다. 그런데 칩을 만들어도 HBM이 없으면 가속기가 되지 않는다. 2024년 말 미국은 이 고리를 겨냥했다.
+
+## 2024년 12월의 통제
+
+미국 상무부 산업안보국(BIS)은 2024년 12월 2일 고급 HBM의 대중국 수출을 국가 단위로 처음 막았다. 같은 날 반도체 장비 · 소프트웨어 통제를 넓히고 중국 기업 등 약 140곳을 수출 통제 명단(엔티티 리스트)에 올렸다.[^toms-bis][^csis] 통제는 미국 회사만이 아니라 미국 기술이 들어간 외국 제품에도 적용됐다. SK하이닉스와 삼성의 HBM도 대상이 됐다.
+
+통제 전 중국 회사들은 HBM을 쌓아 두었다. 화웨이 · 바이두 · 텐센트 등이 삼성 HBM을 비축했다는 보도가 나왔다.[^toms-bis] 비축한 HBM은 한동안 버티게 해 주지만, 세대가 바뀌면 소용이 줄어든다. HBM2E 재고로는 HBM3E를 쓰는 가속기와 겨룰 수 없다.
+
+## CXMT의 추격
+
+중국 D램 회사 CXMT(창신메모리)가 HBM 국산화의 중심이다. 2024년 말에는 HBM2 수준(서방의 2016년 무렵)으로, 약 4년 뒤졌다는 추정이 나왔다.[^aif][^chinatalk] 그 뒤의 진행은 이렇게 보도됐다.[^toms-cxmt][^tpu-cxmt20][^tpu-cxmt3e][^tf-cxmt]
+
+| 시점 | 내용(보도) |
+|---|---|
+| 2025-10 | 16nm급 공정 HBM3 샘플을 화웨이에 납품 |
+| 2025 | HBM3 8단 수율 약 25% |
+| 2026-02 | 2026년 생산 능력의 약 20%를 HBM3에 배정 계획 |
+| 2026-08 | HBM3E 위험 생산(시험 양산) 시작 |
+| 2026-10 | HBM3E 샘플 출하, 수율 20~30%, 2개월 안 양산 목표 |
+
+수율 20~30%라면 좋은 더미 하나를 얻는 데 서너 더미 몫의 다이와 공정을 쓴다는 뜻이다(5장의 계산기에서 확인해 볼 수 있다). 중국 정부의 지원이 이 손실을 메운다. 장비 쪽에서도 나우라 · 맥스웰 등 중국 장비 회사가 HBM용 조립 장비를 준비한다고 보도됐다.[^toms-cxmt]
+
+중국이 한국 · 미국을 따라잡기 어려운 이유는 HBM이 D램 공정, TSV, 적층, 베이스 다이 로직 공정을 모두 요구하기 때문이다. 미세 D램 공정에 필요한 장비 일부가 통제로 막혀 있다. 그래도 HBM3E를 시험 양산한다는 것은, 2024년 추정보다 격차가 줄었을 가능성을 보여 준다. 2026년 말 기준 격차는 대략 한두 세대, 시간으로 2~3년 정도로 보인다. 다만 이는 수율과 물량을 뺀 "만들 수 있느냐"의 격차다.
+
+<Box kind="check">
+**CXMT 수율과 일정.** CXMT의 수율(25%, 20~30%)과 생산 일정은 모두 중국 · 대만 언론과 업계 보도다. 회사가 공식 발표한 숫자가 아니다. 격차 "2~3년"도 이 장의 어림이다.
+</Box>
+
+## 화웨이의 병목
+
+화웨이는 2025년 9월 자체 HBM 계획을 밝혔다. 어센드 950 칩에 자체 HBM을 쓰고, 950PR에는 HiBL 1.0, 950DT에는 HiZQ 2.0이라는 이름을 붙였다.[^chinatalk][^epoch-huawei] 누가 HBM 다이를 만드는지는 밝히지 않았지만, CXMT와의 협력이 거론된다.
+
+미국 연구 기관 에포크 AI는 화웨이의 2031년까지 로드맵을 분석하며, 화웨이 AI 칩 생산의 병목은 다이를 찍는 SMIC보다 HBM이라고 봤다.[^epoch-huawei] SMIC의 7nm급 공정으로 다이를 찍을 수는 있지만, 다이 하나마다 붙여야 할 HBM을 충분히 구하지 못하면 가속기 수가 HBM에 묶인다. 미국이 HBM을 통제한 까닭이 여기 있다.
+
+## 통제의 틈
+
+통제에도 틈이 있다는 지적이 있다. 싱크탱크 AI 프런티어스는 HBM이 이미 가속기에 붙어 수출되는 경우, 낮은 세대 HBM, 그리고 HBM을 만드는 장비 · 부품의 통제가 촘촘하지 않다고 지적했다.[^aif] 미국 기술이 들어간 외국 제품을 통제하는 해외직접제품규칙(FDPR)의 적용 범위도 논쟁거리다. 통제가 촘촘할수록 중국의 국산화 의지는 강해지고, 느슨할수록 비축과 우회가 쉬워진다.
+
+<Box kind="hbm">
+**병목 칸.** 다이는 넉넉한데 HBM이 모자라면 가속기 수가 어디서 정해지는지 어림해 본다. 가속기 하나에 HBM3 8개(8단)가 든다고 하자.
+
+- HBM3 8단 수율 25%면, 좋은 더미 하나에 더미 4개 몫의 다이와 공정이 든다.
+- 그러면 가속기 하나에 필요한 더미 몫은 8 × 4 = 32개, D램 다이로는 32 × 8 = 256장이다.
+- 수율이 90%라면 8 ÷ 0.9 ≈ 9개, 다이로는 약 71장이다.
+
+같은 D램 생산 능력으로 만들 수 있는 가속기 수가 수율 하나로 약 3.6배 차이 난다. 중국이 HBM 수율을 올리는 속도가 곧 화웨이 가속기 생산 속도다.
+</Box>
+
+<Box kind="summary">
+1. 미국은 2024년 12월 2일 고급 HBM의 대중국 수출을 처음 국가 단위로 막고, 약 140곳을 엔티티 리스트에 올렸다.
+2. 통제 전 중국 회사들은 삼성 HBM을 비축했다는 보도가 있었다.
+3. CXMT는 2025년 HBM3 샘플(수율 약 25%), 2026년 HBM3E 위험 생산 · 샘플(수율 20~30%)을 냈다고 보도됐다.
+4. 화웨이는 어센드 950에 자체 HBM(HiBL 1.0, HiZQ 2.0)을 쓰겠다고 밝혔고, 에포크 AI는 HBM을 화웨이 생산의 병목으로 봤다.
+5. 이미 가속기에 붙은 HBM, 낮은 세대 HBM, 장비 통제의 틈이 논쟁거리다.
+</Box>
+
+<Quiz
+  q="미국이 GPU 통제에 더해 HBM까지 통제한 까닭으로 가장 알맞은 것은?"
+  choices={['HBM이 군사용 레이더에만 쓰여서', '중국이 자국에서 GPU 다이를 찍더라도 HBM이 없으면 가속기를 만들 수 없어서', 'HBM은 미국 회사만 만드는 제품이라 미국이 수출을 막으면 중국에는 다른 공급처가 없어서', 'HBM 값을 낮추려고']}
+  answer={1}
+  why="화웨이는 SMIC에서 다이를 찍을 수 있지만 HBM이 모자라면 가속기 수가 HBM에 묶인다. HBM은 한국 회사가 대부분 만들지만, 미국 기술이 들어가 통제 대상이 됐다."
+/>
+
+<Quiz
+  q="2026년 10월 보도된 CXMT HBM3E 샘플의 수율은?"
+  choices={['약 90%', '약 60~70%', '약 20~30%', '약 1%']}
+  answer={2}
+  why="20~30%로 보도됐다. 이 정도면 좋은 더미 하나를 얻는 데 서너 더미 몫의 다이와 공정이 든다. 모두 회사 발표가 아닌 보도다."
+/>
+
+<Quiz
+  q="에포크 AI가 본 화웨이 AI 칩 생산의 병목은?"
+  choices={['SMIC의 다이 생산', 'HBM 공급', '전력 공급', '소프트웨어 인력']}
+  answer={1}
+  why="에포크 AI는 SMIC 다이보다 HBM이 화웨이 가속기 생산을 묶는다고 분석했다. 다이를 찍어도 붙일 HBM이 없으면 가속기가 되지 않는다."
+/>
+
+[^toms-bis]: Tom's Hardware, "U.S. ratchets up sanctions to curtail China's AI and military tech: no more HBM memory for China"(2024-12-02 HBM 통제, 140곳, 비축 보도). https://www.tomshardware.com/tech-industry/semiconductors/u-s-ratchets-up-sanctions-to-curtail-chinas-ai-and-military-tech-no-more-hbm-memory-for-china
+[^csis]: CSIS, "Understanding the Biden Administration's Updated Export Controls". https://www.csis.org/analysis/understanding-biden-administrations-updated-export-controls
+[^aif]: AI Frontiers, "High-Bandwidth Memory: Critical Gaps in US Export Controls"(CXMT HBM2 수준 · 약 4년, 통제의 틈). https://ai-frontiers.org/articles/high-bandwidth-memory-critical-gaps-us-export-controls
+[^chinatalk]: ChinaTalk, "Mapping China's HBM Advancement"(화웨이 자체 HBM 계획). https://www.chinatalk.media/p/mapping-chinas-hbm-advancement
+[^toms-cxmt]: Tom's Hardware(CXMT HBM3 국산화, 장비 회사 준비). https://www.tomshardware.com/pc-components/dram/chinese-semiconductor-industry-gears-up-for-domestic-hbm3-production-by-the-end-of-2026-cxmt-to-produce-chips-while-naura-maxwell-and-u-preseason-design-tools-for-assembly · https://www.digitimes.com/news/a20251023PD208.html
+[^tpu-cxmt20]: TechPowerUp(CXMT 2026년 생산 능력 20% HBM3 배정 계획). https://www.techpowerup.com/346207/cxmt-reportedly-plans-to-dedicate-20-of-mass-production-capacity-to-hbm3-line-in-2026
+[^tpu-cxmt3e]: TechPowerUp(CXMT HBM3E 위험 생산 시작). https://www.techpowerup.com/352175/cxmt-starts-risk-production-of-hbm3e-memory
+[^tf-cxmt]: TrendForce(2026-10-28, CXMT HBM3E 샘플, 수율 20~30%, 2개월 안 양산 목표). https://www.trendforce.com/news/2026/10/28/news-cxmt-reportedly-ships-hbm3e-samples-eyes-production-within-2-months-despite-20-30-yields/
+[^epoch-huawei]: Epoch AI, "Huawei's roadmap to 2031"(HiBL 1.0 · HiZQ 2.0, HBM이 병목). https://epoch.ai/publications/huaweis-roadmap-to-2031

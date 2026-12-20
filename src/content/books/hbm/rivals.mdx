@@ -1,0 +1,117 @@
+---
+title: "EMIB와 포베로스, InFO: 인터포저 없이 잇는 법"
+part: p4
+order: 13
+question: "커다란 실리콘 인터포저 없이 칩들을 촘촘히 잇는 방법에는 무엇이 있고, 인텔과 TSMC는 왜 서로 다른 길을 골랐나?"
+goals:
+  - "인텔 EMIB의 브리지 방식과 포베로스의 3D 적층을 안다"
+  - "63개 타일로 된 폰테 베키오가 보여 준 가능성과 비용을 안다"
+  - "TSMC InFO가 애플 A10 수주를 어떻게 바꿨는지 안다"
+status: draft
+updated: 2026-12-20
+asOf: 2026-12-20
+---
+
+12장의 CoWoS는 칩들 아래에 커다란 실리콘 판을 깐다. 그런데 칩끼리 촘촘히 이어야 하는 곳은 칩과 칩이 맞닿는 가장자리뿐이다. 그렇다면 그 가장자리 밑에만 작은 실리콘 조각을 묻으면 되지 않을까. 인텔은 이 생각을 2017년에 제품으로 내놓았다. 같은 무렵 TSMC는 아예 기판 없이 칩 둘레에 배선을 펼치는 방법으로 애플을 잡았다.
+
+## EMIB: 기판에 묻은 다리
+
+인텔의 <Term en="Embedded Multi-die Interconnect Bridge" tip="EMIB. 인텔의 2.5D 연결 기술. 유기 패키지 기판 안에 작은 실리콘 브리지를 묻어, 이웃한 두 칩의 가장자리만 촘촘히 잇는다. 커다란 인터포저가 필요 없다.">EMIB</Term>는 패키지 기판(유기 재질) 안에 손톱보다 작은 실리콘 브리지를 묻는다. 브리지에는 미세 배선만 있고 트랜지스터는 없다. 두 칩을 브리지 위에 걸치듯 올리면, 브리지가 두 칩의 가장자리를 촘촘히 잇고 나머지 전원 · 신호는 보통 기판을 지나간다.
+
+EMIB가 처음 들어간 제품은 2017년의 두 가지였다. 인텔 CPU와 AMD 그래픽 칩, HBM2를 한 패키지에 담은 카비레이크-G, 그리고 FPGA 스트라틱스 10이다.[^ieee-pvc] 카비레이크-G에서는 AMD GPU와 HBM2 사이를 EMIB가 이었다. 인텔과 AMD의 칩이 한 패키지에 들어간 드문 사례였다.
+
+EMIB의 장점은 인터포저가 레티클에 묶이지 않는다는 것이다. 브리지 하나는 작으니, 칩이 많아지면 브리지를 여러 개 묻으면 된다. 반면 브리지를 기판에 정확한 위치와 높이로 묻는 일이 어렵고, 브리지 밖의 배선은 기판 수준이라 굵다. 12장에서 본 TSMC CoWoS-L은 결국 같은 생각, 곧 재배선층 안에 국소 실리콘 브리지를 묻는 방식에 이르렀다.
+
+## 포베로스: 위로 쌓기
+
+EMIB가 옆으로 잇는 2.5D라면, <Term en="Foveros" tip="포베로스. 인텔의 3D 적층 기술. 로직 칩을 다른 로직 칩(베이스 다이) 위에 얼굴을 맞대듯 쌓고 마이크로범프와 TSV로 잇는다.">포베로스</Term>는 위로 쌓는 3D다. 연산 칩을 아래의 베이스 다이 위에 올리고 마이크로범프로 잇는다. 첫 제품은 2019년에 공개한 모바일 칩 레이크필드였다. 10nm 연산 칩을 22nm 베이스 다이 위에 쌓았다.[^anand-lakefield]
+
+<Box kind="check">
+**레이크필드 출시 시점.** 레이크필드는 2019년에 공개됐고, 실제 노트북 출시는 2020년으로 알려져 있다. 이 장은 공개 시점만 적었다. 출시 연도는 부록 D에 남긴다.
+</Box>
+
+## 폰테 베키오: 63개 타일
+
+EMIB와 포베로스를 한꺼번에 극한까지 몰아붙인 것이 2022년 국제고체회로학회(ISSCC)에서 자세히 공개된 데이터센터 GPU 폰테 베키오다. 미국 아르곤 국립연구소의 엑사스케일 슈퍼컴퓨터 오로라에 들어갔다.
+
+| 타일 | 개수 | 하는 일 |
+|---|---|---|
+| 연산 타일 | 16 | GPU 코어. TSMC N5 |
+| 램보 타일 | 8 | 캐시 |
+| 베이스 타일 | 2 | 연산 타일을 위에 얹는 바탕. 인텔 7 |
+| Xe 링크 타일 | 2 | 칩 바깥 연결 |
+| HBM2E | 8 | 메모리 |
+| EMIB 브리지 | 11 | 타일 사이 연결 |
+| 활성 타일 합계 | 47 | |
+| 열 타일 | 16 | 열을 빼는 빈 조각 |
+
+활성 타일 47개에 열을 빼는 빈 타일 16개를 더해 모두 63개, 전력은 600W였다.[^ieee-pvc][^tpu-pvc] 연산 타일은 TSMC가, 베이스 타일은 인텔이 만들었다. 한 패키지에 두 회사의 공정, 다섯 가지가 넘는 칩이 들어갔다.
+
+폰테 베키오는 "무엇이든 쌓고 이을 수 있다"는 것을 보여 줬지만, 동시에 그 대가도 보여 줬다. 47개 타일 하나하나가 정상이어야 하고, 조립 단계가 많을수록 수율은 곱으로 떨어진다(5장). 오로라는 늦게 완성됐고, 인텔은 폰테 베키오의 후속을 크게 줄였다. 첨단 패키징은 가능한 것과 경제적인 것 사이의 거리가 멀다.
+
+## EMIB-T와 파운드리 고객
+
+인텔은 2025년 EMIB를 개선한 EMIB-T를 내놓았다. 브리지 안에 TSV(4장)를 뚫어 전원과 신호가 브리지를 위아래로도 지나가게 했고, HBM4와 칩렛 표준 UCIe(14장)를 겨냥했다.[^toms-emibt] 인텔은 EMIB 조립을 처음으로 바깥에 맡겼다. 앰코의 인천 송도 공장(K5)이 첫 외주처이고, 포르투갈과 애리조나가 뒤를 잇는다고 밝혔다.[^intel-pkg]
+
+인텔이 노리는 것은 CoWoS가 모자란 틈이다. TSMC CoWoS를 못 구한 회사가 인텔 패키징을 쓸 수 있다. 미디어텍과 아마존이 검토한다는 보도, 구글이 2027년 TPU에 EMIB를 쓰는 설계를 검토한다는 보도가 있었지만, 확정 발표는 없다.[^toms-intel-talks]
+
+<Box kind="check">
+**인텔 패키징 고객.** EMIB-T를 쓸 외부 고객은 보도 단계다. 미디어텍 · 아마존 · 구글 이름은 모두 회사 발표가 아닌 보도에서 나왔다.
+</Box>
+
+## InFO: 기판 없이 펼치기
+
+TSMC가 CoWoS보다 먼저 대량으로 성공한 패키징은 따로 있다. <Term en="Integrated Fan-Out" tip="InFO. TSMC의 팬아웃 웨이퍼 레벨 패키징. 칩을 몰드 재료에 묻고 그 위에 재배선층을 펼쳐 칩 바깥까지 단자를 넓힌다. 별도의 패키지 기판이 필요 없어 얇다.">InFO</Term>다. 칩을 몰드 재료에 묻은 뒤 그 위에 재배선층을 깔아 칩 크기보다 넓게(팬아웃) 단자를 펼친다. 패키지 기판이 없어 얇고, 칩과 단자 사이 거리가 짧다.
+
+2015년 아이폰 6s의 A9 칩은 삼성과 TSMC가 나눠 만들었다. 그런데 2016년 아이폰 7의 A10은 TSMC가 혼자 만들었다. 그 까닭으로 InFO가 꼽혔다. TSMC는 InFO가 기존 방식보다 속도와 두께에서 20%, 열에서 10% 낫다고 밝혔다.[^macrumors][^yole-info] 같은 공정의 칩을 만들어도 패키징까지 함께 주는 쪽이 이긴 것이다. 12장의 돈 칸에서 본 "TSMC가 뒷일을 한 까닭"이 처음으로 실적이 된 사례다.
+
+<Box kind="hbm">
+**세 가지 길의 비교.** 연결 밀도와 크기 한계를 같은 칸에 놓으면 이렇다.
+
+| 방식 | 촘촘한 배선이 있는 곳 | 크기 한계 | 대표 제품 |
+|---|---|---|---|
+| CoWoS-S | 실리콘 인터포저 전체 | 레티클 약 3.3배 | H100 |
+| CoWoS-L | 재배선층 + 국소 브리지 | 레티클 3.5배 이상 | B200 |
+| EMIB | 기판 속 국소 브리지 | 기판 크기 | 폰테 베키오, 스트라틱스 10 |
+| InFO | 몰드 위 재배선층 | 웨이퍼 · 패널 | 아이폰 A10 이후 |
+
+공통된 흐름은 "비싼 실리콘은 꼭 필요한 곳에만"이다. 15장의 패널 · 유리 기판도 같은 흐름 위에 있다.
+</Box>
+
+<Box kind="summary">
+1. EMIB는 유기 기판 안에 작은 실리콘 브리지를 묻어 이웃 칩의 가장자리만 촘촘히 잇는다. 2017년 카비레이크-G와 스트라틱스 10이 첫 제품이다.
+2. 포베로스는 로직 칩을 베이스 다이 위에 쌓는 인텔의 3D 적층이다. 첫 제품은 2019년에 공개된 레이크필드다.
+3. 폰테 베키오는 활성 타일 47개와 열 타일 16개, 모두 63개 타일에 600W였다. 가능성과 함께 수율 · 비용의 벽을 보여 줬다.
+4. EMIB-T는 브리지에 TSV를 넣어 HBM4 · UCIe를 겨냥하고, 인텔은 EMIB 조립을 앰코 송도에 처음 맡겼다.
+5. TSMC InFO는 기판 없이 재배선층을 펼치는 팬아웃 패키징으로, 2016년 A10 단독 수주의 이유로 꼽힌다.
+</Box>
+
+<Quiz
+  q="EMIB가 CoWoS-S의 실리콘 인터포저와 다른 점으로 알맞은 것은?"
+  choices={['칩 아래 전체에 실리콘 판을 깔지 않고, 기판 속 작은 브리지로 이웃 칩의 가장자리만 잇는다', '칩을 위아래로 쌓고 TSV로만 이어, 옆으로 펼칠 인터포저 자체가 필요 없다', '배선 없이 무선으로 칩끼리 통신한다', '패키지 기판을 아예 쓰지 않는다']}
+  answer={0}
+  why="EMIB는 유기 기판에 작은 실리콘 브리지를 묻는다. 위로 쌓는 것은 포베로스이고, 기판을 쓰지 않고 재배선층을 펼치는 것은 InFO에 가깝다."
+/>
+
+<Quiz
+  q="폰테 베키오의 63개 타일 가운데 활성 타일 47개에 들지 않는 16개는 무엇이었나?"
+  choices={['HBM2E 메모리 더미', '연산을 하지 않고 열을 빼는 빈 타일', 'EMIB 브리지', 'TSMC N5로 만든 연산(GPU 코어) 타일']}
+  answer={1}
+  why="활성 타일 47개(연산 16, 램보 8, 베이스 2, Xe 링크 2, HBM2E 8, EMIB 11)에 열 타일 16개를 더해 63개다. 연산 타일도 16개라 헷갈리기 쉽지만, 연산 타일은 활성 47개 안에 들어 있다."
+/>
+
+<Quiz
+  q="2016년 아이폰 7의 A10을 TSMC가 단독 수주한 이유로 꼽히는 것은?"
+  choices={['TSMC만 10nm 공정을 갖고 있어서', '삼성이 그 무렵 애플용 스마트폰 칩 위탁 생산을 그만둬서', '칩과 함께 InFO 팬아웃 패키징을 제공할 수 있어서', '애플이 TSMC 지분을 사서']}
+  answer={2}
+  why="A9은 삼성과 TSMC가 나눠 만들었지만 A10은 TSMC 단독이었고, 그 이유로 InFO가 꼽혔다. A10은 16nm 공정이었다."
+/>
+
+[^ieee-pvc]: IEEE Spectrum, "Intel's Exascale Supercomputer Chip Is a Master Class in 3D Integration"(EMIB 2017 카비레이크-G · 스트라틱스 10, 폰테 베키오 타일 구성, ISSCC 2022). https://spectrum.ieee.org/intel-s-exascale-supercomputer-chip-is-a-master-class-in-3d-integration
+[^tpu-pvc]: TechPowerUp, "Intel Details Ponte Vecchio Accelerator: 63 Tiles, 600 Watt TDP"(63타일, 600W). https://techpowerup.com/292250/intel-details-ponte-vecchio-accelerator-63-tiles-600-watt-tdp-and-lots-of-bandwidth
+[^anand-lakefield]: AnandTech(레이크필드, 포베로스 3D 적층). https://www.anandtech.com/show/14211
+[^toms-emibt]: Tom's Hardware, "Intel's EMIB-T heads for fab rollout this year"(브리지 속 TSV, HBM4 · UCIe). https://www.tomshardware.com/tech-industry/semiconductors/intels-emib-t-heads-for-fab-rollout-this-year
+[^intel-pkg]: Intel Newsroom, "Intel's US advanced packaging enables next-generation AI semiconductors"(앰코 송도 K5 첫 외주, 포르투갈 · 애리조나). https://newsroom.intel.com/intel-foundry/intels-us-advanced-packaging-enables-next-generation-ai-semiconductors
+[^toms-intel-talks]: Tom's Hardware, "Intel reportedly in talks with Google and Amazon over advanced packaging"(고객 후보 보도). https://www.tomshardware.com/tech-industry/semiconductors/intel-reportedly-in-talks-with-google-and-amazon-over-advanced-packaging
+[^macrumors]: MacRumors(2016-08-10, TSMC InFO가 A10 단독 수주의 이유라는 분석). https://www.macrumors.com/2016/08/10/tsmc-info-wlp-apple-exclusivity/
+[^yole-info]: Yole Group, "iPhone 7: Apple underwent a strategic change by selecting TSMC's InFO platform"(속도 · 두께 20%, 열 10% 개선). https://www.yolegroup.com/strategy-insights/iphone-7-apple-underwent-a-strategic-change-by-selecting-tsmc-s-info-platform/

@@ -1,0 +1,98 @@
+---
+// HBM과 첨단 패키징 5장: 쌓는 단수가 늘수록 수율이 곱으로 떨어진다. 다이 수율 · 쌓기 한 번의 성공률 · 미리 골라내기(KGD) 여부로 더미 수율과 소모 다이를 셈한다.
+---
+<div class="sim" id="hsy-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>12단을 쌓으면 몇 더미가 살아남나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="hsy-btns"></div>
+    <div class="sim-controls">
+      <label>쌓는 D램 다이 수(단)<output id="hsy-n-out"></output><input id="hsy-n" type="range" min="4" max="20" step="1" value="12" /></label>
+      <label>D램 다이 하나가 멀쩡할 확률<output id="hsy-p-out"></output><input id="hsy-p" type="range" min="80" max="100" step="0.5" value="95" /></label>
+      <label>한 단을 붙일 때 성공할 확률<output id="hsy-b-out"></output><input id="hsy-b" type="range" min="97" max="100" step="0.1" value="99.5" /></label>
+      <label>쌓기 전에 다이를 검사해 골라내나(KGD)<output id="hsy-k-out"></output><input id="hsy-k" type="range" min="0" max="1" step="1" value="1" /></label>
+    </div>
+    <svg viewBox="0 0 620 230" role="img" aria-label="쌓는 단수에 따른 더미 수율 곡선">
+      <g id="hsy-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>완성된 더미가 멀쩡할 확률(더미 수율)</span><strong id="hsy-y"></strong></div>
+      <div><span>멀쩡한 더미 하나를 얻는 데 쓰는 D램 다이</span><strong id="hsy-d"></strong></div>
+      <div><span>버려지는 다이의 몫</span><strong id="hsy-w"></strong></div>
+      <div><span>더미 8개짜리 가속기 한 장에 드는 D램 다이</span><strong id="hsy-g"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"8단, 검사 없이"를 누르자. 다이 하나가 95% 확률로 멀쩡해도 여덟 장이 모두 멀쩡할 확률은 66%다. 붙이는 실패까지 곱하면 더미 셋 중 하나가 불량이다. 불량 다이 한 장 때문에 멀쩡한 일곱 장이 같이 버려진다.</li>
+      <li>"8단, 검사 후"를 누르자. 쌓기 전에 다이를 하나하나 시험해 나쁜 것을 빼면(KGD) 더미 수율이 96%로 오른다. 다이를 쌓기 전에 시험하는 장비와 시간이 HBM 원가의 큰 몫인 까닭이다.</li>
+      <li>"16단, 검사 없이"를 누르자. 더미 수율이 40% 아래로 떨어진다. 단수가 늘면 수율은 더하기가 아니라 곱하기로 줄어든다.</li>
+      <li>"12단 HBM3E"에서 한 단을 붙일 때 성공할 확률을 99.5%에서 99%로 낮춰 보자. 0.5%포인트 차이가 더미 수율로는 5%포인트가 넘는다. 본딩 장비와 공정이 이 장의 주인공인 까닭이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 다이의 불량과 붙이기 실패가 서로 독립이라고 보고 확률을 곱했다. 검사(KGD)를 하면 쌓는 다이는 모두 멀쩡하고, 그 대신 불량 다이는 쌓기 전에 버린다고 놓았다. 맨 아래 베이스 다이, 완성 뒤 수선(예비 셀 · 예비 TSV로 고치는 것), 검사가 놓치는 불량은 넣지 않았다. 실제 회사의 수율은 공개되지 않는다.</p>
+</div>
+<style is:global>
+  #hsy-sim svg { width: 100%; height: auto; }
+  #hsy-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #hsy-sim .hsy-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
+  #hsy-sim .hsy-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #hsy-sim .hsy-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('hsy-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const nE = $('hsy-n') as HTMLInputElement, pE = $('hsy-p') as HTMLInputElement, bE = $('hsy-b') as HTMLInputElement, kE = $('hsy-k') as HTMLInputElement;
+    const yOf = (n: number, p: number, b: number, kgd: boolean) => (kgd ? 1 : Math.pow(p, n)) * Math.pow(b, n);
+    const diesOf = (n: number, p: number, b: number, kgd: boolean) => (kgd ? n / p : n) / yOf(n, p, b, kgd);
+    function upd() {
+      const n = +nE.value, p = +pE.value / 100, b = +bE.value / 100, kgd = kE.value === '1';
+      const y = yOf(n, p, b, kgd), d = diesOf(n, p, b, kgd);
+      $('hsy-n-out').textContent = `${n}단`;
+      $('hsy-p-out').textContent = `${(p * 100).toFixed(1)}%`;
+      $('hsy-b-out').textContent = `${(b * 100).toFixed(1)}%`;
+      $('hsy-k-out').textContent = kgd ? '검사함' : '검사 안 함';
+      $('hsy-y').textContent = `${(y * 100).toFixed(1)}%`;
+      $('hsy-d').textContent = `${d.toFixed(1)}장(이론상 ${n}장)`;
+      $('hsy-w').textContent = `${((1 - n / d) * 100).toFixed(0)}%`;
+      $('hsy-g').textContent = `약 ${Math.round(d * 8).toLocaleString('ko-KR')}장`;
+      const dr = $('hsy-draw'); dr.innerHTML = '';
+      const X0 = 50, X1 = 600, Y0 = 195, Y1 = 22;
+      const xs = (k: number) => X0 + ((k - 4) / 16) * (X1 - X0);
+      const ys = (v: number) => Y0 - v * (Y0 - Y1);
+      dr.appendChild(el('line', { x1: X0, x2: X1, y1: Y0, y2: Y0, stroke: 'var(--line)' }));
+      dr.appendChild(el('line', { x1: X0, x2: X0, y1: Y0, y2: Y1, stroke: 'var(--line)' }));
+      for (const v of [0, 0.25, 0.5, 0.75, 1]) { dr.appendChild(el('text', { x: X0 - 6, y: ys(v) + 3, 'text-anchor': 'end' }, `${v * 100}%`)); dr.appendChild(el('line', { x1: X0, x2: X1, y1: ys(v), y2: ys(v), stroke: 'var(--line)', opacity: 0.4 })); }
+      for (const k of [4, 8, 12, 16, 20]) dr.appendChild(el('text', { x: xs(k), y: Y0 + 15, 'text-anchor': 'middle' }, `${k}단`));
+      dr.appendChild(el('text', { x: X0, y: 12 }, '더미 수율 · 실선: 검사(KGD)한 다이를 쌓을 때, 점선: 검사 없이 쌓을 때'));
+      let p1 = '', p2 = '';
+      for (let k = 4; k <= 20; k++) {
+        p1 += `${k === 4 ? 'M' : 'L'}${xs(k).toFixed(1)},${ys(yOf(k, p, b, true)).toFixed(1)}`;
+        p2 += `${k === 4 ? 'M' : 'L'}${xs(k).toFixed(1)},${ys(yOf(k, p, b, false)).toFixed(1)}`;
+      }
+      dr.appendChild(el('path', { d: p2, fill: 'none', stroke: 'var(--ink)', opacity: 0.45, 'stroke-dasharray': '4 3', 'stroke-width': 1.4 }));
+      dr.appendChild(el('path', { d: p1, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2 }));
+      dr.appendChild(el('circle', { cx: xs(n), cy: ys(y), r: 5, fill: 'var(--accent)' }));
+      dr.appendChild(el('text', { x: xs(n) + 8, y: ys(y) - 6 }, `${(y * 100).toFixed(1)}%`));
+    }
+    const PR = [
+      { n: '8단, 검사 없이', k: 8, p: 95, b: 99.5, g: 0 },
+      { n: '8단, 검사 후', k: 8, p: 95, b: 99.5, g: 1 },
+      { n: '16단, 검사 없이', k: 16, p: 95, b: 99.3, g: 0 },
+      { n: '16단 HBM4', k: 16, p: 95, b: 99.3, g: 1 },
+      { n: '12단 HBM3E', k: 12, p: 95, b: 99.5, g: 1 },
+    ];
+    const box = root.querySelector('.hsy-btns')!;
+    PR.forEach((x) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = x.n;
+      bt.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); bt.classList.add('on'); nE.value = String(x.k); pE.value = String(x.p); bE.value = String(x.b); kE.value = String(x.g); upd(); });
+      box.appendChild(bt);
+    });
+    [nE, pE, bE, kE].forEach((x) => x.addEventListener('input', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); upd(); }));
+    upd();
+    (box.lastElementChild as HTMLButtonElement)?.click();
+  }
+</script>
