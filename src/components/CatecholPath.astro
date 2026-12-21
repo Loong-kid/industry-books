@@ -1,0 +1,181 @@
+---
+// 카테콜아민 합성 경로의 골격 구조식. 다섯 분자를 같은 뼈대 배치로 그려 바뀐 자리만 눈에 띄게 한다.
+interface Props { mode?: 'path' | 'anatomy' }
+const { mode = 'path' } = Astro.props;
+
+type P = [number, number];
+const L = 30, cx = 82, cy = 64, r3 = Math.sqrt(3);
+const add = (p: P, dx: number, dy: number): P => [p[0] + dx * L, p[1] + dy * L];
+const pos: Record<string, P> = {};
+for (let i = 0; i < 6; i++) pos['c' + (i + 1)] = [cx + L * Math.cos(i * Math.PI / 3), cy - L * Math.sin(i * Math.PI / 3)];
+pos.o3 = add(pos.c3, -0.5, -r3 / 2);
+pos.o4 = add(pos.c4, -1, 0);
+pos.cb = add(pos.c1, r3 / 2, -0.5);
+pos.ca = add(pos.cb, r3 / 2, 0.5);
+pos.ck = add(pos.ca, r3 / 2, -0.5);
+pos.ok = add(pos.ck, 0, -1);
+pos.oh = add(pos.ck, r3 / 2, 0.5);
+pos.n = add(pos.ca, 0, 1);
+pos.me = add(pos.n, r3 / 2, 0.5);
+pos.ob = add(pos.cb, 0, -1);
+
+// 라벨: [글자, 놓는 쪽] l = 글자가 왼쪽으로 뻗음, r = 오른쪽으로 뻗음, c = 가운데
+type Lab = [string, 'l' | 'r' | 'c'];
+const baseLabels: Record<string, Lab> = {
+  o3: ['HO', 'l'], o4: ['HO', 'l'], ok: ['O', 'c'], oh: ['OH', 'r'], n: ['NH₂', 'r'], me: ['CH₃', 'r'], ob: ['OH', 'r'],
+};
+// 결합: [a, b, 차수] 차수 2 = 이중결합, 'in' = 고리 안쪽 이중선
+type Bond = [string, string, 1 | 2 | 'in'];
+const ringBonds: Bond[] = [['c1', 'c2', 1], ['c2', 'c3', 'in'], ['c3', 'c4', 1], ['c4', 'c5', 'in'], ['c5', 'c6', 1], ['c6', 'c1', 'in']];
+const core: Bond[] = [...ringBonds, ['c4', 'o4', 1], ['c1', 'cb', 1], ['cb', 'ca', 1], ['ca', 'n', 1]];
+const acid: Bond[] = [['ca', 'ck', 1], ['ck', 'ok', 2], ['ck', 'oh', 1]];
+const cat: Bond = ['c3', 'o3', 1];
+const bOH: Bond = ['cb', 'ob', 1];
+const meth: Bond = ['n', 'me', 1];
+
+interface Mol { name: string; formula: string; note: string; bonds: Bond[]; hl?: Bond[]; ghost?: Bond[]; labels?: Record<string, Lab>; arrow?: [string, string] }
+const mols: Mol[] = [
+  { name: 'L-타이로신', formula: 'C₉H₁₁NO₃', note: '단백질의 재료이기도 한 아미노산이다. 고리에 –OH가 하나 있다.', bonds: [...core, ...acid],
+    arrow: ['TH (타이로신 수산화효소)', '산소 · 철 · BH₄를 써서 고리에 –OH를 하나 더 붙인다. 흐름을 제한하는 단계다.'] },
+  { name: 'L-DOPA (레보도파)', formula: 'C₉H₁₁NO₄', note: '고리의 –OH가 둘이 되어 카테콜이 생겼다. 오른쪽 카복실기(–COOH)가 남아 있어 아미노산 운반체로 뇌에 들어갈 수 있다.', bonds: [...core, ...acid, cat], hl: [cat],
+    arrow: ['AADC (방향족 L-아미노산 탈탄산효소)', '피리독살 인산(비타민 B₆ 유래)을 써서 카복실기를 이산화탄소로 떼어 낸다.'] },
+  { name: '도파민', formula: 'C₈H₁₁NO₂', note: '카복실기가 떨어져 나갔다(점선). 카테콜 고리, 탄소 두 개짜리 곁사슬, 아민기로 된 탄소 여덟 개짜리 분자다.', bonds: [...core, cat], ghost: acid,
+    arrow: ['DBH (도파민 베타 수산화효소)', '노르아드레날린성 뉴런의 소포 안에서 곁사슬의 β 탄소에 –OH를 붙인다.'] },
+  { name: '노르아드레날린', formula: 'C₈H₁₁NO₃', note: '고리 쪽 곁사슬 탄소(β 탄소)에 –OH가 붙었다.', bonds: [...core, cat, bOH], hl: [bOH],
+    arrow: ['PNMT (페닐에탄올아민 N-메틸전달효소)', '부신수질 일부 세포의 세포질에서 질소에 메틸기를 붙인다.'] },
+  { name: '아드레날린', formula: 'C₉H₁₃NO₃', note: '아민의 질소에 메틸기(–CH₃)가 붙었다.', bonds: [...core, cat, bOH, meth], hl: [meth], labels: { n: ['HN', 'l'] } },
+];
+
+const f = (v: number) => v.toFixed(1);
+const SH = 8; // 라벨이 있는 원자 쪽 결합을 줄이는 길이
+function seg(a: string, b: string, labelled: Set<string>, off = 0): string {
+  let [x1, y1] = pos[a], [x2, y2] = pos[b];
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len;
+  if (labelled.has(a)) { x1 += ux * SH; y1 += uy * SH; }
+  if (labelled.has(b)) { x2 -= ux * SH; y2 -= uy * SH; }
+  const nx = -uy * off, ny = ux * off;
+  return `x1="${f(x1 + nx)}" y1="${f(y1 + ny)}" x2="${f(x2 + nx)}" y2="${f(y2 + ny)}"`;
+}
+function inner(a: string, b: string): string {
+  const [x1, y1] = pos[a], [x2, y2] = pos[b];
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, k = 5 / Math.hypot(cx - mx, cy - my);
+  const tx = (cx - mx) * k, ty = (cy - my) * k, s = 0.16;
+  return `x1="${f(x1 + (x2 - x1) * s + tx)}" y1="${f(y1 + (y2 - y1) * s + ty)}" x2="${f(x2 - (x2 - x1) * s + tx)}" y2="${f(y2 - (y2 - y1) * s + ty)}"`;
+}
+const key = (b: Bond) => b[0] + '-' + b[1];
+function drawBonds(bonds: Bond[], labelled: Set<string>, cls: string): string {
+  return bonds.map(([a, b, o]) => {
+    if (o === 2) return `<line class="${cls}" ${seg(a, b, labelled, 2.4)}/><line class="${cls}" ${seg(a, b, labelled, -2.4)}/>`;
+    const main = `<line class="${cls}" ${seg(a, b, labelled)}/>`;
+    return o === 'in' ? main + `<line class="${cls}" ${inner(a, b)}/>` : main;
+  }).join('');
+}
+function drawLabel(k: string, [t, side]: Lab, cls: string): string {
+  const [x, y] = pos[k];
+  const anchor = side === 'l' ? 'end' : side === 'r' ? 'start' : 'middle';
+  const tx = side === 'l' ? x + 4.6 : side === 'r' ? x - 4.6 : x;
+  return `<text class="${cls}" x="${f(tx)}" y="${f(y)}" text-anchor="${anchor}" dominant-baseline="central">${t}</text>`;
+}
+function halo(bonds: Bond[], atoms: string[], cls: string): string {
+  return bonds.map(([a, b]) => `<line class="${cls}" x1="${f(pos[a][0])}" y1="${f(pos[a][1])}" x2="${f(pos[b][0])}" y2="${f(pos[b][1])}"/>`).join('')
+    + atoms.map((k) => `<circle class="${cls}-dot" cx="${f(pos[k][0])}" cy="${f(pos[k][1])}" r="10"/>`).join('');
+}
+function atomsOf(bonds: Bond[]): string[] { return [...new Set(bonds.flatMap(([a, b]) => [a, b]))]; }
+
+function svgFor(m: Mol, w: number, extra = ''): string {
+  const labels = { ...baseLabels, ...(m.labels ?? {}) };
+  const all = [...m.bonds, ...(m.ghost ?? [])];
+  const labelled = new Set(atomsOf(all).filter((k) => labels[k]));
+  const hlKeys = new Set((m.hl ?? []).map(key));
+  const hlAtoms = new Set((m.hl ?? []).map((b) => b[1]));
+  const plain = m.bonds.filter((b) => !hlKeys.has(key(b)));
+  let s = extra;
+  if (m.hl) s += halo(m.hl, [...hlAtoms], 'hh');
+  s += drawBonds(plain, labelled, 'bd');
+  if (m.hl) s += drawBonds(m.hl, labelled, 'bd hl');
+  if (m.ghost) s += drawBonds(m.ghost, labelled, 'bd gh');
+  for (const k of atomsOf(m.bonds)) if (labels[k]) s += drawLabel(k, labels[k], hlAtoms.has(k) ? 'lb hl' : 'lb');
+  for (const k of atomsOf(m.ghost ?? [])) if (labels[k] && !atomsOf(m.bonds).includes(k)) s += drawLabel(k, labels[k], 'lb gh');
+  if (m.ghost) s += `<text class="lb gh sm" x="${f(pos.ck[0] + 13)}" y="${f(pos.ok[1] + 2)}" dominant-baseline="central">CO₂</text>`;
+  return `<svg viewBox="0 0 ${w} 124" role="img" aria-label="${m.name} 골격 구조식">${s}</svg>`;
+}
+
+// 도파민 해부도: 세 부분을 색으로 감싸고 탄소 자리에 점을 찍는다.
+const da: Mol = { name: '도파민', formula: 'C₈H₁₁NO₂', note: '', bonds: [...core, cat] };
+const carbons = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'cb', 'ca'];
+const anatomySvg = svgFor(da, 200,
+  halo([...ringBonds, cat, ['c4', 'o4', 1]], ['o3', 'o4'], 'ha')
+  + halo([['c1', 'cb', 1], ['cb', 'ca', 1]], [], 'hc')
+  + halo([], ['n'], 'hm'),
+).replace('</svg>', carbons.map((k) => `<circle class="cdot" cx="${f(pos[k][0])}" cy="${f(pos[k][1])}" r="2.6"/>`).join('') + '</svg>');
+---
+{mode === 'anatomy' ? (
+  <figure class="cat-path cat-anat">
+    <figcaption>도파민의 세 부분 <small>골격 구조식: 선이 꺾이는 꼭짓점마다 탄소가 있고, 탄소에 붙은 수소는 생략한다. 점이 탄소 8개의 자리다.</small></figcaption>
+    <div class="anat">
+      <Fragment set:html={anatomySvg} />
+      <ul>
+        <li><i class="k ka"></i><b>카테콜</b> 벤젠 고리(탄소 6개)와 이웃한 두 자리의 –OH</li>
+        <li><i class="k kc"></i><b>곁사슬</b> 탄소 두 개짜리 사슬</li>
+        <li><i class="k km"></i><b>아민기</b> 끝에 달린 –NH₂</li>
+      </ul>
+    </div>
+  </figure>
+) : (
+  <figure class="cat-path">
+    <figcaption>타이로신에서 아드레날린까지 <small>다섯 분자를 같은 뼈대 배치로 그렸다. 붉은 부분이 바로 앞 단계에서 새로 붙은 자리이고, 점선은 떨어져 나간 자리다.</small></figcaption>
+    {mols.map((m) => (
+      <Fragment>
+        <div class="row">
+          <Fragment set:html={svgFor(m, 240)} />
+          <div class="txt"><b>{m.name}</b> <span class="fm">{m.formula}</span><p>{m.note}</p></div>
+        </div>
+        {m.arrow && (
+          <div class="arrow"><i aria-hidden="true">↓</i><div><b>{m.arrow[0]}</b><small>{m.arrow[1]}</small></div></div>
+        )}
+      </Fragment>
+    ))}
+    <p class="foot">입체 배치(L형 아미노산의 방향, 노르아드레날린 · 아드레날린의 R형)는 생략했다. 이 순서는 한 세포에서 끝까지 흘러가는 순서도가 아니며, 어느 단계에서 멈추는지는 세포마다 다르다.</p>
+  </figure>
+)}
+<style is:global>
+.cat-path {margin:1.6rem 0;border:1px solid var(--line);background:var(--surface);border-radius:.65rem;overflow:hidden;font-size:.92rem;line-height:1.55;word-break:keep-all}
+.cat-path figcaption {padding:.9rem 1rem;margin:0;font-weight:700;color:var(--ink);background:var(--surface-2)}
+.cat-path figcaption small {display:block;font-weight:400;color:var(--ink-2);font-size:.82rem}
+.cat-path .row {display:grid;grid-template-columns:minmax(0,240px) 1fr;gap:1rem;align-items:center;padding:.6rem 1rem;border-top:1px solid var(--line)}
+.cat-path svg {width:100%;height:auto;display:block;color:var(--ink);user-select:none}
+.cat-path .txt b {font-size:1rem}
+.cat-path .fm {font-family:var(--mono);font-size:.85rem;color:var(--ink-2);margin-left:.3rem}
+.cat-path .txt p {margin:.25rem 0 0;color:var(--ink-2);font-size:.86rem}
+.cat-path .arrow {display:grid;grid-template-columns:2rem 1fr;gap:.6rem;align-items:center;padding:.45rem 1rem .45rem calc(1rem + 100px);background:var(--surface-2);border-top:1px solid var(--line)}
+.cat-path .arrow i {font-style:normal;font-size:1.5rem;color:var(--accent);text-align:center}
+.cat-path .arrow b {color:var(--accent);font-size:.88rem;display:block}
+.cat-path .arrow small {color:var(--ink-2);font-size:.82rem}
+.cat-path .foot {margin:0;padding:.8rem 1rem;border-top:1px solid var(--line);color:var(--ink-2);font-size:.82rem}
+.cat-path .bd {stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.cat-path .bd.hl {stroke:var(--qday);stroke-width:2.2}
+.cat-path .bd.gh {stroke:var(--qday);stroke-dasharray:3 3;opacity:.6}
+.cat-path .lb {fill:currentColor;font-family:var(--sans);font-size:13px;font-weight:600}
+.cat-path .lb.hl {fill:var(--qday)}
+.cat-path .lb.gh {fill:var(--qday);opacity:.6}
+.cat-path .lb.sm {font-size:10px;font-weight:700}
+.cat-path .hh,.cat-path .ha,.cat-path .hc {stroke-width:13;stroke-linecap:round;opacity:.22}
+.cat-path .hh {stroke:var(--qday)}
+.cat-path .hh-dot {fill:var(--qday);opacity:.22}
+.cat-path .ha {stroke:var(--accent)} .cat-path .ha-dot {fill:var(--accent);opacity:.22}
+.cat-path .hc {stroke:var(--check)}
+.cat-path .hm-dot {fill:var(--money);opacity:.25}
+.cat-path .cdot {fill:var(--ink-2)}
+.cat-anat .anat {display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:1.2rem;align-items:center;padding:.8rem 1rem;border-top:1px solid var(--line)}
+.cat-anat ul {list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:.88rem;color:var(--ink-2)}
+.cat-anat li b {color:var(--ink);margin-right:.35rem}
+.cat-anat .k {display:inline-block;width:.85rem;height:.85rem;border-radius:3px;margin-right:.45rem;vertical-align:-.1rem}
+.cat-anat .ka {background:color-mix(in srgb,var(--accent) 45%,transparent)}
+.cat-anat .kc {background:color-mix(in srgb,var(--check) 45%,transparent)}
+.cat-anat .km {background:color-mix(in srgb,var(--money) 45%,transparent)}
+@media(max-width:640px){
+  .cat-path .row,.cat-anat .anat {grid-template-columns:1fr;gap:.3rem}
+  .cat-path svg {max-width:260px;margin:0 auto}
+  .cat-path .arrow {padding-left:1rem}
+}
+</style>

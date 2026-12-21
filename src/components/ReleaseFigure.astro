@@ -1,0 +1,138 @@
+---
+// 도파민 방출 개념도. mode="steps": 활동전위부터 융합까지 네 장면, mode="beads": 구슬 모양 축삭과 방출 장치가 모인 팽대부.
+interface Props { mode?: 'steps' | 'beads' }
+const { mode = 'steps' } = Astro.props;
+
+const DA: [number, number][] = [[-9, -7], [6, -10], [-2, 2], [10, 3], [-10, 9], [3, 12], [-1, -15]];
+const dots = (cx: number, cy: number, pts: [number, number][]) => pts.map(([x, y]) => `<circle class="rf-da" cx="${cx + x}" cy="${cy + y}" r="2.6"/>`).join('');
+const ca = (pts: [number, number][]) => pts.map(([x, y]) => `<circle class="rf-ca" cx="${x}" cy="${y}" r="3.3"/>`).join('');
+
+function frame(n: number): string {
+  let s = `<rect class="rf-in" x="0" y="0" width="170" height="88"/>`;
+  s += `<text class="rf-t sm" x="6" y="12">팽대부 안</text><text class="rf-t sm" x="6" y="132">바깥</text>`;
+  // 막: 4장에서는 소포 자리가 뚫리고 오메가 모양으로 이어진다
+  if (n < 4) s += `<rect class="rf-mem" x="0" y="88" width="170" height="8"/>`;
+  else s += `<rect class="rf-mem" x="0" y="88" width="88" height="8"/><rect class="rf-mem" x="120" y="88" width="50" height="8"/>`
+    + `<path class="rf-ves" d="M88 88 C86 58, 122 58, 120 88"/>`;
+  // 칼슘 통로
+  const open = n >= 2;
+  s += `<rect class="rf-ch" x="${open ? 20 : 24}" y="83" width="9" height="18" rx="2"/><rect class="rf-ch" x="${open ? 37 : 33}" y="83" width="9" height="18" rx="2"/>`;
+  if (n === 1) {
+    s += `<line class="rf-ap" x1="8" y1="26" x2="72" y2="26"/><path class="rf-aph" d="M72 21 L80 26 L72 31 Z"/><text class="rf-t sm ap" x="8" y="40">전압 변화</text>`;
+    s += ca([[24, 112], [38, 118], [50, 108], [70, 122], [60, 110]]);
+    s += `<circle class="rf-vs" cx="104" cy="44" r="20"/>` + dots(104, 44, DA.slice(0, 6));
+  } else if (n === 2) {
+    s += ca([[33, 92], [30, 72], [40, 62], [22, 64], [50, 114], [62, 118]]);
+    s += `<text class="rf-t sm ca" x="48" y="72">Ca²⁺</text>`;
+    s += `<circle class="rf-vs" cx="104" cy="44" r="20"/>` + dots(104, 44, DA.slice(0, 6));
+  } else if (n === 3) {
+    s += ca([[72, 66], [80, 54], [70, 78], [33, 60], [56, 116]]);
+    s += `<circle class="rf-vs" cx="104" cy="60" r="20"/>` + dots(104, 60, DA.slice(0, 6));
+    for (const x of [92, 104, 116]) s += `<path class="rf-sn" d="M${x} 79 l3 3 l-6 3 l3 3"/>`;
+    s += `<text class="rf-t sm sn" x="124" y="84">SNARE</text>`;
+  } else {
+    s += ca([[66, 70], [58, 58], [40, 66]]);
+    s += dots(104, 72, [[-6, -2], [6, -6]]);
+    s += dots(104, 110, [[-14, -4], [-2, 2], [10, -6], [20, 6], [-22, 10], [4, 16], [28, -2]]);
+    s += `<text class="rf-t sm da" x="132" y="126">도파민</text>`;
+  }
+  return `<svg viewBox="0 0 170 138" role="img" aria-label="방출 ${n}단계">${s}</svg>`;
+}
+const steps = [
+  ['활동전위 도착', '축삭을 따라 온 전압 변화가 팽대부에 닿는다.'],
+  ['칼슘 통로가 열림', '전압에 반응하는 칼슘 통로가 열리고 Ca²⁺가 안으로 몰려든다.'],
+  ['막을 당김', '준비된 소포의 칼슘 감지 단백질이 반응하고, SNARE 복합체가 소포막과 세포막을 끌어당긴다.'],
+  ['융합과 방출', '두 막이 하나로 이어지며 소포 속 도파민이 바깥으로 나온다.'],
+];
+
+// 구슬 축삭: 10개 가운데 3개(약 30%)에 방출 장치가 모여 있다
+const active = new Set([1, 5, 8]);
+let beads = `<line class="rf-ax" x1="8" y1="62" x2="632" y2="62"/>`;
+beads += `<line class="rf-ap" x1="20" y1="20" x2="190" y2="20"/><path class="rf-aph" d="M190 14 L200 20 L190 26 Z"/><text class="rf-t ap" x="210" y="24">활동전위가 지나가는 방향</text>`;
+for (let i = 0; i < 10; i++) {
+  const x = 44 + i * 62, on = active.has(i);
+  beads += `<ellipse class="${on ? 'rf-b on' : 'rf-b'}" cx="${x}" cy="62" rx="19" ry="13"/>`;
+  beads += [[-7, -3], [1, -5], [7, 1], [-3, 4]].map(([dx, dy]) => `<circle class="${on ? 'rf-bv on' : 'rf-bv'}" cx="${x + dx}" cy="${62 + dy}" r="2.6"/>`).join('');
+  if (on) beads += `<rect class="rf-az" x="${x - 9}" y="${62 + 12}" width="18" height="3" rx="1.5"/>`;
+}
+beads += `<text class="rf-t sm" x="${44 + 62}" y="100" text-anchor="middle">방출 장치 있음</text><text class="rf-t sm" x="${44 + 2 * 62}" y="38" text-anchor="middle">소포만 있음</text>`;
+const beadSvg = `<svg viewBox="0 0 640 110" role="img" aria-label="구슬처럼 부푼 도파민 축삭">${beads}</svg>`;
+---
+{mode === 'beads' ? (
+  <figure class="rf">
+    <figcaption>구슬처럼 부푼 축삭, 팽대부마다 다른 역할 <small>개념도다. 구슬 열 개 가운데 세 개(약 30%)에만 빠른 방출 장치가 모여 있는 모습으로 그렸다.</small></figcaption>
+    <div class="rf-beads"><Fragment set:html={beadSvg} /></div>
+    <ul class="rf-key">
+      <li><i class="k on"></i>RIM 등 방출 장치가 모인 팽대부. 아래 막대가 방출 자리다.</li>
+      <li><i class="k"></i>소포는 있지만 빠른 방출 장치가 모여 있지 않은 팽대부</li>
+    </ul>
+  </figure>
+) : (
+  <figure class="rf">
+    <figcaption>활동전위에서 도파민 방출까지 <small>팽대부 한 곳의 막 근처를 크게 키운 개념도다. 크기와 개수는 실제 비율이 아니다.</small></figcaption>
+    <div class="rf-steps">
+      {steps.map(([t, d], i) => (
+        <div class="rf-step">
+          <Fragment set:html={frame(i + 1)} />
+          <b><span>{i + 1}</span>{t}</b>
+          <small>{d}</small>
+        </div>
+      ))}
+    </div>
+    <ul class="rf-key">
+      <li><i class="k da"></i>도파민</li>
+      <li><i class="k ca"></i>칼슘 이온 Ca²⁺</li>
+      <li><i class="k ch"></i>전압 개폐 칼슘 통로</li>
+      <li><i class="k sn"></i>SNARE 복합체</li>
+    </ul>
+    <p class="rf-foot">같은 활동전위가 와도 모든 소포가 융합하지는 않는다. 3단계는 확률적으로 일어나는 사건이다.</p>
+  </figure>
+)}
+<style is:global>
+.rf {margin:1.6rem 0;border:1px solid var(--line);background:var(--surface);border-radius:.65rem;overflow:hidden;font-size:.92rem;line-height:1.55;word-break:keep-all}
+.rf figcaption {padding:.9rem 1rem;margin:0;font-weight:700;color:var(--ink);background:var(--surface-2)}
+.rf figcaption small {display:block;font-weight:400;color:var(--ink-2);font-size:.82rem}
+.rf svg {width:100%;height:auto;display:block;color:var(--ink);user-select:none}
+.rf-steps {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.rf-step {padding:.7rem .7rem .8rem;border-left:1px solid var(--line)}
+.rf-step:first-child {border-left:0}
+.rf-step b {display:flex;align-items:center;gap:.4rem;margin-top:.4rem;font-size:.9rem}
+.rf-step b span {display:inline-grid;place-items:center;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--accent);color:var(--surface);font-size:.75rem}
+.rf-step small {display:block;color:var(--ink-2);font-size:.8rem;margin-top:.2rem}
+.rf-beads {padding:.6rem 1rem;border-top:1px solid var(--line)}
+.rf-key {list-style:none;margin:0;padding:.7rem 1rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;color:var(--ink-2);font-size:.84rem}
+.rf-key .k {display:inline-block;width:.8rem;height:.8rem;border-radius:50%;margin-right:.4rem;vertical-align:-.08rem;border:1.5px solid var(--ink-2);background:var(--surface-2)}
+.rf-key .k.on {border-color:var(--accent);background:var(--accent-soft)}
+.rf-key .k.da {background:var(--accent);border-color:var(--accent)}
+.rf-key .k.ca {background:var(--qday);border-color:var(--qday)}
+.rf-key .k.ch {background:var(--note);border-color:var(--note);border-radius:2px}
+.rf-key .k.sn {background:none;border-color:var(--money);border-radius:2px}
+.rf-foot {margin:0;padding:.7rem 1rem;border-top:1px solid var(--line);color:var(--ink-2);font-size:.82rem}
+.rf .rf-in {fill:var(--surface-2)}
+.rf .rf-mem {fill:var(--line);stroke:var(--ink-2);stroke-width:1}
+.rf .rf-ves {fill:none;stroke:var(--ink-2);stroke-width:2}
+.rf .rf-vs {fill:var(--surface);stroke:var(--ink-2);stroke-width:1.6}
+.rf .rf-da {fill:var(--accent)}
+.rf .rf-ca {fill:var(--qday)}
+.rf .rf-ch {fill:var(--note)}
+.rf .rf-sn {fill:none;stroke:var(--money);stroke-width:2;stroke-linejoin:round}
+.rf .rf-ap {stroke:var(--check);stroke-width:2.2;stroke-dasharray:5 3}
+.rf .rf-aph {fill:var(--check)}
+.rf .rf-t {fill:var(--ink-2);font-family:var(--sans);font-size:12px}
+.rf .rf-t.sm {font-size:10px}
+.rf .rf-t.ap {fill:var(--check);font-weight:700}
+.rf .rf-t.ca {fill:var(--qday);font-weight:700}
+.rf .rf-t.sn {fill:var(--money);font-weight:700}
+.rf .rf-t.da {fill:var(--accent);font-weight:700}
+.rf .rf-ax {stroke:var(--ink-2);stroke-width:4;stroke-linecap:round}
+.rf .rf-b {fill:var(--surface-2);stroke:var(--ink-2);stroke-width:1.6}
+.rf .rf-b.on {fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2}
+.rf .rf-bv {fill:var(--ink-2);opacity:.55}
+.rf .rf-bv.on {fill:var(--accent);opacity:1}
+.rf .rf-az {fill:var(--accent)}
+@media(max-width:700px){
+  .rf-steps {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rf-step:nth-child(3) {border-left:0}
+  .rf-step:nth-child(n+3) {border-top:1px solid var(--line)}
+}
+</style>
