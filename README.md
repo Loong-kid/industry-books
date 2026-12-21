@@ -39,6 +39,7 @@
 | 광물과 금속 | [망가니즈](https://loong-kid.github.io/industry-books/manganese/) | 강철 1톤에 10kg, 산소가 쌓은 검은 띠에서 배터리 양극까지 |
 | 광물과 금속 | [갈륨](https://loong-kid.github.io/industry-books/gallium/) | 손에서 녹는 금속, 알루미나 공장의 부산물에서 칩 · 자석 · 레이더까지 |
 | 광물과 금속 | [저마늄](https://loong-kid.github.io/industry-books/germanium/) | 예언된 원소, 첫 트랜지스터에서 광섬유 · 열화상 렌즈 · 위성 태양전지까지 |
+| 광물과 금속 | [인듐](https://loong-kid.github.io/industry-books/indium/) | 남색 선의 금속, 액정의 투명 전극에서 AI 광통신 레이저까지 |
 | 광물과 금속 | [인](https://loong-kid.github.io/industry-books/phosphorus/) | 대체재 없는 비료의 원소, 2억 5,000만 톤과 LFP 배터리 |
 | 광물과 금속 | [우라늄](https://loong-kid.github.io/industry-books/uranium/) | 땅속 2.7ppm에서 원전 연료까지, 세 나라의 광산과 네 회사의 원심분리기 |
 | 광물과 금속 | [네오디뮴](https://loong-kid.github.io/industry-books/neodymium/) | 희토류 열일곱 쌍둥이 중 하나가 전기 모터의 심장이 되기까지, 분리 공장과 자석 공장의 지도 |

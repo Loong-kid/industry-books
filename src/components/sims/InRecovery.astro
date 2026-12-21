@@ -1,0 +1,107 @@
+---
+// 인듐 4 · 5장: 아연 정광의 인듐 함량 · 처리량 · 회수 설비에 닿는 몫 · 공장 회수율 · 값으로 한 해 건지는 인듐과 정광 1t이 품은 인듐 값을 셈한다.
+---
+<div class="sim" id="inr-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>아연 정광 속 인듐 회수 계산기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="inr-btns"></div>
+    <div class="sim-controls">
+      <label>정광 · 광석의 인듐 함량(ppm = g/t)<output id="inr-c-out"></output><input id="inr-c" type="range" min="1" max="600" step="1" value="20" /></label>
+      <label>연간 처리량(만 t)<output id="inr-f-out"></output><input id="inr-f" type="range" min="1" max="200" step="1" value="100" /></label>
+      <label>인듐 회수 설비가 있는 제련소에 닿는 몫<output id="inr-a-out"></output><input id="inr-a" type="range" min="5" max="100" step="1" value="35" /></label>
+      <label>그 제련소의 회수율<output id="inr-r-out"></output><input id="inr-r" type="range" min="10" max="95" step="1" value="50" /></label>
+      <label>인듐값(달러/kg)<output id="inr-p-out"></output><input id="inr-p" type="range" min="100" max="1500" step="10" value="900" /></label>
+    </div>
+    <svg viewBox="0 0 620 175" role="img" aria-label="정광 속 인듐, 회수 설비에 닿는 인듐, 건지는 인듐의 막대">
+      <g id="inr-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>정광에 든 인듐(연)</span><strong id="inr-in"></strong></div>
+      <div><span>회수 설비에 닿는 인듐</span><strong id="inr-reach"></strong></div>
+      <div><span>건지는 인듐(연)</span><strong id="inr-out"></strong></div>
+      <div><span>건진 인듐의 값(연)</span><strong id="inr-v"></strong></div>
+      <div><span>전체 회수율(닿는 몫 × 공장 회수율)</span><strong id="inr-tot"></strong></div>
+      <div><span>인듐 1kg 뒤에 있는 정광</span><strong id="inr-kg"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"평범한 정광"을 누르자. 인듐 20ppm 정광 100만 t에는 인듐이 20t 들어 있다. 미국 지질조사국 연감이 인용한 추정처럼 35%만 회수 설비가 있는 제련소에 닿고 거기서 절반을 건지면, 건지는 양은 3.5t이다. 정광 속 인듐의 6분의 5가 버려진다.</li>
+      <li>닿는 몫을 100%로 올려 보자. 같은 정광에서 10t을 건진다. 세계 인듐 공급을 늘리는 가장 빠른 길이 새 광산이 아니라 회수 설비가 있는 제련소로 정광을 보내는 것인 까닭이다(4 · 19장).</li>
+      <li>"도요하 광석"을 누르자. 1970~2000년대 세계 최대 인듐 광산이던 홋카이도 도요하의 평균 품위 138ppm은 평범한 아연 정광의 몇 배다. 광석 10만 t에서 인듐 8t 남짓이 나온다(5장).</li>
+      <li>값을 2025년 평균(약 380달러)에서 2026년 10월 수준(약 900달러)으로 올려 보자. 정광 1t에 든 인듐의 값이 두 배 넘게 뛴다. 2026년 아연 정광 거래에서 인듐을 따로 값 매기는 조항이 퍼진 까닭이다(15 · 19장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 정광 속 인듐(t) = 처리량(t) × 함량(g/t) ÷ 10⁶, 건지는 양 = 정광 속 인듐 × 닿는 몫 × 공장 회수율. 아연 광상의 인듐 함량 범위(1ppm 미만~100ppm)는 미국 지질조사국 요약 2026, 닿는 몫 약 35%는 연감 2018~2020이 인용한 추정(Vareha-Walsh, 2016), 공장 회수율 약 50%(30~80%)와 도요하 138ppm은 전문 보고서 PP 1802-I, 포르코 499ppm은 같은 보고서가 인용한 볼리비아 정광 · 광석 시료 값이다. 프리셋의 처리량은 이 책의 가정이다. 정광과 광석은 기준이 달라 함량을 바로 견줄 수 없다.</p>
+</div>
+<style is:global>
+  #inr-sim svg { width: 100%; height: auto; }
+  #inr-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #inr-sim svg text.big { font-size: 12px; fill: var(--ink); }
+  #inr-sim .inr-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
+  #inr-sim .inr-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #inr-sim .inr-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('inr-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['c', 'f', 'a', 'r', 'p'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $(`inr-${k}`) as HTMLInputElement));
+    type P = { n: string; c: number; f: number; a: number; r: number; p: number };
+    const PR: P[] = [
+      { n: '인듐 많은 정광', c: 100, f: 50, a: 100, r: 70, p: 900 },
+      { n: '도요하 광석', c: 138, f: 10, a: 100, r: 60, p: 900 },
+      { n: '포르코 정광', c: 499, f: 2, a: 100, r: 60, p: 900 },
+      { n: '평범한 정광', c: 20, f: 100, a: 35, r: 50, p: 380 },
+    ];
+    const fmt = (v: number, d = 0) => v.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d });
+    const t1 = (v: number) => fmt(v, v < 10 ? 1 : 0);
+    function upd() {
+      const c = +E.c.value, f = +E.f.value, a = +E.a.value, r = +E.r.value, p = +E.p.value;
+      $('inr-c-out').textContent = `${fmt(c)}ppm`;
+      $('inr-f-out').textContent = `${fmt(f)}만 t`;
+      $('inr-a-out').textContent = `${a}%`;
+      $('inr-r-out').textContent = `${r}%`;
+      $('inr-p-out').textContent = `${fmt(p)}달러`;
+      const inT = (f * 1e4 * c) / 1e6;
+      const reachT = inT * (a / 100);
+      const outT = reachT * (r / 100);
+      const tot = (a / 100) * (r / 100);
+      const val = outT * 1000 * p;
+      const feedPerKg = 1000 / (c * tot);
+      $('inr-in').textContent = `약 ${t1(inT)}t`;
+      $('inr-reach').textContent = `약 ${t1(reachT)}t`;
+      $('inr-out').textContent = `약 ${t1(outT)}t`;
+      $('inr-v').textContent = `약 ${fmt(val / 1e6, val < 1e8 ? 1 : 0)}백만 달러`;
+      $('inr-tot').textContent = `${fmt(tot * 100, 1)}%`;
+      $('inr-kg').textContent = `약 ${fmt(feedPerKg, feedPerKg < 10 ? 1 : 0)}t`;
+      const dr = $('inr-draw'); dr.innerHTML = '';
+      const max = Math.max(inT, 0.001);
+      const W = 500, X0 = 110;
+      dr.appendChild(el('text', { x: 10, y: 20 }, '한 해 정광을 지나가는 인듐과 실제로 건지는 인듐'));
+      const rows: [string, number, number][] = [['정광 속', inT, 0.2], ['설비에 닿는 양', reachT, 0.5], ['건지는 양', outT, 0.9]];
+      rows.forEach(([lab, v, op], i) => {
+        const y = 40 + i * 36;
+        const w = Math.max(2, (W * v) / max);
+        dr.appendChild(el('text', { x: 10, y: y + 15 }, lab));
+        dr.appendChild(el('rect', { x: X0, y, width: w, height: 22, rx: 4, fill: 'var(--accent)', opacity: op }));
+        dr.appendChild(el('text', { x: Math.min(X0 + w + 6, 570), y: y + 15, class: 'big' }, `${fmt(v, 1)}t`));
+      });
+      dr.appendChild(el('text', { x: 10, y: 165 }, `버려지는 몫 ${fmt(100 - tot * 100, 0)}%: 약 ${fmt(inT - outT, 1)}t이 잔재 · 슬래그로 남거나 회수 설비가 없는 제련소를 지나간다`));
+    }
+    const box = root.querySelector('.inr-btns')!;
+    PR.forEach((x) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = x.n;
+      bt.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); bt.classList.add('on'); ids.forEach((k) => (E[k].value = String((x as unknown as Record<string, number>)[k]))); upd(); });
+      box.appendChild(bt);
+    });
+    ids.forEach((k) => E[k].addEventListener('input', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); upd(); }));
+    upd();
+    (box.lastElementChild as HTMLButtonElement)?.click();
+  }
+</script>

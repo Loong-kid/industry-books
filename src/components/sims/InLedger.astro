@@ -1,0 +1,92 @@
+---
+// 인듐 21장: 인듐 1kg 계산서. 1kg 뒤의 아연 정광, 1kg이 되는 화면 · TV · 인화인듐 웨이퍼 · 이종접합 태양전지, 그리고 값을 한 번에 셈한다.
+---
+<div class="sim" id="inl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>인듐 1kg 계산서</h4>
+  </div>
+  <div class="sim-body">
+    <div class="inl-btns"></div>
+    <div class="sim-controls">
+      <label>아연 정광의 인듐 함량(ppm)<output id="inl-c-out"></output><input id="inl-c" type="range" min="5" max="300" step="1" value="50" /></label>
+      <label>정광 속 인듐 가운데 건지는 몫<output id="inl-k-out"></output><input id="inl-k" type="range" min="5" max="90" step="0.5" value="17.5" /></label>
+      <label>새 인듐 가운데 ITO 막까지 가는 몫<output id="inl-f-out"></output><input id="inl-f" type="range" min="10" max="100" step="1" value="73" /></label>
+      <label>ITO 막 두께 합계(nm)<output id="inl-t-out"></output><input id="inl-t" type="range" min="20" max="400" step="5" value="150" /></label>
+      <label>인화인듐 결정 → 웨이퍼 수율<output id="inl-y-out"></output><input id="inl-y" type="range" min="10" max="80" step="1" value="30" /></label>
+      <label>이종접합 셀의 ITO 타깃 소모(mg/W)<output id="inl-h-out"></output><input id="inl-h" type="range" min="1" max="20" step="0.5" value="12" /></label>
+      <label>인듐값(달러/kg)<output id="inl-p-out"></output><input id="inl-p" type="range" min="100" max="1500" step="10" value="900" /></label>
+    </div>
+    <div class="sim-out">
+      <div><span>1kg 뒤에 있는 아연 정광</span><strong id="inl-ore"></strong></div>
+      <div><span>6.7인치 스마트폰 화면(ITO에 다 쓰면)</span><strong id="inl-ph"></strong></div>
+      <div><span>65인치 TV(ITO에 다 쓰면)</span><strong id="inl-tv"></strong></div>
+      <div><span>3인치 인화인듐 웨이퍼(InP에 다 쓰면)</span><strong id="inl-w"></strong></div>
+      <div><span>이종접합 태양전지(ITO 타깃에 다 쓰면)</span><strong id="inl-pv"></strong></div>
+      <div><span>1kg의 값</span><strong id="inl-v"></strong></div>
+      <div><span>정광 1t에 든 (건지는) 인듐의 값</span><strong id="inl-vt"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"2025년 평균"을 누르자. 정광 50ppm, 건지는 몫 17.5%(닿는 몫 35% × 공장 회수율 50%)면 인듐 1kg 뒤에 아연 정광이 약 114t 있다. 25t 덤프트럭 다섯 대 분량에서 1kg, 우유 팩 하나보다 작은 덩어리가 나온다(인듐 1kg은 약 137cm³).</li>
+      <li>같은 1kg으로 스마트폰 화면은 8만 장 넘게, 65인치 TV는 800대 가까이 만든다. 인듐 수요가 화면 수보다 화면 넓이를 따라가는 까닭이다(10장).</li>
+      <li>"인화인듐에 쓰면"을 보자. 3인치 웨이퍼 한 장에는 인듐이 약 10g 들지만, 결정을 키우고 깎고 닦는 동안 버리는 몫이 크다. 수율 30%면 1kg이 웨이퍼 29장 남짓이다. 이 웨이퍼 한 장에서 레이저 칩이 수천 개 나오니, AI 광통신의 인듐 수요는 무게로는 작고 값으로는 크다(11장).</li>
+      <li>"2026년 10월"을 눌러 값을 900달러로 올리면 정광 1t에 든 인듐 값이 2025년의 두 배를 넘는다. 아연 정광 거래에서 인듐을 따로 값 매기기 시작한 까닭이다(15 · 19장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 정광(t) = 1,000 ÷ (함량 × 건지는 몫). 화면 · TV: 막의 인듐 = 넓이 × 두께 × 7.14g/cm³ × 0.744(스마트폰 110cm², 65인치 TV 11,640cm², 이 책의 가정), 장수 = 1,000g × 막까지 가는 몫 ÷ 장당 막의 인듐. 막까지 가는 몫 73%는 ITO 계산기의 기본 가정(붙는 몫 40%, 타깃 사용률 30%, 되찾는 비율 95%)에서 나온 값이다. 웨이퍼: 지름 76.2mm · 두께 600µm · 인화인듐 밀도 4.81g/cm³ · 인듐 무게비 0.788로 장당 인듐 약 10.4g, 수율은 가정. 태양전지: 장비 회사가 밝힌 W당 ITO 타깃 소모(약 12~20mg/W)를 인듐 무게비 0.744로 나눠 인듐 1kg이 되는 타깃 무게로 셈한다. 정광 50ppm · 수율 30%는 이 책의 가정이다.</p>
+</div>
+<style is:global>
+  #inl-sim .inl-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
+  #inl-sim .inl-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #inl-sim .inl-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('inl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const ids = ['c', 'k', 'f', 't', 'y', 'h', 'p'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $(`inl-${k}`) as HTMLInputElement));
+    type P = { n: string; c: number; k: number; f: number; t: number; y: number; h: number; p: number };
+    const PR: P[] = [
+      { n: '2026년 10월', c: 50, k: 17.5, f: 73, t: 150, y: 30, h: 12, p: 900 },
+      { n: '회수 설비에 다 보내면', c: 50, k: 50, f: 73, t: 150, y: 30, h: 12, p: 900 },
+      { n: '웨이퍼 수율을 높이면', c: 50, k: 17.5, f: 73, t: 150, y: 50, h: 12, p: 900 },
+      { n: '2025년 평균', c: 50, k: 17.5, f: 73, t: 150, y: 30, h: 12, p: 380 },
+    ];
+    const G_PER = 7.14 * 0.744 * 1e-7;
+    const WAFER_IN = Math.PI * 3.81 * 3.81 * 0.06 * 4.81 * 0.7876;
+    const fmt = (v: number, d = 0) => v.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d });
+    function upd() {
+      const c = +E.c.value, k = +E.k.value / 100, f = +E.f.value / 100, t = +E.t.value, y = +E.y.value / 100, h = +E.h.value, p = +E.p.value;
+      $('inl-c-out').textContent = `${fmt(c)}ppm`;
+      $('inl-k-out').textContent = `${fmt(k * 100, 1)}%`;
+      $('inl-f-out').textContent = `${Math.round(f * 100)}%`;
+      $('inl-t-out').textContent = `${t}nm`;
+      $('inl-y-out').textContent = `${Math.round(y * 100)}%`;
+      $('inl-h-out').textContent = `${fmt(h, 1)}mg/W`;
+      $('inl-p-out').textContent = `${fmt(p)}달러`;
+      const ore = 1000 / (c * k);
+      const phone = (1000 * f) / (110 * t * G_PER);
+      const tv = (1000 * f) / (11640 * t * G_PER);
+      const wafers = (1000 * y) / WAFER_IN;
+      const kw = (1000 / 0.744) * 1000 / h / 1000;
+      $('inl-ore').textContent = `약 ${fmt(ore, ore < 10 ? 1 : 0)}t`;
+      $('inl-ph').textContent = `약 ${fmt(Math.round(phone / 100) * 100)}장`;
+      $('inl-tv').textContent = `약 ${fmt(tv)}대`;
+      $('inl-w').textContent = `약 ${fmt(wafers)}장(장당 인듐 ${fmt(WAFER_IN, 1)}g)`;
+      $('inl-pv').textContent = `약 ${fmt(kw)}kW어치`;
+      $('inl-v').textContent = `약 ${fmt(p)}달러`;
+      $('inl-vt').textContent = `약 ${fmt((p * c * k) / 1000, 1)}달러`;
+    }
+    const box = root.querySelector('.inl-btns')!;
+    PR.forEach((x) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = x.n;
+      bt.addEventListener('click', () => { box.querySelectorAll('button').forEach((z) => z.classList.remove('on')); bt.classList.add('on'); ids.forEach((kk) => (E[kk].value = String((x as unknown as Record<string, number>)[kk]))); upd(); });
+      box.appendChild(bt);
+    });
+    ids.forEach((kk) => E[kk].addEventListener('input', () => { box.querySelectorAll('button').forEach((z) => z.classList.remove('on')); upd(); }));
+    upd();
+    (box.lastElementChild as HTMLButtonElement)?.click();
+  }
+</script>

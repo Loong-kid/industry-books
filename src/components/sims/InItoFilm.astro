@@ -1,0 +1,105 @@
+---
+// 인듐 10 · 18장: ITO 막의 넓이 · 두께로 막에 남는 인듐을 셈하고, 막까지 가는 몫(증착 효율) · 타깃 사용률 · 되찾는 비율로 타깃에 실어야 하는 인듐과 새로 사라지는 인듐을 셈한다.
+---
+<div class="sim" id="inf-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>ITO 막과 타깃의 인듐 계산기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="inf-btns"></div>
+    <div class="sim-controls">
+      <label>막의 넓이(cm²)<output id="inf-s-out"></output><input id="inf-s" type="range" min="50" max="12000" step="10" value="110" /></label>
+      <label>ITO 막 두께 합계(nm)<output id="inf-t-out"></output><input id="inf-t" type="range" min="20" max="400" step="5" value="150" /></label>
+      <label>스퍼터링된 ITO 가운데 유리에 붙는 몫<output id="inf-d-out"></output><input id="inf-d" type="range" min="10" max="90" step="1" value="40" /></label>
+      <label>타깃 사용률(교체 전까지 깎이는 몫)<output id="inf-u-out"></output><input id="inf-u" type="range" min="10" max="90" step="1" value="30" /></label>
+      <label>남은 타깃 · 챔버 찌꺼기에서 되찾는 비율<output id="inf-r-out"></output><input id="inf-r" type="range" min="0" max="99" step="1" value="95" /></label>
+    </div>
+    <svg viewBox="0 0 620 150" role="img" aria-label="타깃에 실은 인듐이 막, 챔버 찌꺼기, 남은 타깃으로 나뉘는 막대">
+      <g id="inf-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>막에 남는 인듐(제품 한 장)</span><strong id="inf-film"></strong></div>
+      <div><span>타깃에 실어야 하는 인듐</span><strong id="inf-load"></strong></div>
+      <div><span>새로 사라지는 인듐(막 + 못 되찾은 몫)</span><strong id="inf-net"></strong></div>
+      <div><span>새 인듐 1kg으로 만드는 장수</span><strong id="inf-per"></strong></div>
+      <div><span>새로 사라지는 인듐 가운데 막의 몫</span><strong id="inf-eff"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"스마트폰 화면"을 누르자. 6.7인치 화면에 150nm 두께의 ITO를 입히면 막에 남는 인듐은 약 9mg이다. 그런데 타깃에는 그 8배가 넘는 약 73mg을 실어야 한다. 스퍼터링한 ITO의 일부만 유리에 붙고, 타깃도 다 깎기 전에 갈아 끼우기 때문이다.</li>
+      <li>되찾는 비율을 95%에서 0으로 내려 보자. 새로 사라지는 인듐이 약 12mg에서 73mg으로 6배 뛴다. 디스플레이 업계가 쓰는 인듐의 대부분이 공장 안에서 돌고 도는 까닭이다. 2007년 미국 지질조사국이 재활용 인듐이 1차 인듐보다 많아졌다고 적은 것도 이 고리 때문이다(18장).</li>
+      <li>"65인치 TV"를 누르자. 막에 남는 인듐이 0.9g쯤 된다. 넓이가 스마트폰의 100배 남짓이라 인듐도 100배 남짓이다. 화면이 커질수록 인듐이 많이 든다는 2007년 지질조사국의 지적 그대로다.</li>
+      <li>"이종접합 태양전지"를 누르자. 182mm 웨이퍼 앞뒤에 ITO를 80nm씩 입힌 셀은 막에만 인듐이 약 28mg 든다. 셀 하나가 7W 남짓이면 막 기준으로 W당 4mg쯤이다. 장비 회사가 말한 W당 12~20mg(타깃 기준)과의 차이가 바로 증착 효율과 타깃 사용률이다(12장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 막의 인듐(g) = 넓이 × 두께 × ITO 밀도(7.14g/cm³로 가정) × 인듐 무게비 0.744(In₂O₃ 90% · SnO₂ 10% 조성, 산화인듐 속 인듐 82.7%). 스퍼터링한 인듐 = 막 ÷ 붙는 몫, 타깃에 실을 인듐 = 스퍼터링한 인듐 ÷ 사용률, 새로 사라지는 인듐 = 막 + (스퍼터링한 인듐 − 막 + 남은 타깃) × (1 − 되찾는 비율). 붙는 몫 40% · 되찾는 비율 95%와 프리셋의 막 두께 · 넓이는 이 책의 가정이다. 타깃 사용률 약 30%는 2015년 국내 학술지 총설(엄성현 외, 홍성제 · 이재용)의 값이다. 실제 패널은 층마다 두께와 무늬(패턴)가 달라 막의 인듐이 이보다 적을 수 있다.</p>
+</div>
+<style is:global>
+  #inf-sim svg { width: 100%; height: auto; }
+  #inf-sim svg text { font-size: 10.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #inf-sim svg text.big { font-size: 12px; fill: var(--ink); }
+  #inf-sim .inf-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.6rem; }
+  #inf-sim .inf-btns button { padding: 0.25rem 0.55rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #inf-sim .inf-btns button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('inf-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['s', 't', 'd', 'u', 'r'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => (E[k] = $(`inf-${k}`) as HTMLInputElement));
+    type P = { n: string; s: number; t: number; d: number; u: number; r: number };
+    const PR: P[] = [
+      { n: '노트북 14인치', s: 570, t: 150, d: 40, u: 30, r: 95 },
+      { n: '65인치 TV', s: 11640, t: 150, d: 40, u: 30, r: 95 },
+      { n: '이종접합 태양전지', s: 662, t: 80, d: 40, u: 30, r: 95 },
+      { n: '스마트폰 화면', s: 110, t: 150, d: 40, u: 30, r: 95 },
+    ];
+    const G_PER = 7.14 * 0.744 * 1e-7; // g per (cm² · nm)
+    const fmt = (v: number, d = 0) => v.toLocaleString('ko-KR', { maximumFractionDigits: d, minimumFractionDigits: d });
+    const mg = (g: number) => (g >= 1 ? `약 ${fmt(g, 2)}g` : `약 ${fmt(g * 1000, g < 0.01 ? 1 : 0)}mg`);
+    function upd() {
+      const s = +E.s.value, t = +E.t.value, d = +E.d.value / 100, u = +E.u.value / 100, r = +E.r.value / 100;
+      $('inf-s-out').textContent = `${fmt(s)}cm²`;
+      $('inf-t-out').textContent = `${t}nm`;
+      $('inf-d-out').textContent = `${Math.round(d * 100)}%`;
+      $('inf-u-out').textContent = `${Math.round(u * 100)}%`;
+      $('inf-r-out').textContent = `${Math.round(r * 100)}%`;
+      const film = s * t * G_PER;
+      const sput = film / d;
+      const load = sput / u;
+      const net = film + (sput - film + (load - sput)) * (1 - r);
+      $('inf-film').textContent = mg(film);
+      $('inf-load').textContent = mg(load);
+      $('inf-net').textContent = mg(net);
+      $('inf-per').textContent = `약 ${fmt(1000 / net)}장`;
+      $('inf-eff').textContent = `${fmt((film / net) * 100, 0)}%`;
+      const dr = $('inf-draw'); dr.innerHTML = '';
+      const W = 600, X0 = 10;
+      dr.appendChild(el('text', { x: 10, y: 18 }, '타깃에 실은 인듐 100이 가는 곳'));
+      const parts: [string, number, number][] = [['막', film / load, 0.95], ['챔버 · 방착판', (sput - film) / load, 0.5], ['남은 타깃', (load - sput) / load, 0.2]];
+      let x = X0;
+      parts.forEach(([lab, f, op]) => {
+        const w = W * f;
+        dr.appendChild(el('rect', { x, y: 30, width: Math.max(1, w), height: 34, fill: 'var(--accent)', opacity: op }));
+        if (w > 60) dr.appendChild(el('text', { x: x + 5, y: 51, class: 'big' }, `${lab} ${fmt(f * 100, 0)}`));
+        x += w;
+      });
+      dr.appendChild(el('text', { x: 10, y: 88 }, `막 ${fmt((film / load) * 100, 1)} · 챔버 ${fmt(((sput - film) / load) * 100, 1)} · 남은 타깃 ${fmt(((load - sput) / load) * 100, 1)}`));
+      dr.appendChild(el('text', { x: 10, y: 110 }, `챔버 찌꺼기와 남은 타깃의 ${Math.round(r * 100)}%를 되찾아 새 타깃으로 돌린다.`));
+      dr.appendChild(el('text', { x: 10, y: 132 }, `새로 사라지는 인듐은 실은 인듐의 ${fmt((net / load) * 100, 1)}%. 나머지는 공장 안을 돈다.`));
+    }
+    const box = root.querySelector('.inf-btns')!;
+    PR.forEach((x) => {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = x.n;
+      bt.addEventListener('click', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); bt.classList.add('on'); ids.forEach((k) => (E[k].value = String((x as unknown as Record<string, number>)[k]))); upd(); });
+      box.appendChild(bt);
+    });
+    ids.forEach((k) => E[k].addEventListener('input', () => { box.querySelectorAll('button').forEach((y) => y.classList.remove('on')); upd(); }));
+    upd();
+    (box.lastElementChild as HTMLButtonElement)?.click();
+  }
+</script>
