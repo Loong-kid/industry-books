@@ -1,0 +1,84 @@
+---
+// 중뇌 가로 단면(위둔덕 높이) 개념도. 오른쪽 절반을 그린 뒤 좌우를 뒤집어 반대쪽을 만든다.
+const outline = 'M260 50 C290 30,350 25,372 68 C405 110,425 170,418 220 C412 265,385 305,345 308 C315 310,290 295,278 262 L260 238 L242 262 C230 295,205 310,175 308 C135 305,108 265,102 220 C95 170,115 110,148 68 C170 25,230 30,260 50 Z';
+const speck = [[-26, 8], [-14, 2], [-2, -3], [10, -9], [22, -14], [-20, 2], [4, -1], [16, -7], [-8, 6], [28, -18]]
+  .map(([x, y]) => `<circle class="ms-pig" cx="${338 + x}" cy="${226 + y}" r="1.4"/>`).join('');
+const half = `
+  <ellipse class="ms-crus" cx="372" cy="282" rx="64" ry="24" transform="rotate(-32 372 282)"/>
+  <ellipse class="ms-snr" cx="360" cy="248" rx="50" ry="12" transform="rotate(-32 360 248)"/>
+  <ellipse class="ms-snc" cx="338" cy="226" rx="42" ry="9" transform="rotate(-32 338 226)"/>
+  ${speck}
+  <ellipse class="ms-vta" cx="281" cy="212" rx="20" ry="14"/>
+  <circle class="ms-rn" cx="300" cy="172" r="20"/>`;
+// [가리킬 점 x, y, 라벨 x, y, 쪽, 이름, 설명]  (점 좌표는 그림 안쪽 좌표 + 60)
+type Lab = [number, number, number, number, 'l' | 'r', string, string];
+const labels: Lab[] = [
+  [398, 220, 500, 196, 'r', '흑질 치밀부 SNc', '도파민 뉴런 · A9'],
+  [432, 246, 500, 248, 'r', '흑질 그물부 SNr', 'GABA 출력핵'],
+  [434, 286, 500, 300, 'r', '대뇌다리', '운동 신경섬유 다발'],
+  [300, 212, 140, 232, 'l', '배쪽피개부 VTA', '도파민 뉴런 · A10'],
+  [270, 172, 140, 168, 'l', '적색핵', ''],
+  [320, 95, 140, 100, 'l', '중뇌수도관', '둘레는 수도관주위회색질'],
+  [262, 46, 140, 40, 'l', '위둔덕', '중뇌덮개'],
+];
+const labSvg = labels.map(([px, py, lx, ly, side, name, sub]) => {
+  const ex = side === 'r' ? lx - 6 : lx + 6;
+  const anchor = side === 'r' ? 'start' : 'end';
+  return `<circle class="ms-pt" cx="${px}" cy="${py}" r="2.6"/><polyline class="ms-lead" points="${px},${py} ${ex},${ly - 4} ${side === 'r' ? lx - 2 : lx + 2},${ly - 4}"/>`
+    + `<text class="ms-n" x="${lx}" y="${ly}" text-anchor="${anchor}">${name}</text>`
+    + (sub ? `<text class="ms-s" x="${lx}" y="${ly + 15}" text-anchor="${anchor}">${sub}</text>` : '');
+}).join('');
+const svg = `<svg viewBox="0 0 640 330" role="img" aria-label="중뇌 가로 단면 개념도">
+  <defs><clipPath id="ms-clip"><path d="${outline}"/></clipPath></defs>
+  <g transform="translate(60,0)">
+    <path class="ms-out" d="${outline}"/>
+    <ellipse class="ms-pag" cx="260" cy="95" rx="42" ry="30"/>
+    <ellipse class="ms-aq" cx="260" cy="95" rx="6" ry="9"/>
+    <g clip-path="url(#ms-clip)">${half}<g transform="translate(520,0) scale(-1,1)">${half}</g></g>
+    <path class="ms-edge" d="${outline}"/>
+    <line class="ms-mid" x1="260" y1="20" x2="260" y2="322"/>
+  </g>
+  ${labSvg}
+  <text class="ms-o" x="320" y="14" text-anchor="middle">등쪽(뒤통수 쪽)</text>
+  <text class="ms-o" x="320" y="328" text-anchor="middle">배쪽(얼굴 쪽)</text>
+</svg>`;
+---
+<figure class="ms">
+  <figcaption>중뇌를 가로로 자른 단면 <small>위둔덕 높이에서 자른 모습을 단순화한 개념도다. 위가 등쪽, 아래가 배쪽이고 좌우는 같은 구조가 마주 놓인다. 이름은 한쪽에만 붙였다.</small></figcaption>
+  <div class="ms-fig"><Fragment set:html={svg} /></div>
+  <ul class="ms-key">
+    <li><i class="k snc"></i>흑질 치밀부: 도파민 뉴런, 점은 뉴로멜라닌 색소</li>
+    <li><i class="k vta"></i>배쪽피개부: 도파민 뉴런이 섞인 영역</li>
+    <li><i class="k snr"></i>흑질 그물부: GABA를 쓰는 기저핵 출력핵</li>
+  </ul>
+  <p class="ms-foot">치밀부와 그물부는 같은 흑질 안에서 위아래로 붙어 있다. 배쪽피개부는 두 흑질 사이 가운데 쪽에 있고, 경계는 그림처럼 깔끔하지 않다.</p>
+</figure>
+<style is:global>
+.ms {margin:1.6rem 0;border:1px solid var(--line);background:var(--surface);border-radius:.65rem;overflow:hidden;font-size:.92rem;line-height:1.55;word-break:keep-all}
+.ms figcaption {padding:.9rem 1rem;margin:0;font-weight:700;color:var(--ink);background:var(--surface-2)}
+.ms figcaption small {display:block;font-weight:400;color:var(--ink-2);font-size:.82rem}
+.ms-fig {padding:.6rem .8rem;border-top:1px solid var(--line)}
+.ms svg {width:100%;height:auto;display:block;user-select:none}
+.ms .ms-out {fill:var(--surface-2)}
+.ms .ms-edge {fill:none;stroke:var(--ink-2);stroke-width:1.6}
+.ms .ms-mid {stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+.ms .ms-pag {fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.ms .ms-aq {fill:var(--bg);stroke:var(--ink-2);stroke-width:1.4}
+.ms .ms-crus {fill:var(--ink-2);opacity:.22}
+.ms .ms-snr {fill:var(--note);opacity:.35;stroke:var(--note);stroke-width:1}
+.ms .ms-snc {fill:var(--qday);opacity:.8}
+.ms .ms-pig {fill:#1d1410;opacity:.75}
+.ms .ms-vta {fill:var(--qday);opacity:.35;stroke:var(--qday);stroke-width:1}
+.ms .ms-rn {fill:var(--check);opacity:.3;stroke:var(--check);stroke-width:1}
+.ms .ms-pt {fill:var(--ink)}
+.ms .ms-lead {fill:none;stroke:var(--ink-2);stroke-width:1}
+.ms .ms-n {fill:var(--ink);font-family:var(--sans);font-size:14px;font-weight:700}
+.ms .ms-s {fill:var(--ink-2);font-family:var(--sans);font-size:12px}
+.ms .ms-o {fill:var(--ink-2);font-family:var(--sans);font-size:11px}
+.ms-key {list-style:none;margin:0;padding:.7rem 1rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;color:var(--ink-2);font-size:.84rem}
+.ms-key .k {display:inline-block;width:.85rem;height:.85rem;border-radius:3px;margin-right:.4rem;vertical-align:-.1rem}
+.ms-key .k.snc {background:var(--qday);opacity:.85}
+.ms-key .k.vta {background:color-mix(in srgb,var(--qday) 40%,transparent);border:1px solid var(--qday)}
+.ms-key .k.snr {background:color-mix(in srgb,var(--note) 40%,transparent);border:1px solid var(--note)}
+.ms-foot {margin:0;padding:.7rem 1rem;border-top:1px solid var(--line);color:var(--ink-2);font-size:.82rem}
+</style>
