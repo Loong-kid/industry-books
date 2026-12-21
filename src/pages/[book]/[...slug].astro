@@ -332,6 +332,25 @@ const components = { Box, Claim, Term, Quiz, Timeline, QecOverhead, BlochSphere,
         );
       })}
     </nav>
+    <script is:inline define:vars={{ sideKey: `side-scroll:${bookId}` }}>
+      (() => {
+        const nav = document.currentScript.previousElementSibling;
+        if (!nav) return;
+        const saved = Number(sessionStorage.getItem(sideKey));
+        if (saved) nav.scrollTop = saved;
+        const cur = nav.querySelector('a[aria-current="page"]');
+        if (cur) {
+          const top = cur.getBoundingClientRect().top - nav.getBoundingClientRect().top + nav.scrollTop;
+          const view = nav.clientHeight;
+          if (top < nav.scrollTop + 40 || top + cur.offsetHeight > nav.scrollTop + view - 40) {
+            nav.scrollTop = Math.max(0, top - view / 3);
+          }
+        }
+        const save = () => sessionStorage.setItem(sideKey, String(nav.scrollTop));
+        addEventListener('pagehide', save);
+        nav.addEventListener('click', save);
+      })();
+    </script>
 
     <article class="chapter">
       <header class="ch-head">
