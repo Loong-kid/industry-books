@@ -1,0 +1,142 @@
+---
+// 주석 책 17장: 땜납 볼 · 마이크로범프 · 극자외선 광원 주석 방울에 드는 주석을 부피로 셈한다.
+// 볼은 구, 범프 모자는 원기둥. 땜납 밀도 7.3g/cm³, 녹은 주석 밀도 6.99g/cm³.
+---
+<div class="sim" id="snc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>칩 속의 주석: 볼 · 범프 · 극자외선 방울</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>땜납 볼 지름(mm)<output id="snc-bd-out"></output>
+        <input id="snc-bd" type="range" min="0.1" max="0.8" step="0.01" value="0.3" />
+      </label>
+      <label>패키지 하나의 땜납 볼 수<output id="snc-bn-out"></output>
+        <input id="snc-bn" type="range" min="50" max="6000" step="10" value="2000" />
+      </label>
+      <label>땜납 볼의 주석 비율(%)<output id="snc-bs-out"></output>
+        <input id="snc-bs" type="range" min="60" max="100" step="0.5" value="96.5" />
+      </label>
+      <label>마이크로범프 모자 지름(μm)<output id="snc-md-out"></output>
+        <input id="snc-md" type="range" min="5" max="40" step="1" value="20" />
+      </label>
+      <label>마이크로범프 모자 높이(μm)<output id="snc-mh-out"></output>
+        <input id="snc-mh" type="range" min="2" max="30" step="1" value="10" />
+      </label>
+      <label>메모리 묶음 하나의 마이크로범프 수(어림)<output id="snc-mn-out"></output>
+        <input id="snc-mn" type="range" min="10000" max="2000000" step="10000" value="200000" />
+      </label>
+      <label>극자외선 주석 방울 지름(μm)<output id="snc-ed-out"></output>
+        <input id="snc-ed" type="range" min="10" max="40" step="1" value="25" />
+      </label>
+      <label>1초에 만드는 방울(개)<output id="snc-er-out"></output>
+        <input id="snc-er" type="range" min="10000" max="100000" step="1000" value="50000" />
+      </label>
+      <label>광원 가동률(%)<output id="snc-eu-out"></output>
+        <input id="snc-eu" type="range" min="10" max="100" step="1" value="100" />
+      </label>
+    </div>
+    <svg class="snc-svg" viewBox="0 0 620 150" role="img" aria-label="땜납 볼 · 마이크로범프 · 주석 방울 하나의 주석 무게를 로그 눈금으로 비교한 막대">
+      <g id="snc-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>땜납 볼 하나의 주석</span><strong id="snc-b1"></strong></div>
+      <div><span>패키지 하나의 땜납 볼 주석</span><strong id="snc-bp"></strong></div>
+      <div><span>주석 1톤이면 땜납 볼</span><strong id="snc-bt"></strong></div>
+      <div><span>마이크로범프 하나의 주석</span><strong id="snc-m1"></strong></div>
+      <div><span>메모리 묶음 하나의 범프 주석</span><strong id="snc-mp"></strong></div>
+      <div><span>방울 하나의 주석</span><strong id="snc-e1"></strong></div>
+      <div><span>광원 하나가 한 해 쏘는 주석</span><strong id="snc-ey"></strong></div>
+      <div><span>주석 1톤은 광원 하나의</span><strong id="snc-et"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(지름 0.3mm 볼 2,000개)이면 패키지 하나의 땜납 볼 주석은 약 0.2g이다. 볼 지름을 0.76mm로 올리면 볼 하나의 주석이 16배 넘게 커진다. 부피는 지름의 세제곱이기 때문이다.</li>
+      <li>마이크로범프 수를 200만 개까지 올려도 메모리 묶음 하나의 범프 주석은 수십 밀리그램에 그친다. 하이브리드 본딩이 범프를 없애도 세계 주석 수요가 크게 줄지 않는 까닭이다(17장).</li>
+      <li>극자외선 방울은 기본값으로 하나에 약 57ng이지만 1초에 5만 개라 광원 하나가 한 해 약 90kg을 쏜다. 가동률을 70%로 내리면 약 63kg이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">계산: 땜납 볼은 구, 마이크로범프 모자는 원기둥으로 보고 부피에 땜납 밀도 7.3g/cm³를 곱했다(은 · 구리가 조금 든 주석 합금의 어림). 주석 방울은 녹은 주석 밀도 6.99g/cm³(위키백과)로 셈했다. 땜납 볼 크기는 JEDEC 표와 업체 자료, 마이크로범프 크기는 세미엔지니어링, 방울 지름 25μm와 1초 5만 번은 ASML 자료다. 메모리 묶음 하나의 마이크로범프 수는 공개된 숫자가 없어 어림으로 둔 값이고, 광원은 받개로 돌아온 주석의 재사용 · 완충용 방울 · 정비 때 버리는 주석을 넣지 않았다.</p>
+</div>
+<style is:global>
+  #snc-sim .snc-svg { width: 100%; height: auto; }
+  #snc-sim .snc-svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('snc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const ids = ['bd', 'bn', 'bs', 'md', 'mh', 'mn', 'ed', 'er', 'eu'];
+    const E: Record<string, HTMLInputElement> = {};
+    ids.forEach((k) => { E[k] = $(`snc-${k}`) as HTMLInputElement; });
+    const RHO = 7.3, RHOL = 6.99, YEAR = 31536000;
+    const n0 = (v: number) => Math.round(v).toLocaleString('ko-KR');
+    const big = (v: number) => {
+      if (v >= 1e12) return `약 ${(v / 1e12).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}조`;
+      if (v >= 1e8) return `약 ${(v / 1e8).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}억`;
+      if (v >= 1e4) return `약 ${(v / 1e4).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}만`;
+      return n0(v);
+    };
+    // 무게(그램)를 읽기 좋은 단위로
+    const mass = (g: number) => {
+      if (g >= 1000) return `${(g / 1000).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}kg`;
+      if (g >= 1) return `${g.toLocaleString('ko-KR', { maximumFractionDigits: 2 })}g`;
+      if (g >= 1e-3) return `${(g * 1e3).toLocaleString('ko-KR', { maximumFractionDigits: 2 })}mg`;
+      if (g >= 1e-6) return `${(g * 1e6).toLocaleString('ko-KR', { maximumFractionDigits: 2 })}μg`;
+      return `${(g * 1e9).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}ng`;
+    };
+    function upd() {
+      const bd = +E.bd.value, bn = +E.bn.value, bs = +E.bs.value / 100;
+      const md = +E.md.value, mh = +E.mh.value, mn = +E.mn.value;
+      const ed = +E.ed.value, er = +E.er.value, eu = +E.eu.value / 100;
+      $('snc-bd-out').textContent = `${bd.toFixed(2)}mm`;
+      $('snc-bn-out').textContent = `${n0(bn)}개`;
+      $('snc-bs-out').textContent = `${(bs * 100).toFixed(1)}%`;
+      $('snc-md-out').textContent = `${md}μm`;
+      $('snc-mh-out').textContent = `${mh}μm`;
+      $('snc-mn-out').textContent = `${n0(mn)}개`;
+      $('snc-ed-out').textContent = `${ed}μm`;
+      $('snc-er-out').textContent = `${n0(er)}개`;
+      $('snc-eu-out').textContent = `${Math.round(eu * 100)}%`;
+      // 볼: 지름 mm → cm
+      const r = bd / 20;
+      const ball = (4 / 3) * Math.PI * r ** 3 * RHO * bs;
+      // 범프: μm → cm
+      const mr = md / 2e4, mhh = mh / 1e4;
+      const bump = Math.PI * mr ** 2 * mhh * RHO;
+      const er_ = ed / 2e4;
+      const drop = (4 / 3) * Math.PI * er_ ** 3 * RHOL;
+      const yearG = drop * er * eu * YEAR;
+      $('snc-b1').textContent = mass(ball);
+      $('snc-bp').textContent = mass(ball * bn);
+      $('snc-bt').textContent = `${big(1e6 / ball)}개`;
+      $('snc-m1').textContent = mass(bump);
+      $('snc-mp').textContent = mass(bump * mn);
+      $('snc-e1').textContent = mass(drop);
+      $('snc-ey').textContent = mass(yearG);
+      $('snc-et').textContent = `약 ${(1e6 / yearG).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}년 치`;
+      const dr = $('snc-draw'); dr.innerHTML = '';
+      const rows: [string, number][] = [['땜납 볼 하나', ball], ['마이크로범프 하나', bump], ['주석 방울 하나', drop]];
+      const L0 = -10, L1 = -2; // 10^-10 g ~ 10^-2 g
+      const X0 = 150, X1 = 600;
+      const X = (g: number) => X0 + (X1 - X0) * (Math.log10(Math.max(g, 1e-10)) - L0) / (L1 - L0);
+      for (let p = L0; p <= L1; p += 1) {
+        const x = X0 + (X1 - X0) * (p - L0) / (L1 - L0);
+        dr.appendChild(el('line', { x1: x, x2: x, y1: 10, y2: 118, stroke: 'var(--line)' }));
+        const lab = p === -9 ? '1ng' : p === -6 ? '1μg' : p === -3 ? '1mg' : '';
+        if (lab) dr.appendChild(el('text', { x, y: 134, 'text-anchor': 'middle' }, lab));
+      }
+      dr.appendChild(el('text', { x: X1, y: 148, 'text-anchor': 'end' }, '주석 무게(로그 눈금)'));
+      rows.forEach(([name, g], i) => {
+        const y = 22 + i * 34;
+        dr.appendChild(el('text', { x: X0 - 8, y: y + 12, 'text-anchor': 'end' }, name));
+        dr.appendChild(el('rect', { x: X0, y, width: Math.max(2, X(g) - X0), height: 18, fill: i === 0 ? 'var(--accent)' : 'var(--qday)', opacity: i === 1 ? 0.75 : 1 }));
+        dr.appendChild(el('text', { x: Math.min(X(g) + 6, X1 - 4), y: y + 13, 'text-anchor': X(g) > X1 - 60 ? 'end' : 'start' }, mass(g)));
+      });
+    }
+    ids.forEach((k) => E[k].addEventListener('input', upd));
+    upd();
+  }
+</script>
