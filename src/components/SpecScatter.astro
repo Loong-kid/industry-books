@@ -1,0 +1,43 @@
+---
+// 비교표의 제품을 출시 연도(가로)와 트랜지스터 수(세로, 로그)로 찍은 그림.
+import cpu from '../data/specs/cpu.json';
+import gpu from '../data/specs/gpu.json';
+import gpuai from '../data/specs/gpuai.json';
+interface Props { data: 'cpu' | 'gpu' }
+const { data } = Astro.props;
+const docs: any[] = data === 'cpu' ? [cpu] : [gpu, gpuai];
+const pts = docs.flatMap((d, di) => { const at = (i: string) => d.columns.findIndex((c: any) => c.id === i); return d.rows.map((r: any) => ({ n: r[0][0], y: r[0][at('rel')], t: r[0][at('tr')], m: r[0][at('maker')], u: r[0][at('use')], di })); })
+  .filter((p) => typeof p.t === 'number' && /\d{4}/.test(p.y) && !['슈퍼칩', '랙', 'DGX 서버'].includes(p.u))
+  .map((p) => { const m = p.y.match(/(\d{4})(?:-(\d\d))?/)!; return { ...p, x: +m[1] + (m[2] ? (+m[2] - 1) / 12 : 0.5) }; });
+const G = data === 'cpu' ? [['인텔', (p: any) => p.m === 'Intel'], ['AMD', (p: any) => p.m === 'AMD'], ['애플', (p: any) => p.m === 'Apple'], ['그 밖', () => true]] : [['엔비디아 게임', (p: any) => p.m === 'NVIDIA' && !p.di], ['엔비디아 AI', (p: any) => p.m === 'NVIDIA'], ['ATI · AMD', (p: any) => p.m === 'ATI' || p.m === 'AMD'], ['그 밖', () => true]];
+const gi = (p: any) => G.findIndex((g: any) => g[1](p));
+const x0 = 58, x1 = 626, y0 = 312, y1 = 40, a = data === 'cpu' ? 1970 : 1994, b = 2028, lo = data === 'cpu' ? 3 : 6, hi = 11.8;
+const X = (v: number) => x0 + ((v - a) / (b - a)) * (x1 - x0), Y = (t: number) => y0 - ((Math.log10(t) - lo) / (hi - lo)) * (y0 - y1);
+const ticks = [3, 4, 5, 6, 7, 8, 9, 10, 11].filter((k) => k >= lo), nm: Record<number, string> = { 3: '1,000', 4: '1만', 5: '10만', 6: '100만', 7: '1,000만', 8: '1억', 9: '10억', 10: '100억', 11: '1,000억' };
+const yrs = data === 'cpu' ? [1970, 1980, 1990, 2000, 2010, 2020] : [1995, 2000, 2005, 2010, 2015, 2020, 2025];
+const s = pts.reduce((q, p) => p.x < q.x ? p : q), moore = (y: number) => s.t * Math.pow(2, (y - s.x) / 2), ye = Math.min(b, s.x + 2 * Math.log2(Math.pow(10, hi) / s.t));
+const lab: Record<string, [string, number, number]> = data === 'cpu' ? { 'Intel 4004': ['4004', 8, 4], 'Intel 80486DX': ['486', -8, -6], 'Pentium 4 1.5 GHz': ['펜티엄 4', -8, -7], 'Core i7-920': ['코어 i7', -8, -7], M1: ['M1', 8, 15], 'M3 Ultra': ['M3 울트라', -9, -4] } : { NV1: ['NV1', -6, -8], 'GeForce 256 DDR': ['지포스 256', 9, 12], 'GeForce 8800 GTX': ['8800 GTX', -9, -5], 'GeForce GTX 1080': ['GTX 1080', 9, 12], 'Rubin GPU · NVL72 제품': ['루빈', -9, -4] };
+---
+<figure class="spec-sc">
+  <svg viewBox="0 0 640 344" role="img" aria-label="출시 연도와 트랜지스터 수. 해가 갈수록 로그 눈금에서 거의 곧게 올라간다">
+    {ticks.map((k) => <g><line x1={x0} x2={x1} y1={Y(10 ** k)} y2={Y(10 ** k)} class="g" /><text x={x0 - 7} y={Y(10 ** k) + 4} text-anchor="end">{nm[k]}</text></g>)}
+    {yrs.map((y) => <text x={X(y)} y={y0 + 20} text-anchor="middle">{y}</text>)}
+    <line x1={X(s.x)} y1={Y(s.t)} x2={X(ye)} y2={Y(moore(ye))} class="mo" />
+    {pts.map((p) => <circle cx={X(p.x).toFixed(1)} cy={Y(p.t).toFixed(1)} r="3.6" class={`c${gi(p)}`}><title>{`${p.n} · ${p.y} · ${Math.round(p.t).toLocaleString('ko-KR')}개`}</title></circle>)}
+    {pts.filter((p) => lab[p.n]).map((p) => <text x={X(p.x) + lab[p.n][1]} y={Y(p.t) + lab[p.n][2]} text-anchor={lab[p.n][1] < 0 ? 'end' : 'start'} class="l">{lab[p.n][0]}</text>)}
+    {G.map((g: any, i) => <g><circle cx={x0 + 8 + i * 104} cy="14" r="4.5" class={`c${i}`} /><text x={x0 + 18 + i * 104} y="18">{g[0]}</text></g>)}
+    <line x1={x0 + 424} x2={x0 + 448} y1="14" y2="14" class="mo" /><text x={x0 + 454} y="18">2년에 두 배</text>
+  </svg>
+  <figcaption>점 하나가 제품 하나다({pts.length}개). 세로 눈금은 한 칸에 열 배다. 점에 마우스를 올리면 이름이 나온다. 점선은 첫 제품에서 2년마다 두 배로 그은 선이다.</figcaption>
+</figure>
+<style is:global>
+  .spec-sc { margin: 1.8rem 0; padding: 1rem 1.1rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .spec-sc svg { display: block; width: 100%; height: auto; }
+  .spec-sc text { font: 11.5px var(--sans); fill: var(--ink-2); }
+  .spec-sc text.l { font-weight: 700; fill: var(--ink); }
+  .spec-sc .g { stroke: var(--line); stroke-dasharray: 2 4; }
+  .spec-sc .mo { stroke: var(--ink-3); stroke-width: 1.4; stroke-dasharray: 5 4; }
+  .spec-sc circle { stroke: var(--surface); stroke-width: .8; }
+  .spec-sc .c0 { fill: var(--accent); } .spec-sc .c1 { fill: var(--qday); } .spec-sc .c2 { fill: var(--ink); } .spec-sc .c3 { fill: var(--ink-3); }
+  .spec-sc figcaption { margin-top: .6rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+</style>

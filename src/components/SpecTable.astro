@@ -1,0 +1,120 @@
+---
+// 제품 비교표. src/data/specs/*.json (scripts/specs/build.py 가 만든다)을 받아 검색 · 거르기 · 정렬 · 열 묶음 · 상세 창을 붙인다.
+import cpu from '../data/specs/cpu.json';
+import gpu from '../data/specs/gpu.json';
+import gpuai from '../data/specs/gpuai.json';
+interface Props { data: 'cpu' | 'gpu' | 'gpuai'; label: string }
+const { data, label } = Astro.props;
+const doc = { cpu, gpu, gpuai }[data];
+const json = JSON.stringify(doc).replace(/</g, '\\u003c');
+---
+<div class="spec-t" data-label={label}>
+  <div class="spec-bar">
+    <input type="search" placeholder="이름 · 설계 · 메모 찾기" aria-label={`${label} 찾기`} data-q />
+    <select aria-label="만든 곳" data-mk><option value="">만든 곳 모두</option></select>
+    <select aria-label="용도" data-us><option value="">용도 모두</option></select>
+    <select aria-label="보는 열" data-vw></select>
+    <button type="button" data-full>넓게 보기</button>
+  </div>
+  <p class="spec-n" data-n aria-live="polite"></p>
+  <div class="spec-scroll" tabindex="0" role="region" aria-label={`${label}. 가로와 세로로 밀어서 본다`}>
+    <table><thead></thead><tbody></tbody></table>
+  </div>
+  <p class="spec-k"><span class="dot"></span> 이 책이 보탠 값 · 제목을 누르면 그 열로 줄을 세우고, 이름을 누르면 전체 사양이 나온다.</p>
+  <noscript><p>이 표는 자바스크립트를 켜야 보인다.</p></noscript>
+  <dialog class="spec-d"><button type="button" class="spec-x">닫기</button><div></div></dialog>
+  <script type="application/json" set:html={json}></script>
+</div>
+<style is:global>
+  .spec-t { margin: 1.6rem 0; }
+  .spec-bar { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .spec-bar input, .spec-bar select, .spec-bar button, .spec-x { font: inherit; font-size: .87rem; padding: .38rem .6rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+  .spec-bar input { flex: 1 1 11rem; }
+  .spec-bar select { flex: 0 1 auto; max-width: 11.5rem; }
+  .spec-bar button, .spec-x { cursor: pointer; }
+  .spec-n, .spec-k { margin: .5rem 0; font-size: .82rem; color: var(--ink-3); }
+  .spec-t .dot, .spec-t td.a::after { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--qday); vertical-align: middle; }
+  .spec-t td.a::after { margin-left: .3rem; vertical-align: super; }
+  .spec-scroll { overflow: auto; max-height: 70vh; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .spec-scroll table { display: table; width: max-content; min-width: 100%; margin: 0 !important; border-collapse: separate; border-spacing: 0; font-size: .82rem; line-height: 1.45; }
+  .spec-t th, .spec-t td { padding: .42rem .6rem; border: 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; background: var(--surface); }
+  .spec-t td { max-width: 15rem; font-variant-numeric: tabular-nums; }
+  .spec-t td > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .spec-t td.a > span { display: inline; }
+  .spec-t .r { text-align: right; }
+  .spec-t .nw { white-space: nowrap; }
+  .spec-t tbody td:not(.nw) { min-width: 5.5rem; }
+  .spec-t thead th { position: sticky; top: 0; z-index: 2; background: var(--surface-2); padding: 0; white-space: nowrap; }
+  .spec-t thead button { width: 100%; padding: .45rem .6rem; font: inherit; font-weight: 700; color: var(--ink-2); background: none; border: 0; text-align: inherit; cursor: pointer; }
+  .spec-t thead button:hover { color: var(--accent); }
+  .spec-t tr > :first-child { position: sticky; left: 0; z-index: 1; min-width: 9.5rem; max-width: 12rem; border-right: 1px solid var(--line); }
+  .spec-t thead tr > :first-child { z-index: 3; }
+  .spec-t tbody th button { padding: 0; font: inherit; font-weight: 700; color: var(--ink); background: none; border: 0; text-align: left; white-space: normal; cursor: pointer; }
+  .spec-t tbody th button:hover { color: var(--accent); text-decoration: underline; }
+  .spec-t tbody th.new button::after { content: ''; display: inline-block; width: 5px; height: 5px; margin-left: .3rem; border-radius: 50%; background: var(--qday); vertical-align: super; }
+  .spec-t.full { position: fixed; inset: 0; z-index: 90; margin: 0; padding: .8rem 1rem; background: var(--bg); display: flex; flex-direction: column; }
+  .spec-t.full .spec-scroll { flex: 1; max-height: none; }
+  .spec-d { width: min(34rem, calc(100vw - 2rem)); max-height: 82vh; padding: 1.2rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); }
+  .spec-d::backdrop { background: rgb(0 0 0 / .45); }
+  .spec-x { float: right; }
+  .spec-d h4 { margin: 0 0 .8rem; }
+  .spec-d dl { display: grid; grid-template-columns: 7.5rem 1fr; gap: .35rem .8rem; margin: 0; font-size: .88rem; }
+  .spec-d dt { color: var(--ink-3); }
+  .spec-d dd { margin: 0; overflow-wrap: anywhere; }
+  @media (max-width: 600px) { .spec-t tr > :first-child { min-width: 7.2rem; max-width: 7.8rem; } .spec-bar select { flex: 1 1 40%; max-width: none; } }
+</style>
+<script>
+  type Row = [(string | number)[], number, number[]];
+  type Doc = { columns: { id: string; label: string; type: string; w: number }[]; views: { id: string; label: string; cols: string[] }[]; rows: Row[]; asOf: string };
+  const num = (s: string) => { const m = s.replace(/,/g, '').match(/\d+(?:\.\d+)?/); return m ? +m[0] : NaN; };
+  const unit = (s: string, u: Record<string, number>) => { const m = s.replace(/,/g, '').match(new RegExp(`(\\d+(?:\\.\\d+)?)\\s*(${Object.keys(u).join('|')})`)); return m ? +m[1] * u[m[2]] : num(s); };
+  const key = (v: string | number, t: string): number | string => {
+    if (v === '') return NaN; if (typeof v === 'number') return v;
+    if (t === 'd') { const m = v.match(/(\d{4})(?:-(Q\d|H\d|\d\d))?(?:-(\d\d))?/); if (!m) return 9999; const q = m[2] ?? ''; const mo = q[0] === 'Q' ? +q[1] * 3 - 1 : q[0] === 'H' ? +q[1] * 6 - 3 : q ? +q : 6; return +m[1] + mo / 13 + (+(m[3] ?? 0)) / 400; }
+    if (t === 'c') { const a = [...v.matchAll(/(\d+(?:\.\d+)?)\s*(MHz|GHz)?/g)].map((m) => +m[1] * (m[2] === 'MHz' ? 1 : m[2] === 'GHz' || /GHz/.test(v) ? 1000 : 1)); return a.length ? Math.max(...a) : NaN; }
+    if (t === 'g') return unit(v, { 'TB/s': 1000, 'GB/s': 1, 'MB/s': 0.001 }); if (t === 'b') return unit(v, { KB: 1, MB: 1024, GB: 1048576, TB: 1073741824 });
+    if (t === 'f') return unit(v, { PFLOPS: 1000, TFLOPS: 1, GFLOPS: 0.001 }) || NaN; if (t === 'w') return unit(v, { kW: 1000, W: 1 });
+    if (t === 'n') { if (/µm/.test(v)) return num(v) * 1000; if (/\d+A\b/.test(v) && /Intel/.test(v)) return num(v) / 10; return num(v); }
+    return v;
+  };
+  const show = (v: string | number, t: string) => {
+    if (v === '') return '—'; if (typeof v === 'string') return /^\d{4,}$/.test(v) && t === 'n' ? (+v).toLocaleString('ko-KR') : v;
+    if (t === 't') return v >= 1e8 ? `${+(v / 1e8).toFixed(v >= 1e10 ? 0 : 1)}억`.replace(/\d{4,}/, (s) => (+s).toLocaleString('ko-KR')) : v >= 1e4 ? `${Math.round(v / 1e4).toLocaleString('ko-KR')}만` : v.toLocaleString('ko-KR');
+    if (t === 'm') return `${v.toLocaleString('ko-KR')}mm²`; if (t === 'p') return `${v.toLocaleString('ko-KR')}달러`; return v.toLocaleString('ko-KR');
+  };
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  document.querySelectorAll<HTMLElement>('.spec-t').forEach((root) => {
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const doc: Doc = JSON.parse($('script[type="application/json"]').textContent!), C = doc.columns, at = (id: string) => C.findIndex((c) => c.id === id);
+    const q = $<HTMLInputElement>('[data-q]'), mk = $<HTMLSelectElement>('[data-mk]'), us = $<HTMLSelectElement>('[data-us]'), vw = $<HTMLSelectElement>('[data-vw]'), dlg = $<HTMLDialogElement>('dialog');
+    const cnt = (i: number) => { const m = new Map<string, number>(); doc.rows.forEach((r) => m.set(String(r[0][i]), (m.get(String(r[0][i])) ?? 0) + 1)); return [...m].sort((a, b) => b[1] - a[1]); };
+    cnt(at('maker')).forEach(([n, k]) => mk.add(new Option(`${n} (${k})`, n))); cnt(at('use')).forEach(([n, k]) => us.add(new Option(`${n} (${k})`, n)));
+    doc.views.forEach((v) => vw.add(new Option(v.label, v.id)));
+    let sort = at('rel'), dir = 1;
+    const right = (t: string) => !['s', 'd', 'u'].includes(t), nowrap = (x: string | number, t: string) => t === 'd' ? String(x).length < 13 : t !== 's' && String(x).length < 18;
+    const link = (u: string) => /^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace(/^www\./, ''))}</a>` : '—';
+    function draw() {
+      const v = doc.views.find((x) => x.id === vw.value)!, ix = v.cols.map(at), s = q.value.trim().toLowerCase();
+      const rows = doc.rows.filter((r) => (!mk.value || r[0][at('maker')] === mk.value) && (!us.value || r[0][at('use')] === us.value) && (!s || r[0].some((x) => String(x).toLowerCase().includes(s))));
+      const t = C[sort].type, K = new Map(rows.map((r) => [r, key(r[0][sort], t)])), nil = (x: unknown) => x === '' || (typeof x === 'number' && isNaN(x));
+      rows.sort((a, b) => { const x = K.get(a)!, y = K.get(b)!; if (nil(x) || nil(y)) return +nil(x) - +nil(y); return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'ko', { numeric: true })) * dir; });
+      $('thead').innerHTML = `<tr>${ix.map((i) => `<th scope="col" class="${right(C[i].type) ? 'r' : ''}" aria-sort="${i === sort ? (dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-s="${i}">${C[i].label}${i === sort ? (dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr>`;
+      $('tbody').innerHTML = rows.map((r) => `<tr>${ix.map((i, k) => {
+        const c = C[i], x = r[0][i]; if (!k) return `<th scope="row" class="${r[1] ? 'new' : ''}"><button type="button" data-r="${doc.rows.indexOf(r)}">${esc(String(x))}</button></th>`;
+        const tx = c.type === 'u' ? link(String(x)) : esc(show(x, c.type));
+        return `<td class="${right(c.type) ? 'r' : ''}${nowrap(x, c.type) ? ' nw' : ''}${r[2].includes(i) ? ' a' : ''}"${String(x).length > 26 && c.type !== 'u' ? ` title="${esc(String(x))}"` : ''}><span>${tx}</span></td>`;
+      }).join('')}</tr>`).join('') || `<tr><td colspan="${ix.length}">맞는 제품이 없다.</td></tr>`;
+      $('[data-n]').textContent = `${rows.length.toLocaleString('ko-KR')}개 / 모두 ${doc.rows.length.toLocaleString('ko-KR')}개`;
+    }
+    root.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-s],[data-r],[data-full],.spec-x'); if (!b) return;
+      if (b.dataset.s) { const i = +b.dataset.s; dir = i === sort ? -dir : ['s', 'd'].includes(C[i].type) ? 1 : -1; sort = i; draw(); }
+      else if (b.dataset.r) { const r = doc.rows[+b.dataset.r]; dlg.querySelector('div')!.innerHTML = `<h4>${esc(String(r[0][0]))}</h4><dl>${C.map((c, i) => i && r[0][i] !== '' ? `<dt>${c.label}</dt><dd>${c.type === 'u' ? link(String(r[0][i])) : esc(show(r[0][i], c.type))}${r[2].includes(i) ? ' <span class="dot"></span>' : ''}</dd>` : '').join('')}</dl>`; dlg.showModal(); }
+      else if (b.classList.contains('spec-x')) dlg.close();
+      else { const on = root.classList.toggle('full'); b.textContent = on ? '돌아가기' : '넓게 보기'; document.documentElement.style.overflow = on ? 'hidden' : ''; }
+    });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !dlg.open && root.classList.contains('full')) $<HTMLButtonElement>('[data-full]').click(); });
+    q.addEventListener('input', draw); [mk, us, vw].forEach((x) => x.addEventListener('change', draw)); draw();
+  });
+</script>

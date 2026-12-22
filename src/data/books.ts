@@ -789,7 +789,7 @@ export const books: Book[] = [
       { id: 'p4', label: 'IV', title: '클럭 전쟁과 그 끝', blurb: '1GHz 경주, 넷버스트와 전력의 벽, 64비트, 멀티코어' },
       { id: 'p5', label: 'V', title: '모바일과 반격', blurb: '스마트폰과 ARM, 인텔의 정체, AMD 젠, 애플 실리콘' },
       { id: 'p6', label: 'VI', title: '지금과 다음', blurb: '데이터센터와 AI, 인텔의 위기와 x86, RISC-V와 중국, 계산서 합산' },
-      { id: 'ap', label: '부록', title: '연구 장부', blurb: '단위와 공식, 연표, 용어, 확인할 것들' },
+      { id: 'ap', label: '부록', title: '연구 장부', blurb: '단위와 공식, 연표, 용어, 확인할 것들, 제품 비교표' },
     ],
     stackTitle: '산업 지도',
     stack: [
@@ -827,7 +827,7 @@ export const books: Book[] = [
       { id: 'p4', label: 'IV', title: '계산기가 된 GPU', blurb: '슈퍼컴퓨터, 알렉스넷, 모바일 GPU, 채굴 붐' },
       { id: 'p5', label: 'V', title: 'AI 공장', blurb: '텐서 코어, 메모리 벽과 HBM · CoWoS, NVLink와 랙, H100과 생성형 AI 붐' },
       { id: 'p6', label: 'VI', title: '지금과 다음', blurb: '도전자들, 중국과 수출 통제, 게임 GPU의 지금, 계산서 결산' },
-      { id: 'ap', label: '부록', title: '연구 장부', blurb: '단위와 공식, 연표, 용어, 확인할 것들' },
+      { id: 'ap', label: '부록', title: '연구 장부', blurb: '단위와 공식, 연표, 용어, 확인할 것들, 제품 비교표' },
     ],
     stackTitle: '산업 지도',
     stack: [
