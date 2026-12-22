@@ -1,0 +1,63 @@
+---
+// 보석 책 19장: 철의 양과 내포물로 루비의 산지를 좁히기. 문턱 200 · 400ppma: Palke 외 2019.
+---
+<div class="sim" id="gor-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>산지를 말해 보기: 철과 내포물</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>철의 양<output id="gor-f-out"></output><input id="gor-f" type="range" min="1" max="3.5" step="0.01" value="1.7" /></label>
+      <label>현미경에 보이는 것<output></output>
+        <select id="gor-i" class="geo-sel">
+          <option value="silk" selected>짧고 촘촘한 금홍석 바늘, 소용돌이무늬</option>
+          <option value="snow">눈송이 같은 흰 구름, 푸른 심</option>
+          <option value="plate">납작한 알갱이, 각섬석 결정</option>
+          <option value="none">뚜렷한 것이 없다</option>
+          <option value="curve">휜 줄무늬와 둥근 기포</option>
+        </select>
+      </label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 110" role="img" aria-label="철의 양과 두 문턱"><g id="gor-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>바탕 돌의 갈래</span><strong id="gor-g"></strong></div>
+      <div><span>자외선 형광</span><strong id="gor-u"></strong></div>
+      <div><span>적을 만한 말</span><strong id="gor-o"></strong></div>
+    </div>
+    <p id="gor-t" class="gor-t" aria-live="polite"></p>
+    <ol class="sim-try">
+      <li>철을 300ppma 근처에 놓고 내포물을 바꿔 보자. 이 구간에서는 철이 아무 말도 해 주지 않는다.</li>
+      <li>철은 적은데 납작한 알갱이가 보이게 해 보자. 단서가 서로 어긋난다. 감정소가 가장 싫어하는 돌이다.</li>
+      <li>휜 줄무늬를 골라 보자. 철이 얼마든 산지를 물을 까닭이 사라진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순화. 실제 감정은 철 말고도 갈륨 · 바나듐 · 마그네슘 등 여러 원소와 분광, 수천 점의 기준 시료를 함께 본다. 이 계산기의 답을 감정으로 쓸 수 없다.</p>
+</div>
+<style is:global>
+  #gor-sim .gor-t { margin: 0; font-size: .9rem; background: var(--bg); border-radius: 8px; padding: .7rem .9rem; }
+</style>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('gor-sim')) {
+    const f = inp('gor-f'), s = $('gor-i') as unknown as HTMLSelectElement;
+    const upd = () => {
+      const fe = 10 ** +f.value, i = s.value, z = fe < 200 ? 0 : fe <= 400 ? 1 : 2;
+      $('gor-f-out').textContent = `${num(Number(fe.toPrecision(2)))}ppma`;
+      let g = ['대리석형', '가릴 수 없다', '철 많은 무리'][z], u = ['강하다', '중간', '약하다'][z], o = '판단할 수 없음', t = '';
+      if (i === 'curve') { g = '공장'; u = '강한 편'; o = '합성'; t = '휜 줄무늬와 둥근 기포는 불꽃 융합의 흔적이다. 땅에서 난 돌이 아니므로 산지 칸은 비운다.'; }
+      else if (i === 'silk') { if (z === 0) { o = '미얀마(모곡) 의견'; t = '철이 적고 내포물이 모곡의 전형이다. 다만 베트남과 아프가니스탄의 대리석 루비도 닮을 수 있다.'; } else t = z === 1 ? '내포물은 모곡을 가리키지만 철이 겹치는 구간이다. 다른 원소를 더 재야 한다.' : '바늘은 모곡 같은데 철이 너무 많다. 단서가 어긋난다.'; }
+      else if (i === 'snow') { if (z === 0) { o = '미얀마(몽수) 의견'; t = '눈송이 구름과 푸른 심은 몽수의 전형이다. 흰 구름이면 구웠다는 단서이기도 하다.'; } else t = '몽수의 무늬인데 철이 맞지 않는다. 더 재야 한다.'; }
+      else if (i === 'plate') { if (z === 2) { o = '모잠비크 의견'; t = '각섬암에서 난 루비의 모습이다. 마다가스카르와 탄자니아의 돌과도 견줘야 한다.'; } else t = z === 1 ? '몬테푸에즈에는 철이 비교적 적은 돌도 있다. 다른 원소를 더 재야 한다.' : '납작한 알갱이와 적은 철이 서로 어긋난다.'; }
+      else t = z === 1 ? '철도 내포물도 말해 주지 않는다. 가장 인기 없는 답을 적는다.' : '철로 큰 갈래는 말할 수 있지만 나라까지 말할 단서가 없다.';
+      $('gor-g').textContent = g; $('gor-u').textContent = u; $('gor-o').textContent = o; $('gor-t').textContent = t;
+      const d = $('gor-draw'); d.innerHTML = '';
+      const X = (v: number) => 30 + (Math.log10(v) - 1) / 2.5 * 560;
+      ([[10, 200, 'var(--money)', '대리석형'], [200, 400, 'var(--check)', '겹침'], [400, 3162, 'var(--accent)', '철 많은 무리']] as [number, number, string, string][]).forEach(([a, b, c, n]) => {
+        d.appendChild(el('rect', { x: X(a), y: 36, width: X(b) - X(a), height: 26, fill: c, 'fill-opacity': .55 }));
+        d.appendChild(el('text', { x: (X(a) + X(b)) / 2, y: 28, 'text-anchor': 'middle' }, n));
+      });
+      [10, 200, 400, 1000, 3000].forEach((v) => d.appendChild(el('text', { x: X(v), y: 82, 'text-anchor': 'middle' }, num(v))));
+      d.appendChild(el('line', { x1: X(fe), y1: 32, x2: X(fe), y2: 68, stroke: 'var(--qday)', 'stroke-width': 4 }));
+      d.appendChild(el('text', { x: 30, y: 104 }, '철, 원자 백만 개 가운데 몇 개(로그 눈금)'));
+    };
+    f.addEventListener('input', upd); s.addEventListener('change', upd); upd();
+  }
+</script>

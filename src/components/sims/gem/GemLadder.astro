@@ -1,0 +1,62 @@
+---
+// 보석 책 23장: 조건 → 1캐럿 값(로그 사다리). 바탕값: GIA 2024(합성), RubyGlint 2026-11 소매 안내(가열 180~5,500, 무가열 500~10,500, 미얀마 무가열 최고 25,000, 납유리 3~100). 크기 지수 0.85는 미얀마 무가열 1 → 3캐럿 값에서 역산.
+---
+<div class="sim" id="gld2-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>루비의 사다리: 한 칸씩 바꿔 보기</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>출생과 처리<output></output>
+        <select id="gll-t" class="geo-sel">
+          <option value="syn">합성(불꽃 융합)</option>
+          <option value="glass">천연, 납유리 충전</option>
+          <option value="heat" selected>천연, 가열</option>
+          <option value="none">천연, 무가열 증명</option>
+        </select>
+      </label>
+      <label>색<output id="gll-c-out"></output><input id="gll-c" type="range" min="0" max="10" step="1" value="5" /></label>
+      <label>산지<output></output>
+        <select id="gll-o" class="geo-sel"><option value="0" selected>그 밖 또는 적히지 않음</option><option value="1">미얀마(감정서에 적힘)</option></select>
+      </label>
+      <label>무게<output id="gll-w-out"></output><input id="gll-w" type="range" min="0.5" max="10" step="0.1" value="1" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 150" role="img" aria-label="로그 눈금 위의 1캐럿 값"><g id="gll-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>1캐럿 값(어림)</span><strong id="gll-p"></strong></div>
+      <div><span>돌 하나 값</span><strong id="gll-v"></strong></div>
+      <div><span>합성 원석(2센트)의</span><strong id="gll-x"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>처음 값에서 "합성"으로 바꿔 보자. 색을 최고로 올려도 값이 거의 움직이지 않는다. 드물지 않으면 색도 값을 만들지 못한다.</li>
+      <li>가열에서 무가열로, 다시 산지를 미얀마로 바꿔 보자. 두 칸을 합쳐도 색 막대를 끝에서 끝까지 옮긴 것보다 작다.</li>
+      <li>색을 0에 놓고 산지를 미얀마로 바꿔 보자. 나쁜 돌에서는 이름의 힘이 약하다.</li>
+      <li>모든 칸을 최고로 하고 무게를 10캐럿까지 올려 보자. 그래도 선라이즈 루비에는 못 미친다. 마지막 구간은 셈이 아니라 두 사람의 경쟁이 정한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 어림. 소매 안내의 부르는 값에 맞춘 곱셈 모형이라 실제 거래가가 아니다. 맑기와 깎기, 감정 기관의 이름은 뺐다. 이 값으로 사고팔 수 없다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('gld2-sim')) {
+    const t = $('gll-t') as unknown as HTMLSelectElement, o = $('gll-o') as unknown as HTMLSelectElement, c = inp('gll-c'), w = inp('gll-w');
+    const usd = (v: number) => v < 1 ? `${num(v * 100, 1)}센트` : v >= 1e4 ? `${num(Number((v / 1e4).toPrecision(3)), 2)}만 달러` : `${num(Number(v.toPrecision(2)))}달러`;
+    const upd = () => {
+      const q = +c.value / 10, W = +w.value, sz = W ** 0.85, bur = o.value === '1';
+      let p: number;
+      if (t.value === 'syn') p = 3 + q * 2; else if (t.value === 'glass') p = 3 * (100 / 3) ** q;
+      else { p = (t.value === 'heat' ? 180 * (5500 / 180) ** q : 500 * (10500 / 500) ** q) * sz; if (bur) p *= 1.15 * (2.4 / 1.15) ** q; }
+      $('gll-c-out').textContent = q < .25 ? '흔한 색' : q < .65 ? '좋은 색' : q < .95 ? '아주 좋은 색' : '최고 색'; $('gll-w-out').textContent = `${num(W, 1)}캐럿`;
+      $('gll-p').textContent = usd(p); $('gll-v').textContent = usd(p * W); $('gll-x').textContent = `${num(Number((p / 0.02).toPrecision(2)))}배`;
+      const g = $('gll-draw'); g.innerHTML = '';
+      const X = (v: number) => 20 + (Math.log10(v) + 2) / 8.3 * 580;
+      g.appendChild(el('line', { x1: 20, y1: 70, x2: 600, y2: 70, stroke: 'var(--line)', 'stroke-width': 3 }));
+      ([[0.02, '합성 원석', 0], [5, '합성 세공석', 1], [25000, '미얀마 무가열', 0], [630000, '에스트렐라', 1], [1189000, '선라이즈', 0]] as [number, string, number][]).forEach(([v, n, r]) => {
+        g.appendChild(el('circle', { cx: X(v), cy: 70, r: 5, fill: 'var(--ink-3)' }));
+        g.appendChild(el('text', { x: Math.min(Math.max(X(v), 34), 590), y: r ? 48 : 30, 'text-anchor': v > 1e5 ? 'end' : v < 1 ? 'start' : 'middle' }, n));
+      });
+      [[0.01, '1센트'], [1, '1달러'], [100, '100달러'], [10000, '1만 달러'], [1000000, '100만 달러']].forEach(([v, n]) => g.appendChild(el('text', { x: Math.max(X(+v), 34), y: 98, 'text-anchor': +v >= 1e6 ? 'end' : 'middle' }, String(n))));
+      g.appendChild(el('path', { d: `M${X(p)} 78 l-9 18 h18 z`, fill: 'var(--qday)' }));
+      g.appendChild(el('text', { x: Math.min(Math.max(X(p), 60), 560), y: 128, 'text-anchor': 'middle', 'font-weight': 700 }, `이 루비 ${usd(p)}`));
+    };
+    [t, o].forEach((e) => e.addEventListener('change', upd)); [c, w].forEach((e) => e.addEventListener('input', upd)); upd();
+  }
+</script>

@@ -1,0 +1,73 @@
+---
+// 보석 책 3장: 강옥의 색소 농도 → 색(빨강 · 초록 · 파랑 세 띠로 줄인 흡수 모형). 농도의 자릿수는 Dubinsky 외 2020.
+---
+<div class="sim" id="gco-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>강옥에 불순물 섞기</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>본보기<output></output>
+        <select id="gco-p" class="geo-sel">
+          <option value="1500,60,0,0" selected>대리석 루비(철이 적다)</option>
+          <option value="1500,1200,0,0">각섬암 루비(철이 많다)</option>
+          <option value="150,60,0,0">분홍 사파이어</option>
+          <option value="0,300,25,0">푸른 사파이어</option>
+          <option value="250,300,0,2">베릴륨으로 만든 주황</option>
+          <option value="0,0,0,0">순수한 강옥</option>
+        </select>
+      </label>
+      <label>크로뮴<output id="gco-a-out"></output><input id="gco-a" type="range" min="0" max="3000" step="10" value="1500" /></label>
+      <label>철<output id="gco-b-out"></output><input id="gco-b" type="range" min="0" max="3000" step="10" value="60" /></label>
+      <label>철과 타이타늄의 짝<output id="gco-c-out"></output><input id="gco-c" type="range" min="0" max="80" step="1" value="0" /></label>
+      <label>갇힌 정공과 짝을 이룬 철<output id="gco-d-out"></output><input id="gco-d" type="range" min="0" max="5" step="0.1" value="0" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 150" role="img" aria-label="섞은 결과의 색"><g id="gco-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>부르는 이름</span><strong id="gco-n"></strong></div>
+      <div><span>붉은 형광</span><strong id="gco-f"></strong></div>
+      <div><span>원자 백만 개 중 불순물</span><strong id="gco-t"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>대리석 루비와 각섬암 루비를 오가 보자. 크로뮴은 같은데 철이 형광을 꺼서 어두워진다.</li>
+      <li>순수한 강옥에서 철만 2,000까지 올려 보자. 옅은 노랑에 그친다. 이번에는 철을 0으로 두고 정공과 짝을 이룬 철을 1.5만 올려 보자. 비슷한 노랑이 나온다. 천 배 넘게 센 색소다.</li>
+      <li>푸른 사파이어에서 짝을 두 배로 올려 보자. 겨우 수십 ppma로 잉크처럼 어두워진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모형. 빛을 빨강 · 초록 · 파랑 세 띠로만 나누고 두께 약 1cm를 지난다고 놓았다. 농도의 자릿수는 논문을 따랐지만 색 자체는 화면용 어림이라 실제 보석과 다르다. 단위 ppma는 원자 백만 개 가운데 몇 개인지를 뜻한다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('gco-sim')) {
+    const p = $('gco-p') as unknown as HTMLSelectElement, S = ['a', 'b', 'c', 'd'].map((k) => inp(`gco-${k}`));
+    const upd = () => {
+      const [cr, fe, ft, h] = S.map((e) => +e.value);
+      S.forEach((e, i) => ($(`gco-${'abcd'[i]}-out`).textContent = `${num(+e.value, 1)}ppma`));
+      const yel = fe / 2000 + h / 1.5;
+      const A = [cr / 1500 * 0.08 + ft / 25 * 1.7 + yel * 0.03, cr / 1500 * 2.6 + ft / 25 * 0.9 + yel * 0.18, cr / 1500 * 1.7 + ft / 25 * 0.12 + yel * 1.5];
+      const fl = cr > 0 ? Math.min(1, cr / 1200) * Math.exp(-fe / 350) : 0;
+      const T = A.map((a) => Math.exp(-a)); T[0] = Math.min(1, T[0] * (1 - 0.26 * Math.min(1, cr / 1200) * (1 - fl)));
+      const col = `rgb(${T.map((t) => Math.round(255 * Math.min(1, t) ** 0.8)).join(',')})`;
+      const [R, G, B] = T, mx = Math.max(R, G, B), mn = Math.min(R, G, B), sat = mx ? (mx - mn) / mx : 0;
+      let n = '무색 사파이어';
+      if (sat > 0.12) {
+        if (R === mx) n = B > G ? (sat > 0.72 ? '루비' : '분홍 사파이어') : (sat > 0.75 && G < 0.6 * R ? (cr > 60 ? '주황 사파이어' : '짙은 노랑 사파이어') : '노란 사파이어');
+        else if (B === mx) n = R > G * 1.15 ? '보라 사파이어' : '푸른 사파이어';
+        else n = '초록 사파이어';
+        if (n === '루비' && G < 0.02) n = '루비(아주 어둡다)';
+      }
+      $('gco-n').textContent = n; $('gco-f').textContent = fl > 0.6 ? '강하다' : fl > 0.2 ? '중간' : fl > 0.03 ? '약하다' : '없다';
+      $('gco-t').textContent = `${num(cr + fe + ft * 2 + h, 1)}개`;
+      const g = $('gco-draw'); g.innerHTML = '';
+      g.appendChild(el('polygon', { points: '60,75 110,20 210,20 260,75 210,130 110,130', fill: col, stroke: 'var(--line)', 'stroke-width': 1.5 }));
+      g.appendChild(el('polygon', { points: '95,75 125,42 195,42 225,75 195,108 125,108', fill: '#fff', 'fill-opacity': 0.14 }));
+      (['빨강', '초록', '파랑'] as const).forEach((t, i) => {
+        const y = 24 + i * 40;
+        g.appendChild(el('text', { x: 340, y: y + 16, 'text-anchor': 'end' }, `${t}빛`));
+        g.appendChild(el('rect', { x: 350, y, width: 200, height: 22, fill: 'var(--surface-2)', rx: 3 }));
+        g.appendChild(el('rect', { x: 350, y, width: Math.max(1, 200 * Math.min(1, T[i])), height: 22, fill: ['#c0392b', '#3f8f4f', '#3565b5'][i], rx: 3 }));
+        g.appendChild(el('text', { x: 558, y: y + 16 }, `${num(Math.min(1, T[i]) * 100)}%`));
+      });
+    };
+    p.addEventListener('change', () => { p.value.split(',').forEach((v, i) => (S[i].value = v)); upd(); });
+    S.forEach((e) => e.addEventListener('input', upd)); upd();
+  }
+</script>

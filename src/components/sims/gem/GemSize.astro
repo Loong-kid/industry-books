@@ -1,0 +1,50 @@
+---
+// 보석 책 2장: 캐럿 → 지름, 원석이 얼마나 필요한가. 기준: 다이아몬드(비중 3.52) 1캐럿 둥근 세공 = 약 6.5mm
+---
+<div class="sim" id="gsz-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>캐럿과 크기: 무게가 늘면 얼마나 커 보이나</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>보석<output></output>
+        <select id="gsz-s" class="geo-sel">
+          <option value="4.0" selected>루비 · 사파이어(비중 4.0)</option>
+          <option value="2.72">에메랄드(2.72)</option>
+          <option value="3.52">다이아몬드(3.52)</option>
+          <option value="2.65">자수정(2.65)</option>
+          <option value="2.1">오팔(2.1)</option>
+        </select>
+      </label>
+      <label>세공된 무게<output id="gsz-c-out"></output><input id="gsz-c" type="range" min="-0.7" max="1.2" step="0.01" value="0" /></label>
+      <label>원석에서 남는 비율<output id="gsz-y-out"></output><input id="gsz-y" type="range" min="10" max="60" step="1" value="30" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 180" role="img" aria-label="보석의 지름을 500원 동전과 견준 원"><g id="gsz-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>둥글게 깎은 지름</span><strong id="gsz-d"></strong></div>
+      <div><span>무게</span><strong id="gsz-g"></strong></div>
+      <div><span>필요한 원석</span><strong id="gsz-r"></strong></div>
+      <div><span>1캐럿 때의 지름과 견주면</span><strong id="gsz-x"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>무게를 8캐럿 근처로 올려 보자. 무게는 8배인데 지름은 2배다.</li>
+      <li>1캐럿에서 루비를 에메랄드로 바꿔 보자. 같은 무게인데 에메랄드가 14%쯤 넓어 보인다.</li>
+      <li>남는 비율을 55%로 올려 보자. 에스트렐라 드 푸라의 수율이다. 모양 좋은 원석이라야 나온다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사. 표준에 가까운 둥근 모양으로 깎았다고 놓았다. 유색 보석은 밑을 두껍게 남기는 일이 많아 실제로는 같은 무게에서 더 작아 보일 수 있다. 동전은 지름 26.5mm의 500원이다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('gsz-sim')) {
+    const s = $('gsz-s') as unknown as HTMLSelectElement, c = inp('gsz-c'), y = inp('gsz-y');
+    const upd = () => {
+      const ct = 10 ** +c.value, sg = +s.value, d1 = 6.5 * Math.cbrt(3.52 / sg), d = d1 * Math.cbrt(ct);
+      $('gsz-c-out').textContent = `${num(ct, 2)}캐럿`; $('gsz-y-out').textContent = `${y.value}%`;
+      $('gsz-d').textContent = `${num(d, 1)}mm`; $('gsz-g').textContent = `${num(ct * 0.2, 2)}g`;
+      $('gsz-r').textContent = `${num(ct / (+y.value / 100), 1)}캐럿`; $('gsz-x').textContent = `${num(d / d1, 2)}배`;
+      const g = $('gsz-draw'), P = 5.6; g.innerHTML = '';
+      const circ = (x: number, mm: number, f: string, t: string) => { g.appendChild(el('circle', { cx: x, cy: 82, r: mm * P / 2, fill: f })); g.appendChild(el('text', { x, y: 174, 'text-anchor': 'middle' }, t)); };
+      circ(110, 26.5, 'var(--ink-3)', '500원 동전'); circ(330, d1, 'var(--accent)', '1캐럿'); circ(490, d, 'var(--qday)', `${num(ct, 2)}캐럿`);
+    };
+    s.addEventListener('change', upd); [c, y].forEach((e) => e.addEventListener('input', upd)); upd();
+  }
+</script>

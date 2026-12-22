@@ -1,0 +1,76 @@
+---
+// 보석 책 4장: V자 밑면에 수직으로 들어온 빛 추적. 임계각 = asin(1/n)
+---
+<div class="sim" id="glt-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>빛의 길: 밑면을 얼마나 가파르게 깎을까</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>보석<output id="glt-s-out"></output>
+        <select id="glt-s" class="geo-sel">
+          <option value="1.77" selected>루비 · 사파이어(굴절률 1.77)</option>
+          <option value="1.58">에메랄드(1.58)</option>
+          <option value="1.55">자수정(1.55)</option>
+          <option value="2.42">다이아몬드(2.42)</option>
+          <option value="1.33">물방울(1.33)</option>
+        </select>
+      </label>
+      <label>밑면의 각도<output id="glt-a-out"></output><input id="glt-a" type="range" min="20" max="58" step="0.5" value="42" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 260" role="img" aria-label="보석 단면과 빛의 길"><g id="glt-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>임계각</span><strong id="glt-c"></strong></div>
+      <div><span>결과</span><strong id="glt-r"></strong></div>
+      <div><span>돌의 깊이(42°를 1로)</span><strong id="glt-d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>루비의 각도를 30°로 내려 보자. 첫 면에서 빛이 밑으로 샌다. 이것이 창이다. 대신 돌이 얕아 납작한 원석을 살릴 수 있다.</li>
+      <li>각도를 50°로 올려 보자. 첫 면은 튕기지만 둘째 면에서 샌다. 너무 깊은 돌은 가운데가 어둡다.</li>
+      <li>에메랄드로 바꾸면 빛이 돌아오는 각도의 폭이 좁아진다. 다이아몬드는 폭이 훨씬 넓다. 물방울은 어떤 각도로도 거의 안 된다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사. 빛 한 줄기가 위에서 똑바로 들어오고 밑면이 V자 두 면뿐이라고 놓았다. 실제 보석은 수십 개의 면에서 여러 방향의 빛을 다룬다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('glt-sim')) {
+    const s = $('glt-s') as unknown as HTMLSelectElement, a = inp('glt-a');
+    type V = [number, number];
+    const upd = () => {
+      const n = +s.value, th = +a.value * Math.PI / 180, c = Math.asin(1 / n), hw = 120, dep = hw * Math.tan(th), top = 44;
+      const Lp: V = [310 - hw, top], Rp: V = [310 + hw, top], Ap: V = [310, top + dep];
+      const faces: [V, V, string][] = [[Lp, Ap, 'pav'], [Ap, Rp, 'pav'], [Lp, Rp, 'top']];
+      const path: V[] = [[250, 8], [250, top]]; let o: V = [250, top + 1e-6], d: V = [0, 1], res = '안에서 맴돈다', last = -1, out: V | null = null, bounce = 0;
+      for (let k = 0; k < 6; k++) {
+        let best = Infinity, fi = -1;
+        faces.forEach(([p, q], i) => {
+          if (i === last || (k === 0 && i === 2)) return;
+          const ex = q[0] - p[0], ey = q[1] - p[1], det = d[0] * -ey + ex * d[1]; if (Math.abs(det) < 1e-9) return;
+          const t = ((p[0] - o[0]) * -ey + ex * (p[1] - o[1])) / det, u = (d[0] * (p[1] - o[1]) - d[1] * (p[0] - o[0])) / det;
+          if (t > 1e-6 && u >= -1e-6 && u <= 1 + 1e-6 && t < best) { best = t; fi = i; }
+        });
+        if (fi < 0) break;
+        o = [o[0] + d[0] * best, o[1] + d[1] * best]; path.push(o);
+        const [p, q, kind] = faces[fi]; let nx = q[1] - p[1], ny = p[0] - q[0]; const m = Math.hypot(nx, ny); nx /= m; ny /= m;
+        let dot = d[0] * nx + d[1] * ny; if (dot < 0) { nx = -nx; ny = -ny; dot = -dot; }
+        const inc = Math.acos(Math.min(1, dot));
+        if (inc < c) {
+          const st = n * Math.sin(inc), ct = Math.sqrt(1 - st * st), tx = n * (d[0] - dot * nx) + ct * nx, ty = n * (d[1] - dot * ny) + ct * ny;
+          out = [o[0] + tx * 60, o[1] + ty * 60];
+          res = kind === 'top' ? '위로 돌아온다' : bounce === 0 ? '밑으로 샌다(창)' : '옆으로 샌다';
+          break;
+        }
+        bounce++; d = [d[0] - 2 * dot * nx, d[1] - 2 * dot * ny]; last = fi;
+      }
+      if (out) path.push(out);
+      $('glt-s-out').textContent = ''; $('glt-a-out').textContent = `${num(+a.value, 1)}°`;
+      $('glt-c').textContent = `${num(c * 180 / Math.PI, 1)}°`; $('glt-r').textContent = res;
+      $('glt-d').textContent = num(Math.tan(th) / Math.tan(42 * Math.PI / 180), 2);
+      const g = $('glt-draw'); g.innerHTML = '';
+      g.appendChild(el('polygon', { points: [Lp, Rp, Ap].map((v) => v.join(',')).join(' '), fill: 'var(--accent)', 'fill-opacity': .18, stroke: 'var(--accent)', 'stroke-width': 2 }));
+      g.appendChild(el('polyline', { points: path.map((v) => v.join(',')).join(' '), fill: 'none', stroke: res === '위로 돌아온다' ? 'var(--money)' : 'var(--qday)', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+      g.appendChild(el('circle', { cx: 250, cy: 8, r: 5, fill: 'var(--check)' })); g.appendChild(el('text', { x: 262, y: 14 }, '들어온 빛'));
+      g.appendChild(el('text', { x: 610, y: 250, 'text-anchor': 'end' }, res));
+    };
+    s.addEventListener('change', upd); a.addEventListener('input', upd); upd();
+  }
+</script>
