@@ -1,0 +1,50 @@
+---
+// 26장: 아파트 한 채의 계산서. 배합 243/104kg, 바닥 배율 162/84, HUG 2026-11 ㎡당 분양가(공급면적 = 전용 × 4/3), 시멘트 1톤에 석회석 1.15톤 · CO2 0.8톤.
+---
+<div class="sim" id="cema-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>우리 집의 돌 계산서</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>전용면적<output id="cema-a-out"></output><input id="cema-a" type="range" min="39" max="165" step="1" value="84" /></label>
+      <label>바닥 1㎡의 콘크리트<output id="cema-q-out"></output><input id="cema-q" type="range" min="0.4" max="0.75" step="0.002" value="0.494" /></label>
+      <label>시멘트 1톤의 값<output id="cema-p-out"></output><input id="cema-p" type="range" min="6" max="25" step="0.1" value="9.2" /></label>
+      <label>배출권 1톤의 값<output id="cema-e-out"></output><input id="cema-e" type="range" min="0" max="20" step="0.5" value="3" /></label>
+      <label>지역<output></output>
+        <select id="cema-r" class="geo-sel"><option value="619.8" selected>전국 평균 분양가</option><option value="1894.9">서울 평균 분양가</option></select>
+      </label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 170" role="img" aria-label="석회석 정육면체와 분양가 막대"><g id="cema-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>시멘트</span><strong id="cema-c"></strong></div>
+      <div><span>석회석</span><strong id="cema-l"></strong></div>
+      <div><span>시멘트값</span><strong id="cema-w"></strong></div>
+      <div><span>이산화탄소</span><strong id="cema-g"></strong></div>
+      <div><span>배출권까지 다 물면</span><strong id="cema-x"></strong></div>
+      <div><span>분양가의</span><strong id="cema-s"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>시멘트값을 25만 원까지 올려 보자. 지금의 거의 세 배인데 분양가의 1%에 닿지 않는다.</li>
+      <li>배출권을 20만 원까지 올려 보자. 시멘트 회사에는 값이 두 배 넘게 뛰는 일이고, 집에는 0.4%다.</li>
+      <li>지역을 서울로 바꿔 보자. 돌은 그대로인데 몫만 3분의 1로 준다. 나머지는 땅이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 주차장과 계단까지 이 집 몫의 바닥을 전용면적의 1.93배, 공급면적을 1.33배로 놓았다. 배합은 1㎥에 시멘트 243kg인 예시다. 배출권은 무상 할당 없이 모두 산다고 보았다. "분양가의" 칸은 시멘트값과 배출권을 더한 몫이다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('cema-sim')) {
+    const a = inp('cema-a'), q = inp('cema-q'), p = inp('cema-p'), e = inp('cema-e'), r = $('cema-r') as unknown as HTMLSelectElement;
+    const upd = () => {
+      const A = +a.value, vol = A * 162 / 84 * +q.value, c = vol * 0.243, l = c * 1.15, co = c * 0.8, w = c * +p.value, x = w + co * +e.value, home = A * 4 / 3 * +r.value, side = Math.cbrt(l / 2.7);
+      $('cema-a-out').textContent = `${A}㎡`; $('cema-q-out').textContent = `${num(+q.value, 2)}㎥`; $('cema-p-out').textContent = `${num(+p.value, 1)}만 원`; $('cema-e-out').textContent = `${num(+e.value, 1)}만 원`;
+      $('cema-c').textContent = `${num(c, 1)}톤`; $('cema-l').textContent = `${num(l, 1)}톤`; $('cema-w').textContent = `${num(w)}만 원`; $('cema-g').textContent = `${num(co, 1)}톤`; $('cema-x').textContent = `${num(x)}만 원`; $('cema-s').textContent = `${num(x / home * 100, 2)}%`;
+      const g = $('cema-draw'); g.innerHTML = ''; const s = side * 34, y0 = 130, k = s * .35;
+      g.appendChild(el('path', { d: `M40 ${y0} h${s} v${-s} h${-s} z`, fill: 'var(--qday)', opacity: .85 })); g.appendChild(el('path', { d: `M40 ${y0 - s} l${k} ${-k} h${s} l${-k} ${k} z`, fill: 'var(--qday)', opacity: .6 })); g.appendChild(el('path', { d: `M${40 + s} ${y0} l${k} ${-k} v${-s} l${-k} ${k} z`, fill: 'var(--qday)', opacity: .45 }));
+      const m = 40 + s + k + 14, u = 1.7 * 34; g.appendChild(el('circle', { cx: m + 8, cy: y0 - u + 7, r: 7, fill: 'var(--ink-2)' })); g.appendChild(el('path', { d: `M${m + 8} ${y0 - u + 14} v${u * .42} M${m + 8} ${y0 - u + 14 + u * .42} l-7 ${u * .58 - 14} M${m + 8} ${y0 - u + 14 + u * .42} l7 ${u * .58 - 14} M${m - 2} ${y0 - u + 26} h20`, stroke: 'var(--ink-2)', 'stroke-width': 3, fill: 'none' }));
+      g.appendChild(el('text', { x: 40, y: 152 }, `석회석 한 변 ${num(side, 1)}m, 옆은 키 1.7m`));
+      const bx = 290, bw = 300; g.appendChild(el('rect', { x: bx, y: 60, width: bw, height: 26, fill: 'var(--qday-soft)', stroke: 'var(--line)' })); g.appendChild(el('rect', { x: bx, y: 60, width: Math.max(1, bw * x / home), height: 26, fill: 'var(--qday)' }));
+      const eok = Math.floor(home / 10000), rest = Math.round(home % 10000 / 100) * 100; g.appendChild(el('text', { x: bx, y: 50 }, `분양가 ${eok}억 ${rest ? num(rest) + '만 ' : ''}원`)); g.appendChild(el('text', { x: bx, y: 106 }, '왼쪽 끝의 가는 줄이 시멘트와 배출권'));
+    };
+    [a, q, p, e].forEach((i) => i.addEventListener('input', upd)); r.addEventListener('change', upd); upd();
+  }
+</script>

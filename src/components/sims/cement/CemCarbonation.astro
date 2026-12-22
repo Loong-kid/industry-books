@@ -1,0 +1,48 @@
+---
+// 13장: 탄산화 깊이 = k * sqrt(년). k: 치밀 1, 성긴 5mm/√년 (Understanding Cement의 1년 깊이 1~5mm).
+---
+<div class="sim" id="cemc-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>석회석으로 돌아가는 벽</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>콘크리트의 치밀함<output id="cemc-k-out"></output><input id="cemc-k" type="range" min="1" max="7" step="0.25" value="4" /></label>
+      <label>철근을 덮은 두께<output id="cemc-c-out"></output><input id="cemc-c" type="range" min="10" max="60" step="1" value="30" /></label>
+      <label>건물의 나이<output id="cemc-y-out"></output><input id="cemc-y" type="range" min="1" max="120" step="1" value="30" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 190" role="img" aria-label="벽 단면에서 탄산화된 깊이와 철근의 자리"><g id="cemc-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>탄산화 깊이</span><strong id="cemc-d"></strong></div>
+      <div><span>철근에 닿는 때</span><strong id="cemc-t"></strong></div>
+      <div><span>두께를 1cm 빼먹으면</span><strong id="cemc-m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>두께를 30mm에서 20mm로 줄여 보자. 고작 1cm인데 닿는 때가 절반 아래로 당겨진다.</li>
+      <li>두께를 그대로 두고 치밀함을 7에서 2로 바꿔 보자. 물을 덜 탄 콘크리트가 두꺼운 콘크리트보다 힘이 세다.</li>
+      <li>나이를 30년에서 120년으로 옮겨 보자. 시간은 네 배인데 깊이는 두 배다. 제곱근의 모양이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 깊이 = 계수 × √년. 비를 맞는지, 페인트가 있는지, 소금기가 있는지에 따라 실제 속도는 몇 배씩 다르다. 닿은 뒤에도 녹이 콘크리트를 깨기까지 몇 해가 더 걸린다. 건물 진단에 쓸 수 없다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('cemc-sim')) {
+    const k = inp('cemc-k'), c = inp('cemc-c'), y = inp('cemc-y');
+    const yr = (v: number) => v > 999 ? '1,000년 넘음' : `${num(v)}년`;
+    const upd = () => {
+      const K = +k.value, C = +c.value, Yr = +y.value, dep = K * Math.sqrt(Yr), t = (C / K) ** 2, t1 = (Math.max(C - 10, 0) / K) ** 2, hit = dep >= C;
+      $('cemc-k-out').textContent = `1년에 ${num(K, 2)}mm`; $('cemc-c-out').textContent = `${C}mm`; $('cemc-y-out').textContent = `${Yr}년`;
+      $('cemc-d').textContent = `${num(dep, 1)}mm`; $('cemc-t').textContent = yr(t); $('cemc-m').textContent = yr(t1);
+      const g = $('cemc-draw'); g.innerHTML = ''; const s = 6.4;
+      g.appendChild(el('rect', { x: 60, y: 24, width: 100 * s / 1.25, height: 110, fill: 'var(--qday-soft)', stroke: 'var(--line)' }));
+      const dw = Math.min(dep, 100) * s / 1.25;
+      g.appendChild(el('rect', { x: 60, y: 24, width: dw, height: 110, fill: 'var(--ink-3)', opacity: .45 }));
+      const cx = 60 + C * s / 1.25;
+      g.appendChild(el('circle', { cx: cx + 10, cy: 79, r: 10, fill: hit ? 'var(--qday)' : 'var(--ink-2)' }));
+      g.appendChild(el('text', { x: cx + 28, y: 83 }, hit ? '철근: 녹슬기 시작' : '철근: 안전'));
+      g.appendChild(el('text', { x: 54, y: 82, 'text-anchor': 'end' }, '바깥'));
+      [0, 20, 40, 60, 80, 100].forEach((v) => g.appendChild(el('text', { x: 60 + v * s / 1.25, y: 152, 'text-anchor': 'middle' }, `${v}`)));
+      g.appendChild(el('text', { x: 60, y: 172 }, `겉에서부터의 깊이(mm). 어두운 곳이 탄산화된 자리`));
+    };
+    [k, c, y].forEach((e) => e.addEventListener('input', upd)); upd();
+  }
+</script>

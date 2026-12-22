@@ -1,0 +1,49 @@
+---
+// 20장: 두 공장 사이의 땅 나누기. 운임은 2026년 안전운임 왕복 100km · 26톤 21만 1,400원에서 편도 1km · 1톤 163원.
+---
+<div class="sim" id="cemh-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>트럭이 긋는 국경</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>우리 공장의 원가<output id="cemh-a-out"></output><input id="cemh-a" type="range" min="60" max="110" step="1" value="80" /></label>
+      <label>이웃 공장의 원가<output id="cemh-b-out"></output><input id="cemh-b" type="range" min="60" max="110" step="1" value="80" /></label>
+      <label>두 공장의 거리<output id="cemh-d-out"></output><input id="cemh-d" type="range" min="50" max="400" step="10" value="200" /></label>
+      <label>현장의 자리(우리 공장에서)<output id="cemh-x-out"></output><input id="cemh-x" type="range" min="0" max="100" step="1" value="20" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 230" role="img" aria-label="두 공장에서 현장까지의 도착 원가"><g id="cemh-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>우리가 닿는 원가</span><strong id="cemh-ca"></strong></div>
+      <div><span>이웃이 닿는 원가</span><strong id="cemh-cb"></strong></div>
+      <div><span>우리가 남길 수 있는 최대</span><strong id="cemh-m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>현장을 우리 공장 문 앞(0km)으로 옮겨 보자. 이웃이 오려면 운임을 다 물어야 하니, 그만큼이 우리의 힘이다.</li>
+      <li>이웃 공장을 50km로 당겨 보자. 같은 자리에서 남길 수 있는 돈이 확 준다. 중국의 공장들이 이런 처지다.</li>
+      <li>거리를 400km로 벌려 보자. 미국 내륙의 모습이다. 우리 원가가 10만 원이어도 가까운 현장에서는 남는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 1톤 · 1km에 163원으로 놓았다(2026년 안전운임의 왕복 100km 값을 편도로 나눔). 실제로는 먼 거리의 단가가 더 싸고, 철도와 배가 있으며, 이웃과 다투지 않기로 짜면 법을 어기는 것이다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('cemh-sim')) {
+    const a = inp('cemh-a'), b = inp('cemh-b'), d = inp('cemh-d'), x = inp('cemh-x'), f = 0.163;
+    const won = (v: number) => `${num(Math.round(v * 10) * 100)}원`;
+    const upd = () => {
+      const A = +a.value, B = +b.value, D = +d.value, P = +x.value / 100 * D, ca = A + f * P, cb = B + f * (D - P), m = cb - ca;
+      $('cemh-a-out').textContent = won(A); $('cemh-b-out').textContent = won(B); $('cemh-d-out').textContent = `${D}km`; $('cemh-x-out').textContent = `${num(P)}km`;
+      $('cemh-ca').textContent = won(ca); $('cemh-cb').textContent = won(cb); $('cemh-m').textContent = m > 0 ? won(m) : '없음(이웃이 더 싸다)';
+      const g = $('cemh-draw'); g.innerHTML = ''; const X = (v: number) => 60 + v / D * 500, Y = (v: number) => 190 - (v - 50) / 130 * 165;
+      const bd = Math.max(0, Math.min(D, (B - A + f * D) / (2 * f)));
+      g.appendChild(el('rect', { x: X(0), y: 20, width: X(bd) - X(0), height: 170, fill: 'var(--qday-soft)' }));
+      [60, 100, 140, 180].forEach((v) => { g.appendChild(el('line', { x1: 60, y1: Y(v), x2: 560, y2: Y(v), stroke: 'var(--line)' })); g.appendChild(el('text', { x: 54, y: Y(v) + 4, 'text-anchor': 'end' }, `${v / 10}만`)); });
+      g.appendChild(el('line', { x1: X(0), y1: Y(A), x2: X(D), y2: Y(A + f * D), stroke: 'var(--qday)', 'stroke-width': 2.5 }));
+      g.appendChild(el('line', { x1: X(0), y1: Y(B + f * D), x2: X(D), y2: Y(B), stroke: 'var(--ink-3)', 'stroke-width': 2.5 }));
+      g.appendChild(el('line', { x1: X(P), y1: Y(ca), x2: X(P), y2: Y(cb), stroke: 'var(--ink-2)', 'stroke-dasharray': '3 3' }));
+      g.appendChild(el('circle', { cx: X(P), cy: Y(ca), r: 6, fill: 'var(--qday)' })); g.appendChild(el('circle', { cx: X(P), cy: Y(cb), r: 5, fill: 'var(--ink-3)' }));
+      g.appendChild(el('text', { x: 60, y: 210 }, '우리 공장')); g.appendChild(el('text', { x: 560, y: 210, 'text-anchor': 'end' }, '이웃 공장'));
+      g.appendChild(el('text', { x: 310, y: 226, 'text-anchor': 'middle' }, `칠한 곳이 우리 땅: ${num(bd)}km까지`));
+    };
+    [a, b, d, x].forEach((e) => e.addEventListener('input', upd)); upd();
+  }
+</script>

@@ -1,0 +1,64 @@
+---
+// 16장: 배합 → 시멘트 1톤의 이산화탄소. 계수(kg/t): 클링커 830(공정 510 + 연료 320), 구운 점토 250, 슬래그 50, 석탄재 10, 석회석 가루 10, 석고 5. 분쇄 전기는 뺐다.
+---
+<div class="sim" id="cemm-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>클링커를 덜 넣어 보기</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>보기<output></output>
+        <select id="cemm-p" class="geo-sel">
+          <option value="0,0,0,0">섞지 않음</option>
+          <option value="5,0,0,5" selected>한국 1종(상한 10%)</option>
+          <option value="0,0,0,13">미국 석회석 시멘트</option>
+          <option value="0,0,30,15">LC3</option>
+          <option value="60,0,0,0">바닷가용 슬래그 시멘트</option>
+        </select>
+      </label>
+      <label>고로 슬래그<output id="cemm-s-out"></output><input id="cemm-s" type="range" min="0" max="70" step="1" value="5" /></label>
+      <label>석탄재<output id="cemm-f-out"></output><input id="cemm-f" type="range" min="0" max="35" step="1" value="0" /></label>
+      <label>구운 점토<output id="cemm-c-out"></output><input id="cemm-c" type="range" min="0" max="35" step="1" value="0" /></label>
+      <label>석회석 가루<output id="cemm-l-out"></output><input id="cemm-l" type="range" min="0" max="35" step="1" value="5" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 110" role="img" aria-label="배합 비율과 이산화탄소 막대"><g id="cemm-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>클링커</span><strong id="cemm-k"></strong></div>
+      <div><span>1톤의 이산화탄소</span><strong id="cemm-e"></strong></div>
+      <div><span>섞지 않은 것보다</span><strong id="cemm-r"></strong></div>
+    </div>
+    <p id="cemm-n" class="sim-assume" aria-live="polite"></p>
+    <ol class="sim-try">
+      <li>"한국 1종"에서 "미국 석회석 시멘트"로 바꿔 보자. 몇 %지만 새 설비 없이 되는 감축이다.</li>
+      <li>LC3를 골라 보자. 굽는 점토에서도 탄소가 나오지만 클링커의 3분의 1도 안 된다.</li>
+      <li>슬래그를 60%로 올리면 숫자는 가장 좋다. 아래 글을 읽어 보자. 모두가 그렇게 하기에는 슬래그가 없다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 석고 4%를 늘 넣고, 분쇄와 운송은 뺐다. 슬래그와 석탄재의 탄소는 제철소와 발전소의 몫으로 보는 업계의 셈을 따랐다. 이 셈 자체에도 다툼이 있다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('cemm-sim')) {
+    const p = $('cemm-p') as unknown as HTMLSelectElement, ids = ['s', 'f', 'c', 'l'].map((i) => inp(`cemm-${i}`));
+    const ef = [50, 10, 250, 10], nm = ['슬래그', '석탄재', '점토', '석회석'];
+    const upd = () => {
+      let v = ids.map((i) => +i.value); const sum = v.reduce((a, b) => a + b, 0);
+      if (sum > 76) { v = v.map((x) => Math.floor(x * 76 / sum)); ids.forEach((i, n) => (i.value = String(v[n]))); }
+      const add = v.reduce((a, b) => a + b, 0), k = 96 - add, e = k * 8.3 + v.reduce((a, b, i) => a + b * ef[i] / 100, 0) + .2, base = 96 * 8.3 + .2;
+      ['s', 'f', 'c', 'l'].forEach((i, n) => ($(`cemm-${i}-out`).textContent = `${v[n]}%`));
+      $('cemm-k').textContent = `${k}%`; $('cemm-e').textContent = `${num(e)}kg`; const cut = Math.round((1 - e / base) * 100); $('cemm-r').textContent = cut ? `-${cut}%` : '그대로';
+      const msg: string[] = [];
+      if (v[0] > 8) msg.push('세계의 모든 시멘트에 슬래그를 이만큼 넣을 수는 없다. 슬래그는 클링커의 5~8%만큼만 나온다.');
+      if (v[1] > 15) msg.push('석탄 발전이 줄어드는 나라에서는 석탄재를 이만큼 구하기 어렵다.');
+      if (v[3] > 15 && v[2] < 10) msg.push('구운 점토 없이 석회석 가루만 15%를 넘기면 풀이 묽어져 강도가 떨어진다.');
+      if (k < 45) msg.push('클링커가 적어 일찍 굳지 않는다. 겨울 공사와 높은 건물에는 맞지 않는다.');
+      $('cemm-n').textContent = msg.join(' ') || '재료를 구하기 쉽고 보통 공사에 쓸 만한 배합이다.';
+      const g = $('cemm-draw'); g.innerHTML = ''; let x = 30; const W = 5.6;
+      ([[k, '클링커', 'var(--qday)', 1], ...v.map((a, i) => [a, nm[i], i % 2 ? 'var(--ink-3)' : 'var(--ink-2)', [.7, .8, .45, .5][i]]), [4, '석고', 'var(--line)', 1]] as [number, string, string, number][]).forEach(([a, n, c, o]) => {
+        if (!a) return; g.appendChild(el('rect', { x, y: 34, width: a * W, height: 32, fill: c, opacity: o, stroke: 'var(--line)' }));
+        if (a * W > 38) g.appendChild(el('text', { x: x + a * W / 2, y: 26, 'text-anchor': 'middle' }, n)); x += a * W;
+      });
+      g.appendChild(el('rect', { x: 30, y: 82, width: e / base * 560, height: 10, fill: 'var(--qday)' })); g.appendChild(el('text', { x: 30, y: 107 }, `이산화탄소 ${num(e)}kg`));
+    };
+    p.addEventListener('change', () => { p.value.split(',').forEach((v, i) => (ids[i].value = v)); upd(); });
+    ids.forEach((e) => e.addEventListener('input', upd)); upd();
+  }
+</script>

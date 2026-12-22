@@ -1,0 +1,53 @@
+---
+// 10장: 가마 종류와 연료 → 클링커 1톤의 열 · 석탄 · 이산화탄소. 열 원단위 UNIDO · IEA · 세계은행, 석탄 94.6kgCO2/GJ · 25GJ/t(교과서 값), 폐플라스틱은 같은 열에서 21% 적음(대한경제), 공정 배출 0.51t.
+---
+<div class="sim" id="cemk-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>클링커 1톤의 불과 탄소</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>가마<output></output>
+        <select id="cemk-t" class="geo-sel">
+          <option value="6.3">긴 습식 가마(6.3GJ)</option>
+          <option value="3.6" selected>세계 평균(3.6GJ)</option>
+          <option value="2.93">최고 수준(2.93GJ)</option>
+          <option value="1.75">이론 한계(1.75GJ)</option>
+        </select>
+      </label>
+      <label>폐기물 연료의 몫<output id="cemk-w-out"></output><input id="cemk-w" type="range" min="0" max="100" step="5" value="35" /></label>
+      <label>탄소 없는 열의 몫<output id="cemk-z-out"></output><input id="cemk-z" type="range" min="0" max="100" step="5" value="0" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 120" role="img" aria-label="클링커 1톤의 이산화탄소를 석회석 · 석탄 · 폐기물로 나눈 막대"><g id="cemk-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>석탄</span><strong id="cemk-coal"></strong></div>
+      <div><span>이산화탄소</span><strong id="cemk-co2"></strong></div>
+      <div><span>그 가운데 석회석에서</span><strong id="cemk-p"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>가마를 습식에서 최고 수준으로 바꿔 보자. 불에서 나온 몫은 절반 아래로 줄지만 석회석의 몫은 꿈쩍하지 않는다.</li>
+      <li>폐기물의 몫을 35%(한국)에서 90%(오스트리아 수준)로 올려 보자. 석탄은 크게 줄어도 이산화탄소는 조금만 준다.</li>
+      <li>탄소 없는 열을 100%로 올려 보자. 연료를 완전히 끊어도 절반 넘게 남는다. 이것이 18장이 필요한 까닭이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 석탄 1톤은 25GJ, 1GJ에 이산화탄소 94.6kg으로 놓았다. 폐기물은 같은 열에서 21% 적게 낸다고 보았고, 소각을 대신한 효과와 전기는 뺐다. 탄소 없는 열을 먼저 채우고 남은 몫을 폐기물과 석탄이 나눈다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('cemk-sim')) {
+    const t = $('cemk-t') as unknown as HTMLSelectElement, w = inp('cemk-w'), z = inp('cemk-z');
+    const upd = () => {
+      const g = +t.value, zero = +z.value / 100, waste = Math.min(+w.value / 100, 1 - zero), coal = Math.max(0, 1 - zero - waste);
+      const cc = g * coal * 94.6, cw = g * waste * 94.6 * 0.79, tot = 510 + cc + cw;
+      $('cemk-w-out').textContent = `${num(waste * 100)}%`; $('cemk-z-out').textContent = `${num(zero * 100)}%`;
+      $('cemk-coal').textContent = `${num(g * coal / 25 * 1000)}kg`; $('cemk-co2').textContent = `${num(tot)}kg`; $('cemk-p').textContent = `${num(510 / tot * 100)}%`;
+      const d = $('cemk-draw'); d.innerHTML = ''; const k = 560 / 1150; let x = 30;
+      ([[510, 'var(--qday)', '석회석'], [cc, 'var(--ink-3)', '석탄'], [cw, 'var(--ink-2)', '폐기물']] as [number, string, string][]).forEach(([v, c, n]) => {
+        if (v <= 0) return; d.appendChild(el('rect', { x, y: 34, width: v * k, height: 34, fill: c, opacity: n === '폐기물' ? .55 : 1 }));
+        if (v * k > 34) d.appendChild(el('text', { x: x + v * k / 2, y: 26, 'text-anchor': 'middle' }, n));
+        if (v * k > 34) d.appendChild(el('text', { x: x + v * k / 2, y: 86, 'text-anchor': 'middle' }, `${num(v)}kg`)); x += v * k;
+      });
+      d.appendChild(el('line', { x1: 30, y1: 100, x2: 590, y2: 100, stroke: 'var(--line)' }));
+      d.appendChild(el('text', { x: 590, y: 116, 'text-anchor': 'end' }, '1,150kg'));
+    };
+    t.addEventListener('change', upd); [w, z].forEach((e) => e.addEventListener('input', upd)); upd();
+  }
+</script>
