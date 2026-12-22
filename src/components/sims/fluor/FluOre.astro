@@ -1,0 +1,43 @@
+---
+// 5장: 품위 · 회수율 · 석영 → 산급 1톤에 드는 광석과 불산 수율. 석영 1kg이 불산 1.33kg을 먹는다(SiO2 + 4HF).
+---
+<div class="sim" id="fluo-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>광석에서 산급까지, 그리고 불산까지</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>광석의 형석 품위<output id="fluo-g-out"></output><input id="fluo-g" type="range" min="10" max="70" step="1" value="35" /></label>
+      <label>선광에서 건지는 몫<output id="fluo-r-out"></output><input id="fluo-r" type="range" min="50" max="92" step="1" value="78" /></label>
+      <label>정광에 남은 석영<output id="fluo-q-out"></output><input id="fluo-q" type="range" min="0.2" max="6" step="0.1" value="1" /></label>
+      <label>매장량(광석)<output id="fluo-m-out"></output><input id="fluo-m" type="range" min="5" max="200" step="5" value="35" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 120" role="img" aria-label="광석에서 산급 형석과 버리는 돌의 비율"><g id="fluo-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>산급 1톤에 드는 광석</span><strong id="fluo-o"></strong></div>
+      <div><span>석영이 먹는 불산</span><strong id="fluo-h"></strong></div>
+      <div><span>온산 공장(11만 톤/년)을</span><strong id="fluo-y"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>매장량을 35만 톤에 두고 품위를 70%까지 올려 보자. 춘천의 35만 톤이 광석의 무게라면 온산을 몇 해나 먹일 수 있는지 보자.</li>
+      <li>석영을 1%에서 5%로 올려 보자. 고작 4%의 불순물이 불산을 얼마나 빼앗는지 보자. 97%라는 문턱의 까닭이다.</li>
+      <li>품위를 낮추고 회수율을 높여 보자. 품위 반이면 광석이 두 배 든다. 치우는 돌도 두 배다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 정광의 순도를 97%로 놓았다. 실제로는 석회석과 섞인 광석일수록 회수율이 떨어지고, 품위가 낮으면 회수율도 함께 내려간다. 매장량은 모두 캘 수 있다고 보았다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('fluo-sim')) {
+    const g = inp('fluo-g'), r = inp('fluo-r'), q = inp('fluo-q'), m = inp('fluo-m');
+    const upd = () => {
+      const G = +g.value / 100, R = +r.value / 100, Q = +q.value, M = +m.value, ore = 0.97 / (G * R), con = M / ore, y = con / 11;
+      $('fluo-g-out').textContent = `${g.value}%`; $('fluo-r-out').textContent = `${r.value}%`; $('fluo-q-out').textContent = `${num(Q, 1)}%`; $('fluo-m-out').textContent = `${M}만 톤`;
+      $('fluo-o').textContent = `${num(ore, 1)}톤`; $('fluo-h').textContent = `${num(2.2 * Q * 1.33, 1)}%`; $('fluo-y').textContent = y >= 1 ? `${num(y, 1)}년` : `${num(y * 12, 1)}달`;
+      const d = $('fluo-draw'); d.innerHTML = ''; const W = 560, a = W / ore, lost = W * (G / 0.97 - 1 / ore);
+      ([[a, 'var(--qday)', 1, '산급 형석'], [Math.max(lost, 0), 'var(--qday)', .4, '놓친 형석'], [W - a - Math.max(lost, 0), 'var(--ink-3)', .5, '버리는 돌']] as [number, string, number, string][]).reduce((x, [w, c, o, n]) => {
+        if (w > 0) d.appendChild(el('rect', { x, y: 40, width: w, height: 36, fill: c, opacity: o })); if (w > 62) d.appendChild(el('text', { x: x + w / 2, y: 30, 'text-anchor': 'middle' }, n)); return x + w;
+      }, 30);
+      d.appendChild(el('text', { x: 30, y: 100 }, `광석 ${num(ore, 1)}톤에서 산급 1톤 · 이 광산 전체로는 산급 ${num(con, 1)}만 톤`));
+    };
+    [g, r, q, m].forEach((e) => e.addEventListener('input', upd)); upd();
+  }
+</script>

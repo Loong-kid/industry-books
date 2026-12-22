@@ -1,0 +1,47 @@
+---
+// 22장: 전기차 한 대의 형석. 불소 → HF(×1.0528) → 잃는 몫 25% → 형석 2.2배. PVDF 60g/kWh.
+---
+<div class="sim" id="flue-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>우리 차의 불소 계산서</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>배터리<output id="flue-b-out"></output><input id="flue-b" type="range" min="0" max="120" step="5" value="80" /></label>
+      <label>1kWh의 소금(LiPF₆)<output id="flue-s-out"></output><input id="flue-s" type="range" min="40" max="150" step="5" value="100" /></label>
+      <label>양극의 풀<output></output>
+        <select id="flue-p" class="geo-sel"><option value="0.0625" selected>PVDF</option><option value="0">불소 없는 풀</option></select>
+      </label>
+      <label>새로 녹인 알루미늄<output id="flue-a-out"></output><input id="flue-a" type="range" min="0" max="400" step="10" value="200" /></label>
+      <label>냉매<output></output>
+        <select id="flue-r" class="geo-sel"><option value="0.667" selected>R-1234yf</option><option value="0.745">R-134a</option><option value="0">프로판이나 이산화탄소</option></select>
+      </label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 190" role="img" aria-label="쓰임별 형석의 무게"><g id="flue-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>형석</span><strong id="flue-t"></strong></div>
+      <div><span>값</span><strong id="flue-w"></strong></div>
+      <div><span>차에 남는 몫</span><strong id="flue-k"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>배터리를 0으로 내려 보자. 휘발유차에도 불소가 든다. 냉매와 알루미늄과 봉인이다. 배터리가 얼마를 더하는지 보자.</li>
+      <li>불소 없는 풀과 불소 없는 냉매를 함께 골라 보자. 그래도 4분의 3이 남는다. 소금이 버티고 있기 때문이다.</li>
+      <li>모든 막대를 오른쪽 끝으로 밀어 보자. 그래도 값은 10만 원에 못 미친다. 이 돌의 위험은 값에 보이지 않는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 만드는 동안 잃는 불소 25%를 더하고, 불산 1톤에 형석 2.2톤으로 놓았다. 강철 900kg에 야금급 3kg, 봉인 · 호스 · 전선의 불소 수지 1.5kg, 냉매 0.85kg은 고정했다. 형석은 1톤 547달러, 1달러 1,332원이다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('flue-sim')) {
+    const b = inp('flue-b'), s = inp('flue-s'), a = inp('flue-a'), p = $('flue-p') as unknown as HTMLSelectElement, r = $('flue-r') as unknown as HTMLSelectElement;
+    const spar = (f: number) => f * 1.0528 * 1.25 * 2.2;
+    const upd = () => {
+      const B = +b.value, salt = spar(B * +s.value / 1000 * 0.75), pv = spar(B * +p.value * 0.594), al = +a.value * 0.02 * 0.714 * 2.2, st = 3, pl = spar(1.5 * 0.76), rf = spar(0.85 * +r.value), tot = salt + pv + al + st + pl + rf;
+      $('flue-b-out').textContent = `${B}kWh`; $('flue-s-out').textContent = `${s.value}g`; $('flue-a-out').textContent = `${a.value}kg`;
+      $('flue-t').textContent = `${num(tot)}kg`; $('flue-w').textContent = `${num(Math.round(tot * 0.547 * 1332 / 1000) * 1000)}원`; $('flue-k').textContent = `${num((salt + pv + pl + rf) / tot * 100)}%`;
+      const g = $('flue-draw'); g.innerHTML = ''; const k = 400 / 45;
+      ([['전해질 소금', salt, 1], ['양극의 풀', pv, 1], ['알루미늄', al, 0], ['강철', st, 0], ['봉인 · 호스 · 전선', pl, 1], ['냉매', rf, 1]] as [string, number, number][]).forEach(([n, v, keep], i) => { const y = 6 + i * 29; g.appendChild(el('text', { x: 124, y: y + 15, 'text-anchor': 'end' }, n)); g.appendChild(el('rect', { x: 132, y, width: Math.max(1, v * k), height: 20, fill: keep ? 'var(--qday)' : 'var(--ink-3)', opacity: keep ? 1 : .55 })); g.appendChild(el('text', { x: 138 + v * k, y: y + 15 }, `${num(v, 1)}kg`)); });
+      g.appendChild(el('text', { x: 132, y: 186 }, '붉은 막대는 차에 남고 회색은 만들 때 떠난다'));
+    };
+    [b, s, a].forEach((e) => e.addEventListener('input', upd)); [p, r].forEach((e) => e.addEventListener('change', upd)); upd();
+  }
+</script>

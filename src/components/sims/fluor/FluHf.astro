@@ -1,0 +1,43 @@
+---
+// 6장: 형석 · 황산값 → 무수불산 원가. 2.2톤 · 2.6톤, 그 밖(연료 · 인건비 · 감가 · 석고 처리) 2,500위안 가정. 황산 900(2026년 초) → 2,100(4월)은 The Elec · SunSirs.
+---
+<div class="sim" id="fluh-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>불산 1톤의 값은 어디서 오나</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>산급 형석 1톤<output id="fluh-f-out"></output><input id="fluh-f" type="range" min="1200" max="6000" step="50" value="3650" /></label>
+      <label>황산 1톤<output id="fluh-s-out"></output><input id="fluh-s" type="range" min="200" max="3000" step="50" value="900" /></label>
+      <label>그 밖의 비용<output id="fluh-o-out"></output><input id="fluh-o" type="range" min="1000" max="6000" step="100" value="2500" /></label>
+      <label>불산 판매가<output id="fluh-p-out"></output><input id="fluh-p" type="range" min="8000" max="22000" step="100" value="14800" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 120" role="img" aria-label="불산 원가의 구성"><g id="fluh-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>원가</span><strong id="fluh-c"></strong></div>
+      <div><span>원가에서 황산의 몫</span><strong id="fluh-r"></strong></div>
+      <div><span>1톤을 팔면</span><strong id="fluh-m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>황산을 900위안에서 2,100위안으로 올려 보자. 2026년 봄에 벌어진 일이다. 형석은 그대로인데 원가가 얼마나 뛰는지 보자.</li>
+      <li>그 상태에서 판매가를 1만 2,700위안(2025년 말 값)으로 내려 보자. 후성이 설비를 세웠던 까닭을 짐작할 수 있다.</li>
+      <li>형석을 6,000위안으로 올려 보자. 돌값이 1.6배가 되어도 불산은 그만큼 오르지 않는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 단위는 위안이다. 그 밖의 비용(연료 · 인건비 · 설비 · 석고 처리)은 공개된 값을 찾지 못해 가정했다. 회사마다 황산을 스스로 만드는지에 따라 원가가 크게 다르다. 업계가 말한 황산의 몫(보통 30%, 2026년 봄 50% 넘게)보다 낮게 나오는데, 황산을 웃돈을 주고 사는 공장이거나 원단위가 다를 수 있다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('fluh-sim')) {
+    const f = inp('fluh-f'), s = inp('fluh-s'), o = inp('fluh-o'), p = inp('fluh-p');
+    const upd = () => {
+      const F = +f.value * 2.2, S = +s.value * 2.6, O = +o.value, P = +p.value, c = F + S + O, m = P - c;
+      ([['f', f], ['s', s], ['o', o], ['p', p]] as [string, HTMLInputElement][]).forEach(([i, e]) => ($(`fluh-${i}-out`).textContent = `${num(+e.value)}위안`));
+      $('fluh-c').textContent = `${num(c)}위안`; $('fluh-r').textContent = `${num(S / c * 100)}%`; $('fluh-m').textContent = m >= 0 ? `${num(m)}위안 남는다` : `${num(-m)}위안 밑진다`;
+      const d = $('fluh-draw'); d.innerHTML = ''; const k = 560 / 27000;
+      ([[F, 'var(--qday)', 1, '형석'], [S, 'var(--ink-2)', .75, '황산'], [O, 'var(--ink-3)', .5, '그 밖']] as [number, string, number, string][]).reduce((x, [w, cc, op, n]) => {
+        d.appendChild(el('rect', { x, y: 40, width: w * k, height: 34, fill: cc, opacity: op })); if (w * k > 26) d.appendChild(el('text', { x: x + w * k / 2, y: 30, 'text-anchor': 'middle' }, n)); return x + w * k;
+      }, 30);
+      const X = 30 + P * k; d.appendChild(el('line', { x1: X, y1: 34, x2: X, y2: 88, stroke: 'var(--ink)', 'stroke-width': 2 })); d.appendChild(el('text', { x: X, y: 104, 'text-anchor': 'middle' }, `판매가 ${num(P)}`));
+    };
+    [f, s, o, p].forEach((e) => e.addEventListener('input', upd)); upd();
+  }
+</script>

@@ -36,6 +36,7 @@
 | 광물과 금속 | [지질학](https://loong-kid.github.io/industry-books/geology/) | 바탕 지질학. 왜 거기에 묻혀 있나, 북한산 화강암이 들려주는 46억 년 |
 | 광물과 금속 | [보석](https://loong-kid.github.io/industry-books/gems/) | 1센트에서 119만 달러까지, 같은 루비의 1억 배 |
 | 광물과 금속 | [석회석과 시멘트](https://loong-kid.github.io/industry-books/cement/) | 1kg에 92원짜리 돌이 인류가 만든 물건의 절반이 되기까지 |
+| 광물과 금속 | [형석과 불소](https://loong-kid.github.io/industry-books/fluorspar/) | 3만 원어치 돌이 배터리와 에어컨과 칩을 멈춘다 |
 | 광물과 금속 | [구리](https://loong-kid.github.io/industry-books/copper/) | 전기가 지나가는 금속, 1만 년과 다음 10년 |
 | 광물과 금속 | [알루미늄](https://loong-kid.github.io/industry-books/aluminum/) | 고체가 된 전기, 은보다 비쌌던 금속에서 캔까지 |
 | 광물과 금속 | [금](https://loong-kid.github.io/industry-books/gold/) | 녹슬지 않는 돈, 3,300톤의 광산과 22만 톤의 장부 |

@@ -1,0 +1,41 @@
+---
+// 19장: 한국의 불화수소(HS 2811.11) 수입, UN Comtrade 2026-12-22 조회. 2018~2023 합계는 보고값, 2024 · 2025 는 나라별 합.
+---
+<div class="sim" id="flui-sim">
+  <div class="sim-head"><span class="tag">그래프</span><h4>한국이 들여온 불화수소, 2018~2025년</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls"><label>해<output id="flui-y-out"></output><input id="flui-y" type="range" min="0" max="7" step="1" value="2" /></label></div>
+    <svg class="geo-svg" viewBox="0 0 620 250" role="img" aria-label="연도별 불화수소 수입량을 중국 일본 대만으로 나눈 누적 막대"><g id="flui-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>중국</span><strong id="flui-c"></strong></div>
+      <div><span>일본</span><strong id="flui-j"></strong></div>
+      <div><span>형석으로 치면</span><strong id="flui-f"></strong></div>
+    </div>
+    <p id="flui-n" class="sim-assume" aria-live="polite"></p>
+    <ol class="sim-try">
+      <li>2018년과 2020년을 견줘 보자. 일본의 칸이 거의 사라졌는데 막대 전체는 5분의 1만 줄었다. 줄어든 자리를 중국이 메웠다.</li>
+      <li>2022년에서 2025년까지 천천히 옮겨 보자. 일본의 칸이 다시 자란다. 그래도 2018년의 절반이 안 된다.</li>
+      <li>온산의 공장(5만 톤)이 다 돈다면 이 막대가 어디까지 내려올지 짐작해 보자.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">UN Comtrade의 한국 수입 통계(HS 2811.11)다. 공업용과 반도체용, 무수불산과 물에 탄 불산을 가르지 않는다. 2024 · 2025년 합계는 큰 나라들의 값을 더한 것이다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('flui-sim')) {
+    const D: [number, number, number, number, number, string][] = [
+      [2018, 78165, 41528, 4650, 125295, '규제 앞. 셋 중 하나가 일본산이었다.'], [2019, 77722, 23888, 10351, 112818, '7월에 규제 시작. 대만산이 늘어 틈을 메웠다.'],
+      [2020, 89512, 4948, 4812, 99321, '일본산이 두 해 만에 88% 줄었다. 국산 정제가 자리를 잡았다.'], [2021, 97252, 6632, 8272, 113638, '중국산이 86%. 의존이 옮겨 갔다.'],
+      [2022, 97223, 6764, 13288, 117935, '대만산이 가장 많던 해.'], [2023, 77112, 11044, 4533, 94191, '3월에 규제가 풀렸다. 반도체 불황으로 전체가 줄었다.'],
+      [2024, 86920, 16005, 7988, 111806, '일본산이 돌아왔다. 국내 무수불산 설비는 서 있었다.'], [2025, 88205, 16521, 6186, 111730, '중국 79%, 일본 15%.']];
+    const y = inp('flui-y');
+    const upd = () => {
+      const i = +y.value, r = D[i]; $('flui-y-out').textContent = `${r[0]}년`; $('flui-c').textContent = `${num(r[1])}톤(${num(r[1] / r[4] * 100)}%)`; $('flui-j').textContent = `${num(r[2])}톤(${num(r[2] / r[4] * 100)}%)`; $('flui-f').textContent = `${num(r[4] * 2.2 / 1e4, 1)}만 톤`; $('flui-n').textContent = r[5];
+      const g = $('flui-draw'); g.innerHTML = ''; const Y = (v: number) => 205 - v / 130000 * 170;
+      [0, 50000, 100000].forEach((v) => { g.appendChild(el('line', { x1: 50, y1: Y(v), x2: 600, y2: Y(v), stroke: 'var(--line)' })); g.appendChild(el('text', { x: 44, y: Y(v) + 4, 'text-anchor': 'end' }, v ? `${v / 1e4}만` : '0')); });
+      ([['중국', 'var(--qday)', 1], ['일본', 'var(--ink-2)', .85], ['대만과 그 밖', 'var(--ink-3)', .4]] as [string, string, number][]).forEach(([n, c, o], k) => { g.appendChild(el('rect', { x: 60 + k * 90, y: 6, width: 12, height: 12, fill: c, opacity: o })); g.appendChild(el('text', { x: 77 + k * 90, y: 17 }, n)); });
+      D.forEach((d, k) => { const x = 66 + k * 67, w = 44, on = k === i ? 1 : .55; let b = 205; ([[d[1], 'var(--qday)', 1], [d[2], 'var(--ink-2)', .85], [d[4] - d[1] - d[2], 'var(--ink-3)', .4]] as [number, string, number][]).forEach(([v, c, o]) => { const h = v / 130000 * 170; b -= h; g.appendChild(el('rect', { x, y: b, width: w, height: h, fill: c, opacity: o * on })); }); g.appendChild(el('text', { x: x + w / 2, y: 224, 'text-anchor': 'middle', 'font-weight': k === i ? 700 : 400 }, String(d[0]))); if (k === i) g.appendChild(el('text', { x: x + w / 2, y: b - 5, 'text-anchor': 'middle', 'font-weight': 700 }, `${num(d[4])}톤`)); });
+    };
+    y.addEventListener('input', upd); upd();
+  }
+</script>

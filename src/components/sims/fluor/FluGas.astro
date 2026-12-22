@@ -1,0 +1,51 @@
+---
+// 10장: 냉매 세대 · 충전량 · 누출 → CO2 환산과 TFA. GWP: IPCC AR6(독일 환경청 표). R-12 는 교과서 값 1만 2천. 승용차 150g/km 가정.
+---
+<div class="sim" id="flug-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>새는 냉매의 무게</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>냉매<output></output>
+        <select id="flug-t" class="geo-sel">
+          <option value="12000,0,1세대 R-12">1세대 R-12</option>
+          <option value="1530,0.2,3세대 R-134a" selected>3세대 R-134a</option>
+          <option value="771,0,3세대 R-32">3세대 R-32</option>
+          <option value="0.5,1,4세대 R-1234yf">4세대 R-1234yf</option>
+          <option value="0.02,0,프로판">불소 없음: 프로판</option>
+          <option value="1,0,이산화탄소">불소 없음: 이산화탄소</option>
+        </select>
+      </label>
+      <label>기계 한 대의 냉매<output id="flug-c-out"></output><input id="flug-c" type="range" min="0.05" max="5" step="0.05" value="0.85" /></label>
+      <label>평생 새는 몫<output id="flug-l-out"></output><input id="flug-l" type="range" min="0" max="100" step="5" value="50" /></label>
+      <label>대수<output id="flug-n-out"></output><input id="flug-n" type="range" min="0" max="7" step="0.5" value="0" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 150" role="img" aria-label="냉매별 이산화탄소 환산량(로그 눈금)"><g id="flug-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>이산화탄소로 치면</span><strong id="flug-e"></strong></div>
+      <div><span>승용차로 달린 거리</span><strong id="flug-k"></strong></div>
+      <div><span>비에 섞이는 TFA</span><strong id="flug-a"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>R-134a에서 R-1234yf로 바꿔 보자. 온난화는 3천분의 1이 되고, 대신 TFA 칸이 채워진다. 문제를 푼 것인지 옮긴 것인지 생각해 보자.</li>
+      <li>대수를 오른쪽 끝(1,000만 대)까지 밀어 보자. 한 대의 1kg이 나라의 숫자가 된다.</li>
+      <li>프로판을 골라 보자. 두 칸 모두 거의 비지만 불에 탄다. 가정용 냉장고는 이미 이쪽으로 갔다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 지수는 100년 기준 IPCC 6차 보고서 값이고 R-12는 어림값이다. R-134a는 20%, R-1234yf는 모두 TFA가 된다고 놓았다. 앞의 비율은 연구마다 7~20%로 다르다. 승용차는 1km에 150g으로 놓았다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('flug-sim')) {
+    const t = $('flug-t') as unknown as HTMLSelectElement, c = inp('flug-c'), l = inp('flug-l'), n = inp('flug-n');
+    const kg = (v: number) => v >= 1e9 ? `${num(v / 1e9, 1)}백만 톤` : v >= 1e6 ? `${num(v / 1e3)}톤` : v >= 1e4 ? `${num(v / 1e3, 1)}톤` : v >= 10 ? `${num(v)}kg` : v >= .1 ? `${num(v, 2)}kg` : v > 0 ? `${num(v * 1000, 2)}g` : '0';
+    const km = (v: number) => v >= 1e8 ? `${num(v / 1e8, 1)}억 km` : v >= 1e4 ? `${num(v / 1e4, 1)}만 km` : `${num(v, v < 10 ? 1 : 0)}km`;
+    const upd = () => {
+      const [g, a] = t.value.split(',').map(Number), N = Math.round(10 ** +n.value), leak = +c.value * +l.value / 100 * N, e = leak * g;
+      $('flug-c-out').textContent = `${num(+c.value, 2)}kg`; $('flug-l-out').textContent = `${l.value}%`; $('flug-n-out').textContent = N >= 1e4 ? `${num(N / 1e4)}만 대` : `${num(N)}대`;
+      const tfa = leak * (a === 0.2 ? 0.2 * 114 / 102 : a); $('flug-e').textContent = kg(e); $('flug-k').textContent = km(e / 0.15); $('flug-a').textContent = kg(tfa);
+      const d = $('flug-draw'); d.innerHTML = ''; const X = (v: number) => 110 + Math.max(0, (Math.log10(Math.max(v, .01)) + 2) / 6.2) * 450;
+      [...t.options].forEach((o, i) => { const [gg, , nm] = o.value.split(','); const y = 8 + i * 23, on = o.value === t.value; d.appendChild(el('text', { x: 104, y: y + 13, 'text-anchor': 'end', 'font-weight': on ? 700 : 400 }, nm.replace(/^\d세대 /, ''))); d.appendChild(el('rect', { x: 110, y, width: Math.max(2, X(+gg) - 110), height: 16, fill: on ? 'var(--qday)' : 'var(--ink-3)', opacity: on ? 1 : .4 })); d.appendChild(el('text', { x: Math.min(X(+gg) + 6, 572), y: y + 13 }, num(+gg, 2))); });
+    };
+    t.addEventListener('change', upd); [c, l, n].forEach((e) => e.addEventListener('input', upd)); upd();
+  }
+</script>
