@@ -1,0 +1,111 @@
+---
+// CPU의 역사 개념도. mode: encode(명령 32비트의 칸) · pipe(다섯 단계 파이프라인과 두 가지 멈춤) · cache(주소를 세 토막으로) · p6(비순차 엔진의 방들)
+interface Props { mode: 'encode' | 'pipe' | 'cache' | 'p6' }
+const { mode } = Astro.props;
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="qf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'qf-ln') => `<line class="${c}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+const head = (x1: number, y1: number, x2: number, y2: number, c = 'qf-ah') => {
+  const a = Math.atan2(y2 - y1, x2 - x1), p = (s: number) => `${(x2 - 8 * Math.cos(a + 0.45 * s)).toFixed(1)} ${(y2 - 8 * Math.sin(a + 0.45 * s)).toFixed(1)}`;
+  return `<path class="${c}" d="M${x2.toFixed(1)} ${y2.toFixed(1)} L${p(1)} L${p(-1)} Z"/>`;
+};
+const arrow = (x1: number, y1: number, x2: number, y2: number, c = 'qf-ln', h = 'qf-ah') => L(x1, y1, x2, y2, c) + head(x1, y1, x2, y2, h);
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+let svg = '', vb = '0 0 640 240', aria = '', cap = '';
+
+if (mode === 'encode') {
+  vb = '0 0 640 172'; aria = '32비트 명령을 여섯 칸으로 나눠 무슨 일인지, 재료와 결과가 어느 레지스터인지 읽는다';
+  const f: [string, string, string, number, string][] = [['0000000', '덧셈', '뺄셈이면 0100000', 7, 'qf-hotbox'], ['00011', 'x3', '둘째 재료', 5, 'qf-key'], ['00010', 'x2', '첫 재료', 5, 'qf-key'], ['000', '덧셈', '종류', 3, 'qf-hotbox'], ['00001', 'x1', '결과 자리', 5, 'qf-key'], ['0110011', '레지스터 계산', '명령의 갈래', 7, 'qf-hotbox']];
+  svg += T(320, 20, 'x1 ← x2 + x3', 'b', 'middle');
+  let x = 12;
+  f.forEach(([b, n, s, w, c]) => { const W = w * 19.25; svg += R(x, 40, W - 4, 44, c, 4) + `<text class="qf-t b" x="${x + W / 2 - 2}" y="67" text-anchor="middle" style="font-family:var(--mono,monospace);letter-spacing:.04em">${b}</text>` + T(x + W / 2 - 2, 106, n, 'b', 'middle') + T(x + W / 2 - 2, 124, s, 'xs', 'middle'); x += W; });
+  svg += T(320, 156, '이어 붙이면 0x003100B3, 십진수로 3,211,443', 'sm', 'middle');
+  cap = '빨간 칸은 "무슨 일을", 파란 칸은 "어느 레지스터로"를 말한다. RISC-V의 덧셈 명령이다. x86은 명령마다 길이가 1~15바이트로 달라 칸의 자리가 고정되어 있지 않다.';
+} else if (mode === 'pipe') {
+  vb = '0 0 640 292'; aria = '명령이 다섯 단계를 겹쳐 지나가고, 읽기 다음과 분기 다음에 빈 칸이 생긴다';
+  const rows: [string, string[]][] = [
+    ['x4 ← 메모리[x2]', ['가', '해', '실', '메', '되']], ['x1 ← x1 + x4', ['', '가', '해', '-', '실', '메', '되']], ['x2 ← x2 + 4', ['', '', '가', '-', '해', '실', '메', '되']], ['x3 ← x3 − 1', ['', '', '', '', '가', '해', '실', '메', '되']],
+    ['x3이 0이 아니면 되돌아감', ['', '', '', '', '', '가', '해', '실', '메', '되']], ['(잘못 가져온 명령)', ['', '', '', '', '', '', '가', '해', 'x']], ['(잘못 가져온 명령)', ['', '', '', '', '', '', '', '가', 'x']], ['x4 ← 메모리[x2]', ['', '', '', '', '', '', '', '', '가', '해', '실', '메']]];
+  const x0 = 172, w = 38;
+  for (let c = 1; c <= 12; c++) svg += T(x0 + (c - 0.5) * w, 16, String(c), 'sm', 'middle');
+  svg += T(8, 16, '박자', 'sm');
+  rows.forEach(([n, s], i) => {
+    const y = 26 + i * 30; svg += T(8, y + 17, n, i === 5 || i === 6 ? 'sm' : 'sm') ;
+    s.forEach((q, k) => { if (!q) return; const X = x0 + k * w; svg += q === '-' ? T(X + w / 2, y + 17, '멈춤', 'xs hot', 'middle') : q === 'x' ? T(X + w / 2, y + 17, '버림', 'xs hot', 'middle') : R(X + 1, y, w - 3, 25, i === 5 || i === 6 ? 'qf-hotbox' : q === '실' ? 'qf-chip' : 'qf-key', 4) + T(X + w / 2 - 0.5, y + 17, q, q === '실' && i !== 5 && i !== 6 ? 'b on' : 'b', 'middle'); });
+  });
+  svg += T(8, 282, '가 = 가져오기, 해 = 해석, 실 = 실행, 메 = 메모리, 되 = 되쓰기', 'sm');
+  cap = '2장의 세 수 더하기에서 되풀이하는 다섯 줄이다. 차례로 하면 25박자인 일을 8박자마다 한 바퀴씩 돈다. 멈춤이 없으면 5박자다.';
+} else if (mode === 'cache') {
+  vb = '0 0 640 236'; aria = '주소를 꼬리표, 묶음 번호, 줄 안의 자리 세 토막으로 나눠 캐시에서 데이터를 찾는다';
+  svg += T(8, 20, '찾는 주소', 'b') + R(8, 30, 300, 38, 'qf-hotbox', 4) + R(310, 30, 150, 38, 'qf-key', 4) + R(462, 30, 150, 38, 'qf-box', 4);
+  svg += T(158, 54, '꼬리표(나머지 위쪽 비트)', 'b', 'middle') + T(385, 54, '묶음 번호 6비트', 'b', 'middle') + T(537, 54, '줄 안의 자리 6비트', 'b', 'middle');
+  const y0 = 104;
+  ['0번 묶음', '1번 묶음', '2번 묶음', '63번 묶음'].forEach((t, i) => { const y = y0 + i * 26 + (i === 3 ? 12 : 0), on = i === 2; svg += T(150, y + 16, t, on ? 'sm acc' : 'sm', 'end'); for (let k = 0; k < 8; k++) svg += R(160 + k * 56, y, 52, 21, on ? (k === 5 ? 'qf-chip' : 'qf-key') : 'qf-box', 3); if (on) svg += T(160 + 5 * 56 + 26, y + 15, '맞음', 'xs on', 'middle'); });
+  svg += T(150, y0 + 88, '⋮', 'sm', 'end') + arrow(385, 68, 385, 150, 'qf-acc', 'qf-ha') + arrow(120, 68, 150, 98, 'qf-hot', 'qf-hh') + T(8, 92, '여덟 칸의 꼬리표와', 'xs hot') + T(8, 106, '한꺼번에 견준다', 'xs hot');
+  cap = '칸 하나에 64바이트가 들어간다. 64묶음 × 8칸 × 64바이트 = 32KB. 메모리 전체를 뒤지지 않고 여덟 칸만 보면 있는지 없는지 안다.';
+} else {
+  vb = '0 0 640 300'; aria = '명령이 순서대로 들어와 이름이 바뀌고, 대기소에서 준비된 것부터 실행 장치로 나가고, 재정렬 버퍼에서 다시 순서대로 확정된다';
+  const bx = (x: number, y: number, w: number, h: number, t: string, s: string, c = 'qf-key') => R(x, y, w, h, c) + T(x + w / 2, y + h / 2 - 3, t, 'b', 'middle') + T(x + w / 2, y + h / 2 + 14, s, 'xs', 'middle');
+  svg += R(8, 30, 304, 74, 'qf-area', 8) + T(16, 22, '순서대로 들어와', 'sm acc') + bx(18, 40, 136, 54, '가져오기 · 해석', 'x86을 마이크로옵으로') + bx(168, 40, 134, 54, '이름 바꾸기', '진짜 레지스터 배정');
+  svg += T(400, 22, '준비된 것부터 실행하고', 'sm hot') + R(336, 30, 296, 170, 'qf-area', 8) + bx(346, 40, 112, 150, '예약 대기소', '재료를 기다리는 20칸', 'qf-hotbox');
+  ['덧셈', '덧셈 · 분기', '읽기 주소', '쓰기 주소', '쓸 값'].forEach((t, i) => { svg += R(506, 40 + i * 31, 116, 26, 'qf-chip', 4) + T(564, 57 + i * 31, t, 'sm on', 'middle') + arrow(458, 53 + i * 31, 504, 53 + i * 31); });
+  svg += arrow(154, 67, 166, 67) + arrow(312, 67, 344, 67);
+  svg += T(16, 226, '순서대로 나간다', 'sm acc') + R(8, 234, 624, 56, 'qf-area', 8) + T(20, 266, '재정렬 버퍼(40칸)', 'b');
+  for (let k = 0; k < 10; k++) svg += R(160 + k * 34, 246, 30, 32, k < 3 ? 'qf-chip' : [4, 5, 7].includes(k) ? 'qf-key' : 'qf-box', 3) + T(175 + k * 34, 267, k < 3 ? '확정' : [4, 5, 7].includes(k) ? '끝' : '', k < 3 ? 'xs on' : 'xs', 'middle');
+  svg += T(512, 267, '← 앞에서부터만 확정', 'xs') + `<path class="qf-line" d="M235 94 V232"/>` + head(235, 94, 235, 233) + `<path class="qf-line" d="M564 190 V232"/>` + head(564, 190, 564, 233) + T(243, 160, '자리를', 'xs') + T(243, 174, '순서대로 맡는다', 'xs') + T(556, 218, '결과를 적는다', 'xs', 'end');
+  cap = '펜티엄 프로의 얼개를 줄여 그렸다. 끝난 칸이 뒤에 있어도 앞 칸이 비면 확정하지 못하고 기다린다.';
+}
+---
+<figure class="cpu-fig">
+  <svg viewBox={vb} role="img" aria-label={aria}><Fragment set:html={svg} /></svg>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .cpu-fig { margin: 1.8rem 0; padding: 1rem 1.1rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .cpu-fig svg { display: block; width: 100%; height: auto; }
+  .cpu-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .qf-t { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+  .qf-t.b { font-weight: 700; }
+  .qf-t.sm { font-size: 11.5px; fill: var(--ink-2); }
+  .qf-t.xs { font-size: 10.5px; fill: var(--ink-2); }
+  .qf-t.on { fill: var(--bg); }
+  .qf-t.acc { fill: var(--accent); font-weight: 700; }
+  .qf-box { fill: var(--bg); stroke: var(--line); }
+  .qf-key { fill: var(--accent-soft); stroke: var(--accent); }
+  .qf-hotbox { fill: var(--qday-soft); stroke: var(--qday); }
+  .qf-chip { fill: var(--accent); }
+  .qf-area { fill: var(--surface-2); stroke: var(--line); }
+  .qf-ln { stroke: var(--ink-3); stroke-width: 1.4; }
+  .qf-ln2 { stroke: var(--ink-3); stroke-width: 1.3; opacity: .55; }
+  .qf-ah { fill: var(--ink-3); }
+  .qf-hot { stroke: var(--qday); stroke-width: 2.4; }
+  .qf-hh { fill: var(--qday); }
+  .qf-acc { stroke: var(--accent); stroke-width: 2.4; }
+  .qf-ha { fill: var(--accent); }
+  .qf-grid { stroke: var(--line); stroke-dasharray: 2 4; }
+  .qf-wave { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linejoin: round; }
+  .qf-dim { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+  .qf-path { fill: none; stroke: var(--qday); stroke-width: 3; }
+  .qf-path2 { fill: none; stroke: var(--qday); stroke-width: 2.2; stroke-dasharray: 5 4; }
+  .qf-p1 { fill: var(--accent); }
+  .qf-p2 { fill: var(--qday); }
+  .qf-p3 { fill: var(--ink-3); }
+  .qf-cu, .qf-cu2 { fill: var(--qday); }
+  .qf-cu2 { opacity: .75; }
+  .qf-mid { fill: var(--ink-3); }
+  .qf-op { fill: var(--accent); }
+  .qf-op2 { fill: var(--accent); opacity: .7; }
+  .qf-elec { stroke: var(--qday); stroke-width: 5; }
+  .qf-fib { stroke: var(--accent); stroke-width: 1.8; }
+  .qf-fib2 { stroke: var(--accent); stroke-width: 1.8; opacity: .6; }
+  .qf-pkg { fill: none; stroke: var(--ink-3); stroke-dasharray: 4 3; }
+  .qf-mir { fill: var(--ink-2); }
+  .qf-t.big { font-size: 17px; font-weight: 700; }
+  .qf-t.hot { fill: var(--qday); font-weight: 700; }
+  .qf-line { fill: none; stroke: var(--ink-3); stroke-width: 1.4; }
+  .qf-thick { stroke: var(--ink); stroke-width: 3; }
+  .qf-soft { fill: var(--accent-soft); }
+  .qf-dash { stroke: var(--qday); stroke-width: 1.6; stroke-dasharray: 5 4; }
+  .qf-wave2 { fill: none; stroke: var(--qday); stroke-width: 2.4; stroke-linejoin: round; }
+  .qf-cuL { stroke: var(--qday); stroke-width: 2; opacity: .45; }
+</style>

@@ -1,0 +1,127 @@
+---
+// CPU의 역사 2장: 메모리의 세 수를 더하는 아홉 줄 프로그램을 한 단계씩 실행하는 장난감 CPU.
+---
+<div class="sim" id="cst-sim">
+  <div class="sim-head"><span class="tag">따라가기</span><h4>장난감 CPU: 세 수를 더하는 아홉 줄</h4></div>
+  <div class="sim-body">
+    <div class="cst-btns"><button type="button" id="cst-s">한 단계</button><button type="button" id="cst-i">한 명령</button><button type="button" id="cst-l">끝까지</button><button type="button" id="cst-r">처음으로</button><span id="cst-c"></span></div>
+    <p class="cst-msg" id="cst-m" aria-live="polite"></p>
+    <svg viewBox="0 30 640 232" role="img" aria-label="프로그램 카운터, 명령 메모리, 해석기, 레지스터, 계산기, 데이터 메모리를 이은 그림"><g id="cst-d"></g></svg>
+    <div class="cst-two">
+      <ol class="cst-p" id="cst-p"></ol>
+      <div class="cst-t">
+        <table><thead><tr><th>레지스터</th><th>값</th></tr></thead><tbody id="cst-x"></tbody></table>
+        <table><thead><tr><th>메모리 주소</th><th>값</th></tr></thead><tbody id="cst-y"></tbody></table>
+      </div>
+    </div>
+    <ol class="sim-try">
+      <li>"한 단계"를 다섯 번 눌러 첫 명령의 일생을 보자. 그때 일하는 방만 색이 바뀐다. 나머지 방은 그동안 논다. 이 노는 방을 채우는 것이 10장의 파이프라인이다.</li>
+      <li>"한 명령"으로 넘기며 레지스터 x3을 보자. 3에서 시작해 0이 되면 분기가 되돌아가지 않고 다음 줄로 내려간다.</li>
+      <li>끝까지 가면 명령은 아홉 줄인데 실행한 명령은 19개다. 되풀이가 있으면 짧은 프로그램도 많은 명령이 된다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">한 번에 명령 하나만, 다섯 단계를 차례로 밟는 가장 단순한 CPU다. 명령 모양은 RISC-V를 따랐고 읽기 쉽게 우리말로 적었다. 명령 하나가 4바이트라 주소가 4씩 는다.</p>
+</div>
+<style is:global>
+  #cst-sim .cst-btns { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  #cst-sim .cst-btns button { padding: .35rem .8rem; font: inherit; font-size: .9rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #cst-sim .cst-btns button:first-child { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  #cst-sim .cst-btns button:disabled { opacity: .45; cursor: default; }
+  #cst-sim .cst-btns span { font-size: .85rem; color: var(--ink-3); }
+  #cst-sim .cst-msg { min-height: 3.4em; margin: .8rem 0; line-height: 1.65; }
+  #cst-sim svg { width: 100%; height: auto; }
+  #cst-sim svg text { font-family: var(--sans); font-size: 12px; fill: var(--ink); }
+  #cst-sim svg text.v { font-size: 12.5px; font-weight: 700; fill: var(--accent); }
+  #cst-sim svg text.s { font-size: 11px; fill: var(--ink-3); }
+  #cst-sim .cst-two { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; margin-top: .8rem; }
+  #cst-sim .cst-p { list-style: none; margin: 0; padding: 0; font-size: .88rem; }
+  #cst-sim .cst-p li { margin: 0; padding: .22rem .5rem; border-radius: 5px; display: flex; gap: .7rem; }
+  #cst-sim .cst-p li span { color: var(--ink-3); width: 1.6em; text-align: right; flex: none; }
+  #cst-sim .cst-p li.on { background: var(--accent-soft); font-weight: 700; }
+  #cst-sim .cst-t { display: grid; gap: .6rem; align-content: start; }
+  #cst-sim .cst-t table { margin: 0; font-size: .85rem; width: 100%; }
+  #cst-sim .cst-t td, #cst-sim .cst-t th { padding: .2rem .5rem; }
+  #cst-sim .cst-t tr.hit td { background: var(--qday-soft); font-weight: 700; }
+  @media (max-width: 560px) { #cst-sim .cst-two { grid-template-columns: 1fr; } }
+</style>
+<script>
+  const root = document.getElementById('cst-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    type I = { k: 'li' | 'lw' | 'add' | 'addi' | 'bne' | 'sw'; d?: number; a?: number; b?: number; v?: number; t: string };
+    const P: I[] = [
+      { k: 'li', d: 1, v: 0, t: 'x1 ← 0 (합계)' }, { k: 'li', d: 2, v: 100, t: 'x2 ← 100 (읽을 주소)' }, { k: 'li', d: 3, v: 3, t: 'x3 ← 3 (남은 개수)' },
+      { k: 'lw', d: 4, a: 2, t: 'x4 ← 메모리[x2]' }, { k: 'add', d: 1, a: 1, b: 4, t: 'x1 ← x1 + x4' }, { k: 'addi', d: 2, a: 2, v: 4, t: 'x2 ← x2 + 4' }, { k: 'addi', d: 3, a: 3, v: -1, t: 'x3 ← x3 − 1' },
+      { k: 'bne', a: 3, v: 12, t: 'x3이 0이 아니면 12로' }, { k: 'sw', a: 1, v: 200, t: '메모리[200] ← x1' }];
+    let pc = 0, st = 0, done = 0, over = false, x = [0, 0, 0, 0, 0], mem: Record<number, number> = {}, A = 0, B = 0, R = 0, M: number | null = null, hitR = -1, hitM = -1, msg = '', lit: string[] = [];
+    const NM = ['가져오기', '해석', '실행', '메모리', '되쓰기'];
+    // 숫자를 우리말로 읽을 때의 받침에 맞춘 조사
+    const bat = (n: number) => '013678'.includes(String(Math.abs(n)).slice(-1));
+    const eul = (n: number) => `${num(n)}${bat(n) ? '을' : '를'}`, eun = (n: number) => `${num(n)}${bat(n) ? '은' : '는'}`, iga = (n: number) => `${num(n)}${bat(n) ? '이' : '가'}`, ro = (n: number) => `${num(n)}${'036'.includes(String(Math.abs(n)).slice(-1)) ? '으로' : '로'}`;
+    const num = (n: number) => n < 0 ? `−${-n}` : String(n);
+    function reset() { pc = 0; st = 0; done = 0; over = false; x = [0, 0, 0, 0, 0]; mem = { 100: 7, 104: 5, 108: 9, 200: 0 }; hitR = hitM = -1; lit = []; A = B = R = 0; M = null; msg = '메모리 100 · 104 · 108번지에 7 · 5 · 9가 들어 있다. 셋을 더해 200번지에 쓰는 프로그램이다. "한 단계"를 눌러 보자.'; }
+    function step() {
+      if (over) return;
+      const i = P[pc / 4]; hitR = hitM = -1;
+      if (st === 0) { lit = ['pc', 'im']; msg = `가져오기: 프로그램 카운터가 ${pc}이다. 메모리 ${pc}번지에서 명령 "${i.t}"를 읽어 온다.`; }
+      else if (st === 1) {
+        lit = ['de', 'rg']; A = i.a != null ? x[i.a] : 0; B = i.k === 'add' ? x[i.b!] : i.k === 'li' || i.k === 'addi' ? i.v! : 0;
+        msg = '해석: ' + ({ li: `레지스터 x${i.d}에 ${eul(i.v ?? 0)} 넣으라는 명령이다. 숫자는 명령 안에 들어 있다.`, lw: `메모리를 읽으라는 명령이다. 주소가 든 x2에서 ${eul(A)} 꺼낸다.`, add: `덧셈이다. 재료 x1(${A})과 x4(${B})를 레지스터에서 꺼낸다.`, addi: `덧셈이다. x${i.a}에서 ${eul(A)} 꺼내고, 더할 수 ${eun(i.v ?? 0)} 명령 안에 들어 있다.`, bne: `분기다. 견줄 x3에서 ${eul(A)} 꺼낸다.`, sw: `메모리에 쓰라는 명령이다. 쓸 값 x1(${A})을 꺼낸다.` } as Record<string, string>)[i.k];
+      } else if (st === 2) {
+        lit = ['al']; M = null;
+        if (i.k === 'bne') { R = A; msg = `실행: 계산기가 x3(${A})을 0과 견준다. ${A ? '0이 아니다. 되돌아간다.' : '0이다. 되돌아가지 않는다.'}`; }
+        else if (i.k === 'sw') { R = 200; msg = '실행: 계산기가 쓸 주소 200을 만든다.'; }
+        else if (i.k === 'lw') { R = A; msg = `실행: 계산기가 읽을 주소 ${A} + 0 = ${eul(A)} 만든다.`; }
+        else { R = A + B; msg = `실행: 계산기가 ${num(A)} + ${num(B)} = ${eul(R)} 셈한다.`; }
+      } else if (st === 3) {
+        if (i.k === 'lw') { lit = ['dm']; M = mem[R]; hitM = R; msg = `메모리: ${R}번지에서 ${eul(M)} 읽는다. 진짜 CPU에서는 이 단계가 가장 오래 걸릴 수 있다.`; }
+        else if (i.k === 'sw') { lit = ['dm']; mem[R] = A; hitM = R; msg = `메모리: 200번지에 ${eul(A)} 쓴다.`; }
+        else { lit = []; msg = '메모리: 이 명령은 메모리를 쓰지 않는다. 그냥 지나간다.'; }
+      } else {
+        let nx = pc + 4; const w = i.k === 'lw' ? M! : R; lit = ['pc'];
+        if (i.d) { x[i.d] = w; hitR = i.d; lit = ['rg', 'pc']; }
+        if (i.k === 'bne' && A) nx = i.v!;
+        msg = `되쓰기: ${i.d ? `결과 ${eul(w)} x${i.d}에 넣고, ` : '레지스터에 넣을 결과는 없다. '}프로그램 카운터를 ${ro(nx)} 바꾼다${nx < pc ? '. 앞으로 되돌아가는 것이 되풀이다' : ''}.`;
+        pc = nx; done++;
+        if (pc / 4 >= P.length) { over = true; msg += ` 프로그램이 끝났다. 200번지에 ${iga(mem[200])} 들어 있다.`; }
+      }
+      st = (st + 1) % 5;
+    }
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; $('cst-d').appendChild(e); };
+    const shown = () => (st + 4) % 5;
+    function draw() {
+      const began = !(done === 0 && st === 0), s = began ? shown() : -1, cur = !began ? 0 : s === 4 ? lastPc : pc;
+      $('cst-d').innerHTML = '';
+      const on = (k: string) => lit.includes(k);
+      const box = (k: string, X: number, Y: number, w: number, h: number, t: string, v: string, sub = '') => {
+        el('rect', { x: X, y: Y, width: w, height: h, rx: 7, fill: on(k) ? 'var(--accent-soft)' : 'var(--bg)', stroke: on(k) ? 'var(--accent)' : 'var(--line)', 'stroke-width': on(k) ? 2.4 : 1.2 });
+        el('text', { x: X + w / 2, y: Y + 20, 'text-anchor': 'middle' }, t);
+        if (v) el('text', { x: X + w / 2, y: Y + 42, 'text-anchor': 'middle', class: 'v' }, v);
+        if (sub) el('text', { x: X + w / 2, y: Y + 60, 'text-anchor': 'middle', class: 's' }, sub);
+      };
+      const ln = (d: string) => el('path', { d, fill: 'none', stroke: 'var(--ink-3)', 'stroke-width': 1.3, 'marker-end': 'url(#cst-a)' });
+      const df = document.createElementNS(NS, 'defs'); df.innerHTML = '<marker id="cst-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink-3)"/></marker>'; $('cst-d').appendChild(df);
+      ln('M96 74H116'); ln('M242 74H262'); ln('M366 74H386'); ln('M504 74H524'); ln('M315 108V148H386'); ln('M574 108V148H506'); ln('M445 178V206H60V110'); ln('M426 118V109');
+      const c = P[cur / 4], act = (n: number) => began && s >= n;
+      box('pc', 14, 40, 82, 68, '카운터', String(over ? pc : pc), '다음 주소'); box('im', 118, 40, 124, 68, '명령 메모리', began ? `${cur}번지` : '', '프로그램'); box('de', 264, 40, 102, 68, '해석기', act(1) ? ({ li: '넣기', lw: '읽기', add: '더하기', addi: '더하기', bne: '분기', sw: '쓰기' } as Record<string, string>)[c.k] : '', '스위치를 정함');
+      box('rg', 388, 118, 118, 60, '레지스터', on('rg') && s === 1 ? (c.k === 'add' ? `${A} · ${B}` : c.a ? num(A) : '') : on('rg') && s === 4 ? `x${c.d} ← ${num(x[c.d!])}` : '');
+      box('al', 388, 40, 116, 68, '계산기(ALU)', act(2) ? num(R) : '', '더하기 · 견주기'); box('dm', 526, 40, 100, 68, '데이터 메모리', s === 3 && on('dm') ? num(c.k === 'lw' ? M! : A) : '', '읽기 · 쓰기');
+      el('text', { x: 250, y: 222, 'text-anchor': 'middle', class: 's' }, '다음 명령으로(분기면 다른 주소로)');
+      NM.forEach((t, i) => { const X = 40 + i * 118; el('rect', { x: X, y: 234, width: 100, height: 24, rx: 12, fill: i === s ? 'var(--accent)' : 'var(--surface-2)' }); const e = document.createElementNS(NS, 'text'); e.setAttribute('x', String(X + 50)); e.setAttribute('y', '250'); e.setAttribute('text-anchor', 'middle'); e.setAttribute('style', i === s ? 'fill:var(--bg);font-weight:700' : 'fill:var(--ink-2)'); e.textContent = `${i + 1} ${t}`; $('cst-d').appendChild(e); });
+      $('cst-m').textContent = msg;
+      $('cst-c').textContent = `끝낸 명령 ${done}개 · 지난 단계 ${done * 5 + st}`;
+      $('cst-p').innerHTML = P.map((q, i) => `<li class="${began && i === cur / 4 ? 'on' : ''}"><span>${i * 4}</span>${q.t}</li>`).join('');
+      $('cst-x').innerHTML = [1, 2, 3, 4].map((r) => `<tr class="${hitR === r ? 'hit' : ''}"><td>x${r}</td><td>${num(x[r])}</td></tr>`).join('');
+      $('cst-y').innerHTML = [100, 104, 108, 200].map((r) => `<tr class="${hitM === r ? 'hit' : ''}"><td>${r}</td><td>${mem[r]}</td></tr>`).join('');
+      (['cst-s', 'cst-i', 'cst-l']).forEach((q) => { ($(q) as HTMLButtonElement).disabled = over; });
+    }
+    let lastPc = 0;
+    const one = () => { if (st === 4) lastPc = pc; step(); };
+    $('cst-s').addEventListener('click', () => { one(); draw(); });
+    $('cst-i').addEventListener('click', () => { do one(); while (st !== 0 && !over); draw(); });
+    $('cst-l').addEventListener('click', () => { while (!over) one(); draw(); });
+    $('cst-r').addEventListener('click', () => { reset(); draw(); });
+    reset(); draw();
+  }
+</script>
