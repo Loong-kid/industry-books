@@ -1,0 +1,155 @@
+---
+// 광산 책 23장: 원소 34개를 생산량(가로)과 값(세로)으로 흩어 놓은 로그 지도. 빗금은 시장 크기(생산 × 값)가 같은 선.
+// q: 톤, p: 달러/kg. 2025년 USGS MCS 2026 기준, 예외는 note에 적음.
+const base = import.meta.env.BASE_URL;
+const D = [
+  { id: 'lithium', s: 'Li', n: '리튬', q: 290000, p: 47.9, top: '호주 32%', cn: 0, by: 0, dx: 24, dy: -18, note: '탄산리튬 톤당 9,000달러를 리튬 함량으로 환산. 미국 생산은 빠진 합계' },
+  { id: 'beryllium', s: 'Be', n: '베릴륨', q: 430, p: 1600, top: '미국 53%', cn: 0, by: 0, dx: 12, dy: 4, note: '구리-베릴륨 모합금 속 베릴륨 값' },
+  { id: 'carbon', s: 'C', n: '흑연', q: 1800000, p: 1.0, top: '중국 78%', cn: 1, by: 0, dx: -12, dy: 16, note: '천연 흑연 광산 생산, 플레이크 수입 단가' },
+  { id: 'aluminum', s: 'Al', n: '알루미늄', q: 74000000, p: 3.97, top: '중국 61%', cn: 1, by: 0, dx: 10, dy: 5, note: '제련 생산, 미국 현물값(관세 웃돈 포함)' },
+  { id: 'silicon', s: 'Si', n: '금속 규소', q: 4600000, p: 2.87, top: '중국 87%', cn: 1, by: 0, dx: -34, dy: -10, note: '페로실리콘은 뺀 금속 규소만' },
+  { id: 'phosphorus', s: 'P', n: '인(인광석)', q: 250000000, p: 0.1, top: '중국 44%', cn: 1, by: 0, dx: -20, dy: 5, note: '상품 인광석 무게와 광산 값' },
+  { id: 'titanium', s: 'Ti', n: '티타늄 금속', q: 370000, p: 12, top: '중국 70%', cn: 1, by: 0, dx: -8, dy: 19, note: '스펀지 기준. 광석은 이산화티타늄으로 980만 톤' },
+  { id: 'chromium', s: 'Cr', n: '크로뮴(크로마이트)', q: 51000000, p: 0.29, top: '남아공 45%', cn: 0, by: 0, dx: -24, dy: 5, note: '크로마이트 광석 무게와 값' },
+  { id: 'manganese', s: 'Mn', n: '망가니즈', q: 20000000, p: 0.45, top: '남아공 38%', cn: 0, by: 0, dx: -26, dy: 5, note: '광석 속 망가니즈 무게, 중국 도착값' },
+  { id: 'iron', s: 'Fe', n: '철(철광석)', q: 2600000000, p: 0.089, top: '호주 38%', cn: 0, by: 0, dx: -6, dy: 19, note: '사용 가능한 광석 무게, 미국 광산 보고 단가' },
+  { id: 'cobalt', s: 'Co', n: '코발트', q: 310000, p: 46.3, top: '콩고민주공화국 74%', cn: 0, by: 1, dx: 27, dy: 9, note: '미국 현물 음극재 값' },
+  { id: 'nickel', s: 'Ni', n: '니켈', q: 3900000, p: 15, top: '인도네시아 67%', cn: 0, by: 0, dx: 9, dy: -6, note: 'LME 연평균' },
+  { id: 'copper', s: 'Cu', n: '구리', q: 23000000, p: 9.7, top: '칠레 23%', cn: 0, by: 0, dx: 9, dy: -6, note: 'LME 연평균' },
+  { id: 'zinc', s: 'Zn', n: '아연', q: 13000000, p: 2.87, top: '중국 32%', cn: 1, by: 0, dx: 8, dy: 17, note: 'LME 연평균' },
+  { id: 'gallium', s: 'Ga', n: '갈륨', q: 900, p: 580, top: '중국 99%', cn: 1, by: 1, dx: 12, dy: 1, note: '저순도 1차 생산, 미국 수입 단가' },
+  { id: 'germanium', s: 'Ge', n: '저마늄', q: 210, p: 4100, top: '중국 86%', cn: 1, by: 1, dx: 10, dy: 4, note: '생산과 1위 몫은 2022년 추정(USGS OFR 2024-1057), 값은 2025년 유럽 금속값' },
+  { id: 'molybdenum', s: 'Mo', n: '몰리브데넘', q: 260000, p: 51, top: '중국 37%', cn: 1, by: 1, dx: 2, dy: -32, note: '미국 산화물 값(몰리브데넘 함량)' },
+  { id: 'silver', s: 'Ag', n: '은', q: 26000, p: 1222, top: '멕시코 24%', cn: 0, by: 1, dx: 10, dy: 4, note: '온스당 38달러' },
+  { id: 'indium', s: 'In', n: '인듐', q: 1100, p: 380, top: '중국 69%', cn: 1, by: 1, dx: -20, dy: 17, note: '로테르담 값' },
+  { id: 'tin', s: 'Sn', n: '주석', q: 290000, p: 33.1, top: '중국 24%', cn: 1, by: 0, dx: 14, dy: 20, note: 'LME 연평균' },
+  { id: 'antimony', s: 'Sb', n: '안티모니', q: 110000, p: 55.1, top: '중국 36%', cn: 1, by: 0, dx: -38, dy: -3, note: '미국 금속 연평균' },
+  { id: 'tungsten', s: 'W', n: '텅스텐', q: 85000, p: 47.9, top: '중국 79%', cn: 1, by: 0, dx: -28, dy: 14, note: '로테르담 정광 380달러/mtu를 텅스텐 함량으로 환산' },
+  { id: 'gold', s: 'Au', n: '금', q: 3300, p: 106097, top: '중국 12%', cn: 1, by: 0, dx: 11, dy: 4, note: '온스당 3,300달러' },
+  { id: 'lead', s: 'Pb', n: '납', q: 4500000, p: 2.34, top: '중국 42%', cn: 1, by: 0, dx: -2, dy: 21, note: '북미 연평균' },
+  { id: 'uranium', s: 'U', n: '우라늄', q: 61924, p: 233, top: '카자흐스탄 39%', cn: 0, by: 0, dx: 10, dy: 0, note: '생산은 2024년(레드북), 값은 2026년 11월 현물(카메코), 1위 몫은 2025년. 다른 원소와 기준 해가 다름' },
+  { id: 'neodymium', s: 'Nd', n: '네오디뮴 · 프라세오디뮴', q: 93000, p: 80, top: '중국 약 70%(희토류 광산 전체)', cn: 1, by: 1, re: 1, dx: 8, dy: -9, note: '생산 통계가 없어 IEA의 자석 희토류 수요(2025년 약 9만 6천 톤)에서 디스프로슘 · 터븀을 뺀 어림' },
+  { id: 'dysprosium', s: 'Dy', n: '디스프로슘', q: 2000, p: 239, top: '중국 · 미얀마', cn: 1, by: 1, re: 1, dx: 10, dy: 12, note: '2024년 수요(IEA), 산화물 수출값' },
+  { id: 'terbium', s: 'Tb', n: '터븀', q: 600, p: 1010, top: '중국 · 미얀마', cn: 1, by: 1, re: 1, dx: -27, dy: 5, note: '2024년 수요(IEA), 산화물 수출값' },
+  { id: 'yttrium', s: 'Y', n: '이트륨', q: 12500, p: 9, top: '중국', cn: 1, by: 1, re: 1, dx: 10, dy: 4, note: '산화물 1만~1만 5천 톤의 가운데(USGS), 중국 수출값' },
+  { id: 'samarium', s: 'Sm', n: '사마륨', q: 1600, p: 2.82, top: '중국', cn: 1, by: 1, re: 1, dx: 10, dy: 4, note: 'IEA 수요 추정, 산화물 수출값' },
+];
+---
+<div class="sim" id="mem-sim" data-base={base} data-els={JSON.stringify(D)}>
+  <div class="sim-head">
+    <span class="tag">지도</span>
+    <h4>원소 지도: 얼마나 캐고, 1kg에 얼마인가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="mem-tabs" role="group" aria-label="강조할 원소">
+      <button type="button" data-f="all" aria-pressed="true">모두</button>
+      <button type="button" data-f="cn" aria-pressed="false">중국이 1위</button>
+      <button type="button" data-f="by" aria-pressed="false">주로 덤으로 나옴</button>
+      <button type="button" data-f="small" aria-pressed="false">시장 10억 달러 밑</button>
+    </div>
+    <div class="mem-scroll">
+      <svg class="mem-svg" viewBox="0 0 700 470" role="img" aria-label="가로축은 한 해 생산량, 세로축은 1kg 값인 로그 지도에 원소를 점으로 찍은 그림">
+        <g id="mem-draw"></g>
+      </svg>
+    </div>
+    <div class="sim-controls">
+      <label>원소 고르기<output id="mem-mkt-s"></output>
+        <select id="mem-pick"></select>
+      </label>
+    </div>
+    <div class="sim-out">
+      <div><span>한 해 물량</span><strong id="mem-q"></strong></div>
+      <div><span>1kg 값</span><strong id="mem-p"></strong></div>
+      <div><span>시장 크기(물량 × 값)</span><strong id="mem-m"></strong></div>
+      <div><span>1위 나라</span><strong id="mem-top"></strong></div>
+    </div>
+    <p class="mem-note"><span id="mem-note"></span> <a id="mem-link" href="#"></a></p>
+    <ol class="sim-try">
+      <li>같은 빗금 위의 원소는 시장 크기가 같다. 금은 왼쪽 위, 철광석은 오른쪽 아래 끝에 있지만 둘 다 1,000억 달러 선을 넘는다.</li>
+      <li>"시장 10억 달러 밑"을 눌러 보자. 저마늄 · 갈륨 · 인듐 · 베릴륨과 희토류 넷이 남는다. 베릴륨을 빼면 모두 중국의 수출 통제 목록에 오른 이름이다(20장).</li>
+      <li>"주로 덤으로 나옴"을 누르면 왼쪽의 작은 원소가 많이 켜진다. 스스로 광산을 열 만큼 시장이 크지 않기 때문이다(24장).</li>
+      <li>점을 누르거나 목록에서 고르면 그 원소 책으로 가는 길이 나온다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">자료: 미국 지질조사국 광물 요약 2026의 2025년 추정 생산과 연평균 값. 생산 기준(광석 무게 · 금속 함량 · 산화물)이 원소마다 달라 자릿수 비교용이다. 시장 크기는 물량에 값을 곱한 어림이고 실제 매출이 아니다. 세륨 · 유로퓸 · 가돌리늄 · 어븀은 원소별 물량 통계를 찾지 못해 뺐다(25장).</p>
+</div>
+<style is:global>
+  #mem-sim .mem-scroll { overflow-x: auto; }
+  #mem-sim .mem-svg { width: 100%; min-width: 600px; height: auto; display: block; }
+  #mem-sim .mem-svg text { font-size: 11px; fill: var(--ink-3); font-family: var(--sans); }
+  #mem-sim .mem-svg .lab { font-size: 12.5px; font-weight: 700; fill: var(--ink); }
+  #mem-sim .mem-svg .pt { cursor: pointer; }
+  #mem-sim .mem-svg .off { opacity: .16; }
+  #mem-sim .mem-tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
+  #mem-sim .mem-tabs button { font: inherit; font-size: .85rem; padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink-2); cursor: pointer; }
+  #mem-sim .mem-tabs button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+  #mem-sim select { width: 100%; grid-column: 1 / -1; padding: .4rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+  #mem-sim .mem-note { margin: 0; font-size: .88rem; color: var(--ink-2); }
+</style>
+<script>
+  const root = document.getElementById('mem-sim');
+  if (root) {
+    type El = { id: string; s: string; n: string; q: number; p: number; top: string; cn: number; by: number; re?: number; dx: number; dy: number; note: string };
+    const D: El[] = JSON.parse(root.dataset.els!);
+    const base = root.dataset.base!;
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const won = (v: number) => v.toLocaleString('ko-KR', { maximumSignificantDigits: 3 });
+    const ton = (q: number) => q >= 1e8 ? `${won(q / 1e8)}억 톤` : q >= 1e4 ? `${won(q / 1e4)}만 톤` : `${won(q)}톤`;
+    const usd = (v: number) => v >= 1e8 ? `약 ${won(v / 1e8)}억 달러` : `약 ${won(v / 1e4)}만 달러`;
+    const L = 58, R = 690, T = 14, B = 428, x0 = 2, x1 = 9.7, y0 = -1.4, y1 = 5.4;
+    const X = (q: number) => L + (R - L) * (Math.log10(q) - x0) / (x1 - x0);
+    const Y = (p: number) => B - (B - T) * (Math.log10(p) - y0) / (y1 - y0);
+    let f = 'all', cur = 'gallium';
+    const on = (d: El) => f === 'all' || (f === 'cn' && d.cn) || (f === 'by' && d.by) || (f === 'small' && d.q * 1000 * d.p < 1e9);
+    const pick = $('mem-pick') as HTMLSelectElement;
+    D.forEach((d) => { const o = document.createElement('option'); o.value = d.id; o.textContent = `${d.s} ${d.n}`; pick.appendChild(o); });
+    const draw = () => {
+      const g = $('mem-draw'); g.innerHTML = '';
+      const xl: [number, string][] = [[2, '100톤'], [4, '1만 톤'], [6, '100만 톤'], [8, '1억 톤']];
+      xl.forEach(([k, t]) => { const x = X(10 ** k); g.appendChild(el('line', { x1: x, x2: x, y1: T, y2: B, stroke: 'var(--line)' })); g.appendChild(el('text', { x: k === 2 ? x + 4 : x, y: B + 16, 'text-anchor': 'middle' }, t)); });
+      const yl: [number, string][] = [[-1, '0.1달러'], [0, '1달러'], [1, '10달러'], [2, '100달러'], [3, '1천 달러'], [4, '1만 달러'], [5, '10만 달러']];
+      yl.forEach(([k, t]) => { const y = Y(10 ** k); g.appendChild(el('line', { x1: L, x2: R, y1: y, y2: y, stroke: 'var(--line)' })); g.appendChild(el('text', { x: L - 5, y: y + 4, 'text-anchor': 'end' }, t)); });
+      g.appendChild(el('text', { x: R, y: B + 34, 'text-anchor': 'end' }, '한 해 물량(로그 눈금)'));
+      g.appendChild(el('text', { x: L + 4, y: T + 4 }, '1kg 값(로그 눈금)'));
+      ([[1e9, '10억 달러'], [1e10, '100억'], [1e11, '1,000억']] as [number, string][]).forEach(([v, t]) => {
+        const lv = Math.log10(v) - 3; // log q + log p
+        const a = Math.max(x0, lv - y1), b = Math.min(x1, lv - y0);
+        g.appendChild(el('line', { x1: X(10 ** a), y1: Y(10 ** (lv - a)), x2: X(10 ** b), y2: Y(10 ** (lv - b)), stroke: 'var(--ink-3)', 'stroke-dasharray': '5 5', opacity: 0.6 }));
+        const tx = a + 0.32; g.appendChild(el('text', { x: X(10 ** tx) + 6, y: Y(10 ** (lv - tx)) }, t));
+      });
+      D.forEach((d) => {
+        const x = X(d.q), y = Y(d.p);
+        const gg = el('g', { class: `pt${on(d) ? '' : ' off'}` });
+        const lx = x + d.dx, ly = y + d.dy;
+        if (Math.hypot(d.dx, d.dy) > 17) gg.appendChild(el('line', { x1: x, y1: y, x2: lx + (d.dx < 0 ? 12 : 0), y2: ly - 4, stroke: 'var(--ink-3)', 'stroke-width': 0.8 }));
+        gg.appendChild(el('circle', { cx: x, cy: y, r: d.id === cur ? 8 : 5, fill: d.re ? 'var(--money)' : d.cn ? 'var(--qday)' : 'var(--accent)', stroke: 'var(--surface)', 'stroke-width': 1.5 }));
+        gg.appendChild(el('text', { x: lx, y: ly, class: 'lab' }, d.s));
+        gg.appendChild(el('circle', { cx: x, cy: y, r: 13, fill: 'transparent' }));
+        gg.addEventListener('click', () => { cur = d.id; upd(); });
+        g.appendChild(gg);
+      });
+      ([['중국이 1위', 'var(--qday)'], ['다른 나라가 1위', 'var(--accent)'], ['희토류', 'var(--money)']] as [string, string][]).forEach(([t, c], i) => {
+        const x = L + 6 + [0, 84, 194][i];
+        g.appendChild(el('circle', { cx: x + 4, cy: B + 30, r: 5, fill: c })); g.appendChild(el('text', { x: x + 13, y: B + 34 }, t));
+      });
+    };
+    const upd = () => {
+      const d = D.find((e) => e.id === cur)!;
+      pick.value = cur;
+      $('mem-q').textContent = ton(d.q);
+      $('mem-p').textContent = `${won(d.p)}달러`;
+      $('mem-m').textContent = usd(d.q * 1000 * d.p);
+      $('mem-top').textContent = d.top;
+      $('mem-note').textContent = `${d.note}.`;
+      const a = $('mem-link') as HTMLAnchorElement; a.href = `${base}${d.id}/`; a.textContent = `「${d.id === 'carbon' ? '탄소' : d.id === 'neodymium' ? '네오디뮴' : d.n.replace(/\(.*$/, '').replace(/^금속 | 금속$/, '')}」 책 열기`;
+      draw();
+    };
+    pick.addEventListener('change', () => { cur = pick.value; upd(); });
+    root.querySelectorAll<HTMLButtonElement>('.mem-tabs button').forEach((b) => b.addEventListener('click', () => {
+      f = b.dataset.f!; root.querySelectorAll('.mem-tabs button').forEach((o) => o.setAttribute('aria-pressed', String(o === b))); draw();
+    }));
+    upd();
+  }
+</script>

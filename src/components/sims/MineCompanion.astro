@@ -1,0 +1,80 @@
+---
+// 광산 책 24장: 부산물 금속의 공급 = 주 금속 생산 × 광석 속 함량 × 회수율. 값은 식에 들어가지 않는다.
+// 기준 회수율: 갈륨 6%(USGS 생산 900t ÷ 바이어 액 속 약 1만 5천t), 인듐 17.5%(닿는 몫 35% × 회수 50%), 저마늄 3%(USGS MCS 2023).
+---
+<div class="sim" id="mcp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>덤의 공급: 무엇을 움직여야 늘어나나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>부산물 금속<output id="mcp-s-out"></output>
+        <select id="mcp-s">
+          <option value="ga" selected>갈륨(주 금속: 알루미늄)</option>
+          <option value="in">인듐(주 금속: 아연)</option>
+          <option value="ge">저마늄(주 금속: 아연, 석탄 몫은 뺌)</option>
+        </select>
+      </label>
+      <label>부산물 값 변화<output id="mcp-p-out"></output>
+        <input id="mcp-p" type="range" min="0.5" max="10" step="0.1" value="1" />
+      </label>
+      <label>주 금속 생산 변화<output id="mcp-h-out"></output>
+        <input id="mcp-h" type="range" min="-30" max="30" step="1" value="0" />
+      </label>
+      <label>광석 속 부산물 가운데 건지는 몫<output id="mcp-r-out"></output>
+        <input id="mcp-r" type="range" min="1" max="60" step="0.5" value="6" />
+      </label>
+    </div>
+    <svg class="mcp-svg" viewBox="0 0 620 120" role="img" aria-label="지금 공급과 바뀐 공급을 견준 가로 막대"><g id="mcp-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>공급(지금 = 100)</span><strong id="mcp-i"></strong></div>
+      <div><span>공급량 어림</span><strong id="mcp-t"></strong></div>
+      <div><span>부산물 매출(지금 = 100)</span><strong id="mcp-v"></strong></div>
+      <div><span>버려지는 몫</span><strong id="mcp-w"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>값을 10배로 올려 보자. 매출은 10배가 되지만 공급 막대는 움직이지 않는다. 값은 이 식에 들어가지 않는다.</li>
+      <li>주 금속 생산을 10% 늘려 보자. 공급도 꼭 10% 는다. 그런데 갈륨을 위해 알루미나를 10% 더 만들 회사는 없다.</li>
+      <li>갈륨의 건지는 몫을 6%에서 12%로 올려 보자. 공급이 두 배가 된다. 새 광산 없이 회수 설비만 단 결과다. 통제 뒤에 나온 새 사업 대부분이 이 칸을 움직이는 일이다.</li>
+      <li>인듐으로 바꿔 17.5%를 50%로 올려 보자. 정광을 모두 회수 설비가 있는 제련소로 보내는 경우다(회수율은 50% 그대로). 공급이 거의 세 배가 된다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 계산. 공급 = 주 금속 생산 × 함량 × 건지는 몫이고 함량은 고정했다. 실제로는 값이 높게 오래 가면 회수 설비가 늘어 건지는 몫이 몇 해에 걸쳐 오른다. 갈륨 · 인듐의 톤 수는 2025년 생산(900톤 · 1,100톤)에 지수를 곱한 값이고, 저마늄은 석탄에서 나오는 몫이 섞여 있어 톤으로 보이지 않는다.</p>
+</div>
+<style is:global>
+  #mcp-sim .mcp-svg { width: 100%; height: auto; }
+  #mcp-sim .mcp-svg text { font-size: 12px; fill: var(--ink-2); font-family: var(--sans); }
+  #mcp-sim select { width: 100%; grid-column: 1 / -1; padding: .4rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('mcp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const M: Record<string, { r: number; t: number }> = { ga: { r: 6, t: 900 }, in: { r: 17.5, t: 1100 }, ge: { r: 3, t: 0 } };
+    const s = $('mcp-s') as HTMLSelectElement, p = $('mcp-p') as HTMLInputElement, h = $('mcp-h') as HTMLInputElement, r = $('mcp-r') as HTMLInputElement;
+    const upd = () => {
+      const m = M[s.value], idx = (1 + +h.value / 100) * (+r.value / m.r) * 100;
+      $('mcp-p-out').textContent = `${(+p.value).toFixed(1)}배`;
+      $('mcp-h-out').textContent = `${+h.value > 0 ? '+' : ''}${h.value}%`;
+      $('mcp-r-out').textContent = `${r.value}%(지금 약 ${m.r}%)`;
+      $('mcp-i').textContent = idx.toFixed(0);
+      $('mcp-t').textContent = m.t ? `약 ${Math.round(m.t * idx / 100).toLocaleString('ko-KR')}톤` : '셈하지 않음';
+      $('mcp-v').textContent = Math.round(idx * +p.value).toLocaleString('ko-KR');
+      $('mcp-w').textContent = `${(100 - +r.value).toFixed(1)}%`;
+      const g = $('mcp-draw'); g.innerHTML = '';
+      const max = Math.max(100, idx), W = 440;
+      ([['지금', 100, 'var(--ink-3)'], ['바뀐 공급', idx, 'var(--accent)']] as [string, number, string][]).forEach(([t, v, c], i) => {
+        const y = 16 + i * 46;
+        g.appendChild(el('text', { x: 88, y: y + 19, 'text-anchor': 'end' }, t));
+        g.appendChild(el('rect', { x: 98, y, width: Math.max(2, W * v / max), height: 28, fill: c, rx: 3 }));
+        g.appendChild(el('text', { x: 98 + Math.max(2, W * v / max) + 8, y: y + 19 }, v.toFixed(0)));
+      });
+    };
+    s.addEventListener('change', () => { r.value = String(M[s.value].r); upd(); });
+    [p, h, r].forEach((e) => e.addEventListener('input', upd));
+    upd();
+  }
+</script>

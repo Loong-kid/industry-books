@@ -13,7 +13,7 @@ src/components/                      본문에서 쓰는 상자·배지·퀴즈�
 src/components/sims/                 계산기(시뮬레이터)
 ```
 
-새 책 추가: `books.ts` 에 항목을 넣고 `src/content/books/<새 책 id>/` 폴더를 만든다.
+새 책 추가: `books.ts` 에 항목을 넣고 `src/content/books/<새 책 id>/` 폴더를 만든다. 원소 책은 `z`(원자번호)와 `sym`(기호)을 꼭 넣는다. 이 두 값이 있으면 서가 첫 화면에서 접히는 "원소" 타일로 들어가고, `sub: '희토류'` 면 그 안에 따로 묶인다. 새 원소 책을 내면 「광산에서 금속까지」 23장 원소 지도(표와 `MineElementMap`)에도 한 줄 넣는다.
 
 ## 2. 장의 틀
 

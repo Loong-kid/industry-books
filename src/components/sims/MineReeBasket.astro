@@ -1,0 +1,107 @@
+---
+// 광산 책 25장: 희토류 광석 일곱 곳의 원소 분포에 USGS 2025년 산화물 값을 곱한 "바구니".
+// 분포: USGS 연감 표 2(인덱스 문디 전재). NA와 "미만"은 0 또는 상한값으로 두고 주석에 밝힘.
+---
+<div class="sim" id="mrb-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>희토류 바구니: 같은 1kg, 다른 값</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>광석<output id="mrb-o-out"></output>
+        <select id="mrb-o">
+          <option value="MP">마운틴 패스, 미국(바스트네사이트)</option>
+          <option value="BO" selected>바이윈오보, 중국(바스트네사이트)</option>
+          <option value="MW">마운트 웰드, 호주(모나자이트)</option>
+          <option value="XW">쉰우, 중국 장시(이온 흡착 점토)</option>
+          <option value="XF">신펑, 중국 장시(이온 흡착 점토)</option>
+          <option value="LN">룽난, 중국 장시(이온 흡착 점토)</option>
+          <option value="XT">광둥 동남부, 중국(제노타임)</option>
+        </select>
+      </label>
+      <label>디스프로슘 · 터븀 값<output id="mrb-d-out"></output>
+        <select id="mrb-d">
+          <option value="cn" selected>2025년 수출값 평균(239 · 1,010달러)</option>
+          <option value="eu">2026년 11월 유럽(3,800 · 7,800달러)</option>
+        </select>
+      </label>
+      <label>NdPr 값(kg당 달러)<output id="mrb-n-out"></output>
+        <input id="mrb-n" type="range" min="40" max="150" step="1" value="73" />
+      </label>
+    </div>
+    <svg class="mrb-svg" viewBox="0 0 620 178" role="img" aria-label="희토류 산화물 1kg을 원소 묶음별 무게와 값으로 나눈 두 개의 가로 막대"><g id="mrb-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>산화물 1kg의 값</span><strong id="mrb-v"></strong></div>
+      <div><span>NdPr의 값 몫</span><strong id="mrb-np"></strong></div>
+      <div><span>디스프로슘 · 터븀의 값 몫</span><strong id="mrb-dt"></strong></div>
+      <div><span>란타넘 · 세륨의 무게 몫</span><strong id="mrb-lc"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>바이윈오보에서 시작하자. 무게의 73%가 란타넘 · 세륨인데 값으로는 약 5%다. 값의 대부분(87%)을 NdPr이 낸다.</li>
+      <li>룽난 점토로 바꿔 보자. 무게의 65%가 이트륨이고, 값은 디스프로슘 · 터븀이 약 6할을 낸다. 같은 "희토류 광산"이 전혀 다른 장사다.</li>
+      <li>룽난에서 디스프로슘 · 터븀 값을 2026년 11월 유럽값으로 바꿔 보자. 바구니 값이 약 48달러에서 약 390달러로 뛴다. 통제가 만든 두 값의 차이다.</li>
+      <li>같은 일을 마운틴 패스에서 해 보자. 거의 그대로다. 이 광석에는 디스프로슘 · 터븀이 집계되지 않을 만큼 적다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 계산. 값은 미국 지질조사국 광물 요약 2026의 2025년 산화물 평균(달러/kg): 란타넘 1.00, 세륨 1.71, 프라세오디뮴 74, 네오디뮴 73, 사마륨 2.82, 유로퓸 27, 가돌리늄 30, 터븀 1,010, 디스프로슘 239, 홀뮴 70, 어븀 46, 이터븀 15, 루테튬 888, 이트륨 9. 툴륨은 값이 없어 0으로 두었다. 이 책 슬라이더는 프라세오디뮴 · 네오디뮴을 같은 값으로 움직인다. 분포표의 빈칸은 0, "미만" 값은 상한을 넣었고 합이 100%가 아닌 광석은 합으로 나눴다. 분리 비용과 회수 손실, 품위 차이는 빠졌다.</p>
+</div>
+<style is:global>
+  #mrb-sim .mrb-svg { width: 100%; height: auto; }
+  #mrb-sim .mrb-svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #mrb-sim select { width: 100%; grid-column: 1 / -1; padding: .4rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  const root = document.getElementById('mrb-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    // La Ce Pr Nd Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Y
+    const O: Record<string, number[]> = {
+      MP: [34, 48.8, 4.2, 11.7, 0.79, 0.13, 0.21, 0, 0, 0, 0, 0, 0, 0, 0.12],
+      BO: [23, 50, 6.2, 18.5, 0.8, 0.2, 0.7, 0.1, 0.1, 0, 0, 0, 0, 0, 0],
+      MW: [23.88, 47.55, 5.16, 18.13, 2.44, 0.53, 1.09, 0.09, 0.25, 0.03, 0.06, 0.01, 0.03, 0, 0.76],
+      XW: [38, 3.5, 7.41, 30.18, 5.32, 0.51, 4.21, 0.46, 1.77, 0.27, 0.88, 0.13, 0.62, 0.13, 10.07],
+      XF: [27.26, 3.23, 5.62, 17.55, 4.54, 0.93, 5.96, 0.68, 3.71, 0.74, 2.48, 0.27, 1.13, 0.21, 24.26],
+      LN: [2.18, 1.09, 1.08, 3.47, 2.34, 0.37, 5.69, 1.13, 7.48, 1.6, 4.26, 0.6, 3.34, 0.47, 64.9],
+      XT: [1.2, 3, 0.6, 3.5, 2.2, 0.2, 5, 1.2, 9.1, 2.6, 5.6, 1.3, 6, 1.8, 59.3],
+    };
+    const G: [string, number[], string][] = [
+      ['란타넘 · 세륨', [0, 1], 'var(--line)'],
+      ['NdPr', [2, 3], 'var(--accent)'],
+      ['사마륨 · 유로퓸 · 가돌리늄', [4, 5, 6], 'var(--note)'],
+      ['디스프로슘 · 터븀', [7, 8], 'var(--qday)'],
+      ['그 밖의 중희토류', [9, 10, 11, 12, 13], 'var(--check)'],
+      ['이트륨', [14], 'var(--money)'],
+    ];
+    const o = $('mrb-o') as HTMLSelectElement, d = $('mrb-d') as HTMLSelectElement, n = $('mrb-n') as HTMLInputElement;
+    const upd = () => {
+      const v = O[o.value], S = v.reduce((a, b) => a + b, 0), np = +n.value, eu = d.value === 'eu';
+      const P = [1, 1.71, np, np, 2.82, 27, 30, eu ? 7800 : 1010, eu ? 3800 : 239, 70, 46, 0, 15, 888, 9];
+      const w = G.map(([, ix]) => ix.reduce((a, i) => a + v[i] / S, 0));
+      const c = G.map(([, ix]) => ix.reduce((a, i) => a + v[i] / S * P[i], 0));
+      const C = c.reduce((a, b) => a + b, 0);
+      $('mrb-n-out').textContent = `${np}달러`;
+      $('mrb-v').textContent = `약 ${C.toFixed(C < 100 ? 1 : 0)}달러`;
+      $('mrb-np').textContent = `${(100 * c[1] / C).toFixed(0)}%`;
+      $('mrb-dt').textContent = `${(100 * c[3] / C).toFixed(0)}%`;
+      $('mrb-lc').textContent = `${(100 * w[0]).toFixed(0)}%`;
+      const g = $('mrb-draw'); g.innerHTML = '';
+      ([['무게', w], ['값', c.map((x) => x / C)]] as [string, number[]][]).forEach(([t, a], r) => {
+        const y = 12 + r * 50; let x = 44;
+        g.appendChild(el('text', { x: 38, y: y + 21, 'text-anchor': 'end' }, t));
+        a.forEach((q, i) => {
+          const W = 566 * q; g.appendChild(el('rect', { x, y, width: Math.max(0, W), height: 32, fill: G[i][2] }));
+          if (W > 34) { const tx = el('text', { x: x + W / 2, y: y + 21, 'text-anchor': 'middle' }, `${(100 * q).toFixed(0)}%`); (tx as SVGElement).style.fill = i === 0 ? 'var(--ink)' : 'var(--surface)'; g.appendChild(tx); }
+          x += W;
+        });
+      });
+      G.forEach(([t, , col], i) => {
+        const x = 44 + (i % 3) * 190, y = 126 + Math.floor(i / 3) * 24;
+        g.appendChild(el('rect', { x, y: y - 10, width: 12, height: 12, fill: col, stroke: 'var(--ink-3)', 'stroke-width': 0.5 })); g.appendChild(el('text', { x: x + 18, y }, t));
+      });
+    };
+    [o, d].forEach((e) => e.addEventListener('change', upd)); n.addEventListener('input', upd); upd();
+  }
+</script>

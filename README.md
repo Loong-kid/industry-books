@@ -29,7 +29,7 @@
 | 반도체 | [HDD와 낸드의 역사](https://loong-kid.github.io/industry-books/storage/) | 자기 원판에서 400층 낸드까지, 저장장치 70년 |
 | 반도체 | [HBM과 첨단 패키징](https://loong-kid.github.io/industry-books/hbm/) | 와이어 한 가닥에서 16단 HBM까지, 칩을 쌓고 잇는 기술 |
 | 반도체 | [모바일 칩과 ARM의 역사](https://loong-kid.github.io/industry-books/mobile/) | ARM1에서 2나노 AP까지, 손안의 컴퓨터를 만든 칩 40년 |
-| 광물과 금속 | [광산에서 금속까지](https://loong-kid.github.io/industry-books/mining/) | 돌 1톤에서 금속 1톤까지, 모든 광물 책의 바탕 |
+| 광물과 금속 | [광산에서 금속까지](https://loong-kid.github.io/industry-books/mining/) | 광물 개요. 돌 1톤에서 금속 1톤까지, 그리고 원소 34개의 지도 |
 | 광물과 금속 | [구리](https://loong-kid.github.io/industry-books/copper/) | 전기가 지나가는 금속, 1만 년과 다음 10년 |
 | 광물과 금속 | [알루미늄](https://loong-kid.github.io/industry-books/aluminum/) | 고체가 된 전기, 은보다 비쌌던 금속에서 캔까지 |
 | 광물과 금속 | [금](https://loong-kid.github.io/industry-books/gold/) | 녹슬지 않는 돈, 3,300톤의 광산과 22만 톤의 장부 |
