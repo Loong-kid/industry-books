@@ -127,7 +127,6 @@ img, svg { max-width: 100%; }
 .shelf-sub { margin-top: 2rem; }
 .shelf-sub-title { font-size: .9rem; color: var(--ink-3); font-weight: 600; margin: 0; padding-left: .6rem; border-left: 3px solid var(--line); }
 .book-card .eyebrow { display: block; font-size: .85rem; color: var(--accent); font-weight: 600; margin-bottom: .35rem; }
-.book-card.overview { grid-column: 1 / -1; }
 .elem-fold { margin-top: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .elem-fold > summary { display: flex; align-items: center; gap: .6rem; padding: 1rem 1.25rem; cursor: pointer; list-style: none; border-radius: var(--radius); }
 .elem-fold > summary::-webkit-details-marker { display: none; }

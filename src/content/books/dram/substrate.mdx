@@ -1,0 +1,90 @@
+---
+title: "기판, 유리, 패널: 둥근 웨이퍼에서 네모난 판으로"
+part: p8
+order: 34
+question: "패키지가 레티클의 몇 배로 커지면서 기판과 인터포저는 어떤 벽에 부딪혔고, 유리 기판과 패널 패키징은 그 벽을 어떻게 넘으려 하나?"
+goals:
+  - "ABF 기판이 무엇이고 왜 한 회사에 몰려 있는지 안다"
+  - "유리 기판이 유기 기판보다 나은 점과 상용화가 늦어지는 상황을 안다"
+  - "둥근 웨이퍼 대신 네모난 패널로 패키징하면 무엇이 좋아지는지 계산으로 안다"
+status: draft
+updated: 2026-12-23
+asOf: 2026-12-20
+---
+
+CoWoS 인터포저 아래에는 또 하나의 판이 있다. 인터포저의 촘촘한 단자를 메인보드의 굵은 단자로 넓혀 주는 패키지 기판이다. 가속기 패키지가 커지면서 이 기판도 커지고 층이 늘었다. 그리고 인터포저를 찍는 둥근 300mm 웨이퍼는 네모난 큰 판을 만드는 데 갈수록 비효율적이 됐다. 이 장은 칩 아래쪽의 이야기다.
+
+## ABF: 조미료 회사의 필름
+
+오늘날 고성능 칩 패키지 기판은 대부분 <Term en="Ajinomoto Build-up Film" tip="ABF. 일본 아지노모토가 만드는 절연 필름. 패키지 기판의 배선층 사이를 절연하는 재료로, 고성능 CPU · GPU 기판의 표준이다.">ABF</Term>라는 절연 필름으로 층을 쌓는다. 만드는 회사는 조미료 MSG로 유명한 일본 아지노모토다. 아미노산을 다루며 쌓은 화학 기술에서 출발해 1996년 개발을 시작했고, 1999년 양산했다. 첫 고객은 인텔이었다.[^toms-abf][^nikhs]
+
+ABF는 얇은 필름을 겹겹이 붙이고 레이저로 구멍을 뚫어 구리 배선층을 쌓기 쉽다. 아지노모토는 이 시장의 95% 넘게를 차지한다고 밝혔고, 2위는 세키스이 화학이다.[^nikhs][^techradar] 필름 위에 배선을 쌓아 기판을 만드는 회사는 이비덴, 유니마이크론, 삼성전기 등 따로 있다.
+
+AI 가속기 기판은 넓고 층이 많아 ABF를 많이 먹는다. 2026년에는 가속기 수요 때문에 ABF 기판 공급이 다시 빠듯해졌다는 분석이 나왔다.[^toms-abf] 기판이 커질수록 유기 재료의 한계도 드러난다. 열을 받으면 실리콘보다 훨씬 많이 늘어나 휘고, 배선을 더 촘촘히 그리기 어렵다.
+
+## 유리 기판
+
+그래서 유기 기판 대신 유리를 쓰려는 시도가 있다. 유리는 표면이 매우 평평하고, 열팽창 계수를 실리콘에 가깝게 맞출 수 있어 덜 휜다. 평평하니 더 촘촘한 배선을 그릴 수 있고, 유리를 관통하는 구멍(TGV)으로 위아래를 잇는다. 대신 깨지기 쉽고, 구멍을 뚫고 금속을 채우는 공정이 아직 익지 않았다.
+
+| 회사 | 내용 | 상황(2026년 말) |
+|---|---|---|
+| 앱솔릭스(SKC) | 미국 조지아주 코빙턴에 6억 달러 공장, 1단계 연 1만 2,000m² | 2024년 착공, 신뢰성 평가 중, 제품 일정은 계속 밀림 |
+| 인텔 | 2025년 초 유리 기판 시제품으로 윈도 부팅 시연 | 상용화 2030년 무렵 목표 |
+| 삼성 계열 | 상용화 가속 보도 | 표준 경쟁 |
+
+앱솔릭스는 미국 반도체지원법(CHIPS)에서 생산 지원 7,500만 달러와 별도의 연구개발 지원 1억 달러를 받았다.[^sk-absolics][^toms-glass] 2026년 7월 기준으로 고객 신뢰성 평가가 이어지고 있고, 제품 출하는 처음 계획보다 늦어졌다.[^toms-glass][^tf-glass] 유리 기판이 AI 가속기의 주류가 되는 시점은 빨라야 이 책이 다루는 시기 끝자락이다.[^mit-glass]
+
+## 둥근 웨이퍼의 낭비
+
+인터포저 크기가 레티클의 3.5배(약 3,000mm²)를 넘으면, 둥근 300mm 웨이퍼에 네모난 판을 앉히는 데 낭비가 커진다. 원 가장자리에 걸리는 판은 버려야 하기 때문이다.
+
+TSMC가 준비하는 <Term en="Chip on Panel on Substrate" tip="CoPoS. TSMC가 준비하는 패널 레벨 패키징. 둥근 300mm 웨이퍼 대신 310 × 310mm 같은 네모난 패널 위에서 CoWoS식 조립을 한다.">CoPoS</Term>는 둥근 웨이퍼 대신 310 × 310mm 네모난 패널 위에서 CoWoS식 조립을 한다. 보도에 따르면 쓸 수 있는 넓이가 웨이퍼의 5배를 넘는 큰 패널도 검토됐다.[^tpu-copos] TSMC는 2026년 파일럿 라인을 돌리고 있고, 양산은 2028~2029년으로 보도됐다.[^tf-copos] 대만 후공정 회사 ASE도 310mm 규격에 맞춰 패널 라인을 늘리고 있다.[^tf-ase]
+
+<Box kind="hbm">
+**패널 칸.** 한 변 55mm(약 3,000mm²) 정사각 인터포저를 둥근 300mm 웨이퍼와 310 × 310mm 패널에 놓아 본다.
+
+- 웨이퍼: 지름 300mm 원 안에 55mm 정사각형을 격자로 놓으면 온전히 들어가는 것은 약 16개다. 원 넓이 약 70,700mm² 가운데 약 48,400mm²(약 68%)만 쓴다.
+- 패널: 310mm ÷ 55mm = 5.6, 한 줄에 5개씩 25개. 패널 넓이 96,100mm² 가운데 75,600mm²(약 79%)를 쓴다.
+- 판 수는 16개에서 25개로 약 1.6배다. 인터포저가 커질수록 이 차이는 더 벌어진다.
+
+패널은 둥근 웨이퍼용 장비를 그대로 쓸 수 없어, 노광 · 도금 · 검사 장비를 새로 맞춰야 한다. 양산이 2028년 이후로 잡힌 까닭이다.
+</Box>
+
+<Box kind="summary">
+1. 고성능 칩의 패키지 기판은 아지노모토의 ABF 필름으로 층을 쌓는다. 1999년 양산, 첫 고객 인텔, 점유율 95% 넘음(회사 주장).
+2. 가속기 기판이 커지면서 유기 기판의 휨과 배선 한계, 공급 부족이 드러났다.
+3. 유리 기판은 평평하고 열팽창이 실리콘에 가깝지만, 앱솔릭스 · 인텔 모두 상용화가 늦어지고 있다.
+4. 둥근 웨이퍼에 큰 네모 판을 놓으면 가장자리 낭비가 커진다. TSMC CoPoS는 310 × 310mm 패널로 이를 줄이려 하며, 양산은 2028~2029년으로 보도됐다.
+</Box>
+
+<Quiz
+  q="ABF는 패키지 기판에서 무슨 역할을 하나?"
+  choices={['칩 위에 붙는 방열판이다', '기판의 배선층 사이를 절연하는 필름으로, 층을 겹겹이 쌓게 해 준다', 'HBM 다이 사이를 채워 붙이는 접착 필름으로, 층마다 한 장씩 넣는다', '인터포저를 만드는 실리콘 웨이퍼다']}
+  answer={1}
+  why="ABF는 절연 필름이다. 필름을 붙이고 레이저로 구멍을 뚫어 구리 배선층을 쌓는다. HBM 다이 사이를 채우는 것은 MR-MUF의 몰드 재료나 TC-NCF의 필름이다."
+/>
+
+<Quiz
+  q="유리 기판이 유기 기판보다 나은 점으로 알맞은 것은?"
+  choices={['유기 기판보다 더 싸고 이미 여러 회사가 대량 생산 중이라, 공급이 넉넉하고 깨질 걱정도 없다', '표면이 평평하고 열팽창이 실리콘에 가까워 덜 휘고, 더 촘촘한 배선을 그릴 수 있다', '깨지지 않아 다루기 쉽다', '전기를 통해 따로 배선이 필요 없다']}
+  answer={1}
+  why="유리는 평평하고 열팽창 계수를 실리콘에 맞추기 쉽다. 그러나 깨지기 쉽고 관통 구멍 공정이 아직 익지 않아 상용화가 늦어지고 있다."
+/>
+
+<Quiz
+  q="CoPoS가 둥근 웨이퍼 대신 네모난 패널을 쓰려는 까닭은?"
+  choices={['패널 장비가 웨이퍼 장비보다 이미 싸게 널리 깔려 있어서', '큰 네모 인터포저를 둥근 웨이퍼에 놓으면 가장자리에서 버리는 넓이가 커서', '패널 위에서는 결함이 생기지 않아서', 'HBM을 패널 위에 직접 쌓을 수 있어서']}
+  answer={1}
+  why="한 변 55mm 판이면 300mm 웨이퍼에 약 16개, 310mm 패널에 25개가 들어간다. 패널용 장비는 아직 새로 맞춰야 해서 양산이 2028년 이후로 잡혔다."
+/>
+
+[^toms-abf]: Tom's Hardware, "The state of ABF substrates in data center silicon in 2026"(1996 개발 시작, 1999 양산, 첫 고객 인텔, 2026 공급 부족). https://www.tomshardware.com/tech-industry/semiconductors/the-state-of-abf-substrates-in-data-center-silicon-in-2026-solving-the-supply-crunch-and-material-wall-beneath-every-ai-accelerator
+[^nikhs]: Nikhs, "ABF: The Material Beneath the Model"(아미노산 화학에서 출발, 점유율 95% 넘음, 2위 세키스이). https://nikhs.substack.com/p/abf-the-material-beneath-the-model
+[^techradar]: TechRadar Pro, "Japanese firm behind ubiquitous MSG is ramping up production of key material in semiconductor packaging". https://www.techradar.com/pro/japanese-firm-behind-ubiquitous-msg-is-ramping-up-production-of-key-material-in-semiconductor-packaging
+[^sk-absolics]: SK, "Absolics and U.S. Department of Commerce announce \$75 million in CHIPS and Science Act funding". https://eng.sk.com/news/absolics-and-u-s-department-of-commerce-announce-75-million-in-chips-and-science-act-funding-to-support-manufacturing-of-breakthrough-semiconductor-material
+[^toms-glass]: Tom's Hardware, "Glass substrate roadmap examined"(앱솔릭스 6억 달러 · 1만 2,000m², 연구개발 지원 1억 달러, 인텔 2025년 초 부팅 시연 · 2030 무렵). https://tomshardware.com/tech-industry/manufacturing/glass-substrate-roadmap-examined
+[^tf-glass]: TrendForce(2026-04-15, 앱솔릭스 · 삼성 상용화 가속, 표준 경쟁). https://www.trendforce.com/news/2026/04/15/news-korea-challenges-intel-on-glass-substrate-standards-as-absolics-samsung-accelerate-commercialization/
+[^mit-glass]: MIT Technology Review(2026-03-13, "Future AI chips could be built on glass"). https://www.technologyreview.com/2026/03/13/1134230/future-ai-chips-could-be-built-on-glass/
+[^tpu-copos]: TechPowerUp, "TSMC Prepares CoPoS: Next-Gen 310 x 310 mm Packages"(310 × 310mm, 넓이 5배 넘는 패널 검토 보도). https://www.techpowerup.com/337960/tsmc-prepares-copos-next-gen-310-x-310-mm-packages
+[^tf-copos]: TrendForce(2026-06-16, CoPoS 파일럿 라인, 양산 2028~2029). https://www.trendforce.com/news/2026/06/16/news-tsmc-reportedly-runs-dual-track-evaluation-on-copos-pilot-line-sparking-global-vs-local-vendor-competition/
+[^tf-ase]: TrendForce(2025-06-18, ASE · 파워텍 패널 확대, ASE 310mm 규격). https://www.trendforce.com/news/2025/06/18/news-foplp-heats-up-ase-powertech-expand-tsmc-reportedly-preps-2026-copos-pilot-line/

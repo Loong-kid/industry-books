@@ -23,14 +23,13 @@
 | 바이오 | [홀로토모그래피](https://loong-kid.github.io/industry-books/holotomo/) | 렌즈 한 알에서 살아 있는 세포의 3D 굴절률 지도까지 |
 | 반도체 | [화합물 반도체](https://loong-kid.github.io/industry-books/compound/) | 실리콘이 못 하는 일에서 실리콘 대 화합물 계산서까지 |
 | 반도체 | [반도체 미세화의 역사](https://loong-kid.github.io/industry-books/scaling/) | 10마이크로미터에서 2나노까지, 파운드리 노드 축소 55년 |
-| 반도체 | [D램의 역사](https://loong-kid.github.io/industry-books/dram/) | 1킬로비트에서 HBM4까지, 셀 하나로 버틴 55년 |
+| 반도체 | [D램과 HBM의 역사](https://loong-kid.github.io/industry-books/dram/) | 1킬로비트에서 16단 HBM까지, 줄이다가 쌓게 된 기억의 55년 |
 | 반도체 | [CPU의 역사](https://loong-kid.github.io/industry-books/cpu/) | 4004에서 AI 서버까지, 명령어를 읽는 칩 55년 |
 | 반도체 | [GPU의 역사](https://loong-kid.github.io/industry-books/gpu/) | 그래픽 가속기에서 AI 공장까지, 병렬 칩 30년 |
 | 반도체 | [AI 가속기](https://loong-kid.github.io/industry-books/accel/) | 구글 TPU에서 맞춤형 칩까지, GPU가 아닌 길 10년 |
 | 반도체 | [네트워크 칩](https://loong-kid.github.io/industry-books/network/) | 이더넷 케이블 한 가닥에서 GPU 10만 개의 그물까지, 데이터를 나르는 칩 50년 |
 | 반도체 | [아날로그와 전력관리 칩](https://loong-kid.github.io/industry-books/analog/) | 밥 와이들러의 증폭기에서 GPU 심장의 1,000암페어까지, 작아지지 않는 칩 60년 |
 | 반도체 | [HDD와 낸드의 역사](https://loong-kid.github.io/industry-books/storage/) | 자기 원판에서 400층 낸드까지, 저장장치 70년 |
-| 반도체 | [HBM과 첨단 패키징](https://loong-kid.github.io/industry-books/hbm/) | 와이어 한 가닥에서 16단 HBM까지, 칩을 쌓고 잇는 기술 |
 | 반도체 | [모바일 칩과 ARM의 역사](https://loong-kid.github.io/industry-books/mobile/) | ARM1에서 2나노 AP까지, 손안의 컴퓨터를 만든 칩 40년 |
 | 광물과 금속 | [광산에서 금속까지](https://loong-kid.github.io/industry-books/mining/) | 광물 개요. 돌 1톤에서 금속 1톤까지, 그리고 원소 35개의 지도 |
 | 광물과 금속 | [지질학](https://loong-kid.github.io/industry-books/geology/) | 바탕 지질학. 왜 거기에 묻혀 있나, 북한산 화강암이 들려주는 46억 년 |

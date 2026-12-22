@@ -1,18 +1,18 @@
 ---
-title: "사이클과 AI 슈퍼사이클"
-part: p6
-order: 21
-question: "D램 값은 왜 몇 해마다 폭등과 폭락을 되풀이하고, 2025~2026년의 급등은 그 되풀이 가운데 무엇이 달랐나?"
+title: "사이클: 55년의 값과 2023년 바닥"
+part: p9
+order: 37
+question: "D램 값은 왜 몇 해마다 폭등과 폭락을 되풀이하나?"
 goals:
   - "D램 사이클이 생기는 구조(긴 투자 시차 · 짧은 수요 변화)를 안다"
-  - "1985년부터 2023년까지 주요 사이클을 1GB 값으로 본다"
-  - "2025~2026년 AI 슈퍼사이클의 숫자와 그 원인을 안다"
+  - "1980년부터 2023년까지 1GB 값이 내려간 속도를 시기별로 견준다"
+  - "2023년 바닥이 얼마나 깊었는지 안다"
 status: draft
-updated: 2026-12-16
+updated: 2026-12-23
 asOf: 2026-12-16
 ---
 
-D램은 반도체 가운데 가장 상품에 가까운 물건이다. 회사가 달라도 같은 규격의 칩은 서로 바꿔 끼울 수 있다. 그래서 값은 공급과 수요가 정하고, 공급과 수요가 어긋나는 몇 해마다 값이 크게 출렁인다. 이 장은 그 출렁임의 구조와, 2025~2026년의 이례적인 급등을 본다.
+D램은 반도체 가운데 가장 상품에 가까운 물건이다. 회사가 달라도 같은 규격의 칩은 서로 바꿔 끼울 수 있다. 그래서 값은 공급과 수요가 정하고, 공급과 수요가 어긋나는 몇 해마다 값이 크게 출렁인다. 이 장은 그 출렁임의 구조를 보고, 다음 장에서 HBM이 그 구조를 어떻게 흔들었는지 본다.
 
 ## 사이클의 구조
 
@@ -49,82 +49,45 @@ D램은 반도체 가운데 가장 상품에 가까운 물건이다. 회사가 �
 
 2022년 하반기 코로나 시기에 쌓인 재고가 쏟아지며 값이 무너졌다. 2023년 SK하이닉스는 연간 영업손실 7조 7,303억 원(매출 32조 7,657억 원)을 냈고, 삼성전자 반도체(DS) 부문은 영업손실 14조 8,800억 원을 냈다.[^skh2023][^newsis-ds2023] <Claim level="press" /> 매캘럼 자료에서 1GB 소매 값은 2023년 10월 약 1.28달러로 사상 최저였다.
 
-## 2025~2026년: 거꾸로 꺾인 곡선
+바닥은 다음 급등의 씨앗이기도 했다. 적자를 본 회사들은 공장 투자를 줄였고, 줄인 투자는 2년 뒤의 공급으로 나타난다. 그 2년 뒤에 AI가 메모리를 빨아들이기 시작했다(38장).
 
-2024년 HBM 수요로 회복이 시작됐고, 2025년 하반기부터 범용 D램 값이 폭등했다. 회사들이 웨이퍼를 HBM과 서버용 제품에 먼저 배정해(20장) PC · 휴대폰용 D램이 모자랐다.
+<Box kind="dram" title="1기가바이트 계산서: 바닥">
 
-| 시점 | 지표 | 값 |
-|---|---|---|
-| 2025-10 | DDR5 16Gb 칩 계약가 | 약 8.70달러(1GB 약 4.35달러) |
-| 2025년 4분기 | 세계 D램 매출 | 535억 8천만 달러(+29.4%), 삼성 1위 탈환(36%) |
-| 2026년 1분기 | 범용 D램 계약가 | 앞 분기보다 93~98% 상승(트렌드포스) |
-| 2026-09 | DDR5 16Gb 칩 계약가 | 약 48달러(1GB 약 24달러) |
-| 2026년 3분기 | 세계 D램 매출 | 약 1,926억 달러(+24.5%) |
-| 2026-12 중순 | DDR5 16Gb 현물가 | 약 53달러 |
-
-출처: 트렌드포스 발표와 보도.[^tf4q25][^tf3q26][^nbc-contract][^tf-spot] <Claim level="press" />
-
-2026년 3분기 매출 점유율은 삼성 37.8%(728억 달러), SK하이닉스 28.7%(553억 4천만 달러), 마이크론 20.6%(397억 5천만 달러)였고, 2차 보도에 따르면 CXMT가 9.1%(176억 달러)로 4위였다.[^tf3q26][^kucoin] <Claim level="press" /> 한 분기 매출이 2023년 한 해의 몇 배다.
-
-스탠퍼드 대학이 매캘럼 자료를 이어 붙인 아마존 소매 값으로도 1GB 최저가는 2025년 5월 약 1.50달러에서 12월 약 4.04달러로 올랐다.[^stanford] 한 과학자는 AI 품귀가 몇 달 만에 메모리 값을 2007년 수준으로 되돌렸다고 평했다.[^toms-2007] <Claim level="press" />
-
-## 언제 끝나나
-
-트렌드포스는 2026년 4분기에도 범용 D램 계약가가 10~15% 더 오르고, 2027년 말 안정된 뒤 2028년 하락할 것으로 봤다.[^nbc-contract][^ebee] <Claim level="press" /> 2026년 말 이미 서버용 DDR5 RDIMM 현물가가 6주 만에 37% 내리는 등 현물 시장에서 먼저 식는 신호도 나왔다.[^fwm] <Claim level="press" /> 지금 짓는 공장들(24장)이 2027~28년 한꺼번에 돌기 시작하면, 사이클의 구조(앞의 1~4)가 다시 작동할 가능성이 크다.
-
-<Box kind="dram" title="1기가바이트 계산서 — 바닥과 꼭대기">
-
-1GB 값은 2023년 소매 바닥 약 **1.28달러**에서 2026년 9월 계약가 약 **24달러**가 됐다(기준이 달라 직접 비교는 거칠다). 계약가끼리만 보면 2025년 10월 약 4.35달러에서 11개월 만에 약 5.5배다. 23장에서 이 두 값을 웨이퍼 한 장의 원가와 견준다.
+1GB 값은 1980년 약 648만 달러에서 2023년 10월 소매 약 **1.28달러**까지 내려갔다. 40장의 셈으로는 가장 앞선 1β 공정으로 만들어도 웨이퍼 한 장의 매출이 원가에 못 미치는 값이다.
 
 </Box>
 
 <Box kind="check">
 
-- 2026년 계약가(16Gb 8.70 → 48달러)는 트렌드포스를 인용한 2차 보도이며 원 표로 확인하지 못했다. CXMT 3분기 점유율 9.1%도 2차 보도다(부록 D).
-- 매캘럼 자료는 소매 최저가이고 계약가와 기준이 다르다.
+매캘럼 자료는 그해 가장 싼 소매 값이고, 회사들이 거래하는 계약가와 기준이 다르다. 시기별 하락 속도는 자릿수를 견주는 데만 쓴다.
 
 </Box>
 
 <Box kind="summary">
 
 1. D램 사이클은 느린 공급, 빠른 수요, 호황기 동시 투자, 큰 고정비가 맞물려 생긴다.
-2. 1GB 값은 시기마다 해마다 6~53%씩 다르게 내려갔고, 2010년대 후반부터 하락이 느려졌다.
-3. 2023년 바닥에서 SK하이닉스는 7조 7천억 원, 삼성 반도체는 14조 9천억 원의 영업손실을 냈다.
-4. 2025~26년 HBM으로 웨이퍼가 쏠리며 범용 D램이 모자라, DDR5 16Gb 계약가가 11개월 만에 약 5.5배가 됐다.
-5. 2026년 3분기 한 분기 D램 매출은 약 1,926억 달러, 삼성 37.8% · SK하이닉스 28.7% · 마이크론 20.6%였다.
+2. 1GB 값은 시기마다 해마다 6~53%씩 다르게 내려갔다. 1990년대 후반이 가장 빨랐다.
+3. 2010년대 후반부터 하락이 느려졌다. 미세화 걸음이 짧아지고 회사가 셋만 남았기 때문이다.
+4. 2023년 바닥에서 SK하이닉스는 7조 7천억 원, 삼성 반도체는 14조 9천억 원의 영업손실을 냈다.
+5. 불황에 줄인 투자가 다음 품귀를 만든다.
 
 </Box>
 
 <Quiz
   q="D램 사이클을 만드는 구조로 맞지 않는 것은?"
-  choices={['새 공장이 웨이퍼를 내기까지 2년 안팎 걸린다', '수요는 몇 분기 만에 바뀐다', '값이 떨어지면 모든 회사가 곧바로 크게 감산한다', '호황기에 여러 회사가 동시에 증설을 결정한다']}
+  choices={['새 공장이 웨이퍼를 내기까지 2년 안팎이 걸린다', '수요는 경기와 신제품에 따라 몇 분기 만에 바뀐다', '값이 떨어지면 모든 회사가 곧바로 크게 감산한다', '호황기에 여러 회사가 동시에 증설을 결정한다']}
   answer={2}
   why="D램 공장은 고정비가 커서 값이 원가 아래로 떨어져도 돌리는 편이 덜 손해라, 쉽게 감산하지 않는다. 그래서 폭락이 길어진다."
 />
 
 <Quiz
-  q="2025~2026년 범용 D램 값이 폭등한 가장 직접적인 원인으로 이 장이 드는 것은?"
-  choices={['D램 공장 화재', '웨이퍼를 HBM · 서버용에 먼저 배정해 범용 공급이 줄어서', '1c 세대 전환에서 수율이 무너져 세 회사의 생산이 함께 멈춰서', '미국의 D램 수입 금지']}
-  answer={1}
-  why="HBM은 같은 비트에 웨이퍼를 약 3배 쓰고, 회사들은 이익이 큰 HBM · 서버용에 웨이퍼를 먼저 배정했다. 그 결과 PC · 휴대폰용 범용 D램이 모자랐다."
-/>
-
-<Quiz
-  q="매캘럼 자료로 1GB 값이 가장 빠르게 내려간 5년 구간은?"
-  choices={['1985 → 1990', '1995 → 2000', '2005 → 2010', '2015 → 2020']}
-  answer={1}
-  why="1995 → 2000년은 약 3만 600달러에서 약 700달러로 약 44분의 1, 해마다 약 53% 하락이었다. 1996년 폭락과 64M · 128M 세대 전환이 겹쳤다."
+  q="깊은 불황 뒤에 품귀가 오기 쉬운 까닭으로 알맞은 것은?"
+  choices={['불황에 줄인 투자가 두 해쯤 뒤 공급 부족으로 나타나서', '불황을 겪은 회사가 재고를 모두 폐기해 버리기 때문에', '불황에는 D램 셀이 낡아 새것으로 바꿔야 하기 때문에', '불황 뒤에는 정부가 생산량의 상한을 정해 두기 때문에']}
+  answer={0}
+  why="공장과 장비를 줄인 효과는 바로가 아니라 1~2년 뒤 나타난다. 그때 수요가 살아나면 공급이 따라가지 못한다. 폭락과 폭등이 서로의 원인이 된다."
 />
 
 [^stanford]: Stanford DAM, "Memory Prices"(매캘럼 자료와 2024년 이후 아마존 소매 값). https://dam.stanford.edu/memory-prices.html
 [^aiimpacts]: AI Impacts, "Trends in DRAM price per gigabyte" (2020). https://aiimpacts.org/trends-in-dram-price-per-gigabyte/
 [^skh2023]: SK hynix Newsroom, "2023 Business Results" (2024-01-25). https://news.skhynix.co.kr/presscenter/2023-business-results
 [^newsis-ds2023]: 뉴시스, "삼성 반도체, 지난해 14.8조 적자…올 1분기 메모리 흑전" (2024-01-31). https://www.newsis.com/view/NISX20240131_0002611132
-[^tf4q25]: TrendForce, "Price Rally Drives 4Q25 DRAM Revenue Up 29.4%; Samsung Regains No. 1 Market Share" (2026-02-26). https://www.trendforce.com/presscenter/news/20260226-12937.html
-[^tf3q26]: TrendForce, "Global DRAM Industry Revenue Rises 24.5% QoQ in 3Q26" (2026-12-01). https://www.trendforce.com/presscenter/news/20261201-13333.html
-[^kucoin]: KuCoin News, "Global DRAM Revenue Surges 24.5% to $192.6 Billion in Q3 2026"(트렌드포스 순위표 인용). https://www.kucoin.com/news/flash/global-dram-revenue-surges-24-5-to-192-6-billion-in-q3-2026
-[^nbc-contract]: Notebookcheck, "DDR5 RAM stays near $440 as TrendForce sees 2028 drop". https://www.notebookcheck.net/DDR5-RAM-stays-near-440-as-TrendForce-sees-2028-drop.1470130.0.html
-[^tf-spot]: TrendForce, "DRAM Price Trends"(현물가 표). https://www.trendforce.com/price/dram/dram_spot
-[^toms-2007]: Tom's Hardware, "Scientist says RAM pricing has reverted to normalized 2007 levels". https://www.tomshardware.com/pc-components/ram/scientist-says-ram-pricing-has-reverted-to-normalized-2007-levels-memory-prices-have-been-falling-exponentially-for-decades-but-the-ai-shortage-undid-20-years-of-progress-in-a-matter-of-months
-[^ebee]: eBee, "Chip Market Brief Nov 12, 2026: PC DRAM Contracts". https://www.ebee.com/blog/pc-dram-contract-prices-forecast-st-price-reports-nov-12-2026/
-[^fwm]: FourWeekMBA, "Server DDR5 Spot Price Falls 37% in Six Weeks; PC RAM Holds". https://fourweekmba.com/ai-server-ddr5-spot-price-falls-37-in-six-weeks-pc-ram-holds/

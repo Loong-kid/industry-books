@@ -1,15 +1,15 @@
 ---
-title: "다음 10년: 공장, 셀, 그리고 다음 사이클"
-part: p6
-order: 24
-question: "2026년 말의 품귀는 어떻게 풀리고, 2030년대 D램은 어떤 셀로 누가 만들까?"
+title: "다음 10년: 공장, 셀, 더 높은 더미, 그리고 다음 사이클"
+part: p9
+order: 41
+question: "2026년 말의 품귀는 어떻게 풀리고, 2030년대의 D램은 어떤 셀로 어떻게 쌓일까?"
 goals:
   - "2027~28년 새 공장과 생산 능력 계획을 안다"
-  - "기술 경로(1d · 고NA EUV · 4F² · 3D · HBM4E 이후)의 대략적 일정을 안다"
+  - "셀(1d · 4F² · 3D)과 더미(HBM4E · 하이브리드 본딩 · 커스텀)의 대략적 일정을 안다"
   - "앞으로 지켜볼 질문을 숫자로 정리한다"
 status: draft
-updated: 2026-12-16
-asOf: 2026-12-16
+updated: 2026-12-23
+asOf: 2026-12-20
 ---
 
 55년의 역사에서 D램은 두 번 같은 일을 했다. 기술이 벽에 부딪힐 때마다 셀을 세우고(스택 · 트렌치), 묻고(매립 워드라인), 쌓아서(HBM) 넘었다. 값이 오를 때마다 모두 공장을 지었고, 2년 뒤 값이 무너졌다. 이 장은 2026년 12월 기준으로 보이는 다음 10년을 정리한다. 모두 계획과 추정이며, 이 책은 나오는 대로 고친다.
@@ -27,7 +27,7 @@ asOf: 2026-12-16
 
 미국 상무부는 2024년 12월 10일 마이크론의 아이다호 · 뉴욕 공장 셋에 반도체법(CHIPS Act) 직접 보조금 최대 61억 6,500만 달러를 확정했다.[^toms-micron] <Claim level="official" /> 트렌드포스는 2026년 세계 D램 생산 능력의 약 20%를 AI용(HBM · GDDR7 등)이 가져가고, 연간 생산 능력 증가는 10~15%에 그칠 것으로 봤다.[^tf-ai20] <Claim level="press" />
 
-21장의 사이클 구조를 떠올리면 2027년 하반기부터 2028년 사이가 고비다. 품귀 때 결정한 공장들이 비슷한 시기에 돌기 시작한다. 트렌드포스가 2027년 말 안정, 2028년 하락을 내다본 근거도 여기 있다(21장).
+37장의 사이클 구조를 떠올리면 2027년 하반기부터 2028년 사이가 고비다. 품귀 때 결정한 공장들이 비슷한 시기에 돌기 시작한다. 트렌드포스가 2027년 말 안정, 2028년 하락을 내다본 근거도 여기 있다(38장).
 
 ## 셀: 6F²의 마지막 세대들
 
@@ -43,38 +43,78 @@ asOf: 2026-12-16
 
 공정 이름도 바뀐다. 1d 다음은 "10나노급"을 떠나 한 자릿수 나노급(0a · 10a 등 회사마다 다르다)으로 불릴 전망이다. 이름이 무엇이든 핵심은 4장의 자다. 1GB에 실리콘이 몇 mm² 드나.
 
-## HBM: 다이보다 패키지
+## 더미: 루빈 울트라와 HBM4E
 
-HBM4 다음 HBM4E · HBM5에서는 베이스 다이를 고객이 설계하는 <Term en="Custom HBM" tip="HBM 스택의 맨 아래 베이스 다이를 GPU · 가속기 회사의 요구에 맞춰 로직 공정으로 설계 · 생산하는 방식">맞춤형 HBM</Term>이 커진다. 베이스 다이를 TSMC 같은 로직 파운드리가 만들면, D램 회사는 코어 다이와 적층을 맡고 파운드리와 함께 일해야 한다.[^sa-custom] <Claim level="press" /> 16단을 넘는 적층에서는 범프 없이 구리끼리 붙이는 하이브리드 본딩이 거론된다. D램 경쟁의 무게중심이 셀에서 패키지로 옮겨 가는 중이다.
+엔비디아는 2027년 루빈 울트라를 예고했다. 처음 공개된 계획은 레티클 크기의 연산 다이 네 개에 HBM4E 16개, 메모리 1TB, 대역폭 약 32TB/s였다.[^toms-ultra] B200(192GB, 8TB/s)의 5배 넘는 용량, 4배의 대역폭이다. 그런데 2026년에는 공급 문제로 12단 HBM4E 768GB로 줄였다는 보도가 나왔다.[^cb-ultra] HBM4E 16단을 그만큼 많이 만들 수 있을지가 흔들린 것이다. 이 루빈 울트라를 담는 카이버 랙에는 HBM4E가 GB당 19.76달러로 들어간다는 보도도 있었다.[^wccf-kyber] B200의 HBM3E(약 15달러)보다 30%쯤 비싸다.
+
+<Box kind="check">
+**루빈 울트라 사양.** 768GB로의 축소와 GB당 19.76달러는 모두 보도다. 엔비디아는 2026년 말까지 최종 사양을 확정 발표하지 않았다.
+</Box>
+
+TSMC는 HBM의 베이스 다이 로드맵을 이렇게 밝혔다. HBM4는 N12 공정에서 핀당 10Gb/s, HBM4E는 N12에서 16Gb/s, 고객이 설계하는 커스텀 C-HBM4E는 N3P 공정으로 전압을 0.8V에서 0.75V로 낮추고 전력 효율을 약 두 배로 올린다. 그다음 HBM5는 N3P에서 핀당 32Gb/s가 목표다.[^tf-chbm][^toms-chbm] 21장의 식에 넣으면, 2,048가닥 × 32Gb/s ÷ 8 = 더미 하나에 초당 8TB다. 지금 B200 한 장 전체 대역폭을 더미 하나가 낸다.
+
+## 커스텀 HBM
+
+30장에서 본 대로 HBM4부터 베이스 다이를 로직 공정으로 만들고, 고객이 그 안에 자기 회로를 넣을 수 있게 됐다. 마이크론은 HBM4E 베이스 다이를 TSMC에 맡기고 커스텀 제품에 웃돈을 받겠다고 했다.[^toms-mu4e] 메모리가 표준 부품에서 고객별 맞춤 부품으로 바뀌면, 38장의 "원자재 같은 메모리"는 더 멀어진다. 대신 메모리 회사는 고객마다 다른 설계를 감당해야 하고, 파운드리(TSMC)가 메모리 공급망의 한가운데로 들어온다.
+
+## 하이브리드 본딩은 언제
+
+25장의 하이브리드 본딩은 HBM에서 계속 미뤄졌다. 높이 제한이 720µm에서 775µm로 풀리면서 HBM4는 마이크로범프로 만들어졌다. 2026년에는 20단 더미를 위해 높이를 825~900µm로 더 푸는 방안이 논의됐다.[^tf-900] 높이가 풀릴수록 하이브리드 본딩은 급하지 않게 된다.
+
+업계에서 거론되는 가장 이른 적용 후보는 16단 HBM4E, 아니면 20단 HBM5다.[^toms-hb] 삼성은 열저항을 30% 낮춘 자체 방식(HPB)을, SK하이닉스는 iHBM이라는 이름의 방식을 준비한다고 보도됐다.[^tf-hb] 한편 로직 쪽에서는 하이브리드 본딩이 이미 넓어지고 있다. 루빈 울트라와 그다음 세대 파인먼이 TSMC SoIC를 늘릴 것이라는 보도가 있었다.[^tf-soic]
+
+## 빛으로 잇기: CPO
+
+가속기 수만 개를 잇는 데이터센터에서는 칩 밖으로 나가는 신호도 병목이다. 지금은 스위치 칩 신호가 기판을 지나 장비 앞면의 광 모듈(플러그 방식)까지 가서야 빛으로 바뀐다. 그 거리 동안 전기 신호가 약해져 힘을 많이 쓴다. <Term en="Co-Packaged Optics" tip="CPO. 공동 패키징 광학. 전기 신호를 빛으로 바꾸는 광 엔진을 스위치 · 가속기 칩과 같은 패키지 안에 넣어, 전기 신호가 지나는 거리를 줄인다.">CPO</Term>는 광 엔진을 스위치 칩과 같은 패키지 안에 넣는다.
+
+엔비디아는 퀀텀-X 포토닉스 스위치(Q3450, 800G 포트 144개, 합계 115.2Tbps)와 스펙트럼-X 포토닉스 스위치(실리콘 포토닉스 엔진 32개)를 내놓았다. 포트 하나에 플러그 방식은 약 25W, CPO는 약 5W라고 밝혔다(자사 수치).[^nv-sp][^nv-cpo] TSMC는 65nm 전자 회로 칩과 광 회로 칩을 SoIC로 쌓은 광 엔진 COUPE를 1.6Tbps에서 6.4Tbps(CoWoS 위), 12.8Tbps로 키울 계획이다.[^toms-cpo] HBM이 메모리를 칩 옆으로 가져왔듯, CPO는 광통신을 칩 옆으로 가져온다. 패키지가 다시 한 번 커진다.
+
+## 기판과 패널
+
+34장의 유리 기판은 2030년 무렵, TSMC CoPoS 패널은 2028~2029년 양산이 거론된다. 인터포저가 레티클의 3.5배에서 5배, 그 이상으로 커지면 둥근 웨이퍼로는 감당이 어렵다. 루빈 울트라의 연산 다이 네 개와 HBM 16개를 한 패키지에 담으려면 인터포저는 B200의 두 배 가까이 돼야 한다.
 
 ## 지켜볼 질문
 
-1. **2028년 하락은 얼마나 깊을까.** 2026년 계약가 1GB 약 24달러, 원가 약 1.4달러(23장). 2023년처럼 원가 아래까지 갈지, 3강 + CXMT 구도가 공급을 조절할지.
-2. **HBM은 범용 D램을 얼마나 계속 빨아들일까.** AI용이 2026년 웨이퍼의 약 20%. 이 비율이 30 · 40%로 가면 범용 D램 값의 바닥이 올라간다.
-3. **CXMT는 원가 차이를 좁힐까.** 미국 통제선(0.288Gb/mm²) 아래에서 4F²로 우회할 수 있을지(22장).
-4. **삼성 · SK하이닉스의 순위.** 2025년 1분기 처음 바뀐 1위는 2026년 다시 바뀌었다. HBM4 · HBM4E 물량 배분이 다음 순위를 정한다(20장).
-5. **4F² · 3D가 원가 곡선을 다시 꺾을까.** 1990년대처럼 해마다 30% 넘게 내려가는 시대가 다시 올지, 15% 안팎에 머물지(23장).
+| 질문 | 볼 숫자 | 장 |
+|---|---|---|
+| 2028년 하락은 얼마나 깊을까 | 계약가 1GB 약 24달러와 원가 약 1.4달러 사이 어디서 멈추나 | 38 · 40장 |
+| HBM은 웨이퍼를 얼마나 더 먹을까 | D램 웨이퍼 가운데 HBM 몫. 2026년 말 약 22%, 2027년 말 약 30% 전망 | 38장 |
+| HBM4E 16단은 언제 넉넉히 나오나 | 루빈 울트라의 메모리가 1TB인가 768GB인가 | 30장 |
+| 하이브리드 본딩은 몇 단부터 | 더미 높이 제한 775µm를 얼마나 더 푸나 | 25장 |
+| CoWoS 부족은 언제 풀리나 | 2028년 월 26만 장 목표, 패널 전환 시점 | 31 · 34장 |
+| CXMT는 원가와 HBM 수율을 좁힐까 | DDR5 원가 차이 30%, HBM3E 수율 20~30% | 39장 |
+| 4F² · 3D가 원가 곡선을 다시 꺾을까 | 해마다 15% 안팎인 원가 하락 속도 | 18장 |
 
-<Box kind="dram" title="1기가바이트 계산서 — 2030년의 1GB">
+<Box kind="dram" title="1기가바이트 계산서: 2030년의 1GB">
 
 4F²와 셀 아래 주변 회로로 1GB 실리콘을 10mm² 안팎까지 줄이고(18장), 웨이퍼 원가가 고NA EUV로 30% 오른다고 하면 1GB 원가는 약 1.0달러다(이 책의 어림, 16Gb 다이 20mm²로 셈). 1β의 1.4달러보다 약 30% 낮다. 4년쯤에 30%면 해마다 약 8%다. 기술만으로는 1GB 값이 1달러 아래로 크게 내려가기 어렵다는 뜻이다. 값은 결국 공장 수, 곧 사이클이 정한다.
 
 </Box>
 
+<Box kind="hbm">
+**다음 계산서.** 처음 보도된 루빈 울트라 계획(HBM4E 16개, 1TB)을 40장의 계산서에 넣어 본다(가정).
+
+- HBM: 1,024GB × 19.76달러 ≈ 2만 230달러. 768GB면 약 1만 5,180달러.
+- 대역폭: 16더미로 약 32TB/s면 더미 하나에 약 2TB/s. HBM4E가 2,048가닥이니 핀당 약 7.8Gb/s로, TSMC가 밝힌 HBM4E 목표(16Gb/s)의 절반이다. 공개 숫자들 사이에 여유가 있거나, 대역폭 계획이 보수적이었다는 뜻이다.
+- 인터포저: (800mm² × 4 + 110mm² × 16) × 1.25 ≈ 6,200mm², 레티클의 약 7.2배. CoWoS-L의 3.5배를 훌쩍 넘는다.
+
+HBM 값만 B200 한 장의 제조원가(약 5,600달러)의 세 배를 넘는다. 이 계산서 한 줄이 왜 메모리 회사가 2029년까지 매진을 말하는지를 보여 준다.
+</Box>
+
 <Box kind="check">
 
 - 회사별 생산 능력 숫자는 대부분 보도이며 회사 공시가 아니다. 1d · 4F² · 3D · 고NA EUV 일정은 회사 공식 로드맵이 아니다(부록 D).
-- "2030년의 1GB" 셈은 이 책의 어림이며 넓이 10mm², 웨이퍼 원가 6,500달러(5,000달러의 1.3배)를 가정했다.
+- "2030년의 1GB" 셈은 넓이 10mm², 웨이퍼 원가 6,500달러(5,000달러의 1.3배)를 가정한 어림이다.
 
 </Box>
 
 <Box kind="summary">
 
 1. 품귀 때 결정한 공장들(마이크론 아이다호 ID1, SK하이닉스 M15X, CXMT 증설 등)이 2027~28년 한꺼번에 돌기 시작한다.
-2. 트렌드포스는 2026년 세계 D램 생산 능력의 약 20%를 AI용이 가져가고, 생산 능력 증가는 해마다 10~15%로 본다.
-3. 셀은 1c · 1d를 끝으로 6F² 평면 시대가 저물고, 2028년 전후 4F², 2030년대 초 3D로 갈 전망이다.
-4. HBM은 맞춤형 베이스 다이 · 하이브리드 본딩으로 경쟁의 중심을 셀에서 패키지로 옮긴다.
-5. 기술만으로는 1GB 원가가 해마다 10% 안팎 내려가는 데 그칠 전망이라, 값은 결국 공장 수와 사이클이 정한다.
+2. 셀은 1c · 1d를 끝으로 6F² 평면 시대가 저물고, 2028년 전후 4F², 2030년대 초 3D로 갈 전망이다.
+3. 더미는 HBM4E · HBM5로 높아지고, 베이스 다이가 고객 맞춤이 되면서 파운드리가 메모리 공급망 한가운데로 들어온다.
+4. 하이브리드 본딩은 16단 HBM4E나 20단 HBM5가 가장 이른 후보이고, 높이 제한이 풀릴수록 늦어진다.
+5. 기술만으로는 1GB 원가가 해마다 10% 안팎 내려가는 데 그친다. 값은 결국 공장 수와 사이클이 정한다.
 
 </Box>
 
@@ -82,14 +122,21 @@ HBM4 다음 HBM4E · HBM5에서는 베이스 다이를 고객이 설계하는 <T
   q="이 장이 2027년 하반기~2028년을 D램 값의 고비로 보는 까닭은?"
   choices={['고NA EUV 장비 수명이 그때 한꺼번에 끝나 생산이 크게 줄어서', '품귀 때 결정한 새 공장들이 비슷한 시기에 돌기 시작해서', 'DDR6 표준이 그때 나와서', 'HBM 수요가 그때 사라져서']}
   answer={1}
-  why="21장의 사이클 구조대로, 값이 오를 때 결정한 증설이 2년 안팎 뒤 한꺼번에 나온다. 마이크론 ID1(2027년 하반기), CXMT 증설(2027년) 등이 겹친다."
+  why="37장의 사이클 구조대로, 값이 오를 때 결정한 증설이 2년 안팎 뒤 한꺼번에 나온다. 마이크론 ID1(2027년 하반기), CXMT 증설(2027년) 등이 겹친다."
 />
 
 <Quiz
-  q="맞춤형 HBM에서 고객 요구에 맞춰 설계하는 부분은?"
-  choices={['코어 다이마다 들어가는 커패시터 높이', '스택 맨 아래의 베이스 다이', 'TSV의 지름', '리프레시 주기']}
+  q="HBM 높이 제한을 825~900µm로 더 푸는 방안이 하이브리드 본딩에 주는 영향은?"
+  choices={['하이브리드 본딩을 곧바로 의무화한다', '마이크로범프로도 더 높이 쌓을 수 있어 하이브리드 본딩 도입이 더 늦춰질 수 있다', '높이가 커지면 하이브리드 본딩 장비에 더미가 들어가지 않아 장비를 쓸 수 없게 된다', 'HBM의 단 수를 8단으로 줄인다']}
   answer={1}
-  why="맞춤형 HBM은 베이스 다이를 GPU · 가속기 회사의 요구에 맞춰 로직 공정으로 만든다. 그래서 D램 회사가 로직 파운드리와 함께 일하게 된다."
+  why="높이 여유가 생기면 범프와 몰드가 차지하는 두께를 감당할 수 있어 급하게 하이브리드 본딩으로 갈 필요가 줄어든다. 720 → 775µm 완화 때도 같은 일이 있었다."
+/>
+
+<Quiz
+  q="CPO가 광 엔진을 칩과 같은 패키지 안에 넣는 까닭은?"
+  choices={['광 엔진이 HBM의 역할까지 맡아, 메모리 데이터를 빛으로 칩 안에서 바로 주고받게 하려고', '전기 신호가 기판을 지나 앞면 광 모듈까지 가는 거리를 줄여 전력을 아끼려고', '스위치 칩의 트랜지스터 수를 늘리려고', '패키지를 더 작게 만들려고']}
+  answer={1}
+  why="전기 신호는 멀리 갈수록 약해져 증폭에 힘을 많이 쓴다. 광 엔진을 칩 옆에 두면 그 거리가 짧아진다. 대신 패키지는 더 커진다."
 />
 
 [^tf-cap]: TrendForce, "Memory Giants' HBM Focus Could Limit DRAM Growth Through 2026; Taiwan Firms Boost DDR4" (2025-10-17). https://www.trendforce.com/news/2025/10/17/news-memory-giants-hbm-focus-could-limit-dram-growth-through-2026-taiwan-firms-boost-ddr4/
@@ -98,4 +145,16 @@ HBM4 다음 HBM4E · HBM5에서는 베이스 다이를 고객이 설계하는 <T
 [^lapedus]: Mark LaPedus, "Micron to invest $200 billion in fabs". https://marklapedus.substack.com/p/micron-to-invest-200-billion-in-fabs
 [^tf-cxmt]: TrendForce, "CXMT, YMTC Ramp Memory Capacity, but China's AI Cloud Boom Could Soak Up New Supply Through 2027" (2026-09-24). https://www.trendforce.com/news/2026/09/24/news-cxmt-ymtc-ramp-memory-capacity-but-chinas-ai-cloud-boom-could-soak-up-new-supply-through-2027/
 [^tf-ai20]: TrendForce, "AI Reportedly to Consume 20% of Global DRAM Wafer Capacity in 2026; HBM, GDDR7 Lead Demand" (2025-12-26). https://www.trendforce.com/news/2025/12/26/news-ai-reportedly-to-consume-20-of-global-dram-wafer-capacity-in-2026-hbm-gddr7-lead-demand/
-[^sa-custom]: SemiAnalysis, "Scaling the Memory Wall: The Rise and Roadmap of HBM"(맞춤형 베이스 다이). https://newsletter.semianalysis.com/p/scaling-the-memory-wall-the-rise-and-roadmap-of-hbm
+[^toms-ultra]: Tom's Hardware, "Nvidia demonstrates Rubin Ultra tray: world's first AI GPU with 1TB of HBM4E"(HBM4E 16개, 레티클급 연산 다이 4개). https://www.tomshardware.com/pc-components/gpus/nvidia-demonstrates-rubin-ultra-tray-worlds-1st-ai-gpu-with-1tb-of-hbm4e
+[^cb-ultra]: Crypto Briefing(루빈 울트라 12단 HBM4E 768GB 축소 보도). https://cryptobriefing.com/nvidia-rubin-ultra-hbm4e-kyber-2027/
+[^wccf-kyber]: Wccftech(카이버 랙 HBM4E GB당 19.76달러 보도). https://wccftech.com/nvidias-kyber-racks-to-sport-340-4tb-of-dram-with-hbm4e-priced-at-19-76-gb-and-each-rack-reportedly-priced-at-41-6-million/
+[^tf-chbm]: TrendForce(2025-12-01, C-HBM4E N3P, 효율 약 2배). https://www.trendforce.com/news/2025/12/01/news-tsmc-unveils-custom-c-hbm4e-details-n3p-logic-dies-reportedly-target-2x-efficiency-gain/
+[^toms-chbm]: Tom's Hardware(TSMC · GUC HBM4 · HBM4E · C-HBM4E 베이스 다이, HBM5 목표). https://www.tomshardware.com/pc-components/dram/hbm-undergoes-major-architectural-shakeup-as-tsmc-and-guc-detail-hbm4-hbm4e-and-c-hbm4e-3nm-base-dies-to-enable-2-5x-performance-boost-with-speeds-of-up-to-12-8gt-s-by-2027
+[^toms-mu4e]: Tom's Hardware, "Micron hands TSMC the keys to HBM4E"(베이스 다이 위탁, 커스텀 웃돈). https://www.tomshardware.com/micron-hands-tsmc-the-keys-to-hbm4e
+[^tf-900]: TrendForce(2026-03-06, 20단을 위한 825~900µm 논의). https://trendforce.com/news/2026/03/06/news-industry-weigh-825-900-%CE%BCm-hbm-thickness-for-20-high-stacks-potentially-slowing-hybrid-bonding
+[^toms-hb]: Tom's Hardware, "Hybrid bonding roadmap examined"(16단 HBM4E 또는 HBM5 후보, TSMC 6µm). https://tomshardware.com/tech-industry/semiconductors/hybrid-bonding-roadmap-examined
+[^tf-hb]: TrendForce(2026-07-07, 삼성 · SK 하이브리드 본딩 재검토, HPB · iHBM). https://www.trendforce.com/news/2026/07/07/news-samsung-sk-hynix-reportedly-reconsider-hyb
+[^tf-soic]: TrendForce(2026-03-18, 루빈 울트라 · 파인먼이 SoIC 확대). https://www.trendforce.com/news/2026/03/18/news-nvidia-rubin-ultra-and-feynman-reportedly-to-boost-tsmc-soic-besi-applied-materials-tel-to-benefit/
+[^nv-sp]: NVIDIA, Silicon Photonics(퀀텀-X · 스펙트럼-X 포토닉스). https://www.nvidia.com/silicon-photonics/
+[^nv-cpo]: NVIDIA Developer Blog, "How Industry Collaboration Fosters NVIDIA Co-Packaged Optics"(포트당 25W 대 5W, 양산 협력사). https://developer.nvidia.com/blog/how-industry-collaboration-fosters-nvidia-co-packaged-optics
+[^toms-cpo]: Tom's Hardware(TSMC COUPE 1.6T → 6.4T → 12.8T). https://www.tomshardware.com/networking/nvidia-outlines-plans-for-using-light-for-communication-between-ai-gpus-by-2026-silicon-photonics-and-co-packaged-optics-may-become-mandatory-for-next-gen-ai-data-centers

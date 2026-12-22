@@ -37,7 +37,7 @@ const stats = Object.fromEntries(books.map((b) => {
     {shelves.map((sh) => {
       const g = groupsOf(sh);
       const card = (b: (typeof books)[number]) => (
-        <a class:list={['book-card', { overview: b.overview }]} href={`${base}${b.id}/`}>
+        <a class="book-card" href={`${base}${b.id}/`}>
           {b.overview && <span class="eyebrow">{b.overview}</span>}
           <h3>{b.title}</h3>
           <p class="sub">{b.subtitle}</p>

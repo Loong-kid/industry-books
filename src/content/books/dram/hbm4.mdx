@@ -1,0 +1,131 @@
+---
+title: "HBM4: 버스를 두 배로, 바닥을 파운드리에"
+part: p7
+order: 30
+question: "HBM4는 왜 10년 만에 데이터 선을 두 배로 늘렸고, 맨 아래 베이스 다이를 메모리 공장이 아니라 파운드리에서 만들게 된 것은 무엇을 바꾸나?"
+goals:
+  - "HBM4 표준(JESD270-4)의 핵심 규격을 안다"
+  - "베이스 다이가 로직 공정으로 옮겨 가며 생긴 변화와 맞춤형 HBM의 뜻을 안다"
+  - "2026년 HBM4를 두고 SK하이닉스 · 삼성 · 마이크론의 위치가 어떻게 움직였는지 안다"
+status: draft
+updated: 2026-12-23
+asOf: 2026-12-20
+---
+
+HBM1부터 HBM3E까지 10년 동안 더미 하나의 데이터 선은 늘 1,024가닥이었다. 대역폭은 핀 속도를 1Gb에서 9Gb대로 올려서 늘렸다. 그러나 핀 속도를 계속 올리면 신호를 지키는 회로가 전력과 면적을 먹는다(21장). HBM4는 다른 쪽 손잡이를 돌렸다. 가닥 수를 2,048로 두 배로 늘린 것이다.
+
+## JESD270-4: HBM4 표준
+
+2025년 4월 16일 JEDEC는 HBM4 표준 JESD270-4를 발표했다.[^bw-jedec]
+
+| 항목 | HBM3E(일반적 제품) | HBM4(표준) |
+|---|---|---|
+| 데이터 선 | 1,024가닥 | 2,048가닥 |
+| 핀 속도(초당) | 약 9.2~9.8Gb | 8Gb(표준 기준) |
+| 더미 대역폭 | 약 1.2TB/s | 약 2TB/s |
+| 독립 채널 | 16개 | 32개(채널마다 의사 채널 2개) |
+| 단수 | 8 · 12단 | 4 · 8 · 12 · 16단 |
+| D램 다이 | 24Gb | 24Gb 또는 32Gb |
+| 최대 용량 | 36GB | 64GB(32Gb × 16단) |
+
+출처: JEDEC 발표와 보도.[^bw-jedec][^aac] 표준은 셀을 반복해 두드려 이웃 셀의 데이터를 바꾸는 '로 해머' 공격을 막는 기능도 넣었다.[^tf-jedec] 높이는 24장에서 본 대로 775µm다.
+
+핀 속도 초당 8Gb는 표준의 기준일 뿐이다. 회사들은 HBM2E · HBM3E 때처럼 이보다 빠른 제품으로 경쟁했다. SK하이닉스는 초당 10Gb 이상, 삼성은 11.7Gb를 내세웠다(아래).
+
+## 바닥이 바뀌다: 로직 공정의 베이스 다이
+
+HBM 더미의 맨 아래 베이스 다이는 그동안 메모리 회사가 자기 D램 공정으로 만들었다. 신호를 정리하고 시험을 돕는 정도의 단순한 칩이었기 때문이다. HBM4에서 데이터 선이 2,048가닥으로 늘자 베이스 다이가 처리할 일이 크게 늘었다. 더 많은 신호를 더 적은 전력으로 다루려면 D램 공정보다 트랜지스터가 빠르고 전력이 적은 **로직 공정**이 낫다.
+
+그래서 베이스 다이가 파운드리로 갔다. TSMC는 2024년 5월 HBM4 베이스 다이를 12nm급(N12FFC+)과 5nm급(N5) 공정으로 만들겠다고 밝혔다. 12nm급은 값이 싼 선택, 5nm급은 같은 넓이에 더 많은 로직을 훨씬 적은 전력으로 넣는 선택이었다.[^toms-base] SK하이닉스는 HBM4 베이스 다이를 TSMC와 함께 만들기로 했다.[^toms-skh-tsmc] 마이크론도 HBM4E부터 베이스 다이를 TSMC에 맡기고, 고객이 원하는 기능을 넣은 맞춤형 베이스 다이를 웃돈을 받고 팔겠다고 밝혔다.[^toms-micron] 삼성은 자기 파운드리가 있으니 4nm 공정으로 직접 만들었다.[^samsung-hbm4]
+
+TSMC는 2025년 12월 다음 그림을 내놓았다. HBM4는 N12 베이스 다이로 핀당 10Gb, 맞춤형 HBM4E(C-HBM4E)는 N3P 공정으로 옮겨 전압을 0.8V에서 0.75V로 낮추고 효율을 약 두 배로, HBM5는 N3P로 핀당 32Gb 이상을 겨냥한다는 것이다.[^tf-chbm] 아직은 개발 목표다.
+
+베이스 다이가 로직 칩이 되자 생긴 가장 큰 변화는 <Term en="Custom HBM" tip="맞춤형 HBM. 고객(엔비디아 · 구글 등)이 원하는 기능을 베이스 다이에 넣어 만드는 HBM. HBM4E부터 본격화한다.">맞춤형 HBM</Term>이다. 지금까지 HBM은 표준 제품이라 어느 회사 것이든 바꿔 끼울 수 있었다. 베이스 다이에 고객의 회로가 들어가면 HBM은 특정 고객을 위한 반주문형 제품이 된다. 메모리 회사와 파운드리, 칩 설계 회사가 한 제품을 함께 설계하게 된 것이다. 23장에서 본 HMC의 생각, 곧 '메모리 밑의 로직이 똑똑해져야 한다'는 생각이 10여 년 만에 표준 안에서 되살아났다.
+
+## SK하이닉스: 먼저 준비하다
+
+2025년 9월 12일 SK하이닉스는 HBM4 개발을 마치고 양산 준비를 끝냈다고 발표했다. 데이터 선 2,048가닥, 핀당 초당 10Gb 이상으로 표준(8Gb)을 넘었고, 전력 효율은 전 세대보다 40% 넘게 좋아졌다고 밝혔다. 쌓기는 어드밴스드 MR-MUF, D램은 10nm급 5세대(1b) 공정이었다.[^tpu-skh][^toms-skh-hbm4][^kt-skh-hbm4]
+
+SK하이닉스는 2025년 4분기 엔비디아에 유상 최종 시제품을 넘겨 검증을 통과했고, 2026년 2월 16단 HBM4 양산에 들어간 것으로 보도됐다. 2026년 1월 CES에서는 16단 48GB HBM4를 처음 공개했다.[^tf-feb][^kt-ces] 엔비디아가 루빈용 HBM4 사양을 고치면서 업계 전체의 HBM4 양산이 다소 늦어졌다는 보도도 있었다.[^tf-feb]
+
+## 삼성: 반격
+
+삼성은 HBM4에 많은 것을 걸었다. D램은 경쟁사보다 한 세대 앞선 10nm급 6세대(1c) 공정을, 베이스 다이는 자사 파운드리의 4nm 공정을 썼다. 2026년 2월 12일 삼성은 업계 처음으로 상용 HBM4의 양산과 출하를 시작했다고 발표했다. 핀당 초당 11.7Gb로 표준보다 약 46% 빠르고, 13Gb까지 올릴 수 있다고 밝혔다. 12단 24GB · 36GB 제품을 먼저 내고 16단 48GB도 준비한다고 했다.[^samsung-hbm4][^tpu-samsung]
+
+HBM3E에서 18개월을 잃은 회사가 HBM4에서는 "첫 상용 출하"를 내걸었다. 이 반격은 숫자로 나타났다. 삼성은 2026년 3분기 HBM4 매출이 전 분기의 세 배가 될 것이라고 밝혔다.[^tf-samsung-q3] 카운터포인트 집계로 2026년 3분기 HBM 매출 점유율은 SK하이닉스 44%, 삼성 35%, 마이크론 21%였다. 1년 전 SK하이닉스 56%, 삼성 23%였던 격차가 한 자릿수로 좁혀졌다.[^kt-share]
+
+## 루빈의 메모리
+
+엔비디아의 2026년 GPU 루빈은 HBM4 더미 여덟 개로 288GB, 초당 22TB를 낸다. 블랙웰(8TB/s)의 2.8배다.[^tpu-rubin] 연합뉴스 등은 엔비디아가 루빈용 HBM4 물량의 약 3분의 2, 70% 가까이를 SK하이닉스에 배정할 것으로 전했다.[^tf-twothirds] 트렌드포스는 2026년 HBM 비트 생산 점유율이 SK하이닉스 50%(2025년 59%), 삼성 28%(2025년 20%)가 될 것으로 봤다.[^tf-feb] 엔비디아 물량에서는 SK하이닉스가, 시장 전체의 추격 속도에서는 삼성이 앞섰다.
+
+마이크론은 2025년 6월 12단 36GB HBM4 시제품을 고객에게 보냈다.[^reg-micron]
+
+| 회사 | D램 공정 | 베이스 다이 | 쌓기 | 핀 속도(발표) |
+|---|---|---|---|---|
+| SK하이닉스 | 1b(10nm급 5세대) | TSMC와 협력 | 어드밴스드 MR-MUF | 초당 10Gb 이상 |
+| 삼성 | 1c(10nm급 6세대) | 자사 4nm | TC-NCF | 초당 11.7Gb(최대 13Gb) |
+| 마이크론 | 1β(10nm급 5세대) | HBM4E부터 TSMC | TC-NCF | — |
+
+<Box kind="hbm">
+**루빈 칸(2026).**
+
+- 메모리: HBM4 더미 8개, 288GB(더미 하나 36GB = 12단 × 3GB), 22TB/s
+- 데이터 선: 2,048가닥 × 8 = 1만 6,384가닥
+- 더미 하나의 대역폭: 약 2.75TB/s(B200의 HBM3E 더미 1TB/s의 약 2.75배)
+
+B200(2024)과 견주면 용량 1.5배, 대역폭 2.75배다. 용량보다 대역폭이 훨씬 빨리 는 것은 데이터 선을 두 배로 늘린 덕분이다. 40장의 계산기에서 루빈의 원가를 가정으로 셈한다.
+</Box>
+
+<Box kind="check">
+**확인할 것.** 마이크론 HBM4의 D램 공정과 핀 속도는 이 장에서 1차 자료로 확인하지 못했다(표의 1β는 일반적인 보도에 기댄 것이다). 삼성 HBM4가 TC-NCF로 쌓였는지도 확인이 필요하다. 엔비디아의 HBM4 공급사별 배정 비율은 보도에 기댄 추정이다.
+</Box>
+
+<Box kind="summary">
+1. HBM4 표준(JESD270-4, 2025년 4월)은 데이터 선을 2,048가닥으로 두 배로 늘려, 핀당 8Gb로 더미 하나 약 2TB/s를 낸다. 최대 16단 64GB다.
+2. 베이스 다이가 D램 공정에서 파운드리의 로직 공정(TSMC 12 · 5 · 3nm급, 삼성 4nm)으로 옮겨 갔다.
+3. 베이스 다이에 고객의 회로를 넣는 맞춤형 HBM이 HBM4E부터 본격화한다. HBM이 표준 제품에서 반주문형 제품으로 바뀐다.
+4. SK하이닉스는 2025년 9월 HBM4 개발을 마치고 2026년 엔비디아 루빈 물량의 약 3분의 2를 맡은 것으로 보도됐다.
+5. 삼성은 1c D램과 4nm 베이스 다이로 2026년 2월 첫 상용 출하를 발표했고, 3분기 매출 점유율 격차를 한 자릿수로 좁혔다.
+6. 루빈은 HBM4 8개로 288GB · 22TB/s, 블랙웰의 2.8배 대역폭을 낸다.
+</Box>
+
+<Quiz
+  q="HBM4가 대역폭을 늘린 방법으로 HBM1~HBM3E와 가장 다른 점은?"
+  choices={['핀 속도를 HBM3E의 열 배로 올리고 버스 폭은 그대로 뒀다', '데이터 선을 1,024가닥에서 2,048가닥으로 늘렸다', 'D램 대신 SRAM을 쌓았다', '더미를 GPU 위에 직접 쌓았다']}
+  answer={1}
+  why="HBM1부터 HBM3E까지는 1,024가닥을 유지하고 핀 속도를 올려 대역폭을 늘렸다. HBM4는 가닥 수를 2,048로 두 배로 늘렸다. 표준 핀 속도 8Gb/s는 오히려 HBM3E 제품보다 낮다."
+/>
+
+<Quiz
+  q="HBM4에서 베이스 다이를 파운드리의 로직 공정으로 만들게 된 까닭은?"
+  choices={['D램 공장이 모자라서 아무 공장에나 맡긴 것이다', '2,048가닥의 신호를 더 적은 전력으로 처리하고 고객 기능을 넣으려면 빠르고 전력이 적은 로직 트랜지스터가 필요해서', 'JEDEC가 HBM4 표준에서 메모리 회사의 베이스 다이 생산을 금지하고 파운드리에만 맡기도록 정했기 때문에', '베이스 다이에 D램 셀을 더 많이 넣으려고']}
+  answer={1}
+  why="데이터 선이 두 배가 되자 베이스 다이의 신호 처리 부담이 커졌고, 맞춤형 기능까지 넣으려면 로직 공정이 유리하다. TSMC는 12 · 5nm급, 다음 세대는 3nm급 베이스 다이를 제시했다."
+/>
+
+<Quiz
+  q="카운터포인트 집계로 2026년 3분기 HBM 매출 점유율은?"
+  choices={['SK하이닉스 62%, 마이크론 21%, 삼성 17%', 'SK하이닉스 44%, 삼성 35%, 마이크론 21%', '삼성 50%, SK하이닉스 30%, 마이크론 20%', 'SK하이닉스 58%, 삼성 23%, 마이크론 19%']}
+  answer={1}
+  why="2026년 3분기 매출 기준 SK하이닉스 44%, 삼성 35%, 마이크론 21%였다. 62 · 21 · 17%는 2025년 2분기 출하 기준이다. HBM4에서 삼성이 격차를 크게 좁혔다."
+/>
+
+[^bw-jedec]: JEDEC 보도자료(BusinessWire), "JEDEC and Industry Leaders Collaborate to Release JESD270-4 HBM4 Standard"(2025-04-16, 2,048비트, 2TB/s, 전압 선택). https://businesswire.com/news/home/20250416843598/en/JEDEC-and-Industry-Leaders-Collaborate-to-Release-JESD270-4-HBM4-Standard-Advancing-Bandwidth-Efficiency-and-Capacity-for-AI-and-HPC
+[^aac]: All About Circuits, "JEDEC officially releases HBM4 memory standard"(8Gb/s, 4~16단, 24 · 32Gb 다이, 16단 64GB, 채널 32 · 의사 채널 2). https://www.allaboutcircuits.com/news/jedec-officially-releases-hbm4-memory-standard
+[^tf-jedec]: TrendForce(2025-04-21, 로 해머 방지용 DRFM 포함). https://www.trendforce.com/news/2025/04/21/news-jedec-finalizes-hbm4-standard-potentially-easing-pressure-on-hybrid-bonding-adoption/
+[^toms-base]: Tom's Hardware, "TSMC to build base dies for HBM4 memory on its 12nm and 5nm nodes"(2024-05). https://www.tomshardware.com/pc-components/gpus/tsmc-to-build-base-dies-for-hbm4-memory-on-its-12nm-and-5nm-nodes
+[^toms-skh-tsmc]: Tom's Hardware, "TSMC and SK Hynix team up for HBM4 co-production: Report". https://www.tomshardware.com/uk/pc-components/dram/tsmc-and-sk-hynix-team-up-for-hbm4-co-production-report
+[^toms-micron]: Tom's Hardware, "Micron teams up with TSMC to deliver HBM4E, targeted for 2027"(베이스 다이 TSMC 위탁, 맞춤형 로직 다이에 웃돈). https://www.tomshardware.com/micron-hands-tsmc-the-keys-to-hbm4e
+[^samsung-hbm4]: Samsung Newsroom, "Samsung Ships Industry-First Commercial HBM4"(2026-02-12, 1c D램 + 4nm 베이스 다이, 11.7Gbps, 최대 13Gbps, 12단 24 · 36GB). https://news.samsung.com/global/samsung-ships-industry-first-commercial-hbm4
+[^tf-chbm]: TrendForce(2025-12-01, TSMC C-HBM4E N3P 로직 다이, 0.8V → 0.75V, 효율 약 2배, HBM4 N12 10Gbps · HBM5 N3P 32Gbps 목표). https://www.trendforce.com/news/2025/12/01/news-tsmc-unveils-custom-c-hbm4e-details-n3p-logic-dies-reportedly-target-2x-efficiency-gain/
+[^tpu-skh]: TechPowerUp, "SK hynix Completes World's First HBM4 Development and Readies Mass Production"(2025-09-12). https://www.techpowerup.com/340924/sk-hynix-completes-worlds-first-hbm4-development-and-readies-mass-production
+[^toms-skh-hbm4]: Tom's Hardware, "SK hynix completes development of HBM4: 2,048-bit interface and 10 GT/s speeds promised". https://www.tomshardware.com/pc-components/dram/sk-hynix-completes-development-of-hbm4-2-048-bit-interface-and-10-gt-s-speeds-promised
+[^kt-skh-hbm4]: The Korea Times(2025-09-12, 어드밴스드 MR-MUF · 1b 공정, 전력 효율 40% 넘게 개선). https://www.koreatimes.co.kr/amp/business/tech-science/20250912/sk-hynix-completes-hbm4-development-mass-production-ready
+[^tf-feb]: TrendForce(2026-03-09, 4Q25 유상 최종 시제품, 2026-02 16단 양산, 엔비디아 사양 수정에 따른 지연, 2026년 비트 점유율 SK하이닉스 50% · 삼성 28%). https://www.trendforce.com/news/2026/03/09/news-samsung-sk%E2%80%AFhynix-reportedly-tapped-as-nvidia-rubin-hbm4-suppliers-shipments-could-start-in-march/
+[^kt-ces]: The Korea Times, "CES 2026: SK hynix unveils 16-high 48GB HBM4"(2026-01-06). https://www.koreatimes.co.kr/business/tech-science/20260106/ces-2026-sk-hynix-unveils-16-high-48gb-hbm4
+[^tpu-samsung]: TechPowerUp, "Samsung Ships Industry-First Commercial HBM4 With Ultimate Performance for AI Computing"(2026-02-12). https://www.techpowerup.com/346274/samsung-ships-industry-first-commercial-hbm4-with-ultimate-performance-for-ai-computing
+[^tf-samsung-q3]: TrendForce(2026-10-29, 삼성 HBM4 매출 3배). https://trendforce.com/news/2026/10/29/news-samsung-says-hbm-share-matches-dram-standing-as-hbm4-sales-triple-ds-margin-hits-72-10-lta-clients-signed
+[^kt-share]: The Korea Times(2026-12-13, 카운터포인트 3Q26 HBM 매출 점유율 SK하이닉스 44% · 삼성 35% · 마이크론 21%, 1년 전 56% · 23%). https://koreatimes.co.kr/business/tech-science/20261213/gap-between-sk-samsung-in-hbm-market-share-narrows-to-single-digits
+[^tpu-rubin]: TechPowerUp, "NVIDIA Details the Rubin Architecture"(2026-07, HBM4 288GB · 22TB/s, 블랙웰 8TB/s의 2.8배, 더미 8개). https://www.techpowerup.com/350947/nvidia-details-the-rubin-architecture-die-annotation-vera-cpu-hbm4-and-disaggregated-inference
+[^tf-twothirds]: TrendForce(2026-01-28, 엔비디아 루빈 HBM4의 약 3분의 2를 SK하이닉스에, 70% 가까이). https://www.trendforce.com/news/2026/01/28/news-sk-hynix-reportedly-to-supply-about-two-thirds-of-nvidia-hbm4-samsung-targets-early-delivery/
+[^reg-micron]: The Register(2025-09-12, 마이크론 12단 36GB HBM4 시제품 2025-06). https://www.theregister.com/2025/09/12/sk_hynix_hbm4_mass_production/
