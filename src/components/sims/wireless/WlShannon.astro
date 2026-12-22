@@ -1,0 +1,43 @@
+---
+// 3장: C = 길 × B log2(1 + S/N). 폭을 넓히면 같은 힘이 넓게 퍼져 S/N 이 준다.
+---
+<div class="sim" id="wls-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>세 손잡이와 천장</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>주파수의 폭<output id="wls-b-out"></output><input id="wls-b" type="range" min="10" max="400" step="10" value="100" /></label>
+      <label>보내는 힘(처음의 몇 배)<output id="wls-p-out"></output><input id="wls-p" type="range" min="0.25" max="8" step="0.25" value="1" /></label>
+      <label>안테나로 낸 길<output id="wls-m-out"></output><input id="wls-m" type="range" min="1" max="8" step="1" value="1" /></label>
+      <label>기지국까지<output></output><select id="wls-d" class="geo-sel"><option value="1000">가까움</option><option value="100" selected>보통</option><option value="3">구석</option></select></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 210" role="img" aria-label="보내는 힘에 따른 한계 속도 곡선"><g id="wls-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>신호 대 잡음비</span><strong id="wls-s"></strong></div>
+      <div><span>1Hz에</span><strong id="wls-e"></strong></div>
+      <div><span>한계 속도</span><strong id="wls-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>힘을 1에서 2로 올려 보고, 되돌린 다음 폭을 100에서 200으로 넓혀 보자. 어느 쪽이 더 빨라지나.</li>
+      <li>"구석"을 고르고 같은 일을 해 보자. 신호가 약한 곳에서는 폭의 이득이 작아지고 힘의 이득이 커진다.</li>
+      <li>길을 4로 늘려 보자. 곡선 전체가 네 배로 솟는다. 다만 힘을 넷이 나눠 가진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 폭 100MHz에 힘 1일 때의 신호 대 잡음비를 가까움 1,000, 보통 100, 구석 3으로 놓았다. 힘은 폭과 길에 고르게 나뉜다. 길마다 신호가 똑같이 좋다고 본 이상적인 경우다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('wls-sim')) {
+    const b = inp('wls-b'), p = inp('wls-p'), m = inp('wls-m'), d = $('wls-d') as unknown as HTMLSelectElement;
+    const sp = (v: number) => v >= 1000 ? `${num(v / 1000, 1)}Gb/s` : `${num(v)}Mb/s`;
+    const upd = () => {
+      const B = +b.value, P = +p.value, M = +m.value, S0 = +d.value, snr = (q: number) => S0 * q * 100 / B / M, cap = (q: number) => M * B * Math.log2(1 + snr(q)), C = cap(P);
+      $('wls-b-out').textContent = `${B}MHz`; $('wls-p-out').textContent = `${num(P, 2)}배`; $('wls-m-out').textContent = `${M}갈래`;
+      $('wls-s').textContent = `${num(snr(P), snr(P) < 10 ? 1 : 0)}`; $('wls-e').textContent = `${num(C / B, 1)}비트`; $('wls-c').textContent = sp(C);
+      const g = $('wls-draw'); g.innerHTML = ''; const top = Math.max(500, Math.ceil(cap(8) / 500) * 500), X = (q: number) => 62 + q / 8 * 530, Y = (v: number) => 172 - v / top * 150;
+      [0, .5, 1].forEach((k) => { g.appendChild(el('line', { x1: 62, y1: Y(top * k), x2: 592, y2: Y(top * k), stroke: 'var(--line)' })); g.appendChild(el('text', { x: 56, y: Y(top * k) + 4, 'text-anchor': 'end' }, k ? sp(top * k).replace('b/s', '') : '0')); });
+      [1, 2, 4, 6, 8].forEach((q) => g.appendChild(el('text', { x: X(q), y: 194, 'text-anchor': 'middle' }, `힘 ${q}배`)));
+      let s = ''; for (let i = 0; i <= 80; i++) s += `${i ? 'L' : 'M'}${X(i / 10).toFixed(1)} ${Y(cap(i / 10)).toFixed(1)}`; g.appendChild(el('path', { d: s, fill: 'none', stroke: 'var(--qday)', 'stroke-width': 3 })); g.appendChild(el('circle', { cx: X(P), cy: Y(C), r: 6, fill: 'var(--qday)' }));
+    };
+    [b, p, m].forEach((i) => i.addEventListener('input', upd)); d.addEventListener('change', upd); upd();
+  }
+</script>

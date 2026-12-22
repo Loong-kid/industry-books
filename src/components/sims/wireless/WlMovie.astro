@@ -1,0 +1,43 @@
+---
+// 24장: 같은 데이터를 여러 무선으로. 속도는 과기정통부 2025 품질평가와 규격, 전기는 이 책의 가정(부록 A).
+---
+<div class="sim" id="wlm-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>무엇으로 보낼까</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>보낼 것<output id="wlm-b-out"></output><input id="wlm-b" type="range" min="1" max="11" step="0.1" value="9.7" /></label>
+      <label>기지국의 붐비는 정도(하루 평균)<output id="wlm-l-out"></output><input id="wlm-l" type="range" min="20" max="1000" step="10" value="100" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 220" role="img" aria-label="무선마다 걸리는 시간과 드는 전기를 로그 눈금으로 견준 막대"><g id="wlm-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>가장 빠른 것</span><strong id="wlm-f"></strong></div>
+      <div><span>전기가 가장 적은 것</span><strong id="wlm-e"></strong></div>
+      <div><span>5G의 전기 요금</span><strong id="wlm-w"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>왼쪽 끝(10바이트)으로 밀어 보자. 전기가 가장 적은 무선이 바뀐다. 깨어나는 값이 전체를 정하기 때문이다.</li>
+      <li>오른쪽으로 천천히 밀며 와이파이가 블루투스를 앞지르는 자리를 찾아보자. 90킬로바이트쯤이다.</li>
+      <li>기지국을 1,000까지 붐비게 해 보자. 5G의 비트당 전기가 10분의 1로 준다. 빈 기지국이 비싸다는 뜻이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 한 번 깨어나 잇는 값은 와이파이 0.02줄, 블루투스 0.0001줄, 로라 0.005줄, 5G 0.5줄로 놓은 가정이다. 비트당 전기는 부록 A의 값이고 5G는 기지국 1.2kW를 하루 평균 속도로 나눴다. 전기 요금은 1kWh에 150원이다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('wlm-sim')) {
+    const b = inp('wlm-b'), l = inp('wlm-l');
+    const by = (v: number) => v >= 1e9 ? `${num(v / 1e9, 1)}GB` : v >= 1e6 ? `${num(v / 1e6, 1)}MB` : v >= 1e3 ? `${num(v / 1e3, 1)}KB` : `${num(v)}바이트`;
+    const tm = (v: number) => v < 1e-3 ? '1ms 안' : v < 1 ? `${num(v * 1e3)}ms` : v < 90 ? `${num(v, v < 10 ? 1 : 0)}초` : v < 5400 ? `${num(v / 60, 1)}분` : v < 1.7e5 ? `${num(v / 3600, 1)}시간` : v < 6.3e7 ? `${num(v / 86400)}일` : `${num(v / 3.15e7, 1)}년`;
+    const en = (v: number) => v < 1e-3 ? `${num(v * 1e6)}µJ` : v < 1 ? `${num(v * 1e3, 1)}mJ` : v < 1e4 ? `${num(v, v < 10 ? 1 : 0)}J` : v < 3.6e6 ? `${num(v / 1e3)}kJ` : `${num(v / 3.6e6, 1)}kWh`;
+    const upd = () => {
+      const N = 10 ** +b.value, bits = N * 8, R: [string, number, number, number][] = [['5G', 973.55e6, 1200 / (+l.value * 1e6), .5], ['와이파이', 408.37e6, 22e-9, .02], ['블루투스', 1.4e6, 50e-9, 1e-4], ['로라', 293, .15 / 293, .005]];
+      const Z = R.map(([n, r, e, w]) => ({ n, t: bits / r, e: bits * e + w }));
+      $('wlm-b-out').textContent = by(N); $('wlm-l-out').textContent = `${l.value}Mb/s`; $('wlm-f').textContent = [...Z].sort((x, y) => x.t - y.t)[0].n; $('wlm-e').textContent = [...Z].sort((x, y) => x.e - y.e)[0].n; const won = Z[0].e / 3.6e6 * 150; $('wlm-w').textContent = won < .1 ? '0.1원 안' : `${num(won, won < 10 ? 1 : 0)}원`;
+      const g = $('wlm-draw'); g.innerHTML = ''; const bar = (v: number, lo: number, hi: number) => Math.max(3, Math.min(1, (Math.log10(v) - lo) / (hi - lo)) * 150);
+      g.appendChild(el('text', { x: 90, y: 16, 'font-weight': 700 }, '걸리는 시간')); g.appendChild(el('text', { x: 360, y: 16, 'font-weight': 700 }, '드는 전기'));
+      Z.forEach((z, i) => { const y = 30 + i * 44, w1 = bar(z.t, -8, 10), w2 = bar(z.e, -5, 9); g.appendChild(el('text', { x: 80, y: y + 19, 'text-anchor': 'end' }, z.n)); g.appendChild(el('rect', { x: 90, y, width: w1, height: 28, fill: 'var(--ink-3)', opacity: .7 })); g.appendChild(el('text', { x: 96 + w1, y: y + 19 }, tm(z.t))); g.appendChild(el('rect', { x: 360, y, width: w2, height: 28, fill: 'var(--qday)' })); g.appendChild(el('text', { x: 366 + w2, y: y + 19 }, en(z.e))); });
+      g.appendChild(el('text', { x: 90, y: 214 }, '막대는 로그 눈금이라 한 뼘 차이가 몇백 배다'));
+    };
+    [b, l].forEach((i) => i.addEventListener('input', upd)); upd();
+  }
+</script>

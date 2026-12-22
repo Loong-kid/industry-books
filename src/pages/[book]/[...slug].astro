@@ -5,6 +5,7 @@ import gemSims from '../../components/sims/gem/index';
 import cementSims from '../../components/sims/cement/index';
 import fluorSims from '../../components/sims/fluor/index';
 import potassiumSims from '../../components/sims/potassium/index';
+import wirelessSims from '../../components/sims/wireless/index';
 import holotomoSims from '../../components/sims/holotomo/index';
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
@@ -401,7 +402,7 @@ const components = { Box, Claim, Term, Quiz, Timeline, QecOverhead, BlochSphere,
         </div>
       )}
       <div class="prose">
-        <Content components={{ ...compoundSims, ...holotomoSims, ...geoSims, ...gemSims, ...cementSims, ...fluorSims, ...potassiumSims, ...components }} />
+        <Content components={{ ...compoundSims, ...holotomoSims, ...geoSims, ...gemSims, ...cementSims, ...fluorSims, ...potassiumSims, ...wirelessSims, ...components }} />
       </div>
       <nav class="pager">
         {prev && <a class="prev" href={href(prev)}><span class="dir">이전</span>{chapterLabel(prev.data)} {prev.data.title}</a>}

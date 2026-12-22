@@ -1,0 +1,47 @@
+---
+// 2장: 기지국에서 폰까지. L = 32.4 + 20log f + 10n log d, 안테나 이득 25dB, 잡음 -174 + 10log B + 7dB, 길 하나의 섀넌 한계.
+---
+<div class="sim" id="wll-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>기지국의 외침이 폰에 닿을 때</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>주파수<output></output>
+        <select id="wll-f" class="geo-sel"><option value="0.7,10">0.7GHz, 폭 10MHz</option><option value="1.8,20">1.8GHz, 폭 20MHz</option><option value="3.5,100" selected>3.5GHz, 폭 100MHz</option><option value="7,200">7GHz, 폭 200MHz</option><option value="28,800">28GHz, 폭 800MHz</option></select>
+      </label>
+      <label>거리<output id="wll-d-out"></output><input id="wll-d" type="range" min="1.5" max="4" step="0.01" value="2.48" /></label>
+      <label>기지국의 힘<output id="wll-p-out"></output><input id="wll-p" type="range" min="1" max="400" step="1" value="200" /></label>
+      <label>둘 사이<output></output>
+        <select id="wll-e" class="geo-sel"><option value="2,0">탁 트인 곳</option><option value="3.3,0" selected>도심</option><option value="3.3,20">도심의 건물 안</option></select>
+      </label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 170" role="img" aria-label="보낸 힘과 받은 힘과 잡음을 로그 눈금으로 견준 막대"><g id="wll-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>폰이 받는 힘</span><strong id="wll-r"></strong></div>
+      <div><span>잡음보다</span><strong id="wll-s"></strong></div>
+      <div><span>길 하나의 한계 속도</span><strong id="wll-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>거리를 천천히 늘려 보자. 도심에서는 거리가 두 배일 때마다 10데시벨씩, 열 배로 약해진다.</li>
+      <li>기지국의 힘을 200에서 400와트로 올려 보자. 전기는 두 배인데 속도는 몇 %만 오른다.</li>
+      <li>28GHz를 고르고 "건물 안"으로 바꿔 보자. 가까이서는 가장 빠르던 것이 벽 하나에 무너진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 기지국 안테나가 25데시벨을 모아 주고, 받는 칩이 잡음 7데시벨을 보탠다고 놓았다. 이웃 기지국의 방해는 넣지 않아 실제보다 후하다. 건물의 벽은 20데시벨로 쳤는데 28GHz에서는 이보다 더 막히기도 한다. 속도는 1Hz에 10비트에서 멈춘다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('wll-sim')) {
+    const f = $('wll-f') as unknown as HTMLSelectElement, e = $('wll-e') as unknown as HTMLSelectElement, d = inp('wll-d'), p = inp('wll-p');
+    const pw = (dbm: number) => { const w = 10 ** ((dbm - 30) / 10); const u: [number, string][] = [[1, 'W'], [1e-3, 'mW'], [1e-6, 'µW'], [1e-9, 'nW'], [1e-12, 'pW'], [1e-15, 'fW'], [1e-18, 'aW']]; const [k, n] = u.find(([k]) => w >= k) ?? [1e-21, 'zW']; return `${num(w / k, w / k < 10 ? 1 : 0)}${n}`; };
+    const upd = () => {
+      const [F, B] = f.value.split(',').map(Number), [n, w] = e.value.split(',').map(Number), D = 10 ** +d.value, P = +p.value;
+      const tx = 30 + 10 * Math.log10(P), rx = tx + 25 - (32.4 + 20 * Math.log10(F) + 10 * n * Math.log10(D)) - w, nz = -174 + 10 * Math.log10(B * 1e6) + 7, snr = rx - nz, c = B * Math.min(10, Math.log2(1 + 10 ** (snr / 10)));
+      $('wll-d-out').textContent = D >= 1000 ? `${num(D / 1000, 1)}km` : `${num(D)}m`; $('wll-p-out').textContent = `${P}W`;
+      $('wll-r').textContent = pw(rx); $('wll-s').textContent = snr >= 0 ? `${num(10 ** (snr / 10), snr < 10 ? 1 : 0)}배 세다` : `${num(10 ** (-snr / 10), 1)}배 약하다`; $('wll-c').textContent = c >= 1000 ? `${num(c / 1000, 1)}Gb/s` : `${num(c, c < 10 ? 1 : 0)}Mb/s`;
+      const g = $('wll-draw'); g.innerHTML = ''; const X = (v: number) => 90 + (Math.max(-140, Math.min(60, v)) + 140) / 200 * 500;
+      [-120, -80, -40, 0, 40].forEach((v) => { g.appendChild(el('line', { x1: X(v), y1: 14, x2: X(v), y2: 138, stroke: 'var(--line)' })); g.appendChild(el('text', { x: X(v), y: 156, 'text-anchor': 'middle' }, `${v < 0 ? '−' + -v : v}dBm`)); });
+      ([['보낸 힘', tx, 'var(--ink-3)', .6], ['받은 힘', rx, 'var(--qday)', 1], ['잡음', nz, 'var(--ink-2)', .85]] as [string, number, string, number][]).forEach(([t, v, c2, o], i) => { const y = 20 + i * 40; g.appendChild(el('text', { x: 82, y: y + 18, 'text-anchor': 'end' }, t)); g.appendChild(el('rect', { x: 90, y, width: Math.max(2, X(v) - 90), height: 26, fill: c2, opacity: o })); });
+    };
+    [f, e].forEach((i) => i.addEventListener('change', upd)); [d, p].forEach((i) => i.addEventListener('input', upd)); upd();
+  }
+</script>

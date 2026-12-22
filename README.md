@@ -28,6 +28,7 @@
 | 반도체 | [GPU의 역사](https://loong-kid.github.io/industry-books/gpu/) | 그래픽 가속기에서 AI 공장까지, 병렬 칩 30년 |
 | 반도체 | [AI 가속기](https://loong-kid.github.io/industry-books/accel/) | 구글 TPU에서 맞춤형 칩까지, GPU가 아닌 길 10년 |
 | 반도체 | [네트워크 칩](https://loong-kid.github.io/industry-books/network/) | 이더넷 케이블 한 가닥에서 GPU 10만 개의 그물까지, 데이터를 나르는 칩 50년 |
+| 반도체 | [무선 통신 칩](https://loong-kid.github.io/industry-books/wireless/) | 와이파이에서 5G 기지국과 위성까지, 모자란 전파를 계산으로 바꾼 칩 60년 |
 | 반도체 | [아날로그와 전력관리 칩](https://loong-kid.github.io/industry-books/analog/) | 밥 와이들러의 증폭기에서 GPU 심장의 1,000암페어까지, 작아지지 않는 칩 60년 |
 | 반도체 | [HDD와 낸드의 역사](https://loong-kid.github.io/industry-books/storage/) | 자기 원판에서 400층 낸드까지, 저장장치 70년 |
 | 반도체 | [모바일 칩과 ARM의 역사](https://loong-kid.github.io/industry-books/mobile/) | ARM1에서 2나노 AP까지, 손안의 컴퓨터를 만든 칩 40년 |

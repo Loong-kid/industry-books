@@ -1,0 +1,44 @@
+---
+// 6장: 반 파장 간격 안테나 N개를 한 줄로 놓은 배열의 빔. 힘의 패턴 = |sin(Nψ/2) / (N sin(ψ/2))|², ψ = π(sinθ − sinθ0).
+---
+<div class="sim" id="wlb-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>안테나를 줄 세워 빔 만들기</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>안테나<output id="wlb-n-out"></output><input id="wlb-n" type="range" min="0" max="7" step="1" value="3" /></label>
+      <label>겨눈 방향<output id="wlb-a-out"></output><input id="wlb-a" type="range" min="-60" max="60" step="1" value="20" /></label>
+      <label>옆 사람까지의 각<output id="wlb-u-out"></output><input id="wlb-u" type="range" min="2" max="60" step="1" value="15" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 300" role="img" aria-label="기지국에서 퍼지는 빔의 모양을 위에서 본 그림"><g id="wlb-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>겨눈 쪽의 힘</span><strong id="wlb-g"></strong></div>
+      <div><span>빔의 폭</span><strong id="wlb-w"></strong></div>
+      <div><span>옆 사람이 받는 방해</span><strong id="wlb-i"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>안테나를 1개에서 128개까지 늘려 보자. 풍선 같던 빔이 바늘이 된다. 힘은 안테나 수만큼 커진다.</li>
+      <li>방향을 좌우로 움직여 보자. 안테나는 움직이지 않는다. 신호의 때만 어긋나게 바꾼다.</li>
+      <li>안테나를 8개로 두고 옆 사람까지의 각을 좁혀 보자. 둘이 같은 주파수를 쓰려면 빔이 둘 사이를 갈라야 한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 안테나를 반 파장 간격으로 한 줄로 놓고 모든 안테나가 같은 힘을 낸다고 보았다. 실제 기지국은 위아래로도 놓고, 옆으로 새는 힘을 더 줄이도록 다듬는다. 메아리는 넣지 않았다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('wlb-sim')) {
+    const n = inp('wlb-n'), a = inp('wlb-a'), u = inp('wlb-u'), R = Math.PI / 180;
+    const pat = (N: number, th: number, t0: number) => { const s = Math.PI * (Math.sin(th) - Math.sin(t0)) / 2; return Math.abs(Math.sin(s)) < 1e-9 ? 1 : (Math.sin(N * s) / (N * Math.sin(s))) ** 2; };
+    const upd = () => {
+      const N = 2 ** +n.value, A = +a.value, U = +u.value, t0 = A * R, side = A + U <= 85 ? A + U : A - U;
+      let hw = 180; if (N > 1) { let l = 0, r = 0; while (l < 90 && pat(N, t0 - l * R, t0) > .5 && A - l > -90) l += .1; while (r < 90 && pat(N, t0 + r * R, t0) > .5 && A + r < 90) r += .1; hw = l + r; }
+      const x = pat(N, side * R, t0);
+      $('wlb-n-out').textContent = `${N}개`; $('wlb-a-out').textContent = `${A}°`; $('wlb-u-out').textContent = `${U}°`; $('wlb-g').textContent = `${N}배`; $('wlb-w').textContent = N === 1 ? '사방' : `${num(hw, hw < 10 ? 1 : 0)}°`; $('wlb-i').textContent = x < .001 ? '거의 없음' : `겨눈 쪽의 ${num(x * 100, x < .1 ? 1 : 0)}%`;
+      const g = $('wlb-draw'); g.innerHTML = ''; const cx = 310, cy = 278, L = 250, pt = (th: number, r: number) => [cx + Math.sin(th) * r, cy - Math.cos(th) * r];
+      [.33, .66, 1].forEach((k) => g.appendChild(el('path', { d: `M${cx - L * k} ${cy}A${L * k} ${L * k} 0 0 1 ${cx + L * k} ${cy}`, fill: 'none', stroke: 'var(--line)' })));
+      let s = `M${cx} ${cy}`; for (let d = -90; d <= 90; d += .25) { const [px, py] = pt(d * R, Math.sqrt(pat(N, d * R, t0)) * L); s += `L${px.toFixed(1)} ${py.toFixed(1)}`; } g.appendChild(el('path', { d: s + 'Z', fill: 'var(--qday)', opacity: .75 }));
+      ([[A, '듣는 사람', 'var(--ink-2)'], [side, '옆 사람', 'var(--ink-3)']] as [number, string, string][]).forEach(([d, t, c], i) => { const [px, py] = pt(d * R, L * (i ? .8 : .97)); g.appendChild(el('circle', { cx: px, cy: py, r: 6, fill: c, stroke: 'var(--card, #fff)' })); const right = i ? side > A : side < A; g.appendChild(el('text', { x: px + (right ? 14 : -14), y: py + 4, 'text-anchor': right ? 'start' : 'end' }, t)); });
+      g.appendChild(el('rect', { x: cx - 26, y: cy, width: 52, height: 8, fill: 'var(--ink-2)' }));
+    };
+    [n, a, u].forEach((i) => i.addEventListener('input', upd)); upd();
+  }
+</script>

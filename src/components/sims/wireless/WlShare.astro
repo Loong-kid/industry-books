@@ -1,0 +1,45 @@
+---
+// 11장: 비앙키(2000) 식으로 본 와이파이의 나눠 쓰기. CWmin 16, 6단계, 슬롯 9µs. 한 번의 말 = 머리말과 답 110µs + 데이터.
+---
+<div class="sim" id="wlh-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>카페의 와이파이</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>쉬지 않고 받는 기기<output id="wlh-n-out"></output><input id="wlh-n" type="range" min="1" max="60" step="1" value="10" /></label>
+      <label>빠른 기기의 속도<output id="wlh-r-out"></output><input id="wlh-r" type="range" min="50" max="2400" step="50" value="1000" /></label>
+      <label>한 번에 묶는 꾸러미<output id="wlh-a-out"></output><input id="wlh-a" type="range" min="1" max="64" step="1" value="1" /></label>
+      <label>멀리 있는 느린 기기(6Mb/s)<output></output><select id="wlh-s" class="geo-sel"><option value="0" selected>없다</option><option value="1">한 대</option><option value="3">세 대</option></select></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 120" role="img" aria-label="시간이 빠른 기기 느린 기기 머리말 기다림과 충돌로 나뉘는 막대"><g id="wlh-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>모두 합쳐</span><strong id="wlh-t"></strong></div>
+      <div><span>한 대에</span><strong id="wlh-p"></strong></div>
+      <div><span>영화 한 편(5GB)</span><strong id="wlh-m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>한 대, 꾸러미 하나로 놓고 속도를 1,000에서 2,400으로 올려 보자. 거의 그대로다. 머리말이 시간을 다 먹는다.</li>
+      <li>꾸러미를 32개로 묶어 보자. 같은 속도에서 몇 배가 된다. 요즘 와이파이가 실제로 하는 일이다.</li>
+      <li>기기를 10대로, 꾸러미를 1개로 놓고 느린 기기를 한 대 넣어 보자. 그 한 대가 시간의 거의 절반을 가져간다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 비앙키의 식에 가장 짧은 기다림 16칸, 한 칸 9마이크로초를 넣었다. 말할 때마다 머리말과 답에 110마이크로초, 꾸러미는 1,500바이트다. 느린 기기는 꾸러미를 묶지 않는다. 모두 늘 보낼 것이 있고 서로의 소리가 들린다고 보았다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('wlh-sim')) {
+    const n = inp('wlh-n'), r = inp('wlh-r'), a = inp('wlh-a'), s = $('wlh-s') as unknown as HTMLSelectElement;
+    const hms = (v: number) => v < 90 ? `${num(v)}초` : v < 5400 ? `${num(v / 60, v < 600 ? 1 : 0)}분` : `${num(v / 3600, 1)}시간`;
+    const upd = () => {
+      const S = +s.value, N = Math.max(+n.value, S + 1), A = +a.value, W = 16, m = 6; if (N !== +n.value) n.value = String(N);
+      let tau = .1; for (let i = 0; i < 300; i++) { const p = 1 - (1 - tau) ** (N - 1), q = 2 * (1 - 2 * p) / ((1 - 2 * p) * (W + 1) + p * W * (1 - (2 * p) ** m)); tau = .5 * tau + .5 * (Number.isFinite(q) && q > 0 ? q : tau); }
+      const Ptr = 1 - (1 - tau) ** N, ok = N * tau * (1 - tau) ** (N - 1), idle = 1 - Ptr, col = Ptr - ok, OH = 110, bits = 12000, tf = A * bits / +r.value, ts = bits / 6, fs = S / N, ff = 1 - fs;
+      const df = ok * ff * tf, ds = ok * fs * ts, oh = ok * OH, wt = idle * 9 + col * (OH * .6 + (ff ** 2 * tf + (1 - ff ** 2) * ts)), T = df + ds + oh + wt;
+      const tot = (ok * ff * A * bits + ok * fs * bits) / T, per = ok * ff * A * bits / T / (N - S);
+      $('wlh-n-out').textContent = `${N}대`; $('wlh-r-out').textContent = `${num(+r.value)}Mb/s`; $('wlh-a-out').textContent = `${A}개`;
+      $('wlh-t').textContent = `${num(tot, tot < 10 ? 1 : 0)}Mb/s`; $('wlh-p').textContent = `${num(per, per < 10 ? 1 : 0)}Mb/s`; $('wlh-m').textContent = hms(4e4 / per);
+      const g = $('wlh-draw'); g.innerHTML = ''; let x = 20; const Wd = 580;
+      ([['빠른 기기의 데이터', df, 'var(--qday)', 1], ['느린 기기', ds, 'var(--ink-2)', .9], ['머리말과 답', oh, 'var(--ink-3)', .7], ['기다림과 충돌', wt, 'var(--ink-3)', .3]] as [string, number, string, number][]).forEach(([t, v, c, o], i) => { const w = v / T * Wd; g.appendChild(el('rect', { x, y: 12, width: w, height: 44, fill: c, opacity: o })); x += w; const X = 20 + (i % 2) * 290, Y = 74 + Math.floor(i / 2) * 24; g.appendChild(el('rect', { x: X, y: Y, width: 12, height: 12, fill: c, opacity: o })); g.appendChild(el('text', { x: X + 18, y: Y + 11 }, `${t} ${num(v / T * 100)}%`)); });
+    };
+    [n, r, a].forEach((i) => i.addEventListener('input', upd)); s.addEventListener('change', upd); upd();
+  }
+</script>
