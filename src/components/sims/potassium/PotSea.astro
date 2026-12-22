@@ -1,0 +1,44 @@
+---
+// 8장: 바닷물 1,250톤을 말린다. 석고 3배, 소금 10.5배, 칼륨염 70배에서 나오기 시작한다고 놓은 교육용 모델.
+---
+<div class="sim" id="pots-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>바다 한 웅덩이 말리기</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>몇 배로 졸였나<output id="pots-x-out"></output><input id="pots-x" type="range" min="0" max="2.6" step="0.01" value="1.2" /></label>
+      <label>그때 흘러든 새 바닷물<output></output>
+        <select id="pots-f" class="geo-sel"><option value="0" selected>없다</option><option value="0.3">남은 물의 3분의 1쯤</option><option value="2">남은 물의 두 배</option></select>
+      </label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 200" role="img" aria-label="남은 물과 바닥에 쌓인 석고 소금 칼륨염의 무게 막대"><g id="pots-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>남은 물</span><strong id="pots-v"></strong></div>
+      <div><span>가라앉은 소금</span><strong id="pots-h"></strong></div>
+      <div><span>가라앉은 염화칼륨</span><strong id="pots-k"></strong></div>
+    </div>
+    <p id="pots-n" class="sim-assume" aria-live="polite"></p>
+    <ol class="sim-try">
+      <li>10배까지 천천히 밀어 보자. 물의 9할이 사라지도록 소금 한 알 나오지 않는다. 염전이 넓어야 하는 까닭이다.</li>
+      <li>10배에서 70배 사이를 지나 보자. 소금이 거의 다 나오는데 칼륨은 0이다. 대부분의 소금 광산은 여기서 끝난 바다다.</li>
+      <li>150배에 놓고 새 바닷물을 두 배 넣어 보자. 칼륨이 도로 녹는다. 거의 다 된 밥에 물 한 그릇이면 끝이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 시작은 바닷물 1,250톤이고 소금 34톤과 염화칼륨 0.95톤이 녹아 있다. 석고 3배, 소금 10.5배, 칼륨염 70배에서 포화한다고 놓았다. 실제로는 온도와 물의 성분에 따라 다르고 칼륨은 마그네슘과 섞여 나온다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('pots-sim')) {
+    const x = inp('pots-x'), f = $('pots-f') as unknown as HTMLSelectElement;
+    const upd = () => {
+      const X0 = 10 ** +x.value, k = +f.value, e = (X0 + k) / (1 + k), V = 1250 / X0 * (1 + k), out = (s: number) => Math.max(0, 1 - s / e);
+      const gyp = 1.7 * out(3), hal = 34 * out(10.5), pot = .95 * out(70);
+      $('pots-x-out').textContent = `${num(X0, X0 < 10 ? 1 : 0)}배`; $('pots-v').textContent = `${num(V, V < 10 ? 1 : 0)}톤`; $('pots-h').textContent = `${num(hal, 1)}톤`; $('pots-k').textContent = pot ? `${num(pot * 1000)}kg` : '0';
+      $('pots-n').textContent = e < 3 ? '아직 아무것도 나오지 않는다.' : e < 10.5 ? '석고가 바닥에 얇게 깔린다.' : e < 70 ? '소금이 쏟아진다. 칼륨은 모두 물에 남아 있다.' : '끈적한 간수에서 칼륨과 마그네슘의 소금이 나온다.';
+      const g = $('pots-draw'); g.innerHTML = '';
+      const h = Math.max(2, Math.sqrt(V / 1250) * 130); g.appendChild(el('path', { d: 'M40 20V170H250V20', fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 2 })); g.appendChild(el('rect', { x: 42, y: 168 - h, width: 206, height: h, fill: 'var(--qday-soft)' })); g.appendChild(el('text', { x: 145, y: 190, 'text-anchor': 'middle' }, '남은 물(높이는 제곱근 눈금)'));
+      ([['석고', gyp, 1.7, 'var(--ink-3)', .5], ['소금', hal, 34, 'var(--ink-3)', 1], ['염화칼륨', pot, .95, 'var(--qday)', 1]] as [string, number, number, string, number][]).forEach(([n, v, m, c, o], i) => { const y = 34 + i * 46; g.appendChild(el('text', { x: 346, y: y + 15, 'text-anchor': 'end' }, n)); g.appendChild(el('rect', { x: 354, y, width: 170, height: 22, fill: 'none', stroke: 'var(--line)' })); g.appendChild(el('rect', { x: 354, y, width: v / m * 170, height: 22, fill: c, opacity: o })); g.appendChild(el('text', { x: 530, y: y + 15 }, `${num(v / m * 100)}%`)); });
+      g.appendChild(el('text', { x: 354, y: 190 }, '녹아 있던 것 가운데 가라앉은 몫'));
+    };
+    x.addEventListener('input', upd); f.addEventListener('change', upd); upd();
+  }
+</script>

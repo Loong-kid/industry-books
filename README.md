@@ -32,7 +32,7 @@
 | 반도체 | [HDD와 낸드의 역사](https://loong-kid.github.io/industry-books/storage/) | 자기 원판에서 400층 낸드까지, 저장장치 70년 |
 | 반도체 | [HBM과 첨단 패키징](https://loong-kid.github.io/industry-books/hbm/) | 와이어 한 가닥에서 16단 HBM까지, 칩을 쌓고 잇는 기술 |
 | 반도체 | [모바일 칩과 ARM의 역사](https://loong-kid.github.io/industry-books/mobile/) | ARM1에서 2나노 AP까지, 손안의 컴퓨터를 만든 칩 40년 |
-| 광물과 금속 | [광산에서 금속까지](https://loong-kid.github.io/industry-books/mining/) | 광물 개요. 돌 1톤에서 금속 1톤까지, 그리고 원소 34개의 지도 |
+| 광물과 금속 | [광산에서 금속까지](https://loong-kid.github.io/industry-books/mining/) | 광물 개요. 돌 1톤에서 금속 1톤까지, 그리고 원소 35개의 지도 |
 | 광물과 금속 | [지질학](https://loong-kid.github.io/industry-books/geology/) | 바탕 지질학. 왜 거기에 묻혀 있나, 북한산 화강암이 들려주는 46억 년 |
 | 광물과 금속 | [보석](https://loong-kid.github.io/industry-books/gems/) | 1센트에서 119만 달러까지, 같은 루비의 1억 배 |
 | 광물과 금속 | [석회석과 시멘트](https://loong-kid.github.io/industry-books/cement/) | 1kg에 92원짜리 돌이 인류가 만든 물건의 절반이 되기까지 |
@@ -48,6 +48,7 @@
 | 광물과 금속 | [저마늄](https://loong-kid.github.io/industry-books/germanium/) | 예언된 원소, 첫 트랜지스터에서 광섬유 · 열화상 렌즈 · 위성 태양전지까지 |
 | 광물과 금속 | [인듐](https://loong-kid.github.io/industry-books/indium/) | 남색 선의 금속, 액정의 투명 전극에서 AI 광통신 레이저까지 |
 | 광물과 금속 | [인](https://loong-kid.github.io/industry-books/phosphorus/) | 대체재 없는 비료의 원소, 2억 5,000만 톤과 LFP 배터리 |
+| 광물과 금속 | [칼륨](https://loong-kid.github.io/industry-books/potassium/) | 모자라지 않는 소금이 막히는 길, 한 사람의 쌀에 430원 |
 | 광물과 금속 | [우라늄](https://loong-kid.github.io/industry-books/uranium/) | 땅속 2.7ppm에서 원전 연료까지, 세 나라의 광산과 네 회사의 원심분리기 |
 | 광물과 금속 | [네오디뮴](https://loong-kid.github.io/industry-books/neodymium/) | 희토류 열일곱 쌍둥이 중 하나가 전기 모터의 심장이 되기까지, 분리 공장과 자석 공장의 지도 |
 | 광물과 금속 | [몰리브데넘](https://loong-kid.github.io/industry-books/molybdenum/) | 구리 광산의 덤으로 나와 강철을 단단하게 만드는 금속, 광산에서 반도체 배선까지 |

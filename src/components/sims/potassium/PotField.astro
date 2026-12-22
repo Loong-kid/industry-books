@@ -1,0 +1,45 @@
+---
+// 14장: 논 10a 의 칼리 수지. 벼 1t = 낟알 2.2 + 짚 16.8kg K2O(IRRI). 치환성 1cmol/kg = 85kg K2O/10a(깊이 15cm, 180t). 모자란 몫의 3분의 1만 치환성에서 줄고 나머지는 점토 층 사이가 메운다고 놓음.
+---
+<div class="sim" id="potf-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>논의 칼륨 통장</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>벼 수확<output id="potf-y-out"></output><input id="potf-y" type="range" min="400" max="900" step="10" value="700" /></label>
+      <label>뿌리는 칼리<output id="potf-f-out"></output><input id="potf-f" type="range" min="0" max="15" step="0.1" value="5.7" /></label>
+      <label>볏짚<output></output>
+        <select id="potf-s" class="geo-sel"><option value="0">모두 논에 둔다</option><option value="0.5">절반을 걷는다</option><option value="1" selected>모두 걷어 간다</option></select>
+      </label>
+      <label>물과 돌이 거저 주는 몫<output id="potf-w-out"></output><input id="potf-w" type="range" min="0" max="6" step="0.5" value="2" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 210" role="img" aria-label="스무 해 동안 흙의 치환성 칼륨이 변하는 선"><g id="potf-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>가져가는 칼리</span><strong id="potf-o"></strong></div>
+      <div><span>한 해 잔액</span><strong id="potf-b"></strong></div>
+      <div><span>알맞은 범위 밑으로</span><strong id="potf-n"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>볏짚을 "모두 논에 둔다"로 바꿔 보자. 비료를 그대로 두었는데 선이 위로 돌아선다.</li>
+      <li>짚을 논에 두고 비료를 0으로 내려 보자. 스무 해를 두어도 선이 내려가지 않는다. 쌀이 가져가는 몫은 그만큼 작다.</li>
+      <li>짚을 걷으면서 선을 평평하게 하려면 칼리를 얼마나 뿌려야 하는지 찾아보자. 표준의 두 배쯤이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 10a 기준이다. 벼 1톤에 낟알 2.2kg, 짚 16.8kg의 칼리가 들었다고 놓고 시작은 경기도 논의 평균 0.38이다. 잔액의 3분의 1만 치환성 칼륨에 나타나고 나머지는 점토 층 사이가 메우거나 받는다고 보았다. 모래논에서는 훨씬 빨리 변한다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('potf-sim')) {
+    const y = inp('potf-y'), f = inp('potf-f'), w = inp('potf-w'), s = $('potf-s') as unknown as HTMLSelectElement;
+    const upd = () => {
+      const t = +y.value / 1000, o = t * (2.2 + 16.8 * +s.value), b = +f.value + +w.value - o, d = b / 85 / 3, at = (n: number) => Math.min(.8, Math.max(.05, .38 + d * n));
+      $('potf-y-out').textContent = `${y.value}kg`; $('potf-f-out').textContent = `${num(+f.value, 1)}kg`; $('potf-w-out').textContent = `${num(+w.value, 1)}kg`;
+      $('potf-o').textContent = `${num(o, 1)}kg`; $('potf-b').textContent = `${b >= 0 ? '+' : '−'}${num(Math.abs(b), 1)}kg`; const yrs = d < 0 ? .18 / -d : Infinity; $('potf-n').textContent = yrs > 50 ? '50년 안에는 없음' : `${num(Math.ceil(yrs))}년 뒤`;
+      const g = $('potf-draw'); g.innerHTML = ''; const X = (n: number) => 50 + n * 27, Y = (v: number) => 180 - v / .8 * 165;
+      g.appendChild(el('rect', { x: 50, y: Y(.3), width: 540, height: Y(.2) - Y(.3), fill: 'var(--qday-soft)' })); g.appendChild(el('text', { x: 584, y: Y(.25) + 4, 'text-anchor': 'end' }, '알맞은 범위'));
+      [0, .2, .4, .6, .8].forEach((v) => { g.appendChild(el('line', { x1: 50, y1: Y(v), x2: 590, y2: Y(v), stroke: 'var(--line)' })); g.appendChild(el('text', { x: 44, y: Y(v) + 4, 'text-anchor': 'end' }, num(v, 1))); });
+      [0, 5, 10, 15, 20].forEach((n) => g.appendChild(el('text', { x: X(n), y: 200, 'text-anchor': 'middle' }, n ? `${n}년` : '지금')));
+      let p = ''; for (let n = 0; n <= 20; n++) p += `${n ? 'L' : 'M'}${X(n)} ${Y(at(n)).toFixed(1)}`; g.appendChild(el('path', { d: p, fill: 'none', stroke: 'var(--qday)', 'stroke-width': 3 })); g.appendChild(el('circle', { cx: X(20), cy: Y(at(20)), r: 5, fill: 'var(--qday)' }));
+    };
+    [y, f, w].forEach((e) => e.addEventListener('input', upd)); s.addEventListener('change', upd); upd();
+  }
+</script>

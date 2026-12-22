@@ -1,0 +1,41 @@
+---
+// 22장: 염화칼륨 1톤(K2O 600kg)의 값과 논. 원가 57 · 광산이 받는 값 232 · 운송 100달러(2025), 쌀 522kg/10a, 1인 53.9kg.
+---
+<div class="sim" id="pott-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>1톤의 여행 계산서</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>광산이 받는 값<output id="pott-m-out"></output><input id="pott-m" type="range" min="100" max="900" step="4" value="232" /></label>
+      <label>옮기고 파는 값<output id="pott-t-out"></output><input id="pott-t" type="range" min="40" max="260" step="5" value="100" /></label>
+      <label>1달러<output id="pott-e-out"></output><input id="pott-e" type="range" min="1000" max="1800" step="4" value="1332" /></label>
+      <label>논 10a에 뿌리는 칼리<output id="pott-f-out"></output><input id="pott-f" type="range" min="2" max="12" step="0.1" value="5.7" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 130" role="img" aria-label="한국 도착 값을 원가 광산의 몫 운송으로 나눈 막대"><g id="pott-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>한국에 닿은 값</span><strong id="pott-k"></strong></div>
+      <div><span>먹이는 사람</span><strong id="pott-p"></strong></div>
+      <div><span>한 사람의 한 해 쌀에</span><strong id="pott-w"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>광산이 받는 값을 680달러로 올려 보자. 2022년의 한국이다. 가운데 칸만 자라고 양 끝은 그대로다.</li>
+      <li>1달러를 1,800원으로 밀어 보자. 광산은 한 푼도 더 받지 않았는데 한국의 값이 35% 오른다.</li>
+      <li>뿌리는 칼리를 절반으로 줄여 보자. 같은 1톤이 두 배의 논을 먹인다. 넘치는 논에서는 이것이 가장 싼 광산이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 캐는 현금 원가는 57달러로 고정했다. 산화칼륨 600kg이 든 염화칼륨 1톤, 쌀 수확 10a에 522kg, 한 사람 한 해 53.9kg으로 놓았다. 칼리를 줄여도 수확이 그대로라고 본다. 흙에 칼륨이 넉넉한 논에서만 맞다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('pott-sim')) {
+    const m = inp('pott-m'), t = inp('pott-t'), e = inp('pott-e'), f = inp('pott-f');
+    const upd = () => {
+      const M = +m.value, T = +t.value, tot = M + T, krw = tot * +e.value, area = 600 / +f.value, ppl = area * 522 / 53.9;
+      $('pott-m-out').textContent = `${M}달러`; $('pott-t-out').textContent = `${T}달러`; $('pott-e-out').textContent = `${num(+e.value)}원`; $('pott-f-out').textContent = `${num(+f.value, 1)}kg`;
+      $('pott-k').textContent = `${num(krw / 1e4, 1)}만 원`; $('pott-p').textContent = `${num(Math.round(ppl / 10) * 10)}명`; $('pott-w').textContent = `${num(Math.round(krw / ppl / 10) * 10)}원`;
+      const g = $('pott-draw'); g.innerHTML = ''; const K = 560 / 1160; let x = 30;
+      ([['캐기', 57, 'var(--ink-3)', .55], ['광산의 몫', M - 57, 'var(--qday)', 1], ['옮기고 팔기', T, 'var(--ink-2)', .85]] as [string, number, string, number][]).forEach(([n, v, c, o], i) => { g.appendChild(el('rect', { x, y: 40, width: v * K, height: 40, fill: c, opacity: o })); g.appendChild(el('rect', { x: 30 + i * 170, y: 104, width: 12, height: 12, fill: c, opacity: o })); g.appendChild(el('text', { x: 47 + i * 170, y: 115 }, `${n} ${num(v)}달러`)); x += v * K; });
+      g.appendChild(el('text', { x: 30, y: 28, 'font-weight': 700 }, `한국 도착 ${num(tot)}달러`));
+    };
+    [m, t, e, f].forEach((i) => i.addEventListener('input', upd)); upd();
+  }
+</script>

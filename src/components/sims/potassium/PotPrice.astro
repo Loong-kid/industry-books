@@ -1,0 +1,37 @@
+---
+// 18장: 세계은행 핑크시트 염화칼륨 명목 연평균(1960~2025), 2026 은 1~11월 평균.
+---
+<div class="sim" id="potp-sim">
+  <div class="sim-head"><span class="tag">그래프</span><h4>염화칼륨 1톤의 값, 1960~2026년</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls"><label>해<output id="potp-y-out"></output><input id="potp-y" type="range" min="1960" max="2026" step="1" value="2022" /></label></div>
+    <svg class="geo-svg" viewBox="0 0 620 240" role="img" aria-label="연평균 염화칼륨 가격 막대 그래프"><g id="potp-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>연평균</span><strong id="potp-p"></strong></div>
+      <div><span>한 해 전과 견주면</span><strong id="potp-d"></strong></div>
+      <div><span>논 1ha에 뿌리는 칼륨값</span><strong id="potp-h"></strong></div>
+    </div>
+    <p id="potp-n" class="sim-assume" aria-live="polite"></p>
+    <ol class="sim-try">
+      <li>1993년에서 2003년까지 천천히 옮겨 보자. 막대가 자로 그은 듯 같다. 시장이 아니라 정가표가 값을 정하던 때다.</li>
+      <li>2013년과 2014년을 견줘 보자. 창구 하나가 깨진 값이 25%다.</li>
+      <li>2021년과 2022년, 2023년을 이어서 보자. 두 해에 오른 것이 한 해에 거의 다 꺼졌다. 농부가 안 샀기 때문이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">세계은행 원자재 가격 통계의 명목 연평균이고 물가를 빼지 않았다. 2026년은 11월까지의 평균이다. 2019년까지는 밴쿠버에서 싣는 값, 2020년부터는 브라질에 도착한 값이라 두 구간을 바로 이으면 뱃삯이 섞인다. 논 1ha의 값은 산화칼륨 57kg(염화칼륨 95kg)을 국제 값 그대로 셈했다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('potp-sim')) {
+    const D = [28.5, 30, 30, 30, 32.5, 29.5, 27.5, 25.5, 24, 22, 31.5, 32.5, 33.5, 42.5, 60.5, 81.3, 55.5, 55.3, 59, 76.5, 106.5, 110.2, 83.3, 74.4, 84.1, 83.2, 73, 67.3, 86.8, 98.3, 94.6, 106.4, 111.8, 112.5, 112.5, 112.5, 112.5, 112.5, 112.5, 112.5, 112.5, 112.5, 112.5, 112.5, 125.6, 155, 178.3, 195.4, 456, 558.5, 332.1, 392.8, 465.4, 395, 296.6, 296.1, 260.3, 218.2, 215.5, 255.5, 241.1, 542.8, 863.4, 383.2, 295.1, 347.5, 381];
+    const N: Record<number, string> = { 1962: '에스테르하지가 문을 열어 캐나다가 시장에 들어왔다.', 1980: '처음으로 100달러를 넘었다.', 1993: '여기서부터 11년 동안 값이 움직이지 않는다.', 2003: '11년째 112.5달러.', 2008: '넉 달 사이 240달러에서 546달러로 뛰었다.', 2009: '값은 최고인데 아무도 사지 않았다. 무역량이 무너졌다.', 2013: '7월에 우랄칼리가 창구를 떠났다.', 2014: '물량 경쟁의 첫해. 25% 내렸다.', 2020: '기준이 브라질 도착 값으로 바뀌었다.', 2021: '벨라루스 제재와 침수, 곡물값.', 2022: '4월에는 월 1,202달러까지 갔다.', 2023: '농부가 덜 뿌리자 반 토막이 났다.', 2026: '5월 405달러에서 11월 354달러로 내렸다. 11월까지의 평균이다.' };
+    const y = inp('potp-y');
+    const upd = () => {
+      const Y0 = +y.value, i = Y0 - 1960, v = D[i]; $('potp-y-out').textContent = `${Y0}년`; $('potp-p').textContent = `${num(v, 1)}달러`; const r = i ? (v / D[i - 1] - 1) * 100 : 0; $('potp-d').textContent = i ? (Math.abs(r) < .5 ? '그대로' : `${r > 0 ? '+' : '−'}${num(Math.abs(r))}%`) : '없음'; $('potp-h').textContent = `${num(v * .095, 1)}달러`; $('potp-n').textContent = N[Y0] ?? '막대를 옮겨 다른 해를 보자.';
+      const g = $('potp-draw'); g.innerHTML = ''; const P = (q: number) => 205 - q / 900 * 185;
+      [0, 300, 600, 900].forEach((q) => { g.appendChild(el('line', { x1: 44, y1: P(q), x2: 604, y2: P(q), stroke: 'var(--line)' })); g.appendChild(el('text', { x: 38, y: P(q) + 4, 'text-anchor': 'end' }, String(q))); });
+      D.forEach((q, k) => { g.appendChild(el('rect', { x: 48 + k * 8.25, y: P(q), width: 6.4, height: 205 - P(q), fill: k === i ? 'var(--qday)' : 'var(--ink-3)', opacity: k === i ? 1 : .45 })); if (k % 10 === 0) g.appendChild(el('text', { x: 51 + k * 8.25, y: 226, 'text-anchor': 'middle' }, String(1960 + k))); });
+    };
+    y.addEventListener('input', upd); upd();
+  }
+</script>

@@ -1,0 +1,53 @@
+---
+// 5장: 칼륨-40 의 붕괴. 반감기 12.51억 년, 존재비 0.0117%, 칼륨 1g = 31Bq, 아르곤으로 가는 몫 10.7%.
+---
+<div class="sim" id="potc-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>칼륨 속의 시계</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>무엇의 칼륨인가<output></output>
+        <select id="potc-w" class="geo-sel">
+          <option value="0.42">바나나 하나</option>
+          <option value="130" selected>어른 한 사람</option>
+          <option value="1.4">두부 한 모와 시금치 한 접시</option>
+          <option value="4980">염화칼륨 비료 10kg</option>
+          <option value="498000">염화칼륨 1톤</option>
+          <option value="35000">화강암 1톤</option>
+        </select>
+      </label>
+      <label>돌이 굳은 지<output id="potc-t-out"></output><input id="potc-t" type="range" min="4" max="9.66" step="0.01" value="6.243" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 210" role="img" aria-label="시간에 따라 줄어드는 칼륨-40과 쌓이는 아르곤-40의 곡선"><g id="potc-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>1초에 붕괴</span><strong id="potc-b"></strong></div>
+      <div><span>남은 칼륨-40</span><strong id="potc-k"></strong></div>
+      <div><span>칼륨-40 백만 개에 아르곤</span><strong id="potc-a"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>바나나에서 어른으로 바꿔 보자. 몸이 바나나의 300배다. 바나나가 걱정이라면 옆에 앉은 사람이 더 걱정이다.</li>
+      <li>시간을 175만 년에 맞춰 보자(처음 자리다). 칼륨 백만 개에 아르곤 백 개 남짓이다. 1961년의 연구자들이 세어 낸 것이 이만큼이다.</li>
+      <li>시간을 오른쪽 끝, 지구의 나이까지 밀어 보자. 칼륨-40은 12분의 1만 남고 아르곤이 칼륨보다 많아진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 칼륨 1g에 1초 31번, 반감기 12억 5,100만 년, 아르곤으로 가는 몫 10.7%로 놓았다. 어른의 칼륨은 130g, 화강암의 칼륨은 3.5%로 보았다. 돌이 굳은 뒤 아르곤이 새지 않았다고 가정한다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('potc-sim')) {
+    const w = $('potc-w') as unknown as HTMLSelectElement, t = inp('potc-t'), H = 1.251e9;
+    const yr = (v: number) => v >= 1e8 ? `${num(v / 1e8, 1)}억 년` : `${num(v / 1e4, v < 1e6 ? 1 : 0)}만 년`;
+    const bq = (v: number) => v >= 1e4 ? `${num(v / 1e4, v < 1e5 ? 1 : 0)}만 번` : `${num(v)}번`;
+    const upd = () => {
+      const T = 10 ** +t.value, k = 2 ** (-T / H), a = 0.107 * (1 - k) / k * 1e6;
+      $('potc-t-out').textContent = yr(T); $('potc-b').textContent = bq(+w.value * 31); $('potc-k').textContent = `${num(k * 100, k > .99 ? 2 : 1)}%`; $('potc-a').textContent = a >= 1e4 ? `${num(a / 1e4, 1)}만 개` : `${num(a, a < 10 ? 1 : 0)}개`;
+      const g = $('potc-draw'); g.innerHTML = ''; const X = (v: number) => 46 + v / 4.6e9 * 550, Y = (v: number) => 176 - v * 150;
+      [0, .5, 1].forEach((v) => { g.appendChild(el('line', { x1: 46, y1: Y(v), x2: 596, y2: Y(v), stroke: 'var(--line)' })); g.appendChild(el('text', { x: 40, y: Y(v) + 4, 'text-anchor': 'end' }, `${v * 100}%`)); });
+      [0, 1, 2, 3, 4].forEach((v) => g.appendChild(el('text', { x: X(v * 1e9), y: 196, 'text-anchor': 'middle' }, v ? `${v * 10}억 년` : '지금 굳음')));
+      const line = (f: (v: number) => number, c: string) => { let d = ''; for (let i = 0; i <= 92; i++) { const v = i * 5e7; d += `${i ? 'L' : 'M'}${X(v).toFixed(1)} ${Y(f(v)).toFixed(1)}`; } g.appendChild(el('path', { d, fill: 'none', stroke: c, 'stroke-width': 2.5 })); };
+      line((v) => 2 ** (-v / H), 'var(--qday)'); line((v) => 0.107 * (1 - 2 ** (-v / H)), 'var(--ink-3)');
+      g.appendChild(el('text', { x: X(1.5e9), y: Y(.5), fill: 'var(--qday)' }, '남은 칼륨-40')); g.appendChild(el('text', { x: X(2.6e9), y: Y(.13) }, '쌓인 아르곤-40'));
+      g.appendChild(el('line', { x1: X(T), y1: 20, x2: X(T), y2: 176, stroke: 'var(--ink-2)', 'stroke-dasharray': '4 3' })); g.appendChild(el('circle', { cx: X(T), cy: Y(k), r: 5, fill: 'var(--qday)' }));
+    };
+    w.addEventListener('change', upd); t.addEventListener('input', upd); upd();
+  }
+</script>
