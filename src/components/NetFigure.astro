@@ -1,0 +1,155 @@
+---
+// 네트워크 칩 책의 개념도. mode: switch(허브와 스위치) · pipeline(스위치 칩 안) · pam(NRZ와 PAM4) · clos(네 문짜리로 여덟 잇기) · reach(거리별 연결) · cpo(전기선의 길이) · ocs(거울 스위치)
+interface Props { mode: 'switch' | 'pipeline' | 'pam' | 'clos' | 'reach' | 'cpo' | 'ocs' }
+const { mode } = Astro.props;
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="nf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'nf-ln') => `<line class="${c}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+const head = (x1: number, y1: number, x2: number, y2: number, c = 'nf-ah') => {
+  const a = Math.atan2(y2 - y1, x2 - x1), p = (s: number) => `${(x2 - 8 * Math.cos(a + 0.45 * s)).toFixed(1)} ${(y2 - 8 * Math.sin(a + 0.45 * s)).toFixed(1)}`;
+  return `<path class="${c}" d="M${x2.toFixed(1)} ${y2.toFixed(1)} L${p(1)} L${p(-1)} Z"/>`;
+};
+const arrow = (x1: number, y1: number, x2: number, y2: number, c = 'nf-ln', h = 'nf-ah') => L(x1, y1, x2, y2, c) + head(x1, y1, x2, y2, h);
+let svg = '', vb = '0 0 640 240', aria = '', cap = '';
+
+if (mode === 'switch') {
+  vb = '0 0 640 224'; aria = '허브는 들어온 것을 모든 문으로 보내고, 스위치는 받는 문으로만 보내 여러 쌍이 동시에 말한다';
+  const pc = (x: number, y: number, n: string, on: boolean) => R(x - 22, y - 14, 44, 28, on ? 'nf-key' : 'nf-box') + T(x, y + 5, n, 'b', 'middle');
+  const P: [number, number][] = [[-105, -62], [105, -62], [-105, 62], [105, 62]];
+  const side = (cx: number, title: string, name: string) => T(cx, 18, title, 'b', 'middle') + R(cx - 34, 98, 68, 36, 'nf-chip') + T(cx, 121, name, 'b on', 'middle');
+  svg += side(150, '허브: 하나가 말하면 모두 듣는다', '허브') + side(490, '스위치: 두 쌍이 함께 말한다', '스위치');
+  P.forEach(([dx, dy], i) => {
+    const e = [150 + dx * 0.76, 116 + dy * 0.82], c = [150 + Math.sign(dx) * 34, 116 + Math.sign(dy) * 10];
+    svg += i === 0 ? arrow(e[0], e[1], c[0], c[1], 'nf-hot', 'nf-hh') : arrow(c[0], c[1], e[0], e[1], 'nf-hot', 'nf-hh');
+    svg += pc(150 + dx, 116 + dy, String(i + 1), i === 0);
+  });
+  const e = P.map(([dx, dy]) => [490 + dx * 0.76, 116 + dy * 0.82]), c = P.map(([dx, dy]) => [490 + Math.sign(dx) * 34, 116 + Math.sign(dy) * 10]);
+  svg += arrow(e[0][0], e[0][1], c[0][0], c[0][1], 'nf-hot', 'nf-hh') + arrow(c[1][0], c[1][1], e[1][0], e[1][1], 'nf-hot', 'nf-hh');
+  svg += arrow(e[2][0], e[2][1], c[2][0], c[2][1], 'nf-acc', 'nf-ha') + arrow(c[3][0], c[3][1], e[3][0], e[3][1], 'nf-acc', 'nf-ha');
+  P.forEach(([dx, dy], i) => { svg += pc(490 + dx, 116 + dy, String(i + 1), i === 0 || i === 2); });
+  svg += T(150, 212, '1번이 2번에게 보낸 것이 3 · 4번에도 간다', 'sm', 'middle') + T(490, 212, '1번은 2번에게, 3번은 4번에게 동시에 보낸다', 'sm', 'middle');
+  cap = '허브에서는 넷이 한 가닥의 속도를 나눠 쓴다. 스위치는 주소를 읽어 필요한 문으로만 보내므로 쌍마다 최고 속도를 쓴다.';
+} else if (mode === 'pipeline') {
+  vb = '0 0 640 170'; aria = '패킷이 스위치 칩 안의 다섯 단계를 지나는 순서';
+  const st: [string, string, string][] = [['읽기', '겉면에서', '주소를 잘라 냄'], ['찾기', '표에서', '나갈 문을 고름'], ['고치기', '겉면 수정', '규칙 검사'], ['기다리기', 'S램 버퍼에', '줄 세우기'], ['내보내기', '서데스로', '넘김']];
+  svg += R(84, 24, 472, 92, 'nf-area', 10) + T(94, 40, '스위치 칩', 'sm');
+  st.forEach(([a, b, c], i) => {
+    const x = 96 + i * 92;
+    svg += R(x, 48, 80, 56, i === 1 ? 'nf-key' : 'nf-box') + T(x + 40, 66, a, 'b', 'middle') + T(x + 40, 82, b, 'xs', 'middle') + T(x + 40, 96, c, 'xs', 'middle');
+    if (i < 4) svg += arrow(x + 80, 76, x + 91, 76);
+  });
+  for (let k = 0; k < 4; k++) svg += arrow(34, 40 + k * 20, 82, 40 + k * 20) + arrow(558, 40 + k * 20, 606, 40 + k * 20) + R(18, 34 + k * 20, 16, 12, ['nf-p1', 'nf-p2', 'nf-p3', 'nf-p1'][k], 2) + R(608, 34 + k * 20, 16, 12, ['nf-p2', 'nf-p1', 'nf-p1', 'nf-p3'][k], 2);
+  svg += T(136, 138, '몇 나노초', 'sm', 'middle') + T(228, 138, '가장 어려운 일', 'sm acc', 'middle') + T(412, 138, '막히면 여기서 쌓인다', 'sm', 'middle') + T(504, 138, '', 'sm');
+  svg += T(320, 160, '패킷 하나는 수백 나노초 걸리지만, 수백 개가 함께 흘러 1나노초마다 여러 개가 나온다', 'sm', 'middle');
+  cap = '색은 패킷의 목적지를 나타낸다. 단계의 이름과 순서는 이해하기 쉽게 줄인 것이다.';
+} else if (mode === 'pam') {
+  vb = '0 0 640 214'; aria = 'NRZ는 두 단으로 한 비트, PAM4는 네 단으로 두 비트를 보낸다. 단 사이의 간격이 3분의 1이 된다';
+  const top = 48, bot = 138;
+  const wave = (x0: number, lv: number[], n: number) => { const w = 30; let d = ''; lv.forEach((v, i) => { const y = bot - (v / (n - 1)) * (bot - top); d += `${i ? 'L' : 'M'}${x0 + i * w + 4} ${y} L${x0 + (i + 1) * w - 4} ${y}`; }); return `<path class="nf-wave" d="${d}"/>`; };
+  svg += T(150, 18, 'NRZ: 두 단, 한 번에 1비트', 'b', 'middle') + T(490, 18, 'PAM4: 네 단, 한 번에 2비트', 'b', 'middle');
+  [0, 1].forEach((v) => { const y = bot - v * (bot - top); svg += L(36, y, 276, y, 'nf-grid') + T(28, y + 4, String(v), 'sm', 'end'); });
+  ['00', '01', '11', '10'].forEach((b, v) => { const y = bot - (v / 3) * (bot - top); svg += L(376, y, 616, y, 'nf-grid') + T(368, y + 4, b, 'sm', 'end'); });
+  svg += wave(36, [0, 1, 1, 0, 1, 0, 0, 1], 2) + wave(376, [0, 2, 3, 1, 3, 0, 1, 2], 4);
+  svg += `<path class="nf-dim" d="M290 ${top} V${bot} M285 ${top} h10 M285 ${bot} h10"/>` + T(299, (top + bot) / 2 + 4, '간격 1', 'sm acc');
+  svg += `<path class="nf-dim" d="M628 ${top} v30 M623 ${top} h10 M623 ${top + 30} h10"/>`;
+  svg += T(156, 160, '8번에 8비트', 'sm', 'middle') + T(496, 160, '8번에 16비트', 'sm', 'middle');
+  svg += T(156, 186, '잡음이 조금 섞여도 헷갈리지 않는다', 'sm', 'middle') + T(496, 186, '간격이 3분의 1이라 작은 잡음에도 헷갈린다', 'sm acc', 'middle');
+  svg += T(320, 208, '신호를 바꾸는 빠르기는 둘이 같다', 'sm', 'middle');
+  cap = '단에 비트를 붙이는 순서(00 · 01 · 11 · 10)는 옆 단과 한 비트만 다르게 한 것이다. 한 단을 잘못 읽어도 한 비트만 틀린다.';
+} else if (mode === 'clos') {
+  vb = '0 0 640 250'; aria = '문이 네 개인 스위치 여섯 개로 기계 여덟 대를 막힘없이 이은 두 층 그물';
+  const lx = (i: number) => 95 + i * 150, sx = (i: number) => 215 + i * 210, hx = (h: number) => 60 + Math.floor(h / 2) * 150 + (h % 2) * 70;
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) svg += L(lx(i), 108, sx(j), 52, 'nf-ln2');
+  for (let h = 0; h < 8; h++) svg += L(hx(h), 186, lx(Math.floor(h / 2)), 136, 'nf-ln2');
+  svg += `<path class="nf-path" d="M${hx(0)} 186 L${lx(0)} 122 L${sx(0)} 38 L${lx(3)} 122 L${hx(7)} 186"/><path class="nf-path2" d="M${lx(0)} 122 L${sx(1)} 38 L${lx(3)} 122"/>`;
+  for (let j = 0; j < 2; j++) svg += R(sx(j) - 42, 24, 84, 28, 'nf-chip') + T(sx(j), 43, `위층 ${j + 1}`, 'b on', 'middle');
+  for (let i = 0; i < 4; i++) svg += R(lx(i) - 42, 108, 84, 28, 'nf-key') + T(lx(i), 127, `아래층 ${i + 1}`, 'b', 'middle');
+  for (let h = 0; h < 8; h++) svg += R(hx(h) - 17, 186, 34, 26, h === 0 || h === 7 ? 'nf-hotbox' : 'nf-box') + T(hx(h), 204, String(h + 1), 'b', 'middle');
+  svg += T(320, 238, '1번에서 8번으로 가는 길이 둘이다. 하나가 바쁘면 다른 길로 간다', 'sm', 'middle');
+  cap = '아래층 스위치는 문 넷 가운데 둘을 기계에, 둘을 위층에 쓴다. 위로 가는 선 여덟 가닥과 기계 여덟 대가 맞아 막히지 않는다.';
+} else if (mode === 'reach') {
+  vb = '0 0 640 222'; aria = '거리에 따라 쓰는 연결 방식을 로그 눈금 위에 나타낸 그림';
+  const X = (m: number) => 60 + ((Math.log10(m) + 0.7) / (Math.log10(200000) + 0.7)) * 560;
+  const bar = (y: number, a: number, b: number, c: string, t: string, inside = true) => R(X(a), y, X(b) - X(a), 22, c, 4) + (inside ? T((X(a) + X(b)) / 2, y + 15, t, 'sm on', 'middle') : T(X(b) + 6, y + 15, t, 'sm'));
+  [[0.3, '30cm'], [1, '1m'], [3, '3m'], [10, '10m'], [100, '100m'], [2000, '2km'], [100000, '100km']].forEach(([m, t]) => { svg += L(X(m as number), 24, X(m as number), 172, 'nf-grid') + T(X(m as number), 188, t as string, 'sm', 'middle'); });
+  svg += T(X(0.3), 16, '기판', 'xs', 'middle') + T(X(1.8), 16, '랙 하나', 'xs', 'middle') + T(X(30), 16, '줄과 줄', 'xs', 'middle') + T(X(800), 16, '건물 · 캠퍼스', 'xs', 'middle') + T(X(60000), 16, '도시 사이', 'xs', 'middle');
+  svg += bar(32, 0.22, 1.3, 'nf-cu', '구리(전원 없음)') + bar(62, 1, 5, 'nf-cu2', 'AEC: 구리 + 칩', false);
+  svg += bar(92, 2.5, 50, 'nf-mid', '느린 빛 여러 가닥') + bar(122, 3, 2000, 'nf-op', '꽂는 광 트랜시버(PAM4) · CPO') + bar(150, 5000, 180000, 'nf-op2', '코히어런트');
+  svg += T(340, 212, '왼쪽일수록 싸고, 전기를 덜 먹고, 덜 고장 난다', 'sm acc', 'middle');
+  cap = '가닥당 200기가비트 무렵의 대략적인 구간이며 눈금은 로그다. 속도가 두 배가 되면 구리의 막대가 왼쪽으로 줄어든다.';
+} else if (mode === 'cpo') {
+  vb = '0 0 640 250'; aria = '꽂는 광, LPO, CPO에서 전기로 가는 거리와 DSP의 유무를 견준 그림';
+  const row = (y: number, name: string, watt: string, w: number, dsp: boolean, cpo: boolean) => {
+    let s = T(10, y + 20, name, 'b') + T(10, y + 38, watt, 'sm acc');
+    s += R(130, y, 90, 46, 'nf-chip') + T(175, y + 28, '스위치 칩', 'sm on', 'middle');
+    const ex = 220 + w;
+    s += `<line class="nf-elec" x1="220" y1="${y + 23}" x2="${ex}" y2="${y + 23}"/>`;
+    if (cpo) s += R(ex, y + 6, 66, 34, 'nf-op') + T(ex + 33, y + 28, '광 부품', 'xs on', 'middle') + `<rect class="nf-pkg" x="122" y="${y - 6}" width="${ex + 74 - 122}" height="58" rx="8"/>` + L(ex + 66, y + 23, 610, y + 23, 'nf-fib');
+    else s += R(ex, y, dsp ? 126 : 86, 46, 'nf-box') + (dsp ? R(ex + 8, y + 8, 46, 30, 'nf-hotbox') + T(ex + 31, y + 28, 'DSP', 'xs', 'middle') : '') + R(ex + (dsp ? 62 : 14), y + 8, 56, 30, 'nf-op') + T(ex + (dsp ? 90 : 42), y + 28, '광 부품', 'xs on', 'middle') + L(ex + (dsp ? 126 : 86), y + 23, 610, y + 23, 'nf-fib');
+    return s;
+  };
+  svg += row(28, '꽂는 광', '16~18와트', 190, true, false) + row(102, 'LPO', '약 10와트', 190, false, false) + row(176, 'CPO', '3.5와트', 14, false, true);
+  svg += T(315, 22, '전기로 20~30cm', 'sm', 'middle') + T(575, 22, '빛', 'sm', 'middle') + T(262, 242, '전기로 몇 mm · 레이저만 밖에서 꽂는다', 'sm', 'middle');
+  cap = '굵은 선이 전기, 가는 선이 빛이다. 와트는 800기가비트 문 하나의 값이다(18장).';
+} else {
+  vb = '0 0 640 226'; aria = '거울 두 판으로 빛의 길을 바꾸는 광 회로 스위치';
+  const ys = [50, 90, 130, 170], map = [2, 0, 3, 1];
+  svg += T(320, 18, '거울의 각도가 이을 짝을 정한다', 'b', 'middle') + R(150, 28, 340, 164, 'nf-area', 10);
+  ys.forEach((y, i) => { svg += R(66, y - 11, 54, 22, 'nf-box') + T(93, y + 4, `안 ${i + 1}`, 'sm', 'middle') + R(520, y - 11, 54, 22, 'nf-box') + T(547, y + 4, `밖 ${i + 1}`, 'sm', 'middle'); });
+  map.forEach((o, i) => {
+    const c = i === 0 ? 'nf-hot' : 'nf-fib2', y1 = ys[i], y2 = ys[o];
+    svg += L(120, y1, 230, y1, c) + L(230, y1, 410, y2, c) + L(410, y2, 520, y2, c);
+  });
+  map.forEach((o, i) => {
+    const a = (Math.atan2(ys[o] - ys[i], 180) * 90) / Math.PI;
+    svg += `<rect class="nf-mir" x="227" y="${ys[i] - 13}" width="6" height="26" rx="2" transform="rotate(${(a + 0).toFixed(1)} 230 ${ys[i]})"/><rect class="nf-mir" x="407" y="${ys[o] - 13}" width="6" height="26" rx="2" transform="rotate(${a.toFixed(1)} 410 ${ys[o]})"/>`;
+  });
+  svg += T(230, 206, '거울 판 1', 'sm', 'middle') + T(410, 206, '거울 판 2', 'sm', 'middle') + T(320, 220, '', 'sm');
+  cap = '실제로는 빛이 거울에 맞고 꺾이지만 알아보기 쉽게 곧은 길로 폈다. 한 번 이으면 몇 시간이고 그대로 쓰고, 바꾸는 데 몇 밀리초가 걸린다.';
+}
+---
+<figure class="net-fig">
+  <svg viewBox={vb} role="img" aria-label={aria}><Fragment set:html={svg} /></svg>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .net-fig { margin: 1.8rem 0; padding: 1rem 1.1rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .net-fig svg { display: block; width: 100%; height: auto; }
+  .net-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .nf-t { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+  .nf-t.b { font-weight: 700; }
+  .nf-t.sm { font-size: 11.5px; fill: var(--ink-2); }
+  .nf-t.xs { font-size: 10.5px; fill: var(--ink-2); }
+  .nf-t.on { fill: var(--bg); }
+  .nf-t.acc { fill: var(--accent); font-weight: 700; }
+  .nf-box { fill: var(--bg); stroke: var(--line); }
+  .nf-key { fill: var(--accent-soft); stroke: var(--accent); }
+  .nf-hotbox { fill: var(--qday-soft); stroke: var(--qday); }
+  .nf-chip { fill: var(--accent); }
+  .nf-area { fill: var(--surface-2); stroke: var(--line); }
+  .nf-ln { stroke: var(--ink-3); stroke-width: 1.4; }
+  .nf-ln2 { stroke: var(--ink-3); stroke-width: 1.3; opacity: .55; }
+  .nf-ah { fill: var(--ink-3); }
+  .nf-hot { stroke: var(--qday); stroke-width: 2.4; }
+  .nf-hh { fill: var(--qday); }
+  .nf-acc { stroke: var(--accent); stroke-width: 2.4; }
+  .nf-ha { fill: var(--accent); }
+  .nf-grid { stroke: var(--line); stroke-dasharray: 2 4; }
+  .nf-wave { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linejoin: round; }
+  .nf-dim { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+  .nf-path { fill: none; stroke: var(--qday); stroke-width: 3; }
+  .nf-path2 { fill: none; stroke: var(--qday); stroke-width: 2.2; stroke-dasharray: 5 4; }
+  .nf-p1 { fill: var(--accent); }
+  .nf-p2 { fill: var(--qday); }
+  .nf-p3 { fill: var(--ink-3); }
+  .nf-cu, .nf-cu2 { fill: var(--qday); }
+  .nf-cu2 { opacity: .75; }
+  .nf-mid { fill: var(--ink-3); }
+  .nf-op { fill: var(--accent); }
+  .nf-op2 { fill: var(--accent); opacity: .7; }
+  .nf-elec { stroke: var(--qday); stroke-width: 5; }
+  .nf-fib { stroke: var(--accent); stroke-width: 1.8; }
+  .nf-fib2 { stroke: var(--accent); stroke-width: 1.8; opacity: .6; }
+  .nf-pkg { fill: none; stroke: var(--ink-3); stroke-dasharray: 4 3; }
+  .nf-mir { fill: var(--ink-2); }
+</style>

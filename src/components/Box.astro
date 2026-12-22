@@ -29,12 +29,13 @@
 //  hbm — 책 전체를 관통하는 사례 "패키지 계산서" 에 이 장이 보태는 칸 (HBM과 첨단 패키징 책)
 //  mobile — 책 전체를 관통하는 사례 "AP 계산서" 에 이 장이 보태는 칸 (모바일 칩과 ARM의 역사 책)
 //  accel — 책 전체를 관통하는 사례 "토큰 100만 개 계산서" 에 이 장이 보태는 칸 (AI 가속기 책)
+//  network — 책 전체를 관통하는 사례 "GPU 10만 개를 잇는 계산서" 에 이 장이 보태는 칸 (네트워크 칩 책)
 //  gallium — 책 전체를 관통하는 사례 "갈륨 1kg 계산서" 에 이 장이 보태는 칸 (갈륨 책)
 //  germanium — 책 전체를 관통하는 사례 "저마늄 1kg 계산서" 에 이 장이 보태는 칸 (저마늄 책)
 //  indium — 책 전체를 관통하는 사례 "인듐 1kg 계산서" 에 이 장이 보태는 칸 (인듐 책)
 //  rock — 책 전체를 관통하는 사례 "북한산 화강암의 이력서" 에 이 장이 보태는 칸 (지질학 책)
 //  cell    — 책 전체를 관통하는 사례 "살아 있는 세포 계산서" 에 이 장이 보태는 칸 (홀로토모그래피 책)
-interface Props { kind: 'qday' | 'lock' | 'plant' | 'reactor' | 'grid' | 'ess' | 'solar' | 'lng' | 'pnp' | 'matrix' | 'compound' | 'mine' | 'copper' | 'aluminum' | 'drone' | 'galois' | 'sets' | 'gold' | 'titanium' | 'cobalt' | 'chromium' | 'manganese' | 'scaling' | 'dram' | 'cpu' | 'gpu' | 'storage' | 'hbm' | 'mobile' | 'accel' | 'gallium' | 'germanium' | 'indium' | 'phosphorus' | 'uranium' | 'neodymium' | 'molybdenum' | 'tungsten' | 'cerium' | 'lithium' | 'nickel' | 'silver' | 'zinc' | 'lead' | 'tin' | 'antimony' | 'silicon' | 'iron' | 'beryllium' | 'cell' | 'cathode' | 'circuit' | 'years' | 'rock' | 'money' | 'check' | 'note' | 'summary'; title?: string }
+interface Props { kind: 'qday' | 'lock' | 'plant' | 'reactor' | 'grid' | 'ess' | 'solar' | 'lng' | 'pnp' | 'matrix' | 'compound' | 'mine' | 'copper' | 'aluminum' | 'drone' | 'galois' | 'sets' | 'gold' | 'titanium' | 'cobalt' | 'chromium' | 'manganese' | 'scaling' | 'dram' | 'cpu' | 'gpu' | 'storage' | 'hbm' | 'mobile' | 'accel' | 'network' | 'gallium' | 'germanium' | 'indium' | 'phosphorus' | 'uranium' | 'neodymium' | 'molybdenum' | 'tungsten' | 'cerium' | 'lithium' | 'nickel' | 'silver' | 'zinc' | 'lead' | 'tin' | 'antimony' | 'silicon' | 'iron' | 'beryllium' | 'cell' | 'cathode' | 'circuit' | 'years' | 'rock' | 'money' | 'check' | 'note' | 'summary'; title?: string }
 const { kind, title } = Astro.props;
 const defaults = {
   qday: 'Q-Day 계산서',
@@ -67,6 +68,7 @@ const defaults = {
   hbm: '패키지 계산서',
   mobile: 'AP 계산서',
   accel: '토큰 100만 개 계산서',
+  network: 'GPU 10만 개를 잇는 계산서',
   gallium: '갈륨 1kg 계산서',
   germanium: '저마늄 1kg 계산서',
   indium: '인듐 1kg 계산서',
@@ -125,6 +127,7 @@ const icons = {
   hbm: 'M4 16h16v3H4zM6 12h12v3H6zM6 8h12v3H6zM6 4h12v3H6z',
   mobile: 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z',
   accel: 'M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z',
+  network: 'M9 3h6v5H9zM2 16h6v5H2zM9 16h6v5H9zM16 16h6v5h-6zM11.3 8h1.4v3.3h7v4.7h-1.4v-3.3h-5.6v3.3h-1.4v-3.3H5.7v3.3H4.3v-4.7h7z',
   gallium: 'M12 2c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z',
   germanium: 'M12 2l8.66 5v10L12 22l-8.66-5V7z',
   indium: 'M4 4h16v16H4zM9 4v16M15 4v16',

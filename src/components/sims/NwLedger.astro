@@ -1,0 +1,75 @@
+---
+// 네트워크 칩 22장: GPU N개를 잇는 그물의 스위치 칩 · 문 끝 · 전기를 칩, 문의 굵기, 광 방식, 첫 칸 구리로 셈한다.
+---
+<div class="sim" id="nwl-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>GPU 10만 개를 잇는 계산서</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>스위치 칩<output></output><select id="nwl-c"></select></label>
+      <label>문을 쪼개는 방법<output></output><select id="nwl-p"><option value="0">굵은 문 한 벌(800기가비트)</option><option value="1">가는 문 여러 벌(칩이 할 수 있는 가장 가는 문)</option></select></label>
+      <label>빛으로 바꾸는 방식<output></output><select id="nwl-o"><option value="17">꽂는 광, DSP 있음(17와트)</option><option value="10">LPO, DSP 없음(10와트)</option><option value="3.5">CPO(3.5와트)</option></select></label>
+      <label>GPU와 첫 스위치 사이<output></output><select id="nwl-u"><option value="0">빛</option><option value="1">구리(AEC, 한쪽 끝 8.5와트)</option></select></label>
+      <label>GPU의 수<output id="nwl-n-o"></output><input id="nwl-n" type="range" min="3.5" max="6" step="0.05" value="5" /></label>
+    </div>
+    <svg viewBox="0 0 620 190" role="img" aria-label="지금 고른 그물과 기준 그물의 전기를 견준 막대"><g id="nwl-d"></g></svg>
+    <div class="sim-out">
+      <div><span>층수 · 문의 수</span><strong id="nwl-t"></strong></div>
+      <div><span>스위치 칩</span><strong id="nwl-s"></strong></div>
+      <div><span>빛으로 바꾸는 문 끝</span><strong id="nwl-x"></strong></div>
+      <div><span>네트워크 전기</span><strong id="nwl-w"></strong></div>
+      <div><span>GPU 전기에 견준 몫</span><strong id="nwl-r"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>처음 값은 토마호크 5, 굵은 문, 꽂는 광이다. 19메가와트쯤이 네트워크에 든다.</li>
+      <li>"가는 문 여러 벌"로 바꾸자. 네 층이 두 층이 되며 전기가 절반 아래로 떨어진다. 2026년 오픈AI가 한 일이다.</li>
+      <li>첫 칸을 구리로, 나머지를 CPO로 바꾸자. 5메가와트 아래로 내려간다.</li>
+      <li>칩을 토마호크 6으로 바꾸자. 스위치 칩은 절반이 되지만 전기는 조금밖에 안 준다. 이제 전기는 칩이 아니라 선의 끝이 쓴다.</li>
+      <li>GPU를 100만 개로 늘려 보자. 토마호크 5의 가는 문으로는 두 층이 모자라 세 층이 된다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">바깥 그물(뒤쪽)만, 막힘없는 클로 그물로 셈했다. GPU 하나에 800기가비트, 1.4킬로와트다. 스위치 칩의 전기는 토마호크 4 · 5를 450 · 500와트로, 공개되지 않은 토마호크 6은 800와트로 놓은 가정이다. 상자의 팬과 제어 장치, 네트워크 카드, 안쪽 그물은 넣지 않았다. GPU 쪽 끝에는 CPO를 쓸 수 없는 것이 보통이라 첫 칸까지 CPO로 고른 값은 이론상의 바닥이다.</p>
+</div>
+<style is:global>
+  #nwl-sim select { grid-column: 1 / -1; margin-top: .3rem; padding: .25rem .4rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+  #nwl-sim svg { width: 100%; height: auto; }
+  #nwl-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('nwl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const v = (id: string) => +($(id) as HTMLInputElement | HTMLSelectElement).value;
+    // 이름, 테라비트, 가장 가는 문(기가비트), 칩 와트
+    const C: [string, number, number, number][] = [['토마호크 4 (25.6테라비트, 2019)', 25.6, 100, 450], ['토마호크 5 (51.2테라비트, 2022)', 51.2, 100, 500], ['토마호크 6 (102.4테라비트, 2025)', 102.4, 200, 800]];
+    const sel = $('nwl-c') as HTMLSelectElement; C.forEach((c, i) => sel.add(new Option(c[0], String(i)))); sel.value = '1';
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; $('nwl-d').appendChild(e); };
+    const nf = (x: number) => x >= 1e4 ? `${(x / 1e4).toFixed(x >= 1e6 ? 0 : 1).replace(/\.0$/, '')}만` : Math.round(x).toLocaleString('ko-KR');
+    function calc(ci: number, fine: boolean, ow: number, cu: boolean, N: number) {
+      const [, cap, fp, cw] = C[ci], port = fine ? fp : 800, k = (cap * 1000) / port, pl = 800 / port;
+      let t = 1; while (2 * Math.pow(k / 2, t) < N) t++;
+      const sw = (pl * N * (2 * t - 1)) / k, ends = 2 * N * (cu ? t - 1 : t);
+      return { t, k, sw, ends, wc: (sw * cw) / 1e6, wo: (ends * ow) / 1e6, wu: cu ? (2 * N * 8.5) / 1e6 : 0 };
+    }
+    function upd() {
+      const N = Math.round(Math.pow(10, v('nwl-n'))), r = calc(v('nwl-c'), v('nwl-p') === 1, v('nwl-o'), v('nwl-u') === 1, N), b = calc(1, false, 17, false, N);
+      const tot = r.wc + r.wo + r.wu, bt = b.wc + b.wo;
+      $('nwl-n-o').textContent = `${nf(N)} 개`; $('nwl-t').textContent = `${r.t}층 · ${r.k}개`; $('nwl-s').textContent = `${nf(r.sw)}개`; $('nwl-x').textContent = `${nf(r.ends)}개`;
+      $('nwl-w').textContent = `${tot.toFixed(1)}메가와트`; $('nwl-r').textContent = `${((tot / ((N * 1400) / 1e6)) * 100).toFixed(1)}%`;
+      $('nwl-d').innerHTML = '';
+      const X0 = 96, mx = Math.max(tot, bt) * 1.02, sc = (w: number) => (w / mx) * 440;
+      const row = (y: number, name: string, q: typeof r, sum: number) => {
+        el('text', { x: X0 - 8, y: y + 22, 'text-anchor': 'end' }, name);
+        let x = X0;
+        ([[q.wc, 'var(--accent)'], [q.wo, 'var(--qday)'], [q.wu, 'var(--ink-3)']] as [number, string][]).forEach(([w, f]) => { if (w > 0) { el('rect', { x, y, width: Math.max(1, sc(w)), height: 34, fill: f }); x += sc(w); } });
+        el('text', { x: x + 7, y: y + 22 }, `${sum.toFixed(1)}MW`);
+      };
+      row(24, '기준', b, bt); row(82, '지금 고른 것', r, tot);
+      ([['스위치 칩', 'var(--accent)'], ['빛의 끝', 'var(--qday)'], ['구리(AEC)', 'var(--ink-3)']] as [string, string][]).forEach(([t, f], i) => { el('rect', { x: X0 + i * 120, y: 142, width: 12, height: 12, fill: f }); el('text', { x: X0 + 17 + i * 120, y: 152 }, t); });
+      el('text', { x: X0, y: 178 }, '기준: 토마호크 5 · 굵은 문 한 벌 · 꽂는 광');
+    }
+    root.querySelectorAll('select').forEach((i) => i.addEventListener('change', upd));
+    $('nwl-n').addEventListener('input', upd);
+    upd();
+  }
+</script>

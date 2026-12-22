@@ -1,0 +1,73 @@
+---
+// 네트워크 칩 11장: 큰 대화 n개를 길 m개에 해시(주사위)로 보낼 때와 패킷마다 뿌릴 때를 견준다.
+---
+<div class="sim" id="nsp-sim">
+  <div class="sim-head"><span class="tag">직접 해 보기</span><h4>코끼리와 여덟 갈래 길</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>길의 수<output id="nsp-m-o"></output><input id="nsp-m" type="range" min="2" max="32" step="1" value="8" /></label>
+      <label>동시에 보내는 대화의 수<output id="nsp-n-o"></output><select id="nsp-n"><option value="1">길의 수와 같게(큰 대화 · AI 학습)</option><option value="10">길마다 10개쯤</option><option value="1000">길마다 1,000개쯤(작은 대화 · 웹)</option></select></label>
+    </div>
+    <div class="nsp-btns"><button type="button" id="nsp-go">주사위 다시 굴리기</button><button type="button" id="nsp-sp" aria-pressed="false">패킷마다 뿌리기: 꺼짐</button></div>
+    <svg viewBox="0 0 620 210" role="img" aria-label="길마다 실린 짐의 양"><g id="nsp-d"></g></svg>
+    <div class="sim-out">
+      <div><span>가장 붐비는 길</span><strong id="nsp-a"></strong></div>
+      <div><span>비어 있는 길</span><strong id="nsp-b"></strong></div>
+      <div><span>모두 끝나는 데 걸리는 시간</span><strong id="nsp-c"></strong></div>
+      <div><span>1,000번 굴린 평균</span><strong id="nsp-e"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>주사위를 여러 번 굴려 보자. 큰 대화 여덟 개가 여덟 길에 하나씩 들어가는 일은 400번에 한 번꼴이다. 대개 셋 가운데 하나쯤의 길이 비고, 어떤 길에는 두세 개가 겹친다.</li>
+      <li>"모두 끝나는 데 걸리는 시간"은 가장 붐비는 길이 정한다. 평균은 이상적인 경우의 2.6배쯤이다.</li>
+      <li>대화를 길마다 1,000개로 바꾸자. 주사위를 많이 굴리면 저절로 고르게 퍼진다. 웹에서 이 방식이 잘 통한 까닭이다.</li>
+      <li>다시 큰 대화로 돌아와 뿌리기를 켜자. 대화 하나를 잘게 나눠 모든 길에 고루 태우므로 늘 가장 좋은 경우가 된다.</li>
+      <li>길을 32개로 늘리자. 길이 많아져도 주사위 방식은 나아지지 않고 오히려 나빠진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 모든 대화의 크기가 같고 한꺼번에 시작하며, 길 하나가 짐을 차례로 나른다고 보았다. 실제 학습 통신은 한 걸음에 여러 번 나눠 보내고, 스위치 층마다 고르기가 되풀이되며, 순서를 다시 맞추는 비용이 있다.</p>
+</div>
+<style is:global>
+  .nsp-btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .nsp-btns button { padding: .4rem .8rem; font: inherit; font-size: .88rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  .nsp-btns button:hover { border-color: var(--accent); }
+  .nsp-btns button[aria-pressed='true'] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  #nsp-sim select { grid-column: 1 / -1; margin-top: .3rem; padding: .25rem .4rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+  #nsp-sim svg { width: 100%; height: auto; }
+  #nsp-sim svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('nsp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; $('nsp-d').appendChild(e); };
+    let spray = false, load: number[] = [];
+    const M = () => +($('nsp-m') as HTMLInputElement).value, K = () => +($('nsp-n') as HTMLSelectElement).value;
+    const roll = (m: number, k: number) => { const a = new Array(m).fill(0); for (let i = 0; i < m * k; i++) a[Math.floor(Math.random() * m)]++; return a.map((x) => x / k); };
+    function avg(m: number, k: number) { const n = k >= 1000 ? 100 : 1000; let s = 0; for (let i = 0; i < n; i++) s += Math.max(...roll(m, k)); return s / n; }
+    let mean = 0;
+    function draw() {
+      const m = M(), k = K(), a = spray ? new Array(m).fill(1) : load, mx = Math.max(...a), empty = a.filter((x) => x === 0).length;
+      $('nsp-m-o').textContent = `${m}개`; $('nsp-n-o').textContent = `${(m * k).toLocaleString('ko-KR')}개`;
+      $('nsp-a').textContent = `몫의 ${mx.toFixed(k === 1 ? 0 : 2)}배`; $('nsp-b').textContent = `${m}개 가운데 ${empty}개`;
+      $('nsp-c').textContent = mx <= 1.0001 ? '가장 빠름' : `가장 좋을 때의 ${mx.toFixed(k === 1 ? 0 : 2)}배`; $('nsp-e').textContent = spray ? '1.00배' : `${mean.toFixed(2)}배`;
+      $('nsp-d').innerHTML = '';
+      const X0 = 40, W = 570 / m, Y0 = 170, top = Math.max(4, Math.ceil(mx)), H = 140 / top;
+      for (let i = 1; i <= top; i++) { el('line', { x1: X0, x2: 610, y1: Y0 - i * H, y2: Y0 - i * H, stroke: i === 1 ? 'var(--accent)' : 'var(--line)', 'stroke-dasharray': i === 1 ? '5 4' : '2 4' }); el('text', { x: X0 - 6, y: Y0 - i * H + 4, 'text-anchor': 'end' }, `${i}배`); }
+      a.forEach((x, i) => {
+        const bx = X0 + i * W + W * 0.14, bw = W * 0.72, hot = x === mx && mx > 1.0001;
+        if (k === 1 && !spray) for (let j = 0; j < x; j++) el('rect', { x: bx, y: Y0 - (j + 1) * H + 1.5, width: bw, height: H - 3, rx: 3, fill: hot ? 'var(--qday)' : 'var(--accent)' });
+        else if (spray && k === 1) for (let j = 0; j < m; j++) el('rect', { x: bx, y: Y0 - ((j + 1) / m) * H, width: bw, height: Math.max(0.6, H / m - 0.8), fill: 'var(--accent)', opacity: 0.55 + 0.45 * (j % 2) });
+        else el('rect', { x: bx, y: Y0 - x * H, width: bw, height: x * H, rx: 2, fill: hot && x > 1.02 ? 'var(--qday)' : 'var(--accent)' });
+        if (m <= 16 || i % 4 === 0) el('text', { x: bx + bw / 2, y: Y0 + 16, 'text-anchor': 'middle' }, `${i + 1}번`);
+        if (x === 0 && m <= 16) el('text', { x: bx + bw / 2, y: Y0 - 6, 'text-anchor': 'middle' }, '빔');
+      });
+      el('text', { x: X0, y: 204 }, '막대: 길마다 실린 짐 · 점선: 고르게 나눴을 때의 몫');
+    }
+    function reroll() { load = roll(M(), K()); mean = avg(M(), K()); draw(); }
+    $('nsp-go').addEventListener('click', () => { load = roll(M(), K()); draw(); });
+    $('nsp-sp').addEventListener('click', () => { spray = !spray; $('nsp-sp').setAttribute('aria-pressed', String(spray)); $('nsp-sp').textContent = `패킷마다 뿌리기: ${spray ? '켜짐' : '꺼짐'}`; draw(); });
+    $('nsp-m').addEventListener('input', reroll); $('nsp-n').addEventListener('change', reroll);
+    reroll();
+  }
+</script>
