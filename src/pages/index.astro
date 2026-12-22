@@ -13,8 +13,14 @@ const inShelf = (sh: string) => books
   .map(({ b }) => b);
 const groupsOf = (sh: string) => {
   const list = inShelf(sh);
-  const subs = [...new Set(list.filter((b) => b.sub).map((b) => b.sub as string))];
-  return { main: list.filter((b) => !b.sub), subs: subs.map((name) => ({ name, list: list.filter((b) => b.sub === name) })) };
+  // 원소 책(z가 있는 책)은 접어 두고 작은 타일로, 나머지 책은 카드로 보여 준다
+  const elems = list.filter((b) => b.z);
+  const cards = list.filter((b) => !b.z);
+  const split = (bs: typeof list) => {
+    const subs = [...new Set(bs.filter((b) => b.sub).map((b) => b.sub as string))];
+    return { main: bs.filter((b) => !b.sub), subs: subs.map((name) => ({ name, list: bs.filter((b) => b.sub === name) })) };
+  };
+  return { ...split(cards), elems, elem: split(elems) };
 };
 const stats = Object.fromEntries(books.map((b) => {
   const chs = all.filter((c) => c.id.startsWith(b.id + '/') && c.data.order < 100);
@@ -31,11 +37,18 @@ const stats = Object.fromEntries(books.map((b) => {
     {shelves.map((sh) => {
       const g = groupsOf(sh);
       const card = (b: (typeof books)[number]) => (
-        <a class="book-card" href={`${base}${b.id}/`}>
-          {b.z && <span class="elem"><b>{b.z}</b> {b.sym}</span>}
+        <a class:list={['book-card', { overview: b.overview }]} href={`${base}${b.id}/`}>
+          {b.overview && <span class="eyebrow">{b.overview}</span>}
           <h3>{b.title}</h3>
           <p class="sub">{b.subtitle}</p>
           <p class="meta">{stats[b.id].total}장 중 {stats[b.id].written}장 집필 · {b.status}</p>
+        </a>
+      );
+      const tile = (b: (typeof books)[number]) => (
+        <a class="elem-tile" href={`${base}${b.id}/`} title={b.subtitle}>
+          <span class="z">{b.z}</span>
+          <span class="sym">{b.sym}</span>
+          <span class="name">{b.title.replace(/\(.*\)$/, '')}</span>
         </a>
       );
       return (
@@ -48,8 +61,32 @@ const stats = Object.fromEntries(books.map((b) => {
               <div class="book-grid">{sg.list.map(card)}</div>
             </div>
           ))}
+          {g.elems.length > 0 && (
+            <details class="elem-fold" data-fold={sh}>
+              <summary>
+                <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+                <span class="t">원소</span>
+                <span class="n">{g.elems.length}권{g.elem.subs.map((sg) => ` · ${sg.name} ${sg.list.length}권 포함`)}</span>
+              </summary>
+              <div class="elem-grid">{g.elem.main.map(tile)}</div>
+              {g.elem.subs.map((sg) => (
+                <Fragment>
+                  <h3 class="shelf-sub-title">{sg.name}</h3>
+                  <div class="elem-grid">{sg.list.map(tile)}</div>
+                </Fragment>
+              ))}
+            </details>
+          )}
         </section>
       );
     })}
   </main>
+  <script is:inline>
+    // 펼친 상태를 기억해, 책을 보고 돌아와도 그대로 둔다
+    document.querySelectorAll('details[data-fold]').forEach((d) => {
+      const key = 'fold:' + d.dataset.fold;
+      try { d.open = localStorage.getItem(key) === '1'; } catch (e) {}
+      d.addEventListener('toggle', () => { try { localStorage.setItem(key, d.open ? '1' : '0'); } catch (e) {} });
+    });
+  </script>
 </Base>

@@ -126,8 +126,30 @@ img, svg { max-width: 100%; }
 .shelf-group .book-grid { margin-top: 1.25rem; }
 .shelf-sub { margin-top: 2rem; }
 .shelf-sub-title { font-size: .9rem; color: var(--ink-3); font-weight: 600; margin: 0; padding-left: .6rem; border-left: 3px solid var(--line); }
-.book-card .elem { display: inline-block; font-size: .78rem; color: var(--ink-3); letter-spacing: .02em; margin-bottom: .35rem; font-variant-numeric: tabular-nums; }
-.book-card .elem b { color: var(--ink-2); font-weight: 600; }
+.book-card .eyebrow { display: block; font-size: .85rem; color: var(--accent); font-weight: 600; margin-bottom: .35rem; }
+.book-card.overview { grid-column: 1 / -1; }
+.elem-fold { margin-top: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.elem-fold > summary { display: flex; align-items: center; gap: .6rem; padding: 1rem 1.25rem; cursor: pointer; list-style: none; border-radius: var(--radius); }
+.elem-fold > summary::-webkit-details-marker { display: none; }
+.elem-fold > summary:hover .t { color: var(--accent); }
+.elem-fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.elem-fold .chev { flex: none; color: var(--ink-3); transition: transform .15s; }
+.elem-fold[open] .chev { transform: rotate(90deg); }
+.elem-fold .t { font-size: 1.15rem; font-weight: 700; }
+.elem-fold .n { color: var(--ink-3); font-size: .9rem; }
+.elem-fold .shelf-sub-title { margin: .25rem 1.25rem 0; }
+.elem-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); gap: .6rem; padding: .25rem 1.25rem 1.25rem; }
+.shelf-sub-title + .elem-grid { padding-top: .75rem; }
+.elem-tile { display: grid; grid-template-columns: 1fr auto; padding: .55rem .7rem .6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); text-decoration: none; transition: border-color .15s; }
+.elem-tile:hover { border-color: var(--accent); }
+.elem-tile .sym { grid-row: 1; grid-column: 1; font-size: 1.3rem; font-weight: 700; line-height: 1.3; }
+.elem-tile .z { grid-row: 1; grid-column: 2; font-size: .75rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.elem-tile .name { grid-column: 1 / -1; font-size: .85rem; color: var(--ink-2); white-space: nowrap; }
+@media (max-width: 30rem) {
+  .elem-grid { grid-template-columns: repeat(4, 1fr); gap: .45rem; padding-inline: .8rem; }
+  .elem-tile { padding: .45rem .5rem; }
+  .elem-tile .name { font-size: .75rem; letter-spacing: -.02em; }
+}
 .book-card.soon { opacity: .55; pointer-events: none; }
 
 /* ---------- 책 표지 ---------- */

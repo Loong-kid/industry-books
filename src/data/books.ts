@@ -20,6 +20,7 @@ export interface Book {
   z?: number;        // 원소 책이면 원자번호. 서가에서 이 순서로 놓는다
   sym?: string;      // 원소 기호
   sub?: string;      // 서가 칸 안의 소분류 (예: '희토류')
+  overview?: string; // 칸 전체의 바탕 책이면 이름표 (예: '광물 개요'). 넓은 카드로 맨 위에 놓는다
   title: string;
   subtitle: string;
   lede: string;
@@ -964,6 +965,7 @@ export const books: Book[] = [
   {
     id: 'mining',
     shelf: '광물과 금속',
+    overview: '광물 개요',
     title: '광산에서 금속까지',
     subtitle: '돌 1톤에서 금속 1톤까지, 모든 광물 책의 바탕',
     lede:
