@@ -1,0 +1,62 @@
+---
+// 아날로그 책 3장: 변환기의 비트 수와 폭과 온도에서 열잡음이 요구하는 축전기를 셈한다.
+---
+<div class="sim" id="ann-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>한 비트의 값</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>정확도<output id="ann-b-o"></output><input id="ann-b" type="range" min="6" max="20" step="1" value="12" /></label>
+      <label>신호의 폭<output id="ann-v-o"></output><input id="ann-v" type="range" min="0.4" max="5" step="0.1" value="1" /></label>
+      <label>같은 값을 몇 번 재서 평균 낼까<output id="ann-n-o"></output><input id="ann-n" type="range" min="0" max="10" step="1" value="0" /></label>
+    </div>
+    <svg viewBox="0 0 620 196" role="img" aria-label="비트마다 필요한 축전기의 넓이를 네모로 나타낸 그림"><g id="ann-d"></g></svg>
+    <div class="sim-out">
+      <div><span>눈금 하나</span><strong id="ann-l"></strong></div>
+      <div><span>필요한 축전기</span><strong id="ann-c"></strong></div>
+      <div><span>축전기의 한 변</span><strong id="ann-s"></strong></div>
+      <div><span>12비트 · 1볼트에 견주면</span><strong id="ann-r"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>비트를 하나씩 올려 보자. 축전기의 넓이가 네 배, 한 변이 두 배가 된다.</li>
+      <li>폭을 1볼트에서 0.5볼트로 줄이자. 새 공정으로 옮긴 셈이다. 같은 정확도에 네 배가 필요하다.</li>
+      <li>16비트로 놓고 256번 재서 평균을 내 보자. 축전기는 12비트만큼 작아지고, 대신 한 번 재는 데 256배의 시간이 든다. 7장의 되풀이 방식이 이 거래를 한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">방 온도(27℃)에서 열잡음의 크기가 눈금 하나의 이론상 오차(눈금 ÷ √12)와 같아지는 축전기다. 넓이는 1제곱마이크로미터에 2펨토패럿으로 셈했다. 실제 변환기는 다른 잡음까지 생각해 더 크게 만든다.</p>
+</div>
+<style is:global>
+  #ann-sim svg { width: 100%; height: auto; }
+  #ann-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('ann-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const v = (id: string) => +($(id) as HTMLInputElement).value;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; $('ann-d').appendChild(e); };
+    const cap = (b: number, V: number, n: number) => (4.1419e-21 * 12) / Math.pow(V / Math.pow(2, b), 2) / n * 1e12; // pF
+    const fc = (c: number) => c < 0.001 ? `${(c * 1e3).toPrecision(2)}펨토패럿` : c < 1000 ? `${c < 10 ? c.toPrecision(2) : Math.round(c)}피코패럿` : `${(c / 1000).toPrecision(2)}나노패럿`;
+    const fl = (u: number) => u < 1000 ? `${u < 10 ? u.toFixed(1) : Math.round(u)}마이크로미터` : `${(u / 1000).toFixed(1)}밀리미터`;
+    const side = (c: number) => Math.sqrt((c * 1e3) / 2);
+    const fr = (r: number) => r >= 1 ? `${r < 10 ? +r.toFixed(1) : Math.round(r).toLocaleString('ko-KR')}배` : `${Math.round(1 / r).toLocaleString('ko-KR')}분의 1`;
+    function upd() {
+      const b = v('ann-b'), V = v('ann-v'), n = Math.pow(2, v('ann-n')), c = cap(b, V, n), lsb = (V / Math.pow(2, b)) * 1e3;
+      $('ann-b-o').textContent = `${b}비트`; $('ann-v-o').textContent = `${V.toFixed(1)}볼트`; $('ann-n-o').textContent = `${n.toLocaleString('ko-KR')}번`;
+      $('ann-l').textContent = lsb >= 0.1 ? `${lsb.toPrecision(2)}밀리볼트` : `${(lsb * 1000).toPrecision(2)}마이크로볼트`;
+      $('ann-c').textContent = fc(c); $('ann-s').textContent = fl(side(c)); $('ann-r').textContent = fr(c / cap(12, 1, 1));
+      $('ann-d').innerHTML = '';
+      const list = [b - 3, b - 2, b - 1, b], big = side(cap(b, V, n)), sc = 140 / big;
+      let x = 40;
+      list.forEach((q, i) => {
+        const w = side(cap(q, V, n)) * sc;
+        el('rect', { x, y: 158 - w, width: Math.max(1.5, w), height: Math.max(1.5, w), rx: 2, fill: i === 3 ? 'var(--accent)' : 'var(--accent-soft)', stroke: 'var(--accent)' });
+        el('text', { x: x + w / 2, y: 176, 'text-anchor': 'middle' }, `${q}비트`);
+        x += w + 62;
+      });
+      el('text', { x: 612, y: 193, 'text-anchor': 'end' }, `가장 큰 네모의 한 변 ${fl(big)}`);
+    }
+    root.querySelectorAll('input').forEach((i) => i.addEventListener('input', upd));
+    upd();
+  }
+</script>

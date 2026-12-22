@@ -1,0 +1,75 @@
+---
+// 아날로그 책 24장: 벽에서 GPU 심장까지 다섯 계단의 손실을 고른 부품으로 셈하고, 1밀리볼트의 1년 값까지 낸다.
+---
+<div class="sim" id="anl-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>벽에서 심장까지</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>심장으로 가는 전류<output id="anl-i-o"></output><input id="anl-i" type="range" min="300" max="3000" step="50" value="1000" /></label>
+      <label>랙의 전압<output></output><select id="anl-r"><option value="0">54볼트(97.5% · 99%)</option><option value="1">800볼트(98.5% · 99.5%)</option></select></label>
+      <label>가운데 계단<output></output><select id="anl-m"><option value="0.975">54 → 12볼트(97.5%)</option><option value="0.97">800 → 6볼트(97%)</option></select></label>
+      <label>마지막 깎기의 효율<output id="anl-v-o"></output><input id="anl-v" type="range" min="86" max="95" step="0.5" value="90" /></label>
+      <label>회로판의 길<output></output><select id="anl-p"><option value="50">옆에서(50마이크로옴)</option><option value="15">밑에서(15마이크로옴)</option><option value="4">포장 안에서(4마이크로옴, 가정)</option></select></label>
+      <label>출렁임을 덮는 여유 전압<output id="anl-g-o"></output><input id="anl-g" type="range" min="0" max="50" step="1" value="20" /></label>
+      <label>GPU의 수<output id="anl-n-o"></output><input id="anl-n" type="range" min="3" max="6" step="0.05" value="5" /></label>
+    </div>
+    <svg viewBox="0 0 620 206" role="img" aria-label="계단마다 잃는 전기를 기준과 견준 막대"><g id="anl-d"></g></svg>
+    <div class="sim-out">
+      <div><span>벽에서 뽑는 전기(GPU 하나)</span><strong id="anl-w"></strong></div>
+      <div><span>심장에 닿는 몫</span><strong id="anl-e"></strong></div>
+      <div><span>길에서 떨어지는 전압</span><strong id="anl-x"></strong></div>
+      <div><span>1밀리볼트의 1년 값(모든 GPU)</span><strong id="anl-y"></strong></div>
+      <div><span>기준에 견준 1년 전기료</span><strong id="anl-z"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>처음 값은 오늘의 랙이다. 회로판의 길을 "밑에서"로 바꾸자. GPU 하나에 40와트쯤 준다.</li>
+      <li>전류를 2,000암페어로 올리고 길을 다시 "옆에서"로 놓자. 회로판의 손실이 네 배가 된다.</li>
+      <li>여유 전압을 20에서 10밀리볼트로 줄이자. 부품을 하나도 바꾸지 않고 제어만 잘해도 얼마를 아끼는지 보인다.</li>
+      <li>800볼트만 켜 보자. 생각보다 조금 준다. 800볼트가 아끼는 것은 구리다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">심장은 여유 20밀리볼트를 얹어 0.75볼트로 도는 것이 기준이다. 심장이 먹는 전기는 전압의 제곱을 따른다고 놓았고, 여유를 바꿔도 회로판의 전류는 그대로 셈했다. 냉각은 넣지 않았다. 킬로와트시에 100원, 1년 내내 최대로 돈다. "기준"은 같은 전류를 오늘의 랙으로 먹일 때다.</p>
+</div>
+<style is:global>
+  #anl-sim select { grid-column: 1 / -1; margin-top: .3rem; padding: .25rem .4rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+  #anl-sim svg { width: 100%; height: auto; }
+  #anl-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('anl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const v = (id: string) => +($(id) as HTMLInputElement | HTMLSelectElement).value;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; $('anl-d').appendChild(e); };
+    function calc(I: number, hv: boolean, mid: number, vr: number, uo: number, gb: number) {
+      const V = 0.73 + gb / 1000, core = 0.75 * I * Math.pow(V / 0.75, 2), path = I * I * uo * 1e-6;
+      const a = core + path, b = a / vr, c = b / mid, d = c / (hv ? 0.995 : 0.99), e = d / (hv ? 0.985 : 0.975);
+      return { core, V, L: [path, b - a, c - b, d - c, e - d], wall: e };
+    }
+    const won = (w: number) => { const a = Math.abs(w); return a >= 1e8 ? `${(a / 1e8).toFixed(a >= 1e10 ? 0 : 1)}억 원` : `${Math.round(a / 1e4).toLocaleString('ko-KR')}만 원`; };
+    function upd() {
+      const I = v('anl-i'), N = Math.pow(10, v('anl-n')), g = v('anl-g');
+      const args = [v('anl-r') === 1, v('anl-m'), v('anl-v') / 100, v('anl-p')] as [boolean, number, number, number];
+      const r = calc(I, ...args, g), r1 = calc(I, ...args, g + 1), b = calc(I, false, 0.975, 0.9, 50, 20);
+      $('anl-i-o').textContent = `${I.toLocaleString('ko-KR')}암페어`; $('anl-v-o').textContent = `${v('anl-v')}%`; $('anl-g-o').textContent = `${g}밀리볼트`;
+      $('anl-n-o').textContent = N >= 1e4 ? `${(N / 1e4).toFixed(N < 1e5 ? 1 : 0)}만 개` : `${Math.round(N).toLocaleString('ko-KR')}개`;
+      $('anl-w').textContent = `${Math.round(r.wall).toLocaleString('ko-KR')}와트`; $('anl-e').textContent = `${((r.core / r.wall) * 100).toFixed(1)}%`;
+      $('anl-x').textContent = `${(I * v('anl-p') * 1e-3).toFixed(0)}밀리볼트`; $('anl-y').textContent = won((r1.wall - r.wall) * N * 8.76 * 100);
+      const df = (r.wall - b.wall) * N * 8.76 * 100; $('anl-z').textContent = Math.abs(df) < 1e4 ? '같다' : `${won(df)} ${df < 0 ? '덜 든다' : '더 든다'}`;
+      $('anl-d').innerHTML = '';
+      const sum = (q: typeof r) => q.L.reduce((p, c) => p + c, 0), mx = Math.max(sum(r), sum(b)), sc = 420 / mx;
+      const col = ['var(--qday)', 'var(--accent)', 'var(--ink-3)', 'var(--ink-2)', 'var(--line)'], nm = ['회로판의 길', '마지막 깎기', '가운데 계단', '랙의 구리', '벽 → 랙'];
+      const row = (y: number, t: string, q: typeof r) => {
+        el('text', { x: 92, y: y + 22, 'text-anchor': 'end' }, t); let x = 100;
+        q.L.forEach((w, i) => { el('rect', { x, y, width: Math.max(0.5, w * sc), height: 34, fill: col[i] }); x += w * sc; });
+        el('text', { x: x + 7, y: y + 22 }, `${Math.round(sum(q))}W 손실`);
+      };
+      row(20, '기준', b); row(78, '지금 고른 것', r);
+      nm.forEach((t, i) => { const x = 100 + (i % 3) * 150, y = 140 + Math.floor(i / 3) * 24; el('rect', { x, y, width: 12, height: 12, fill: col[i], stroke: 'var(--ink-3)', 'stroke-width': 0.5 }); el('text', { x: x + 18, y: y + 10 }, t); });
+    }
+    root.querySelectorAll('input').forEach((i) => i.addEventListener('input', upd));
+    root.querySelectorAll('select').forEach((i) => i.addEventListener('change', upd));
+    upd();
+  }
+</script>

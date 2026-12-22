@@ -1,0 +1,161 @@
+---
+// 아날로그와 전력관리 칩 책의 개념도. mode: mv(1밀리볼트의 뜻) · chain(신호 사슬) · bandgap(반대로 움직이는 두 전압) · regulators(태우기와 썰기) · bcd(세 트랜지스터) · vertical(옆에서와 밑에서) · ocv(전지의 전압 곡선) · tail(긴 꼬리)
+interface Props { mode: 'mv' | 'chain' | 'bandgap' | 'regulators' | 'bcd' | 'vertical' | 'ocv' | 'tail' }
+const { mode } = Astro.props;
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="gf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'gf-ln') => `<line class="${c}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+const head = (x1: number, y1: number, x2: number, y2: number, c = 'gf-ah') => {
+  const a = Math.atan2(y2 - y1, x2 - x1), p = (s: number) => `${(x2 - 8 * Math.cos(a + 0.45 * s)).toFixed(1)} ${(y2 - 8 * Math.sin(a + 0.45 * s)).toFixed(1)}`;
+  return `<path class="${c}" d="M${x2.toFixed(1)} ${y2.toFixed(1)} L${p(1)} L${p(-1)} Z"/>`;
+};
+const arrow = (x1: number, y1: number, x2: number, y2: number, c = 'gf-ln', h = 'gf-ah') => L(x1, y1, x2, y2, c) + head(x1, y1, x2, y2, h);
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+let svg = '', vb = '0 0 640 240', aria = '', cap = '';
+
+if (mode === 'mv') {
+  vb = '0 0 640 176'; aria = '같은 1밀리볼트가 용광로에서는 24도, 저울에서는 무게의 10퍼센트, 전지에서는 7킬로미터, GPU의 길에서는 1와트, 먼 전선에서는 아무것도 아니다';
+  const it: [string, string, string, string][] = [['용광로', '24도', '열전대의 신호', '2장'], ['저울', '무게 10%', '가득 실은 신호 10mV', '17장'], ['전기차 전지', '7km', '리튬인산철의 평원', '15장'], ['GPU로 가는 길', '1와트', '1,000암페어', '13장'], ['먼 전선', '0', '200mV만 남으면 된다', '17장']];
+  svg += T(320, 18, '같은 1밀리볼트', 'b', 'middle') + L(64, 34, 576, 34);
+  it.forEach(([a, b, c, d], i) => {
+    const x = 6 + i * 126.5, m = x + 60;
+    svg += arrow(m, 34, m, 54) + R(x, 56, 120, 96, i < 4 ? 'gf-key' : 'gf-box') + T(m, 76, a, 'sm', 'middle') + T(m, 104, b, 'big', 'middle') + T(m, 124, c, 'xs', 'middle') + T(m, 142, d, 'xs', 'middle');
+  });
+  svg += T(320, 170, '숫자는 이 책이 장마다 셈한 값이다', 'xs', 'middle');
+  cap = '1밀리볼트는 1,000분의 1볼트다. 어디에서는 정보이고, 어디에서는 돈이고, 어디에서는 버려도 되는 것이다.';
+} else if (mode === 'chain') {
+  vb = '0 0 640 226'; aria = '센서, 증폭기, 거르개, 변환기를 지나 숫자가 되고, 계산한 결과가 다시 변환기와 구동 칩을 지나 밸브를 움직인다. 전력관리 칩이 모두에게 전기를 먹인다';
+  const top: [string, string][] = [['센서', '0.5mV'], ['증폭기', '500mV'], ['거르개', '떨림을 자름'], ['변환기', '숫자로'], ['계산', '디지털']];
+  top.forEach(([a, b], i) => { const x = 14 + i * 126; svg += R(x, 30, 98, 46, i === 4 ? 'gf-chip' : i === 0 ? 'gf-box' : 'gf-key') + T(x + 49, 50, a, i === 4 ? 'b on' : 'b', 'middle') + T(x + 49, 67, b, i === 4 ? 'xs on' : 'xs', 'middle'); if (i < 4) svg += arrow(x + 98, 53, x + 125, 53); });
+  const bot: [string, string][] = [['밸브 · 모터', '세상'], ['구동 칩', '힘을 싣는다'], ['변환기', '전압으로']];
+  const bx = [140, 266, 392];
+  bot.forEach(([a, b], i) => { svg += R(bx[i], 106, 98, 46, i === 0 ? 'gf-box' : 'gf-key') + T(bx[i] + 49, 126, a, 'b', 'middle') + T(bx[i] + 49, 143, b, 'xs', 'middle'); });
+  svg += P('M567 76 V129', 'gf-line') + arrow(567, 129, 491, 129) + arrow(392, 129, 365, 129) + arrow(266, 129, 239, 129);
+  svg += R(14, 182, 602, 30, 'gf-hotbox') + T(315, 201, '전력관리 칩: 모든 칩에 깨끗한 전기를 먹인다', 'b', 'middle');
+  [63, 189, 315, 441].forEach((x) => { svg += L(x, 182, x, 170, 'gf-hot') + head(x, 182, x, 166, 'gf-hh'); });
+  svg += T(14, 20, '세상에서 숫자로', 'sm acc') + T(130, 133, '숫자에서 세상으로', 'sm acc', 'end');
+  cap = '옅은 파랑으로 칠한 칸이 아날로그 칩이다. 센서의 신호는 1,000배쯤 키운 다음에 숫자로 바꾼다.';
+} else if (mode === 'bandgap') {
+  vb = '0 0 640 262'; aria = '온도가 오르면 내려가는 전압과 올라가는 전압을 더하면 1.2볼트로 평평해진다';
+  const x0 = 76, x1 = 470, y0 = 222, y1 = 30, X = (t: number) => x0 + ((t + 40) / 165) * (x1 - x0), Y = (v: number) => y0 - (v / 1.4) * (y0 - y1);
+  [0, 0.4, 0.8, 1.2].forEach((v) => { svg += L(x0, Y(v), x1, Y(v), 'gf-grid') + T(x0 - 8, Y(v) + 4, v.toFixed(1) + 'V', 'sm', 'end'); });
+  [-40, 0, 25, 85, 125].forEach((t) => { svg += T(X(t), y0 + 18, `${t < 0 ? '−40' : t}`, 'sm', 'middle'); });
+  const a = (t: number) => 0.65 - 0.002 * (t - 25);
+  svg += `<line x1="${X(-40)}" y1="${Y(a(-40))}" x2="${X(125)}" y2="${Y(a(125))}" class="gf-hot"/>`;
+  svg += `<line x1="${X(-40)}" y1="${Y(1.2 - a(-40))}" x2="${X(125)}" y2="${Y(1.2 - a(125))}" class="gf-acc"/>`;
+  svg += `<line x1="${X(-40)}" y1="${Y(1.2)}" x2="${X(125)}" y2="${Y(1.2)}" class="gf-thick"/>`;
+  svg += T(x1 + 10, Y(1.2) + 4, '더한 것: 1.2V', 'b') + T(x1 + 10, Y(1.2 - a(125)) + 4, '키운 차이', 'sm acc') + T(x1 + 10, Y(1.2 - a(125)) + 19, '온도와 함께 올라간다', 'xs') + T(x1 + 10, Y(a(125)) + 4, '켜는 전압', 'sm hot') + T(x1 + 10, Y(a(125)) + 19, '1도에 2mV씩 내려간다', 'xs');
+  svg += T((x0 + x1) / 2, y0 + 36, '온도(℃)', 'sm', 'middle');
+  cap = '실제로는 아주 조금 휜다. 정밀한 칩은 이 휨까지 펴서 온도 전체에서 1밀리볼트보다 훨씬 작게 만든다.';
+} else if (mode === 'regulators') {
+  vb = '0 0 640 236'; aria = '태우는 방식은 12볼트 가운데 7볼트를 열로 버리고, 써는 방식은 12볼트를 42퍼센트의 시간만 켜서 평균 5볼트를 만든다';
+  const y0 = 188, H = 140, u = H / 12;
+  svg += T(150, 18, '태우기(선형)', 'b', 'middle') + T(470, 18, '썰기(스위칭)', 'b', 'middle');
+  svg += R(60, y0 - H, 54, H, 'gf-box', 3) + T(87, y0 - H / 2 + 4, '12V', 'b', 'middle') + arrow(118, y0 - H / 2, 156, y0 - H / 2);
+  svg += R(162, y0 - H, 54, 7 * u, 'gf-hotbox', 3) + R(162, y0 - 5 * u, 54, 5 * u, 'gf-chip', 3) + T(189, y0 - 8.5 * u + 4, '7V', 'b', 'middle') + T(189, y0 - 2.5 * u + 4, '5V', 'b on', 'middle') + T(224, y0 - 8.5 * u + 4, '열', 'sm hot') + T(224, y0 - 2.5 * u + 4, '쓴다', 'sm');
+  let d = `M330 ${y0}`; const w = 58, on = w * (5 / 12);
+  for (let k = 0; k < 4; k++) { const x = 330 + k * w; d += ` L${x} ${y0 - H} L${x + on} ${y0 - H} L${x + on} ${y0} L${x + w} ${y0}`; svg += `<rect class="gf-soft" x="${x}" y="${y0 - H}" width="${on}" height="${H}"/>`; }
+  svg += P(d, 'gf-wave') + L(326, y0 - 5 * u, 566, y0 - 5 * u, 'gf-dash') + T(572, y0 - 5 * u + 4, '평균 5V', 'sm hot') + T(324, y0 - H + 5, '12V', 'sm', 'end') + T(324, y0 + 3, '0V', 'sm', 'end');
+  svg += T(150, 212, '효율 42%', 'b', 'middle') + T(470, 212, '효율 90% 안팎', 'b', 'middle') + T(150, 229, '조용하다', 'sm', 'middle') + T(470, 229, '출렁임이 남는다', 'sm', 'middle');
+  cap = '써는 방식은 켜진 시간의 비율(여기서는 42%)로 전압을 정한다. 코일과 축전기가 네모난 물결을 평균으로 편다.';
+} else if (mode === 'bcd') {
+  vb = '0 0 640 216'; aria = '실리콘 한 장 위에 바이폴라, CMOS, DMOS의 섬이 절연 벽으로 나뉘어 있다';
+  svg += R(20, 66, 600, 110, 'gf-area', 4) + T(28, 194, '실리콘 한 장', 'sm');
+  const isl: [number, number, string, string, string, string][] = [[36, 150, '저울', '바이폴라', '5V 아래', '1mV를 잰다'], [206, 150, '두뇌', 'CMOS', '1~5V', '순서를 정한다'], [376, 228, '근육', 'DMOS', '12~100V', '큰 전류를 여닫는다']];
+  isl.forEach(([x, w, a, b, c, e], i) => {
+    svg += R(x, 78, w, 74, i === 2 ? 'gf-hotbox' : 'gf-key', 4) + T(x + w / 2, 102, a, 'big', 'middle') + T(x + w / 2, 122, `${b} · ${c}`, 'sm', 'middle') + T(x + w / 2, 141, e, 'xs', 'middle');
+    const n = i === 2 ? 2 : 6, gw = i === 2 ? 76 : 12; for (let k = 0; k < n; k++) svg += R(x + (w / (n + 1)) * (k + 1) - gw / 2, 54, gw, 12, i === 2 ? 'gf-cu' : 'gf-op', 2);
+  });
+  [196, 366].forEach((x) => { svg += R(x - 4, 66, 8, 110, 'gf-mir', 1); });
+  svg += T(196, 194, '벽', 'sm', 'middle') + T(366, 194, '벽', 'sm', 'middle') + T(490, 44, '같은 넓이에 몇 개 못 넣는다', 'xs', 'middle') + T(196, 44, '작고 촘촘하다', 'xs', 'middle');
+  svg += T(320, 20, '전압이 다른 이웃 셋을 한 장에', 'b', 'middle');
+  cap = '크기와 모양은 이해하기 쉽게 과장했다. 높은 전압을 견디려면 근육 안에서 전기가 지나는 거리를 길게 떼야 한다.';
+} else if (mode === 'vertical') {
+  vb = '0 0 640 232'; aria = '왼쪽은 회로판 위에서 전원이 옆으로 4센티미터를 지나 GPU로 가고, 오른쪽은 회로판 뒷면의 전원에서 위로 곧장 올라간다';
+  const board = (x: number) => R(x, 104, 290, 22, 'gf-area', 2) + L(x, 111, x + 290, 111, 'gf-cuL') + L(x, 119, x + 290, 119, 'gf-cuL');
+  svg += T(155, 18, '옆에서', 'b', 'middle') + T(485, 18, '밑에서(수직)', 'b', 'middle') + board(10) + board(340);
+  svg += R(196, 66, 88, 38, 'gf-chip', 3) + T(240, 90, 'GPU', 'b on', 'middle');
+  [0, 1, 2].forEach((k) => { svg += R(26 + k * 32, 78, 24, 26, 'gf-hotbox', 3); });
+  svg += T(70, 70, '전원', 'sm', 'middle') + arrow(120, 115, 232, 115, 'gf-path', 'gf-hh') + arrow(240, 112, 240, 105, 'gf-hot', 'gf-hh') + T(166, 144, '4cm', 'sm hot', 'middle');
+  svg += R(441, 66, 88, 38, 'gf-chip', 3) + T(485, 90, 'GPU', 'b on', 'middle');
+  [0, 1, 2].forEach((k) => { svg += R(445 + k * 28, 126, 24, 22, 'gf-hotbox', 3) + arrow(457 + k * 28, 126, 457 + k * 28, 105, 'gf-hot', 'gf-hh'); });
+  svg += T(485, 164, '전원', 'sm', 'middle') + T(541, 119, '2mm', 'sm hot') + T(380, 90, '비워진 자리', 'xs', 'middle');
+  svg += T(155, 196, '50마이크로옴', 'sm', 'middle') + T(155, 215, '50mV · 50W를 잃는다', 'b', 'middle') + T(485, 196, '15마이크로옴', 'sm', 'middle') + T(485, 215, '15mV · 15W를 잃는다', 'b', 'middle');
+  cap = '1,000암페어일 때의 값이다. 밑에서 넣는 쪽의 저항은 배선 손실이 70% 준다는 발표에 맞춰 놓은 것이다.';
+} else if (mode === 'ocv') {
+  vb = '0 0 640 268'; aria = '삼원계 전지의 전압은 남은 양에 따라 비스듬히 내려가고 리튬인산철은 가운데가 평평하다';
+  const x0 = 60, x1 = 500, y0 = 222, y1 = 24, X = (s: number) => x0 + ((100 - s) / 100) * (x1 - x0), Y = (v: number) => y0 - ((v - 2.8) / 1.5) * (y0 - y1);
+  [3.0, 3.3, 3.6, 3.9, 4.2].forEach((v) => { svg += L(x0, Y(v), x1, Y(v), 'gf-grid') + T(x0 - 8, Y(v) + 4, v.toFixed(1), 'sm', 'end'); });
+  [100, 70, 40, 0].forEach((s) => { svg += T(X(s), y0 + 18, `${s}%`, 'sm', 'middle'); });
+  svg += `<rect class="gf-soft" x="${X(70)}" y="${y1}" width="${X(40) - X(70)}" height="${y0 - y1}"/>`;
+  const n: [number, number][] = [[100, 4.2], [90, 4.07], [80, 3.98], [70, 3.9], [60, 3.82], [50, 3.72], [40, 3.66], [30, 3.61], [20, 3.55], [10, 3.45], [5, 3.33], [0, 3.05]];
+  const f: [number, number][] = [[100, 3.45], [98, 3.36], [95, 3.342], [80, 3.335], [70, 3.332], [60, 3.322], [50, 3.315], [40, 3.312], [30, 3.295], [20, 3.26], [10, 3.2], [5, 3.08], [1, 2.85]];
+  const poly = (p: [number, number][]) => p.map(([s, v], i) => `${i ? 'L' : 'M'}${X(s).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ');
+  svg += P(poly(n), 'gf-wave') + P(poly(f), 'gf-wave2');
+  svg += T(X(55), y1 + 14, '남은 양 30%', 'xs', 'middle') + T(x1 + 12, Y(3.62), '삼원계', 'b acc') + T(x1 + 12, Y(3.62) + 16, '1mV = 0.15%', 'sm') + T(x1 + 12, Y(3.24), '리튬인산철', 'b hot') + T(x1 + 12, Y(3.24) + 16, '1mV = 1.5%', 'sm');
+  svg += T(X(55), Y(3.32) + 20, '20mV밖에 안 변한다', 'sm hot', 'middle') + T((x0 + x1) / 2, y0 + 38, '남은 양', 'sm', 'middle') + T(8, 16, '전압(V)', 'sm');
+  cap = '전지를 쉬게 한 뒤 잰 전압의 대표 모양이다. 실제 곡선은 전지마다 조금씩 다르고 온도에 따라 움직인다.';
+} else {
+  vb = '0 0 640 226'; aria = 'GPU 회사는 높은 막대 몇 개로, 아날로그 회사는 끝없이 이어지는 낮은 막대로 매출을 만든다';
+  svg += T(110, 18, 'GPU 회사', 'b', 'middle') + T(430, 18, '아날로그 회사', 'b', 'middle');
+  [150, 96, 40].forEach((h, i) => { svg += R(56 + i * 40, 186 - h, 28, h, 'gf-chip', 2); });
+  for (let k = 0; k < 74; k++) { const h = 6 + 34 * Math.pow(k + 1, -0.55); svg += `<rect class="${k < 6 ? 'gf-op' : 'gf-op2'}" x="${238 + k * 5.2}" y="${(186 - h).toFixed(1)}" width="3.6" height="${h.toFixed(1)}"/>`; }
+  svg += L(40, 186, 184, 186) + L(230, 186, 628, 186) + arrow(560, 164, 628, 164) + T(556, 168, '8만 가지까지', 'sm', 'end');
+  svg += T(110, 204, '제품 몇 가지', 'sm', 'middle') + T(110, 220, '손님 다섯 곳', 'sm', 'middle') + T(430, 204, '제품 하나에 한 해 22만 달러쯤', 'sm', 'middle') + T(430, 220, '손님 10만 곳', 'sm', 'middle');
+  svg += T(430, 80, '하나를 잃어도 티가 나지 않는다', 'sm acc', 'middle') + T(430, 98, '하나로 이겨도 손님을 얻지 못한다', 'sm acc', 'middle');
+  cap = '막대는 제품 하나의 한 해 매출을 나타낸 그림이다. 높이는 모양을 보이려고 정한 것이며 왼쪽과 오른쪽의 눈금은 다르다.';
+}
+---
+<figure class="ana-fig">
+  <svg viewBox={vb} role="img" aria-label={aria}><Fragment set:html={svg} /></svg>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .ana-fig { margin: 1.8rem 0; padding: 1rem 1.1rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .ana-fig svg { display: block; width: 100%; height: auto; }
+  .ana-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .gf-t { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+  .gf-t.b { font-weight: 700; }
+  .gf-t.sm { font-size: 11.5px; fill: var(--ink-2); }
+  .gf-t.xs { font-size: 10.5px; fill: var(--ink-2); }
+  .gf-t.on { fill: var(--bg); }
+  .gf-t.acc { fill: var(--accent); font-weight: 700; }
+  .gf-box { fill: var(--bg); stroke: var(--line); }
+  .gf-key { fill: var(--accent-soft); stroke: var(--accent); }
+  .gf-hotbox { fill: var(--qday-soft); stroke: var(--qday); }
+  .gf-chip { fill: var(--accent); }
+  .gf-area { fill: var(--surface-2); stroke: var(--line); }
+  .gf-ln { stroke: var(--ink-3); stroke-width: 1.4; }
+  .gf-ln2 { stroke: var(--ink-3); stroke-width: 1.3; opacity: .55; }
+  .gf-ah { fill: var(--ink-3); }
+  .gf-hot { stroke: var(--qday); stroke-width: 2.4; }
+  .gf-hh { fill: var(--qday); }
+  .gf-acc { stroke: var(--accent); stroke-width: 2.4; }
+  .gf-ha { fill: var(--accent); }
+  .gf-grid { stroke: var(--line); stroke-dasharray: 2 4; }
+  .gf-wave { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linejoin: round; }
+  .gf-dim { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+  .gf-path { fill: none; stroke: var(--qday); stroke-width: 3; }
+  .gf-path2 { fill: none; stroke: var(--qday); stroke-width: 2.2; stroke-dasharray: 5 4; }
+  .gf-p1 { fill: var(--accent); }
+  .gf-p2 { fill: var(--qday); }
+  .gf-p3 { fill: var(--ink-3); }
+  .gf-cu, .gf-cu2 { fill: var(--qday); }
+  .gf-cu2 { opacity: .75; }
+  .gf-mid { fill: var(--ink-3); }
+  .gf-op { fill: var(--accent); }
+  .gf-op2 { fill: var(--accent); opacity: .7; }
+  .gf-elec { stroke: var(--qday); stroke-width: 5; }
+  .gf-fib { stroke: var(--accent); stroke-width: 1.8; }
+  .gf-fib2 { stroke: var(--accent); stroke-width: 1.8; opacity: .6; }
+  .gf-pkg { fill: none; stroke: var(--ink-3); stroke-dasharray: 4 3; }
+  .gf-mir { fill: var(--ink-2); }
+  .gf-t.big { font-size: 17px; font-weight: 700; }
+  .gf-t.hot { fill: var(--qday); font-weight: 700; }
+  .gf-line { fill: none; stroke: var(--ink-3); stroke-width: 1.4; }
+  .gf-thick { stroke: var(--ink); stroke-width: 3; }
+  .gf-soft { fill: var(--accent-soft); }
+  .gf-dash { stroke: var(--qday); stroke-width: 1.6; stroke-dasharray: 5 4; }
+  .gf-wave2 { fill: none; stroke: var(--qday); stroke-width: 2.4; stroke-linejoin: round; }
+  .gf-cuL { stroke: var(--qday); stroke-width: 2; opacity: .45; }
+</style>

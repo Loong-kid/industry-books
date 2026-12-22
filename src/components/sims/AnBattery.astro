@@ -1,0 +1,65 @@
+---
+// 아날로그 책 15장: 재는 칩의 오차가 전지 종류와 자리에 따라 남은 거리로 얼마나 틀리는지 셈한다.
+---
+<div class="sim" id="anb-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>몇 킬로미터를 틀리나</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>전지<output></output><select id="anb-k"><option value="lfp">리튬인산철</option><option value="ncm">삼원계(니켈)</option></select></label>
+      <label>남은 양(진짜)<output id="anb-s-o"></output><input id="anb-s" type="range" min="4" max="98" step="1" value="55" /></label>
+      <label>재는 칩의 오차<output id="anb-e-o"></output><input id="anb-e" type="range" min="0.2" max="10" step="0.1" value="1.8" /></label>
+      <label>전지의 크기<output id="anb-c-o"></output><input id="anb-c" type="range" min="40" max="110" step="5" value="75" /></label>
+    </div>
+    <svg viewBox="0 0 620 216" role="img" aria-label="전압 곡선 위에서 오차만큼 헷갈리는 구간"><g id="anb-d"></g></svg>
+    <div class="sim-out">
+      <div><span>그 자리의 전압</span><strong id="anb-v"></strong></div>
+      <div><span>헷갈리는 구간</span><strong id="anb-r"></strong></div>
+      <div><span>1밀리볼트의 값</span><strong id="anb-m"></strong></div>
+      <div><span>가장 크게 틀리면</span><strong id="anb-q"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>처음 값은 리튬인산철 55%, 지금의 칩이다. 같은 자리에서 삼원계로 바꿔 보자. 헷갈리는 구간이 확 좁아진다.</li>
+      <li>리튬인산철로 돌아와 남은 양을 10%로 내리자. 절벽에서는 싼 칩으로도 자리를 안다.</li>
+      <li>55%에서 오차를 4밀리볼트(2009년의 칩)로 올려 보자.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">쉬게 한 전지의 대표 곡선을 직선으로 이어 셈한다. 실제 차는 드나든 전류를 더하는 방법을 함께 써서 이보다 훨씬 정확하다. 전압만으로 짐작할 때의 한계를 보이는 계산기다. 1킬로와트시에 6.5킬로미터를 달린다.</p>
+</div>
+<style is:global>
+  #anb-sim select { grid-column: 1 / -1; margin-top: .3rem; padding: .25rem .4rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+  #anb-sim svg { width: 100%; height: auto; }
+  #anb-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('anb-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const v = (id: string) => +($(id) as HTMLInputElement | HTMLSelectElement).value;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; $('anb-d').appendChild(e); };
+    const K: Record<string, [number, number][]> = {
+      ncm: [[0, 3.05], [5, 3.33], [10, 3.45], [20, 3.55], [30, 3.61], [40, 3.66], [50, 3.72], [60, 3.82], [70, 3.9], [80, 3.98], [90, 4.07], [100, 4.2]],
+      lfp: [[0, 2.8], [1, 2.85], [5, 3.08], [10, 3.2], [20, 3.26], [30, 3.295], [40, 3.312], [70, 3.332], [80, 3.335], [95, 3.342], [98, 3.36], [100, 3.45]],
+    };
+    const vAt = (p: [number, number][], s: number) => { for (let i = 1; i < p.length; i++) if (s <= p[i][0]) { const [a, b] = p[i - 1], [c, d] = p[i]; return b + ((s - a) / (c - a)) * (d - b); } return p[p.length - 1][1]; };
+    const sAt = (p: [number, number][], u: number) => { if (u <= p[0][1]) return 0; for (let i = 1; i < p.length; i++) if (u <= p[i][1]) { const [a, b] = p[i - 1], [c, d] = p[i]; return a + ((u - b) / (d - b)) * (c - a); } return 100; };
+    function upd() {
+      const p = K[($('anb-k') as HTMLSelectElement).value], s = v('anb-s'), e = v('anb-e') / 1000, C = v('anb-c');
+      const u = vAt(p, s), lo = sAt(p, u - e), hi = sAt(p, u + e), w = Math.max(s - lo, hi - s);
+      const slope = (vAt(p, Math.min(100, s + 0.5)) - vAt(p, s - 0.5)) * 1000;
+      $('anb-s-o').textContent = `${s}%`; $('anb-e-o').textContent = `±${v('anb-e').toFixed(1)}밀리볼트`; $('anb-c-o').textContent = `${C}킬로와트시`;
+      $('anb-v').textContent = `${u.toFixed(3)}볼트`; $('anb-r').textContent = `${lo.toFixed(1)}~${hi.toFixed(1)}%`; $('anb-m').textContent = `남은 양 ${(1 / slope).toFixed(2)}%`;
+      $('anb-q').textContent = `${((w / 100) * C * 6.5).toFixed(w * C < 100 ? 1 : 0)}킬로미터`;
+      $('anb-d').innerHTML = '';
+      const X = (q: number) => 50 + (q / 100) * 550, Y = (y: number) => 186 - ((y - 2.8) / 1.45) * 170;
+      [3, 3.3, 3.6, 3.9, 4.2].forEach((g) => { el('line', { x1: 50, x2: 600, y1: Y(g), y2: Y(g), stroke: 'var(--line)', 'stroke-dasharray': '2 4' }); el('text', { x: 44, y: Y(g) + 4, 'text-anchor': 'end' }, g.toFixed(1)); });
+      [0, 25, 50, 75, 100].forEach((g) => el('text', { x: X(g), y: 206, 'text-anchor': 'middle' }, `${g}%`));
+      el('rect', { x: X(lo), y: 16, width: Math.max(1.5, X(hi) - X(lo)), height: 170, fill: 'var(--qday-soft)' });
+      el('path', { d: p.map(([a, b], i) => `${i ? 'L' : 'M'}${X(a).toFixed(1)} ${Y(b).toFixed(1)}`).join(' '), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.4 });
+      el('circle', { cx: X(s), cy: Y(u), r: 5, fill: 'var(--qday)' });
+    }
+    root.querySelectorAll('input').forEach((i) => i.addEventListener('input', upd));
+    root.querySelectorAll('select').forEach((i) => i.addEventListener('change', upd));
+    upd();
+  }
+</script>

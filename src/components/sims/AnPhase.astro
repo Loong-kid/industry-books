@@ -1,0 +1,65 @@
+---
+// 아날로그 책 12장: 다중 위상 전원의 위상 수와 엇갈림에 따른 출렁임을 그린다.
+---
+<div class="sim" id="anp-sim">
+  <div class="sim-head"><span class="tag">그림</span><h4>박자를 엇갈리면 출렁임이 지워진다</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>갈래(위상)의 수<output id="anp-n-o"></output><input id="anp-n" type="range" min="1" max="20" step="1" value="4" /></label>
+      <label>박자<output></output><select id="anp-m"><option value="1">갈래마다 고르게 엇갈린다</option><option value="0">모두 한꺼번에 여닫는다</option></select></label>
+      <label>들어오는 전압<output></output><select id="anp-v"><option value="12">12볼트</option><option value="6">6볼트</option></select></label>
+    </div>
+    <svg viewBox="0 0 620 250" role="img" aria-label="갈래마다의 전류와 모두 더한 전류의 물결"><g id="anp-d"></g></svg>
+    <div class="sim-out">
+      <div><span>켜는 시간의 비율</span><strong id="anp-t"></strong></div>
+      <div><span>갈래 하나의 평균 전류</span><strong id="anp-i"></strong></div>
+      <div><span>갈래 하나의 출렁임</span><strong id="anp-a"></strong></div>
+      <div><span>더한 전류의 출렁임</span><strong id="anp-s"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>갈래를 4개로 두고 "모두 한꺼번에"로 바꾸자. 더한 물결이 갈래 하나의 네 배로 출렁인다.</li>
+      <li>다시 엇갈리게 하고 16개로 늘리자. 12볼트에서 0.75볼트는 16분의 1의 시간만 켜므로, 열여섯이 차례로 켜지면 빈틈이 없어 출렁임이 0이 된다.</li>
+      <li>6볼트로 바꾸면 여덟 갈래에서 0이 된다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">모두 1,000암페어, 0.75볼트로 나가고, 갈래마다 1초에 60만 번 썰며 코일은 100나노헨리로 놓았다. 부품이 완전히 같고 손실이 없는 이상적인 그림이다.</p>
+</div>
+<style is:global>
+  #anp-sim select { grid-column: 1 / -1; margin-top: .3rem; padding: .25rem .4rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+  #anp-sim svg { width: 100%; height: auto; }
+  #anp-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('anp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const v = (id: string) => +($(id) as HTMLInputElement | HTMLSelectElement).value;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; $('anp-d').appendChild(e); };
+    const Vo = 0.75, f = 6e5, Lh = 1e-7;
+    function upd() {
+      const n = v('anp-n'), inter = v('anp-m') === 1, Vi = v('anp-v'), D = Vo / Vi, dI = (Vo * (1 - D)) / (f * Lh);
+      const tri = (p: number) => { p -= Math.floor(p); return p < D ? -0.5 + p / D : 0.5 - (p - D) / (1 - D); };
+      const S = 960, sum: number[] = [];
+      for (let k = 0; k <= S; k++) { let s = 0; for (let j = 0; j < n; j++) s += tri((2 * k) / S - (inter ? j / n : 0)); sum.push(s * dI); }
+      const rip = Math.max(...sum) - Math.min(...sum);
+      $('anp-n-o').textContent = `${n}개`; $('anp-t').textContent = `${(D * 100).toFixed(1)}%`; $('anp-i').textContent = `${Math.round(1000 / n)}암페어`;
+      $('anp-a').textContent = `${dI.toFixed(1)}암페어`; $('anp-s').textContent = `${rip < 0.15 ? '0' : rip.toFixed(1)}암페어`;
+      $('anp-d').innerHTML = '';
+      const X = (k: number) => 92 + (k / S) * 510, C = ['var(--accent)', 'var(--qday)', 'var(--ink-3)', 'var(--ink-2)'];
+      const m = Math.min(4, n);
+      el('text', { x: 84, y: 48, 'text-anchor': 'end' }, '갈래마다'); if (n > 4) el('text', { x: 84, y: 64, 'text-anchor': 'end' }, '(넷만 그림)');
+      for (let j = 0; j < m; j++) { let d = ''; for (let k = 0; k <= S; k += 4) d += `${k ? 'L' : 'M'}${X(k).toFixed(1)} ${(52 - tri((2 * k) / S - (inter ? j / n : 0)) * 52).toFixed(1)} `; el('path', { d, fill: 'none', stroke: C[j], 'stroke-width': 1.6 }); }
+      // 더한 전류: 갈래 하나와 같은 눈금, 넘치면 줄인다
+      const mx = Math.max(dI * 1.05, rip), h = 120, y0 = 172; let d = '';
+      for (let k = 0; k <= S; k += 2) d += `${k ? 'L' : 'M'}${X(k).toFixed(1)} ${(y0 - (sum[k] / mx) * h).toFixed(1)} `;
+      el('line', { x1: 92, x2: 602, y1: y0, y2: y0, stroke: 'var(--line)', 'stroke-dasharray': '3 4' });
+      el('path', { d, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2.6 });
+      el('text', { x: 84, y: y0 - 2, 'text-anchor': 'end' }, '더한 것'); el('text', { x: 84, y: y0 + 13, 'text-anchor': 'end' }, `${rip < 0.15 ? 0 : rip.toFixed(1)}A`);
+      el('text', { x: 602, y: 246, 'text-anchor': 'end' }, '두 박자(100만 분의 3.3초)');
+    }
+    root.querySelectorAll('input').forEach((i) => i.addEventListener('input', upd));
+    root.querySelectorAll('select').forEach((i) => i.addEventListener('change', upd));
+    upd();
+  }
+</script>
