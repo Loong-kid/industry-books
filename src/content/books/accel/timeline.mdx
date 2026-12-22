@@ -1,0 +1,46 @@
+---
+title: "연표"
+part: ap
+order: 102
+label: "B"
+question: "GPU가 아닌 AI 칩은 어떤 순서로 걸어왔나?"
+goals:
+  - "AI 가속기의 주요 사건을 시간 순으로 본다"
+status: draft
+updated: 2026-12-22
+asOf: 2026-12-22
+---
+
+본문에 나온 사건을 시간 순으로 모았다. 괄호는 다룬 장이다.
+
+<Timeline items={[
+  { when: '1978~1982', what: '시스톨릭 배열', detail: '쿵과 라이서슨의 제안, 쿵의 1982년 글(3장).', level: 'peer' },
+  { when: '2013', what: '구글의 음성 검색 어림셈', detail: '하루 3분이면 데이터센터 두 배. TPU 과제의 출발(1 · 7장).', level: 'peer' },
+  { when: '2014', what: '마이크로소프트 캐터펄트 논문', detail: '서버 1,632대에 FPGA, 빙 순위 처리량 95% 향상(11장).', level: 'peer' },
+  { when: '2015-01', what: '아마존, 안나푸르나 랩스 인수', detail: '약 3억 5,000만 달러(10장).', level: 'press' },
+  { when: '2015', what: '첫 TPU 설치', detail: '15개월 만에 설계에서 데이터센터까지(7장).', level: 'peer' },
+  { when: '2015~2016', what: '세레브라스 · 그록 · 그래프코어 창업', detail: '첫 번째 스타트업 물결(14~16장).' },
+  { when: '2016', what: '인텔, 너바나 인수', detail: '3억 5,000만 달러(14장).', level: 'press' },
+  { when: '2017', what: 'TPU v2, bfloat16', detail: '학습을 시작한 TPU. 같은 해 첫 TPU 논문 공개(7 · 8장).', level: 'peer' },
+  { when: '2019', what: '세레브라스 WSE-1, 아마존 인퍼런시아, 테슬라 FSD 칩', detail: '웨이퍼만 한 칩과 차 안의 칩(10 · 15 · 17장).', level: 'press' },
+  { when: '2019-12', what: '인텔, 하바나를 20억 달러에 인수', detail: '두 달 뒤 너바나 학습 칩 취소(14장).', level: 'press' },
+  { when: '2020', what: 'TPU v4와 광 회로 스위치', detail: '거울로 잇는 4,096개 묶음(8장).', level: 'peer' },
+  { when: '2021-08', what: '테슬라 도조 공개', detail: 'D1 칩 25개를 한 판에(17장).', level: 'press' },
+  { when: '2022', what: '추측 디코딩 · 빈자리 채우기', detail: '추론 소프트웨어의 도약. 2023년 vLLM(5장).', level: 'peer' },
+  { when: '2023-11', what: '마이크로소프트 마이아 100', detail: '첫 전용 칩(11장).', level: 'press' },
+  { when: '2024-07', what: '소프트뱅크, 그래프코어 인수', detail: '모은 돈보다 적은 값(14장).', level: 'press' },
+  { when: '2024-12', what: '리벨리온 · 사피온 합병', detail: '한국 AI 칩의 통합(18장).', level: 'press' },
+  { when: '2025-04', what: 'TPU v7 아이언우드', detail: '"추론의 시대"를 내세운 첫 TPU(9장).', level: 'official' },
+  { when: '2025-08', what: '테슬라, 도조 팀 해체', detail: '2026년 1월 다른 목적으로 재개 발표(17장).', level: 'press' },
+  { when: '2025-10', what: '오픈AI-브로드컴 10GW, 앤트로픽 TPU 최대 100만 개', detail: '모델 회사가 맞춤형 칩의 큰손이 되다(9 · 12장).', level: 'press' },
+  { when: '2025-12', what: '엔비디아-그록 약 200억 달러', detail: '기술 사용권과 인력 이동. 같은 달 트레이니엄3 출시(10 · 16장).', level: 'press' },
+  { when: '2026-01', what: '마이아 200, 퓨리오사 레니게이드 양산', detail: '(11 · 18장)', level: 'press' },
+  { when: '2026-03', what: '메타 MTIA 네 종, 엔비디아 그록 3 LPX', detail: 'S램 칩이 한가운데로(11 · 16장).', level: 'press' },
+  { when: '2026-04', what: 'TPU 8t · 8i', detail: '학습용과 추론용으로 갈라지다(9장).', level: 'official' },
+  { when: '2026-05-14', what: '세레브라스 나스닥 상장', detail: '공모가 185달러(15장).', level: 'official' },
+  { when: '2026-06-24', what: '오픈AI 할라페뇨 공개', detail: '8월 핫칩스에서 구조 발표(12장).', level: 'press' },
+  { when: '2026 2분기', what: '알파벳, TPU 시스템 판매 매출 시작', detail: '안에서만 쓰던 칩이 상품이 되다(9장).', level: 'official' },
+  { when: '2026-09~11', what: 'TPU v7 · 트레이니엄3 공개 측정', detail: '달러당 토큰에서 GPU를 앞선 첫 공개 결과(9 · 10 · 22장).', level: 'press' },
+  { when: '2026-12-01', what: '트레이니엄3SR, 트레이니엄4 목표 상향', detail: '(10장)', level: 'press' },
+  { when: '2026-12', what: '브로드컴 AI 반도체 분기 매출 223억 달러', detail: '1년 전의 3.45배(13장).', level: 'official' },
+]} />

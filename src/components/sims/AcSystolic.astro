@@ -1,0 +1,85 @@
+---
+// AI 가속기 3장: 가중치 고정형 시스톨릭 배열을 한 박자씩 넘겨 본다. 입력 (1,2,3), 가중치 A(2,0,1) B(1,3,1).
+---
+<div class="sim" id="asy-sim">
+  <div class="sim-head">
+    <span class="tag">직접 해 보기</span>
+    <h4>시스톨릭 배열 한 박자씩</h4>
+  </div>
+  <div class="sim-body">
+    <div class="asy-btns">
+      <button type="button" id="asy-prev">이전 박자</button>
+      <button type="button" id="asy-next">다음 박자</button>
+      <button type="button" id="asy-reset">처음으로</button>
+      <strong id="asy-t"></strong>
+    </div>
+    <svg viewBox="0 0 470 336" role="img" aria-label="입력은 왼쪽에서 오른쪽으로, 부분합은 위에서 아래로 흐르는 격자"><g id="asy-g"></g></svg>
+    <p id="asy-msg" class="asy-msg" aria-live="polite"></p>
+    <div class="sim-out">
+      <div><span>메모리에서 읽은 입력</span><strong id="asy-r"></strong></div>
+      <div><span>곱셈-누적 횟수</span><strong id="asy-m"></strong></div>
+      <div><span>출력 A · B</span><strong id="asy-o"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>끝까지 넘겨 보자. 출력 A는 5, 출력 B는 10이 나온다. 2장에서 손으로 푼 답과 같다.</li>
+      <li>입력 2와 3이 한 박자씩 늦게 들어가는 것을 보자. 위에서 내려오는 합과 만나는 때를 맞추기 위해서다.</li>
+      <li>끝났을 때 읽은 입력은 3개, 곱셈은 6번이다. 출력이 256개라면 입력 하나를 읽어 256번 쓴다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">가중치를 칸에 미리 넣어 두는 방식이다. 입력 하나가 한 줄을 차지하고 출력이 아래로 나온다. 실제 첫 TPU는 256×256칸이고, 답을 쉬지 않고 이어서 낸다.</p>
+</div>
+<style is:global>
+  .asy-btns { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .asy-btns button { padding: .4rem .8rem; font: inherit; font-size: .88rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  .asy-btns button:hover { border-color: var(--accent); }
+  .asy-btns button:disabled { opacity: .45; cursor: default; }
+  .asy-btns strong { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .asy-msg { margin: 0; min-height: 3.2em; font-size: .92rem; color: var(--ink-2); }
+  #asy-sim svg { width: 100%; height: auto; max-width: 480px; margin: 0 auto; display: block; }
+  #asy-sim svg text { font-family: var(--sans); font-size: 14px; fill: var(--ink); }
+  #asy-sim svg text.s { font-size: 11.5px; fill: var(--ink-3); }
+</style>
+<script>
+  const root = document.getElementById('asy-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t != null) e.textContent = t; $('asy-g').appendChild(e); };
+    // 줄 = 입력(3), 칸 = 출력(2). 줄 r, 칸 c는 박자 r+c+1에 일한다
+    const X = [1, 2, 3], W = [[2, 1], [0, 3], [1, 1]], ON = ['A', 'B'], LAST = 4;
+    let t = 0;
+    const cx = (c: number) => 150 + c * 140, cy = (r: number) => 50 + r * 84;
+    const psum = (r: number, c: number) => { let s = 0; for (let k = 0; k <= r; k++) s += X[k] * W[k][c]; return s; };
+    function draw() {
+      $('asy-g').innerHTML = '';
+      add('text', { x: 60, y: 30, 'text-anchor': 'middle', class: 's' }, '입력');
+      ON.forEach((n, c) => add('text', { x: cx(c) + 45, y: 30, 'text-anchor': 'middle', class: 's' }, `출력 ${n}의 칸`));
+      const work: string[] = [];
+      for (let r = 0; r < 3; r++) {
+        const wait = t < r + 1;
+        add('circle', { cx: 60, cy: cy(r) + 28, r: 17, fill: wait ? 'var(--accent-soft)' : 'none', stroke: 'var(--accent)', 'stroke-dasharray': wait ? 'none' : '3 3' });
+        add('text', { x: 60, y: cy(r) + 33, 'text-anchor': 'middle', opacity: wait ? 1 : 0.35 }, String(X[r]));
+        for (let c = 0; c < 2; c++) {
+          const when = r + c + 1, on = t === when, done = t > when, down = t === when + 1 || (t === LAST && done && r === 2);
+          add('line', { x1: c ? cx(c) - 48 : 80, y1: cy(r) + 28, x2: cx(c) - 3, y2: cy(r) + 28, stroke: on ? 'var(--accent)' : 'var(--line)', 'stroke-width': on ? 3 : 1.5 });
+          add('line', { x1: cx(c) + 45, y1: cy(r) + 57, x2: cx(c) + 45, y2: cy(r) + 82, stroke: down ? 'var(--qday)' : 'var(--line)', 'stroke-width': down ? 3 : 1.5 });
+          add('rect', { x: cx(c), y: cy(r), width: 90, height: 56, rx: 7, fill: on ? 'var(--accent-soft)' : 'var(--bg)', stroke: on ? 'var(--accent)' : 'var(--line)', 'stroke-width': on ? 2.5 : 1.2 });
+          add('text', { x: cx(c) + 8, y: cy(r) + 17, class: 's' }, `가중치 ${W[r][c]}`);
+          if (on || done) add('text', { x: cx(c) + 45, y: cy(r) + 43, 'text-anchor': 'middle', 'font-weight': on ? 700 : 400, opacity: on ? 1 : 0.5 }, on ? `${r ? psum(r - 1, c) + ' + ' : ''}${X[r]}×${W[r][c]}` : `합 ${psum(r, c)}`);
+          if (on) work.push(`입력 ${X[r]}: ${ON[c]}칸에서 가중치 ${W[r][c]}${W[r][c] === 2 ? '를' : '을'} 곱해 ${r ? `위에서 온 ${psum(r - 1, c)}에 더한다` : '첫 합을 만든다'}(합 ${psum(r, c)})`);
+        }
+      }
+      ON.forEach((n, c) => add('text', { x: cx(c) + 45, y: 322, 'text-anchor': 'middle', 'font-weight': 700 }, t >= 3 + c ? `${n} = ${psum(2, c)}` : `${n} = ?`));
+      let macs = 0; for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) if (t >= r + c + 1) macs++;
+      $('asy-t').textContent = `박자 ${t} / ${LAST}`;
+      $('asy-r').textContent = `${Math.min(3, t)}개`; $('asy-m').textContent = `${macs}번`;
+      $('asy-o').textContent = `${t >= 3 ? psum(2, 0) : '?'} · ${t >= 4 ? psum(2, 1) : '?'}`;
+      $('asy-msg').textContent = t === 0 ? '가중치는 칸 안에 들어 있고, 입력 1 · 2 · 3이 왼쪽에서 기다린다. 다음 박자를 눌러 보자.' : work.join('. ') + '.';
+      ($('asy-prev') as HTMLButtonElement).disabled = t === 0; ($('asy-next') as HTMLButtonElement).disabled = t === LAST;
+    }
+    $('asy-next').addEventListener('click', () => { if (t < LAST) { t++; draw(); } });
+    $('asy-prev').addEventListener('click', () => { if (t > 0) { t--; draw(); } });
+    $('asy-reset').addEventListener('click', () => { t = 0; draw(); });
+    draw();
+  }
+</script>

@@ -1,0 +1,92 @@
+---
+// AI 가속기 22장: 토큰 100만 개의 값. 칩 사양에서 두 천장을 셈하고, 묶음 크기 · 효율 · 시간당 값으로 토큰 값을 낸다.
+---
+<div class="sim" id="atl-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>토큰 100만 개의 값</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>칩<output id="atl-c-o"></output><select id="atl-c"></select></label>
+      <label>모델 매개변수<output id="atl-m-o"></output><input id="atl-m" type="range" min="10" max="1000" step="10" value="70" /></label>
+      <label>숫자 하나의 비트<output id="atl-b-o"></output><select id="atl-b"><option value="8">8비트</option><option value="4.25">4비트(MXFP4, 실제 4.25비트)</option></select></label>
+      <label>함께 묶는 사람 수<output id="atl-u-o"></output><input id="atl-u" type="range" min="0" max="3" step="0.05" value="0" /></label>
+      <label>천장에 견준 실제 효율<output id="atl-e-o"></output><input id="atl-e" type="range" min="5" max="100" step="5" value="100" /></label>
+      <label>칩 하나의 시간당 값<output id="atl-h-o"></output><input id="atl-h" type="range" min="0.2" max="6" step="0.01" value="1.21" /></label>
+    </div>
+    <svg viewBox="0 0 620 230" role="img" aria-label="묶는 사람 수에 따른 한 사람의 속도와 토큰 100만 개의 값"><g id="atl-d"></g></svg>
+    <div class="sim-out">
+      <div><span>모델을 담는 칩 수</span><strong id="atl-n"></strong></div>
+      <div><span>한 사람이 받는 속도</span><strong id="atl-s"></strong></div>
+      <div><span>묶음 전체의 속도</span><strong id="atl-t"></strong></div>
+      <div><span>무엇에 막히나</span><strong id="atl-w"></strong></div>
+      <div><span>토큰 100만 개의 값</span><strong id="atl-v"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>처음 값은 TPU v7에 한 사람만 태운 것이다. 초당 105토큰, 100만 토큰에 약 3.2달러다(5장).</li>
+      <li>묶는 사람을 100명으로 올리자. 한 사람의 속도는 그대로인데 값이 100분의 1이 된다. 가중치를 한 번 읽어 나눠 쓰기 때문이다.</li>
+      <li>더 올려 300명을 넘기면 "계산"에 막힌다. 여기서부터는 묶어도 싸지지 않고 한 사람의 속도만 느려진다.</li>
+      <li>칩을 B300으로 바꿔 견주자. 한 사람의 속도는 비슷한데 시간당 값이 두 배 가까이 비싸다. 비트를 4비트로 바꾸고 300명을 넘게 묶으면 4비트 회로가 있는 B300이 앞선다.</li>
+      <li>효율을 10%로 낮추자. 실제 서비스는 대화 기억과 통신 때문에 천장에서 한참 아래에 있다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 모든 가중치를 토큰마다 쓰는 모델로 보았다. 대화 기억(KV 캐시), 칩 사이의 통신, 전문가 혼합 구조는 넣지 않았다. 여러 칩에 담으면 똑같이 나눠 동시에 읽는다고 보았다. 시간당 값은 TPU v7 · B300 · 트레이니엄3만 세미애널리시스 추정이고, 나머지 칩은 이 책이 놓은 가정이라 슬라이더로 바꿔 보기를 권한다. B300 · TPU 8i · 할라페뇨의 8비트 속도는 공개된 4비트 속도의 절반으로 놓았다. 4비트 회로가 없는 칩은 4비트 가중치를 읽되 8비트로 계산한다고 보았다.</p>
+</div>
+<style is:global>
+  #atl-sim select { margin-top: .3rem; padding: .25rem .4rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; grid-column: 1 / -1; }
+  #atl-sim svg { width: 100%; height: auto; }
+  #atl-sim svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('atl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const v = (id: string) => +($(id) as HTMLInputElement).value;
+    // 이름, 메모리 GB, 대역폭 GB/s, 8비트 속도(테라), 4비트 속도(테라), 시간당 값
+    const C: [string, number, number, number, number, number][] = [
+      ['TPU v7 아이언우드', 192, 7370, 4614, 4614, 1.21],
+      ['엔비디아 B300', 288, 8000, 6750, 13500, 2.26],
+      ['트레이니엄3', 144, 4900, 2520, 2520, 1.05],
+      ['엔비디아 H100', 80, 3350, 1979, 1979, 1.5],
+      ['TPU 8i', 288, 8601, 5050, 10100, 1.8],
+      ['마이아 200', 216, 7000, 5000, 10000, 1.6],
+      ['할라페뇨', 232, 15400, 6700, 13400, 1.8],
+      ['레니게이드', 48, 1500, 512, 512, 0.4],
+      ['리벨100', 144, 4800, 2000, 2000, 1.2],
+      ['어센드 950DT', 144, 4000, 1000, 2000, 1.5],
+    ];
+    const sel = $('atl-c') as HTMLSelectElement; C.forEach((c, i) => sel.add(new Option(c[0], String(i))));
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; $('atl-d').appendChild(e); };
+    const nf = (x: number) => x >= 100 ? Math.round(x).toLocaleString('ko-KR') : x >= 10 ? x.toFixed(0) : x.toFixed(1);
+    const usd = (x: number) => x >= 1 ? `${x.toFixed(2)}달러` : x >= 0.01 ? `${x.toFixed(3)}달러` : `${x.toFixed(4)}달러`;
+    function calc(u: number) {
+      const c = C[+sel.value], P = v('atl-m') * 1e9, bits = v('atl-b'), GB = (P * bits) / 8 / 1e9, n = Math.ceil(GB / c[1]);
+      const mem = (n * c[2]) / GB, cmp = (n * (bits < 8 ? c[4] : c[3]) * 1e12) / (2 * P * u);
+      const one = Math.min(mem, cmp) * (v('atl-e') / 100), tot = one * u;
+      return { n, one, tot, byMem: mem <= cmp, cost: ((n * v('atl-h')) / (tot * 3600)) * 1e6 };
+    }
+    function upd() {
+      const u = Math.round(Math.pow(10, v('atl-u'))), r = calc(u), m = v('atl-m');
+      $('atl-m-o').textContent = m >= 1000 ? '1조 개' : `${(m * 10).toLocaleString('ko-KR')}억 개`;
+      $('atl-u-o').textContent = `${u}명`; $('atl-e-o').textContent = `${v('atl-e')}%`; $('atl-h-o').textContent = `${v('atl-h').toFixed(2)}달러`;
+      $('atl-n').textContent = `${r.n}개`; $('atl-s').textContent = `초당 ${nf(r.one)}토큰`; $('atl-t').textContent = `초당 ${nf(r.tot)}토큰`; $('atl-w').textContent = r.byMem ? '메모리' : '계산'; $('atl-v').textContent = usd(r.cost);
+      $('atl-d').innerHTML = '';
+      const X0 = 66, X1 = 566, Y0 = 192, Y1 = 30, pts = Array.from({ length: 61 }, (_, i) => { const x = i / 20; return { x, ...calc(Math.pow(10, x)) }; });
+      const xs = (x: number) => X0 + (x / 3) * (X1 - X0), top = Math.max(...pts.map((p) => p.one)), sm = top * 1.15;
+      const cl = pts.map((p) => Math.log10(p.cost)), c0 = Math.floor(Math.min(...cl)), c1 = Math.max(c0 + 1, Math.ceil(Math.max(...cl)));
+      const yc = (c: number) => Y0 - ((Math.log10(c) - c0) / (c1 - c0)) * (Y0 - Y1), yo = (o: number) => Y0 - (o / sm) * (Y0 - Y1);
+      for (let e = c0; e <= c1; e++) { const k = Math.pow(10, e), y = yc(k); el('line', { x1: X0, x2: X1, y1: y, y2: y, stroke: 'var(--line)', 'stroke-dasharray': '2 4' }); el('text', { x: X0 - 6, y: y + 4, 'text-anchor': 'end' }, `${e >= 0 ? k : k.toFixed(-e)}달러`); }
+      [1, 10, 100, 1000].forEach((k, i) => el('text', { x: xs(i), y: Y0 + 17, 'text-anchor': 'middle' }, `${k.toLocaleString('ko-KR')}명`));
+      const path = (f: (p: (typeof pts)[0]) => number) => pts.map((p, i) => `${i ? 'L' : 'M'}${xs(p.x).toFixed(1)},${f(p).toFixed(1)}`).join('');
+      el('path', { d: path((p) => yo(p.one)), fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 2, 'stroke-dasharray': '5 4' });
+      el('path', { d: path((p) => yc(p.cost)), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.4 });
+      const x = xs(v('atl-u'));
+      el('circle', { cx: x, cy: yc(r.cost), r: 5, fill: 'var(--accent)' }); el('circle', { cx: x, cy: yo(r.one), r: 4, fill: 'var(--ink-2)' });
+      el('text', { x: X1 + 6, y: yo(top) + 4 }, nf(top)); el('text', { x: X1 + 6, y: Y0 + 4 }, '0');
+      el('text', { x: X0, y: 14 }, '실선 100만 토큰의 값(왼쪽, 로그 눈금) · 점선 한 사람의 속도(오른쪽, 초당 토큰)');
+    }
+    sel.addEventListener('change', () => { ($('atl-h') as HTMLInputElement).value = String(C[+sel.value][5]); upd(); });
+    $('atl-b').addEventListener('change', upd);
+    root.querySelectorAll('input').forEach((i) => i.addEventListener('input', upd));
+    upd();
+  }
+</script>

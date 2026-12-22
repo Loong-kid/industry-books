@@ -1,0 +1,68 @@
+---
+// AI 가속기 6장: 자체 칩의 본전 수량. 개발비 · GPU 값 · 자체 칩 값 · 성능비 · 성공 확률로 셈한다.
+---
+<div class="sim" id="abe-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>자체 칩의 본전은 몇 개인가</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>개발비<output id="abe-n-o"></output><input id="abe-n" type="range" min="1" max="20" step="0.5" value="5" /></label>
+      <label>GPU 하나의 값<output id="abe-g-o"></output><input id="abe-g" type="range" min="10000" max="60000" step="1000" value="35000" /></label>
+      <label>자체 칩 하나의 값<output id="abe-a-o"></output><input id="abe-a" type="range" min="3000" max="40000" step="1000" value="15000" /></label>
+      <label>자체 칩의 성능(GPU를 100으로)<output id="abe-p-o"></output><input id="abe-p" type="range" min="20" max="150" step="5" value="100" /></label>
+      <label>성공 확률<output id="abe-s-o"></output><input id="abe-s" type="range" min="20" max="100" step="5" value="100" /></label>
+      <label>실제로 필요한 양(GPU로 쳐서)<output id="abe-q-o"></output><input id="abe-q" type="range" min="3" max="6.5" step="0.05" value="5" /></label>
+    </div>
+    <svg viewBox="0 0 620 230" role="img" aria-label="필요한 양에 따른 두 방법의 총비용"><g id="abe-d"></g></svg>
+    <div class="sim-out">
+      <div><span>GPU 하나 몫을 아끼는 돈</span><strong id="abe-sv"></strong></div>
+      <div><span>본전 수량(GPU로 쳐서)</span><strong id="abe-be"></strong></div>
+      <div><span>필요한 양에서의 손익</span><strong id="abe-pl"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>처음 값 그대로 보자. 개발비 5억 달러를 2만 달러로 나눠 2만 5,000개가 본전이다.</li>
+      <li>자체 칩의 성능을 60으로 낮추자. 칩이 1.67개 필요해져 아끼는 돈이 절반이 되고, 본전은 5만 개로 는다.</li>
+      <li>성능을 40까지 내리면 본전이 사라진다. 싼 칩도 느리면 비싸다.</li>
+      <li>성능을 100으로 되돌리고 성공 확률을 50%로 낮추자. 실패한 칩의 값까지 내야 하니 본전이 두 배가 된다.</li>
+      <li>필요한 양을 5,000개쯤으로 줄이면 손해가 난다. 작은 회사가 GPU를 사는 것이 맞는 까닭이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 성공 확률이 s면 성공 하나를 얻는 데 평균 개발비 ÷ s가 든다고 보았다. 칩 값만 셈했고 전기 · 서버 · 소프트웨어를 옮기는 비용은 넣지 않았다. 처음 값은 공개된 값이 아니라 셈을 위한 가정이다.</p>
+</div>
+<style is:global>
+  #abe-sim svg { width: 100%; height: auto; }
+  #abe-sim svg text { font-size: 11px; fill: var(--ink-2); font-family: var(--sans); }
+</style>
+<script>
+  const root = document.getElementById('abe-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const v = (id: string) => +($(id) as HTMLInputElement).value;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; $('abe-d').appendChild(e); };
+    const nf = (x: number) => Math.round(x).toLocaleString('ko-KR');
+    const cnt = (x: number) => x >= 1e4 ? `${(x / 1e4).toFixed(x >= 1e6 ? 0 : 1).replace(/\.0$/, '')}만 개` : `${nf(x)}개`;
+    const usd = (x: number) => { const a = Math.abs(x); return a >= 1e8 ? `${(a / 1e8).toFixed(a >= 1e10 ? 0 : 1)}억 달러` : a >= 1e4 ? `${nf(a / 1e4)}만 달러` : `${nf(a)}달러`; };
+    function upd() {
+      const N = v('abe-n') * 1e8, g = v('abe-g'), a = v('abe-a'), p = v('abe-p') / 100, s = v('abe-s') / 100, q = Math.pow(10, v('abe-q'));
+      $('abe-n-o').textContent = `${v('abe-n')}억 달러`; $('abe-g-o').textContent = `${nf(g)}달러`; $('abe-a-o').textContent = `${nf(a)}달러`;
+      $('abe-p-o').textContent = String(v('abe-p')); $('abe-s-o').textContent = `${v('abe-s')}%`; $('abe-q-o').textContent = cnt(q);
+      const fix = N / s, eff = a / p, sv = g - eff, be = sv > 0 ? fix / sv : Infinity, pl = q * sv - fix;
+      $('abe-sv').textContent = sv > 0 ? `${nf(sv)}달러` : '아끼지 못한다';
+      $('abe-be').textContent = isFinite(be) ? cnt(be) : '없음';
+      $('abe-pl').textContent = `${usd(pl)} ${pl >= 0 ? '이득' : '손해'}`;
+      $('abe-d').innerHTML = '';
+      const X0 = 84, X1 = 600, Y0 = 194, Y1 = 26, qm = Math.max(q * 1.4, isFinite(be) ? Math.min(be * 1.6, q * 6) : 0), ym = Math.max(qm * g, fix + qm * eff);
+      const xs = (x: number) => X0 + (x / qm) * (X1 - X0), ys = (y: number) => Y0 - (y / ym) * (Y0 - Y1);
+      for (let i = 0; i <= 4; i++) { const y = (ym * i) / 4; el('line', { x1: X0, x2: X1, y1: ys(y), y2: ys(y), stroke: 'var(--line)', 'stroke-dasharray': '2 4' }); el('text', { x: X0 - 6, y: ys(y) + 4, 'text-anchor': 'end' }, i ? usd(y) : '0'); }
+      for (let i = 1; i <= 4; i++) el('text', { x: xs((qm * i) / 4), y: Y0 + 17, 'text-anchor': i === 4 ? 'end' : 'middle' }, cnt((qm * i) / 4));
+      el('line', { x1: xs(0), y1: ys(0), x2: xs(qm), y2: ys(qm * g), stroke: 'var(--ink-2)', 'stroke-width': 2, 'stroke-dasharray': '5 4' });
+      el('line', { x1: xs(0), y1: ys(fix), x2: xs(qm), y2: ys(fix + qm * eff), stroke: 'var(--accent)', 'stroke-width': 2.4 });
+      el('line', { x1: xs(q), x2: xs(q), y1: Y1, y2: Y0, stroke: 'var(--ink-3)', 'stroke-dasharray': '2 3' });
+      el('text', { x: xs(q) + 5, y: Y0 - 6 }, '필요한 양');
+      if (be < qm) { el('circle', { cx: xs(be), cy: ys(be * g), r: 5, fill: 'var(--qday)' }); el('text', { x: xs(be) + 9, y: ys(be * g) + 16 }, `본전 ${cnt(be)}`); }
+      el('text', { x: X0, y: 13 }, '총비용 · 점선 GPU를 산다 · 실선 직접 만든다');
+    }
+    root.querySelectorAll('input').forEach((i) => i.addEventListener('input', upd));
+    upd();
+  }
+</script>
