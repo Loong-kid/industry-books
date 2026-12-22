@@ -1,0 +1,57 @@
+---
+// 지질학 25장: 두 단계 침식 속도 → 광상의 지금 깊이. 7천만 년 전을 경계로 속도를 바꾼다(춘천 화강암의 냉각 이력에서 빌림).
+---
+<div class="sim" id="ggr-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>깎여 사라졌나, 아직 남았나</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>광상이 생긴 때<output id="ggr-a-out"></output><input id="ggr-a" type="range" min="5" max="200" step="1" value="165" /></label>
+      <label>최근 7천만 년의 침식(1백만 년에)<output id="ggr-r-out"></output><input id="ggr-r" type="range" min="5" max="150" step="1" value="85" /></label>
+      <label>그 이전의 침식(1백만 년에)<output id="ggr-q-out"></output><input id="ggr-q" type="range" min="0" max="150" step="1" value="20" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 230" role="img" aria-label="광상 종류마다 생긴 깊이와 지금의 깊이"><g id="ggr-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>그동안 깎인 두께</span><strong id="ggr-e"></strong></div>
+      <div><span>천열수 금 · 은</span><strong id="ggr-1"></strong></div>
+      <div><span>반암동</span><strong id="ggr-2"></strong></div>
+      <div><span>조산형 금</span><strong id="ggr-3"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>처음 값은 서울 둘레의 어림이다. 얕은 두 광상은 사라졌고 깊은 금은 일부가 땅 위에 드러났다.</li>
+      <li>생긴 때를 87(8,700만 년 전)로 바꿔 보자. 깎인 두께가 여전히 6km를 넘는다. 그런데 상동의 얕은 광체는 1~3km에서 생겼는데도 남아 있다. 최근의 침식을 얼마까지 낮춰야 3km 깊이의 것이 남는지 찾아보자.</li>
+      <li>에스콘디다처럼 생긴 때를 37, 최근의 침식을 40으로 놓아 보자. 반암동이 땅 밑 500m쯤에서 드러나기를 기다린다. 침식을 60으로 올리면 막 드러난다.</li>
+      <li>생긴 때를 10, 침식을 50으로 해 보자. 일본처럼 젊은 땅에서는 천열수 금이 남아 있고 반암동은 아직 덮여 있다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 어림. 침식 속도를 7천만 년 전에서 두 구간으로 나눴고 각 구간에서는 고르다고 놓았다. 광상의 깊이는 천열수 0~1.5km, 반암동 2~5km, 조산형 금 6~12km를 썼다. 같은 지역에서도 단층을 사이에 두고 깎인 두께가 크게 다를 수 있다.</p>
+</div>
+<script>
+  import { $, inp, el, num, ma } from './kit';
+  if (document.getElementById('ggr-sim')) {
+    const a = inp('ggr-a'), r = inp('ggr-r'), q = inp('ggr-q');
+    const T: [string, number, number][] = [['천열수 금 · 은', 0, 1.5], ['반암동', 2, 5], ['조산형 금', 6, 12]];
+    const upd = () => {
+      const A = +a.value, E = (Math.min(A, 70) * +r.value + Math.max(0, A - 70) * +q.value) / 1000;
+      $('ggr-a-out').textContent = `${ma(A)} 전`; $('ggr-r-out').textContent = `${r.value}m`; $('ggr-q-out').textContent = A > 70 ? `${q.value}m` : `${q.value}m(쓰이지 않음)`;
+      $('ggr-e').textContent = `${num(E, 1)}km`;
+      const g = $('ggr-draw'); g.innerHTML = '';
+      const y0 = 92, S = 9.5;
+      g.appendChild(el('rect', { x: 0, y: y0, width: 620, height: 138, fill: 'var(--surface-2)' }));
+      T.forEach(([n, lo, hi], i) => {
+        const x = 60 + i * 195, t = lo - E, b = hi - E;
+        const st = b <= 0 ? '사라졌다' : t < 0 ? '드러나 있다' : `${num(t, 1)}km 아래`;
+        $(`ggr-${i + 1}`).textContent = st;
+        g.appendChild(el('rect', { x, y: y0 + lo * S, width: 46, height: (hi - lo) * S, fill: 'none', stroke: 'var(--ink-3)', 'stroke-dasharray': '4 3' }));
+        const ty = Math.max(4, y0 + t * S), by = Math.max(6, y0 + b * S);
+        const cut = Math.min(y0, by);
+        if (cut > ty) g.appendChild(el('rect', { x: x + 56, y: ty, width: 46, height: cut - ty, fill: 'var(--ink-3)', opacity: .3 }));
+        if (b > 0) { const s0 = Math.max(y0, ty); g.appendChild(el('rect', { x: x + 56, y: s0, width: 46, height: y0 + b * S - s0, fill: 'var(--accent)' })); }
+        g.appendChild(el('text', { x: x + 50, y: 224, 'text-anchor': 'middle' }, n));
+      });
+      g.appendChild(el('line', { x1: 0, y1: y0, x2: 620, y2: y0, stroke: 'var(--qday)', 'stroke-width': 2 }));
+      g.appendChild(el('text', { x: 4, y: y0 - 6 }, '지금 땅'));
+      g.appendChild(el('text', { x: 616, y: 14, 'text-anchor': 'end' }, '점선: 생긴 깊이 · 파랑: 남은 것 · 회색: 깎인 것'));
+    };
+    [a, r, q].forEach((x) => x.addEventListener('input', upd)); upd();
+  }
+</script>

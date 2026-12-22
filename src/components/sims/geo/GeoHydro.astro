@@ -1,0 +1,48 @@
+---
+// 지질학 13장: 광상 하나에 드는 뜨거운 물. 기준: 라돌람(금 15ppb, 연 24kg, 약 5만 5천 년 — Simmons & Brown 2006). 금 1,300t은 역산값(24kg × 5.5만 년).
+---
+<div class="sim" id="ghy-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>광상 하나에 물이 얼마나 드나</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>본보기<output></output>
+        <select id="ghy-p" class="geo-sel">
+          <option value="au" selected>금(라돌람: 약 1,300톤, 물 속 15ppb)</option>
+          <option value="cu">구리(반암동: 1,000만 톤, 물 속 1,000ppm 가정)</option>
+        </select>
+      </label>
+      <label>물 속 금속의 농도<output id="ghy-c-out"></output><input id="ghy-c" type="range" min="-1" max="1.5" step="0.05" value="0" /></label>
+      <label>한자리에 떨어뜨리는 비율<output id="ghy-t-out"></output><input id="ghy-t" type="range" min="5" max="100" step="5" value="100" /></label>
+      <label>물의 흐름<output id="ghy-q-out"></output><input id="ghy-q" type="range" min="0" max="3" step="0.05" value="1.7" /></label>
+    </div>
+    <div class="sim-out">
+      <div><span>지나가야 하는 물</span><strong id="ghy-w"></strong></div>
+      <div><span>견주면</span><strong id="ghy-s"></strong></div>
+      <div><span>걸리는 시간</span><strong id="ghy-y"></strong></div>
+      <div><span>1년에 쌓이는 금속</span><strong id="ghy-r"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>처음 값은 라돌람 금광의 측정값에 맞춘 것이다. 1초에 50kg, 소방 호스 두세 개의 물이 5만 5천 년 흐르면 세계적인 금광이 된다.</li>
+      <li>떨어뜨리는 비율을 10%로 내려 보자. 시간이 열 배로 는다. 덫이 나쁘면 물이 아무리 좋아도 광상이 되기 전에 화산이 식는다.</li>
+      <li>농도를 열 배로 올리는 것과 흐름을 열 배로 올리는 것을 견줘 보자. 시간은 똑같이 준다. 그래서 "진한 물"보다 "오래 모인 물"이 흔한 답이다.</li>
+      <li>구리로 바꿔 보자. 농도가 훨씬 진한데도 드는 물은 금과 비슷한 자릿수다. 쌓아야 할 양이 만 배 가까이 많기 때문이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 계산. 물의 양 = 금속의 양 ÷ (농도 × 떨어뜨리는 비율). 농도와 흐름이 내내 같다고 놓았다. 금 1,300톤은 연 24kg에 약 5만 5천 년을 곱한 값이고, 구리의 1,000ppm은 광상을 만드는 마그마성 유체의 자릿수를 보이려고 이 책이 정한 가정이다. 소양호의 물은 약 2.9km³로 놓았다.</p>
+</div>
+<script>
+  import { $, inp, num, ma } from './kit';
+  if (document.getElementById('ghy-sim')) {
+    const p = $('ghy-p') as unknown as HTMLSelectElement, c = inp('ghy-c'), t = inp('ghy-t'), q = inp('ghy-q');
+    const P: Record<string, { m: number; c: number }> = { au: { m: 1300, c: 15e-9 }, cu: { m: 1e7, c: 1e-3 } };
+    const upd = () => {
+      const o = P[p.value], cc = o.c * 10 ** +c.value, tr = +t.value / 100, fl = 10 ** +q.value;
+      const kg = o.m * 1000 / (cc * tr), km3 = kg / 1e12, yr = kg / fl / 3.156e7, rate = fl * 3.156e7 * cc * tr;
+      $('ghy-c-out').textContent = cc < 1e-6 ? `${num(cc * 1e9, 1)}ppb` : `${num(cc * 1e6)}ppm`;
+      $('ghy-t-out').textContent = `${t.value}%`; $('ghy-q-out').textContent = `1초에 ${num(fl, fl < 10 ? 1 : 0)}kg`;
+      $('ghy-w').textContent = `${num(km3, km3 < 10 ? 1 : 0)}km³`; $('ghy-s').textContent = `소양호 ${num(km3 / 2.9, km3 < 10 ? 1 : 0)}번`;
+      $('ghy-y').textContent = ma(yr / 1e6); $('ghy-r').textContent = rate < 1000 ? `${num(rate, 1)}kg` : `${num(rate / 1000)}톤`;
+    };
+    p.addEventListener('change', upd); [c, t, q].forEach((x) => x.addEventListener('input', upd)); upd();
+  }
+</script>

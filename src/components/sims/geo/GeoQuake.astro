@@ -1,0 +1,44 @@
+---
+// 지질학 10장: 규모 차이 → 에너지 비(10^1.5Δ)와 흔들림 비(10^Δ)
+---
+<div class="sim" id="gqk-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>규모의 차이를 에너지로</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>지진 가의 규모<output id="gqk-a-out"></output><input id="gqk-a" type="range" min="2" max="9.5" step="0.1" value="5.4" /></label>
+      <label>지진 나의 규모<output id="gqk-b-out"></output><input id="gqk-b" type="range" min="2" max="9.5" step="0.1" value="5.8" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 120" role="img" aria-label="두 지진의 에너지를 면적으로 견준 원"><g id="gqk-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>에너지(나 ÷ 가)</span><strong id="gqk-e"></strong></div>
+      <div><span>지진계 흔들림(나 ÷ 가)</span><strong id="gqk-w"></strong></div>
+      <div><span>나의 에너지를 내려면 가가</span><strong id="gqk-n"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>처음 값은 포항(5.4)과 경주(5.8)다. 0.4 차이가 에너지로는 4배다.</li>
+      <li>나를 8.8로 올려 보자. 2025년 캄차카 지진 하나가 포항 지진 12만 번이 넘는다.</li>
+      <li>가를 3.0, 나를 5.0으로 놓아 보자. 작은 지진이 자주 나서 큰 지진의 힘을 미리 뺀다는 말이 왜 맞지 않는지 알 수 있다. 1,000번이 필요하다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 계산. 에너지 비 = 10의 (1.5 × 규모 차이)제곱, 흔들림 비 = 10의 (규모 차이)제곱. 국지 규모와 모멘트 규모를 섞어 쓰면 어긋남이 있다. 원의 넓이가 에너지에 비례하고, 너무 작은 원은 점으로 그렸다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from './kit';
+  if (document.getElementById('gqk-sim')) {
+    const a = inp('gqk-a'), b = inp('gqk-b');
+    const f = (v: number) => v >= 100 ? num(Number(v.toPrecision(2))) : v >= 1 ? num(v, 1) : `1/${num(Number((1 / v).toPrecision(2)), 1)}`;
+    const upd = () => {
+      const d = +b.value - +a.value, e = 10 ** (1.5 * d);
+      $('gqk-a-out').textContent = (+a.value).toFixed(1); $('gqk-b-out').textContent = (+b.value).toFixed(1);
+      $('gqk-e').textContent = `${f(e)}배`; $('gqk-w').textContent = `${f(10 ** d)}배`;
+      $('gqk-n').textContent = e >= 1 ? `${f(e)}번` : '한 번보다 적다';
+      const g = $('gqk-draw'); g.innerHTML = '';
+      const R = 50, ra = e >= 1 ? R / Math.sqrt(e) : R, rb = e >= 1 ? R : R * Math.sqrt(e);
+      ([[170, ra, '가', a.value], [420, rb, '나', b.value]] as [number, number, string, string][]).forEach(([x, r, n, m]) => {
+        g.appendChild(el('circle', { cx: x, cy: 60, r: Math.max(1.2, r), fill: n === '가' ? 'var(--ink-3)' : 'var(--accent)' }));
+        g.appendChild(el('text', { x: x + Math.max(1.2, r) + 10, y: 64 }, `${n}: 규모 ${(+m).toFixed(1)}`));
+      });
+    };
+    [a, b].forEach((x) => x.addEventListener('input', upd)); upd();
+  }
+</script>

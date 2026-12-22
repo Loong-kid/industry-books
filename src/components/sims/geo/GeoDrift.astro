@@ -1,0 +1,49 @@
+---
+// 지질학 8장: 판의 속도 × 시간 = 거리
+---
+<div class="sim" id="gdr-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>손톱의 속도로 대양을 건너기</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>1년에 움직이는 거리<output id="gdr-v-out"></output><input id="gdr-v" type="range" min="0.5" max="16" step="0.1" value="2.5" /></label>
+      <label>걸린 시간<output id="gdr-t-out"></output><input id="gdr-t" type="range" min="1" max="200" step="1" value="165" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 200" role="img" aria-label="움직인 거리와 아는 거리를 견준 가로 막대"><g id="gdr-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>움직인 거리</span><strong id="gdr-d"></strong></div>
+      <div><span>한평생(80년)에</span><strong id="gdr-l"></strong></div>
+      <div><span>지구 둘레의</span><strong id="gdr-w"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>처음 값은 대서양 해령의 평균 속도와 서울 화강암의 나이다. 거리가 지금 북대서양의 폭과 비슷하다.</li>
+      <li>속도를 9cm, 시간을 40(백만 년)으로 바꿔 보자. 8천만 년 전 북쪽으로 달리던 인도가 부딪치기까지의 거리와 견줄 만하다.</li>
+      <li>속도를 15cm로 놓고 서울에서 도쿄까지 가는 데 걸리는 시간을 찾아보자. 8백만 년이면 된다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 계산. 속도가 내내 같고 한 방향으로만 갔다고 놓았다. 해령의 속도는 두 판이 서로 벌어지는 속도다. 견주는 거리는 대략의 직선거리다.</p>
+</div>
+<script>
+  import { $, inp, el, num, ma } from './kit';
+  if (document.getElementById('gdr-sim')) {
+    const v = inp('gdr-v'), t = inp('gdr-t');
+    const ref: [string, number][] = [['서울~부산', 325], ['서울~도쿄', 1160], ['뉴욕~리스본', 5400], ['인도가 온 길', 6400]];
+    const upd = () => {
+      const km = +v.value * +t.value * 10;
+      $('gdr-v-out').textContent = `${(+v.value).toFixed(1)}cm`;
+      $('gdr-t-out').textContent = ma(+t.value);
+      $('gdr-d').textContent = `${num(km)}km`;
+      $('gdr-l').textContent = `${num(+v.value * 0.8, 1)}m`;
+      $('gdr-w').textContent = `${num(km / 400, 1)}%`;
+      const g = $('gdr-draw'); g.innerHTML = '';
+      const rows: [string, number, string][] = [['움직인 거리', km, 'var(--accent)'], ...ref.map(([a, b]) => [a, b, 'var(--ink-3)'] as [string, number, string])];
+      const max = Math.max(...rows.map((r) => r[1])), W = 400;
+      rows.forEach(([n, d, c], i) => {
+        const y = 12 + i * 37, w = Math.max(2, W * d / max);
+        g.appendChild(el('text', { x: 100, y: y + 17, 'text-anchor': 'end' }, n));
+        g.appendChild(el('rect', { x: 110, y, width: w, height: 24, rx: 3, fill: c }));
+        g.appendChild(el('text', { x: 118 + w, y: y + 17 }, `${num(d)}km`));
+      });
+    };
+    [v, t].forEach((e) => e.addEventListener('input', upd)); upd();
+  }
+</script>

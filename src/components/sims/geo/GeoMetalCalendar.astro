@@ -1,0 +1,87 @@
+---
+// 지질학 17장: 주요 광상의 나이. 출처는 12~17장 각주와 각 원소 책. from/to 단위 백만 년 전.
+---
+<div class="sim" id="gmc-sim">
+  <div class="sim-head"><span class="tag">그림</span><h4>금속의 달력: 광상은 언제 만들어졌나</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>시간의 눈금<output></output>
+        <select id="gmc-s" class="geo-sel">
+          <option value="lin" selected>고르게(30억 년을 같은 폭으로)</option>
+          <option value="log">최근을 넓게(로그)</option>
+        </select>
+      </label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 640 392" role="img" aria-label="주요 광상의 나이를 금속 갈래별로 늘어놓은 띠"><g id="gmc-draw"></g></svg>
+    <p id="gmc-info" class="gmc-info" aria-live="polite"></p>
+    <ol class="sim-try">
+      <li>점이나 띠를 눌러 보자. 어느 광상이고 어떻게 생겼는지 나온다.</li>
+      <li>고른 눈금에서 구리 줄을 보자. 오른쪽 끝에 뭉쳐 있다. 눈금을 로그로 바꾸면 안데스와 그라스버그가 갈라져 보인다.</li>
+      <li>철과 망가니즈 줄은 왼쪽에만 있다. 구리는 옛것이 깎여서, 철은 조건이 사라져서 그렇다. 같은 치우침이라도 까닭이 다르다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">대표 광상만 골랐다. 띠의 길이는 광상이 만들어진 기간이거나 연대의 폭이다. 필바라는 철이 쌓인 때와 고품위로 바뀐 때를 따로 그렸다. 바이윈오보는 처음과 끝에 대한 의견이 갈린다. 점이 많다고 그 시대에 더 많이 만들어졌다는 뜻은 아니다(본문 참고).</p>
+</div>
+<style is:global>
+  #gmc-sim .hit { cursor: pointer; }
+  #gmc-sim .hit:focus { outline: 2px solid var(--qday); }
+  #gmc-sim .gmc-info { margin: 0; font-size: .9rem; min-height: 3rem; background: var(--bg); border-radius: 8px; padding: .7rem .9rem; }
+</style>
+<script>
+  import { $, el, ma } from './kit';
+  if (document.getElementById('gmc-sim')) {
+    const D: [string, string, number, number, string][] = [
+      ['금', '위트워터스란트', 2980, 2780, '남아공. 옛 강바닥의 자갈층에 쌓인 금(15장).'],
+      ['금', '호주 동부 골드필즈', 2660, 2620, '대륙이 이어 붙을 때 깊은 곳의 물이 만든 조산형 금.'],
+      ['금', '라돌람', 0.4, 0.05, '파푸아뉴기니. 지금도 만들어지는 중이다(13장).'],
+      ['철 · 망가니즈', '해머즐리 철광층', 2630, 2450, '호주 필바라. 바다에 쌓인 때(14장).'],
+      ['철 · 망가니즈', '해머즐리 고품위화', 1400, 1100, '쌓인 철이 뒤에 진해진 때. 2024년 새 연대(14장).'],
+      ['철 · 망가니즈', '칼라하리', 2430, 2390, '남아공. 산소가 늘 때 쌓인 망가니즈.'],
+      ['니켈 · 백금 · 크로뮴', '부시벨드', 2056, 2054, '남아공. 1백만 년도 안 되어 식은 층상 관입체(12장).'],
+      ['니켈 · 백금 · 크로뮴', '서드버리', 1851, 1849, '캐나다. 소행성 충돌이 녹인 지각(12장).'],
+      ['니켈 · 백금 · 크로뮴', '노릴스크', 253, 250, '러시아. 페름기 끝 멸종과 같은 화산(6 · 12장).'],
+      ['구리 · 코발트', '중앙아프리카 구리 띠', 800, 490, '콩고 · 잠비아. 소금이 만든 짠물이 여러 번 쌓았다(14장).'],
+      ['구리 · 코발트', '에스콘디다', 38, 35, '칠레. 반암동(13장).'],
+      ['구리 · 코발트', '추키카마타', 35, 31, '칠레. 반암동.'],
+      ['구리 · 코발트', '엘테니엔테', 6.3, 4.3, '칠레. 130만 년에 세 번 겹친 열수(13장).'],
+      ['구리 · 코발트', '그라스버그', 3.4, 3.0, '인도네시아. 거대 광상 가운데 아주 젊다.'],
+      ['납 · 아연', '브로큰힐~매카서리버', 1690, 1575, '호주. 퇴적 분지의 짠물이 만든 거대 납 · 아연.'],
+      ['리튬 · 희토류 · 텅스텐', '그린부시스', 2528, 2526, '호주. 마그마의 마지막 액체에서 자란 리튬 페그마타이트(12장).'],
+      ['리튬 · 희토류 · 텅스텐', '바이윈오보', 800, 425, '중국. 여러 번의 열수. 더 오래되었다는 의견도 있다.'],
+      ['리튬 · 희토류 · 텅스텐', '홍천', 233, 227, '한국. 대륙 충돌 뒤의 탄산염 마그마(24장).'],
+      ['리튬 · 희토류 · 텅스텐', '울진 보암', 172, 168, '한국. 서울 화강암과 한 시대의 리튬 페그마타이트(24장).'],
+      ['리튬 · 희토류 · 텅스텐', '상동', 87.5, 86.6, '한국. 화강암의 물이 석회질 층을 만난 스카른(24장).'],
+      ['석탄 · 석유', '석탄기~페름기 석탄', 330, 252, '젖은 열대의 늪과 가라앉는 분지(16장).'],
+      ['석탄 · 석유', '쥐라기 후기 근원암', 161, 143, '세계 석유 · 가스 매장량의 25%(16장).'],
+      ['석탄 · 석유', '백악기 중기 근원암', 125, 90, '세계 석유 · 가스 매장량의 29%(16장).'],
+    ];
+    const rows = [...new Set(D.map((d) => d[0]))], s = $('gmc-s') as unknown as HTMLSelectElement;
+    const L = 8, R = 630, H = 48;
+    const draw = () => {
+      const log = s.value === 'log', g = $('gmc-draw'); g.innerHTML = '';
+      const X = (v: number) => log ? R - (Math.log10(Math.max(v, 0.05)) - Math.log10(0.05)) / (Math.log10(3200) - Math.log10(0.05)) * (R - L) : R - v / 3200 * (R - L);
+      (log ? [3000, 1000, 300, 100, 30, 10, 3, 1, 0.1] : [3000, 2500, 2000, 1500, 1000, 500, 0]).forEach((v) => {
+        g.appendChild(el('line', { x1: X(v), y1: 6, x2: X(v), y2: rows.length * H + 10, stroke: 'var(--line)' }));
+        g.appendChild(el('text', { x: Math.min(X(v), 616), y: rows.length * H + 28, 'text-anchor': v >= 3000 ? 'start' : v <= 0.1 ? 'end' : 'middle' }, v ? (v >= 100 ? `${v / 100}억` : v >= 1 ? `${v * 100}만` : '10만') : '지금'));
+      });
+      g.appendChild(el('text', { x: L, y: rows.length * H + 46 }, '왼쪽이 옛날, 단위: 년 전'));
+      rows.forEach((r, i) => {
+        const y = 10 + i * H;
+        g.appendChild(el('text', { x: L, y: y + 11, 'font-weight': 700 }, r));
+        g.appendChild(el('line', { x1: L, y1: y + 28, x2: R, y2: y + 28, stroke: 'var(--line)' }));
+        D.filter((d) => d[0] === r).forEach((d) => {
+          const a = X(d[2]), b = X(d[3]), w = Math.max(8, b - a);
+          const e = el('rect', { class: 'hit', x: (a + b) / 2 - w / 2, y: y + 19, width: w, height: 18, rx: 4, fill: 'var(--accent)', 'fill-opacity': .7, stroke: 'var(--bg)', tabindex: 0, role: 'button', 'aria-label': d[1] });
+          const show = () => {
+            document.querySelectorAll('#gmc-sim .hit').forEach((h) => h.setAttribute('fill', 'var(--accent)')); e.setAttribute('fill', 'var(--qday)');
+            $('gmc-info').textContent = `${d[1]}: ${ma(d[2])}${d[2] / d[3] > 1.01 ? ' ~ ' + ma(d[3]) : ''} 전. ${d[4]}`;
+          };
+          e.addEventListener('click', show); e.addEventListener('focus', show);
+          g.appendChild(e);
+        });
+      });
+    };
+    s.addEventListener('change', draw); draw();
+    $('gmc-info').textContent = '띠를 누르면 광상의 이름과 나이가 나온다.';
+  }
+</script>

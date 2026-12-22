@@ -1,0 +1,65 @@
+---
+// 지질학 5장: 남은 모원소의 비율 → 나이. 나이 = 반감기 × log2(1 / 남은 비율)
+---
+<div class="sim" id="gck-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>돌 속의 시계: 남은 양으로 나이 재기</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>시계<output id="gck-s-out"></output>
+        <select id="gck-s" class="geo-sel">
+          <option value="4468" selected>우라늄-238 → 납-206(반감기 44억 7천만 년)</option>
+          <option value="704">우라늄-235 → 납-207(7억 400만 년)</option>
+          <option value="1250">칼륨-40 → 아르곤 · 칼슘(12억 5천만 년)</option>
+          <option value="48800">루비듐-87 → 스트론튬-87(488억 년)</option>
+          <option value="0.00573">탄소-14 → 질소-14(5,730년)</option>
+        </select>
+      </label>
+      <label>처음 모원소 가운데 남은 비율<output id="gck-r-out"></output><input id="gck-r" type="range" min="0.5" max="99.9" step="0.1" value="97.5" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 190" role="img" aria-label="시간에 따라 모원소가 줄어드는 곡선과 지금의 자리"><g id="gck-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>나이</span><strong id="gck-a"></strong></div>
+      <div><span>지질 시대</span><strong id="gck-e"></strong></div>
+      <div><span>바뀐 것 ÷ 남은 것</span><strong id="gck-d"></strong></div>
+      <div><span>지난 반감기</span><strong id="gck-h"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>처음 값은 우라늄-238이 2.5% 줄어든 상태다. 서울 화강암의 나이 근처가 나온다.</li>
+      <li>같은 비율에서 우라늄-235로 바꿔 보자. 나이가 훨씬 젊어진다. 같은 돌이라면 235는 이보다 훨씬 많이 줄어 있어야 두 시계가 맞는다. 235를 85%쯤으로 맞춰 1억 6,500만 년을 찾아보자.</li>
+      <li>탄소-14로 바꾸고 1% 아래로 내려 보자. 4만 년 근처에서 남은 양이 거의 없다. 5만 년을 넘는 돌에 탄소 시계를 쓸 수 없는 까닭이다.</li>
+      <li>루비듐 시계로 1억 6,500만 년을 맞춰 보자. 99.8% 언저리에서 0.1% 차이가 7천만 년이다. 반감기가 너무 길면 젊은 돌을 재기 어렵다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 계산. 처음에 딸원소가 없었고 중간에 새거나 들어오지 않았다고 놓았다. 실제로는 딸원소의 처음 양을 여러 시료의 직선으로 따로 구한다. 칼륨-40은 약 11%만 아르곤이 되므로 실제 셈에는 그 비율이 더 들어간다.</p>
+</div>
+<style is:global>
+  .geo-svg { width: 100%; height: auto; }
+  .geo-svg text { font-size: 12px; fill: var(--ink-2); font-family: var(--sans); }
+  .sim select.geo-sel { width: 100%; grid-column: 1 / -1; padding: .4rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+</style>
+<script>
+  import { $, inp, el, num, ma, era } from './kit';
+  if (document.getElementById('gck-sim')) {
+    const s = $('gck-s') as unknown as HTMLSelectElement, r = inp('gck-r');
+    const upd = () => {
+      const T = +s.value, f = +r.value / 100, n = Math.log2(1 / f), a = n * T;
+      $('gck-r-out').textContent = `${(+r.value).toFixed(1)}%`;
+      $('gck-a').textContent = ma(a);
+      $('gck-e').textContent = era(a);
+      $('gck-d').textContent = num((1 - f) / f, 3);
+      $('gck-h').textContent = `${num(n, 2)}번`;
+      const g = $('gck-draw'); g.innerHTML = '';
+      const X = (h: number) => 50 + h / 8 * 550, Y = (v: number) => 160 - v * 140;
+      g.appendChild(el('line', { x1: 50, y1: 160, x2: 600, y2: 160, stroke: 'var(--line)' }));
+      for (let h = 0; h <= 8; h++) g.appendChild(el('text', { x: X(h), y: 178, 'text-anchor': 'middle' }, h ? `${h}번` : '처음'));
+      let d = ''; for (let h = 0; h <= 8; h += 0.1) d += `${h ? 'L' : 'M'}${X(h)},${Y(2 ** -h)}`;
+      g.appendChild(el('path', { d, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.5 }));
+      const nx = Math.min(n, 8);
+      g.appendChild(el('line', { x1: X(nx), y1: Y(f), x2: X(nx), y2: 160, stroke: 'var(--qday)', 'stroke-dasharray': '4 3' }));
+      g.appendChild(el('circle', { cx: X(nx), cy: Y(f), r: 6, fill: 'var(--qday)' }));
+      g.appendChild(el('text', { x: Math.min(X(nx) + 12, 440), y: Math.max(Y(f) + 4, 24) }, `남은 ${(f * 100).toFixed(1)}% · ${ma(a)}`));
+      g.appendChild(el('text', { x: 600, y: 24, 'text-anchor': 'end' }, '가로축: 지난 반감기의 수'));
+    };
+    s.addEventListener('change', upd); r.addEventListener('input', upd); upd();
+  }
+</script>

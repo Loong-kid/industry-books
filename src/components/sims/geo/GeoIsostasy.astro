@@ -1,0 +1,54 @@
+---
+// 지질학 9장: 지각 평형(에어리). 기준 지각 35km가 해수면에 놓인다고 가정. 높이 = (두께 - 35) × (1 - ρc/ρm)
+---
+<div class="sim" id="gis-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>떠 있는 산: 깎으면 얼마나 낮아지나</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>처음 지각의 두께<output id="gis-t-out"></output><input id="gis-t" type="range" min="35" max="70" step="1" value="60" /></label>
+      <label>위에서 깎아 낸 두께<output id="gis-e-out"></output><input id="gis-e" type="range" min="0" max="35" step="0.5" value="6" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 270" role="img" aria-label="깎기 전과 후의 지각 단면"><g id="gis-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>처음 평균 높이</span><strong id="gis-h0"></strong></div>
+      <div><span>깎은 뒤 높이</span><strong id="gis-h1"></strong></div>
+      <div><span>다시 떠오른 높이</span><strong id="gis-u"></strong></div>
+      <div><span>땅 위로 나온 돌의 고향</span><strong id="gis-d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>처음 값은 6km를 깎은 상태다. 높이는 1km도 낮아지지 않았는데, 땅 위의 돌은 지하 6km 출신으로 바뀌었다.</li>
+      <li>처음 높이가 0이 될 때까지 깎아 보자. 3.8km 높이의 산맥을 없애려면 25km를 깎아야 한다. 깊은 변성암이 평지에 드러나는 까닭이다.</li>
+      <li>처음 두께를 70km로 올려 보자. 티베트 고원의 높이와 비슷해진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 지각 밀도 2.8, 맨틀 밀도 3.3, 두께 35km인 지각이 해수면에 놓인다고 가정했다. 판의 뻣뻣함, 맨틀이 미는 힘, 판이 계속 밀어 올리는 효과는 뺐다. 실제 한반도의 지각 두께는 이 단순한 평형과 잘 맞지 않는 곳이 있다고 보고된다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from './kit';
+  if (document.getElementById('gis-sim')) {
+    const t = inp('gis-t'), e = inp('gis-e'), k = 1 - 2.8 / 3.3;
+    const upd = () => {
+      if (+e.value > +t.value - 35) e.value = String(+t.value - 35);
+      const T = +t.value, E = +e.value, h0 = (T - 35) * k, h1 = (T - E - 35) * k;
+      $('gis-t-out').textContent = `${T}km`; $('gis-e-out').textContent = `${E}km`;
+      $('gis-h0').textContent = `${num(h0, 1)}km`; $('gis-h1').textContent = `${num(h1, 1)}km`;
+      $('gis-u').textContent = `${num(E * 2.8 / 3.3, 1)}km`; $('gis-d').textContent = E ? `지하 ${num(E, 1)}km` : '처음 땅 위';
+      const g = $('gis-draw'); g.innerHTML = '';
+      const S = 3.1, y0 = 48;
+      const block = (x: number, thick: number, h: number, name: string, cut: number) => {
+        const top = y0 - h * S * 2, bot = y0 + (thick - h) * S;
+        g.appendChild(el('rect', { x, y: top, width: 170, height: bot - top, fill: 'var(--accent)', opacity: .55, rx: 3 }));
+        g.appendChild(el('text', { x: x + 85, y: (top + bot) / 2, 'text-anchor': 'middle' }, `지각 ${num(thick, 1)}km`));
+        g.appendChild(el('text', { x: x + 85, y: 262, 'text-anchor': 'middle' }, name));
+        if (cut) g.appendChild(el('text', { x: x + 180, y: top + 10 }, `지하 ${num(cut, 1)}km의 돌`));
+        g.appendChild(el('text', { x: x + 180, y: bot }, `바닥 ${num(thick - h, 1)}km`));
+      };
+      g.appendChild(el('rect', { x: 0, y: y0, width: 620, height: 196, fill: 'var(--surface-2)' }));
+      g.appendChild(el('text', { x: 612, y: 236, 'text-anchor': 'end' }, '맨틀'));
+      block(40, T, h0, '깎기 전', 0); block(340, T - E, h1, '깎은 뒤', E);
+      g.appendChild(el('line', { x1: 0, y1: y0, x2: 620, y2: y0, stroke: 'var(--qday)', 'stroke-dasharray': '4 3' }));
+      g.appendChild(el('text', { x: 2, y: y0 - 5 }, '해수면'));
+    };
+    [t, e].forEach((x) => x.addEventListener('input', upd)); upd();
+  }
+</script>

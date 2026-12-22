@@ -1,0 +1,49 @@
+---
+// 지질학 16장: 지온 경사 × 깊이 → 온도, 기름 · 가스가 나오는 깊이
+---
+<div class="sim" id="gkt-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>땅속 부엌: 얼마나 묻혀야 기름이 되나</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>1km에 오르는 온도(지온 경사)<output id="gkt-g-out"></output><input id="gkt-g" type="range" min="15" max="60" step="0.1" value="25.1" /></label>
+      <label>근원암이 묻힌 깊이<output id="gkt-d-out"></output><input id="gkt-d" type="range" min="0" max="10" step="0.1" value="3" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 130" role="img" aria-label="깊이에 따라 기름과 가스가 나오는 구간"><g id="gkt-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>온도</span><strong id="gkt-t"></strong></div>
+      <div><span>상태</span><strong id="gkt-s"></strong></div>
+      <div><span>기름이 나오는 깊이</span><strong id="gkt-o"></strong></div>
+      <div><span>가스까지 끝나는 깊이</span><strong id="gkt-e"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>처음 값은 한국의 평균 지온 경사다. 기름의 부엌이 2~4km쯤에 놓인다.</li>
+      <li>지온 경사를 40으로 올려 보자. 부엌이 얕아지고 얇아진다. 뜨거운 분지에서는 얕은 곳에서 가스가 나오지만 기름 구간은 좁다.</li>
+      <li>깊이를 7km로 내려 보자. 가스만 남는다. 깊이 묻힌 늙은 분지가 가스 산지가 되는 까닭이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사. 땅 위 온도 12°C, 지온 경사가 깊이와 상관없이 같고, 기름 60~120°C · 가스 200°C까지라는 어림값을 썼다. 실제로는 묻힌 시간과 유기물의 종류에 따라 온도 띠가 움직인다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from './kit';
+  if (document.getElementById('gkt-sim')) {
+    const G = inp('gkt-g'), D = inp('gkt-d');
+    const upd = () => {
+      const g0 = +G.value, d = +D.value, T = 12 + g0 * d, at = (x: number) => (x - 12) / g0;
+      $('gkt-g-out').textContent = `${g0.toFixed(1)}°C`; $('gkt-d-out').textContent = `${d.toFixed(1)}km`;
+      $('gkt-t').textContent = `${num(T)}°C`;
+      $('gkt-s').textContent = T < 60 ? '덜 익었다' : T <= 120 ? '기름' : T <= 200 ? '가스' : '다 탔다';
+      $('gkt-o').textContent = `${num(at(60), 1)}~${num(at(120), 1)}km`; $('gkt-e').textContent = `${num(at(200), 1)}km`;
+      const g = $('gkt-draw'); g.innerHTML = '';
+      const X = (k: number) => 20 + Math.min(k, 10) / 10 * 580;
+      ([[0, at(60), 'var(--surface-2)', '덜 익음'], [at(60), at(120), 'var(--money)', '기름'], [at(120), at(200), 'var(--check)', '가스'], [at(200), 10, 'var(--ink-3)', '끝']] as [number, number, string, string][]).forEach(([a, b, c, n]) => {
+        const w = X(b) - X(a); if (w <= 0) return;
+        g.appendChild(el('rect', { x: X(a), y: 40, width: w, height: 34, fill: c, opacity: .75 }));
+        if (w > 34) g.appendChild(el('text', { x: X(a) + w / 2, y: 30, 'text-anchor': 'middle' }, n));
+      });
+      for (let k = 0; k <= 10; k += 2) g.appendChild(el('text', { x: X(k), y: 94, 'text-anchor': 'middle' }, `${k}km`));
+      g.appendChild(el('line', { x1: X(d), y1: 34, x2: X(d), y2: 104, stroke: 'var(--qday)', 'stroke-width': 3 }));
+      g.appendChild(el('text', { x: Math.max(50, Math.min(X(d), 560)), y: 120, 'text-anchor': 'middle' }, `근원암 ${num(T)}°C`));
+    };
+    [G, D].forEach((x) => x.addEventListener('input', upd)); upd();
+  }
+</script>
