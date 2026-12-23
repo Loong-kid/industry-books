@@ -1,0 +1,90 @@
+---
+// 스칸듐 책: 연료전지 · 합금 수요와 켜고 끄는 공급 줄로 세계와 중국 밖의 수급을 견준다.
+---
+<div class="sim" id="scdb-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>스칸듐 수급: 줄을 켜고 꺼 보자</h4>
+  </div>
+  <div class="sim-body">
+    <div class="scdb-btns sca-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>연료전지(한 해 GW)<output id="scdb-g-out"></output><input id="scdb-g" type="range" min="0" max="25" step="0.1" value="1.2" /></label>
+      <label>1GW에 드는 산화스칸듐(톤)<output id="scdb-k-out"></output><input id="scdb-k" type="range" min="3" max="100" step="1" value="34" /></label>
+      <label>알루미늄 합금(톤)<output id="scdb-a-out"></output><input id="scdb-a" type="range" min="2" max="200" step="1" value="12" /></label>
+      <label>칩 표적 · 그 밖(톤)<output id="scdb-o-out"></output><input id="scdb-o" type="range" min="1" max="30" step="1" value="5" /></label>
+    </div>
+    <div class="sca-scroll"><svg viewBox="0 0 620 210" role="img" aria-label="수요, 중국 밖 공급, 세계 공급을 쌓은 가로 막대"><g id="scdb-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>수요 합계</span><strong id="scdb-d"></strong></div>
+      <div><span>중국 밖 공급</span><strong id="scdb-s"></strong></div>
+      <div><span>세계 공급</span><strong id="scdb-w"></strong></div>
+      <div><span>중국 밖 공급만으로는</span><strong id="scdb-n"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"2025년쯤"에서는 세계로는 남고 중국 밖으로는 크게 모자란다. 두 말이 함께 참이다.</li>
+      <li>"2030년대 초"를 누르고 아래의 공급 줄을 하나씩 꺼 보자. 어느 하나가 늦어지면 얼마나 비는지 보인다.</li>
+      <li>연료전지 칸을 0으로 내려 보자. 새 광산 하나만 돌아도 물량이 남는다. <strong>새 광산들은 사실상 연료전지에 건 내기다.</strong></li>
+      <li>1GW에 드는 양을 34톤에서 5톤으로 내려 보자. 전해질이 얇아지는 것이 광산 하나를 새로 여는 것보다 크게 시장을 바꾼다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 공급 줄은 발표된 설비 크기이고 실제 생산이 아니다. 중국 산화물 65톤과 중국 밖 10톤은 OnG의 2026년 어림, 중국 중간재 · 재고 80톤은 후난 오리엔탈 사장의 말에서 옮긴 가정, 니켈 공장 회수 100톤은 OnG가 "수백 톤도 가능"이라고 한 것의 일부다. 수요는 모두 중국 밖에서 생긴다고 단순하게 보았다.</p>
+</div>
+<style is:global>
+  #scdb-sim svg { width: 100%; height: auto; display: block; }
+  #scdb-sim .sca-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #scdb-sim svg { min-width: 540px; } }
+  #scdb-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #scdb-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #scdb-sim .sca-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #scdb-sim .sca-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #scdb-sim .sca-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('scdb-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('scdb-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['g', 'k', 'a', 'o'];
+    const box = root.querySelector('.scdb-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    const SUP: [string, number, number, boolean][] = [['중국 산화물', 65, 1, true], ['중국 중간재 · 재고', 80, 1, false], ['중국 밖 지금', 10, 0, true], ['소렐트레이시 증설', 6, 0, false], ['시어스턴', 60, 0, false], ['엘크크리크', 100, 0, false], ['닌건 · 버라', 78, 0, false], ['니켈 공장 회수', 100, 1, false]];
+    const on = SUP.map((s) => s[3]);
+    const row = document.createElement('div'); row.className = 'sca-btns'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', '공급 줄 켜고 끄기');
+    const tg = SUP.map(([n, q], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${n} ${q}톤`; b.addEventListener('click', () => { on[i] = !on[i]; upd(); }); row.appendChild(b); return b; });
+    root.querySelector('.sim-controls')!.after(row);
+    presets([['2025년쯤', [1.2, 34, 12, 5]], ['2030년대 초', [5, 34, 40, 12]], ['얇은 전해질', [5, 5, 40, 12]], ['연료전지 없이', [0, 34, 60, 12]]]);
+    const SETS = [[0, 2], [0, 2, 3, 4, 5], [0, 2, 3, 4, 5], [0, 2, 3, 4]];
+    box.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { on.forEach((_, j) => { on[j] = SETS[i].includes(j); }); upd(); }));
+    function upd() {
+      const G = val('g'), k = val('k'), a = val('a'), o = val('o');
+      $('g-out').textContent = `${num(G, 1)}GW`; $('k-out').textContent = `${num(k)}톤`; $('a-out').textContent = `${num(a)}톤`; $('o-out').textContent = `${num(o)}톤`;
+      tg.forEach((b, i) => b.setAttribute('aria-pressed', String(on[i])));
+      const f = G * k, d = f + a + o;
+      const w = SUP.reduce((s, x, i) => s + (on[i] ? x[1] : 0), 0), out = SUP.reduce((s, x, i) => s + (on[i] && !x[2] ? x[1] : 0), 0);
+      $('d').textContent = `약 ${num(d)}톤`; $('s').textContent = `${num(out)}톤`; $('w').textContent = `${num(w)}톤`;
+      $('n').textContent = out >= d ? `${num(out - d)}톤 남는다` : `${num(d - out)}톤 모자란다`;
+      g.innerHTML = '';
+      const max = Math.max(120, d, w) * 1.1, S = (v: number) => (v / max) * 470;
+      const bar = (y: number, name: string, parts: [number, string, number][], tot: number) => {
+        add('text', { x: 92, y: y + 24, 'text-anchor': 'end' }, name);
+        let x = 102; parts.forEach(([v, c, op]) => { if (v > 0) { add('rect', { x, y, width: Math.max(1, S(v) - 1), height: 38, rx: 2, fill: c, opacity: op }); x += S(v); } });
+        add('text', { x: Math.min(x + 6, 575), y: y + 24, class: 'big' }, `${num(tot)}`);
+      };
+      bar(10, '수요', [[f, 'var(--qday)', 0.8], [a, 'var(--qday)', 0.5], [o, 'var(--qday)', 0.28]], d);
+      bar(64, '중국 밖 공급', SUP.filter((s, i) => on[i] && !s[2]).map((s, i) => [s[1], 'var(--accent)', i % 2 ? 0.5 : 0.8] as [number, string, number]), out);
+      bar(118, '세계 공급', [...SUP.filter((s, i) => on[i] && !s[2]).map((s, i) => [s[1], 'var(--accent)', i % 2 ? 0.5 : 0.8] as [number, string, number]), ...SUP.filter((s, i) => on[i] && s[2]).map((s, i) => [s[1], 'var(--ink-3)', i % 2 ? 0.45 : 0.7] as [number, string, number])], w);
+      add('line', { x1: 102 + S(d), x2: 102 + S(d), y1: 6, y2: 162, stroke: 'var(--qday)', 'stroke-dasharray': '4 4' });
+      add('text', { x: 102, y: 184 }, '수요: 진한 쪽부터 연료전지, 합금, 칩 · 그 밖'); add('text', { x: 102, y: 201 }, '공급: 색이 있는 칸이 중국 밖, 회색이 중국과 중국계(톤)');
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

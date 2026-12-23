@@ -1,0 +1,81 @@
+---
+// 스칸듐 책: 스칸듐 함량 · 산화물 값 · 감량으로, 덜어 낸 1kg에 드는 값을 셈해 산업마다 낼 수 있는 값과 견준다.
+---
+<div class="sim" id="scda-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>스칸듐을 넣을까: 1kg을 덜어 내는 값</h4>
+  </div>
+  <div class="sim-body">
+    <div class="scda-btns sca-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>스칸듐 함량(무게 %)<output id="scda-s-out"></output><input id="scda-s" type="range" min="0.05" max="0.7" step="0.01" value="0.2" /></label>
+      <label>산화스칸듐 값(달러/kg)<output id="scda-p-out"></output><input id="scda-p" type="range" min="400" max="6500" step="20" value="900" /></label>
+      <label>부품 무게를 줄이는 비율(%)<output id="scda-w-out"></output><input id="scda-w" type="range" min="2" max="20" step="1" value="10" /></label>
+    </div>
+    <div class="sca-scroll"><svg viewBox="0 0 620 150" role="img" aria-label="로그 눈금 위에 산업마다 1kg 감량에 낼 수 있는 값의 띠와 계산한 값의 표시"><g id="scda-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>합금 1톤에 더 드는 돈</span><strong id="scda-c"></strong></div>
+      <div><span>덜어 낸 1kg당</span><strong id="scda-k"></strong></div>
+      <div><span>낼 만한 곳</span><strong id="scda-v"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>중국 안 값(920달러)에서 시작하자. 1kg을 덜어 내는 데 30달러쯤이다. 자동차의 띠에서는 벗어나 있고 여객기의 띠보다는 한참 아래다.</li>
+      <li>"중국 밖 값"을 누르자. 표시가 오른쪽으로 세 배 옮겨 가 100달러쯤이 된다. 여객기는 아직 낼 만하지만 여유가 줄고, 자동차는 더 멀어진다.</li>
+      <li>"자동차용 저스칸듐"을 누르자. 함량을 0.05%로 줄여도 감량 효과가 작으면 1kg당 값은 잘 내려가지 않는다. <strong>함량과 감량이 함께 줄면 제자리</strong>이기 때문이다.</li>
+      <li>감량을 10%에서 3%로 내려 보자. 이미 강한 합금에 넣어 얻는 것이 적으면 같은 돈이 몇 배로 비싸진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 더 드는 돈 = 스칸듐 무게 × (1.534 ÷ 0.9 × 산화물 값 + 가공비 300달러/kg). 덜어 낸 무게 = 새 합금 1톤 × 감량 ÷ (1 − 감량). 산업마다의 띠(자동차 3~10, 여객기 200~1,000, 전투기 · 위성 2,000~10,000달러)는 자릿수를 보이기 위한 이 책의 가정이다. 인증 · 시험 비용과 공급 위험은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #scda-sim svg { width: 100%; height: auto; display: block; }
+  #scda-sim .sca-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #scda-sim svg { min-width: 540px; } }
+  #scda-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #scda-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #scda-sim .sca-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #scda-sim .sca-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #scda-sim .sca-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('scda-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('scda-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['s', 'p', 'w'];
+    const box = root.querySelector('.scda-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    const X = (v: number) => 20 + 580 * Math.log10(Math.max(1, Math.min(20000, v))) / Math.log10(20000);
+    const BANDS: [string, number, number][] = [['자동차', 3, 10], ['여객기', 200, 1000], ['전투기 · 위성', 2000, 10000]];
+    presets([['중국 안 값', [0.2, 920, 10]], ['중국 밖 값', [0.2, 3000, 10]], ['3D 프린팅 가루', [0.66, 920, 20]], ['자동차용 저스칸듐', [0.05, 920, 3]]]);
+    function upd() {
+      const s = val('s'), p = val('p'), w = val('w') / 100;
+      $('s-out').textContent = `${num(s, 2)}%`; $('p-out').textContent = `${num(p)}달러`; $('w-out').textContent = `${num(w * 100)}%`;
+      const c = s * 10 * ((1.534 / 0.9) * p + 300), k = c / ((1000 * w) / (1 - w));
+      $('c').textContent = `약 ${sig(c)}달러`; $('k').textContent = `약 ${sig(k)}달러`;
+      const ok = BANDS.filter((b) => b[2] >= k).map((b) => b[0]);
+      $('v').textContent = ok.length ? ok.join(', ') : '없음';
+      g.innerHTML = '';
+      BANDS.forEach(([n, a, b]) => {
+        const on = b >= k;
+        add('rect', { x: X(a), y: 48, width: X(b) - X(a), height: 44, rx: 5, fill: on ? 'var(--accent)' : 'var(--ink-3)', opacity: on ? 0.35 : 0.18 });
+        add('text', { x: (X(a) + X(b)) / 2, y: 40, 'text-anchor': 'middle' }, n);
+      });
+      add('line', { x1: 20, x2: 600, y1: 100, y2: 100, stroke: 'var(--ink-3)' });
+      [1, 10, 100, 1000, 10000].forEach((t) => { add('line', { x1: X(t), x2: X(t), y1: 100, y2: 106, stroke: 'var(--ink-3)' }); add('text', { x: X(t), y: 121, 'text-anchor': 'middle' }, `${num(t)}달러`); });
+      add('line', { x1: X(k), x2: X(k), y1: 26, y2: 100, stroke: 'var(--qday)', 'stroke-width': 3 });
+      add('text', { x: X(k), y: 18, 'text-anchor': 'middle', class: 'big' }, `${sig(k)}달러`);
+      add('text', { x: 600, y: 143, 'text-anchor': 'end' }, '1kg을 덜어 내는 값(로그 눈금)');
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

@@ -38,7 +38,7 @@ const stack = book.stack;
         <div class="num-card">
           <div class="v">{k.value}{k.unit && <small>{k.unit}</small>}</div>
           <div class="l">{k.label}</div>
-          <div class="s"><span class={`badge ${k.level}`}>{levelText[k.level]}</span> {k.source} · {k.asOf}</div>
+          <div class="s">{k.level && <span class={`badge ${k.level}`}>{levelText[k.level]}</span>} {k.source} · {k.asOf}</div>
         </div>
       ))}
     </div>

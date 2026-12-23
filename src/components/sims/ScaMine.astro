@@ -1,0 +1,89 @@
+---
+// 스칸듐 책: 산화스칸듐 값 · 투자액 · 판매량 · 원가로 전용 광산의 순현재가치와 버티는 값을 셈한다.
+---
+<div class="sim" id="scdm-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>스칸듐 광산은 어느 값에서 버티나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="scdm-btns sca-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>산화스칸듐 값(달러/kg)<output id="scdm-p-out"></output><input id="scdm-p" type="range" min="500" max="6000" step="20" value="3000" /></label>
+      <label>투자액(백만 달러)<output id="scdm-k-out"></output><input id="scdm-k" type="range" min="80" max="600" step="2" value="322" /></label>
+      <label>한 해에 파는 양(톤)<output id="scdm-q-out"></output><input id="scdm-q" type="range" min="10" max="60" step="1" value="60" /></label>
+      <label>현금 원가(달러/kg)<output id="scdm-c-out"></output><input id="scdm-c" type="range" min="300" max="1200" step="2" value="534" /></label>
+      <label>요구 수익률(%)<output id="scdm-r-out"></output><input id="scdm-r" type="range" min="4" max="16" step="0.5" value="8" /></label>
+    </div>
+    <div class="sca-scroll"><svg viewBox="0 0 620 236" role="img" aria-label="값에 따른 순현재가치 직선과 중국 안 값, 중국 밖 값의 세로선"><g id="scdm-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>순현재가치</span><strong id="scdm-v"></strong></div>
+      <div><span>요구 수익률을 채우는 값</span><strong id="scdm-b"></strong></div>
+      <div><span>이미 지었다면 계속 돌리는 값</span><strong id="scdm-m"></strong></div>
+      <div><span>한 해 현금(세금 전)</span><strong id="scdm-w"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"11월 투자액"은 투자 확정 때 알려진 숫자다. 미국에서 부르는 3,000달러면 넉넉히 남는다.</li>
+      <li>값을 920달러로 내려 보자. 순현재가치는 크게 마이너스지만 현금 원가보다는 높다. <strong>지은 광산은 계속 돌고, 투자자는 잃는다.</strong></li>
+      <li>"절반만 팔림"을 누르자. 세계 소비가 60톤인 시장에서 가장 있을 법한 어려움이다. 버티는 값이 1,800달러를 넘는다.</li>
+      <li>요구 수익률을 8%에서 5%로 내려 보자. 정부의 싼 대출이 버티는 값을 200달러쯤 낮춘다. 정부가 광산을 만드는 방식이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 두 해에 나눠 투자하고 32년 동안 같은 양을 판다. 매출에서 로열티 6.5%(주정부 4% + 민간 2.5%)를 빼고, 투자액을 20년에 나눠 비용으로 잡은 뒤 이익에 세금 30%를 매긴다. 투자액 1억 2,000만 달러를 넣으면 2,000 · 3,000 · 4,000달러에서 회사 공시의 순현재가치(4억 9,000만 · 8억 9,000만 · 12억 8,800만 달러)보다 7% 안쪽으로 낮게 나온다. 적게 팔 때 1kg당 원가가 오르는 것은 넣지 않아 실제는 더 나쁘다.</p>
+</div>
+<style is:global>
+  #scdm-sim svg { width: 100%; height: auto; display: block; }
+  #scdm-sim .sca-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #scdm-sim svg { min-width: 540px; } }
+  #scdm-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #scdm-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #scdm-sim .sca-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #scdm-sim .sca-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #scdm-sim .sca-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('scdm-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('scdm-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['p', 'k', 'q', 'c', 'r'];
+    const box = root.querySelector('.scdm-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['11월 투자액', [3000, 322, 60, 534, 8]], ['3월 조사', [3000, 120, 60, 534, 8]], ['중국 안 값', [920, 322, 60, 534, 8]], ['절반만 팔림', [3000, 322, 30, 534, 8]]]);
+    const npv = (p: number, k: number, q: number, c: number, r: number) => {
+      let v = 0; for (let y = 1; y <= 2; y++) v -= k / 2 / Math.pow(1 + r, y);
+      for (let y = 1; y <= 32; y++) { const e = (q * 1000 * (p * 0.935 - c)) / 1e6; const tax = Math.max(0, e - (y <= 20 ? k / 20 : 0)) * 0.3; v += (e - tax) / Math.pow(1 + r, y + 2); }
+      return v;
+    };
+    const money = (v: number) => `${v < 0 ? '-' : ''}${num(Math.abs(v) / 100, 1)}억 달러`;
+    function upd() {
+      const p = val('p'), k = val('k'), q = val('q'), c = val('c'), r = val('r') / 100;
+      $('p-out').textContent = `${num(p)}달러`; $('k-out').textContent = `${num(k)}`; $('q-out').textContent = `${num(q)}톤`; $('c-out').textContent = `${num(c)}달러`; $('r-out').textContent = `${num(r * 100, 1)}%`;
+      const v = npv(p, k, q, c, r);
+      let lo = 100, hi = 60000; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (npv(m, k, q, c, r) > 0) hi = m; else lo = m; }
+      $('v').textContent = money(v); $('b').textContent = `약 ${num(Math.round(hi / 10) * 10)}달러`; $('m').textContent = `약 ${num(Math.round(c / 0.935 / 10) * 10)}달러`; $('w').textContent = money((q * 1000 * (p * 0.935 - c)) / 1e6);
+      g.innerHTML = '';
+      const L = 64, Rr = 606, T = 20, B = 196, vmax = Math.max(500, npv(6000, k, q, c, r)), vmin = Math.min(-200, npv(400, k, q, c, r));
+      const X = (x: number) => L + ((x - 400) / 5600) * (Rr - L), Y = (y: number) => B - ((y - vmin) / (vmax - vmin)) * (B - T);
+      add('line', { x1: L, x2: Rr, y1: Y(0), y2: Y(0), stroke: 'var(--ink-3)' });
+      add('text', { x: L - 6, y: Y(0) + 4, 'text-anchor': 'end' }, '0');
+      add('text', { x: L - 6, y: T + 6, 'text-anchor': 'end' }, `${num(vmax / 100, 0)}억`);
+      [1000, 2000, 3000, 4000, 5000, 6000].forEach((t) => add('text', { x: X(t), y: B + 18, 'text-anchor': 'middle' }, num(t)));
+      add('text', { x: Rr, y: B + 36, 'text-anchor': 'end' }, '산화스칸듐 값(달러/kg)'); add('text', { x: L, y: B + 36 }, '세로: 순현재가치(달러)');
+      ([[920, '중국 안'], [3000, '중국 밖']] as [number, string][]).forEach(([x, t]) => { add('line', { x1: X(x), x2: X(x), y1: T, y2: B, stroke: 'var(--ink-3)', 'stroke-dasharray': '4 4' }); add('text', { x: X(x) + 5, y: T + 8 }, t); });
+      let d = ''; for (let x = 400; x <= 6000; x += 100) d += `${d ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(npv(x, k, q, c, r)).toFixed(1)} `;
+      add('path', { d, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.5 });
+      if (hi < 6000) { add('circle', { cx: X(hi), cy: Y(0), r: 4.5, fill: 'var(--bg)', stroke: 'var(--accent)', 'stroke-width': 2 }); }
+      add('circle', { cx: X(p), cy: Y(v), r: 7, fill: 'var(--qday)' });
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

@@ -33,7 +33,7 @@
 | 반도체 | [자동차 칩과 MCU](https://loong-kid.github.io/industry-books/autochip/) | 창문을 올리는 10센트 칩에서 스스로 달리는 두뇌까지, 차를 움직이는 작은 컴퓨터 50년 |
 | 반도체 | [아날로그와 전력관리 칩](https://loong-kid.github.io/industry-books/analog/) | 밥 와이들러의 증폭기에서 GPU 심장의 1,000암페어까지, 작아지지 않는 칩 60년 |
 | 반도체 | [HDD와 낸드의 역사](https://loong-kid.github.io/industry-books/storage/) | 자기 원판에서 400층 낸드까지, 저장장치 70년 |
-| 광물과 금속 | [광산에서 금속까지](https://loong-kid.github.io/industry-books/mining/) | 광물 개요. 돌 1톤에서 금속 1톤까지, 그리고 원소 35개의 지도 |
+| 광물과 금속 | [광산에서 금속까지](https://loong-kid.github.io/industry-books/mining/) | 광물 개요. 돌 1톤에서 금속 1톤까지, 그리고 원소 36개의 지도 |
 | 광물과 금속 | [지질학](https://loong-kid.github.io/industry-books/geology/) | 바탕 지질학. 왜 거기에 묻혀 있나, 북한산 화강암이 들려주는 46억 년 |
 | 광물과 금속 | [보석](https://loong-kid.github.io/industry-books/gems/) | 1센트에서 119만 달러까지, 같은 루비의 1억 배 |
 | 광물과 금속 | [석회석과 시멘트](https://loong-kid.github.io/industry-books/cement/) | 1kg에 92원짜리 돌이 인류가 만든 물건의 절반이 되기까지 |
@@ -45,6 +45,7 @@
 | 광물과 금속 | [코발트](https://loong-kid.github.io/industry-books/cobalt/) | 구리와 니켈의 부산물, 31만 톤과 쿼터 9만 6,600톤 |
 | 광물과 금속 | [크로뮴](https://loong-kid.github.io/industry-books/chromium/) | 녹슬지 않는 강철의 10.5%, 5,100만 톤과 남아공의 전기 요금 |
 | 광물과 금속 | [망가니즈](https://loong-kid.github.io/industry-books/manganese/) | 강철 1톤에 10kg, 산소가 쌓은 검은 띠에서 배터리 양극까지 |
+| 광물과 금속 | [스칸듐](https://loong-kid.github.io/industry-books/scandium/) | 납보다 흔한데 한 해 80톤, 폐액에서 건져 연료전지 · 전투기 합금 · 전화기 필터로 |
 | 광물과 금속 | [갈륨](https://loong-kid.github.io/industry-books/gallium/) | 손에서 녹는 금속, 알루미나 공장의 부산물에서 칩 · 자석 · 레이더까지 |
 | 광물과 금속 | [저마늄](https://loong-kid.github.io/industry-books/germanium/) | 예언된 원소, 첫 트랜지스터에서 광섬유 · 열화상 렌즈 · 위성 태양전지까지 |
 | 광물과 금속 | [인듐](https://loong-kid.github.io/industry-books/indium/) | 남색 선의 금속, 액정의 투명 전극에서 AI 광통신 레이저까지 |

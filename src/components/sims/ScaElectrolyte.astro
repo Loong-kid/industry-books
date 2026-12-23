@@ -1,0 +1,78 @@
+---
+// 스칸듐 책: 전해질 두께 · 출력 · 수율 · 회수율로 1kW에 드는 산화스칸듐과 한 해 필요량을 셈한다.
+---
+<div class="sim" id="scde-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>연료전지 1GW에 스칸듐 몇 톤</h4>
+  </div>
+  <div class="sim-body">
+    <div class="scde-btns sca-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>전해질 두께(µm)<output id="scde-t-out"></output><input id="scde-t" type="range" min="10" max="200" step="5" value="100" /></label>
+      <label>1cm²당 출력(W)<output id="scde-d-out"></output><input id="scde-d" type="range" min="0.1" max="0.6" step="0.01" value="0.25" /></label>
+      <label>공정 수율(%)<output id="scde-y-out"></output><input id="scde-y" type="range" min="50" max="95" step="1" value="75" /></label>
+      <label>헌 판 · 부스러기에서 되찾는 몫(%)<output id="scde-r-out"></output><input id="scde-r" type="range" min="0" max="60" step="5" value="0" /></label>
+      <label>한 해 새로 만드는 연료전지(GW)<output id="scde-g-out"></output><input id="scde-g" type="range" min="0.1" max="25" step="0.1" value="2" /></label>
+      <label>산화스칸듐 값(달러/kg)<output id="scde-p-out"></output><input id="scde-p" type="range" min="400" max="6500" step="20" value="900" /></label>
+    </div>
+    <div class="sca-scroll"><svg viewBox="0 0 620 150" role="img" aria-label="한 해 필요한 산화스칸듐과 2025년 세계 소비 · 생산을 견준 가로 막대"><g id="scde-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>1kW에 사야 하는 산화스칸듐</span><strong id="scde-k"></strong></div>
+      <div><span>한 해에</span><strong id="scde-n"></strong></div>
+      <div><span>2025년 세계 소비(60톤)의</span><strong id="scde-x"></strong></div>
+      <div><span>1kW당 원료 값</span><strong id="scde-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 11장의 셈이다. 2GW만 만들어도 2025년 세계 소비를 넘는다.</li>
+      <li>"25GW"를 누르자. 블룸이 감당할 수 있다고 말한 크기다. 이 두께라면 800톤이 넘어 2025년 세계 생산의 열 배다. 그 말이 맞으려면 두께나 출력이 이 가정과 크게 달라야 한다.</li>
+      <li>"얇은 판"을 누르자. 두께 15µm면 25GW에도 130톤 안쪽이다. <strong>논쟁의 답이 두께 하나에 달려 있다.</strong></li>
+      <li>되찾는 몫을 올려 보자. 필요한 양이 그만큼 줄지만, 빨리 크는 시장에서는 돌아올 헌 판이 적어 이 칸을 크게 올리기 어렵다(19장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 1kW에 드는 산화스칸듐 = (1,000 ÷ 출력) cm² × 두께 × 밀도 5.7g/cm³ × 11.06%(10mol%) ÷ 수율 × (1 − 되찾는 몫). 두께 100µm와 1장 25W(100cm²)는 헌터브룩이 블룸의 2021년 자료에서 옮긴 값이고, 수율은 같은 보고서의 65~85% 사이다. 이미 설치된 기계의 교체분은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #scde-sim svg { width: 100%; height: auto; display: block; }
+  #scde-sim .sca-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #scde-sim svg { min-width: 540px; } }
+  #scde-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #scde-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #scde-sim .sca-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #scde-sim .sca-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #scde-sim .sca-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('scde-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('scde-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['t', 'd', 'y', 'r', 'g', 'p'];
+    const box = root.querySelector('.scde-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['11장의 셈', [100, 0.25, 75, 0, 2, 900]], ['25GW', [100, 0.25, 75, 0, 25, 900]], ['얇은 판 25GW', [15, 0.25, 75, 0, 25, 900]], ['두껍고 느린 판', [150, 0.2, 65, 0, 2, 3000]]]);
+    function upd() {
+      const t = val('t'), d = val('d'), y = val('y') / 100, r = val('r') / 100, G = val('g'), p = val('p');
+      $('t-out').textContent = `${num(t)}µm`; $('d-out').textContent = `${num(d, 2)}W`; $('y-out').textContent = `${num(y * 100)}%`; $('r-out').textContent = `${num(r * 100)}%`; $('g-out').textContent = `${num(G, 1)}GW`; $('p-out').textContent = `${num(p)}달러`;
+      const k = ((1000 / d) * t * 1e-4 * 5.7 * 0.1106 / y) * (1 - r), n = k * G;
+      $('k').textContent = `약 ${num(k, k < 10 ? 1 : 0)}g`; $('n').textContent = `약 ${num(n, n < 10 ? 1 : 0)}톤`; $('x').textContent = `${num(n / 60, 1)}배`; $('c').textContent = `약 ${num((k * p) / 1000, 0)}달러`;
+      g.innerHTML = '';
+      const max = Math.max(100, n * 1.12), W = (v: number) => (v / max) * 420;
+      ([['이 가정의 수요', n, 'var(--qday)'], ['2025년 소비', 60, 'var(--accent)'], ['2025년 생산', 80, 'var(--ink-3)']] as [string, number, string][]).forEach(([l, v, c], i) => {
+        const yy = 18 + i * 42;
+        add('text', { x: 112, y: yy + 19, 'text-anchor': 'end' }, l);
+        add('rect', { x: 122, y: yy, width: Math.max(1.5, W(v)), height: 28, rx: 4, fill: c, opacity: 0.75 });
+        add('text', { x: 130 + W(v), y: yy + 19, class: 'big' }, `${num(v, v < 10 ? 1 : 0)}톤`);
+      });
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

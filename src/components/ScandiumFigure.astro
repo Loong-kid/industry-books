@@ -1,0 +1,127 @@
+---
+// 스칸듐 책의 개념도. mode: routes(세 산업의 덤) · precip(Al3Sc와 전위) · sofc(산소 빈자리) · baw(무른 결정과 압전)
+interface Props { mode: 'routes' | 'precip' | 'sofc' | 'baw' }
+const { mode } = Astro.props;
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="sf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const C = (x: number, y: number, r: number, c: string) => `<circle class="${c}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'sf-ln') => `<line class="${c}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+const head = (x1: number, y1: number, x2: number, y2: number, c = 'sf-ah') => {
+  const a = Math.atan2(y2 - y1, x2 - x1), p = (s: number) => `${(x2 - 8 * Math.cos(a + 0.45 * s)).toFixed(1)} ${(y2 - 8 * Math.sin(a + 0.45 * s)).toFixed(1)}`;
+  return `<path class="${c}" d="M${x2.toFixed(1)} ${y2.toFixed(1)} L${p(1)} L${p(-1)} Z"/>`;
+};
+const arrow = (x1: number, y1: number, x2: number, y2: number, c = 'sf-ln', h = 'sf-ah') => L(x1, y1, x2, y2, c) + head(x1, y1, x2, y2, h);
+let svg = '', vb = '0 0 640 240', aria = '', cap = '';
+
+if (mode === 'routes') {
+  vb = '0 0 640 318'; aria = '티타늄, 니켈, 알루미늄 공장이 본업의 제품을 만들고 남긴 찌꺼기에서 스칸듐을 모으는 흐름';
+  const rows = [
+    ['티타늄 광석', '안료 공장', '흰 안료', '묽은 폐산', '이미 녹아 있다'],
+    ['니켈 광석', '고압 산 침출', '니켈 · 코발트', '빈액 · 중간재', '이미 녹아 있다'],
+    ['보크사이트', '알루미나 공장', '알루미나', '붉은 진흙', '새로 녹여야 한다'],
+  ];
+  rows.forEach(([o, f, p, w, n], i) => {
+    const y = 52 + i * 84;
+    svg += R(14, y, 88, 36, 'sf-box') + T(58, y + 23, o, 'sm', 'middle') + arrow(102, y + 18, 124, y + 18);
+    svg += R(126, y, 100, 36, 'sf-box') + T(176, y + 23, f, 'sm', 'middle');
+    svg += arrow(176, y, 176, y - 16) + T(186, y - 8, `본업: ${p}`, 'xs');
+    svg += arrow(226, y + 18, 252, y + 18, 'sf-hot', 'sf-hh') + R(254, y, 104, 36, i === 2 ? 'sf-dash' : 'sf-hotbox') + T(306, y + 23, w, 'sm', 'middle') + T(306, y + 52, n, 'xs', 'middle');
+    svg += arrow(358, y + 18, 422, 136 + (i - 1) * 16 + 18, 'sf-acc', 'sf-ha');
+  });
+  svg += R(424, 112, 92, 84, 'sf-key') + T(470, 142, '골라 붙잡기', 'sm', 'middle') + T(470, 160, '철 떼기', 'sm', 'middle') + T(470, 178, '굽기', 'sm', 'middle');
+  svg += arrow(516, 154, 542, 154, 'sf-acc', 'sf-ha') + R(544, 126, 84, 56, 'sf-key') + T(586, 150, '산화', 'b', 'middle') + T(586, 168, '스칸듐', 'b', 'middle');
+  svg += T(320, 306, '캐고 부수고 녹이는 값은 본업이 낸다. 스칸듐은 붙잡는 값만 낸다', 'sm', 'middle');
+  cap = '붉은 칸이 스칸듐이 모이는 자리다. 진흙(점선)은 양이 가장 많지만 다시 산에 녹이는 단계가 하나 더 있다.';
+} else if (mode === 'precip') {
+  vb = '0 0 640 268'; aria = '왼쪽은 큰 알갱이 몇 개 사이로 전위가 빠져나가고, 오른쪽은 작은 알갱이가 촘촘해서 전위가 번번이 걸린다';
+  svg += R(14, 34, 296, 184, 'sf-metal', 8) + R(330, 34, 296, 184, 'sf-metal', 8);
+  svg += T(162, 24, '큰 알갱이 몇 개', 'b', 'middle') + T(478, 24, '작은 알갱이 촘촘히(Al₃Sc)', 'b', 'middle');
+  [[92, 84], [104, 172], [222, 128]].forEach(([x, y]) => { svg += C(x, y, 19, 'sf-pt'); });
+  svg += `<path class="sf-dis" d="M60 40 C64 62 70 66 74 74"/><path class="sf-dis" d="M110 98 C196 104 196 150 122 160"/><path class="sf-dis" d="M88 184 C76 196 72 204 70 214"/>`;
+  svg += arrow(178, 128, 200, 100, 'sf-acc', 'sf-ha') + T(238, 76, '넓은 틈으로', 'sm', 'middle') + T(238, 92, '빠져나간다', 'sm', 'middle');
+  const pts: [number, number][] = [];
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 9; c++) pts.push([352 + c * 32 + (r % 2 ? 14 : 0) + ((r * 7 + c * 5) % 7) - 3, 50 + r * 30 + ((r * 3 + c * 11) % 9) - 4]);
+  pts.filter(([x]) => x < 618).forEach(([x, y]) => { svg += C(x, y, 5, 'sf-pt'); });
+  const col = pts.filter((_, i) => i % 9 === 2);
+  let d = `M${col[0][0]} 36 L${col[0][0]} ${col[0][1]}`;
+  col.forEach(([x, y], i) => { if (!i) return; const [px, py] = col[i - 1]; d += ` Q${((px + x) / 2 + 13).toFixed(1)} ${((py + y) / 2).toFixed(1)} ${x} ${y}`; });
+  d += ` L${col[5][0]} 216`;
+  svg += `<path class="sf-dis" d="${d}"/>`;
+  svg += T(162, 240, '전위(붉은 선)가 오른쪽으로 움직이면 금속이 휜다', 'sm', 'middle') + T(478, 240, '자리마다 붙들려 조금밖에 휘지 못한다', 'sm', 'middle');
+  svg += T(320, 262, '넣은 스칸듐의 무게가 같아도 알갱이가 작을수록 걸리는 곳이 많다', 'xs', 'middle');
+  cap = '실제 알갱이는 지름이 몇 나노미터이고 훨씬 더 촘촘하다. 뜨거워져 알갱이가 뭉치면 오른쪽 그림이 왼쪽으로 바뀐다. 스칸듐 알갱이는 이 변화가 느리다.';
+} else if (mode === 'sofc') {
+  vb = '0 0 640 330'; aria = '지르코니아 결정의 산소 빈자리를 따라 산소 이온이 공기 쪽에서 연료 쪽으로 건너가고, 전자는 바깥 전선으로 돌아간다';
+  svg += R(30, 14, 380, 34, 'sf-box') + T(220, 36, '공기 쪽 전극: 산소가 전자를 받아 이온이 된다', 'sm', 'middle');
+  svg += R(30, 262, 380, 34, 'sf-box') + T(220, 284, '연료 쪽 전극: 산소 이온이 연료와 만나 전자를 내놓는다', 'sm', 'middle');
+  svg += R(30, 52, 380, 206, 'sf-metal', 2);
+  const sc = new Set(['0-3', '1-6', '2-2', '3-5', '3-0']), vac = new Set(['0-4', '1-4', '1-3', '2-3', '3-3']);
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 8; c++) {
+    const x = 56 + c * 47, y = 76 + r * 50;
+    const s = sc.has(`${r}-${c}`);
+    svg += C(x, y, 11, s ? 'sf-sc' : 'sf-zr') + `<text class="sf-t in" x="${x}" y="${y + 4}" text-anchor="middle">${s ? 'Sc' : 'Zr'}</text>`;
+    if (c < 7) { const ox = x + 23.5, oy = y + 25; if (r < 4 && oy < 256) svg += C(ox, oy, 7.5, vac.has(`${r}-${c}`) ? 'sf-vac' : 'sf-o'); }
+  }
+  const V = [[56 + 4 * 47 + 23.5, 101], [56 + 4 * 47 + 23.5, 151], [56 + 3 * 47 + 23.5, 151], [56 + 3 * 47 + 23.5, 201], [56 + 3 * 47 + 23.5, 251]];
+  svg += arrow(V[0][0], 50, V[0][0], V[0][1] - 9, 'sf-hot', 'sf-hh') + arrow(V[0][0], V[0][1] + 9, V[1][0], V[1][1] - 9, 'sf-hot', 'sf-hh') + arrow(V[1][0] - 9, V[1][1], V[2][0] + 9, V[2][1], 'sf-hot', 'sf-hh') + arrow(V[2][0], V[2][1] + 9, V[3][0], V[3][1] - 9, 'sf-hot', 'sf-hh') + arrow(V[3][0], V[3][1] + 9, V[4][0], V[4][1] - 9, 'sf-hot', 'sf-hh');
+  svg += L(410, 279, 452, 279, 'sf-acc') + L(452, 279, 452, 180, 'sf-acc') + R(436, 140, 32, 40, 'sf-key') + T(452, 165, '전등', 'xs', 'middle') + L(452, 140, 452, 31, 'sf-acc') + arrow(452, 31, 412, 31, 'sf-acc', 'sf-ha');
+  svg += T(480, 104, '전자는 벽을 못 지나', 'sm') + T(480, 120, '전선으로 돌아간다', 'sm') + T(480, 136, '이것이 전기다', 'b');
+  svg += C(490, 192, 7.5, 'sf-o') + T(504, 196, '산소 이온', 'sm') + C(490, 216, 7.5, 'sf-vac') + T(504, 220, '빈자리', 'sm') + C(490, 242, 9, 'sf-sc') + T(504, 246, '스칸듐 둘에 빈자리 하나', 'sm');
+  svg += T(320, 320, '빈자리로 이웃 산소가 건너뛰고, 그 자리가 다시 비어 다음 산소를 부른다', 'sm', 'middle');
+  cap = '원자 배열과 빈자리의 수는 알아보기 쉽게 과장했다. 스칸듐은 지르코늄과 크기가 거의 같아서 둘레의 빈자리를 덜 붙잡아 둔다.';
+} else {
+  vb = '0 0 640 290'; aria = '왼쪽은 전극 사이 압전 막이 떨리며 한 주파수만 통과시키는 모습, 오른쪽은 질화알루미늄과 스칸듐을 넣은 막의 에너지 골짜기 비교';
+  svg += T(150, 22, '막이 소리굽쇠가 된다', 'b', 'middle');
+  svg += R(40, 62, 220, 14, 'sf-el', 2) + R(40, 76, 220, 62, 'sf-key', 0) + R(40, 138, 220, 14, 'sf-el', 2);
+  svg += T(268, 73, '전극', 'xs') + T(268, 149, '전극', 'xs') + T(150, 56, '압전 막(두께 1µm 안팎)', 'xs', 'middle');
+  svg += `<path class="sf-dis" d="M150 80 C186 90 186 100 150 107 C114 114 114 126 150 134"/>`;
+  svg += arrow(86, 98, 86, 80, 'sf-hot', 'sf-hh') + arrow(86, 116, 86, 134, 'sf-hot', 'sf-hh') + arrow(214, 98, 214, 80, 'sf-hot', 'sf-hh') + arrow(214, 116, 214, 134, 'sf-hot', 'sf-hh');
+  svg += T(150, 180, '전파를 걸면 두께가 떨린다', 'sm', 'middle') + T(150, 198, '두께에 맞는 주파수만 크게 떨려', 'sm', 'middle') + T(150, 216, '전기로 되돌아 나온다', 'sm', 'middle');
+  svg += L(318, 30, 318, 236, 'sf-ln');
+  svg += T(480, 22, '스칸듐이 골짜기를 얕게 만든다', 'b', 'middle');
+  const well = (x0: number, k: number, y0: number) => { let p = ''; const m = Math.min(50, Math.sqrt(118 / k)); for (let j = -20; j <= 20; j++) { const i = (j / 20) * m; p += `${j === -20 ? 'M' : 'L'}${(x0 + i).toFixed(1)} ${(y0 - k * i * i).toFixed(1)} `; } return p; };
+  svg += `<path class="sf-well" d="${well(400, 0.11, 178)}"/><path class="sf-well a" d="${well(560, 0.024, 178)}"/>`;
+  svg += C(400, 172, 6, 'sf-zr') + C(409, 163, 6, 'sf-sc') + C(560, 172, 6, 'sf-zr') + C(592, 147, 6, 'sf-sc');
+  svg += arrow(400, 192, 412, 192, 'sf-hot', 'sf-hh') + arrow(560, 192, 594, 192, 'sf-hot', 'sf-hh');
+  svg += T(400, 214, '질화알루미늄', 'sm', 'middle') + T(400, 230, '조금 움직인다', 'xs', 'middle') + T(562, 214, '스칸듐을 넣은 막', 'sm', 'middle') + T(562, 230, '많이 움직인다', 'xs', 'middle');
+  svg += T(320, 262, '같은 전기를 걸었을 때 원자가 옮겨 가는 거리(붉은 화살표)가 압전 반응이다', 'sm', 'middle');
+  svg += T(320, 280, '골짜기가 완전히 사라지면 다른 결정으로 넘어가 압전도 사라진다', 'xs', 'middle');
+  cap = '골짜기는 원자가 제자리에 묶인 정도를 그린 것이다. 가파르면 단단하고, 얕으면 무르다. 곡선의 모양과 두께는 실제 비율이 아니다.';
+}
+---
+<figure class="sca-fig">
+  <div class="sf-wrap"><svg viewBox={vb} role="img" aria-label={aria}><Fragment set:html={svg} /></svg></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .sca-fig { margin: 1.8rem 0; padding: 1rem 1.1rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .sca-fig svg { display: block; width: 100%; height: auto; }
+  .sf-wrap { overflow-x: auto; }
+  @media (max-width: 640px) { .sca-fig svg { min-width: 560px; } }
+  .sca-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .sf-t { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+  .sf-t.b { font-weight: 700; }
+  .sf-t.sm { font-size: 11.5px; fill: var(--ink-2); }
+  .sf-t.xs { font-size: 10.5px; fill: var(--ink-2); }
+  .sf-t.in { font-size: 9.5px; font-weight: 700; fill: var(--bg); }
+  .sf-box { fill: var(--bg); stroke: var(--ink-3); }
+  .sf-key { fill: var(--accent-soft); stroke: var(--accent); }
+  .sf-hotbox { fill: var(--qday-soft); stroke: var(--qday); }
+  .sf-dash { fill: var(--qday-soft); stroke: var(--qday); stroke-dasharray: 5 4; }
+  .sf-metal { fill: var(--surface-2); stroke: var(--line); }
+  .sf-el { fill: var(--ink-3); }
+  .sf-pt { fill: var(--accent); }
+  .sf-dis { fill: none; stroke: var(--qday); stroke-width: 2.4; }
+  .sf-zr { fill: var(--ink-3); }
+  .sf-sc { fill: var(--qday); }
+  .sf-o { fill: var(--accent); opacity: .55; }
+  .sf-vac { fill: var(--bg); stroke: var(--ink-2); stroke-dasharray: 3 2.5; stroke-width: 1.4; }
+  .sf-well { fill: none; stroke: var(--ink-2); stroke-width: 2; }
+  .sf-well.a { stroke: var(--accent); }
+  .sf-ln { stroke: var(--ink-3); stroke-width: 1.4; }
+  .sf-ah { fill: var(--ink-3); }
+  .sf-hot { stroke: var(--qday); stroke-width: 2; }
+  .sf-hh { fill: var(--qday); }
+  .sf-acc { stroke: var(--accent); stroke-width: 2; }
+  .sf-ha { fill: var(--accent); }
+</style>
