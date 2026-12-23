@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import PeriodicTable from '../components/PeriodicTable.astro';
 import { books } from '../data/books';
 import cpuSpec from '../data/specs/cpu.json';
 import gpuSpec from '../data/specs/gpu.json';
@@ -92,6 +93,7 @@ const stats = Object.fromEntries(books.map((b) => {
               ))}
             </details>
           )}
+          {g.elems.length > 0 && <PeriodicTable />}
         </section>
       );
     })}
