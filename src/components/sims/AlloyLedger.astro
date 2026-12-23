@@ -1,0 +1,50 @@
+---
+// 합금 책 30장: 원소값을 움직여 합금마다의 원료값과 순위를 본다.
+---
+<div class="sim srx alx" id="allg-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>철 1kg의 원료값 장부</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls" data-k="ctl"></div>
+    <div class="al-scroll"><svg viewBox="0 0 620 352" role="img" aria-label="합금마다 원료값을 철, 크로뮴, 니켈, 그 밖으로 나눈 가로 막대"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>430은 304의</span><strong data-k="a"></strong></div>
+      <div><span>고망가니즈강은 9% 니켈강의</span><strong data-k="b"></strong></div>
+      <div><span>304 값에서 니켈의 몫</span><strong data-k="c"></strong></div>
+      <div><span>칸토어 합금은 304의</span><strong data-k="d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"니켈 2022년 평균"을 누르자. 304와 9% 니켈강, 인바가 함께 뛰고 430과 고망가니즈강은 그대로다.</li>
+      <li>몰리브데넘만 두 배로 올려 보자. 316과 드릴이 오른다. 316이 304보다 비싼 까닭의 대부분이 여기 있다.</li>
+      <li>니켈을 5달러까지 내려도 칸토어 합금은 304의 몇 배다. 코발트가 남아서다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 합금 1kg의 원료값 = 각 원소의 무게 몫 × 값. 기본값은 미국 지질조사국의 2025년 평균(망가니즈는 이 책의 어림)이고, 2022년 값은 같은 자료의 니켈 25.8달러다. 녹이고 누르는 값, 버려지는 몫, 고철로 되돌아온 원소는 넣지 않았다.</p>
+</div>
+<script>
+  const root = document.getElementById('allg-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const FIX: Record<string, number> = { Fe: 0.319, W: 47.9, V: 31.2, Cu: 9.7, Nb: 40, Ti: 12, Al: 4 };
+    const VAR: [string, string, number, number, number][] = [['Ni', '니켈', 5, 40, 15], ['Cr', '크로뮴', 1.5, 10, 3.5], ['Mo', '몰리브데넘', 15, 110, 51], ['Co', '코발트', 15, 90, 33], ['Mn', '망가니즈', 0.5, 6, 1.5]];
+    const ALLOY: [string, Record<string, number>][] = [['철근', { Mn: 0.6 }], ['레일(망가니즈강)', { Mn: 12.5 }], ['고망가니즈강', { Mn: 24, Cr: 3.5, Cu: 0.4 }], ['430', { Cr: 17, Mn: 0.5 }], ['9% 니켈강', { Ni: 9, Mn: 0.6 }], ['304', { Cr: 18.2, Ni: 8.1, Mn: 1.5 }], ['316', { Cr: 16.5, Ni: 10.2, Mo: 2.1, Mn: 1.5 }], ['인바', { Ni: 36 }], ['드릴(고속도강)', { W: 6.2, Mo: 5, Cr: 4.1, V: 1.9 }], ['칸토어 합금', { Cr: 18.5, Mn: 19.6, Co: 21, Ni: 20.9 }], ['인코넬 718', { Ni: 53, Cr: 19, Nb: 5.1, Mo: 3, Ti: 0.9, Al: 0.5 }]];
+    const ins: Record<string, HTMLInputElement> = {}, outs: Record<string, HTMLElement> = {};
+    VAR.forEach(([k, n, lo, hi, v]) => { const l = document.createElement('label'), o = document.createElement('output'), i = document.createElement('input'); i.type = 'range'; i.min = String(lo); i.max = String(hi); i.step = '0.1'; i.value = String(v); l.append(`${n}(1kg)`, o, i); $('ctl').appendChild(l); ins[k] = i; outs[k] = o; i.addEventListener('input', () => { press(null); upd(); }); });
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    ([['2025년 평균', {}], ['니켈 2022년 평균', { Ni: 25.8 }], ['코발트 두 배', { Co: 66 }], ['몰리브데넘 두 배', { Mo: 102 }]] as [string, Record<string, number>][]).forEach(([n, o]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { VAR.forEach(([k, , , , v]) => (ins[k].value = String(o[k] ?? v))); press(b); upd(); }); box.appendChild(b); });
+    function upd() {
+      const P: Record<string, number> = { ...FIX }; VAR.forEach(([k]) => { P[k] = +ins[k].value; outs[k].textContent = `${P[k].toFixed(1)}달러`; });
+      const R = ALLOY.map(([n, c]) => { const fe = 100 - Object.values(c).reduce((a, b) => a + b, 0), v = (k: string) => ((c[k] ?? 0) * P[k]) / 100, tot = (fe * P.Fe) / 100 + Object.keys(c).reduce((a, k) => a + v(k), 0); return { n, fe: (fe * P.Fe) / 100, cr: v('Cr'), ni: v('Ni'), tot }; });
+      const by = (n: string) => R.find((r) => r.n === n)!; R.sort((a, b) => a.tot - b.tot);
+      g.innerHTML = ''; const mx = Math.max(...R.map((r) => r.tot)), W = 380 / mx;
+      const seg = (x: number, y: number, v: number, f: string, st: string, ds = '') => { if (v * W > 0.4) add('rect', { x, y, width: v * W, height: 18, fill: f, stroke: st, 'stroke-width': 1.2, 'stroke-dasharray': ds }); return x + v * W; };
+      ([['철', 'var(--ink-3)', 'var(--ink-3)', ''], ['크로뮴', 'var(--accent)', 'var(--accent)', ''], ['니켈', 'var(--sr-os)', 'var(--sr-o)', '5 3'], ['그 밖', 'var(--sr-y)', 'var(--ink-2)', '']] as string[][]).forEach(([t, f, s, d], i) => { add('rect', { x: 150 + i * 90, y: 6, width: 16, height: 14, fill: f, stroke: s, 'stroke-dasharray': d }); add('text', { x: 172 + i * 90, y: 18 }, t); });
+      R.forEach((r, i) => { const y = 34 + i * 28; add('text', { x: 142, y: y + 14, 'text-anchor': 'end' }, r.n); let x = seg(150, y, r.fe, 'var(--ink-3)', 'var(--ink-3)'); x = seg(x, y, r.cr, 'var(--accent)', 'var(--accent)'); x = seg(x, y, r.ni, 'var(--sr-os)', 'var(--sr-o)', '5 3'); x = seg(x, y, r.tot - r.fe - r.cr - r.ni, 'var(--sr-y)', 'var(--ink-2)'); add('text', { x: x + 6, y: y + 14, class: 'b' }, `${r.tot.toFixed(r.tot < 10 ? 2 : 1)}달러`); });
+      const pc = (a: number, b: number) => `약 ${Math.round((a / b) * 100)}%`; $('a').textContent = pc(by('430').tot, by('304').tot); $('b').textContent = pc(by('고망가니즈강').tot, by('9% 니켈강').tot); $('c').textContent = pc(by('304').ni, by('304').tot); $('d').textContent = `약 ${(by('칸토어 합금').tot / by('304').tot).toFixed(1)}배`;
+    }
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

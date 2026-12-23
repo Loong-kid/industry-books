@@ -1,0 +1,66 @@
+---
+// 합금 책 28장: 자리의 조건으로 합금을 떨어뜨리고 남은 것을 줄 세운다.
+---
+<div class="sim srx alx" id="alpk-sim">
+  <div class="sim-head"><span class="tag">고르기</span><h4>떨어뜨리고 남은 것에서 고르기</h4></div>
+  <div class="sim-body">
+    <div class="al-pick">
+      <label>온도<select data-k="t"><option value="-196">영하 163°C, 액화 가스</option><option value="20" selected>사람이 사는 온도</option><option value="350">350°C</option><option value="650">650°C</option><option value="950">950°C</option></select></label>
+      <label>닿는 것<select data-k="w"><option value="0">마른 공기(칠해도 됨)</option><option value="1" selected>비와 물, 칠 없이</option><option value="2">바닷물 속, 칠 없이</option></select></label>
+      <label>용접<select data-k="j"><option value="0">안 해도 됨</option><option value="1" selected>해야 함</option></select></label>
+      <label>무엇이 가장 중요한가<select data-k="s"><option value="cost" selected>싼 값</option><option value="spec">무게에 견준 세기</option><option value="str">같은 두께에서의 세기</option></select></label>
+    </div>
+    <div class="sim-out">
+      <div><span>남은 합금</span><strong data-k="n"></strong></div>
+      <div><span>첫째 후보</span><strong data-k="first"></strong></div>
+    </div>
+    <div class="al-list" data-k="list"></div>
+    <ol class="sim-try">
+      <li>바닷물, 용접, 싼 값을 고르자. 남는 것이 몇 없다. 조건 하나가 후보를 얼마나 줄이는지 보인다.</li>
+      <li>온도를 650°C로 올려 보자. 알루미늄과 티타늄, 보통 강이 한꺼번에 떨어진다. 그래서 온도부터 묻는다.</li>
+      <li>닿는 것을 마른 공기로, 온도를 영하 163°C로 바꾸면 순위표의 위쪽이 고망가니즈강, 9% 니켈강, 304, 5083 알루미늄이 된다. 17장의 네 후보다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 세기는 흔한 상태의 항복강도 대표값, 값은 30장의 원료값(가공비 없음)이다. 온도 한계와 부식은 대략의 경계다. 실제 설계에 쓰지 말 것.</p>
+</div>
+<style is:global>
+  #alpk-sim .al-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .6rem; }
+  #alpk-sim .al-pick label { display: grid; gap: .25rem; font-size: .85rem; color: var(--ink-2); }
+  #alpk-sim select { font: inherit; font-size: .9rem; padding: .4rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); max-width: 100%; }
+  #alpk-sim .al-list { display: grid; gap: .35rem; margin-top: .8rem; }
+  #alpk-sim .al-row { display: grid; grid-template-columns: 1.6rem minmax(8rem, 12rem) 1fr; gap: .6rem; align-items: baseline; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 6px; font-size: .88rem; }
+  #alpk-sim .al-row.ok { border-left: 5px solid var(--accent); background: var(--accent-soft); } #alpk-sim .al-row.no { border-left: 5px dashed var(--ink-3); color: var(--ink-3); }
+  #alpk-sim .al-row b { color: inherit; }
+  @media (max-width: 640px) { #alpk-sim .al-row { grid-template-columns: 1.6rem 1fr; } #alpk-sim .al-row span:last-child { grid-column: 2; } }
+</style>
+<script>
+  const root = document.getElementById('alpk-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    // 이름, 최저 온도, 최고 온도, 견디는 물(0 마른 공기 · 1 비 · 2 바닷물), 용접, 항복강도 MPa, 밀도, 원료값 달러/kg, 한 줄
+    type A = [string, number, number, number, number, number, number, number, string];
+    const D: A[] = [
+      ['탄소강(SS275)', -20, 400, 0, 1, 275, 7.85, 0.33, '가장 싸고 어디서나 구한다'], ['크로뮴-몰리브데넘강(4140)', -40, 500, 0, 0, 700, 7.85, 0.47, '굵어도 속까지 단단하다'],
+      ['430 스테인리스', -20, 650, 1, 0, 280, 7.7, 0.87, '니켈이 없어 싸다'], ['304 스테인리스', -196, 800, 1, 1, 230, 7.9, 2.1, '다루기 쉬운 만능'],
+      ['2205 듀플렉스', -40, 300, 1, 1, 480, 7.8, 3.4, '두 조직을 반씩. 304의 두 배로 세다'], ['슈퍼듀플렉스', -40, 250, 2, 1, 550, 7.8, 4.0, '소금물 구멍 점수가 40을 넘는다'],
+      ['9% 니켈강', -196, 400, 0, 1, 585, 7.85, 1.65, 'LNG 탱크의 표준'], ['고망가니즈강', -196, 300, 0, 1, 400, 7.9, 0.75, '니켈 없이 추위를 견딘다'],
+      ['6061 알루미늄', -196, 150, 1, 1, 275, 2.7, 4.0, '가볍고 두루 쓴다. 용접한 곳은 무르다'], ['5083 알루미늄', -196, 65, 2, 1, 215, 2.66, 3.9, '배와 LNG 탱크. 바닷물에 강하다'],
+      ['7075 알루미늄', -196, 120, 0, 0, 500, 2.81, 4.2, '비행기. 용접하면 갈라진다'], ['티타늄 6-4', -60, 400, 2, 1, 880, 4.43, 12.3, '바닷물에도 끄떡없고 가볍고 비싸다'],
+      ['구리-니켈(90-10)', -196, 250, 2, 1, 120, 8.9, 10.2, '바닷물 관. 조개가 잘 붙지 않는다'], ['인코넬 718', -196, 700, 2, 1, 1030, 8.2, 12.4, '뜨거운 데서도 세고 용접된다'],
+      ['인코넬 625', -196, 980, 2, 1, 415, 8.44, 14, '뜨거운 부식과 바닷물을 함께 견딘다'], ['단결정 초합금', 20, 1100, 1, 0, 900, 8.7, 35, '엔진의 가장 뜨거운 날개'],
+    ];
+    function upd() {
+      const t = +($('t') as HTMLSelectElement).value, w = +($('w') as HTMLSelectElement).value, j = +($('j') as HTMLSelectElement).value, s = ($('s') as HTMLSelectElement).value;
+      const L = D.map((d) => { const why: string[] = []; if (t < d[1] || (t < 0 && d[1] > -163)) why.push('추우면 깨질 수 있다'); if (t > d[2]) why.push('이 온도에서 힘이 빠지거나 녹슨다'); if (w > d[3]) why.push(w === 2 ? '바닷물에 구멍이 난다' : '칠하지 않으면 녹슨다'); if (j > d[4]) why.push('용접이 까다롭다'); return { d, why }; });
+      const score = (d: A) => (s === 'cost' ? -d[7] : s === 'spec' ? d[5] / d[6] : d[5]);
+      const ok = L.filter((x) => !x.why.length).sort((a, b) => score(b.d) - score(a.d)), no = L.filter((x) => x.why.length).sort((a, b) => a.why.length - b.why.length);
+      $('n').textContent = `${D.length}가지 가운데 ${ok.length}가지`; $('first').textContent = ok.length ? ok[0].d[0] : '없음. 조건을 하나 풀어야 한다';
+      const list = $('list'); list.innerHTML = '';
+      const row = (k: string, mark: string, name: string, txt: string) => { const r = document.createElement('div'); r.className = `al-row ${k}`; const a = document.createElement('b'), b = document.createElement('b'), c = document.createElement('span'); a.textContent = mark; b.textContent = name; c.textContent = txt; r.append(a, b, c); list.appendChild(r); };
+      ok.forEach(({ d }, i) => row('ok', String(i + 1), d[0], `${s === 'cost' ? `원료 1kg 약 ${d[7]}달러` : s === 'spec' ? `세기 ÷ 밀도 ${Math.round(d[5] / d[6])}` : `항복강도 약 ${d[5].toLocaleString('ko-KR')}MPa`}. ${d[8]}`));
+      no.forEach(({ d, why }) => row('no', '×', d[0], `탈락: ${why.join(', ')}`));
+    }
+    ['t', 'w', 'j', 's'].forEach((id) => $(id).addEventListener('change', upd));
+    upd();
+  }
+</script>

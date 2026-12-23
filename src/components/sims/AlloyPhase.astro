@@ -1,0 +1,88 @@
+---
+// 합금 책 3장: 상태도에서 상과 그 몫을 읽는다(지렛대 규칙).
+---
+<div class="sim srx alx" id="alph-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>지도에서 상을 읽기</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="합금 고르기"></div>
+    <div class="sim-controls">
+      <label><span data-k="cn"></span><output data-k="c-out"></output><input data-k="c" type="range" min="0" max="100" step="1" value="40" /></label>
+      <label>온도<output data-k="t-out"></output><input data-k="t" type="range" min="25" max="350" step="1" value="200" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="상태도 위에 고른 비율과 온도를 점으로 찍고 양 끝 상의 성분을 가로줄로 이은 그림"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>무엇이 있나</span><strong data-k="p"></strong></div>
+      <div><span>왼쪽 끝의 상</span><strong data-k="a"></strong></div>
+      <div><span>오른쪽 끝의 상</span><strong data-k="b"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>주석-납에서 주석을 62%로 두고 온도를 190°C에서 180°C로 내려 보자. 죽 상태 없이 한꺼번에 굳는다. 전자 땜납이 이 비율이다.</li>
+      <li>주석을 35%로 바꾸고 200°C에 두자. 고체와 액체가 함께 있다. 옛날 배관공이 이음매를 천으로 문질러 다듬던 땜납이 이런 죽이다.</li>
+      <li>구리-니켈로 바꿔 보자. 골짜기가 없고, 어떤 비율이든 다 굳으면 상이 하나다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 어림: 주석-납은 이름난 점(183°C, 18.3 · 61.9 · 97.8%, 327.5°C, 232°C)을 이어 그렸고, 구리-니켈은 두 금속이 이상적으로 섞인다고 놓고 녹는점(1,085 · 1,455°C)과 녹는 열로 셈했다. 실제 경계와 몇 도, 몇 %씩 다르다.</p>
+</div>
+<script>
+  const root = document.getElementById('alph-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const inp = (id: string) => $(id) as HTMLInputElement;
+    const lerp = (P: number[][], t: number) => { for (let i = 1; i < P.length; i++) { const [t0, x0] = P[i - 1], [t1, x1] = P[i]; if ((t - t0) * (t - t1) <= 0) return x0 + ((x1 - x0) * (t - t0)) / (t1 - t0 || 1); } return NaN; };
+    // 주석-납: [온도, 주석%] 순서의 경계
+    const LL = [[327.5, 0], [290, 23], [250, 40], [183, 61.9]], LR = [[232, 100], [210, 81], [183, 61.9]];
+    const SL = [[327.5, 0], [183, 18.3]], SR = [[232, 100], [183, 97.8]], VL = [[183, 18.3], [100, 8], [25, 2]], VR = [[183, 97.8], [100, 99.2], [25, 99.9]];
+    const lens = (T: number) => { const K = T + 273.15, Rg = 8.314, a = Math.exp((13260 / Rg) * (1 / K - 1 / 1358)), b = Math.exp((17470 / Rg) * (1 / K - 1 / 1728)); const xl = (1 - a) / (b - a); return [xl * 100, xl * b * 100]; };
+    // 액체와 고체의 평형: 고체 = 액체 × exp(녹는 열 항)
+    let mode = 0;
+    const SYS = [{ n: '주석-납', el: '주석', lo: 25, hi: 350, t0: 200, c0: 40 }, { n: '구리-니켈', el: '니켈', lo: 1000, hi: 1500, t0: 1270, c0: 45 }];
+    const state = (c: number, t: number): [string, number, string, number, string] => {
+      if (mode === 1) {
+        if (t >= 1455) return ['모두 액체', c, '액체', NaN, '']; if (t <= 1085) return ['고체 한 가지(고용체)', c, '고체', NaN, ''];
+        const [l, s] = lens(t); if (c < l) return ['모두 액체', c, '액체', NaN, '']; if (c > s) return ['고체 한 가지(고용체)', c, '고체', NaN, '']; return ['액체 + 고체', l, '액체', s, '고체'];
+      }
+      if (t >= 183) {
+        if (t < 327.5) { const s = lerp(SL, t), l = lerp(LL, t); if (c <= s) return ['고체 한 가지(납 쪽)', c, '납 쪽 고체', NaN, '']; if (c < l) return ['액체 + 고체(죽)', s, '납 쪽 고체', l, '액체']; }
+        if (t < 232) { const s = lerp(SR, t), l = lerp(LR, t); if (c >= s) return ['고체 한 가지(주석 쪽)', c, '주석 쪽 고체', NaN, '']; if (c > l) return ['액체 + 고체(죽)', l, '액체', s, '주석 쪽 고체']; }
+        return ['모두 액체', c, '액체', NaN, ''];
+      }
+      const a = lerp(VL, t), b = lerp(VR, t); if (c <= a) return ['고체 한 가지(납 쪽)', c, '납 쪽 고체', NaN, '']; if (c >= b) return ['고체 한 가지(주석 쪽)', c, '주석 쪽 고체', NaN, ''];
+      return ['두 고체가 섞임', a, '납 쪽 고체', b, '주석 쪽 고체'];
+    };
+    const box = root.querySelector('.al-btns')!;
+    SYS.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.n; b.addEventListener('click', () => { mode = i; box.querySelectorAll('button').forEach((x, j) => x.setAttribute('aria-pressed', String(j === i))); const t = inp('t'); t.min = String(s.lo); t.max = String(s.hi); t.value = String(s.t0); inp('c').value = String(s.c0); upd(); }); box.appendChild(b); });
+    function upd() {
+      const S = SYS[mode], c = +inp('c').value, t = +inp('t').value, X = (v: number) => 60 + v * 5.2, Y = (v: number) => 262 - ((v - S.lo) / (S.hi - S.lo)) * 240;
+      $('cn').textContent = `${S.el}의 비율`; $('c-out').textContent = `${c}%`; $('t-out').textContent = `${t.toLocaleString('ko-KR')}°C`;
+      g.innerHTML = '';
+      add('rect', { x: 60, y: 22, width: 520, height: 240, fill: 'var(--accent-soft)' });
+      const path = (P: number[][]) => P.map(([tt, x], i) => `${i ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(tt).toFixed(1)}`).join(' ');
+      const line = (P: number[][], col: string, w = 2.4) => add('path', { d: path(P), fill: 'none', stroke: col, 'stroke-width': w });
+      if (mode === 0) {
+        add('path', { d: path([...SL, [183, 97.8], [232, 100], [25, 100], [25, 0]]) + ' Z', fill: 'var(--surface-2)' });
+        add('path', { d: path([...LL, [183, 18.3]]) + ' Z', fill: 'var(--sr-os)' }); add('path', { d: path([...LR, [183, 97.8]]) + ' Z', fill: 'var(--sr-os)' });
+        line(LL, 'var(--accent)'); line(LR, 'var(--accent)'); line(SL, 'var(--sr-o)'); line(SR, 'var(--sr-o)'); line([[183, 18.3], [183, 97.8]], 'var(--sr-o)'); line(VL, 'var(--ink-3)', 1.6); line(VR, 'var(--ink-3)', 1.6);
+        add('text', { x: X(62), y: Y(300), 'text-anchor': 'middle', class: 'b' }, '모두 액체'); add('text', { x: X(28), y: Y(215), 'text-anchor': 'middle' }, '죽'); add('text', { x: X(55), y: Y(55), 'text-anchor': 'middle', class: 'b' }, '두 고체');
+      } else {
+        const l: number[][] = [], s: number[][] = []; for (let k = 0; k <= 40; k++) { const tt = 1085 + (370 * k) / 40, [a, b] = k === 0 ? [0, 0] : k === 40 ? [100, 100] : lens(tt); l.push([tt, a]); s.push([tt, b]); }
+        add('path', { d: path([...s, [1000, 100], [1000, 0]]) + ' Z', fill: 'var(--surface-2)' }); add('path', { d: path([...l, ...s.slice().reverse()]) + ' Z', fill: 'var(--sr-os)' });
+        line(l, 'var(--accent)'); line(s, 'var(--sr-o)'); add('text', { x: X(25), y: Y(1400), 'text-anchor': 'middle', class: 'b' }, '모두 액체'); add('text', { x: X(72), y: Y(1090), 'text-anchor': 'middle', class: 'b' }, '고체 한 가지');
+      }
+      [0, 25, 50, 75, 100].forEach((v) => add('text', { x: X(v), y: 279, 'text-anchor': 'middle', class: 'xs' }, `${v}%`)); add('text', { x: 320, y: 295, 'text-anchor': 'middle' }, `${S.el}의 비율`);
+      [0, 0.25, 0.5, 0.75, 1].forEach((f) => { const v = S.lo + f * (S.hi - S.lo); add('text', { x: 54, y: Y(v) + 4, 'text-anchor': 'end', class: 'xs' }, `${Math.round(v).toLocaleString('ko-KR')}°`); });
+      const [p, a, an, b, bn] = state(c, t);
+      add('line', { x1: X(c), x2: X(c), y1: 22, y2: 262, stroke: 'var(--ink-3)', 'stroke-dasharray': '3 4' });
+      $('p').textContent = p;
+      if (Number.isNaN(b)) { $('a').textContent = `${an} 100%`; $('b').textContent = '없음'; }
+      else {
+        const fa = (b - c) / (b - a); add('line', { x1: X(a), x2: X(b), y1: Y(t), y2: Y(t), stroke: 'var(--ink)', 'stroke-width': 2.6 }); add('rect', { x: X(a) - 5, y: Y(t) - 5, width: 10, height: 10, fill: 'var(--ink)' }); add('rect', { x: X(b) - 5, y: Y(t) - 5, width: 10, height: 10, fill: 'var(--ink)' });
+        $('a').textContent = `${an} ${Math.round(fa * 100)}%(${S.el} ${a.toFixed(0)}%)`; $('b').textContent = `${bn} ${Math.round((1 - fa) * 100)}%(${S.el} ${b.toFixed(0)}%)`;
+      }
+      add('circle', { cx: X(c), cy: Y(t), r: 7, fill: 'var(--sr-o)', stroke: 'var(--bg)', 'stroke-width': 2 });
+    }
+    ['c', 't'].forEach((id) => $(id).addEventListener('input', upd));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

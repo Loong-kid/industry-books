@@ -1,0 +1,54 @@
+---
+// 합금 책 24장: 원소 수, 섞는 가짓수, 간격으로 조합의 수를 센다.
+---
+<div class="sim srx alx" id="alct-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>합금은 몇 가지나 될까</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>쓸 원소의 수<output data-k="n-out"></output><input data-k="n" type="range" min="10" max="100" step="1" value="60" /></label>
+      <label>한 번에 섞는 가짓수<output data-k="k-out"></output><input data-k="k" type="range" min="2" max="8" step="1" value="3" /></label>
+      <label>비율의 간격<output data-k="x-out"></output><input data-k="x" type="range" min="0" max="3" step="1" value="2" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 190" role="img" aria-label="섞는 가짓수마다 조합의 수가 10의 몇 제곱인지 보인 막대"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>원소의 짝</span><strong data-k="a"></strong></div>
+      <div><span>짝 하나에 점</span><strong data-k="b"></strong></div>
+      <div><span>모두</span><strong data-k="c"></strong></div>
+      <div><span>하루 만 개 만드는 로봇으로</span><strong data-k="d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>60원소에서 두 가지를 1% 간격으로 두자. 로봇이면 보름 남짓에 끝난다. "안 해 본 게 없다"가 두 가지에서는 그럴듯한 까닭이다.</li>
+      <li>가짓수를 셋, 넷, 다섯으로 올려 보자. 하나 늘 때마다 수백 배에서 천 배쯤 뛴다. 원소를 하나 더 고르는 몫과 비율을 하나 더 고르는 몫이 함께 곱해져서다.</li>
+      <li>다섯 가지에서 원소를 60개에서 10개로 줄여 보자. 무엇을 뺄지 미리 아는 것이 로봇보다 큰일을 한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">셈: 짝 = 원소에서 가짓수를 고르는 수. 점 = 어느 원소도 0이 아니게 간격대로 나누는 수. 열처리와 식히는 법은 넣지 않았다. 넣으면 점마다 다시 수백 배가 된다.</p>
+</div>
+<script>
+  const root = document.getElementById('alct-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const inp = (id: string) => $(id) as HTMLInputElement;
+    const XS = [10, 5, 1, 0.1];
+    const comb = (n: number, k: number) => { let r = 1; for (let i = 0; i < k; i++) r = (r * (n - i)) / (i + 1); return Math.round(r); };
+    const ko = (v: number): string => { if (v < 1e4) return v < 10 && v % 1 ? v.toFixed(1) : Math.round(v).toLocaleString('ko-KR'); const U: [number, string][] = [[1e16, '경'], [1e12, '조'], [1e8, '억'], [1e4, '만']]; if (v >= 1e20) { const e = Math.floor(Math.log10(v)); return `10의 ${e}제곱쯤`; } for (const [u, t] of U) if (v >= u) { const q = v / u; return `${q >= 100 ? Math.round(q).toLocaleString('ko-KR') : +q.toFixed(1)}${t}`; } return ''; };
+    const days = (d: number) => d < 1 ? '하루 안' : d < 60 ? `${Math.ceil(d)}일` : d < 730 ? `약 ${Math.round(d / 30.4)}달` : `약 ${ko(d / 365.25)} 년`.replace(' 년', '년');
+    const PRE: [string, number, number, number][] = [['두 가지, 1% 간격', 60, 2, 2], ['세 가지, 1% 간격', 60, 3, 2], ['다섯 가지, 1% 간격', 60, 5, 2], ['다섯 가지, 10% 간격', 60, 5, 0]];
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    PRE.forEach(([t, n, k, x]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', () => { inp('n').value = String(n); inp('k').value = String(k); inp('x').value = String(x); press(b); upd(); }); box.appendChild(b); });
+    function upd() {
+      const n = +inp('n').value, k = +inp('k').value, x = XS[+inp('x').value], N = Math.round(100 / x), a = comb(n, k), b = comb(N - 1, k - 1), c = a * b;
+      $('n-out').textContent = `${n}가지`; $('k-out').textContent = `${k}가지`; $('x-out').textContent = `${x}%`;
+      $('a').textContent = `${ko(a)}개`; $('b').textContent = `${ko(b)}점`; $('c').textContent = c >= 1e20 ? ko(c) : `약 ${ko(c)}가지`; $('d').textContent = days(c / 1e4);
+      g.innerHTML = ''; const H = (e: number) => e * 4.6;
+      for (let q = 2; q <= 8; q++) { const e = Math.log10(comb(n, q) * comb(N - 1, q - 1)), X = 60 + (q - 2) * 78, on = q === k; add('rect', { x: X, y: 150 - H(e), width: 50, height: Math.max(1, H(e)), fill: on ? 'var(--accent)' : 'var(--surface-2)', stroke: on ? 'var(--accent)' : 'var(--ink-3)', 'stroke-dasharray': on ? '' : '4 3' }); add('text', { x: X + 25, y: 143 - H(e), 'text-anchor': 'middle', class: on ? 'b' : 'xs' }, `${Math.floor(e) + 1}자리`); add('text', { x: X + 25, y: 167, 'text-anchor': 'middle', class: on ? 'b' : '' }, `${q}가지`); }
+      add('line', { x1: 40, x2: 600, y1: 150, y2: 150, stroke: 'var(--ink-3)' }); add('text', { x: 320, y: 186, 'text-anchor': 'middle', class: 'xs' }, '막대 하나가 한 칸 높아질 때마다 10배다. 숫자는 가짓수의 자릿수');
+    }
+    ['n', 'k', 'x'].forEach((id) => $(id).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[1] as HTMLButtonElement).click();
+  }
+</script>

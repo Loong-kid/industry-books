@@ -1,0 +1,67 @@
+---
+// 합금 책 4장: 탄소 0.8% 강을 식히는 빠르기와 뜨임 온도, 합금 원소가 코를 미는 정도.
+---
+<div class="sim srx alx" id="alht-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>코를 지나칠 수 있을까</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>식히는 빠르기(1초에)<output data-k="r-out"></output><input data-k="r" type="range" min="-2" max="3" step="0.05" value="2.7" /></label>
+      <label>다른 원소가 코를 미는 배수<output data-k="m-out"></output><input data-k="m" type="range" min="0" max="3" step="0.1" value="0" /></label>
+      <label>다시 데우는 온도(뜨임)<output data-k="h-out"></output><input data-k="h" type="range" min="20" max="650" step="5" value="20" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 280" role="img" aria-label="시간과 온도의 그림. 조직이 변하기 시작하는 곡선과 다 변하는 곡선, 그리고 고른 빠르기로 식는 길을 함께 보여 준다"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>생기는 조직</span><strong data-k="p"></strong></div>
+      <div><span>단단함(HRC)</span><strong data-k="d"></strong></div>
+      <div><span>어떤 물건</span><strong data-k="u"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"얇은 칼날을 물에"를 누르고 뜨임 온도를 200°C, 450°C, 650°C로 올려 보자. 단단함을 내주고 질김을 산다.</li>
+      <li>"굵은 굴대의 속"을 누르자. 식는 속도가 느려 코에 걸린다. 빠르기는 두고 코를 미는 배수만 올려 보자. 합금 원소가 하는 일이 이것이다.</li>
+      <li>배수를 아무리 올려도 마르텐사이트의 단단함 67은 그대로다. 그 값은 탄소가 정한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 탄소 0.8% 강의 변하는 시간(약 700 · 650 · 565°C)과 단단함(담금질 67, 뜨임 204°C 61, 427°C 45, 649°C 25)은 미국 표준국 1966년 책의 값이고 사이는 이어 채웠다. 565°C 아래의 곡선은 어림이다. 일정한 빠르기로 식는다고 놓았고, 실제로는 연속으로 식힐 때 곡선이 조금 아래 · 오른쪽으로 옮겨 간다.</p>
+</div>
+<script>
+  const root = document.getElementById('alht-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const inp = (id: string) => $(id) as HTMLInputElement;
+    const S0 = [[720, 4.6], [704, 2.95], [649, 0.7], [566, 0], [480, 0.45], [380, 1.2], [260, 2.1]], F0 = [[720, 5.6], [704, 4.26], [649, 1.48], [566, 0.5], [480, 1.3], [380, 2.4], [260, 3.6]];
+    const at = (P: number[][], T: number) => { for (let i = 1; i < P.length; i++) if (T <= P[i - 1][0] && T >= P[i][0]) return P[i - 1][1] + ((P[i][1] - P[i - 1][1]) * (T - P[i - 1][0])) / (P[i][0] - P[i - 1][0]); return 99; };
+    const hrc = (h: number) => { const Q = [[20, 67], [100, 66], [204, 61], [427, 45], [649, 25], [660, 24]]; for (let i = 1; i < Q.length; i++) if (h <= Q[i][0]) return Q[i - 1][1] + ((Q[i][1] - Q[i - 1][1]) * (h - Q[i - 1][0])) / (Q[i][0] - Q[i - 1][0]); return 24; };
+    const PRE: [string, number, number, number][] = [['얇은 칼날을 물에', 2.7, 0, 20], ['칼날을 물에, 200°C로 뜨임', 2.7, 0, 205], ['굵은 굴대의 속', 0.7, 0, 20], ['같은 굴대, 합금강', 0.7, 2, 20], ['공기 중에 천천히', -0.5, 0, 20]];
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    PRE.forEach(([n, r, m, h]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { inp('r').value = String(r); inp('m').value = String(m); inp('h').value = String(h); press(b); upd(); }); box.appendChild(b); });
+    const f = (v: number) => (v >= 10 ? Math.round(v).toLocaleString('ko-KR') : v >= 1 ? v.toFixed(1) : v.toFixed(2));
+    function upd() {
+      const r = 10 ** +inp('r').value, m = +inp('m').value, h = +inp('h').value;
+      $('r-out').textContent = `${f(r)}°C`; $('m-out').textContent = m === 0 ? '1배(탄소만)' : `${f(10 ** m)}배`; $('h-out').textContent = h <= 20 ? '하지 않음' : `${h}°C`;
+      let st = false, fi = false; for (let T = 719; T >= 262; T--) { const lt = Math.log10((727 - T) / r); if (lt >= at(S0, T) + m) st = true; if (lt >= at(F0, T) + m) fi = true; }
+      const kind = fi ? 0 : st ? 1 : 2, hd = hrc(h);
+      $('p').textContent = kind === 2 ? (h <= 20 ? '마르텐사이트' : '뜨임한 마르텐사이트') : kind === 1 ? '펄라이트와 마르텐사이트가 섞임' : '펄라이트 쪽(무른 층무늬)';
+      $('d').textContent = kind === 2 ? `약 ${Math.round(hd)}` : kind === 1 ? '자리마다 다름' : '담금질한 것보다 훨씬 낮음';
+      $('u').textContent = kind !== 2 ? (kind === 1 ? '고르지 않아 쓰기 어렵다' : '줄로 뽑거나 깎기 좋다') : hd >= 64 ? '너무 잘 깨져 그대로는 못 쓴다' : hd >= 57 ? '줄, 면도날, 칼' : hd >= 40 ? '스프링' : '축, 망치 자루 쪽';
+      g.innerHTML = '';
+      const X = (l: number) => 62 + ((l + 1) / 9) * 520, Y = (T: number) => 236 - ((T - 20) / 760) * 214;
+      add('rect', { x: 62, y: Y(221), width: 520, height: Y(79) - Y(221), fill: 'var(--accent-soft)' }); add('text', { x: 574, y: Y(140), 'text-anchor': 'end', class: 'b' }, '마르텐사이트가 되는 온도');
+      const pth = (P: number[][]) => P.filter(([, l]) => l + m <= 8).map(([T, l], i) => `${i ? 'L' : 'M'}${X(l + m).toFixed(1)} ${Y(T).toFixed(1)}`).join(' ');
+      if (F0.every(([, l]) => l + m <= 8)) add('path', { d: pth(S0) + ' ' + F0.slice().reverse().map(([T, l]) => `L${X(l + m).toFixed(1)} ${Y(T).toFixed(1)}`).join(' ') + ' Z', fill: 'var(--sr-os)' });
+      add('path', { d: pth(S0), fill: 'none', stroke: 'var(--sr-o)', 'stroke-width': 2.6 }); add('path', { d: pth(F0), fill: 'none', stroke: 'var(--sr-o)', 'stroke-width': 2, 'stroke-dasharray': '6 4' });
+      const nx = X(0 + m); add('text', { x: Math.min(nx + 40, 470), y: Y(566) + 4, class: 'b' }, '코'); add('text', { x: Math.min(X(2.9 + m), 440), y: Y(420), class: 'xs' }, '실선: 시작, 점선: 끝');
+      let d = ''; for (let T = 725; T >= 20; T -= 5) { const l = Math.log10((727 - T) / r); if (l < -1 || l > 8) continue; d += `${d ? 'L' : 'M'}${X(l).toFixed(1)} ${Y(T).toFixed(1)} `; }
+      add('path', { d, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 3.4 });
+      add('line', { x1: 62, x2: 582, y1: 236, y2: 236, stroke: 'var(--ink-3)' }); add('line', { x1: 62, x2: 62, y1: 22, y2: 236, stroke: 'var(--ink-3)' });
+      ([[-1, '0.1초'], [0, '1초'], [1.78, '1분'], [3.556, '1시간'], [4.937, '하루'], [6.41, '한 달']] as [number, string][]).forEach(([l, t]) => { add('line', { x1: X(l), x2: X(l), y1: 236, y2: 241, stroke: 'var(--ink-3)' }); add('text', { x: X(l), y: 255, 'text-anchor': 'middle', class: 'xs' }, t); });
+      [20, 221, 400, 566, 727].forEach((T) => add('text', { x: 56, y: Y(T) + 4, 'text-anchor': 'end', class: 'xs' }, `${T}°`));
+      add('text', { x: 322, y: 274, 'text-anchor': 'middle' }, '727°C 아래로 내려온 뒤의 시간. 파란 굵은 선이 식는 길');
+    }
+    ['r', 'm', 'h'].forEach((id) => $(id).addEventListener('input', () => { press(null); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

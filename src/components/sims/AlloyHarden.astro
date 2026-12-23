@@ -1,0 +1,47 @@
+---
+// 합금 책 10장: 원소마다의 배수를 곱해 경화능을 어림한다.
+---
+<div class="sim srx alx" id="alhd-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>조금씩 여러 가지를 넣으면</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls" data-k="ctl"></div>
+    <div class="al-scroll"><svg viewBox="0 0 620 200" role="img" aria-label="원소마다의 배수와 모두 곱한 값을 막대로 보인 그림"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>모두 곱한 배수</span><strong data-k="p"></strong></div>
+      <div><span>넣은 것의 합</span><strong data-k="s"></strong></div>
+      <div><span>철 1kg에</span><strong data-k="k"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"크로뮴만 1.2%"와 "반반 0.6%씩"을 번갈아 눌러 보자. 넣은 무게는 같은데 배수는 거의 두 배다.</li>
+      <li>"니켈 3.5%"와 "NE강"을 견주자. 귀한 것을 3분의 1만 넣고 더 깊이 단단해진다.</li>
+      <li>"NE강"에서 니켈만 0으로 내려 보자. 다른 원소가 받쳐 주면 하나쯤 빠져도 크게 무너지지 않는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 배수 = 1 + 계수 × 무게%(망가니즈 3.33, 몰리브데넘 3.00, 크로뮴 2.16, 규소 0.70, 니켈 0.363). 탄소와 결정 크기의 몫은 넣지 않았다. 원소끼리의 도움이나 방해, 탄화물로 묶이는 몫도 뺐다.</p>
+</div>
+<script>
+  const root = document.getElementById('alhd-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const E: [string, number, number][] = [['망가니즈', 10 / 3, 1.2], ['몰리브데넘', 3, 1.2], ['크로뮴', 2.16, 1.8], ['규소', 0.7, 1], ['니켈', 0.363, 4]];
+    const ins = E.map(([n, , mx]) => { const l = document.createElement('label'), o = document.createElement('output'), i = document.createElement('input'); i.type = 'range'; i.min = '0'; i.max = String(mx); i.step = '0.05'; l.append(n, o, i); $('ctl').appendChild(l); i.addEventListener('input', () => { press(null); upd(); }); return { i, o }; });
+    const PRE: [string, number[]][] = [['크로뮴만 1.2%', [0, 0, 1.2, 0, 0]], ['몰리브데넘만 1.2%', [0, 1.2, 0, 0, 0]], ['반반 0.6%씩', [0, 0.6, 0.6, 0, 0]], ['니켈 3.5%', [0, 0, 0, 0, 3.5]], ['NE강', [0, 0.2, 0.5, 0, 0.55]]];
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    PRE.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { v.forEach((x, k) => (ins[k].i.value = String(x))); press(b); upd(); }); box.appendChild(b); });
+    function upd() {
+      let p = 1, s = 0; g.innerHTML = '';
+      E.forEach(([n, k], j) => {
+        const v = +ins[j].i.value, f = 1 + k * v; p *= f; s += v; ins[j].o.textContent = `${v.toFixed(2)}%`;
+        const y = 8 + j * 28; add('text', { x: 84, y: y + 15, 'text-anchor': 'end' }, n); add('rect', { x: 92, y, width: Math.max(2, f * 40), height: 20, fill: v > 0 ? 'var(--accent)' : 'var(--surface-2)', stroke: 'var(--ink-3)' }); add('text', { x: 100 + f * 40, y: y + 15, class: 'b' }, `× ${f.toFixed(1)}`);
+      });
+      add('line', { x1: 14, x2: 606, y1: 152, y2: 152, stroke: 'var(--ink-3)' });
+      const w = Math.min(430, p * 14); add('text', { x: 84, y: 180, 'text-anchor': 'end', class: 'b' }, '곱한 값'); add('rect', { x: 92, y: 162, width: w, height: 26, fill: 'var(--sr-os)', stroke: 'var(--sr-o)', 'stroke-width': 2, 'stroke-dasharray': '6 3' }); add('text', { x: 100 + w, y: 180, class: 'b' }, `${p.toFixed(1)}배${p * 14 > 430 ? ' (그림 밖)' : ''}`);
+      $('p').textContent = `약 ${p.toFixed(1)}배`; $('s').textContent = `${s.toFixed(2)}%`; $('k').textContent = `약 ${Math.round((1000 * s) / (100 - s))}g`;
+    }
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

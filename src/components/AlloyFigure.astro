@@ -1,0 +1,74 @@
+---
+// 합금 책의 개념도. mode: phase(주석-납 상태도) · layers(해 본 것의 세 층) · center(모서리와 한가운데)
+// 색은 파랑 · 주황 · 노랑 · 회색만 쓰고 글자와 무늬로도 구별한다.
+interface Props { mode: 'phase' | 'layers' | 'center' }
+const { mode } = Astro.props;
+const n = (v: number) => +v.toFixed(1);
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="${c}" x="${n(x)}" y="${n(y)}" text-anchor="${a}">${t}</text>`;
+const M = (x: number, y: number, t: string, c = '') => T(x, y, t, c, 'middle');
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 5) => `<rect class="${c}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${rx}"/>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'af-ln') => `<line class="${c}" x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}"/>`;
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+const C = (x: number, y: number, r: number, c: string) => `<circle class="${c}" cx="${n(x)}" cy="${n(y)}" r="${r}"/>`;
+let svg = '', vb = '0 0 640 340', aria = '', cap = '';
+
+if (mode === 'phase') {
+  aria = '가로는 주석의 비율, 세로는 온도인 납과 주석의 상태도. 위쪽은 모두 액체, 아래쪽은 두 고체가 섞인 칸이고, 주석 61.9%와 183도에서 액체 칸이 가장 깊이 내려온다';
+  const X = (s: number) => 70 + s * 5, Y = (t: number) => 290 - (t - 20) * 0.75;
+  svg += R(70, Y(360), 500, Y(20) - Y(360), 'af-liq', 0);
+  svg += P(`M${X(0)} ${Y(327.5)} L${X(18.3)} ${Y(183)} L${X(97.8)} ${Y(183)} L${X(100)} ${Y(232)} L${X(100)} ${Y(20)} L${X(0)} ${Y(20)} Z`, 'af-two');
+  svg += P(`M${X(0)} ${Y(327.5)} L${X(18.3)} ${Y(183)} L${X(10)} ${Y(110)} L${X(2)} ${Y(20)} L${X(0)} ${Y(20)} Z`, 'af-sol');
+  svg += P(`M${X(100)} ${Y(232)} L${X(97.8)} ${Y(183)} L${X(99)} ${Y(110)} L${X(100)} ${Y(20)} Z`, 'af-sol');
+  svg += P(`M${X(0)} ${Y(327.5)} Q${X(34)} ${Y(268)} ${X(61.9)} ${Y(183)} L${X(18.3)} ${Y(183)} Z`, 'af-mush') + P(`M${X(100)} ${Y(232)} Q${X(80)} ${Y(212)} ${X(61.9)} ${Y(183)} L${X(97.8)} ${Y(183)} Z`, 'af-mush');
+  svg += P(`M${X(0)} ${Y(327.5)} Q${X(34)} ${Y(268)} ${X(61.9)} ${Y(183)} Q${X(80)} ${Y(212)} ${X(100)} ${Y(232)}`, 'af-line') + L(X(18.3), Y(183), X(97.8), Y(183), 'af-line2');
+  svg += C(X(61.9), Y(183), 6, 'af-pt') + M(X(61.9), Y(183) + 24, '골짜기: 주석 61.9%, 183°C', 'b');
+  svg += M(X(58), Y(312), '모두 액체', 'b') + M(X(31), Y(212), '죽: 액체 + 납 쪽 고체', '') + M(X(84), Y(193), '죽', '') + M(X(55), Y(80), '두 고체가 섞여 있다', 'b') + T(X(1.2), Y(212), '납 쪽', 'xs') + T(X(1.2), Y(192), '고체', 'xs');
+  [0, 20, 40, 60, 80, 100].forEach((s) => { svg += L(X(s), 290, X(s), 295) + M(X(s), 309, `${s}%`, 'xs'); });
+  [[327.5, '327.5°C 납'], [183, '183°C'], [100, '100°C']].forEach(([t, l]) => { svg += L(65, Y(t as number), 70, Y(t as number)) + T(62, Y(t as number) + 4, (l as string).split(' ')[0], 'xs', 'end'); });
+  svg += T(574, Y(232) + 4, '232°C', 'xs') + M(X(50), 330, '주석의 비율(무게). 왼쪽 끝은 순수한 납, 오른쪽 끝은 순수한 주석');
+  cap = '경계선은 이름난 점을 이어 그린 어림 그림이다. "죽"이라고 적은 두 칸에는 녹은 것과 굳은 것이 함께 있고, 빗금 친 칸에는 고체만 있다.';
+} else if (mode === 'layers') {
+  vb = '0 0 640 300'; aria = '짝, 비율, 다루는 법의 세 층을 막대로 나타내고, 아래로 갈수록 해 본 몫이 작아지는 그림';
+  const row = (y: number, t: string, s: string, f: number, a: string) => { svg += T(14, y + 20, t, 'b') + T(14, y + 38, s, 'xs') + R(210, y, 412, 44, 'af-empty') + R(210, y, 412 * f, 44, 'af-done') + T(210 + 412 * f + 10, y + 27, a, ''); };
+  svg += M(416, 22, '파란 칸이 해 본 몫(느낌을 보이는 그림, 비율은 어림)', 'xs');
+  row(36, '두 원소의 짝', '3,240~4,950가지', 0.66, '흔한 금속은 거의 다');
+  row(94, '세 원소의 짝', '85,320가지', 0.3, '화합물이 알려진 것 5,109개');
+  row(152, '얼마씩 섞나', '10⁷⁸가지(40원소, 1%)', 0.02, '모서리의 몇 점');
+  row(210, '어떻게 다루나', '셀 수 없음', 0.008, '성분이 같아도 다른 금속');
+  svg += M(320, 284, '"안 해 본 게 없다"는 맨 윗줄에서만 맞는 말에 가깝다', 'b');
+  cap = '둘째 줄부터는 막대의 길이를 정확히 정할 자료가 없다. 5,109개는 화합물이 보고된 짝의 수이고, 조사했지만 화합물이 없던 짝은 세지 못했다.';
+} else {
+  aria = '세 원소를 꼭짓점으로 하는 삼각형 지도. 꼭짓점 둘레와 변에는 점이 빽빽하고 한가운데는 비어 있으며 칸토어가 들어간 자리가 표시되어 있다';
+  const A = [320, 34], B = [120, 296], D = [520, 296];
+  const at = (a: number, b: number, c: number) => [a * A[0] + b * B[0] + c * D[0], a * A[1] + b * B[1] + c * D[1]];
+  svg += P(`M${A.join(' ')} L${B.join(' ')} L${D.join(' ')} Z`, 'af-tri');
+  const [cx, cy] = at(1 / 3, 1 / 3, 1 / 3);
+  svg += C(cx, cy, 52, 'af-mid');
+  for (let i = 0; i < 15; i++) for (let j = 0; j < 6; j++) { const u = 0.012 + i * 0.0165, v = u * ((j + 0.5) / 6); [[1 - u, v, u - v], [u - v, 1 - u, v], [v, u - v, 1 - u]].forEach(([a, b, c]) => { const [x, y] = at(a, b, c); svg += C(x, y, 2.2, 'af-dot'); }); }
+  for (let i = 1; i < 14; i++) { const u = 0.24 + i * 0.037; [[u, 1 - u - 0.015, 0.015], [0.015, u, 1 - u - 0.015], [1 - u - 0.015, 0.015, u]].forEach(([a, b, c]) => { const [x, y] = at(a, b, c); svg += C(x, y, 2.2, 'af-dot'); }); }
+  svg += M(320, 24, '금속 A', 'b') + M(120, 318, '금속 B', 'b') + M(520, 318, '금속 C', 'b');
+  svg += M(cx, cy - 4, '한가운데', 'b') + M(cx, cy + 14, '주인이 없다', '');
+  svg += T(14, 60, '모서리: 한 금속이 주인', 'b') + T(14, 78, '강, 청동, 두랄루민.', '') + T(14, 95, '백 년 넘게 빽빽이 해 봤다', '') + L(196, 72, 292, 66, 'af-lead');
+  svg += T(470, 150, '2004년부터', 'b') + T(470, 168, '들어가기 시작했다', '') + L(466, 158, cx + 53, cy - 14, 'af-lead');
+  svg += T(14, 190, '변: 두 금속의 짝', 'b') + T(14, 208, '거의 다 지나가 봤다', '') + L(142, 196, 196, 192, 'af-lead');
+  cap = '세 금속만 그린 어림 그림이다. 점의 수와 자리는 실제 자료가 아니다. 원소가 다섯이면 삼각형 대신 그릴 수 없는 모양이 되고, 한가운데가 차지하는 몫은 훨씬 커진다.';
+}
+---
+<figure class="alx al-fig srx">
+  <div class="al-scroll"><svg viewBox={vb} role="img" aria-label={aria}>
+    <defs><pattern id={`afh-${mode}`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" class="af-hb" /><line x1="0" y1="0" x2="0" y2="8" class="af-hl" /></pattern></defs>
+    <Fragment set:html={svg.replaceAll('class="af-two"', `class="af-two" fill="url(#afh-${mode})"`)} />
+  </svg></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .al-fig { margin: 1.8rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .al-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .af-ln { stroke: var(--ink-3); } .af-lead { stroke: var(--ink-3); stroke-dasharray: 3 3; }
+  .af-liq { fill: var(--accent-soft); } .af-hb { fill: var(--surface-2); } .af-hl { stroke: var(--ink-3); opacity: .28; }
+  .af-sol { fill: var(--bg); stroke: var(--ink-3); } .af-mush { fill: var(--sr-os); stroke: none; }
+  .af-line { fill: none; stroke: var(--accent); stroke-width: 2.6; } .af-line2 { stroke: var(--sr-o); stroke-width: 2.2; }
+  .af-pt { fill: var(--sr-o); stroke: var(--bg); stroke-width: 2; }
+  .af-empty { fill: var(--bg); stroke: var(--ink-3); stroke-dasharray: 5 4; } .af-done { fill: var(--accent); }
+  .af-tri { fill: var(--bg); stroke: var(--ink-2); stroke-width: 2; } .af-dot { fill: var(--accent); } .af-mid { fill: var(--sr-os); stroke: var(--sr-o); stroke-width: 2; stroke-dasharray: 6 4; }
+</style>

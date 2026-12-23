@@ -1,0 +1,76 @@
+---
+// 합금 책 26장: 숨은 봉우리를 적은 실험으로 찾는 놀이. 사람, 기계, 아무 데나를 견준다.
+---
+<div class="sim srx alx" id="alhu-sim">
+  <div class="sim-head"><span class="tag">해 보기</span><h4>열두 번 만에 가장 센 합금 찾기</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="놀이 단추">
+      <button type="button" data-k="ai">기계가 다음 한 점 고르기</button><button type="button" data-k="rnd">아무 데나 한 점</button><button type="button" data-k="show">정답 보기</button><button type="button" data-k="new">새 지도</button>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 380" role="group" aria-label="세 금속의 비율을 나타내는 삼각형. 점을 누르면 그 비율의 합금을 만들어 세기를 잰다"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>남은 실험</span><strong data-k="left"></strong></div>
+      <div><span>지금까지 가장 센 값</span><strong data-k="best"></strong></div>
+      <div><span>마지막에 만든 것</span><strong data-k="last"></strong></div>
+      <div><span>숨은 꼭대기까지</span><strong data-k="gap"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>먼저 점을 눌러 스스로 열두 번 해 보자. 좋은 점의 옆을 팔지, 먼 곳을 찔러 볼지 고민하게 된다.</li>
+      <li>"새 지도"를 누르고 "기계가 다음 한 점 고르기"만 열두 번 눌러 보자. 처음에는 흩어지다가 뒤로 갈수록 한곳에 모인다. 이 책이 200판씩 돌려 보니 꼭대기를 정확히 찾은 것이 기계는 열에 셋, 아무 데나 고르기는 열에 하나쯤이었다.</li>
+      <li>"정답 보기"를 누르면 봉우리가 보인다. 좁은 봉우리가 있는 지도에서는 기계도 놓친다. 강철이 바로 그런 좁은 봉우리다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">놀이용으로 지어낸 지도다. 실제 합금의 세기가 아니다. 기계는 잰 점에서 가까울수록 크게 따르는 평균과, 멀수록 커지는 '모르는 정도'를 더해 가장 큰 곳을 고른다.</p>
+</div>
+<style is:global>
+  #alhu-sim .hu { cursor: pointer; } #alhu-sim .hu:hover circle, #alhu-sim .hu:focus circle { stroke: var(--sr-o); stroke-width: 3; } #alhu-sim .hu:focus { outline: none; }
+</style>
+<script>
+  const root = document.getElementById('alhu-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw'), S = 14, MAX = 12;
+    type Pt = { a: number; b: number; c: number; x: number; y: number; v: number };
+    let pts: Pt[] = [], done: number[] = [], show = false, seed = 7;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const el = (tag: string, a: Record<string, string | number>, t?: string, p: Element = g) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; p.appendChild(e); return e; };
+    function make() {
+      pts = []; done = []; show = false;
+      const hills = [[0.22, 0.9], [0.13, 0.65 + rnd() * 0.2], [0.075, 1.02]].map(([w, h]) => { let a = rnd(), b = rnd(); if (a + b > 1) { a = 1 - a; b = 1 - b; } return { a: 0.1 + a * 0.7, b: 0.1 + b * 0.7, w, h: h * (0.85 + rnd() * 0.15) }; });
+      for (let i = 0; i <= S; i++) for (let j = 0; j <= S - i; j++) { const a = i / S, b = j / S, c = 1 - a - b; let v = 0.12 + 0.12 * (a + 0.5 * b); hills.forEach((h) => { const d2 = (a - h.a) ** 2 + (b - h.b) ** 2 + (a - h.a) * (b - h.b); v = Math.max(v, v * 0.6 + h.h * Math.exp(-d2 / (2 * h.w * h.w))); }); pts.push({ a, b, c, x: 310 * a + 60 * b + 560 * c, y: 40 * a + 340 * (b + c), v: Math.round(300 + v * 1300) }); }
+      draw();
+    }
+    const dist = (p: Pt, q: Pt) => Math.sqrt((p.a - q.a) ** 2 + (p.b - q.b) ** 2 + (p.a - q.a) * (p.b - q.b));
+    const near = (p: Pt) => { let b = 0, bd = 9; pts.forEach((q, i) => { const d = dist(p, q); if (d < bd) { bd = d; b = i; } }); return b; };
+    function pick() {
+      if (!done.length) return near({ a: 1 / 3, b: 1 / 3, c: 1 / 3 } as Pt);
+      const vs = done.map((i) => pts[i].v), lo = Math.min(...vs), hi = Math.max(...vs, lo + 1), k = 1.3 * (1 - done.length / MAX) + 0.1; let b = -1, bs = -1e9;
+      pts.forEach((p, i) => { if (done.includes(i)) return; let sw = 1e-6, sv = 0, md = 9; done.forEach((q) => { const d = dist(p, pts[q]), w = Math.exp((-d * d) / 0.02); sw += w; sv += (w * (pts[q].v - lo)) / (hi - lo); md = Math.min(md, d); }); const s = (sv + 0.3e-6) / sw + k * Math.min(1, md * 2.6); if (s > bs) { bs = s; b = i; } });
+      return b;
+    }
+    const test = (i: number) => { if (done.includes(i) || done.length >= MAX || show) return; done.push(i); draw(i); };
+    function draw(focus = -1) {
+      g.innerHTML = ''; const top = Math.max(...pts.map((p) => p.v)), best = done.length ? done.reduce((m, i) => (pts[i].v > pts[m].v ? i : m), done[0]) : -1;
+      el('path', { d: 'M310 24 L44 350 L576 350 Z', fill: 'none', stroke: 'var(--line)', 'stroke-width': 2 });
+      el('text', { x: 310, y: 16, 'text-anchor': 'middle', class: 'b' }, '금속 A 100%'); el('text', { x: 60, y: 374, 'text-anchor': 'middle', class: 'b' }, '금속 B'); el('text', { x: 560, y: 374, 'text-anchor': 'middle', class: 'b' }, '금속 C');
+      pts.forEach((p, i) => {
+        const t = done.includes(i), k = (p.v - 300) / 1500, open = !t && !show && done.length < MAX;
+        const w = el('g', open ? { class: 'hu', tabindex: 0, role: 'button', 'aria-label': `A ${Math.round(p.a * 100)}, B ${Math.round(p.b * 100)}, C ${Math.round(p.c * 100)}% 만들어 보기` } : {});
+        if (open) { w.addEventListener('click', () => test(i)); w.addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') { e.preventDefault(); test(i); } }); el('circle', { cx: p.x, cy: p.y, r: 11, fill: 'transparent' }, undefined, w); }
+        if (t) { el('circle', { cx: p.x, cy: p.y, r: 6 + k * 9, fill: i === best ? 'var(--sr-o)' : 'var(--accent)', stroke: 'var(--bg)', 'stroke-width': 1.5 }, undefined, w); }
+        else if (show) el('circle', { cx: p.x, cy: p.y, r: 1.5 + k * 10, fill: p.v === top ? 'var(--sr-y)' : 'var(--surface-2)', stroke: p.v === top ? 'var(--ink)' : 'var(--ink-3)', 'stroke-width': p.v === top ? 2.5 : 1 }, undefined, w);
+        else el('circle', { cx: p.x, cy: p.y, r: 3.2, fill: 'var(--bg)', stroke: 'var(--ink-3)' }, undefined, w);
+      });
+      done.forEach((i, j) => { const p = pts[i]; el('text', { x: p.x, y: p.y + 4, 'text-anchor': 'middle', style: 'fill:var(--bg);font-weight:700;font-size:10.5px;pointer-events:none' }, String(j + 1)); });
+      const nm = (p: Pt) => `A ${Math.round(p.a * 100)} · B ${Math.round(p.b * 100)} · C ${Math.round(p.c * 100)}`;
+      $('left').textContent = `${MAX - done.length}번`; $('best').textContent = best < 0 ? '아직 없음' : `${pts[best].v.toLocaleString('ko-KR')}MPa`; $('last').textContent = focus < 0 ? '아직 없음' : `${nm(pts[focus])}: ${pts[focus].v.toLocaleString('ko-KR')}MPa`;
+      $('gap').textContent = show || done.length >= MAX ? (best < 0 ? `꼭대기 ${top.toLocaleString('ko-KR')}MPa` : pts[best].v === top ? '찾았다' : `${(top - pts[best].v).toLocaleString('ko-KR')}MPa 모자람`) : '열두 번 뒤에 공개';
+      const off = show || done.length >= MAX; ['ai', 'rnd'].forEach((id) => (($(id) as HTMLButtonElement).disabled = off)); $('show').setAttribute('aria-pressed', String(show));
+    }
+    $('ai').addEventListener('click', () => test(pick()));
+    $('rnd').addEventListener('click', () => { const L = pts.map((_, i) => i).filter((i) => !done.includes(i)); test(L[Math.floor(Math.random() * L.length)]); });
+    $('show').addEventListener('click', () => { show = true; draw(done.length ? done[done.length - 1] : -1); });
+    $('new').addEventListener('click', () => { seed = 1 + Math.floor(Math.random() * 2e9); make(); });
+    make();
+  }
+</script>
