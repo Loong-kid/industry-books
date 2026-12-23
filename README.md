@@ -50,7 +50,7 @@
 | 광물과 금속 | [인듐](https://loong-kid.github.io/industry-books/indium/) | 남색 선의 금속, 액정의 투명 전극에서 AI 광통신 레이저까지 |
 | 광물과 금속 | [인](https://loong-kid.github.io/industry-books/phosphorus/) | 대체재 없는 비료의 원소, 2억 5,000만 톤과 LFP 배터리 |
 | 광물과 금속 | [칼륨](https://loong-kid.github.io/industry-books/potassium/) | 모자라지 않는 소금이 막히는 길, 한 사람의 쌀에 430원 |
-| 광물과 금속 | [우라늄](https://loong-kid.github.io/industry-books/uranium/) | 땅속 2.7ppm에서 원전 연료까지, 세 나라의 광산과 네 회사의 원심분리기 |
+| 광물과 금속 | [우라늄](https://loong-kid.github.io/industry-books/uranium/) | 땅속 2.7ppm에서 원전 연료까지, 우물로 뽑는 광산과 네 회사의 원심분리기 |
 | 광물과 금속 | [네오디뮴](https://loong-kid.github.io/industry-books/neodymium/) | 희토류 열일곱 쌍둥이 중 하나가 전기 모터의 심장이 되기까지, 분리 공장과 자석 공장의 지도 |
 | 광물과 금속 | [몰리브데넘](https://loong-kid.github.io/industry-books/molybdenum/) | 구리 광산의 덤으로 나와 강철을 단단하게 만드는 금속, 광산에서 반도체 배선까지 |
 | 광물과 금속 | [텅스텐](https://loong-kid.github.io/industry-books/tungsten/) | 가장 높은 녹는점과 금만큼 무거운 금속, 상동 광산에서 초경 공구 · 탄약 · 반도체까지 |

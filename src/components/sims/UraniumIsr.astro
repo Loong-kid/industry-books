@@ -1,0 +1,86 @@
+---
+// 우라늄 책: 현장 용출로 집합체 한 다발의 우라늄(4,241kg)을 뽑을 때 드는 황산 · 용액 · 전기와 파운드당 황산 값을 계산한다.
+---
+<div class="sim" id="uis-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>광석 대신 무엇을 먹나: 황산과 물의 계산서</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <div class="uis-pre" id="uis-pre"></div>
+      <label>우라늄 1kg에 드는 황산(kg)<output id="uis-a-out"></output>
+        <input id="uis-a" type="range" min="2" max="100" step="1" value="72" />
+      </label>
+      <label>황산 값(달러/톤, 현장 도착)<output id="uis-p-out"></output>
+        <input id="uis-p" type="range" min="30" max="500" step="10" value="150" />
+      </label>
+      <label>올라온 용액 1리터 속 우라늄(mg)<output id="uis-m-out"></output>
+        <input id="uis-m" type="range" min="20" max="300" step="10" value="80" />
+      </label>
+      <label>우라늄 1kg에 드는 전기(kWh)<output id="uis-e-out"></output>
+        <input id="uis-e" type="range" min="10" max="60" step="1" value="33" />
+      </label>
+    </div>
+    <svg class="uis-svg" viewBox="0 0 620 220" role="img" aria-label="황산 값에 따라 우라늄 1파운드에 드는 황산 비용이 직선으로 오르고, 황산을 적게 쓰는 광산의 직선은 거의 누워 있다">
+      <g id="uis-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>한 다발의 황산</span><strong id="uis-t"></strong></div>
+      <div><span>한 다발의 용액</span><strong id="uis-v"></strong></div>
+      <div><span>한 다발의 전기</span><strong id="uis-k"></strong></div>
+      <div><span>우라늄 1파운드에 드는 황산 값</span><strong id="uis-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값(카자흐스탄형, 황산 72kg)에서 한 다발에 황산 약 305톤이 든다. 우라늄보다 72배 무거운 약품을 사막으로 날라야 한다.</li>
+      <li>"포마일형"을 눌러 보자. 황산이 3kg이면 황산 값이 몇 배로 뛰어도 원가는 거의 그대로다. 두 직선의 기울기 차이가 <strong>탄산염이 많은 지층의 값</strong>이다.</li>
+      <li>카자흐스탄형으로 되돌리고 황산 값을 150달러에서 300달러로 올려 보자. 파운드당 4달러쯤 더 든다. 우라늄 값에 견주면 작지만, 돈을 내도 황산이 없으면 생산 자체가 준다.</li>
+      <li>용액 속 우라늄을 80mg에서 40mg으로 낮춰 보자. 같은 우라늄에 용액을 두 배로 퍼 올려야 한다. 우물이 늙으면 농도가 떨어지고, 어느 선에서 그 구역을 닫는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 천연 우라늄 4,241kg(4.5% 제품 460kg, 꼬리 0.25%) 기준이다. 황산 72kg은 2025년 카자흐스탄 전체의 황산 사용량 약 185만 톤을 생산 2만 5,839tU로 나눈 값이고, 전기 33kWh(카자흐스탄) · 19kWh(호주)와 포마일 약 3kg은 세계원자력협회 자료다. 황산 값과 용액 농도의 기본값은 이 책의 가정이다. 우라늄 1kg = U3O8 2.6파운드로 바꿨고, 화학 반응과 회수율의 변화는 넣지 않았다.</p>
+</div>
+<style is:global>
+  #uis-sim .uis-svg { width: 100%; height: auto; }
+  #uis-sim .uis-svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #uis-sim .uis-pre { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  #uis-sim .uis-pre button { font: inherit; font-size: 0.85rem; padding: 0.25rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('uis-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('uis-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const IDS = ['a', 'p', 'm', 'e'];
+    const buttons = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); $('pre').appendChild(b); });
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const KG = 4241;
+    buttons([['카자흐스탄형', [72, 150, 80, 33]], ['포마일형(호주)', [3, 150, 80, 19]], ['황산이 귀한 해(가정)', [72, 350, 80, 33]]]);
+    function upd() {
+      const a = val('a'), p = val('p'), m = val('m'), e = val('e');
+      $('a-out').textContent = `${a}kg`; $('p-out').textContent = `${p}달러`; $('m-out').textContent = `${m}mg`; $('e-out').textContent = `${e}kWh`;
+      const vol = (KG * 1000) / m; // m3
+      const lb = (a / 1000) * p / 2.6;
+      $('t').textContent = `약 ${num(KG * a / 1000)}톤`;
+      $('v').textContent = `약 ${num(Math.round(vol / 100) * 100)}m³`;
+      $('k').textContent = `약 ${num(Math.round(KG * e / 1000))}MWh`;
+      $('c').textContent = `${num(lb, 2)}달러`;
+      const dr = $('draw'); dr.innerHTML = '';
+      const X0 = 50, X1 = 600, T = 22, B = 180, PM = 500, YM = Math.max(16, Math.ceil(((a / 1000) * PM / 2.6) / 4) * 4);
+      const sx = (x: number) => X0 + (x / PM) * (X1 - X0), sy = (y: number) => B - (y / YM) * (B - T);
+      for (let k = 0; k <= 4; k++) { const y = (YM / 4) * k; dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(y), y2: sy(y), stroke: 'var(--line)', 'stroke-dasharray': '2 3' })); dr.appendChild(el('text', { x: X0 - 6, y: sy(y) + 4, 'text-anchor': 'end' }, num(y, YM % 4 ? 1 : 0))); }
+      [0, 100, 200, 300, 400, 500].forEach((x) => dr.appendChild(el('text', { x: sx(x), y: B + 16, 'text-anchor': 'middle' }, `${x}`)));
+      dr.appendChild(el('text', { x: (X0 + X1) / 2, y: B + 34, 'text-anchor': 'middle' }, '황산 값(달러/톤)'));
+      dr.appendChild(el('text', { x: 6, y: 12 }, '우라늄 1파운드에 드는 황산 값(달러)'));
+      const line = (kg: number, col: string, w: number, dash = '') => dr.appendChild(el('line', { x1: sx(0), y1: sy(0), x2: sx(PM), y2: sy((kg / 1000) * PM / 2.6), stroke: col, 'stroke-width': w, 'stroke-dasharray': dash }));
+      if (a !== 3) { line(3, 'var(--ink-3)', 1.5, '4 3'); dr.appendChild(el('text', { x: X1, y: sy((3 / 1000) * PM / 2.6) - 6, 'text-anchor': 'end' }, '황산 3kg만 쓰는 광산')); }
+      line(a, 'var(--accent)', 2.4);
+      dr.appendChild(el('circle', { cx: sx(p), cy: sy(lb), r: 5, fill: 'var(--qday)' }));
+      dr.appendChild(el('text', { x: sx(p) + 9, y: sy(lb) + (lb > YM * 0.8 ? 16 : 14) }, `${num(lb, 2)}달러`));
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', upd));
+    upd();
+  }
+</script>

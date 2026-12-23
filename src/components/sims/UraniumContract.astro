@@ -1,0 +1,98 @@
+---
+// 우라늄 책: 기준가 상승형과 시장 연동형(바닥 · 천장)을 섞은 계약 묶음의 실현 가격이 현물에 따라 어떻게 움직이는지 그린다.
+---
+<div class="sim" id="uct-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>현물이 두 배가 되면 광산은 얼마를 더 받나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <div class="uct-pre" id="uct-pre"></div>
+      <label>시장 연동형의 몫(%)<output id="uct-m-out"></output>
+        <input id="uct-m" type="range" min="0" max="100" step="5" value="60" />
+      </label>
+      <label>기준가 상승형의 인도 가격(달러/lb)<output id="uct-b-out"></output>
+        <input id="uct-b" type="range" min="30" max="100" step="1" value="70" />
+      </label>
+      <label>시장 연동형의 바닥(달러/lb)<output id="uct-f-out"></output>
+        <input id="uct-f" type="range" min="20" max="80" step="1" value="43" />
+      </label>
+      <label>시장 연동형의 천장(달러/lb)<output id="uct-c-out"></output>
+        <input id="uct-c" type="range" min="60" max="180" step="1" value="120" />
+      </label>
+      <label>현물(달러/lb)<output id="uct-s-out"></output>
+        <input id="uct-s" type="range" min="20" max="180" step="1" value="90" />
+      </label>
+    </div>
+    <svg class="uct-svg" viewBox="0 0 620 250" role="img" aria-label="현물 가격에 따른 실현 가격 곡선이 바닥 아래와 천장 위에서 평평해진다. 카메코가 공시한 점들이 곡선 가까이에 놓인다">
+      <g id="uct-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>이 계약 묶음이 받는 값</span><strong id="uct-r"></strong></div>
+      <div><span>현물이 10달러 오르면 더 받는 값</span><strong id="uct-g"></strong></div>
+      <div><span>현물과의 차이</span><strong id="uct-d"></strong></div>
+      <div><span>지금 자리</span><strong id="uct-z"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값에서 현물을 90달러에서 160달러로 올려 보자. 실현 가격은 100달러에서 멈춘다. 천장이 위쪽을, 기준가 상승형이 나머지를 묶는다.</li>
+      <li>현물을 30달러까지 내려 보자. 실현 가격은 54달러쯤에서 버틴다. 위를 내준 대신 <strong>아래를 산 것</strong>이 장기 계약이다.</li>
+      <li>"2027년 인도분 흉내"와 "2030년 인도분 흉내"를 번갈아 눌러 보자. 점은 카메코가 2026년 9월 말 계약으로 공시한 값이다. 먼 해일수록 최근에 맺은 계약이 많아 천장이 높고 곡선이 선다.</li>
+      <li>시장 연동형을 100%로, 바닥을 20, 천장을 180으로 놓아 보자. 현물 그대로다. 투자자는 신나지만 은행은 이런 회사에 광산 지을 돈을 빌려주기 어렵다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 실현 가격 = 기준가 상승형 몫 × 인도 가격 + 시장 연동형 몫 × (바닥과 천장 사이로 자른 현물). 점은 카메코 2026년 3분기 경영진 설명서의 가격 민감도 표(2026-09-30 계약 기준)다. 두 "흉내" 설정의 계약 비율과 바닥 · 천장은 이 책이 점에 맞춰 고른 값이고, 카메코가 밝힌 계약 조건이 아니다. 실제 묶음은 조건이 다른 수많은 계약이라 꺾이는 자리가 둥글다.</p>
+</div>
+<style is:global>
+  #uct-sim .uct-svg { width: 100%; height: auto; }
+  #uct-sim .uct-svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #uct-sim .uct-pre { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  #uct-sim .uct-pre button { font: inherit; font-size: 0.85rem; padding: 0.25rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('uct-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('uct-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const IDS = ['m', 'b', 'f', 'c', 's'];
+    const buttons = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); $('pre').appendChild(b); });
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const DOT: Record<string, [number, number][]> = {
+      '2027': [[40, 47], [60, 58], [80, 68], [100, 73], [120, 74], [140, 76], [160, 77]],
+      '2030': [[40, 54], [60, 63], [80, 76], [100, 88], [120, 94], [140, 99], [160, 104]],
+    };
+    let yr = '2030';
+    buttons([['2027년 인도분 흉내', [55, 56, 40, 89, 90]], ['2030년 인도분 흉내', [60, 70, 43, 120, 90]], ['전부 현물(가정)', [100, 70, 20, 180, 90]]]);
+    Array.from($('pre').children).forEach((b, i) => b.addEventListener('click', () => { if (i < 2) yr = i ? '2030' : '2027'; upd(); }));
+    function upd() {
+      const fIn = $('f') as HTMLInputElement, cIn = $('c') as HTMLInputElement;
+      if (+fIn.value > +cIn.value) cIn.value = fIn.value;
+      const m = val('m') / 100, b = val('b'), f = val('f'), c = val('c'), s = val('s');
+      const rl = (x: number) => (1 - m) * b + m * Math.min(c, Math.max(f, x));
+      $('m-out').textContent = `${Math.round(m * 100)}%`; $('b-out').textContent = `${b}달러`; $('f-out').textContent = `${f}달러`; $('c-out').textContent = `${c}달러`; $('s-out').textContent = `${s}달러`;
+      const r = rl(s);
+      $('r').textContent = `${num(r, 1)}달러`;
+      $('g').textContent = `${num(rl(s + 10) - r, 1)}달러`;
+      $('d').textContent = `${r >= s ? '+' : '-'}${num(Math.abs(r - s), 1)}달러`;
+      $('z').textContent = m === 0 ? '현물과 상관없음' : s < f ? '바닥이 받쳐 줌' : s >= c ? '천장에 막힘' : '바닥과 천장 사이';
+      const dr = $('draw'); dr.innerHTML = '';
+      const X0 = 44, X1 = 600, T = 24, B = 200;
+      const sx = (v: number) => X0 + ((v - 20) / 160) * (X1 - X0), sy = (v: number) => B - ((v - 20) / 160) * (B - T);
+      [20, 60, 100, 140, 180].forEach((v) => { dr.appendChild(el('line', { x1: X0, x2: X1, y1: sy(v), y2: sy(v), stroke: 'var(--line)', 'stroke-dasharray': '2 3' })); dr.appendChild(el('text', { x: X0 - 6, y: sy(v) + 4, 'text-anchor': 'end' }, `${v}`)); });
+      [20, 40, 60, 80, 100, 120, 140, 160, 180].forEach((v) => dr.appendChild(el('text', { x: sx(v), y: B + 16, 'text-anchor': 'middle' }, `${v}`)));
+      dr.appendChild(el('text', { x: (X0 + X1) / 2, y: B + 36, 'text-anchor': 'middle' }, '현물(달러/lb)'));
+      dr.appendChild(el('text', { x: 6, y: 13 }, '받는 값(달러/lb)'));
+      dr.appendChild(el('line', { x1: sx(20), y1: sy(20), x2: sx(180), y2: sy(180), stroke: 'var(--ink-3)', 'stroke-dasharray': '4 3' }));
+      dr.appendChild(el('text', { x: sx(152), y: sy(163), 'text-anchor': 'end' }, '현물 그대로 받을 때'));
+      let d = ''; for (let v = 20; v <= 180; v++) d += `${v > 20 ? 'L' : 'M'}${sx(v).toFixed(1)},${sy(rl(v)).toFixed(1)}`;
+      dr.appendChild(el('path', { d, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.4 }));
+      DOT[yr].forEach(([x, y]) => dr.appendChild(el('circle', { cx: sx(x), cy: sy(y), r: 4, fill: 'var(--bg)', stroke: 'var(--ink-2)', 'stroke-width': 1.6 })));
+      dr.appendChild(el('text', { x: X1, y: B - 8, 'text-anchor': 'end' }, `흰 점: 카메코 공시, ${yr}년 인도분`));
+      dr.appendChild(el('circle', { cx: sx(s), cy: sy(r), r: 5.5, fill: 'var(--qday)' }));
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', upd));
+    upd();
+  }
+</script>

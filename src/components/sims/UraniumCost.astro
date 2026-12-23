@@ -1,0 +1,99 @@
+---
+// 우라늄 책: 새 광산을 지을 값(유인 가격)과 지어진 광산을 계속 돌릴 값(현금 원가)의 차이를 순현재가치로 계산한다.
+---
+<div class="sim" id="ucs-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>지을 값과 돌릴 값: 새 광산의 유인 가격</h4>
+  </div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <div class="ucs-pre" id="ucs-pre"></div>
+      <label>초기 투자(백만 달러)<output id="ucs-k-out"></output>
+        <input id="ucs-k" type="range" min="0" max="3000" step="10" value="1000" />
+      </label>
+      <label>한 해 생산(백만 lb)<output id="ucs-q-out"></output>
+        <input id="ucs-q" type="range" min="0.5" max="30" step="0.1" value="5" />
+      </label>
+      <label>수명(년)<output id="ucs-n-out"></output>
+        <input id="ucs-n" type="range" min="5" max="30" step="1" value="15" />
+      </label>
+      <label>현금 원가(달러/lb)<output id="ucs-c-out"></output>
+        <input id="ucs-c" type="range" min="5" max="80" step="0.5" value="40" />
+      </label>
+      <label>유지 투자(달러/lb)<output id="ucs-u-out"></output>
+        <input id="ucs-u" type="range" min="0" max="30" step="0.5" value="8" />
+      </label>
+      <label>매출에 붙는 세금 · 로열티(%)<output id="ucs-t-out"></output>
+        <input id="ucs-t" type="range" min="0" max="25" step="0.5" value="5" />
+      </label>
+      <label>요구 수익률(%)<output id="ucs-r-out"></output>
+        <input id="ucs-r" type="range" min="4" max="16" step="0.5" value="10" />
+      </label>
+      <label>짓는 기간(년)<output id="ucs-w-out"></output>
+        <input id="ucs-w" type="range" min="1" max="10" step="1" value="3" />
+      </label>
+    </div>
+    <svg class="ucs-svg" viewBox="0 0 620 168" role="img" aria-label="유인 가격을 현금 원가 · 유지 투자 · 초기 투자 회수 · 세금으로 나눈 가로 막대와 2026년 11월 장기 계약 가격 선">
+      <g id="ucs-draw"></g>
+    </svg>
+    <div class="sim-out">
+      <div><span>지을 값(유인 가격)</span><strong id="ucs-p"></strong></div>
+      <div><span>계속 돌릴 값</span><strong id="ucs-o"></strong></div>
+      <div><span>둘의 차이</span><strong id="ucs-g"></strong></div>
+      <div><span>2026년 11월 장기 지표 98.5달러와 견주면</span><strong id="ucs-v"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>기본값은 가정으로 만든 저품위 노천 광산이다. 이미 지어졌다면 42달러에도 돌리지만, 새로 지으려면 80달러 넘게 기대해야 한다. 이 틈 때문에 <strong>값이 떨어져도 공급은 천천히 줄고, 값이 올라도 천천히 는다.</strong></li>
+      <li>요구 수익률을 10%에서 6%로 내려 보자. 광석은 그대로인데 지을 값이 8달러쯤 내려간다. 정부 보증이나 싼 대출이 광산을 만드는 원리다.</li>
+      <li>짓는 기간을 3년에서 8년으로 늘려 보자. 허가와 소송이 길어지면 돈이 묶이는 시간만큼 지을 값이 뛴다.</li>
+      <li>"초고품위 현장 용출형"을 눌러 보자. 현금 원가가 낮으면 값이 반토막 나도 살아남는다. "카자흐스탄형"에서는 세금 칸을 키워 보자. 원가가 낮아도 나라가 가져가는 몫이 지을 값을 올린다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 투자는 짓는 기간에 고르게 쓰고 그 뒤 해마다 같은 양을 판다고 본다. 유인 가격은 요구 수익률로 할인한 순현재가치가 0이 되는 값, 계속 돌릴 값은 현금 원가 ÷ (1 − 세금 비율)이다. 물가 · 법인세 · 복원비 · 운전 자본은 넣지 않았다. 현장 용출형은 데니슨 피닉스의 공개 숫자(초기 투자 6억 캐나다달러 = 4억 3,700만 달러, 2023년 타당성 조사의 현금 원가 6.28달러, 매장량 5,670만 lb를 10년에)를 본떴고 유지 투자 · 세금은 가정이다. 카자흐스탄형은 카자톰프롬 2026년 상반기 현금 원가 24.48달러와 총유지원가 38.45달러에 투자액을 가정해 넣었다.</p>
+</div>
+<style is:global>
+  #ucs-sim .ucs-svg { width: 100%; height: auto; }
+  #ucs-sim .ucs-svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #ucs-sim .ucs-pre { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  #ucs-sim .ucs-pre button { font: inherit; font-size: 0.85rem; padding: 0.25rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; }
+</style>
+<script>
+  const root = document.getElementById('ucs-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('ucs-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const IDS = ['k', 'q', 'n', 'c', 'u', 't', 'r', 'w'];
+    const buttons = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); $('pre').appendChild(b); });
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    buttons([['저품위 노천형(가정)', [1000, 5, 15, 40, 8, 5, 10, 3]], ['초고품위 현장 용출형', [437, 5.7, 10, 6.5, 6, 8, 10, 2]], ['카자흐스탄형', [200, 5, 15, 24.5, 6, 18, 10, 3]]]);
+    function calc(k: number, q: number, n: number, c: number, u: number, t: number, r: number, w: number) {
+      let pvK = 0, pvQ = 0;
+      for (let y = 1; y <= w; y++) pvK += k / w / Math.pow(1 + r, y);
+      for (let y = 1; y <= n; y++) pvQ += q / Math.pow(1 + r, w + y);
+      const cap = pvK / pvQ; const p = (c + u + cap) / (1 - t);
+      return { cap, p, tax: p * t, run: c / (1 - t) };
+    }
+    function upd() {
+      const k = val('k'), q = val('q'), n = val('n'), c = val('c'), u = val('u'), t = val('t') / 100, r = val('r') / 100, w = val('w');
+      $('k-out').textContent = `${num(k)}`; $('q-out').textContent = `${num(q, 1)}`; $('n-out').textContent = `${n}년`; $('c-out').textContent = `${num(c, 1)}달러`; $('u-out').textContent = `${num(u, 1)}달러`; $('t-out').textContent = `${num(t * 100, 1)}%`; $('r-out').textContent = `${num(r * 100, 1)}%`; $('w-out').textContent = `${w}년`;
+      const z = calc(k, q, n, c, u, t, r, w);
+      $('p').textContent = `${num(z.p)}달러/lb`; $('o').textContent = `${num(z.run)}달러/lb`; $('g').textContent = `${num(z.p - z.run)}달러`;
+      $('v').textContent = z.p > 98.5 ? `${num(z.p - 98.5)}달러 모자람` : `${num(98.5 - z.p)}달러 여유`;
+      const dr = $('draw'); dr.innerHTML = '';
+      const X0 = 12, X1 = 604, M = Math.max(120, Math.ceil(z.p / 20) * 20), sx = (v: number) => X0 + (v / M) * (X1 - X0);
+      const seg: [string, number, string, number][] = [['현금 원가', c, 'var(--accent)', 0.95], ['유지 투자', u, 'var(--accent)', 0.55], ['초기 투자 회수', z.cap, 'var(--qday)', 0.85], ['세금 · 로열티', z.tax, 'var(--ink-3)', 0.7]];
+      let x = 0; seg.forEach(([, v, col, o]) => { dr.appendChild(el('rect', { x: sx(x), y: 34, width: Math.max(0, sx(v) - X0), height: 40, fill: col, opacity: o })); x += v; });
+      let lx = X0; seg.forEach(([nm, v, col, o]) => { dr.appendChild(el('rect', { x: lx, y: 124, width: 11, height: 11, fill: col, opacity: o })); dr.appendChild(el('text', { x: lx + 16, y: 134 }, `${nm} ${num(v, 1)}`)); lx += 148; });
+      const st = M > 240 ? 60 : M > 160 ? 40 : 20;
+      for (let v = 0; v <= M; v += st) { dr.appendChild(el('line', { x1: sx(v), x2: sx(v), y1: 78, y2: 83, stroke: 'var(--ink-3)' })); dr.appendChild(el('text', { x: sx(v), y: 97, 'text-anchor': v === 0 ? 'start' : v >= M ? 'end' : 'middle' }, `${v}`)); }
+      dr.appendChild(el('line', { x1: sx(98.5), x2: sx(98.5), y1: 22, y2: 80, stroke: 'var(--ink)', 'stroke-width': 1.6, 'stroke-dasharray': '5 3' }));
+      dr.appendChild(el('text', { x: sx(98.5) - 6, y: 16, 'text-anchor': sx(98.5) > 200 ? 'end' : 'start' }, '2026년 11월 장기 지표 98.5'));
+      dr.appendChild(el('text', { x: X0, y: 158 }, '막대의 길이는 1파운드의 유인 가격(달러), 색은 그 안에서 차지하는 몫이다'));
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', upd));
+    upd();
+  }
+</script>

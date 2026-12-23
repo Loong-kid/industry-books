@@ -1,0 +1,124 @@
+---
+// 우라늄 책의 개념도. mode: isr(롤 프런트와 우물) · centrifuge(원심분리기 한 대) · cascade(단을 잇는 법) · decay(붕괴 사슬과 라돈) · tailings(광미 덮기)
+interface Props { mode: 'isr' | 'centrifuge' | 'cascade' | 'decay' | 'tailings' }
+const { mode } = Astro.props;
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="uf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'uf-ln') => `<line class="${c}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+const head = (x1: number, y1: number, x2: number, y2: number, c = 'uf-ah') => {
+  const a = Math.atan2(y2 - y1, x2 - x1), p = (s: number) => `${(x2 - 8 * Math.cos(a + 0.45 * s)).toFixed(1)} ${(y2 - 8 * Math.sin(a + 0.45 * s)).toFixed(1)}`;
+  return `<path class="${c}" d="M${x2.toFixed(1)} ${y2.toFixed(1)} L${p(1)} L${p(-1)} Z"/>`;
+};
+const arrow = (x1: number, y1: number, x2: number, y2: number, c = 'uf-ln', h = 'uf-ah') => L(x1, y1, x2, y2, c) + head(x1, y1, x2, y2, h);
+let svg = '', vb = '0 0 640 240', aria = '', cap = '';
+
+if (mode === 'isr') {
+  vb = '0 0 640 300'; aria = '사암층 위아래를 진흙층이 막고, 주입정으로 넣은 용액이 광체를 지나 생산정으로 올라오는 단면';
+  svg += R(20, 70, 600, 58, 'uf-soil', 0) + R(20, 128, 600, 22, 'uf-clay', 0) + R(20, 150, 600, 92, 'uf-sand', 0) + R(20, 242, 600, 22, 'uf-clay', 0);
+  svg += `<path class="uf-ore" d="M250 156 C350 158 400 172 404 196 C400 220 350 234 250 236 C318 226 344 214 346 196 C344 178 318 166 250 156 Z"/>`;
+  svg += T(30, 104, '덮고 있는 지층', 'sm') + T(30, 143, '진흙층(물을 막는다)', 'sm') + T(30, 257, '진흙층(물을 막는다)', 'sm') + T(30, 190, '물이 통하는', 'sm') + T(30, 206, '사암층', 'sm');
+  svg += T(500, 190, '아직 산소가', 'sm') + T(500, 206, '닿지 않은 쪽', 'sm');
+  const well = (x: number, up: boolean, n: string) => R(x - 4, 58, 8, 164, 'uf-pipe', 2) + (up ? arrow(x + 13, 126, x + 13, 74, 'uf-hot', 'uf-hh') : arrow(x + 13, 74, x + 13, 126, 'uf-acc', 'uf-ha')) + T(x, 48, n, 'b', 'middle');
+  svg += well(210, false, '주입정') + well(328, true, '생산정') + well(446, false, '주입정') + R(588, 58, 8, 164, 'uf-pipe', 2);
+  svg += T(592, 48, '감시정', 'b', 'middle');
+  svg += arrow(222, 196, 314, 196, 'uf-acc', 'uf-ha') + arrow(434, 196, 342, 196, 'uf-acc', 'uf-ha');
+  svg += R(276, 8, 104, 24, 'uf-key') + T(328, 25, '이온 교환 공장', 'sm', 'middle');
+  svg += T(320, 288, '올라온 용액에서 우라늄만 붙잡고, 남은 용액에 산을 보태 다시 넣는다', 'sm', 'middle');
+  cap = '붉은 부분이 초승달 모양의 광체(롤 프런트)다. 뽑는 양을 넣는 양보다 조금 많게 해서 바깥 물이 안쪽으로 흐르게 하고, 감시정으로 새는지 본다. 비율은 실제와 다르다.';
+} else if (mode === 'centrifuge') {
+  vb = '0 0 640 300'; aria = '진공 통 안에서 도는 원통. 무거운 분자는 벽으로, 가벼운 분자는 가운데로 몰리고, 위아래로 도는 흐름이 둘을 양 끝으로 나른다';
+  svg += R(60, 30, 200, 236, 'uf-case', 12) + R(84, 50, 152, 196, 'uf-rotor', 6);
+  svg += L(160, 8, 160, 118) + `<circle class="uf-dotk" cx="160" cy="246" r="5"/>`;
+  svg += `<path class="uf-up" d="M150 236 V70"/><path class="uf-up" d="M170 236 V70"/>` + head(150, 90, 150, 62, 'uf-ha') + head(170, 90, 170, 62, 'uf-ha');
+  svg += `<path class="uf-dn" d="M96 62 V226"/><path class="uf-dn" d="M224 62 V226"/>` + head(96, 210, 96, 236, 'uf-hh') + head(224, 210, 224, 236, 'uf-hh');
+  const heavy = [[104, 80], [108, 104], [103, 130], [109, 158], [104, 186], [110, 210], [216, 84], [212, 110], [217, 138], [211, 164], [216, 192], [212, 216], [122, 120], [199, 150], [124, 176], [196, 100]];
+  const light = [[143, 84], [178, 96], [141, 136], [180, 142], [143, 196], [177, 208], [160, 160], [128, 78]];
+  heavy.forEach(([x, y]) => { svg += `<circle class="uf-u8" cx="${x}" cy="${y}" r="4.6"/>`; });
+  light.forEach(([x, y]) => { svg += `<circle class="uf-u5" cx="${x}" cy="${y}" r="3.6"/>`; });
+  svg += arrow(236, 66, 306, 66, 'uf-acc', 'uf-ha') + T(314, 62, '위: U-235가 조금 진해진 기체', 'b') + T(314, 79, '다음 단으로 올라간다', 'sm');
+  svg += arrow(236, 232, 306, 232, 'uf-hot', 'uf-hh') + T(314, 228, '아래: U-235가 조금 묽어진 기체', 'b') + T(314, 245, '앞 단으로 되돌아간다', 'sm');
+  svg += T(314, 116, '바깥 통은 진공이다', 'sm') + T(314, 134, '원통은 자석과 바늘 끝에 떠서 돈다', 'sm') + T(314, 152, '벽의 속도는 1초에 400~500m', 'sm') + T(314, 170, '벽에서 받는 힘은 중력의 백만 배쯤', 'sm');
+  svg += `<circle class="uf-u8" cx="320" cy="194" r="4.6"/>` + T(330, 198, 'U-238이 든 분자', 'sm') + `<circle class="uf-u5" cx="444" cy="194" r="3.6"/>` + T(454, 198, 'U-235가 든 분자', 'sm');
+  svg += T(168, 22, '공급', 'sm');
+  svg += T(160, 288, '원심분리기 한 대', 'b', 'middle');
+  cap = '가운데와 벽의 농도 차이는 아주 작다. 위아래로 도는 흐름이 긴 원통을 따라 그 차이를 쌓아 양 끝에서 꺼낸다. 그래서 원통은 길고 빠를수록 좋다. 분자의 크기와 수는 과장했다.';
+} else if (mode === 'cascade') {
+  vb = '0 0 640 290'; aria = '공급이 들어가는 단이 가장 넓고, 위로 갈수록 좁아지는 마름모꼴 다단 배열';
+  const w = [2, 4, 6, 9, 7, 5, 3, 2, 1];
+  w.forEach((n, i) => {
+    const y = 246 - i * 26, feed = i === 3;
+    for (let k = 0; k < n; k++) svg += R(262 - (n * 22) / 2 + k * 22, y - 9, 17, 18, feed ? 'uf-hotbox' : i > 3 ? 'uf-key' : 'uf-box', 4);
+    if (i < 8) svg += arrow(262 + (Math.max(n, w[i + 1]) * 22) / 2 + 8, y - 2, 262 + (Math.max(n, w[i + 1]) * 22) / 2 + 8, y - 22, 'uf-acc', 'uf-ha');
+    if (i > 0) svg += arrow(262 - (Math.max(n, w[i - 1]) * 22) / 2 - 12, y + 2, 262 - (Math.max(n, w[i - 1]) * 22) / 2 - 12, y + 22, 'uf-hot', 'uf-hh');
+  });
+  svg += arrow(40, 168, 136, 168) + T(40, 158, '공급 0.711%', 'b');
+  svg += arrow(280, 38, 410, 38, 'uf-acc', 'uf-ha') + T(418, 35, '제품 4~5%', 'b') + T(418, 51, '진해진 만큼 양이 적다', 'sm');
+  svg += arrow(296, 246, 410, 246, 'uf-hot', 'uf-hh') + T(418, 243, '꼬리 0.2% 안팎', 'b') + T(418, 259, '들어온 양의 대부분이 여기로 나간다', 'sm');
+  svg += T(418, 118, '한 줄이 한 단이다', 'sm') + T(418, 136, '같은 단의 기계는 나란히 일해 양을 늘리고', 'sm') + T(418, 154, '위 단으로 넘어가며 농도를 올린다', 'sm');
+  svg += T(262, 282, '공급 단이 가장 넓고, 끝으로 갈수록 좁다', 'sm', 'middle');
+  cap = '파란 화살표는 진해진 기체가 다음 단으로, 붉은 화살표는 묽어진 기체가 앞 단으로 가는 길이다. 단의 수와 기계의 수는 이해하기 쉽게 줄였다. 실제 상업 공장은 10~20단이고 한 단에 많은 기계가 있다.';
+} else if (mode === 'decay') {
+  vb = '0 0 640 250'; aria = 'U-238이 토륨-230, 라듐-226을 거쳐 기체인 라돈-222가 되고, 라돈의 고체 자손이 폐에 붙은 뒤 납으로 끝나는 사슬';
+  const st: [string, string, string, string][] = [['U-238', '45억 년', '광석에서 뽑아 감', 'uf-box'], ['Th-230', '7만 7,000년', '광미에 남음', 'uf-key'], ['Ra-226', '1,600년', '광미에 남음', 'uf-key'], ['Rn-222', '3.8일', '기체라서 샌다', 'uf-hotbox'], ['라돈의 자손', '몇 분~수십 분', '고체라 폐에 붙는다', 'uf-hotbox'], ['Pb-206', '안정', '더 붕괴하지 않음', 'uf-box']];
+  st.forEach(([a, b, c, k], i) => {
+    const x = 14 + i * 104;
+    svg += R(x, 62, 92, 62, k) + T(x + 46, 88, a, 'b', 'middle') + T(x + 46, 108, b, 'xs', 'middle') + T(x + 46, 144, c, 'xs', 'middle');
+    if (i < 5) svg += arrow(x + 92, 93, x + 103, 93);
+  });
+  svg += L(118, 164, 314, 164, 'uf-acc') + T(216, 184, '정련한 뒤에도 남아', 'sm', 'middle') + T(216, 200, '오래도록 라돈을 만드는 뿌리', 'sm', 'middle');
+  svg += L(326, 164, 522, 164, 'uf-hot') + T(424, 184, '숨으로 들어와', 'sm', 'middle') + T(424, 200, '알파선으로 폐를 때린다', 'sm', 'middle');
+  svg += T(320, 34, '돌 속에서는 갇혀 있던 사슬이, 캐고 부수면 라돈에서 새어 나온다', 'b', 'middle');
+  svg += T(320, 236, '시간은 반감기다. 중간의 짧은 단계들은 줄였다', 'xs', 'middle');
+  cap = '우라늄 자체보다 자손이 문제다. 라돈만 기체라서 돌과 광미를 빠져나오고, 곧 고체 자손으로 바뀌어 먼지와 폐에 달라붙는다.';
+} else if (mode === 'tailings') {
+  vb = '0 0 640 250'; aria = '광미를 바닥의 차수층 위에 쌓고 진흙과 흙, 돌로 덮은 저장장의 단면';
+  svg += R(20, 196, 600, 34, 'uf-soil', 0);
+  svg += `<path class="uf-clay" d="M70 196 L130 118 H510 L570 196 Z"/><path class="uf-tail" d="M110 190 L160 128 H480 L530 190 Z"/>`;
+  svg += `<path class="uf-clay" d="M124 126 L150 100 H490 L516 126 Z"/><path class="uf-sand" d="M150 100 L164 86 H476 L490 100 Z"/>`;
+  for (let x = 172; x < 474; x += 22) svg += `<path class="uf-grass" d="M${x} 86 q3 -9 1 -14 M${x + 4} 86 q1 -7 6 -11"/>`;
+  svg += T(320, 164, '광미: 라듐과 토륨이 남은 고운 찌꺼기', 'b', 'middle') + T(320, 117, '진흙층: 라돈이 새는 길을 늦춘다', 'sm', 'middle') + T(320, 97, '흙과 돌: 비바람에 깎이지 않게', 'xs', 'middle');
+  svg += T(592, 214, '지하수', 'sm', 'end') + T(30, 214, '바닥 차수층이 새는 물을 막는다', 'sm');
+  [220, 320, 420].forEach((x) => { svg += arrow(x + 52, 156, x + 52, 134, 'uf-hot', 'uf-hh'); });
+  svg += T(20, 22, '라돈은 반감기가 3.8일이라', 'sm') + T(20, 39, '진흙을 통과하는 동안 대부분 사라진다', 'sm') + arrow(150, 48, 196, 110);
+  svg += T(620, 22, '토륨-230은 반감기가 7만 7,000년이라', 'sm', 'end') + T(620, 39, '덮개는 사람보다 훨씬 오래 버텨야 한다', 'sm', 'end') + arrow(500, 48, 452, 146);
+  cap = '덮개의 일은 라돈을 영원히 가두는 것이 아니라, 사라질 때까지 길을 길게 만드는 것이다. 층의 두께와 비율은 실제와 다르다.';
+}
+---
+<figure class="ura-fig">
+  <div class="uf-wrap"><svg viewBox={vb} role="img" aria-label={aria}><Fragment set:html={svg} /></svg></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .ura-fig { margin: 1.8rem 0; padding: 1rem 1.1rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .ura-fig svg { display: block; width: 100%; height: auto; }
+  .uf-wrap { overflow-x: auto; }
+  @media (max-width: 640px) { .ura-fig svg { min-width: 560px; } }
+  .ura-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .uf-t { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+  .uf-t.b { font-weight: 700; }
+  .uf-t.sm { font-size: 11.5px; fill: var(--ink-2); }
+  .uf-t.xs { font-size: 10.5px; fill: var(--ink-2); }
+  .uf-box { fill: var(--bg); stroke: var(--ink-3); }
+  .uf-key { fill: var(--accent-soft); stroke: var(--accent); }
+  .uf-hotbox { fill: var(--qday-soft); stroke: var(--qday); }
+  .uf-case { fill: var(--surface-2); stroke: var(--ink-3); }
+  .uf-rotor { fill: var(--bg); stroke: var(--ink-2); stroke-width: 2; }
+  .uf-soil { fill: var(--surface-2); stroke: var(--line); }
+  .uf-clay { fill: var(--ink-3); opacity: .28; }
+  .uf-sand { fill: var(--accent-soft); }
+  .uf-ore { fill: var(--qday); opacity: .55; }
+  .uf-tail { fill: var(--qday-soft); stroke: var(--qday); }
+  .uf-pipe { fill: var(--ink-2); }
+  .uf-ln { stroke: var(--ink-3); stroke-width: 1.4; }
+  .uf-ah { fill: var(--ink-3); }
+  .uf-hot { stroke: var(--qday); stroke-width: 2; }
+  .uf-hh { fill: var(--qday); }
+  .uf-acc { stroke: var(--accent); stroke-width: 2; }
+  .uf-ha { fill: var(--accent); }
+  .uf-up { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 4 4; }
+  .uf-dn { fill: none; stroke: var(--qday); stroke-width: 1.4; stroke-dasharray: 4 4; }
+  .uf-u8 { fill: var(--qday); }
+  .uf-u5 { fill: var(--accent); }
+  .uf-dotk { fill: var(--ink-2); }
+  .uf-grass { fill: none; stroke: var(--ink-3); stroke-width: 1.2; }
+</style>
