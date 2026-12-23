@@ -12,7 +12,9 @@ if (fluor && !book.has(9)) book.set(9, fluor);
 const METALLOID = new Set([5, 14, 32, 33, 51, 52]);
 const NONMETAL = new Set([1, 2, 6, 7, 8, 9, 10, 15, 16, 17, 18, 34, 35, 36, 53, 54, 85, 86]);
 const kind = (z: number) => z === 21 || z === 39 || (z >= 57 && z <= 71) ? 're' : z >= 109 ? 'un' : METALLOID.has(z) ? 'md' : NONMETAL.has(z) ? 'nm' : 'mt';
-const KINDS = [['mt', '금속'], ['re', '희토류'], ['md', '준금속'], ['nm', '비금속'], ['un', '성질을 잘 모름']];
+// 종류는 색만으로 가르지 않는다(적록색약): 회색 · 파랑 · 주황 · 노랑 바탕에 글자 표시와 빗금을 함께 쓴다
+const KINDS = [['mt', '금속', ''], ['re', '희토류', '희'], ['md', '준금속', '준'], ['nm', '비금속', '비'], ['un', '성질을 잘 모름', '?']];
+const MARK = Object.fromEntries(KINDS.map(([k, , m]) => [k, m]));
 const START = [1, 3, 11, 19, 37, 55, 87]; // 주기가 시작하는 원자번호
 const pos = (z: number): [number, number] => {
   if (z >= 57 && z <= 71) return [9, z - 57 + 3];
@@ -39,11 +41,14 @@ const cells = SYM.map((sym, i) => { const z = i + 1, [r, c] = pos(z); return { z
       <span class="pt-ph" style="grid-row:7;grid-column:4">57~71</span>
       <span class="pt-ph" style="grid-row:8;grid-column:4">89~103</span>
       {cells.map((e) => e.b
-        ? <a class={`pt-c on ${e.k}`} style={e.style} href={`${base}${e.b.id}/`} title={`${e.b.title}: ${e.b.subtitle}`}><small>{e.z}</small><b>{e.sym}</b><i>{e.name}</i></a>
-        : <span class={`pt-c ${e.k}`} style={e.style}><small>{e.z}</small><b>{e.sym}</b><i>{e.name}</i></span>)}
+        ? <a class={`pt-c on ${e.k}`} style={e.style} href={`${base}${e.b.id}/`} title={`${e.b.title}: ${e.b.subtitle}`}><small>{e.z}{MARK[e.k] && <em>{MARK[e.k]}</em>}</small><b>{e.sym}</b><i>{e.name}</i></a>
+        : <span class={`pt-c ${e.k}`} style={e.style}><small>{e.z}{MARK[e.k] && <em>{MARK[e.k]}</em>}</small><b>{e.sym}</b><i>{e.name}</i></span>)}
     </div>
   </div>
-  <p class="pt-key"><span class="pt-on">책이 있는 원소</span>{KINDS.map(([k, n]) => <span class={`pt-k ${k}`}>{n}</span>)}</p>
+  <p class="pt-key">
+    {KINDS.map(([k, n, m]) => <span class="pt-k"><span class={`pt-sw on ${k}`}>{m}</span>{n}</span>)}
+    <span class="pt-k"><span class="pt-sw on mt"></span><span class="pt-sw mt"></span>진한 칸은 책이 있는 원소, 옅은 칸은 아직 없는 원소</span>
+  </p>
   <p class="pt-note">위의 숫자는 족, 왼쪽의 숫자는 주기다. 57~71번 란타넘족과 89~103번 악티늄족은 아래 두 줄에 따로 놓았다. 준금속의 경계는 책마다 조금 다르다.</p>
 </details>
 <style>
@@ -52,18 +57,29 @@ const cells = SYM.map((sym, i) => { const z = i + 1, [r, c] = pos(z); return { z
   .pt { display: grid; grid-template-columns: 1rem repeat(18, minmax(2.75rem, 1fr)); grid-template-rows: auto repeat(7, auto) .7rem repeat(2, auto); gap: 3px; }
   .pt-ax { align-self: center; text-align: center; font-size: .68rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
   .pt-ph { display: grid; place-items: center; font-size: .66rem; color: var(--ink-3); border: 1px dashed var(--line); border-radius: 5px; }
-  .pt-c { --k: var(--ink-3); position: relative; display: flex; flex-direction: column; min-height: 3.7rem; padding: .2rem .25rem .3rem; border: 1px solid var(--line); border-bottom: 3px solid var(--k); border-radius: 5px; color: var(--ink-3); text-decoration: none; line-height: 1.15; }
-  .pt-c small { font-size: .62rem; font-variant-numeric: tabular-nums; }
-  .pt-c b { font-size: 1rem; font-weight: 600; }
+  .elem-fold { --mt: #b9bfc8; --mt-t: #1d1b17; --mt0: #f1f1f1; --re: #2566a8; --re-t: #fff; --re0: #d9e7f6; --md: #e89a1c; --md-t: #1d1b17; --md0: #fbe7c6; --nm: #f7e463; --nm-t: #1d1b17; --nm0: #fdf8d6; --edge: #1d1b17; --hatch: rgb(0 0 0 / .17); }
+  :global(:root[data-theme='dark']) .elem-fold { --mt: #8b929e; --mt-t: #111; --mt0: #2b2e34; --re: #2f74bd; --re-t: #fff; --re0: #1b3049; --md: #e09018; --md-t: #111; --md0: #43300f; --nm: #efdc5a; --nm-t: #111; --nm0: #3d3a18; --edge: #f2efe8; --hatch: rgb(0 0 0 / .22); }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .elem-fold { --mt: #8b929e; --mt-t: #111; --mt0: #2b2e34; --re: #2f74bd; --re-t: #fff; --re0: #1b3049; --md: #e09018; --md-t: #111; --md0: #43300f; --nm: #efdc5a; --nm-t: #111; --nm0: #3d3a18; --edge: #f2efe8; --hatch: rgb(0 0 0 / .22); }
+  }
+  .pt-c { display: flex; flex-direction: column; min-height: 3.8rem; padding: .2rem .25rem .3rem; border: 1px solid transparent; border-radius: 5px; color: var(--ink-2); text-decoration: none; line-height: 1.15; }
+  .pt-c small { display: flex; justify-content: space-between; font-size: .64rem; font-variant-numeric: tabular-nums; }
+  .pt-c small em { font-style: normal; font-weight: 700; }
+  .pt-c b { font-size: 1rem; font-weight: 500; }
   .pt-c i { font-style: normal; font-size: .62rem; letter-spacing: -.04em; word-break: break-all; }
-  .pt-c.on { background: var(--accent-soft); color: var(--ink-2); border-color: var(--accent); border-bottom-color: var(--k); }
-  .pt-c.on b { color: var(--accent); font-weight: 700; }
-  .pt-c.on:hover, .pt-c.on:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; z-index: 1; }
-  .re { --k: var(--note) !important; } .md { --k: var(--check) !important; } .nm { --k: var(--money) !important; } .un { --k: var(--line) !important; }
-  .pt-key { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin: .4rem 1.25rem 0; font-size: .8rem; color: var(--ink-2); }
-  .pt-k { --k: var(--ink-3); }
-  .pt-k::before { content: ''; display: inline-block; width: .95rem; height: 3px; margin-right: .4rem; vertical-align: middle; background: var(--k); }
-  .pt-on::before { content: ''; display: inline-block; width: .8rem; height: .8rem; margin-right: .4rem; vertical-align: -.1rem; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 3px; }
+  .mt { background: var(--mt0); } .re { background: var(--re0); } .nm { background: var(--nm0); }
+  .md { background: repeating-linear-gradient(135deg, var(--hatch) 0 1.5px, transparent 1.5px 7px) var(--md0); }
+  .un { background: none; border: 1px dashed var(--ink-3) !important; }
+  .on { border-color: var(--edge); }
+  .on.mt { background: var(--mt); color: var(--mt-t); } .on.re { background: var(--re); color: var(--re-t); } .on.nm { background: var(--nm); color: var(--nm-t); }
+  .on.md { background: repeating-linear-gradient(135deg, var(--hatch) 0 1.5px, transparent 1.5px 7px) var(--md); color: var(--md-t); }
+  .pt-c.on b { font-weight: 800; }
+  .pt-c.on:hover, .pt-c.on:focus-visible { outline: 2px solid var(--edge); outline-offset: 1px; z-index: 1; }
+  .pt-key { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; margin: .5rem 1.25rem 0; font-size: .84rem; color: var(--ink-2); }
+  .pt-k { display: inline-flex; align-items: center; gap: .4rem; }
+  .pt-sw { display: inline-grid; place-items: center; flex: none; width: 1.45rem; height: 1.45rem; border: 1px solid var(--line); border-radius: 4px; font-size: .74rem; font-weight: 700; }
+  .pt-sw.on { border-color: var(--edge); }
+  .pt-sw.un { color: var(--ink-3); }
   .pt-note { margin: .35rem 1.25rem 1.1rem; font-size: .8rem; color: var(--ink-3); }
   @media (max-width: 30rem) { .pt-scroll { padding-inline: .8rem; } .pt-key, .pt-note { margin-inline: .8rem; } }
 </style>
