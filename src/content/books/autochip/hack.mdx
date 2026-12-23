@@ -1,0 +1,72 @@
+---
+title: "법정에 선 소프트웨어"
+part: p2
+order: 13
+question: "칩이 멀쩡해도 차가 위험할 수 있나?"
+goals:
+  - "급발진 소송이 드러낸 설계의 약점을 안다"
+  - "차를 멀리서 조종한 사건의 경로를 안다"
+  - "보안이 판매 허가의 조건이 된 과정을 안다"
+status: draft
+updated: 2026-12-23
+asOf: 2026-12-23
+---
+
+2007년 미국 오클라호마에서 2005년형 도요타 캠리가 갑자기 빨라져 둑을 들이받았다. 운전하던 진 북아웃이 크게 다치고 옆에 탄 바버라 슈워츠가 숨졌다. 2013년 배심원은 도요타에 책임이 있다고 평결했다. 법정에 선 것은 부품이 아니라 **글**이었다.
+
+## 18개월의 책 읽기
+
+원고 쪽 전문가 마이클 바의 팀은 외부와 끊긴 방에서 엔진 제어기의 소스를 읽었다. 그의 증언은 이렇다.[^barr] <Claim level="disputed" />
+
+- 메모리 한 칸의 비트 하나가 뒤집히면 스물네 가지 일 가운데 하나가 죽을 수 있다.
+- 그 가운데 하나가 가속 페달을 보는 일이고, 죽으면 스로틀이 열린 채 남을 수 있다.
+- 와치독은 다른 일이 살아 있으면 짖지 않았다. 3장의 함정이다.
+- 메모지의 사용량은 도요타가 조사관에게 말한 41%가 아니라 94%였다.
+- 누구나 고칠 수 있는 전역 변수가 1만 1,000개 넘게 있었다.
+
+도요타는 받아들이지 않았다. 앞서 미국 항공우주국이 열 달을 살핀 조사는 전자 장치가 급발진의 원인이라는 증거를 찾지 못했다. 이 사고에서 실제로 비트가 뒤집혔다는 물증은 없다. 증명된 것은 **그럴 수 있게 짜여 있었다**는 데까지다. 급발진 사고의 많은 수는 페달을 잘못 밟은 것으로 조사됐다. 그래도 이 재판 뒤로 자동차 회사들은 글을 짜는 규칙을 문서로 남기기 시작했다.
+
+## 고속도로의 지프
+
+2015년 7월 기자 앤디 그린버그가 시속 110킬로미터로 달리던 지프 체로키에서 에어컨이 저절로 켜지고 음악이 커지고 이윽고 변속기가 풀렸다. 16킬로미터 떨어진 집 거실에서 찰리 밀러와 크리스 밸러섹이 노트북으로 하고 있었다.[^jeep] <Claim level="press" />
+
+길은 이랬다. 차의 오디오가 휴대전화 망에 이어져 있었고, 망에서 그 문이 열려 있었다. 오디오 안에는 차의 줄(CAN)에 말을 거는 칩이 있었고, 그 칩의 글을 바꿔 쓸 때 서명을 묻지 않았다. 거기서부터는 11장의 구멍이다. CAN은 말하는 이가 누구인지 묻지 않는다. 음악을 트는 상자가 브레이크에게 명령했다. 크라이슬러는 **140만 대**를 리콜해 USB를 우편으로 보냈다.[^jeeprc] <Claim level="press" />
+
+칩은 하나도 고장 나지 않았다. 시킨 대로 했을 뿐이다. 시킨 사람이 달랐다. 두 사람은 그해 여름 전 과정을 논문으로 냈다.[^ioa] <Claim level="official" />
+
+## 열쇠를 품은 칩
+
+그 뒤로 자동차 MCU에는 작은 금고가 하나 더 들어간다. 열쇠를 넣고 꺼낼 수 없게 만든 따로 도는 머리다. 켜질 때마다 글의 서명을 확인하고, 줄에 흐르는 말에 도장을 찍는다. 무선으로 새 글을 받을 때도 도장이 맞아야 쓴다.
+
+유엔의 자동차 규정 **R155**가 이것을 법으로 만들었다. 유럽에서는 2022년 7월부터 새로 허가받는 차종에, 2024년 7월부터는 파는 새 차 전부에 보안을 관리하는 체계를 요구한다.[^r155] <Claim level="press" /> 포르쉐 718과 마칸의 휘발유 모델, 폭스바겐 업이 유럽에서 일찍 팔기를 멈췄다. 오래된 전기 구조를 고쳐 맞추는 값이 남는 것보다 컸다.[^r155vw] <Claim level="press" /> 배기가스가 아니라 **해킹 때문에** 단종된 첫 차들이다.
+
+<Box kind="summary">
+
+1. 급발진 재판은 비트 하나로 중요한 일이 죽을 수 있는 설계를 드러냈다. 실제 원인이었다는 물증은 없다.
+2. 와치독과 메모지 여유와 변수 관리처럼 지루한 것이 안전을 정한다.
+3. 2015년 지프 해킹은 휴대전화 망에서 오디오를 거쳐 CAN으로 들어갔다.
+4. 칩은 고장 나지 않아도 위험할 수 있다. 누가 시키는지를 확인해야 한다.
+5. 유엔 규정 R155 뒤로 보안은 차를 파는 조건이 됐고 오래된 차종이 유럽에서 사라졌다.
+
+</Box>
+
+<Quiz
+  q="지프 사건에서 오디오가 뚫린 것이 브레이크의 위험으로 번진 근본 까닭은?"
+  choices={["오디오와 브레이크가 한 칩에서 돌아서", "브레이크 칩이 그 순간 고장 났기 때문에", "차 안의 줄이 말하는 이를 확인하지 않아서", "오디오 소리가 브레이크 센서를 흔들어서"]}
+  answer={2}
+  why="CAN에 매달린 상자는 누구의 번호로든 말할 수 있다. 바깥과 이어진 상자가 같은 줄에 닿아 있으면 그 상자가 뚫리는 것이 곧 전부 뚫리는 것이 된다."
+/>
+
+<Quiz
+  q="배심원이 책임을 인정했는데도 '전자 장치가 사고의 원인으로 증명됐다'고 쓰면 안 되는 까닭은?"
+  choices={["그럴 수 있는 설계였음을 보였을 뿐 그때 일어난 증거는 없어서", "배심원의 평결은 법으로 아무 효력도 갖지 못하는 것이라서", "소프트웨어는 부품이 아니라서 어떤 경우에도 사고의 원인이 될 수 없어서", "전문가가 소스를 한 줄도 읽지 않고 증언했기 때문에"]}
+  answer={0}
+  why="일어날 수 있다와 일어났다는 다른 말이다. 민사 재판은 더 그럴듯한 쪽을 고르는 절차라 증명의 무게도 다르다. 다른 조사는 증거를 찾지 못했다."
+/>
+
+[^barr]: Michael Barr, 2005 Camry L4 Software Analysis(Bookout v. Toyota 법정 자료, 2013). https://homepage.divms.uiowa.edu/~tinelli/classes/181/Fall20/Papers/Barr13.pdf
+[^jeep]: Wired(2015-07-21), Hackers Remotely Kill a Jeep on the Highway, With Me in It. https://www.wired.com/2015/07/hackers-remotely-kill-jeep-highway/
+[^jeeprc]: Computerworld(2015), Chrysler recalls 1.4M vehicles after Jeep hack. https://www.computerworld.com/article/1628895/chrysler-recalls-14m-vehicles-after-jeep-hack.html
+[^ioa]: Miller · Valasek, Remote Exploitation of an Unaltered Passenger Vehicle(IOActive, 2015). https://www.ioactive.com/pdfs/IOActive_Remote_Car_Hacking.pdf
+[^r155]: TÜV SÜD, Mandatory digital shield for all new cars this year(UN R155, 2022년 7월과 2024년 7월). https://www.tuvsud.com/en-us/knowledge-hub/technical-updates/automotive-essentials/mandatory-digital-shield-for-all-new-cars-this-year
+[^r155vw]: Fortune(2024-04-16), Volkswagen and Porsche are killing old models over new EU cybersecurity rules. https://fortune.com/europe/2024/04/16/volkswagen-porsche-killing-old-models-new-eu-cybersecurity-rules-opportunity-for-chinese-rival-byd/

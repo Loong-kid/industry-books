@@ -1,0 +1,75 @@
+---
+title: "법이 부른 컴퓨터"
+part: p2
+order: 8
+question: "1970년대의 자동차 회사는 왜 갑자기 컴퓨터를 찾았나?"
+goals:
+  - "배기가스 법이 정밀한 제어를 요구한 까닭을 안다"
+  - "공기와 연료의 좁은 창문을 안다"
+  - "첫 엔진 컴퓨터들의 갈래를 안다"
+status: draft
+updated: 2026-12-23
+asOf: 2026-12-23
+---
+
+1970년 12월 31일 미국의 닉슨 대통령이 대기정화법에 서명했다. 새 차의 배기가스를 5년 안에 **90% 줄이라**는 내용이었다. 자동차 회사들은 방법을 몰랐고, 만든 의원들도 몰랐다. 할 수 있는 만큼이 아니라 건강에 필요한 만큼을 적은 법이었다.[^epa] <Claim level="official" />
+
+## 14.7이라는 창문
+
+배기관에는 세 가지 독이 있다. 덜 탄 연료, 일산화탄소, 질소산화물이다. 앞의 둘은 산소를 붙여야 없어지고, 마지막은 산소를 떼어야 없어진다. 반대되는 일이다. 백금과 로듐을 바른 **삼원촉매**는 셋을 한꺼번에 처리하지만 조건이 하나 있다. 들어오는 가스에 남는 산소도 모자란 산소도 없어야 한다. 휘발유 1에 공기 **14.7**의 비율이다.[^afr] <Claim level="press" />
+
+창문은 아주 좁다. 1%쯤만 벗어나도 셋 가운데 하나가 새기 시작한다. 그런데 엔진은 끊임없이 바뀐다. 밟고 떼고, 언덕을 오르고, 추운 아침과 더운 낮을 지난다. 구멍으로 연료를 빨아올리는 기화기는 몇 퍼센트씩 어긋난다. 이 창문에 맞추려면 배기관에서 산소를 재고 연료를 고치는 고리가 쉬지 않고 돌아야 한다. 3장의 고리다.
+
+## 도시바에 온 부탁
+
+1971년 포드는 세계의 반도체 회사들에 엔진을 다스릴 컴퓨터를 만들어 달라고 했다. 일본에서 손을 든 곳이 도시바였다. 그때 미니컴퓨터로 하면 100만 엔이 들 일이었다. 도시바의 기술자들은 12비트 머리를 칩 하나에 넣었다. **TLCS-12**다. 게이트 2,800개, 6마이크로미터 선폭, 32제곱밀리미터였다.[^tosh] <Claim level="press" /> 4비트로는 엔진을 다스릴 만큼 숫자를 잘게 나눌 수 없어 12비트를 골랐다.
+
+칩이 된다고 차에 되는 것은 아니었다. 엔진룸은 뜨겁고 떨리고, 불꽃 플러그는 수만 볼트의 잡음을 뿌린다. 포드의 엔진 제어기 EEC는 몇 세대를 거치며 1970년대 말에 자리를 잡았다.[^eec] <Claim level="press" />
+
+## 먼저 나온 것들
+
+- **크라이슬러 린번(1976)**: 연료를 묽게 태우고 불꽃의 때를 전자로 맞췄다. 처음 것은 아날로그 회로였고 엔진 옆 상자에 붙어 고장이 잦기로 이름났다.[^lean] <Claim level="press" />
+- **GM MISAR(1977)**: 올즈모빌 토로나도에 실린, 마이크로프로세서로 불꽃의 때를 정하는 장치다. 양산차에 실린 첫 마이크로프로세서로 자주 꼽힌다.[^misar] <Claim level="press" />
+- **보쉬 모트로닉(1979)**: BMW 732i에 실렸다. 불꽃과 연료를 한 컴퓨터가 같이 다스린 첫 장치다.[^motro] <Claim level="press" />
+- **GM 컴퓨터 명령 제어(1981)**: 산소 센서로 고리를 닫은 장치를 미국에서 파는 휘발유 승용차 거의 전부에 달았다.[^ecu] <Claim level="press" />
+
+마지막이 전환점이다. 고급차 몇천 대가 아니라 한 해 수백만 대였다. GM의 전자 부품 회사 델코는 1988년에 엔진 컴퓨터를 하루 2만 8,000개씩 만들었다.[^ecu] 자동차 회사가 세계에서 손꼽히는 컴퓨터 제조사가 된 것이다.
+
+<Box kind="note">
+
+**법이 만든 시장은 값을 따지는 방식이 다르다.** 컴퓨터가 없으면 차를 팔 수 없으니 얼마가 들어도 달아야 했다. 하지만 한 번 달고 나니 연비가 좋아지고 시동이 잘 걸렸다. 그 뒤로는 법이 없어도 빼지 않았다. 에어백과 미끄럼 방지도 같은 길을 밟는다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 1970년의 대기정화법은 배기가스 90% 감축을 요구했고 톱니와 스프링으로는 맞출 수 없었다.
+2. 삼원촉매는 공기와 연료가 14.7 대 1 가까이 있을 때만 세 가지 독을 함께 없앤다.
+3. 도시바의 12비트 칩 TLCS-12는 포드의 부탁에서 나왔다.
+4. 1970년대 말 크라이슬러 · GM · 보쉬가 차례로 전자 제어를 내놓았다.
+5. 1981년 GM이 거의 모든 차에 달면서 엔진 컴퓨터는 대량 생산품이 됐다.
+
+</Box>
+
+<Quiz
+  q="삼원촉매를 쓰려면 정밀한 전자 제어가 필요한 까닭은?"
+  choices={["촉매가 전기를 흘려야만 움직이기 때문에", "좁은 공기와 연료의 비율에서만 셋을 다 없애서", "촉매가 뜨거워지기 전에 엔진을 멈춰 주어야 해서", "연료를 많이 넣을수록 가스가 깨끗해져서"]}
+  answer={1}
+  why="두 가지 독은 산소를 붙여야 하고 하나는 떼어야 한다. 산소가 딱 맞을 때만 서로 주고받는다. 엔진이 바뀌는 동안 그 비율을 지키려면 재고 고치는 고리가 빨라야 한다."
+/>
+
+<Quiz
+  q="법 때문에 단 장치가 나중에는 법이 없어도 남는 까닭을 가장 잘 말한 것은?"
+  choices={["한 번 달면 떼는 것이 법으로 막혀서", "장치가 차에서 가장 비싼 부품이 되어서", "칩은 한 번 만들면 값이 오르기만 해서", "연비처럼 손님이 좋아하는 덤이 따라와서"]}
+  answer={3}
+  why="정밀한 제어는 배기가스만 줄인 것이 아니라 연료를 아끼고 시동을 쉽게 했다. 대량 생산으로 값도 내려가 빼는 편이 손해가 됐다."
+/>
+
+[^epa]: 미국 환경보호청, Timeline of Major Accomplishments in Transportation, Air Pollution. 1970년 법이 1975년까지 새 차 배출가스 90% 감축을 요구. https://19january2025snapshot.epa.gov/transportation-air-pollution-and-climate-change/timeline-major-accomplishments-transportation-air
+[^afr]: Wikipedia, Air–fuel ratio(휘발유 이론 공연비 14.7:1). https://en.wikipedia.org/wiki/Air%E2%80%93fuel_ratio
+[^tosh]: 일본 반도체역사관, The First Japanese Microprocessor was Toshiba's 12 bit MPU. https://shmj.or.jp/shimura/shimura_E/ssis_shimura2_18E.html
+[^eec]: Wikipedia, Ford EEC(TLCS-12, 12비트, 트랜지스터 게이트 2,800개, 6마이크로미터). https://en.wikipedia.org/wiki/Ford_EEC
+[^lean]: Herb Johnson, Chrysler Spark Control Computer와 RCA 1802(1979년 RCA Engineer 인용: 보쉬 모트로닉도 1802 바탕). https://www.retrotechnology.com/memship/spark_control.html
+[^misar]: GM Authority(2026-11), The Oldsmobile Toronado Was The First Production Car With A Microprocessor. https://gmauthority.com/blog/2026/11/the-oldsmobile-toronado-was-the-first-production-car-with-a-microprocessor/
+[^motro]: BMW Group Classic, BMW 732i(E23). 1979년 여름, 유럽 첫 디지털 엔진 전자 장치인 보쉬 모트로닉. https://www.bmwgroup-classic.com/en/models/bmw-classics/product-description-page.ad-192-1.bmw-732i-e23.html
+[^ecu]: Wikipedia, Engine control unit(1988년 델코 하루 28,000개). https://en.wikipedia.org/wiki/Engine_control_unit

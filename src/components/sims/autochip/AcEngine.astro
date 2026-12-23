@@ -1,0 +1,49 @@
+---
+// 9장: 4행정 엔진의 불꽃 사이 = 120/(rpm·기통) 초. 그 안에 쓸 수 있는 클럭과 바쁨.
+---
+<div class="sim" id="ace-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>다음 불꽃까지</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>엔진 회전수<output id="ace-r-out"></output><input id="ace-r" type="range" min="600" max="9000" step="100" value="6000" /></label>
+      <label>기통<output></output><select id="ace-n" class="geo-sel"><option value="3">3기통</option><option value="4" selected>4기통</option><option value="6">6기통</option><option value="8">8기통</option></select></label>
+      <label>칩<output></output><select id="ace-f" class="geo-sel"><option value="2">1980년대, 2MHz</option><option value="20">1990년대, 20MHz</option><option value="300" selected>요즘, 300MHz</option></select></label>
+      <label>불꽃 하나에 드는 일<output id="ace-w-out"></output><input id="ace-w" type="range" min="3" max="6.4" step="0.1" value="4" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 210" role="img" aria-label="회전수에 따른 칩의 바쁨 곡선"><g id="ace-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>1도 도는 시간</span><strong id="ace-d"></strong></div>
+      <div><span>불꽃 사이</span><strong id="ace-i"></strong></div>
+      <div><span>칩의 바쁨</span><strong id="ace-b"></strong></div>
+      <div><span>버틸 수 있는 회전수</span><strong id="ace-m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>칩을 1980년대로 바꿔 보자. 1만 클럭의 일만으로 6,000rpm에서 꽉 찬다. 그때 프로그램을 한 줄씩 깎은 까닭이다.</li>
+      <li>요즘 칩에서 일을 100만 클럭까지 늘려 보자. 150배 빠른 칩도 3분의 2가 찬다.</li>
+      <li>기통을 여덟으로 늘려 보자. 불꽃 사이가 절반이 되고 바쁨은 두 배가 된다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 두 바퀴에 모든 기통이 한 번씩 터지는 4행정 엔진이고, 코어 하나가 모든 일을 한다고 보았다. 실제 칩은 각도에 맞춘 일을 조수 회로에 맡기고 코어도 여럿이다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('ace-sim')) {
+    const r = inp('ace-r'), w = inp('ace-w'), n = $('ace-n') as unknown as HTMLSelectElement, f = $('ace-f') as unknown as HTMLSelectElement;
+    const clk = (v: number) => v < 1e4 ? `${num(Math.round(v / 100) * 100)}클럭` : `${num(v / 1e4, v < 1e5 ? 1 : 0)}만 클럭`;
+    const upd = () => {
+      const R = +r.value, N = +n.value, F = +f.value * 1e6, W = 10 ** +w.value, load = (q: number) => W / (F * 120 / (q * N)), gap = 120 / (R * N), max = F * 120 / (W * N);
+      $('ace-r-out').textContent = `${num(R)}rpm`; $('ace-w-out').textContent = clk(W);
+      $('ace-d').textContent = `${num(1e6 / (R * 6), 1)}마이크로초`; $('ace-i').textContent = `${num(gap * 1000, 1)}밀리초`;
+      const L = load(R); $('ace-b').textContent = L > 1.005 ? `${num(L * 100)}%, 못 따라간다` : `${num(L * 100, L < .1 ? 1 : 0)}%`;
+      $('ace-m').textContent = max > 2e4 ? '엔진이 먼저 부서진다' : `${num(Math.round(max / 10) * 10)}rpm`;
+      const g = $('ace-draw'); g.innerHTML = ''; const X = (q: number) => 56 + (q - 600) / 8400 * 540, Y = (l: number) => 172 - Math.min(l, 1.6) / 1.6 * 156;
+      g.appendChild(el('line', { x1: 56, x2: 596, y1: 172, y2: 172, stroke: 'var(--ink-3)' }));
+      g.appendChild(el('line', { x1: 56, x2: 596, y1: Y(1), y2: Y(1), stroke: 'var(--ink-3)', 'stroke-dasharray': '4 4' })); g.appendChild(el('text', { x: 10, y: Y(1) + 4 }, '100%'));
+      let p = ''; for (let q = 600; q <= 9000; q += 100) { if (load(q) > 1.6) break; p += `${p ? 'L' : 'M'}${X(q).toFixed(1)} ${Y(load(q)).toFixed(1)}`; }
+      if (p) g.appendChild(el('path', { d: p, fill: 'none', stroke: 'var(--qday)', 'stroke-width': 2.5 }));
+      g.appendChild(el('circle', { cx: X(R), cy: Y(L), r: 6, fill: L > 1.005 ? 'var(--ink-2)' : 'var(--qday)' }));
+      [1000, 3000, 6000, 9000].forEach((q) => g.appendChild(el('text', { x: X(q) - (q === 9000 ? 46 : 20), y: 194 }, `${num(q)}rpm`)));
+    };
+    [r, w].forEach((i) => i.addEventListener('input', upd)); [n, f].forEach((i) => i.addEventListener('change', upd)); upd();
+  }
+</script>

@@ -1,0 +1,48 @@
+---
+// 21장: 카메라 화소 × 화소당 셈 → 필요한 TOPS와 한 바퀴 늦음, 그동안 달린 거리.
+---
+<div class="sim" id="acy-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>보고 나서 정하기까지</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>카메라<output id="acy-n-out"></output><input id="acy-n" type="range" min="1" max="12" step="1" value="8" /></label>
+      <label>한 장의 화소<output></output><select id="acy-m" class="geo-sel"><option value="1.2" selected>120만</option><option value="3">300만</option><option value="8">800만</option></select></label>
+      <label>화소마다 드는 셈<output id="acy-o-out"></output><input id="acy-o" type="range" min="2" max="40" step="1" value="10" /></label>
+      <label>칩의 힘<output id="acy-t-out"></output><input id="acy-t" type="range" min="1" max="3.4" step="0.05" value="2.15" /></label>
+      <label>차의 속도<output id="acy-v-out"></output><input id="acy-v" type="range" min="10" max="150" step="10" value="100" /></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 150" role="img" aria-label="찍기 셈하기 동안 차가 나아간 거리"><g id="acy-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>1초에 들어오는 화소</span><strong id="acy-p"></strong></div>
+      <div><span>필요한 힘</span><strong id="acy-q"></strong></div>
+      <div><span>한 바퀴 셈하는 시간</span><strong id="acy-l"></strong></div>
+      <div><span>답이 나올 때까지 달린 거리</span><strong id="acy-d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>처음 값 그대로 보자. 카메라 여덟 대에 90 TOPS 가까이 든다. 140 TOPS짜리 칩이면 17밀리초에 끝낸다.</li>
+      <li>화소를 800만으로 바꿔 보자. 필요한 힘이 일곱 배로 뛰고 칩은 다음 사진이 올 때까지 못 끝낸다.</li>
+      <li>화소를 되돌리고 칩을 10 TOPS로 낮춰 보자. 답이 나올 때 차는 이미 7미터 넘게 갔다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 카메라는 1초에 36장을 찍고, 칩은 적힌 TOPS의 40%만 실제로 낸다고 보았다. 달린 거리에는 한 장을 찍는 28밀리초와 셈하는 시간만 넣었다. 판단하고 브레이크가 물리는 시간은 더 든다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('acy-sim')) {
+    const n = inp('acy-n'), o = inp('acy-o'), t = inp('acy-t'), v = inp('acy-v'), m = $('acy-m') as unknown as HTMLSelectElement;
+    const upd = () => {
+      const N = +n.value, M = +m.value * 1e6, O = +o.value * 1e4, raw = 10 ** +t.value, T = raw < 100 ? Math.round(raw) : Math.round(raw / 5) * 5, V = +v.value / 3.6, U = .4;
+      const px = N * M * 36, need = px * O / 1e12 / U, lat = N * M * O / (T * 1e12 * U), late = lat > 1 / 36 + 1e-9, a = V / 36, b = V * lat;
+      $('acy-n-out').textContent = `${N}대`; $('acy-o-out').textContent = `${num(+o.value)}만 번`; $('acy-t-out').textContent = `${num(T)} TOPS`; $('acy-v-out').textContent = `시속 ${num(+v.value)}km`;
+      $('acy-p').textContent = `${num(px / 1e8, 1)}억 화소`; $('acy-q').textContent = `${num(need)} TOPS`; $('acy-l').textContent = `${num(lat * 1000, lat < .01 ? 1 : 0)}밀리초${late ? ', 밀린다' : ''}`; $('acy-d').textContent = `${num(a + b, a + b < 10 ? 1 : 0)}m`;
+      const g = $('acy-draw'); g.innerHTML = ''; const max = Math.max(4, (a + b) * 1.1), X = (q: number) => 20 + q / max * 570;
+      g.appendChild(el('rect', { x: X(0), y: 40, width: X(a) - X(0), height: 34, fill: 'var(--ink-3)', opacity: .6 })); g.appendChild(el('rect', { x: X(a), y: 40, width: Math.max(1, X(a + b) - X(a)), height: 34, fill: 'var(--qday)', opacity: late ? .55 : .95 }));
+      g.appendChild(el('line', { x1: 20, x2: 590, y1: 82, y2: 82, stroke: 'var(--ink-3)' }));
+      const st = max > 40 ? 20 : max > 16 ? 5 : max > 8 ? 2 : 1; for (let q = 0; q <= max; q += st) g.appendChild(el('text', { x: X(q) - (q ? 8 : 0), y: 100 }, `${num(q)}m`));
+      g.appendChild(el('text', { x: 20, y: 26 }, late ? '다음 사진이 오기 전에 못 끝낸다. 사진을 버려야 한다.' : '다음 사진이 오기 전에 끝낸다.'));
+      g.appendChild(el('rect', { x: 20, y: 124, width: 12, height: 12, fill: 'var(--ink-3)', opacity: .6 })); g.appendChild(el('text', { x: 38, y: 135 }, '한 장을 찍는 동안'));
+      g.appendChild(el('rect', { x: 220, y: 124, width: 12, height: 12, fill: 'var(--qday)' })); g.appendChild(el('text', { x: 238, y: 135 }, '셈하는 동안'));
+    };
+    [n, o, t, v].forEach((i) => i.addEventListener('input', upd)); m.addEventListener('change', upd); upd();
+  }
+</script>

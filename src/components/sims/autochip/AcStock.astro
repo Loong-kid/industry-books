@@ -1,0 +1,59 @@
+---
+// 15장: 주문을 줄였다 되돌릴 때의 채찍. 목표 재고(납기+여유)를 지키는 주문, 칩 회사 자리의 일부를 26주 동안 남이 쓴다.
+---
+<div class="sim" id="acs-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>여덟 주를 쉰 값</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>여덟 주 동안 줄인 생산<output id="acs-d-out"></output><input id="acs-d" type="range" min="0" max="80" step="5" value="50" /></label>
+      <label>주문해서 받기까지<output id="acs-l-out"></output><input id="acs-l" type="range" min="2" max="40" step="1" value="15" /></label>
+      <label>쌓아 둔 여유<output id="acs-s-out"></output><input id="acs-s" type="range" min="0" max="30" step="1" value="2" /></label>
+      <label>빈자리를 남이 쓰는가<output></output><select id="acs-c" class="geo-sel"><option value="1" selected>26주 동안 쓴다</option><option value="0">비워 둔다</option></select></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 230" role="img" aria-label="주마다의 생산과 칩 주문을 그린 두 곡선"><g id="acs-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>못 만든 차</span><strong id="acs-m"></strong></div>
+      <div><span>가장 큰 주문</span><strong id="acs-o"></strong></div>
+      <div><span>여유 재고의 이자</span><strong id="acs-i"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>처음 값에서 빈자리를 비워 둔다로 바꿔 보자. 못 만든 차가 15주 치쯤에서 3주 치로 준다. 손해의 대부분은 줄인 여덟 주가 아니라 빼앗긴 자리에서 나온다.</li>
+      <li>빈자리를 다시 남이 쓰게 하고 여유를 20주로 올려 보자. 한 대도 놓치지 않는다. 이자는 한 대에 15달러다.</li>
+      <li>여유를 2주로 되돌리고 납기를 30주로 늘려 보자. 쓰는 양은 그대로인데 가장 큰 주문이 평소의 3배에서 5배로 뛴다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 한 주를 한 칸으로, 평소 생산을 100으로 놓았다. 자동차 회사는 최근 4주의 평균을 보고 (납기 + 여유)만큼이 창고와 길 위에 있도록 주문한다. 칩 회사의 자리는 평소 주문의 1.2배이고, 줄인 만큼의 자리를 남이 쓰면 26주 뒤에야 돌아온다. 이자는 한 대 칩값 770달러, 해마다 5%로 셈했다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('acs-sim')) {
+    const d = inp('acs-d'), l = inp('acs-l'), s = inp('acs-s'), c = $('acs-c') as unknown as HTMLSelectElement;
+    const run = (D: number, L: number, S: number, C: number) => {
+      const E = 104, want: number[] = [], made: number[] = [], ord: number[] = [], ship: number[] = Array(L).fill(100); let inv = S * 100, back = 0, lost = 0;
+      for (let t = 0; t < E; t++) {
+        const w = t >= 10 && t < 18 ? 100 - D : 100; want.push(w); inv += ship[t]; const m = Math.min(inv, w); made.push(m); inv -= m; lost += w - m;
+        let f = 0; for (let k = 0; k < 4; k++) f += t - k < 0 ? 100 : want[t - k]; f /= 4;
+        let pipe = back; for (let k = t + 1; k < t + L; k++) pipe += ship[k] ?? 0;
+        const o = Math.max(0, f * (L + S) - inv - pipe); ord.push(o); back += o;
+        const cap = C && t >= 12 && t < 44 ? Math.min(120, 100 - D) : 120, z = Math.min(back, cap); back -= z; ship.push(z);
+      }
+      return { want, made, ord, lost };
+    };
+    const upd = () => {
+      const D = +d.value, L = +l.value, S = +s.value, q = run(D, L, S, +c.value), mx = Math.max(...q.ord);
+      $('acs-d-out').textContent = `${num(D)}%`; $('acs-l-out').textContent = `${num(L)}주`; $('acs-s-out').textContent = `${num(S)}주 치`;
+      $('acs-m').textContent = q.lost < 1 ? '없다' : `${num(q.lost / 100, 1)}주 치`; $('acs-o').textContent = `평소의 ${num(mx / 100, 1)}배`; $('acs-i').textContent = `한 대에 ${num(770 * S / 52 * .05, S < 14 ? 1 : 0)}달러`;
+      const g = $('acs-draw'); g.innerHTML = ''; const top = Math.max(200, mx) * 1.05, X = (t: number) => 50 + t / 103 * 550, Y = (v: number) => 178 - v / top * 164;
+      let a = `M${X(0)} ${Y(0)}`; q.made.forEach((v, t) => { a += `L${X(t).toFixed(1)} ${Y(v).toFixed(1)}`; }); a += `L${X(103)} ${Y(0)}Z`;
+      g.appendChild(el('path', { d: a, fill: 'var(--qday)', opacity: .55 }));
+      let b = ''; q.want.forEach((v, t) => { b += `${t ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(v).toFixed(1)}`; }); g.appendChild(el('path', { d: b, fill: 'none', stroke: 'var(--ink-3)', 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }));
+      let o = ''; q.ord.forEach((v, t) => { o += `${t ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(v).toFixed(1)}`; }); g.appendChild(el('path', { d: o, fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 2 }));
+      g.appendChild(el('text', { x: 14, y: Y(100) + 4 }, '100')); g.appendChild(el('line', { x1: 50, x2: 600, y1: 178, y2: 178, stroke: 'var(--ink-3)' }));
+      [0, 26, 52, 78].forEach((t) => g.appendChild(el('text', { x: X(t), y: 196 }, t ? `${t}주` : '0')));
+      g.appendChild(el('rect', { x: 50, y: 210, width: 12, height: 10, fill: 'var(--qday)', opacity: .55 })); g.appendChild(el('text', { x: 68, y: 220 }, '만든 차'));
+      g.appendChild(el('line', { x1: 160, x2: 184, y1: 215, y2: 215, stroke: 'var(--ink-3)', 'stroke-dasharray': '4 3', 'stroke-width': 1.5 })); g.appendChild(el('text', { x: 190, y: 220 }, '만들려던 차'));
+      g.appendChild(el('line', { x1: 320, x2: 344, y1: 215, y2: 215, stroke: 'var(--ink-2)', 'stroke-width': 2 })); g.appendChild(el('text', { x: 350, y: 220 }, '칩 주문'));
+    };
+    [d, l, s].forEach((i) => i.addEventListener('input', upd)); c.addEventListener('change', upd); upd();
+  }
+</script>

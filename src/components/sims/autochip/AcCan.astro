@@ -1,0 +1,46 @@
+---
+// 11장: CAN 최악 응답 시간(Davis 등 2007의 식). 8바이트 메시지 135비트. 번호가 작은 3분의 1은 10ms, 다음은 20ms, 나머지는 100ms마다.
+---
+<div class="sim" id="acc-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>한 줄에 매달린 말들</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>말의 가짓수<output id="acc-n-out"></output><input id="acc-n" type="range" min="6" max="90" step="3" value="30" /></label>
+      <label>줄의 빠르기<output></output><select id="acc-b" class="geo-sel"><option value="125">125kb/s</option><option value="250">250kb/s</option><option value="500" selected>500kb/s</option><option value="1000">1Mb/s</option></select></label>
+      <label>1번으로 떠드는 상자<output></output><select id="acc-h" class="geo-sel"><option value="0" selected>없다</option><option value="1">1밀리초마다</option><option value="0.3">0.3밀리초마다</option></select></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 220" role="img" aria-label="번호 순서대로 늘어선 말들이 가장 오래 기다리는 시간"><g id="acc-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>줄이 찬 정도</span><strong id="acc-l"></strong></div>
+      <div><span>가장 급한 말의 최악</span><strong id="acc-f"></strong></div>
+      <div><span>가장 느긋한 말의 최악</span><strong id="acc-s"></strong></div>
+      <div><span>약속을 못 지키는 말</span><strong id="acc-m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>가짓수를 30에서 60으로 늘려 보자. 급한 말은 그대로인데 끝번호의 기다림이 몇 배로 는다.</li>
+      <li>가짓수를 60에 두고 줄을 250kb/s로 늦춰 보자. 뒷번호부터 약속이 깨진다. 앞번호는 끝까지 산다.</li>
+      <li>가짓수를 30으로 되돌리고 1번으로 0.3밀리초마다 떠드는 상자를 넣어 보자. 상자 하나 때문에 30가지 가운데 27가지가 늦는다. CAN은 그것이 누구인지 묻지 않는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 모든 말이 8바이트이고 끼워 넣는 비트까지 135비트로 쳤다. 앞의 3분의 1은 10밀리초, 다음은 20밀리초, 나머지는 100밀리초마다 말하고, 다음 말이 나오기 전에 닿아야 약속을 지킨 것이다. 잡음으로 다시 보내는 것은 넣지 않았다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('acc-sim')) {
+    const n = inp('acc-n'), b = $('acc-b') as unknown as HTMLSelectElement, h = $('acc-h') as unknown as HTMLSelectElement;
+    const upd = () => {
+      const N = +n.value, C = 135 / +b.value, tb = 1 / +b.value, H = +h.value, T: number[] = [];
+      for (let i = 0; i < N; i++) T.push(i < N / 3 ? 10 : i < 2 * N / 3 ? 20 : 100);
+      const load = T.reduce((s, t) => s + C / t, 0) + (H ? C / H : 0);
+      const R = T.map((_, i) => { let w = C; for (let k = 0; k < 500; k++) { let x = i < N - 1 || H ? C : 0; for (let j = 0; j < i; j++) x += Math.ceil((w + tb) / T[j] - 1e-9) * C; if (H) x += Math.ceil((w + tb) / H - 1e-9) * C; if (Math.abs(x - w) < 1e-9) break; w = x; if (w > 400) return Infinity; } return w + C; });
+      const miss = R.filter((x, i) => x > T[i] + 1e-9).length, ms = (v: number) => v === Infinity || v > 400 ? '차례가 안 온다' : `${num(v, v < 10 ? 2 : 0)}밀리초`;
+      $('acc-n-out').textContent = `${N}가지`; $('acc-l').textContent = `${num(load * 100)}%`; $('acc-f').textContent = ms(R[0]); $('acc-s').textContent = ms(R[N - 1]); $('acc-m').textContent = miss ? `${miss}가지` : '없다';
+      const g = $('acc-draw'); g.innerHTML = ''; const Y = (v: number) => 176 - Math.max(0, Math.min(3, Math.log10(Math.min(v, 300) / .1))) / 3.48 * 158, W = 540 / N;
+      [[1, '1ms'], [10, '10ms'], [100, '100ms']].forEach(([v, t]) => { g.appendChild(el('line', { x1: 56, x2: 600, y1: Y(+v), y2: Y(+v), stroke: 'var(--ink-3)', opacity: .35 })); g.appendChild(el('text', { x: 6, y: Y(+v) + 4 }, String(t))); });
+      R.forEach((v, i) => { const bad = v > T[i] + 1e-9, y = Y(v); g.appendChild(el('rect', { x: 58 + i * W, y, width: Math.max(1.5, W - 1.5), height: 176 - y, fill: bad ? 'var(--ink-3)' : 'var(--qday)', opacity: bad ? .55 : .9 })); });
+      g.appendChild(el('text', { x: 58, y: 194 }, '작은 번호, 급한 말')); g.appendChild(el('text', { x: 598, y: 194, 'text-anchor': 'end' }, '큰 번호, 느긋한 말'));
+      g.appendChild(el('text', { x: 58, y: 214 }, '짙은 막대는 약속을 지킨 말, 흐린 막대는 늦은 말'));
+    };
+    n.addEventListener('input', upd); [b, h].forEach((i) => i.addEventListener('change', upd)); upd();
+  }
+</script>

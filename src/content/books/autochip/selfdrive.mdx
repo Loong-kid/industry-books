@@ -1,0 +1,82 @@
+---
+title: "차 안의 데이터센터"
+part: p4
+order: 21
+question: "자율주행 칩은 왜 TOPS로 겨루고 그 숫자는 무엇을 말하지 않나?"
+goals:
+  - "카메라가 쏟아 내는 데이터의 크기를 셈한다"
+  - "테슬라가 칩을 만든 셈을 안다"
+  - "TOPS라는 숫자의 한계를 안다"
+status: draft
+updated: 2026-12-23
+asOf: 2026-12-23
+---
+
+카메라 여덟 대가 1초에 36장씩 찍는다. 한 장이 120만 화소면 1초에 3억 5,000만 화소가 들어온다. 화소마다 신경망이 수만에서 십만 번씩 곱하고 더한다. 1초에 수십조 번이다. 엔진 제어기의 십만 배가 넘는 계산이 갑자기 차에 필요해졌다.
+
+## 테슬라의 셈
+
+2016년 모빌아이와 갈라선 테슬라는 엔비디아를 달고, 뒤에서 칩을 짰다. 애플의 칩을 만들던 피트 배넌이 이끌었다. 설계를 넘기기까지 14개월이었다. 2019년의 HW3는 삼성 14나노, 260제곱밀리미터, 트랜지스터 60억 개다. 칩 하나에 신경망 가속기가 둘이고, 기판 하나에 같은 칩이 둘이다. 합쳐 **144 TOPS**, 1초에 144조 번이다. 앞의 엔비디아 기판보다 신경망이 21배 빠르고 값은 0.8배라고 발표했다.[^hc31] <Claim level="official" />
+
+왜 이길 수 있었나. 남의 칩은 모두의 일을 한다. 테슬라는 **자기 신경망 하나**만 돌리면 됐다. 곱셈기를 9,216개 깔고 메모지를 32메가바이트 붙이고 나머지를 뺐다. [「AI 가속기」](../../accel/systolic/)의 구글과 같은 길이다. 칩을 둘 단 것은 빠르기가 아니라 하나가 죽어도 차를 세우기 위해서다.
+
+2023년 HW4가 나왔고, 다음 AI5는 2026년 4월 15일 설계를 마쳤다고 발표했다. 대량 생산은 2027년이다.[^ai5] <Claim level="press" /> 삼성의 텍사스 공장도 함께 만든다고 전해졌다.[^ai5s] <Claim level="press" />
+
+<AcEye />
+
+## 엔비디아의 길
+
+엔비디아는 거꾸로 **누구에게나** 판다. 2022년의 오린 하나가 254 TOPS, 다음 토르는 8비트로 1,000, 정밀도를 낮춰 세면 2,000이다.[^nvd] <Claim level="press" /> 닫힌 상자가 아니라 도구를 준다. 중국의 새 회사들이 넷씩 달고 숫자를 광고했다. 2026 회계연도의 자동차 매출은 23억 달러로 39% 늘었다.[^nvauto] <Claim level="official" /> 회사 전체에서는 1% 남짓이다. 그래도 손을 떼지 않는다. 차에서 배운 신경망은 데이터센터에서 가르친다. **차의 칩보다 가르치는 칩을 훨씬 많이 판다.**
+
+## TOPS가 말하지 않는 것
+
+- **무엇을 센 것인가.** 8비트 곱셈과 4비트 곱셈은 다르다. 4비트로 세면 숫자가 두 배가 된다.
+- **쉬는 시간.** 메모리가 숫자를 못 대면 곱셈기는 논다. 광고의 절반도 못 쓰는 일이 흔하다.
+- **늦음.** 사진 여덟 장을 모아 한꺼번에 하면 TOPS는 좋아 보이지만 답은 늦게 나온다. 시속 100킬로미터에서 0.1초 늦으면 2.8미터다.
+- **전기.** 전기차에서 500와트를 쉬지 않고 쓰면 시속 50킬로미터로 갈 때 주행거리의 6%쯤이 사라진다.
+
+숫자 싸움이 멈추지 않는 까닭은 하나 더 있다. 얼마가 있어야 스스로 운전하는지 아무도 모른다. 일론 머스크는 HW3면 된다고 했다가 2026년 4월 새 컴퓨터와 카메라로 바꿔야 한다고 인정했다.[^hw3up] <Claim level="press" /> 144로는 모자랐다는 뜻이다.
+
+<Box kind="autochip">
+
+**두뇌의 칸.** 엔비디아 토르는 하나에 3,500달러쯤으로 알려졌다.[^gm28] <Claim level="press" /> 보통 차 **네댓 대의 칩을 다 합친 값**이다. 차 한 대의 평균 770달러는 이 칸이 커지는 만큼 오른다.
+
+</Box>
+
+<Box kind="check">
+
+**확인할 것.** 3,500달러는 시장에 알려진 값이고 많이 사는 손님의 값은 밖에 나오지 않는다. 500와트와 6%는 1킬로미터에 160와트시를 쓰는 차로 셈한 이 책의 어림이다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 카메라 여덟 대는 1초에 수억 화소를 쏟고 신경망은 1초에 수십조 번의 곱셈을 바란다.
+2. 테슬라는 자기 신경망 하나만 돌리는 칩을 14개월 만에 짜서 값과 전기를 줄였다.
+3. 엔비디아는 도구와 함께 누구에게나 판다. 차보다 가르치는 칩에서 더 번다.
+4. TOPS는 정밀도와 메모리와 늦음과 전기를 말해 주지 않는다.
+5. 스스로 운전하는 데 얼마가 필요한지는 아직 아무도 모른다.
+
+</Box>
+
+<Quiz
+  q="TOPS가 두 배인 칩이 실제로는 더 늦게 답을 내는 일이 생기는 까닭으로 알맞은 것은?"
+  choices={["TOPS가 높을수록 클럭이 느려져야 해서", "TOPS는 카메라의 수를 센 것이기 때문에", "메모리가 숫자를 못 대어 곱셈기가 놀아서", "신경망이 곱셈을 하지 않기 때문에"]}
+  answer={2}
+  why="TOPS는 모든 곱셈기가 쉬지 않을 때의 값이다. 숫자를 실어 오는 길이 좁으면 대부분 기다린다. 사진을 모아 처리해도 답은 늦는다."
+/>
+
+<Quiz
+  q="테슬라가 엔비디아보다 작은 회사로 자기 일에서 더 나은 칩을 만들 수 있었던 까닭은?"
+  choices={["돌릴 신경망이 정해져 있어 나머지를 뺄 수 있어서", "엔비디아가 쓰지 못하는 새 공정을 혼자 써서", "안전을 따지지 않아도 되는 칩이라서", "칩을 한 대에 하나만 달아 값을 아껴서"]}
+  answer={0}
+  why="여러 손님을 위한 칩은 쓰지 않을 기능까지 싣는다. 할 일이 하나면 곱셈기와 메모지만 남겨도 된다. 대신 그 일이 바뀌면 칩이 낡는다."
+/>
+
+[^hc31]: Tesla, Hot Chips 31 발표 자료(2019-08). https://old.hotchips.org/hc31/HC31_2.3_Tesla_Hotchips_ppt_Final_0817.pdf
+[^ai5]: Electrek(2026-04-15), Tesla taped out AI5 chip, nearly 2 years behind schedule. https://electrek.co/2026/04/15/tesla-ai5-chip-taped-out-musk-ai6-dojo3/
+[^ai5s]: TrendForce(2026-07-13), Samsung Reportedly Completes Tesla AI5 Tape-out. https://www.trendforce.com/news/2026/07/13/news-samsung-reportedly-completes-tesla-ai5-tape-out-paving-the-way-for-2nm-ramp-at-taylor-fab/
+[^nvd]: Wikipedia, Nvidia Drive. https://en.wikipedia.org/wiki/Nvidia_Drive
+[^nvauto]: NVIDIA, 2026 회계연도 4분기와 한 해 실적(자동차 23억 달러, +39%). https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026
+[^hw3up]: TechCrunch(2026-04-22), Elon Musk admits millions of Tesla owners need upgrades. https://techcrunch.com/2026/04/22/elon-musk-admits-millions-of-tesla-owners-need-upgrades-for-true-full-self-driving/
+[^gm28]: CNBC(2026-01-05), Nvidia plans to test a robotaxi service in 2027(토르 개당 약 3,500달러). https://www.cnbc.com/2026/01/05/nvidia-plans-to-test-a-robotaxi-service-in-2027-in-self-driving-push.html

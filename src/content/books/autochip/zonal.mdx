@@ -1,0 +1,70 @@
+---
+title: "상자 백 개를 셋으로"
+part: p4
+order: 18
+question: "차 안의 컴퓨터를 줄이면 무엇이 좋아지나?"
+goals:
+  - "상자가 늘어난 까닭과 한계를 안다"
+  - "구역 구조와 중앙 컴퓨터를 안다"
+  - "옛 회사가 이것을 어려워하는 까닭을 안다"
+status: draft
+updated: 2026-12-23
+asOf: 2026-12-23
+---
+
+좋은 차일수록 상자가 많았다. 창문 상자, 좌석 상자, 트렁크 상자. 많게는 150개다. 상자마다 만든 회사가 다르고, 글도 그 회사가 썼다. 자동차 회사는 자기 차의 글을 다 갖고 있지도 않았다. 새 기능을 하나 넣으려면 상자 여덟 개의 회사를 불러 회의를 했다.
+
+## 자리로 나눈다
+
+지금까지는 **하는 일**로 상자를 나눴다. 새 방법은 **자리**로 나눈다. 왼쪽 앞, 오른쪽 앞, 뒤에 상자를 하나씩 두고, 가까운 센서와 모터를 종류를 가리지 않고 다 받는다. 셋은 굵은 이더넷으로 가운데의 큰 컴퓨터에 이어진다. 생각은 가운데서 하고 구역 상자는 손발을 맡는다. 이것이 **구역 구조**(zonal architecture)다.
+
+리비안은 이렇게 바꿔 컴퓨터를 17개에서 7개로 줄이고 전선 2.6킬로미터와 20킬로그램을 뺐다고 발표했다.[^riv] <Claim level="press" /> 테슬라의 사이버트럭은 전선이 155가닥으로 모델 3의 490가닥보다 훨씬 적다고 알려졌다.[^cyb] <Claim level="press" /> 전선 다발은 로봇이 못 끼우는 거의 마지막 부품이다. 사람 손이 준다.
+
+## 글로 고치는 차
+
+더 큰 이득은 값이 아니라 **나중에 고칠 수 있는 것**이다. 글이 한곳에 모이면 무선으로 한 번에 바꿀 수 있다. 판 뒤에도 기능이 늘고 리콜이 문자 한 통이 된다. 이것을 소프트웨어 중심 자동차(SDV)라고 부른다. 테슬라가 2012년부터 했다.
+
+칩은 이렇게 바뀐다. 8비트와 16비트의 작은 머리가 줄고, 그 자리를 구역 상자의 큰 MCU가 맡는다. 코어가 여럿이고 메모리가 수십 메가바이트이고 여러 상자의 일을 칸막이를 쳐서 함께 돌린다. 브레이크와 트렁크가 한 칩에 살아도 트렁크가 브레이크를 건드릴 수 없게 **울타리를 하드웨어로** 친다. 폭스바겐은 이 자리에 NXP의 16나노 S32K5를 골랐다. 첫 차는 2027년이다.[^vwnxp] <Claim level="press" /> GM은 2028년에 엔비디아 칩을 단 중앙 컴퓨터를 내겠다고 했다.[^gmsdv] <Claim level="official" />
+
+## 왜 어려운가
+
+폭스바겐은 글을 스스로 쓰겠다며 카리아드라는 회사를 세웠다가 새 차가 몇 년씩 밀렸다. 결국 리비안에 많게는 58억 달러를 넣어 구조를 함께 쓰기로 했다.[^vwriv] <Claim level="press" /> 백 년 동안 사 온 것을 조립하던 회사가 글을 쓰는 회사가 되는 일이다. 조직이 상자 모양 그대로 나뉘어 있어서, 상자를 합치려면 **부서를 합쳐야** 한다. 새 회사가 앞선 까닭은 재주가 뛰어나서만이 아니라 합칠 부서가 없어서다.
+
+구역이나 중앙의 컴퓨터로 기능을 합친 차는 2025년 400만 대에서 2030년 1,580만 대로 늘 것이라는 어림이 있다.[^katech] <Claim level="press" /> 그래도 전체의 여섯에 하나쯤이다.
+
+<Box kind="note">
+
+**MCU가 없어지지는 않는다.** 가운데 컴퓨터가 아무리 빨라도 창문 끝의 모터를 0.1밀리초마다 돌볼 수는 없다. 켜지는 데 몇십 초가 걸리고 가끔 멈춘다. 빠른 고리는 손발 가까이에 남는다. 개수는 줄어도 하나하나가 커진다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 차 안의 컴퓨터는 기능마다 하나씩 붙어 많게는 150개까지 늘었다.
+2. 구역 구조는 자리로 나눈 상자 몇 개와 가운데 컴퓨터로 이것을 합친다.
+3. 전선과 무게와 손일이 줄고, 판 뒤에 글로 고칠 수 있게 된다.
+4. 작은 MCU는 줄고, 울타리를 친 크고 비싼 MCU가 는다.
+5. 가장 큰 벽은 칩이 아니라 조직이다. 상자를 합치려면 부서를 합쳐야 한다.
+
+</Box>
+
+<Quiz
+  q="여러 상자의 일을 한 칩에 모을 때 새로 꼭 필요해지는 것은?"
+  choices={["상자마다 다른 색의 전선", "한 일의 잘못이 다른 일로 번지지 않게 막는 울타리", "일마다 하나씩 따로 두는 배터리", "모든 일을 같은 때에 멈추게 하는 스위치"]}
+  answer={1}
+  why="따로 있을 때는 트렁크 상자가 죽어도 브레이크는 멀쩡했다. 한 칩에 모이면 메모리와 시간을 나눠 쓴다. 서로 침범하지 못하게 하드웨어로 갈라야 안전 등급을 지킨다."
+/>
+
+<Quiz
+  q="중앙 컴퓨터가 충분히 빨라도 모터 가까이에 MCU를 남겨 두는 까닭은?"
+  choices={["중앙 컴퓨터는 전선에 이을 수 없어서", "MCU가 중앙 컴퓨터보다 셈이 빨라서", "법이 상자의 수를 정해 두었기 때문에", "아주 짧은 고리는 거리와 멈춤을 견디지 못해서"]}
+  answer={3}
+  why="모터의 전류는 0.1밀리초마다 고쳐야 한다. 가운데까지 다녀오는 시간이 들쭉날쭉하거나 컴퓨터가 다시 켜지는 동안 고리가 끊긴다. 급한 고리는 곁에 둔다."
+/>
+
+[^riv]: InsideEVs(2024), Why Zonal Architectures Are The Next Big Thing In EV Design(ECU 17개에서 7개로, 전선 1.6마일 · 44파운드 감소). https://insideevs.com/features/724945/zonal-architecture-software-define-electric-car/
+[^cyb]: Assembly Magazine, Tesla's New Cybertruck Features Modular Wiring(전선 155가닥, 모델 3는 490가닥). https://www.assemblymag.com/articles/98504-teslas-new-cybertruck-features-modular-wiring
+[^vwnxp]: Automotive World(2026-10), Volkswagen picks NXP chips for zonal SDV architecture. https://www.automotiveworld.com/news/volkswagen-picks-nxp-chips-for-zonal-sdv-architecture/
+[^gmsdv]: GM 보도자료(2025-10-22), GM unveils centralized vehicle computing platform. https://news.gm.com/home.detail.html/Pages/news/us/en/2025/oct/1022-SDV-GM-centralized-vehicle-computer-platform-electric-gas-vehicles.html
+[^vwriv]: TechCrunch(2024-11-12), The Rivian-Volkswagen joint venture deal is now up to $5.8B. https://techcrunch.com/2024/11/12/the-rivian-volkswagen-joint-venture-deal-is-now-up-to-5-8b
+[^katech]: 시대(2026-12-09), 한국자동차연구원 「차량용 반도체 수급난 이후 산업 변화와 과제」. https://www.sidae.com/article/2026120810524186722

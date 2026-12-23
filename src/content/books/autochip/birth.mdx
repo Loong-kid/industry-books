@@ -1,0 +1,75 @@
+---
+title: "계산기에서 태어나다"
+part: p1
+order: 4
+question: "세계에서 가장 많이 팔리는 컴퓨터는 어디서 시작했나?"
+goals:
+  - "계산기 칩이 범용 MCU가 된 과정을 안다"
+  - "인텔이 8비트를 고른 사연을 안다"
+  - "8051이 45년을 산 까닭을 안다"
+status: draft
+updated: 2026-12-23
+asOf: 2026-12-23
+---
+
+1971년 텍사스 인스트루먼트의 게리 분과 마이클 코크런은 전자계산기를 칩 하나에 담았다. 그때까지 계산기에는 칩이 네댓 개씩 들었다. 이들이 만든 칩에는 셈하는 머리, 숫자를 담는 기억, 할 일이 적힌 기억, 자판을 읽고 화면을 켜는 회로가 다 있었다. 스미스소니언은 이것을 첫 마이크로컨트롤러로 친다.[^tmsw] <Claim level="official" />
+
+같은 해 11월 인텔이 4004를 내놓았다. 머리만 있는 칩이었다. 역사책은 4004를 크게 적지만, 개수로 세상을 채운 것은 분과 코크런의 후손이다.
+
+## 2달러짜리 컴퓨터
+
+계산기 칩을 만들고 나니 생각이 이어졌다. 적힌 순서만 바꾸면 계산기가 아닌 다른 물건도 되지 않을까. 1974년 이 회사는 어디에나 쓸 수 있게 고친 **TMS1000**을 냈다. 4비트 머리에 프로그램 1킬로바이트, 메모지는 4비트짜리 64칸뿐이다.[^tms] <Claim level="press" /> 컴퓨터 역사 박물관은 이해를 범용 MCU의 시작으로 적는다.[^chm] <Claim level="official" /> 많이 사면 하나에 2달러쯤이었다. 1979년에는 한 해 2,600만 개가 팔렸다.[^tmsw] <Claim level="press" />
+
+말하는 장난감 스피크 앤드 스펠, 네 색 불빛을 따라 누르는 사이먼이 이 칩으로 돌았다. 전자레인지와 세탁기도 톱니 시계를 버렸다. 물건을 새로 설계하는 대신 **글을 새로 쓰면** 되는 세상이 열렸다.
+
+## 인텔은 8비트를 골랐다
+
+인텔은 놀랐다. 자기들이 만든 마이크로프로세서는 곁에 칩을 여럿 달아야 했다. 손님이 한 장짜리로 떠나고 있었다. 1974년 가을, 만들기는 만들기로 했는데 4비트냐 8비트냐로 갈렸다. 정한 사람은 영업 총괄 에드 겔박이었다. 4비트는 섹시하지 않다는 것이 이유였다고 회고에 남아 있다.[^i8048] <Claim level="press" />
+
+1976년에 나온 8048은 재미있는 길을 갔다. 먼저 나온 것은 자외선으로 지우고 다시 쓸 수 있는 비싼 8748이었다. 손님이 이것으로 프로그램을 다듬고, 다 되면 글을 공장에서 새겨 넣은 값싼 8048을 수십만 개씩 주문했다. 1981년 IBM PC의 자판 속에도 8048이 들어 있었다.[^mcs48] <Claim level="press" /> 사람들이 8088을 탄 컴퓨터를 샀다고 생각할 때, 손끝에는 다른 컴퓨터가 하나 더 있었다.
+
+## 지갑을 두고 온 점심
+
+1977년 말 인텔의 젊은 기술자 존 워턴은 지갑을 두고 와서 상사에게 점심을 얻어먹으러 따라갔다. 하필 다음 MCU를 정하는 자리였다. 8048을 조금 키우자는 안이 거의 굳어 있었다. 워턴은 처음부터 새로 짜자고 했다. 주말에 명령 체계를 적어 월요일에 들고 왔다.[^wrinkle] <Claim level="press" />
+
+핵심은 **앞으로 붙을 것들의 자리를 비워 둔 것**이다. 8048은 새 장치를 붙일 때마다 명령을 새로 만들어야 했고 빈자리가 바닥났다. 워턴은 시계와 통신과 입출력을 모두 정해진 주소의 칸으로 만들었다. 새 장치가 생기면 칸만 늘리면 된다.[^i8051] <Claim level="press" />
+
+1980년에 나온 **8051**은 첫 10년에 1억 개가 팔렸다. 인텔은 다른 회사들에 설계를 내주었고, 필립스와 지멘스와 아트멜이 저마다 자기 장치를 붙인 형제를 만들었다. 인텔이 손을 뗀 뒤에도 살아남아, 지금도 새 칩 안에 8051 코어가 조용히 들어간다. 만든 사람들은 모두 합쳐 수십억 개일 것이라고 어림했다.[^i8051]
+
+<Box kind="note">
+
+**첫 번째가 누구냐.** 1971년의 계산기 칩을 치면 분과 코크런이고, 아무 데나 쓰는 칩을 치면 1974년의 TMS1000이다. 자료마다 다르게 적는 것은 무엇을 MCU라고 부르느냐가 달라서다. 이 책은 1974년을 시장의 시작으로 본다.
+
+</Box>
+
+<Box kind="summary">
+
+1. MCU는 1971년 전자계산기를 칩 하나에 담은 데서 태어났다.
+2. 1974년의 TMS1000은 2달러짜리 4비트 컴퓨터로 장난감과 가전에 들어갔다.
+3. 인텔의 8048은 지우고 쓰는 비싼 판으로 개발하고 새겨 넣은 싼 판으로 양산하는 길을 열었다.
+4. 8051은 앞으로 붙을 장치의 자리를 비워 둔 설계로 45년을 살아남았다.
+5. 설계를 여러 회사에 내준 것이 생태계를 만들었다.
+
+</Box>
+
+<Quiz
+  q="8051이 오래 살아남은 설계의 비결은?"
+  choices={["나온 때 가장 빠른 칩이었기 때문에", "다른 회사가 비슷한 칩을 만들지 못하게 막아서", "가장 비싼 물건에만 들어갔기 때문에", "새 장치를 붙일 자리를 미리 비워 둬서"]}
+  answer={3}
+  why="머리는 그대로 두고 시계나 통신을 칸 하나로 더할 수 있었다. 여러 회사가 저마다 형제를 만들며 쓰는 사람과 도구가 쌓였다. 속도로는 곧 뒤처졌다."
+/>
+
+<Quiz
+  q="TMS1000이 톱니 시계와 전용 회로를 밀어낸 힘은?"
+  choices={["같은 칩에 다른 글을 적어 다른 물건을 만드는 것", "톱니보다 훨씬 큰 힘으로 물건을 움직이는 것", "전기 없이도 정해진 순서를 지키는 것", "물건마다 꼭 맞는 모양의 칩을 하나씩 새로 설계하는 것"]}
+  answer={0}
+  why="회로를 새로 그리지 않고 프로그램만 바꾸면 전자레인지도 장난감도 됐다. 한 가지 칩을 수천만 개 찍으니 값이 내려갔다."
+/>
+
+[^tmsw]: Wikipedia, Texas Instruments TMS1000(1974년 대량 구매가 약 2달러, 1979년 한 해 2,600만 개). https://en.wikipedia.org/wiki/Texas_Instruments_TMS1000
+[^tms]: EEJournal, A History of Early Microcontrollers, Part 2: The Texas Instruments TMS1000. https://www.eejournal.com/article/a-history-of-early-microcontrollers-part-2-the-texas-instruments-tms1000
+[^chm]: Computer History Museum, 1974: General-Purpose Microcontroller Family is Announced. https://www.computerhistory.org/siliconengine/general-purpose-microcontroller-family-is-announced/
+[^i8048]: EEJournal, A History of Early Microcontrollers, Part 4: The Intel 8048 and 8748. https://www.eejournal.com/article/a-history-of-early-microcontrollers-part-4-the-intel-8048-and-8748
+[^mcs48]: Wikipedia, Intel MCS-48(IBM PC 자판의 8048). https://en.wikipedia.org/wiki/Intel_MCS-48
+[^wrinkle]: Intel, Wrinkles and the MCS-51(점심 자리에서 시작한 8051, 첫 10년에 1억 개). https://intel.com/content/www/us/en/history/virtual-vault/articles/wrinkles-and-the-mcs-51.html
+[^i8051]: Computer History Museum, Intel 8051 Microprocessor Oral History Panel(2008). https://archive.computerhistory.org/resources/text/Oral_History/Intel_8051/102658339.05.01.acc.pdf

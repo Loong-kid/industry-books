@@ -1,0 +1,52 @@
+---
+// 3장: 적분기 하나(모터 속도)를 비례 제어로 맞추는 표본 고리. v[k+1] = v[k] + K·T·e. 늦음은 한 박자 앞의 값을 쓴다.
+---
+<div class="sim" id="acl-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>얼마나 자주 봐야 하나</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>다시 보는 사이<output id="acl-t-out"></output><input id="acl-t" type="range" min="5" max="300" step="5" value="20" /></label>
+      <label>고치는 손의 세기<output id="acl-k-out"></output><input id="acl-k" type="range" min="1" max="40" step="1" value="10" /></label>
+      <label>셈하는 데 드는 늦음<output></output><select id="acl-d" class="geo-sel"><option value="0" selected>없다</option><option value="1">한 박자</option></select></label>
+    </div>
+    <svg class="geo-svg" viewBox="0 0 620 210" role="img" aria-label="시간에 따라 속도가 목표로 다가가거나 흔들리는 곡선"><g id="acl-draw"></g></svg>
+    <div class="sim-out">
+      <div><span>목표의 2% 안에 들 때까지</span><strong id="acl-s"></strong></div>
+      <div><span>목표를 넘친 만큼</span><strong id="acl-o"></strong></div>
+      <div><span>판정</span><strong id="acl-v"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>세기를 10에 두고 사이를 20에서 150밀리초로 벌려 보자. 목표를 넘나들며 흔들린다.</li>
+      <li>그대로 210밀리초로 벌려 보자. 흔들림이 갈수록 커진다. 자주 보지 않으면 좋은 뜻의 손이 차를 뒤집는다.</li>
+      <li>사이를 150밀리초로 되돌리고 늦음을 한 박자로 바꿔 보자. 겨우 버티던 고리가 무너진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델. 미는 만큼 속도가 바뀌는 모터 하나를, 차이에 비례해 미는 가장 단순한 방법으로 다스린다. 세기는 1초에 차이의 몇 배를 고치려 하는가다. 마찰과 힘의 한계는 넣지 않았다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('acl-sim')) {
+    const t = inp('acl-t'), k = inp('acl-k'), d = $('acl-d') as unknown as HTMLSelectElement;
+    const upd = () => {
+      const T = +t.value / 1000, K = +k.value, D = +d.value, E = 2.4, v = [0], n = Math.ceil(20 / T);
+      for (let i = 0; i < n; i++) { const seen = i - D < 0 ? 0 : v[i - D]; v.push(Math.max(-1e6, Math.min(1e6, v[i] + K * T * (1 - seen)))); }
+      let last = 0; v.forEach((x, i) => { if (Math.abs(x - 1) > .02) last = i; });
+      const lim = D ? 1 : 2, g0 = K * T, bad = g0 > lim + 1e-9, edge = Math.abs(g0 - lim) <= 1e-9, over = Math.max(0, Math.max(...v.slice(0, 200)) - 1);
+      $('acl-t-out').textContent = `${num(+t.value)}밀리초`; $('acl-k-out').textContent = `1초에 ${num(K)}배`;
+      const s = (last + 1) * T;
+      $('acl-s').textContent = bad || edge ? '끝내 못 든다' : s < 1 ? `${num(s * 1000)}밀리초` : `${num(s, 1)}초`;
+      $('acl-o').textContent = bad ? '끝없이 커진다' : over < .005 ? '없다' : `${num(over * 100)}%`;
+      $('acl-v').textContent = bad ? '무너진다' : edge ? '영원히 흔들린다' : over > .05 ? '흔들리다 맞는다' : '얌전히 맞는다';
+      const g = $('acl-draw'); g.innerHTML = '';
+      const X = (s: number) => 46 + s / E * 556, Y = (y: number) => 178 - Math.max(-.3, Math.min(2.4, y)) / 2.4 * 158 * .95 - 8;
+      g.appendChild(el('line', { x1: 46, x2: 602, y1: Y(1), y2: Y(1), stroke: 'var(--ink-3)', 'stroke-dasharray': '4 4' })); g.appendChild(el('text', { x: 6, y: Y(1) + 4 }, '목표'));
+      g.appendChild(el('line', { x1: 46, x2: 602, y1: Y(0), y2: Y(0), stroke: 'var(--ink-3)' }));
+      const m = Math.min(v.length - 1, Math.ceil(E / T)); let p = '';
+      for (let i = 0; i <= m; i++) if (i * T <= E + 1e-9) p += `${i ? 'L' : 'M'}${X(i * T).toFixed(1)} ${Y(v[i]).toFixed(1)}`;
+      g.appendChild(el('path', { d: p, fill: 'none', stroke: 'var(--qday)', 'stroke-width': 2.5 }));
+      if (T >= .03) for (let i = 0; i <= m; i++) if (i * T <= E + 1e-9) g.appendChild(el('circle', { cx: X(i * T), cy: Y(v[i]), r: 3.5, fill: 'var(--qday)' }));
+      [0, .8, 1.6, 2.4].forEach((s) => g.appendChild(el('text', { x: X(s) - (s === 2.4 ? 30 : s ? 12 : 0), y: 204 }, s ? `${num(s, 1)}초` : '0')));
+    };
+    [t, k].forEach((i) => i.addEventListener('input', upd)); d.addEventListener('change', upd); upd();
+  }
+</script>
