@@ -1,0 +1,75 @@
+---
+// 스트론튬 책 20장: 조사 회사의 시세(점)와 상장사가 분기 동안 받은 평균값(막대선).
+---
+<div class="sim srx" id="strp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>부르는 값과 받은 값</h4>
+  </div>
+  <div class="sim-body">
+    <div class="str-btns" role="group" aria-label="물건 고르기"></div>
+    <div class="str-scroll"><svg viewBox="0 0 620 290" role="img" aria-label="시간에 따른 시세의 점과 분기 평균 판매가의 가로 막대선"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>고른 분기</span><strong data-k="q"></strong></div>
+      <div><span>훙싱발전이 받은 값</span><strong data-k="h"></strong></div>
+      <div><span>진루이광업이 받은 값</span><strong data-k="j"></strong></div>
+      <div><span>그 분기에 불린 가장 높은 시세</span><strong data-k="x"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"탄산스트론튬"에서 주황 세모(시세)와 파랑 가로선(받은 값)의 높이를 견주자. 2026년 4월 시세는 그 분기에 받은 값의 두 배가 넘는다.</li>
+      <li>그림의 분기를 누르면 아래 숫자가 바뀐다. 2025년 2분기와 2026년 2분기에 받은 값을 견주어 보자.</li>
+      <li>"금속"으로 바꾸면 마지막 세모만 외따로 떠 있다. 이 시세가 매출이 되었는지는 2026년 4분기 공시가 나와야 안다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">받은 값은 회사가 분기마다 공시한 평균 판매가(부가가치세 제외)다. 시세는 여러 조사 회사와 언론의 값이고 보통 부가가치세를 포함해, 같은 물건이라도 13%쯤 높게 보인다. 날짜 사이의 시세는 잇지 않았다. 출처는 이 장과 8장의 각주에 있다.</p>
+</div>
+<style is:global>
+  #strp-sim svg { width: 100%; height: auto; display: block; }
+  #strp-sim .str-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #strp-sim svg { min-width: 540px; } }
+  #strp-sim svg text { font-size: 12px; fill: var(--ink-2); font-family: var(--sans); }
+  #strp-sim svg text.big { font-size: 13.5px; font-weight: 700; fill: var(--ink); }
+  #strp-sim .str-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #strp-sim .str-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #strp-sim .str-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 700; }
+</style>
+<script>
+  const root = document.getElementById('strp-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg';
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const box = root.querySelector('.str-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const Q = ['24.3', '24.4', '25.1', '25.2', '25.3', '25.4', '26.1', '26.2', '26.3', '26.4'];
+    const D: Record<string, { max: number; step: number; h: (number | null)[]; j: (number | null)[]; s: [number, number][] }> = {
+      '탄산스트론튬': { max: 24000, step: 6000, h: [6781, 7248, 9824, 11127, 7854, 5212, 7277, 10153, 7508, null], j: [null, null, 9990, 12194, 8523, 7013, 7504, 9723, 7551, null], s: [[2.5, 8000], [11.5, 16000], [18.5, 7906], [20.1, 11025], [20.5, 20000], [21.05, 21500], [22.2, 18250]] },
+      '금속': { max: 240000, step: 60000, h: [], j: [null, null, 55722, 52580, 48961, 36511, 34902, 61174, 76138, null], s: [[20.6, 78000], [29, 220000]] },
+    };
+    let k = '탄산스트론튬', sel = 7;
+    const w = (v: number | null | undefined) => v == null ? '공시 없음' : `${num(v)}위안`;
+    Object.keys(D).forEach((n) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { press(b); k = n; sel = 7; upd(); }); box.appendChild(b); });
+    function upd() {
+      const d = D[k], X = (m: number) => 62 + m * 18.2, Y = (v: number) => 230 - (v / d.max) * 196;
+      const top = d.s.filter(([m]) => Math.floor(m / 3) === sel).map(([, v]) => v);
+      $('q').textContent = `20${Q[sel].replace('.', '년 ')}분기`; $('h').textContent = k === '금속' ? '공시 없음' : w(d.h[sel]); $('j').textContent = w(d.j[sel]); $('x').textContent = top.length ? `${num(Math.max(...top))}위안` : '이 책에 없음';
+      g.innerHTML = '';
+      add('rect', { x: X(sel * 3), y: 26, width: 54.6, height: 204, fill: 'var(--surface-2)' });
+      for (let v = 0; v <= d.max; v += d.step) { add('line', { x1: 62, x2: 608, y1: Y(v), y2: Y(v), stroke: 'var(--line)' }); add('text', { x: 56, y: Y(v) + 4, 'text-anchor': 'end' }, num(v)); }
+      add('text', { x: 8, y: 16 }, '1톤에 위안');
+      Q.forEach((q, i) => {
+        add('text', { x: X(i * 3 + 1.5), y: 248, 'text-anchor': 'middle' }, q);
+        if (d.h[i] != null) add('line', { x1: X(i * 3) + 3, x2: X(i * 3 + 3) - 3, y1: Y(d.h[i]!), y2: Y(d.h[i]!), stroke: 'var(--accent)', 'stroke-width': 5 });
+        if (d.j[i] != null) add('line', { x1: X(i * 3) + 3, x2: X(i * 3 + 3) - 3, y1: Y(d.j[i]!), y2: Y(d.j[i]!), stroke: 'var(--ink-2)', 'stroke-width': 3, 'stroke-dasharray': '6 4' });
+      });
+      d.s.forEach(([m, v]) => add('path', { d: `M${X(m)} ${Y(v) - 8} L${X(m) + 7} ${Y(v) + 5} L${X(m) - 7} ${Y(v) + 5} Z`, fill: 'var(--sr-o)', stroke: 'var(--bg)' }));
+      Q.forEach((_, i) => { const r = document.createElementNS(NS, 'rect'); [['x', X(i * 3)], ['y', 26], ['width', 54.6], ['height', 228]].forEach(([a, b]) => r.setAttribute(a as string, String(b))); r.setAttribute('fill', 'transparent'); r.setAttribute('data-q', String(i)); r.style.cursor = 'pointer'; r.addEventListener('click', () => { sel = i; upd(); }); g.appendChild(r); });
+      add('path', { d: 'M70 266 L77 279 L63 279 Z', fill: 'var(--sr-o)' }); add('text', { x: 84, y: 278 }, '부르는 시세');
+      if (k !== '금속') { add('line', { x1: 190, x2: 222, y1: 273, y2: 273, stroke: 'var(--accent)', 'stroke-width': 5 }); add('text', { x: 230, y: 278 }, '훙싱발전이 받은 값'); }
+      add('line', { x1: 390, x2: 422, y1: 273, y2: 273, stroke: 'var(--ink-2)', 'stroke-width': 3, 'stroke-dasharray': '6 4' }); add('text', { x: 430, y: 278 }, '진루이광업이 받은 값');
+    }
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

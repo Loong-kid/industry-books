@@ -1,0 +1,73 @@
+---
+// 스트론튬 책 16장: 스트론튬-90이 해마다 얼마나 남는지.
+---
+<div class="sim srx" id="strd-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>스트론튬-90은 얼마나 남았나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="str-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>지난 해(년)<output data-k="y-out"></output><input data-k="y" type="range" min="0" max="300" step="1" value="63" /></label>
+    </div>
+    <div class="str-scroll"><svg viewBox="0 0 620 220" role="img" aria-label="지난 해에 따라 남은 비율이 줄어드는 곡선"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>남은 비율</span><strong data-k="p"></strong></div>
+      <div><span>남은 방사능</span><strong data-k="a"></strong></div>
+      <div><span>남은 무게</span><strong data-k="m"></strong></div>
+      <div><span>내는 열</span><strong data-k="h"></strong></div>
+      <div><span>1,000분의 1이 되는 때</span><strong data-k="t"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"핵실험 낙진"에서 63을 읽자. 1963년에서 2026년까지다. 아직 5분의 1이 넘게 남아 있다.</li>
+      <li>"리아의 열원"으로 바꾸고 해를 288까지 밀어 보자. 반감기 열 번이 지나면 난로가 꼬마전구보다 약해진다.</li>
+      <li>"기준의 100배인 물"에서 1리터 30Bq 아래로 내려가려면 몇 해를 기다려야 하는지 찾아보자. 191년쯤이다. 기다리는 대신 걸러야 하는 까닭이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">계산: 남은 비율 = 0.5의 (해 ÷ 28.8) 제곱. 무게는 1g에 5.1TBq, 열은 이트륨-90을 합쳐 1g에 0.92W로 셈했다. 흙에서 씻겨 나가거나 옮겨 가는 것은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #strd-sim svg { width: 100%; height: auto; display: block; }
+  #strd-sim .str-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #strd-sim svg { min-width: 540px; } }
+  #strd-sim svg text { font-size: 12px; fill: var(--ink-2); font-family: var(--sans); }
+  #strd-sim svg text.big { font-size: 13.5px; font-weight: 700; fill: var(--ink); }
+  #strd-sim .str-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #strd-sim .str-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #strd-sim .str-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 700; }
+</style>
+<script>
+  const root = document.getElementById('strd-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg';
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const box = root.querySelector('.str-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const IDS = ['y'];
+    const S: [string, number, number][] = [['핵실험 낙진 622PBq', 622e15, 63], ['리아의 열원 1,295TBq', 1295e12, 25], ['기준의 100배인 물 1리터', 3000, 100]];
+    let A0 = S[0][1];
+    S.forEach(([n, a, y]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { press(b); A0 = a; ($('y') as HTMLInputElement).value = String(y); upd(); }); box.appendChild(b); });
+    const act = (x: number) => x >= 1e15 ? `${num(x / 1e15, x < 1e17 ? 1 : 0)}PBq` : x >= 1e12 ? `${num(x / 1e12, x < 1e13 ? 1 : 0)}TBq` : x >= 1e9 ? `${num(x / 1e9)}GBq` : `${num(x)}Bq`;
+    const mass = (x: number) => x >= 1000 ? `약 ${num(x / 1000, x < 1e4 ? 1 : 0)}kg` : x >= 1 ? `약 ${num(x, x < 10 ? 1 : 0)}g` : x >= 1e-3 ? `약 ${num(x * 1000)}mg` : '10억분의 1g 아래';
+    const heat = (w: number) => w >= 1000 ? `약 ${num(w / 1000, w < 1e4 ? 1 : 0)}kW` : w >= 1 ? `약 ${num(w, w < 10 ? 1 : 0)}W` : w >= 0.001 ? `약 ${num(w, 2)}W` : '거의 없음';
+    function upd() {
+      const y = val('y'), p = Math.pow(0.5, y / 28.8), a = A0 * p, gr = a / 5.1e12;
+      $('y-out').textContent = `${num(y)}년`; $('p').textContent = `${num(p * 100, p < 0.1 ? 2 : 1)}%`; $('a').textContent = act(a); $('m').textContent = mass(gr); $('h').textContent = heat(gr * 0.92); $('t').textContent = '약 287년 뒤';
+      g.innerHTML = '';
+      const X = (t: number) => 50 + t * 1.84, Y = (q: number) => 180 - q * 150;
+      [0, 0.25, 0.5, 0.75, 1].forEach((q) => { add('line', { x1: 50, x2: 602, y1: Y(q), y2: Y(q), stroke: 'var(--line)' }); add('text', { x: 44, y: Y(q) + 4, 'text-anchor': 'end' }, `${q * 100}%`); });
+      [0, 50, 100, 150, 200, 250, 300].forEach((t) => add('text', { x: X(t), y: 200, 'text-anchor': 'middle' }, `${t}년`));
+      let d = ''; for (let t = 0; t <= 300; t += 3) d += `${t ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(Math.pow(0.5, t / 28.8)).toFixed(1)}`;
+      add('path', { d, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 3 });
+      add('line', { x1: X(y), x2: X(y), y1: Y(0), y2: Y(p), stroke: 'var(--sr-o)', 'stroke-width': 2, 'stroke-dasharray': '5 3' }); add('circle', { cx: X(y), cy: Y(p), r: 7, fill: 'var(--sr-o)', stroke: 'var(--bg)', 'stroke-width': 2 });
+      add('text', { x: Math.min(X(y) + 12, 470), y: Math.max(Y(p) - 10, 24), class: 'big' }, `${num(y)}년 뒤 ${num(p * 100, 1)}%`);
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { press(null); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

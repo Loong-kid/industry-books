@@ -1,0 +1,73 @@
+---
+// 스트론튬 책 12장: 네오디뮴 자석 1kg이 하는 일을 페라이트로 할 때의 부피 · 무게 · 값.
+---
+<div class="sim srx" id="strm-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>같은 일을 하는 두 자석</h4>
+  </div>
+  <div class="sim-body">
+    <div class="str-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>페라이트의 최대 에너지곱(kJ/m³)<output data-k="f-out"></output><input data-k="f" type="range" min="20" max="42" step="1" value="35" /></label>
+      <label>네오디뮴 자석의 최대 에너지곱(kJ/m³)<output data-k="n-out"></output><input data-k="n" type="range" min="240" max="430" step="5" value="360" /></label>
+      <label>페라이트 1kg 값(위안)<output data-k="a-out"></output><input data-k="a" type="range" min="10" max="60" step="1" value="25" /></label>
+      <label>네오디뮴 자석 1kg 값(위안)<output data-k="b-out"></output><input data-k="b" type="range" min="100" max="600" step="10" value="300" /></label>
+    </div>
+    <div class="str-scroll"><svg viewBox="0 0 620 190" role="img" aria-label="네오디뮴 자석 1kg과 같은 일을 하는 페라이트의 크기를 넓이로 견준 그림"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>페라이트의 부피는</span><strong data-k="v"></strong></div>
+      <div><span>페라이트의 무게</span><strong data-k="w"></strong></div>
+      <div><span>페라이트의 값</span><strong data-k="c"></strong></div>
+      <div><span>네오디뮴 자석의 값</span><strong data-k="d"></strong></div>
+      <div><span>페라이트에 드는 탄산스트론튬</span><strong data-k="s"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>처음 설정에서 무게는 7배인데 값은 절반을 조금 넘는다. 자리만 있으면 페라이트가 싸다.</li>
+      <li>네오디뮴 자석 값을 150위안까지 내려 보자. 페라이트의 이점이 사라진다. 그래서 희토류 값이 떨어지면 설계자들이 돌아간다.</li>
+      <li>탄산스트론튬은 1kg이 채 안 든다. 1톤에 2만 위안이어도 20위안이 안 되는 돈이다. 이 갈림길에서 스트론튬 값은 거의 힘이 없다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 필요한 부피가 최대 에너지곱에 반비례한다고 놓았다. 밀도는 페라이트 5.0, 네오디뮴 7.5다. 자석 값은 고를 수 있는 가정이지 시세가 아니다. 실제 모터는 쇠와 구리의 무게, 온도, 자석이 지워질 위험까지 함께 따진다.</p>
+</div>
+<style is:global>
+  #strm-sim svg { width: 100%; height: auto; display: block; }
+  #strm-sim .str-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #strm-sim svg { min-width: 540px; } }
+  #strm-sim svg text { font-size: 12px; fill: var(--ink-2); font-family: var(--sans); }
+  #strm-sim svg text.big { font-size: 13.5px; font-weight: 700; fill: var(--ink); }
+  #strm-sim .str-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #strm-sim .str-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #strm-sim .str-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 700; }
+</style>
+<script>
+  const root = document.getElementById('strm-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg';
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const box = root.querySelector('.str-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const IDS = ['f', 'n', 'a', 'b'];
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { press(b); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    presets([['보통 등급끼리', [35, 360, 25, 300]], ['희토류가 쌀 때', [35, 360, 25, 150]], ['희토류가 비쌀 때', [35, 360, 25, 550]], ['좋은 페라이트', [41, 320, 35, 300]]]);
+    function upd() {
+      const f = val('f'), nd = val('n'), a = val('a'), b = val('b'), V = nd / f, W = V * 5.0 / 7.5, cost = W * a;
+      $('f-out').textContent = num(f); $('n-out').textContent = num(nd); $('a-out').textContent = `${num(a)}위안`; $('b-out').textContent = `${num(b)}위안`;
+      $('v').textContent = `${num(V, 1)}배`; $('w').textContent = `약 ${num(W, 1)}kg`; $('c').textContent = `약 ${num(cost)}위안`; $('d').textContent = `${num(b)}위안`; $('s').textContent = `약 ${num(W * 0.139, 2)}kg`;
+      g.innerHTML = '';
+      const s0 = 34, side = s0 * Math.sqrt(V);
+      add('rect', { x: 60, y: 160 - s0, width: s0, height: s0, fill: 'var(--sr-o)' }); add('text', { x: 77, y: 180, 'text-anchor': 'middle' }, '네오디뮴 1kg');
+      add('rect', { x: 180, y: 160 - side, width: side, height: side, fill: 'var(--accent)' }); add('text', { x: 180, y: 180 }, `페라이트 ${num(W, 1)}kg`);
+      const m = Math.max(cost, b), k = 200 / m;
+      add('text', { x: 372, y: 40, class: 'big' }, '자석 값');
+      add('rect', { x: 372, y: 54, width: b * k, height: 26, fill: 'var(--sr-o)' }); add('text', { x: 372, y: 96 }, `네오디뮴 ${num(b)}위안`);
+      add('rect', { x: 372, y: 114, width: cost * k, height: 26, fill: 'var(--accent)' }); add('text', { x: 372, y: 156 }, `페라이트 ${num(cost)}위안`);
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { press(null); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

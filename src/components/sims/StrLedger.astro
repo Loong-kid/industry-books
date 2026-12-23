@@ -1,0 +1,72 @@
+---
+// 스트론튬 책 23장: 광석 · 황 · 탄산염 값으로 1톤의 남는 돈을 셈한다.
+---
+<div class="sim srx" id="strl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>탄산스트론튬 1톤의 돈 장부</h4>
+  </div>
+  <div class="sim-body">
+    <div class="str-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>탄산스트론튬을 판 값(위안/톤)<output data-k="p-out"></output><input data-k="p" type="range" min="4000" max="20000" step="50" value="7550" /></label>
+      <label>황을 판 값(위안/톤)<output data-k="s-out"></output><input data-k="s" type="range" min="500" max="11000" step="50" value="7150" /></label>
+      <label>천청석을 산 값(위안/톤)<output data-k="o-out"></output><input data-k="o" type="range" min="600" max="4000" step="10" value="1210" /></label>
+      <label>광석 품위(%)<output data-k="g-out"></output><input data-k="g" type="range" min="35" max="95" step="1" value="90" /></label>
+    </div>
+    <div class="str-scroll"><svg viewBox="0 0 620 226" role="img" aria-label="탄산스트론튬과 황에서 번 돈에서 광석 값을 빼고 남는 돈을 막대로 이은 그림"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>남는 돈(석탄 · 전기 · 사람 몫 앞)</span><strong data-k="r"></strong></div>
+      <div><span>황에서 번 돈</span><strong data-k="u"></strong></div>
+      <div><span>광석에 쓴 돈</span><strong data-k="c"></strong></div>
+      <div><span>판 값을 달러로</span><strong data-k="d"></strong></div>
+      <div><span>페라이트 1톤에 드는 탄산스트론튬 값</span><strong data-k="m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"2026년 3분기"에서 황 값만 1,374위안으로 내려 보자. 남는 돈이 1,280위안쯤 준다. 탄산스트론튬이 6,270위안으로 떨어진 것과 같다.</li>
+      <li>"시세를 다 받았다면"을 누르자. 2026년 4월 시세에서 세금을 뺀 값이다. 실제 판매가와의 차이가 기사와 공시의 차이다.</li>
+      <li>품위를 40%로 낮추고 천청석 값은 그대로 두어 보자. 같은 값이면 낮은 광석은 살 까닭이 없다. 품위가 절반이면 값도 절반 아래여야 한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 광석(톤) = 1.244 ÷ (품위 × 0.85), 황은 1톤에 221kg(진루이광업 2026년 3분기 생산 비율), 환율 6.7위안. 석탄 · 전기 · 인건비 · 설비 · 폐수 처리와 세금은 넣지 않았다. 판 값과 산 값은 진루이광업의 공시를 둥글린 것이고, 산 광석의 품위는 공시되지 않아 90%로 놓았다.</p>
+</div>
+<style is:global>
+  #strl-sim svg { width: 100%; height: auto; display: block; }
+  #strl-sim .str-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #strl-sim svg { min-width: 540px; } }
+  #strl-sim svg text { font-size: 12px; fill: var(--ink-2); font-family: var(--sans); }
+  #strl-sim svg text.big { font-size: 13.5px; font-weight: 700; fill: var(--ink); }
+  #strl-sim .str-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #strl-sim .str-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #strl-sim .str-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 700; }
+</style>
+<script>
+  const root = document.getElementById('strl-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg';
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const box = root.querySelector('.str-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const IDS = ['p', 's', 'o', 'g'];
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { press(b); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    presets([['2026년 3분기', [7550, 7150, 1210, 90]], ['2025년 1분기', [10000, 1350, 1160, 90]], ['시세를 다 받았다면', [19050, 7150, 1210, 90]]]);
+    function upd() {
+      const p = val('p'), s = val('s'), o = val('o'), G = val('g') / 100, ore = 1.2442 / (G * 0.85), su = s * 0.2216, oc = ore * o, rest = p + su - oc;
+      $('p-out').textContent = `${num(p)}위안`; $('s-out').textContent = `${num(s)}위안`; $('o-out').textContent = `${num(o)}위안`; $('g-out').textContent = `${num(G * 100)}%`;
+      const r10 = (x: number) => num(Math.round(x / 10) * 10);
+      $('r').textContent = `약 ${r10(rest)}위안`; $('u').textContent = `약 ${r10(su)}위안`; $('c').textContent = `약 ${r10(oc)}위안`; $('d').textContent = `약 ${r10(p / 6.7)}달러`; $('m').textContent = `약 ${r10(p * 0.139)}위안`;
+      g.innerHTML = '';
+      const mx = Math.max(p + su, 9000) * 1.05, H = (v: number) => (v / mx) * 160, B = 186;
+      const bar = (x: number, lo: number, hi: number, f: string, st: string, t: string, v: string, dash = '') => { add('rect', { x, y: B - H(hi), width: 96, height: Math.max(1, H(hi) - H(lo)), fill: f, stroke: st, 'stroke-width': 1.6, 'stroke-dasharray': dash }); add('text', { x: x + 48, y: Math.max(14, B - H(hi) - 7), 'text-anchor': 'middle', class: 'big' }, v); add('text', { x: x + 48, y: 206, 'text-anchor': 'middle' }, t); };
+      add('line', { x1: 14, x2: 606, y1: B, y2: B, stroke: 'var(--ink-3)' });
+      bar(36, 0, p, 'var(--accent)', 'var(--accent)', '탄산스트론튬', `+${r10(p)}`); bar(186, p, p + su, 'var(--sr-y)', 'var(--ink-2)', '황', `+${r10(su)}`);
+      bar(336, Math.max(0, rest), p + su, 'var(--sr-os)', 'var(--sr-o)', '천청석', `-${r10(oc)}`, '5 3'); bar(486, 0, Math.max(0, rest), 'var(--accent-soft)', 'var(--accent)', '남는 돈', r10(rest));
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { press(null); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

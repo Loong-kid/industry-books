@@ -1,0 +1,72 @@
+---
+// 스트론튬 책 7장: 광석 품위와 회수율로 탄산스트론튬 1톤 뒤의 무게를 셈한다.
+---
+<div class="sim srx" id="stra-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>탄산스트론튬 1톤의 무게 장부</h4>
+  </div>
+  <div class="sim-body">
+    <div class="str-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>광석의 천청석 품위(%)<output data-k="g-out"></output><input data-k="g" type="range" min="30" max="98" step="1" value="90" /></label>
+      <label>공장 전체의 회수율(%)<output data-k="r-out"></output><input data-k="r" type="range" min="60" max="98" step="1" value="85" /></label>
+    </div>
+    <div class="str-scroll"><svg viewBox="0 0 620 132" role="img" aria-label="광석 무게를 천청석과 섞인 돌로 나눈 막대"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>필요한 광석</span><strong data-k="o"></strong></div>
+      <div><span>그 속의 섞인 돌</span><strong data-k="w"></strong></div>
+      <div><span>놓친 천청석</span><strong data-k="l"></strong></div>
+      <div><span>나오는 황</span><strong data-k="s"></strong></div>
+      <div><span>굽기에서 나오는 이산화탄소</span><strong data-k="c"></strong></div>
+      <div><span>반응에 드는 탄소</span><strong data-k="k"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"이란의 진한 광석"에서 "중국의 낮은 광석"으로 바꿔 보자. 섞인 돌이 0.2톤에서 2.2톤으로 는다. 이 돌까지 캐고, 나르고, 골라내야 한다.</li>
+      <li>품위와 회수율을 아무리 바꿔도 황 · 이산화탄소 · 탄소는 그대로다. 이 셋은 <strong>제품 1톤이 정하는 숫자</strong>이고 광석과 상관없다.</li>
+      <li>회수율을 85%에서 95%로 올려 보자. 광석이 1할쯤 준다. 낮은 품위일수록 아끼는 돌의 양이 크다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 광석(톤) = 1.244 ÷ (품위 × 회수율). 황 · 이산화탄소 · 탄소는 반응식의 이론값이고 가마를 데우는 연료는 넣지 않았다. 중국의 낮은 광석은 보도된 35~60%의 아래쪽인 40%로 놓았다.</p>
+</div>
+<style is:global>
+  #stra-sim svg { width: 100%; height: auto; display: block; }
+  #stra-sim .str-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #stra-sim svg { min-width: 540px; } }
+  #stra-sim svg text { font-size: 12px; fill: var(--ink-2); font-family: var(--sans); }
+  #stra-sim svg text.big { font-size: 13.5px; font-weight: 700; fill: var(--ink); }
+  #stra-sim .str-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #stra-sim .str-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #stra-sim .str-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 700; }
+</style>
+<script>
+  const root = document.getElementById('stra-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg';
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const box = root.querySelector('.str-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const IDS = ['g', 'r'];
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { press(b); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    presets([['이란의 진한 광석', [90, 85]], ['몬테비베 원광', [73, 85]], ['중국의 낮은 광석', [40, 85]]]);
+    function upd() {
+      const G = val('g') / 100, r = val('r') / 100, ore = 1.2442 / (G * r), pure = ore * G, waste = ore - pure, lost = pure - 1.2442;
+      $('g-out').textContent = `${num(G * 100)}%`; $('r-out').textContent = `${num(r * 100)}%`;
+      $('o').textContent = `약 ${num(ore, 2)}톤`; $('w').textContent = `약 ${num(waste, 2)}톤`; $('l').textContent = `약 ${num(lost, 2)}톤`; $('s').textContent = '217kg'; $('c').textContent = '596kg'; $('k').textContent = '163kg';
+      g.innerHTML = '';
+      const sc = 590 / 7, X = 14;
+      add('text', { x: X, y: 18 }, '가마 앞에 놓인 광석(막대 전체가 7톤)');
+      add('rect', { x: X, y: 28, width: 590, height: 40, rx: 4, fill: 'none', stroke: 'var(--line)' });
+      add('rect', { x: X, y: 28, width: 1.2442 * sc, height: 40, fill: 'var(--accent)' });
+      add('rect', { x: X + 1.2442 * sc, y: 28, width: lost * sc, height: 40, fill: 'var(--accent-soft)', stroke: 'var(--accent)' });
+      add('rect', { x: X + pure * sc, y: 28, width: waste * sc, height: 40, fill: 'var(--sr-os)', stroke: 'var(--sr-o)', 'stroke-dasharray': '5 3' });
+      ([['var(--accent)', 'var(--accent)', '제품이 되는 천청석'], ['var(--accent-soft)', 'var(--accent)', '놓친 천청석'], ['var(--sr-os)', 'var(--sr-o)', '섞인 돌']] as string[][]).forEach(([f, s, t], i) => { add('rect', { x: X + i * 170, y: 92, width: 14, height: 14, fill: f, stroke: s }); add('text', { x: X + 20 + i * 170, y: 104 }, t); });
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { press(null); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

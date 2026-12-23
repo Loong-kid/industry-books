@@ -1,5 +1,5 @@
 ---
-// 광산 책 23장: 원소 36개를 생산량(가로)과 값(세로)으로 흩어 놓은 로그 지도. 빗금은 시장 크기(생산 × 값)가 같은 선.
+// 광산 책 23장: 원소 37개를 생산량(가로)과 값(세로)으로 흩어 놓은 로그 지도. 빗금은 시장 크기(생산 × 값)가 같은 선.
 // q: 톤, p: 달러/kg. 2025년 USGS MCS 2026 기준, 예외는 note에 적음.
 const base = import.meta.env.BASE_URL;
 const D = [
@@ -21,6 +21,7 @@ const D = [
   { id: 'zinc', s: 'Zn', n: '아연', q: 13000000, p: 2.87, top: '중국 32%', cn: 1, by: 0, dx: 8, dy: 17, note: 'LME 연평균' },
   { id: 'gallium', s: 'Ga', n: '갈륨', q: 900, p: 580, top: '중국 99%', cn: 1, by: 1, dx: 12, dy: 1, note: '저순도 1차 생산, 미국 수입 단가' },
   { id: 'germanium', s: 'Ge', n: '저마늄', q: 210, p: 4100, top: '중국 86%', cn: 1, by: 1, dx: 10, dy: 4, note: '생산과 1위 몫은 2022년 추정(USGS OFR 2024-1057), 값은 2025년 유럽 금속값' },
+  { id: 'strontium', s: 'Sr', n: '스트론튬(천청석)', q: 450000, p: 0.16, top: '이란 56%', cn: 0, by: 0, dx: 10, dy: 4, note: '천청석 광석 무게와 미국 수입 단가(톤당 160달러)' },
   { id: 'molybdenum', s: 'Mo', n: '몰리브데넘', q: 260000, p: 51, top: '중국 37%', cn: 1, by: 1, dx: 2, dy: -32, note: '미국 산화물 값(몰리브데넘 함량)' },
   { id: 'silver', s: 'Ag', n: '은', q: 26000, p: 1222, top: '멕시코 24%', cn: 0, by: 1, dx: 10, dy: 4, note: '온스당 38달러' },
   { id: 'indium', s: 'In', n: '인듐', q: 1100, p: 380, top: '중국 69%', cn: 1, by: 1, dx: -20, dy: 17, note: '로테르담 값' },
@@ -68,7 +69,7 @@ const D = [
     <p class="mem-note"><span id="mem-note"></span> <a id="mem-link" href="#"></a></p>
     <ol class="sim-try">
       <li>같은 빗금 위의 원소는 시장 크기가 같다. 금은 왼쪽 위, 철광석은 오른쪽 아래 끝에 있지만 둘 다 1,000억 달러 선을 넘는다.</li>
-      <li>"시장 10억 달러 밑"을 눌러 보자. 저마늄 · 갈륨 · 인듐 · 베릴륨과 희토류 다섯이 남는다. 베릴륨을 빼면 모두 중국의 수출 통제 목록에 오른 이름이다(20장).</li>
+      <li>"시장 10억 달러 밑"을 눌러 보자. 저마늄 · 갈륨 · 인듐 · 베릴륨 · 스트론튬과 희토류 다섯이 남는다. 베릴륨과 스트론튬을 빼면 모두 중국의 수출 통제 목록에 오른 이름이다(20장).</li>
       <li>"주로 덤으로 나옴"을 누르면 왼쪽의 작은 원소가 많이 켜진다. 스스로 광산을 열 만큼 시장이 크지 않기 때문이다(24장).</li>
       <li>점을 누르거나 목록에서 고르면 그 원소 책으로 가는 길이 나온다.</li>
     </ol>
@@ -80,6 +81,9 @@ const D = [
   #mem-sim .mem-svg { width: 100%; min-width: 600px; height: auto; display: block; }
   #mem-sim .mem-svg text { font-size: 11px; fill: var(--ink-3); font-family: var(--sans); }
   #mem-sim .mem-svg .lab { font-size: 12.5px; font-weight: 700; fill: var(--ink); }
+  #mem-sim .mem-svg .mk-cn { fill: #c2560a; stroke: var(--surface); stroke-width: 1.5; }
+  #mem-sim .mem-svg .mk-etc { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+  #mem-sim .mem-svg .mk-re { fill: #f0cc3c; stroke: var(--ink); stroke-width: 1.3; }
   #mem-sim .mem-svg .pt { cursor: pointer; }
   #mem-sim .mem-svg .off { opacity: .16; }
   #mem-sim .mem-tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
@@ -103,6 +107,11 @@ const D = [
     const L = 58, R = 690, T = 14, B = 428, x0 = 1.7, x1 = 9.7, y0 = -1.4, y1 = 5.4;
     const X = (q: number) => L + (R - L) * (Math.log10(q) - x0) / (x1 - x0);
     const Y = (p: number) => B - (B - T) * (Math.log10(p) - y0) / (y1 - y0);
+    // 색만으로 나누지 않는다: 중국 주황 네모, 다른 나라 파랑 동그라미, 희토류 노랑 마름모
+    const mark = (k: string, x: number, y: number, r: number) => k === 'cn'
+      ? el('rect', { x: x - r * 0.9, y: y - r * 0.9, width: r * 1.8, height: r * 1.8, class: 'mk-cn' })
+      : k === 're' ? el('path', { d: `M${x} ${y - r * 1.35} L${x + r * 1.35} ${y} L${x} ${y + r * 1.35} L${x - r * 1.35} ${y} Z`, class: 'mk-re' })
+      : el('circle', { cx: x, cy: y, r, class: 'mk-etc' });
     let f = 'all', cur = 'gallium';
     const on = (d: El) => f === 'all' || (f === 'cn' && d.cn) || (f === 'by' && d.by) || (f === 'small' && d.q * 1000 * d.p < 1e9);
     const pick = $('mem-pick') as HTMLSelectElement;
@@ -126,15 +135,15 @@ const D = [
         const gg = el('g', { class: `pt${on(d) ? '' : ' off'}` });
         const lx = x + d.dx, ly = y + d.dy;
         if (Math.hypot(d.dx, d.dy) > 17) gg.appendChild(el('line', { x1: x, y1: y, x2: lx + (d.dx < 0 ? 12 : 0), y2: ly - 4, stroke: 'var(--ink-3)', 'stroke-width': 0.8 }));
-        gg.appendChild(el('circle', { cx: x, cy: y, r: d.id === cur ? 8 : 5, fill: d.re ? 'var(--money)' : d.cn ? 'var(--qday)' : 'var(--accent)', stroke: 'var(--surface)', 'stroke-width': 1.5 }));
+        gg.appendChild(mark(d.re ? 're' : d.cn ? 'cn' : 'etc', x, y, d.id === cur ? 8 : 5));
         gg.appendChild(el('text', { x: lx, y: ly, class: 'lab' }, d.s));
         gg.appendChild(el('circle', { cx: x, cy: y, r: 13, fill: 'transparent' }));
         gg.addEventListener('click', () => { cur = d.id; upd(); });
         g.appendChild(gg);
       });
-      ([['중국이 1위', 'var(--qday)'], ['다른 나라가 1위', 'var(--accent)'], ['희토류', 'var(--money)']] as [string, string][]).forEach(([t, c], i) => {
+      ([['중국이 1위', 'cn'], ['다른 나라가 1위', 'etc'], ['희토류', 're']] as [string, string][]).forEach(([t, c], i) => {
         const x = L + 6 + [0, 84, 194][i];
-        g.appendChild(el('circle', { cx: x + 4, cy: B + 30, r: 5, fill: c })); g.appendChild(el('text', { x: x + 13, y: B + 34 }, t));
+        g.appendChild(mark(c, x + 4, B + 30, 5)); g.appendChild(el('text', { x: x + 13, y: B + 34 }, t));
       });
     };
     const upd = () => {

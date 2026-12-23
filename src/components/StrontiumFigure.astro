@@ -1,0 +1,116 @@
+---
+// 스트론튬 책의 개념도. mode: blackash(검은 재 공정) · silicon(규소 판과 실) · crt(브라운관 유리) · fingerprint(돌에서 이까지) · lattice(광격자와 마법 파장)
+// 색은 파랑 · 주황 · 노랑 · 회색만 쓰고 글자와 무늬로도 구별한다.
+interface Props { mode: 'blackash' | 'silicon' | 'crt' | 'fingerprint' | 'lattice' }
+const { mode } = Astro.props;
+const n = (v: number) => +v.toFixed(1);
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${rx}"/>`;
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="ff-t ${c}" x="${n(x)}" y="${n(y)}" text-anchor="${a}">${t}</text>`;
+const M = (x: number, y: number, t: string, c = '') => T(x, y, t, c, 'middle');
+const C = (x: number, y: number, r: number, c: string) => `<circle class="${c}" cx="${n(x)}" cy="${n(y)}" r="${r}"/>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'ff-ln') => `<line class="${c}" x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}"/>`;
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+const arrow = (x1: number, y1: number, x2: number, y2: number, k = '') => {
+  const a = Math.atan2(y2 - y1, x2 - x1), p = (s: number) => `${n(x2 - 8 * Math.cos(a + 0.45 * s))} ${n(y2 - 8 * Math.sin(a + 0.45 * s))}`;
+  return L(x1, y1, x2 - 5 * Math.cos(a), y2 - 5 * Math.sin(a), `ff-ln ${k}`) + P(`M${n(x2)} ${n(y2)} L${p(1)} L${p(-1)} Z`, `ff-ah ${k}`);
+};
+let svg = '', vb = '0 0 640 290', aria = '', cap = '';
+
+if (mode === 'blackash') {
+  aria = '천청석을 석탄과 구워 검은 재로 만들고, 뜨거운 물에 녹여 거른 다음, 이산화탄소를 불어 넣어 탄산스트론튬을 떨어뜨리는 세 단계';
+  const S: [number, string, string, string, string][] = [[14, '천청석 + 석탄', 'SrSO₄', '안 녹는다', 'ff-solid'], [180, '검은 재', 'SrS', '녹는다', 'ff-dark'], [346, '맑은 용액', 'SrS + 물', '녹아 있다', 'ff-water'], [512, '흰 가루', 'SrCO₃', '안 녹는다', 'ff-solid']];
+  S.forEach(([x, a, b, c, k]) => {
+    const inv = k === 'ff-dark' ? ' inv' : '';
+    svg += R(x, 104, 114, 74, k, 8) + M(x + 57, 126, a, 'b' + inv) + M(x + 57, 146, b, 'sm' + inv) + M(x + 57, 166, `물에 ${c}`, 'xs' + inv);
+  });
+  [[130, 178, '1 굽기'], [296, 344, '2 녹이기'], [462, 510, '3 떨어뜨리기']].forEach(([a, b]) => { svg += arrow(a as number, 141, b as number, 141); });
+  svg += M(154, 74, '1 굽기', 'b') + M(154, 91, '1,100~1,200°C', 'xs') + M(320, 74, '2 녹이기', 'b') + M(320, 91, '뜨거운 물', 'xs') + M(486, 74, '3 떨어뜨리기', 'b') + M(486, 91, 'CO₂를 불어 넣음', 'xs');
+  svg += arrow(154, 58, 154, 34, 'or') + M(154, 24, '이산화탄소 596kg', 'sm') + arrow(486, 34, 486, 58) + M(486, 24, '이산화탄소 298kg', 'sm');
+  svg += arrow(320, 150, 320, 214, 'or') + R(258, 216, 124, 40, 'ff-by') + M(320, 234, '돌가루 · 재', 'sm') + M(320, 249, '걸러 낸다', 'xs');
+  svg += arrow(486, 150, 486, 214, 'or') + R(424, 216, 124, 40, 'ff-by') + M(486, 234, '황화수소 → 황', 'sm') + M(486, 249, '217kg, 판다', 'xs');
+  svg += T(14, 234, '무게는 탄산스트론튬', 'xs') + T(14, 250, '1톤을 만들 때의 이론값', 'xs');
+  svg += M(320, 282, '안 녹는 돌을 녹는 것으로 바꿔 거르고, 다시 안 녹는 가루로 되돌린다', 'sm');
+  cap = '주황 화살표는 밖으로 나가는 것이다. 가마를 데우는 연료에서 나오는 이산화탄소는 넣지 않았다.';
+} else if (mode === 'silicon') {
+  vb = '0 0 640 270'; aria = '왼쪽은 납작한 규소 판을 따라 금이 이어지고, 오른쪽은 가는 실 모양 규소 사이에서 금이 멈춘다';
+  svg += R(14, 36, 296, 172, 'ff-al', 8) + R(330, 36, 296, 172, 'ff-al', 8);
+  svg += M(162, 26, '스트론튬이 없을 때: 판', 'b') + M(478, 26, '스트론튬 0.02%: 가는 실', 'b');
+  [[40, 74, 24, 108], [70, 92, 128, 70], [58, 150, 116, 132], [100, 118, 168, 126], [140, 84, 196, 112], [152, 162, 214, 142], [204, 62, 262, 84], [220, 122, 286, 116], [196, 190, 268, 168], [70, 192, 134, 178], [262, 144, 296, 178], [28, 134, 48, 178]].forEach(([a, b, c, d]) => { svg += L(a, b, c, d, 'ff-plate'); });
+  svg += P('M14 96 L40 98 L70 92 L100 82 L128 70 L140 84 L168 98 L196 112 L220 122 L254 119 L286 116 L310 118', 'ff-crack');
+  for (let r = 0; r < 9; r++) for (let c = 0; c < 17; c++) { const x = 342 + c * 17 + (r % 2 ? 8 : 0) + ((r * 5 + c * 3) % 5) - 2, y = 48 + r * 18.5 + ((r * 3 + c * 7) % 7) - 3; if (x < 620) svg += C(x, y, 2.6, 'ff-fib'); }
+  svg += P('M330 96 L346 101 L358 97 L371 106 L384 102', 'ff-crack') + C(386, 103, 5, 'ff-stop');
+  svg += M(162, 230, '금(굵은 주황 선)이 판의 날을 타고 끝까지 간다', 'sm') + M(478, 230, '금이 얼마 못 가 무른 알루미늄에서 멈춘다', 'sm');
+  svg += M(320, 258, '규소의 양은 같다. 모양만 바뀌었다', 'sm');
+  cap = '회색 바탕이 알루미늄, 파랑이 규소의 단면이다. 실 모양은 끝에서 본 것이라 점으로 보인다. 실제 크기는 수 마이크로미터다.';
+} else if (mode === 'crt') {
+  vb = '0 0 640 300'; aria = '브라운관을 옆에서 자른 그림. 뒤쪽 목의 전자총에서 나온 전자가 앞유리 안쪽을 때리고, 그때 생긴 엑스선을 앞유리가 막는다';
+  svg += P('M150 40 L176 40 Q250 60 392 128 L560 128 L560 172 L392 172 Q250 240 176 260 L150 260 Z', 'ff-vacu');
+  svg += P('M176 32 Q258 54 394 120 L394 130 Q250 66 176 46 Z', 'ff-lead') + P('M176 268 Q258 246 394 180 L394 170 Q250 234 176 254 Z', 'ff-lead') + R(394, 118, 170, 11, 'ff-lead', 2) + R(394, 171, 170, 11, 'ff-lead', 2);
+  svg += P('M176 32 Q132 150 176 268 L156 268 Q104 150 156 32 Z', 'ff-face') + P('M178 48 Q136 150 178 252', 'ff-phos');
+  svg += R(520, 140, 32, 20, 'ff-gun', 3) + arrow(518, 150, 166, 104, 'bl') + T(222, 150, '전자, 2만 5천~3만 볼트', 'xs');
+  [[154, 100, 96, 78], [152, 106, 92, 106], [154, 112, 96, 134]].forEach(([a, b, c, d]) => { svg += P(`M${a} ${b} L${n((a + c) / 2 + 3)} ${n((b + d) / 2 + 5)} L${n((a + c) / 2 - 3)} ${n((b + d) / 2 - 5)} L${c} ${d}`, 'ff-xray'); });
+  svg += T(14, 92, '엑스선', 'b') + T(14, 110, '유리 안에서', 'xs') + T(14, 125, '거의 멈춘다', 'xs');
+  svg += T(14, 196, '앞유리', 'b') + T(14, 213, 'SrO 약 8.5%', 'sm') + T(14, 230, 'BaO 약 10%', 'sm') + T(14, 247, '납 없음', 'sm') + L(84, 206, 132, 186);
+  svg += T(300, 52, '깔때기와 목: 납유리', 'b') + T(300, 69, '갈색이 되어도 보이지 않는다', 'xs') + L(330, 74, 318, 86);
+  svg += M(536, 206, '전자총', 'sm') + L(536, 196, 536, 184);
+  svg += M(350, 288, '납은 엑스선을 더 잘 막지만 전자를 맞으면 갈색으로 변해 앞에는 쓸 수 없었다', 'sm');
+  cap = '유리의 두께는 크게 과장했다. 뒤쪽의 빗금이 납유리, 앞쪽의 파랑이 스트론튬과 바륨이 든 유리다.';
+} else if (mode === 'fingerprint') {
+  vb = '0 0 640 300'; aria = '오래된 화강암 땅과 젊은 현무암 땅의 동위원소비가 흙과 풀을 거쳐 사람의 이와 뼈에 남는 흐름';
+  const row = (y: number, a: string, v: string, k: string, who: string, note: string) => {
+    let s = R(14, y, 128, 62, k, 6) + M(78, y + 22, a, 'b') + M(78, y + 40, '⁸⁷Sr/⁸⁶Sr', 'xs') + M(78, y + 55, v, 'b');
+    s += arrow(144, y + 31, 178, y + 31) + R(180, y + 10, 66, 42, 'ff-solid') + M(213, y + 36, '흙 · 물', 'sm') + arrow(248, y + 31, 282, y + 31) + R(284, y + 10, 78, 42, 'ff-solid') + M(323, y + 36, '풀 · 고기', 'sm') + arrow(364, y + 31, 410, y + 31);
+    return s + R(412, y, 214, 62, k, 6) + T(426, y + 26, who, 'b') + T(426, y + 46, note, 'xs');
+  };
+  svg += M(213, 22, '원자의 비율은 거의 그대로 옮겨 간다', 'sm');
+  svg += row(40, '오래된 화강암', '약 0.720', 'ff-orx', '이의 겉면: 0.720', '어릴 때 굳고 다시 짓지 않는다');
+  svg += row(142, '젊은 현무암', '약 0.704', 'ff-blx', '뼈: 0.704에 가까움', '평생 헐고 다시 짓는다');
+  svg += arrow(519, 104, 519, 140) + T(530, 127, '이사', 'sm');
+  svg += M(320, 240, '두 값이 다르면: 화강암 땅에서 자라 현무암 땅으로 옮겨 산 사람', 'b') + M(320, 262, '값이 같다고 꼭 그 땅은 아니다. 같은 값의 땅이 여러 곳에 있다', 'sm') + M(320, 282, '(숫자는 설명을 위한 예)', 'xs');
+  cap = '빗금이 있는 주황 칸이 어린 시절의 땅, 민무늬 파랑 칸이 어른 때의 땅이다.';
+} else {
+  vb = '0 0 640 300'; aria = '왼쪽은 레이저가 만든 물결 모양 골짜기에 원자가 하나씩 갇힌 그림, 오른쪽은 두 에너지 자리가 같은 만큼 밀려 차이가 그대로인 그림';
+  svg += M(158, 24, '빛의 달걀판에 갇힌 원자', 'b');
+  let d = 'M14 76'; for (let x = 4; x <= 288; x += 4) d += ` L${14 + x} ${n(110 - 34 * Math.cos((x / 72) * 2 * Math.PI) + 0)}`;
+  svg += P(d, 'ff-wave');
+  for (let k = 0; k < 4; k++) svg += C(14 + 36 + k * 72, 134, 9, 'ff-atom');
+  svg += arrow(14, 184, 96, 184, 'or') + arrow(302, 184, 220, 184, 'or') + M(158, 189, '813nm 레이저 두 줄', 'sm') + M(158, 214, '마주 비추면 세기가 오르내리는', 'xs') + M(158, 230, '무늬가 생겨 원자를 붙든다', 'xs');
+  svg += M(482, 24, '두 자리를 똑같이 민다', 'b') + L(326, 40, 326, 240, 'ff-sep');
+  const lv = (x: number, up: number, lo: number, t: string) => L(x, up, x + 96, up, 'ff-lev') + L(x, lo, x + 96, lo, 'ff-lev') + arrow(x + 48, lo - 3, x + 48, up + 3, 'bl') + M(x + 48, 232, t, 'sm');
+  svg += lv(352, 66, 176, '붙잡는 빛 없음') + lv(520, 94, 204, '813nm로 붙잡음');
+  svg += L(448, 66, 520, 66, 'ff-dash') + L(448, 176, 520, 176, 'ff-dash') + arrow(508, 68, 508, 92, 'or') + arrow(508, 178, 508, 202, 'or');
+  svg += T(406, 118, '698nm', 'xs') + T(574, 146, '698nm', 'xs') + T(406, 133, '시계의 빛', 'xs') + T(574, 161, '그대로', 'xs');
+  svg += M(320, 272, '방해를 없앤 것이 아니라, 위아래가 같은 만큼 밀려 차이가 남지 않게 했다', 'sm');
+  cap = '주황 화살표가 붙잡는 빛이 자리를 미는 정도, 파랑 화살표가 시계가 재는 차이다. 다른 파장을 쓰면 두 주황 화살표의 길이가 달라진다.';
+}
+---
+<figure class="str-fig srx">
+  <div class="ff-wrap"><svg viewBox={vb} role="img" aria-label={aria}>
+    <defs>
+      <pattern id={`ffh-${mode}`} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" class="ff-hb" /><line x1="0" y1="0" x2="0" y2="7" class="ff-hl" /></pattern>
+    </defs>
+    <Fragment set:html={svg.replaceAll('class="ff-orx"', `class="ff-orx" fill="url(#ffh-${mode})"`).replaceAll('class="ff-lead"', `class="ff-lead" fill="url(#ffh-${mode})"`)} />
+  </svg></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .str-fig { margin: 1.8rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .str-fig svg { display: block; width: 100%; height: auto; }
+  .str-fig .ff-wrap { overflow-x: auto; }
+  @media (max-width: 640px) { .str-fig svg { min-width: 580px; } }
+  .str-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .ff-t { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+  .ff-t.b { font-weight: 700; } .ff-t.sm { font-size: 12px; } .ff-t.xs { font-size: 11px; fill: var(--ink-2); } .ff-t.inv { fill: var(--bg); }
+  .ff-solid { fill: var(--bg); stroke: var(--ink-3); } .ff-dark { fill: var(--ink-2); stroke: var(--ink); }
+  .ff-water, .ff-blx { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; }
+  .ff-by { fill: var(--sr-os); stroke: var(--sr-o); stroke-dasharray: 5 3; }
+  .ff-hb { fill: var(--sr-os); } .ff-hl { stroke: var(--sr-o); stroke-width: 1.1; opacity: .45; }
+  .ff-orx { stroke: var(--sr-o); stroke-width: 1.6; } .ff-lead { stroke: var(--sr-o); }
+  .str-fig .ff-orx ~ .ff-t { paint-order: stroke; }
+  .ff-ln { stroke: var(--ink-2); stroke-width: 1.6; } .ff-ah { fill: var(--ink-2); }
+  .ff-ln.or { stroke: var(--sr-o); stroke-width: 2; } .ff-ah.or { fill: var(--sr-o); } .ff-ln.bl { stroke: var(--accent); stroke-width: 2.2; } .ff-ah.bl { fill: var(--accent); }
+  .ff-al { fill: var(--surface-2); stroke: var(--line); } .ff-plate { stroke: var(--accent); stroke-width: 5; stroke-linecap: butt; } .ff-fib { fill: var(--accent); }
+  .ff-crack { fill: none; stroke: var(--sr-o); stroke-width: 3; stroke-linejoin: round; } .ff-stop { fill: var(--bg); stroke: var(--sr-o); stroke-width: 2.4; }
+  .ff-vacu { fill: var(--surface-2); } .ff-face { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; } .ff-phos { fill: none; stroke: var(--sr-y); stroke-width: 4; } .ff-gun { fill: var(--ink-2); } .ff-xray { fill: none; stroke: var(--sr-o); stroke-width: 2; }
+  .ff-wave { fill: none; stroke: var(--ink-3); stroke-width: 2.4; } .ff-atom { fill: var(--accent); } .ff-sep { stroke: var(--line); } .ff-lev { stroke: var(--ink); stroke-width: 3; } .ff-dash { stroke: var(--ink-3); stroke-dasharray: 4 3; }
+</style>
