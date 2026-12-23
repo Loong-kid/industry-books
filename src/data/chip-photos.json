@@ -2406,6 +2406,18 @@
     "lic": "CC BY-SA 2.0",
     "licUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "mod": "크기만 줄임"
+   },
+   {
+    "f": "ryzen-7-1800x-top.webp",
+    "w": 850,
+    "h": 808,
+    "alt": "AMD Ryzen 7 1800X라고 새긴 은색 덮개",
+    "cap": "윗면. 1711은 2017년 11번째 주에 만들었다는 뜻이고, 미국에서 회로를 새기고(DIFFUSED IN USA) 중국에서 조립했다고 적혀 있다.",
+    "by": "Michael Wolf",
+    "src": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_1800X_DSC_0251.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "크기만 줄임"
    }
   ],
   "Phenom II X6 1090T": [
@@ -3417,6 +3429,60 @@
     "src": "https://commons.wikimedia.org/wiki/File:ATI-Radeon-9700-Pro.png",
     "lic": "퍼블릭 도메인",
     "licUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Riva TNT2 Ultra": [
+   {
+    "f": "riva-tnt2-ultra-chip.webp",
+    "w": 1000,
+    "h": 750,
+    "alt": "NVIDIA RIVA TNT2라고 인쇄된 검은 칩. 상표 옆에 ULTRA가 세로로 적혀 있다",
+    "cap": "기판에 붙은 칩. 상표 옆에 세로로 적힌 ULTRA가 보통 TNT2와 구별해 준다. 끝의 네 자리 9929는 1999년 29번째 주에 만들었다는 뜻이다.",
+    "by": "Hyins",
+    "src": "https://commons.wikimedia.org/wiki/File:RIVA_TNT2_Ultra_GPU.jpg",
+    "lic": "퍼블릭 도메인",
+    "licUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "mod": "크기만 줄임"
+   },
+   {
+    "f": "riva-tnt2-ultra-canopus-card.webp",
+    "w": 1100,
+    "h": 825,
+    "alt": "작은 팬과 둥근 단자 다섯 개가 달린 초록 그래픽 카드",
+    "cap": "일본 캐노퍼스가 만든 카드. 가운데 팬 밑에 GPU가 있고, 왼쪽 끝에 둥근 화면 단자 다섯 개가 나란히 달렸다.",
+    "by": "Hyins",
+    "src": "https://commons.wikimedia.org/wiki/File:Canopus_RIVA_TNT2_Ultra_2.jpg",
+    "lic": "퍼블릭 도메인",
+    "licUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Radeon RX 6900 XT": [
+   {
+    "f": "radeon-rx-6900-xt-card.webp",
+    "w": 1100,
+    "h": 566,
+    "alt": "팬 세 개가 나란히 달린 검은색과 은색 그래픽 카드",
+    "cap": "카드 전체(AMD 기준 디자인). 팬 가운데마다 라데온의 R이 새겨져 있다.",
+    "by": "Verte95",
+    "src": "https://commons.wikimedia.org/wiki/File:AMD_RX_6900XT_.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Radeon RX 9070 XT": [
+   {
+    "f": "radeon-rx-9070-xt-asus-card.webp",
+    "w": 1100,
+    "h": 619,
+    "alt": "팬 세 개가 나란히 달린 짙은 회색 그래픽 카드. 위에 RX 9070 XT라는 글자가 있다",
+    "cap": "에이수스가 만든 카드(TUF 게이밍). 제품 소개 영상의 한 장면이라 위에 제품 이름이 함께 나온다.",
+    "by": "极客湾Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:AMD_RX9070XT%E6%98%BE%E5%8D%A1%E8%AF%84%E6%B5%8B%EF%BC%9A%E6%9A%B4%E6%89%9350%E7%B3%BB%EF%BC%8CA%E5%8D%A1%E6%94%AF%E6%A3%B1%E8%B5%B7%E6%9D%A5%E4%BA%86%EF%BC%81_(BQ).jpg",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
     "mod": "크기만 줄임"
    }
   ]
