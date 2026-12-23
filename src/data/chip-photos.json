@@ -1495,6 +1495,1152 @@
     "licUrl": "https://creativecommons.org/licenses/by/3.0",
     "mod": "크기만 줄임"
    }
+  ],
+  "A16 Bionic": [
+   {
+    "f": "a16-iphone-14-pro-max-board.webp",
+    "w": 1100,
+    "h": 419,
+    "alt": "아이폰 14 프로 맥스 기판. 왼쪽 큰 칩에 빨간 테두리가 있고 A16이라고 적혀 있다",
+    "cap": "아이폰 14 프로 맥스의 기판. 빨간 테두리가 A16이고 D램 6GB와 한 덩어리로 겹쳐 있다. 주황색 · 노란색 · 하늘색 · 파란색은 전원 관리 칩, 초록색은 무선 충전 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/iPhone+14+Pro+Max+Chip+ID/153224",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "A17 Pro": [
+   {
+    "f": "a17-pro-iphone-15-pro-max-board.webp",
+    "w": 1100,
+    "h": 406,
+    "alt": "아이폰 15 프로 맥스 기판. 가운데 왼쪽의 큰 칩에 빨간 테두리가 있다",
+    "cap": "아이폰 15 프로 맥스의 기판. 빨간 테두리가 D램 8GB와 겹쳐 있는 A17 Pro다. 앞 세대와 달리 겉에 칩 이름이 크게 적혀 있지 않다. 주황색 · 노란색 · 초록색 · 하늘색 · 파란색은 전원 관리 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/iPhone+15+Pro+Max+Chip+ID/165320",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "A18 Pro": [
+   {
+    "f": "a18-pro-iphone-16-pro-board.webp",
+    "w": 1100,
+    "h": 368,
+    "alt": "아이폰 16 프로 기판. 왼쪽 큰 칩에 빨간 테두리, 그 오른쪽 칩에 주황 테두리가 있다",
+    "cap": "아이폰 16 프로의 기판. 빨간 테두리가 마이크론 D램과 겹쳐 있는 A18 Pro다. 주황색과 노란색은 전원 관리 칩, 초록색은 작은 플래시 메모리다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/iPhone+16+Pro+Chip+ID/177358",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "A19 Pro": [
+   {
+    "f": "a19-pro-iphone-17-pro-board.webp",
+    "w": 1100,
+    "h": 727,
+    "alt": "아이폰 17 프로 기판. 한가운데 큰 칩에 빨간 테두리가 있다",
+    "cap": "아이폰 17 프로의 기판. 빨간 테두리가 삼성 D램 12GB와 겹쳐 있는 A19 Pro다. 주황색은 충전, 노란색은 USB-C 단자, 초록색은 전원 관리, 하늘색 · 파란색 · 보라색은 소리를 맡는 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/iPhone+17+Pro+Chip+ID/196117",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "M1 Pro": [
+   {
+    "f": "m1-pro-macbook-pro-14-board.webp",
+    "w": 1200,
+    "h": 568,
+    "alt": "양쪽에 팬 자리가 둥글게 파인 맥북 프로 기판. 가운데 M1 Pro에 빨간 테두리, 그 안의 메모리 두 개에 주황 테두리가 있다",
+    "cap": "14인치 맥북 프로(2021)의 기판. 빨간 테두리가 M1 Pro이고, 다이 위아래의 주황색 둘이 같은 판에 얹은 삼성 메모리(8GB씩 16GB)다. 노란색은 낸드 저장장치, 초록색 · 하늘색은 전원 관리 칩이다. 양쪽의 둥근 빈자리에는 냉각 팬이 들어간다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+2021+Chip+ID/145718",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "M2": [
+   {
+    "f": "m2-macbook-air-board.webp",
+    "w": 1200,
+    "h": 385,
+    "alt": "가로로 긴 맥북 에어 기판. 가운데 왼쪽 M2에 빨간 테두리, 그 위 메모리 두 개에 주황 테두리가 있다",
+    "cap": "맥북 에어(2022)의 기판. 빨간 테두리가 M2, 바로 위 주황색 둘이 SK하이닉스 메모리(4GB씩 8GB)다. 노란색은 256GB 낸드 저장장치, 초록색 · 하늘색은 전원 관리 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Macbook+Air+(M2+2022)+Logic+Board+and+Chip+Identification/151816",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "M3 Pro": [
+   {
+    "f": "m3-pro-macbook-pro-14-board.webp",
+    "w": 1200,
+    "h": 511,
+    "alt": "양쪽에 팬 자리가 둥글게 파인 맥북 프로 기판. 가운데 은색 M3 Pro에 빨간 테두리가 있다",
+    "cap": "14인치 맥북 프로(2023)의 기판. 빨간 테두리가 메모리 18GB를 함께 담은 M3 Pro다. 초록색은 낸드 저장장치, 주황색 · 노란색은 전원 관리 칩이다. 양쪽의 둥근 빈자리에는 냉각 팬이 들어간다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/MacBook+Pro+14-Inch+Late+2023+M3+Pro+Chip+ID/167049",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "M4": [
+   {
+    "f": "m4-mac-mini-board.webp",
+    "w": 1100,
+    "h": 864,
+    "alt": "맥 미니 기판. 가운데 은색 M4에 빨간 테두리, 옆에 붙은 메모리 두 개에 주황 테두리가 있다",
+    "cap": "맥 미니(2024)의 기판. 빨간 테두리가 M4이고, 오른쪽에 붙은 주황색 둘이 마이크론 메모리다. 노란색 · 초록색은 전원 관리 칩, 하늘색은 선더볼트 칩으로 보이는 부품이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Mac+Mini+(2024)+Chip+ID/178986",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "R1": [
+   {
+    "f": "r1-vision-pro-board.webp",
+    "w": 1200,
+    "h": 634,
+    "alt": "두 덩어리를 좁은 다리로 이은 비전 프로 기판. 왼쪽 칩에 노란 테두리, 오른쪽 칩에 빨간 테두리가 있다",
+    "cap": "비전 프로의 기판. 왼쪽 노란 테두리가 카메라와 센서 입력을 맡는 R1, 오른쪽 빨간 테두리가 앱을 돌리는 M2다. 주황색은 M2에 붙은 메모리, 초록색은 낸드 저장장치, 하늘색 · 파란색 · 보라색은 전원 관리 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Apple+Vision+Pro+Chip+ID/169813",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "H2": [
+   {
+    "f": "h2-airpods-max-2-board.webp",
+    "w": 1000,
+    "h": 617,
+    "alt": "휘어진 검은 기판 가운데 은색 부품에 빨간 테두리가 있다",
+    "cap": "에어팟 맥스 2의 기판. 빨간 테두리가 H2를 담은 부품이다. 금속 덮개가 씌워져 있어 칩 자체는 보이지 않는다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/AirPods+Max+2+Chip+ID/213456",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Snapdragon 8 Elite": [
+   {
+    "f": "snapdragon-8-elite-galaxy-s25-ultra-board.webp",
+    "w": 1100,
+    "h": 916,
+    "alt": "갤럭시 S25 울트라의 초록 기판. 가장 큰 칩에 빨강과 주황 테두리가 겹쳐 있다",
+    "cap": "갤럭시 S25 울트라의 기판. 주황색에서 보이는 것은 마이크론 D램 12GB이고, 그 밑에 깔린 빨간 테두리가 스냅드래곤 8 엘리트다. 아래 칩이 D램보다 조금 커서 가장자리가 삐져나와 있다. 노란색은 저장장치 256GB, 초록색 · 하늘색은 충전 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+S25+Ultra+Chip+ID/181690",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Snapdragon 8 Gen 2": [
+   {
+    "f": "snapdragon-8-gen-2-galaxy-s23-ultra-board.webp",
+    "w": 1200,
+    "h": 641,
+    "alt": "갤럭시 S23 울트라 기판의 앞뒤. 오른쪽 면의 큰 칩에 빨간 테두리, 옆 칩에 주황 테두리가 있다",
+    "cap": "갤럭시 S23 울트라의 기판 앞뒤. 오른쪽 빨간 테두리에서 보이는 것은 마이크론 D램 12GB이고 스냅드래곤 8 Gen 2는 그 밑에 있다. 주황색은 저장장치 512GB, 노란색은 펜 입력을 읽는 와콤 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Galaxy+S23+Ultra+Chip+ID/158052",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Snapdragon 8 Gen 1": [
+   {
+    "f": "snapdragon-8-gen-1-galaxy-s22-board.webp",
+    "w": 675,
+    "h": 1000,
+    "alt": "둘로 갈라 놓은 갤럭시 S22 기판. 아래쪽 판의 큰 칩에 빨간 테두리, 옆 칩에 주황 테두리가 있다",
+    "cap": "둘로 가른 갤럭시 S22의 기판. 아래쪽 빨간 테두리에서 보이는 것은 삼성 D램 8GB이고 스냅드래곤 8 Gen 1은 그 밑에 있다. 주황색은 저장장치 128GB, 노란색 · 초록색 · 하늘색은 전원 관리 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+S22+Chip+ID/148072",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Snapdragon 855": [
+   {
+    "f": "snapdragon-855-galaxy-fold-board.webp",
+    "w": 1100,
+    "h": 714,
+    "alt": "갤럭시 폴드의 파란 기판. 왼쪽 위 큰 칩에 빨간 테두리, 그 옆 칩에 주황 테두리가 있다",
+    "cap": "첫 갤럭시 폴드의 기판. 빨간 테두리에서 보이는 것은 삼성 D램 12GB이고 스냅드래곤 855는 그 밑에 있다. 주황색은 저장장치 512GB, 초록색은 무선 신호를 주고받는 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+Fold+Teardown/122600",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Snapdragon 810 MSM8994": [
+   {
+    "f": "snapdragon-810-oneplus-2-board.webp",
+    "w": 1100,
+    "h": 792,
+    "alt": "원플러스 2 기판. 위쪽 가운데 큰 칩에 빨간 테두리가 있다",
+    "cap": "원플러스 2의 기판. 빨간 테두리에서 보이는 것은 삼성 D램이고 스냅드래곤 810은 그 밑에 있다. 초록색은 전원 관리, 노란색은 소리, 보라색은 무선 신호를 주고받는 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/OnePlus+2+Teardown/45352",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Snapdragon 805 APQ8084": [
+   {
+    "f": "snapdragon-805-nexus-6-board.webp",
+    "w": 1100,
+    "h": 566,
+    "alt": "넥서스 6의 초록 기판. 가운데 오른쪽 칩에 빨간 테두리가 있다",
+    "cap": "넥서스 6의 기판. 빨간 테두리에서 보이는 것은 SK하이닉스 D램 3GB이고 스냅드래곤 805는 그 밑에 있다. 이 칩에는 모뎀이 없어서 초록색 모뎀 칩(MDM9625M)을 따로 붙였다. 노란색은 저장장치, 주황색은 전원 관리 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Nexus+6+Teardown/32877",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Snapdragon 600 APQ8064T": [
+   {
+    "f": "snapdragon-600-htc-one-board.webp",
+    "w": 1100,
+    "h": 500,
+    "alt": "HTC 원의 초록 기판. 가운데 오른쪽 ELPIDA라고 적힌 칩에 빨간 테두리가 있다",
+    "cap": "HTC 원의 기판. 빨간 테두리에서 보이는 것은 엘피다 D램 2GB이고 스냅드래곤 600은 그 밑에 있다. 초록색은 따로 붙인 LTE 모뎀, 주황색은 저장장치 32GB, 노란색은 전원 관리 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/HTC+One+Teardown/13494",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Snapdragon X Plus (10-core)": [
+   {
+    "f": "snapdragon-x-plus-surface-pro-11-board.webp",
+    "w": 1200,
+    "h": 849,
+    "alt": "서피스 프로 11 기판. 가운데 은빛 칩에 빨간 테두리, 둘레의 메모리 네 개에 주황 테두리가 있다",
+    "cap": "서피스 프로 11의 기판. 빨간 테두리가 스냅드래곤 X 플러스(X 엘리트에서 코어 수를 줄인 칩), 둘레의 주황색 넷이 SK하이닉스 메모리(4GB씩 16GB)다. 휴대폰 칩과 달리 메모리를 위에 얹지 않고 옆에 늘어놓아 다이가 그대로 드러난다. 나머지 색은 대부분 전원 관리 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Microsoft+Surface+Pro+11+Chip+ID/174016",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Snapdragon XR2 Gen 2": [
+   {
+    "f": "snapdragon-xr2-gen-2-quest-3-board.webp",
+    "w": 1100,
+    "h": 647,
+    "alt": "메타 퀘스트 3 기판. 위쪽 네모 틀 안의 오른쪽 칩에 빨간 테두리, 왼쪽 칩에 주황 테두리가 있다",
+    "cap": "메타 퀘스트 3의 기판. 빨간 테두리가 스냅드래곤 XR2 Gen 2, 바로 옆 주황색이 메모리 8GB다. 노란색은 소리를 내보내는 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Meta+Quest+3+Chip+ID/165932",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Snapdragon XR2": [
+   {
+    "f": "snapdragon-xr2-vive-xr-elite-board.webp",
+    "w": 1200,
+    "h": 624,
+    "alt": "HTC 바이브 XR 엘리트의 검은 기판. 가운데 왼쪽 칩에 빨간 테두리, 아래 칩에 주황 테두리가 있다",
+    "cap": "HTC 바이브 XR 엘리트의 기판. 빨간 테두리에서 보이는 것은 삼성 D램 12GB이고 스냅드래곤 XR2는 그 밑에 있다. 주황색은 저장장치 128GB다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/HTC+Vive+XR+Elite+Chip+ID/159310",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Snapdragon XR2+ Gen 1": [
+   {
+    "f": "snapdragon-xr2-plus-quest-pro-board.webp",
+    "w": 1100,
+    "h": 639,
+    "alt": "메타 퀘스트 프로의 갈색 기판. 가운데 칩에 빨간 테두리, 옆의 두 칩에 주황과 노란 테두리가 있다",
+    "cap": "메타 퀘스트 프로의 기판. 빨간 테두리가 스냅드래곤 XR2+, 주황색이 마이크론 메모리 12GB, 노란색이 저장장치 256GB다. XR2와 달리 메모리를 위에 얹지 않고 옆에 두었다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Meta+Quest+Pro+Chip+ID/154876",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Exynos W1000": [
+   {
+    "f": "exynos-w1000-galaxy-watch-ultra-board.webp",
+    "w": 1000,
+    "h": 890,
+    "alt": "갤럭시 워치 울트라의 작은 파란 기판. 한가운데 칩에 빨간 테두리가 있다",
+    "cap": "갤럭시 워치 울트라의 기판. 빨간 테두리에서 보이는 것은 낸드 32GB와 D램 2GB를 묶은 삼성 메모리이고 엑시노스 W1000은 그 밑에 있다. 하늘색은 무선 충전, 노란색은 진동, 보라색은 마이크다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+Watch+Ultra+Chip+ID/175327",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Exynos W920": [
+   {
+    "f": "exynos-w920-galaxy-watch-4-board.webp",
+    "w": 1100,
+    "h": 639,
+    "alt": "손목시계 기판 두 장이 나란히 놓여 있고 각각의 큰 칩에 빨간 테두리가 있다",
+    "cap": "갤럭시 워치 4 클래식(왼쪽)과 워치 4(오른쪽)의 기판. 두 시계 모두 빨간 테두리가 엑시노스 W920과 메모리를 한 덩어리로 묶은 부품이다. 노란색은 와이파이 · 블루투스 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+Watch4+and+Watch4+Classic+Teardown/144595",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Exynos 9110": [
+   {
+    "f": "exynos-9110-galaxy-watch-board.webp",
+    "w": 900,
+    "h": 634,
+    "alt": "둥근 갤럭시 워치 기판. 오른쪽 큰 칩에 빨간 테두리가 있고 아래로 버튼 두 개가 달려 있다",
+    "cap": "갤럭시 워치(2018)의 기판. 빨간 테두리가 엑시노스 9110이다. 초록색은 LTE 신호를 키우는 칩, 노란색은 와이파이 · 블루투스와 위치 확인 칩, 주황색은 NFC, 파란색은 기압 센서다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+Watch+Teardown/117519",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Exynos 9611": [
+   {
+    "f": "exynos-9611-galaxy-a51-board.webp",
+    "w": 1100,
+    "h": 800,
+    "alt": "갤럭시 A51의 파란 기판. 아래쪽 검은 칩에 빨간 테두리, 오른쪽 칩에 주황 테두리가 있다",
+    "cap": "갤럭시 A51의 기판. 빨간 테두리에서 보이는 것은 마이크론 D램이고 엑시노스 9611은 그 밑에 있다. 주황색은 저장장치 128GB, 노란색은 소리 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+A51+Teardown/131053",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Exynos 7 Octa 7870": [
+   {
+    "f": "exynos-7870-galaxy-j6-board.webp",
+    "w": 1100,
+    "h": 572,
+    "alt": "갤럭시 J6의 길쭉한 기판. 가운데 오른쪽에 빨강과 주황 테두리 칩이 나란히 있다",
+    "cap": "갤럭시 J6의 기판. 주황색 테두리에서 보이는 것은 삼성 D램 3GB이고 엑시노스 7870은 그 밑에 있다. 왼쪽 빨간색은 저장장치 32GB다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+J6+Teardown/112383",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Exynos 8 Octa 8890": [
+   {
+    "f": "exynos-8890-galaxy-note-fe-board.webp",
+    "w": 1100,
+    "h": 677,
+    "alt": "갤럭시 노트 팬 에디션의 파란 기판. 위쪽 가운데에 빨강과 주황 테두리 칩이 나란히 있다",
+    "cap": "갤럭시 노트 FE의 기판. 빨간 테두리에서 보이는 것은 삼성 D램 4GB이고 엑시노스 8890은 그 밑에 있다. 주황색은 저장장치 64GB다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+Note+Fan+Edition+Teardown/95451",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Exynos 5 Octa 5430": [
+   {
+    "f": "exynos-5430-galaxy-alpha-board.webp",
+    "w": 1100,
+    "h": 696,
+    "alt": "갤럭시 알파의 파란 기판. 가운데 Exynos라고 적힌 큰 칩에 빨간 테두리가 있다",
+    "cap": "갤럭시 알파의 기판. 빨간 테두리에 Exynos라는 이름이 보인다. 주황색은 따로 붙인 인텔 모뎀, 초록색은 위치 확인 칩, 파란색은 소리 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+Alpha+Teardown/29604",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Exynos 3 Quad 3470": [
+   {
+    "f": "exynos-3470-galaxy-s5-mini-board.webp",
+    "w": 1100,
+    "h": 653,
+    "alt": "갤럭시 S5 미니의 파란 기판. 위쪽 큰 칩에 빨간 테두리, 바로 옆 칩에 주황 테두리가 있다",
+    "cap": "갤럭시 S5 미니의 기판. 빨간 테두리에서 보이는 것은 삼성 D램 1.5GB이고 엑시노스 3470은 그 밑에 있다. 주황색은 도시바 저장장치 16GB, 초록색은 와이파이 · 블루투스 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+S5+Mini+Teardown/27579",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Helio X20": [
+   {
+    "f": "helio-x20-meizu-mx6-board.webp",
+    "w": 1100,
+    "h": 816,
+    "alt": "메이주 MX6의 검은 기판. 한가운데 큰 칩에 빨간 테두리가 있다",
+    "cap": "메이주 MX6의 기판. 빨간 테두리에서 보이는 것은 마이크론 D램 4GB이고 헬리오 X20은 그 밑에 있다. 하늘색은 전원 관리, 주황색은 와이파이, 노란색은 충전 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Meizu+MX6+Teardown/65393",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Kompanio 500": [
+   {
+    "f": "kompanio-500-chromebook-duet-board.webp",
+    "w": 900,
+    "h": 888,
+    "alt": "현미경으로 본 둥근 화면 속 파란 기판. MT8183이라고 적힌 칩에 파란 테두리가 있다",
+    "cap": "레노버 크롬북 듀엣의 기판을 확대한 사진. 파란 테두리에 MT8183이라고 적혀 있다. 컴패니오 500이라는 이름이 붙기 전의 제품 번호다. 왼쪽은 삼성 메모리다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Lenovo+Chromebook+Duet+Teardown/135628",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부만 자르고 크기를 줄임"
+   }
+  ],
+  "Helio P35": [
+   {
+    "f": "helio-p35-rabbit-r1-board.webp",
+    "w": 1000,
+    "h": 779,
+    "alt": "토끼 그림이 있는 네모난 검은 기판. 가운데 칩에 빨간 테두리, 그 아래 칩에 주황 테두리가 있다",
+    "cap": "주머니에 넣는 AI 기기 래빗 R1의 기판. 빨간 테두리가 헬리오 P35(MT6765V), 주황색이 낸드 64GB와 D램을 묶은 삼성 메모리, 노란색이 전원 관리 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Rabbit+R1+Chip+ID/172517",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Core i7-9750H": [
+   {
+    "f": "core-i7-9750h-macbook-pro-16-board.webp",
+    "w": 1200,
+    "h": 459,
+    "alt": "양쪽에 팬 자리가 파인 맥북 프로 기판. 가운데 오른쪽 칩에 빨간 테두리, 왼쪽 칩에 노란 테두리가 있다",
+    "cap": "16인치 맥북 프로(2019)의 기판. 빨간 테두리가 코어 i7-9750H, 노란색이 AMD 라데온 프로 5300M이다. 주황색은 메모리, 초록색은 그래픽 메모리, 하늘색은 저장장치, 파란색은 애플 T2 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/MacBook+Pro+16-Inch+2019+Teardown/128106",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Core i5-8250U": [
+   {
+    "f": "core-i5-8250u-surface-pro-6-board.webp",
+    "w": 1100,
+    "h": 820,
+    "alt": "서피스 프로 6 기판. 가운데 초록 판에 다이 두 개가 얹힌 칩에 빨간 테두리가 있다",
+    "cap": "서피스 프로 6의 기판. 빨간 테두리가 코어 i5-8250U다. 초록 판 위의 큰 다이가 CPU이고 작은 다이는 입출력을 맡는 칩이다. 주황색은 메모리 8GB, 노란색은 저장장치다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Microsoft+Surface+Pro+6+Teardown/113786",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Core i7-6700HQ": [
+   {
+    "f": "core-i7-6700hq-macbook-pro-15-board.webp",
+    "w": 1200,
+    "h": 429,
+    "alt": "양쪽에 팬 자리가 파인 맥북 프로 기판. 가운데 오른쪽 초록 칩에 빨간 테두리가 있다",
+    "cap": "15인치 맥북 프로(2016)의 기판. 빨간 테두리가 코어 i7-6700HQ, 노란색이 AMD 라데온 프로 450이다. 주황색은 메모리 16GB, 초록색은 그래픽 메모리, 하늘색은 선더볼트 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/MacBook+Pro+15-Inch+Touch+Bar+Teardown/73395",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Core i7-3720QM": [
+   {
+    "f": "core-i7-3720qm-macbook-pro-15-board.webp",
+    "w": 1200,
+    "h": 750,
+    "alt": "팬 자리가 둥글게 파인 맥북 프로 기판. 가운데 아래 은빛 다이 칩에 주황 테두리, 그 왼쪽 칩에 빨간 테두리가 있다",
+    "cap": "첫 15인치 레티나 맥북 프로(2012)의 기판. 주황색 테두리가 코어 i7-3720QM, 빨간색이 엔비디아 지포스 GT 650M이다. 위쪽 청록색 두 줄은 기판에 바로 붙인 메모리다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/MacBook+Pro+15-Inch+Retina+Display+Mid+2012+Teardown/9462",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Core 2 Duo P8600": [
+   {
+    "f": "core-2-duo-p8600-mac-mini-board.webp",
+    "w": 1000,
+    "h": 758,
+    "alt": "맥 미니 기판. 위쪽 가운데 초록 칩에 노란 테두리, 그 왼쪽 칩에 주황 테두리가 있다",
+    "cap": "맥 미니(2010)의 기판. 노란 테두리가 코어 2 듀오 P8600, 주황색이 메인보드 칩셋을 겸하는 엔비디아 지포스 320M이다. 메모리는 아래쪽 검은 슬롯에 꽂는다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Mac+Mini+Mid+2010+Teardown/3094",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Core i5-14600K": [
+   {
+    "f": "core-i5-14600k.webp",
+    "w": 308,
+    "h": 468,
+    "alt": "엄지와 검지로 집어 든 은색 CPU",
+    "cap": "손가락으로 집어 든 코어 i5-14600K. 영상의 한 장면이다.",
+    "by": "INVADER PC",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Core_i5-14600K_(INVADERPC)_01.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부만 자르고 크기를 줄임"
+   }
+  ],
+  "Core i9-14900K": [
+   {
+    "f": "core-i9-14900k.webp",
+    "w": 600,
+    "h": 575,
+    "alt": "비스듬히 놓인 은색 덮개의 CPU. i9-14900K라고 적혀 있다",
+    "cap": "윗면. 은색 덮개는 밑에 있는 다이의 열을 넓게 퍼뜨리는 뚜껑이다.",
+    "by": "ArtyomK2707",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_i9-14900K.webp",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Core i5-13600K": [
+   {
+    "f": "core-i5-13600k.webp",
+    "w": 811,
+    "h": 850,
+    "alt": "은색 덮개에 INTEL CORE i5-13600K라고 적힌 세로로 긴 CPU",
+    "cap": "윗면. 12세대부터 쓴 LGA1700 규격이라 앞 세대와 달리 세로로 길쭉하다.",
+    "by": "4300streetcar",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Core_i5_13600K.jpg",
+    "lic": "CC BY 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Core i5-8400": [
+   {
+    "f": "core-i5-8400-top.webp",
+    "w": 850,
+    "h": 848,
+    "alt": "은색 덮개에 i5-8400 2.80GHZ라고 적힌 정사각형 CPU",
+    "cap": "윗면. 덮개에 제품 이름과 기본 클럭 2.80GHz가 적혀 있다.",
+    "by": "Smial",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_core_i5-8400_top_IMGP6108_smial_wp.jpg",
+    "lic": "FAL",
+    "licUrl": "https://artlibre.org/licence/lal/en",
+    "mod": "크기만 줄임"
+   },
+   {
+    "f": "core-i5-8400-bottom.webp",
+    "w": 850,
+    "h": 843,
+    "alt": "금색 접점이 빼곡하고 가운데에 작은 부품이 모인 CPU 아랫면",
+    "cap": "아랫면. 금색 접점이 메인보드의 바늘과 닿는다. 가운데 작은 부품들은 전압을 고르게 잡아 주는 콘덴서다.",
+    "by": "Smial",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_core_i5-8400_bottom_IMGP6113_smial_wp.jpg",
+    "lic": "FAL",
+    "licUrl": "https://artlibre.org/licence/lal/en",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Core i5-6600K": [
+   {
+    "f": "core-i5-6600k-one-core-die.webp",
+    "w": 1200,
+    "h": 808,
+    "alt": "파랑과 초록 네모가 빼곡하게 맞물린 칩 내부 사진",
+    "cap": "다이에서 코어 하나만 크게 찍은 사진. 반듯한 네모들은 캐시 같은 메모리이고, 얼룩덜룩한 곳은 계산과 제어를 맡는 회로다.",
+    "by": "cole8888",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_i5_6600K_Skylake-S_(Single_Core,_White_Balanced).png",
+    "lic": "CC BY-SA 2.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Core i7-4790K": [
+   {
+    "f": "core-i7-4790k-top.webp",
+    "w": 850,
+    "h": 758,
+    "alt": "글자가 지워질 만큼 닳은 은색 덮개의 CPU 윗면",
+    "cap": "윗면. 오래 쓴 제품이라 덮개의 글자가 거의 닳아 없어졌다.",
+    "by": "Michael Wolf",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Core_i7_4790K_IMG_9589.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "크기만 줄임"
+   },
+   {
+    "f": "core-i7-4790k-bottom.webp",
+    "w": 850,
+    "h": 828,
+    "alt": "금색 접점이 빼곡하고 가운데에 작은 부품이 모인 CPU 아랫면",
+    "cap": "아랫면. 금색 접점 가운데에 콘덴서가 모여 있다.",
+    "by": "Michael Wolf",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Core_i7_4790K_IMG_9592.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Core i5-4670K": [
+   {
+    "f": "core-i5-4670k.webp",
+    "w": 485,
+    "h": 486,
+    "alt": "은색 덮개에 i5-4670K 3.40GHZ라고 적힌 CPU",
+    "cap": "윗면. 덮개에 제품 이름과 기본 클럭 3.40GHz가 적혀 있다.",
+    "by": "Kolpar1",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Core_i5_4670K.PNG",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Core i5-2500K": [
+   {
+    "f": "core-i5-2500k-top.webp",
+    "w": 839,
+    "h": 850,
+    "alt": "은색 덮개에 i5-2500K 3.30GHZ라고 적힌 CPU",
+    "cap": "윗면. 덮개에 제품 이름과 기본 클럭 3.30GHz, 만든 나라(말레이시아)가 적혀 있다.",
+    "by": "Ashley Pomeroy",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Core_i5-2500k_7754.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "여백을 자르고 크기를 줄임"
+   },
+   {
+    "f": "core-i5-2500k-bottom.webp",
+    "w": 850,
+    "h": 831,
+    "alt": "금색 접점이 빼곡하고 가운데에 작은 부품이 모인 CPU 아랫면",
+    "cap": "아랫면. 금색 접점 1,155개가 메인보드 소켓의 바늘과 닿는다.",
+    "by": "Ashley Pomeroy",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Core_i5-2500k_7755.jpg",
+    "lic": "CC BY 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by/4.0",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Core i5-750": [
+   {
+    "f": "core-i5-750-top.webp",
+    "w": 778,
+    "h": 800,
+    "alt": "은색 덮개에 i5-750 2.66GHZ라고 적힌 CPU",
+    "cap": "윗면. 덮개의 2.66GHZ/8M은 기본 클럭 2.66GHz와 3차 캐시 8MB를 뜻한다.",
+    "by": "Qurren",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Core_i5_750_1.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "여백을 자르고 크기를 줄임"
+   },
+   {
+    "f": "core-i5-750-bottom.webp",
+    "w": 800,
+    "h": 742,
+    "alt": "금색 접점이 빼곡한 CPU 아랫면",
+    "cap": "아랫면. 금색 접점 1,156개짜리 소켓(LGA1156)에 맞는 모양이다.",
+    "by": "Qurren",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Core_i5_750_2.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Core i7-920": [
+   {
+    "f": "core-i7-920-top-bottom.webp",
+    "w": 515,
+    "h": 1100,
+    "alt": "CPU 윗면과 아랫면을 위아래로 이어 붙인 사진",
+    "cap": "위가 윗면, 아래가 아랫면이다. 메모리 컨트롤러를 칩 안에 넣고 메모리 통로를 셋으로 늘리면서 접점이 1,366개로 많아졌다.",
+    "by": "Bill Ebbesen",
+    "src": "https://commons.wikimedia.org/wiki/File:Core_i7_920_quad_front_and_back.jpg",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Pentium Dual-Core E5200": [
+   {
+    "f": "pentium-e5200-socket.webp",
+    "w": 1000,
+    "h": 750,
+    "alt": "파란 메인보드의 은색 소켓에 끼워진 CPU",
+    "cap": "메인보드 소켓에 끼운 모습. 금속 틀이 CPU를 눌러 아래쪽 접점이 바늘에 닿게 한다.",
+    "by": "lungstruck",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_E5200_-1_(4233673443).jpg",
+    "lic": "CC BY 2.0",
+    "licUrl": "https://creativecommons.org/licenses/by/2.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Celeron Dual-Core E1400": [
+   {
+    "f": "celeron-e1400.webp",
+    "w": 850,
+    "h": 843,
+    "alt": "은색 덮개에 E1400 CELERON DUAL-CORE라고 적힌 CPU",
+    "cap": "윗면. 2.00GHZ/512K/800은 차례로 클럭, 2차 캐시, 버스 속도다.",
+    "by": "Monoklon",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Celeron_E1400_Allendale.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Core 2 Quad Q9550": [
+   {
+    "f": "core-2-quad-q9550-top.webp",
+    "w": 850,
+    "h": 832,
+    "alt": "은색 덮개에 Q9550 CORE 2 QUAD라고 적힌 CPU",
+    "cap": "윗면. 2.83GHZ/12M/1333은 차례로 클럭, 2차 캐시, 버스 속도다.",
+    "by": "Michael Wolf",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Core2Quad_Q9550_18017.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "크기만 줄임"
+   },
+   {
+    "f": "core-2-quad-q9550-bottom.webp",
+    "w": 850,
+    "h": 799,
+    "alt": "금색 점이 빼곡하고 가운데에 작은 부품이 모인 CPU 아랫면",
+    "cap": "아랫면. 가운데 작은 부품들은 전압을 고르게 잡아 주는 콘덴서다.",
+    "by": "Michael Wolf",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Core2Quad_Q9550_18018.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Pentium Dual-Core E2160": [
+   {
+    "f": "pentium-e2160.webp",
+    "w": 850,
+    "h": 841,
+    "alt": "은색 덮개에 E2160 PENTIUM DUAL-CORE라고 적힌 CPU",
+    "cap": "윗면. 1.80GHZ/1M/800은 차례로 클럭, 2차 캐시, 버스 속도다.",
+    "by": "Smial",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_E2160_IMGP9236.jpg",
+    "lic": "CC BY-SA 2.0 de",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Core 2 Quad Q6600": [
+   {
+    "f": "core-2-quad-q6600.webp",
+    "w": 716,
+    "h": 800,
+    "alt": "은색 덮개에 Q6600 CORE 2 QUAD라고 적힌 CPU",
+    "cap": "윗면. 이 덮개 밑에는 듀얼코어 다이 두 개가 나란히 들어 있다.",
+    "by": "Konstantin Lanzet",
+    "src": "https://commons.wikimedia.org/wiki/File:KL_Intel_Core2_Q6600.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Core 2 Duo E6600": [
+   {
+    "f": "core-2-duo-e6600.webp",
+    "w": 795,
+    "h": 800,
+    "alt": "은색 덮개에 CORE 2 DUO 6600이라고 적힌 CPU",
+    "cap": "윗면. 겉에는 E 없이 6600이라고만 적었다. 2.40GHZ/4M/1066은 차례로 클럭, 2차 캐시, 버스 속도다.",
+    "by": "Rjluna2",
+    "src": "https://commons.wikimedia.org/wiki/File:Core_2_duo_6600_sl9zl_observe.png",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Pentium III 733 MHz": [
+   {
+    "f": "pentium-iii-733-cartridge.webp",
+    "w": 1000,
+    "h": 531,
+    "alt": "pentium III라고 적힌 길쭉한 검은 카트리지 아래로 금색 접점이 나와 있다",
+    "cap": "카트리지 모양의 펜티엄 III 733MHz. 아래로 나온 금색 접점을 메인보드의 긴 슬롯에 꽂았다. 반짝이는 네모는 칩 무늬를 넣은 홀로그램 장식이다.",
+    "by": "Qurren",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Pentium_III_733_MHz.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Pentium MMX 233 MHz": [
+   {
+    "f": "pentium-mmx-233-top.webp",
+    "w": 850,
+    "h": 850,
+    "alt": "구멍이 난 검은 판 가운데 intel pentium w/ MMX tech라고 적힌 은색 덮개",
+    "cap": "윗면. 이름에 붙은 MMX는 소리와 영상 같은 데이터를 한꺼번에 여러 개 처리하는 명령을 뜻한다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_microprocessor_Pentium_MMX_233_-_SL27S-4326.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   },
+   {
+    "f": "pentium-mmx-233-bottom.webp",
+    "w": 850,
+    "h": 850,
+    "alt": "금색 핀이 네모나게 둘러선 가운데에 제품 이름이 적힌 CPU 아랫면",
+    "cap": "아랫면. 금색 핀을 소켓의 구멍에 꽂는다. 가운데 FV80503233의 끝 세 자리 233이 클럭(MHz)이다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_microprocessor_Pentium_MMX_233_-_SL27S-4327.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Core 2 Duo T9600": [
+   {
+    "f": "core-2-duo-t9600-bottom.webp",
+    "w": 769,
+    "h": 680,
+    "alt": "금색 핀이 촘촘한 얇은 초록 판",
+    "cap": "노트북용 CPU의 아랫면. 데스크톱용과 달리 접점 대신 짧은 핀이 달려 있다.",
+    "by": "Tolbxela",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Core_2_Duo_T9600_Dual-Core_Prozessor_(8600505511).jpg",
+    "lic": "CC BY 2.0",
+    "licUrl": "https://creativecommons.org/licenses/by/2.0",
+    "mod": "일부만 자르고 크기를 줄임"
+   }
+  ],
+  "Core i5-1235U": [
+   {
+    "f": "core-i5-1235u-board.webp",
+    "w": 555,
+    "h": 900,
+    "alt": "파란 노트북 기판에 납땜된 초록 판 위에 크고 작은 검은 다이 두 개가 있다",
+    "cap": "노트북 기판에 바로 납땜한 모습. 큰 다이가 CPU와 그래픽, 작은 다이가 USB 같은 입출력을 맡는 칩이다. 데스크톱용과 달리 덮개가 없다.",
+    "by": "Rjluna2",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_core_i5-1235u_srlfq.jpg",
+    "lic": "CC0(자유 이용)",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mod": "일부만 자르고 크기를 줄임"
+   }
+  ],
+  "Xeon X5570": [
+   {
+    "f": "xeon-x5570-top-bottom.webp",
+    "w": 1100,
+    "h": 571,
+    "alt": "CPU 두 개가 나란히 놓여 있다. 왼쪽은 은색 윗면, 오른쪽은 금색 접점이 있는 아랫면",
+    "cap": "왼쪽이 윗면, 오른쪽이 아랫면이다. 겉모양은 같은 세대 데스크톱 칩 코어 i7-920과 거의 같다.",
+    "by": "Michael Wandinger",
+    "src": "https://commons.wikimedia.org/wiki/File:Xeon-x5570.jpg",
+    "lic": "CC BY-SA 3.0 de",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Ryzen 7 5800X3D": [
+   {
+    "f": "ryzen-7-5800x3d.webp",
+    "w": 898,
+    "h": 900,
+    "alt": "은색 덮개에 AMD Ryzen 7 5800X3D라고 크게 적힌 CPU",
+    "cap": "윗면. 겉은 다른 라이젠과 같고, 덮개 밑에서 코어 칩 위에 캐시 칩이 한 겹 더 쌓여 있다. 만든 곳으로 미국 · 대만 · 말레이시아가 적혀 있다.",
+    "by": "Phiarc",
+    "src": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_7_5800X3D.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Ryzen 7 1800X": [
+   {
+    "f": "ryzen-7-1800x-socket.webp",
+    "w": 1100,
+    "h": 734,
+    "alt": "짙은 남색 메인보드 소켓에 RYZEN이라고 적힌 은색 CPU가 끼워져 있다",
+    "cap": "메인보드 소켓에 끼운 모습. 오른쪽 가느다란 막대를 눌러 CPU를 고정하고, 양쪽 검은 틀에 냉각기를 건다.",
+    "by": "Brian Wong",
+    "src": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_7_1800X.jpg",
+    "lic": "CC BY-SA 2.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Phenom II X6 1090T": [
+   {
+    "f": "phenom-ii-x6-1090t-top.webp",
+    "w": 850,
+    "h": 850,
+    "alt": "은색 덮개에 AMD Phenom II라고 적힌 CPU",
+    "cap": "윗면. 다이는 독일에서 만들고(DIFFUSED IN GERMANY) 조립은 말레이시아에서 했다고 적혀 있다. AMD가 자기 공장을 떼어 내 글로벌파운드리스로 만든 뒤의 제품이다.",
+    "by": "D-Kuru",
+    "src": "https://commons.wikimedia.org/wiki/File:AMD_Phenom_II_X6_1090T_(HDT90ZFBK6DGR)_CPU-top_PNr%C2%B00293.jpg",
+    "lic": "CC BY-SA 3.0 at",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/",
+    "mod": "크기만 줄임"
+   },
+   {
+    "f": "phenom-ii-x6-1090t-bottom.webp",
+    "w": 835,
+    "h": 850,
+    "alt": "금색 핀이 빼곡한 CPU 아랫면",
+    "cap": "아랫면. 같은 때의 인텔은 핀을 메인보드로 옮겼지만 AMD는 CPU 쪽에 핀을 달았다.",
+    "by": "D-Kuru",
+    "src": "https://commons.wikimedia.org/wiki/File:AMD_Phenom_II_X6_1090T_(HDT90ZFBK6DGR)_CPU-bottom_PNr%C2%B00294.jpg",
+    "lic": "CC BY-SA 3.0 at",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Athlon XP 1800+": [
+   {
+    "f": "athlon-xp-1800-top.webp",
+    "w": 850,
+    "h": 849,
+    "alt": "초록 판 가운데에 작은 다이가 드러나 있고 네 귀퉁이에 둥근 고무가 붙은 CPU",
+    "cap": "윗면. 덮개가 없어 다이가 그대로 드러나 있다. 네 귀퉁이의 둥근 고무는 무거운 냉각기를 얹을 때 다이가 깨지지 않게 받쳐 준다.",
+    "by": "Kronach Fotos",
+    "src": "https://commons.wikimedia.org/wiki/File:AMD_Athlon_XP_1800%2B_(Palomino)_-_Top.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "K6-2 300": [
+   {
+    "f": "k6-2-300.webp",
+    "w": 680,
+    "h": 668,
+    "alt": "가운데가 네모나게 파인 회색 금속 덮개의 CPU",
+    "cap": "윗면. 금속 덮개에 제품 이름이 새겨져 있다.",
+    "by": "Dirk1981",
+    "src": "https://commons.wikimedia.org/wiki/File:AMD_K6-2_300_AFR_CPU.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "K5 PR100": [
+   {
+    "f": "k5-pr100.webp",
+    "w": 806,
+    "h": 850,
+    "alt": "보라색 세라믹에 AMD-K5 PR100이라고 적힌 CPU",
+    "cap": "윗면. PR100은 성능이 펜티엄 100MHz와 맞먹는다는 뜻으로 붙인 숫자다. \"HEATSINK AND FAN\"은 방열판과 팬을 꼭 달라는 말이다.",
+    "by": "Appaloosa",
+    "src": "https://commons.wikimedia.org/wiki/File:AMD_K5_PR100.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "여백을 자르고 크기를 줄임"
+   },
+   {
+    "f": "k5-pr100-die.webp",
+    "w": 1200,
+    "h": 752,
+    "alt": "알록달록한 네모 구역으로 나뉜 칩 내부 사진",
+    "cap": "다이. 같은 무늬가 반복되는 네모가 캐시 같은 메모리이고, 잘게 얼룩진 곳이 계산과 제어 회로다.",
+    "by": "Pauli Rautakorpi",
+    "src": "https://commons.wikimedia.org/wiki/File:AMD_K5_PR100_die.JPG",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Opteron 246": [
+   {
+    "f": "opteron-246.webp",
+    "w": 488,
+    "h": 495,
+    "alt": "OSA246이라고 적힌 은색 덮개의 CPU",
+    "cap": "윗면. 덮개의 제품 번호 OSA246에서 246을 읽을 수 있다.",
+    "by": "おむこさん志望",
+    "src": "https://commons.wikimedia.org/wiki/File:Opteron246.jpg",
+    "lic": "CC BY 2.5",
+    "licUrl": "https://creativecommons.org/licenses/by/2.5",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "POWER1": [
+   {
+    "f": "power1-processor-card.webp",
+    "w": 1200,
+    "h": 428,
+    "alt": "길쭉한 초록 기판에 금속 덮개를 쓴 네모난 칩들이 두 줄로 놓여 있다",
+    "cap": "RS/6000 컴퓨터에 꽂던 POWER1 프로세서 카드. 금속 덮개를 쓴 칩 여러 개가 일을 나눠 맡아 CPU 하나가 된다.",
+    "by": "Retro-Computing Society of Rhode Island",
+    "src": "https://commons.wikimedia.org/wiki/File:IBM_POWER1_processor.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Itanium 2 1 GHz": [
+   {
+    "f": "itanium-2-1ghz-top-bottom.webp",
+    "w": 950,
+    "h": 950,
+    "alt": "초록 기판 두 장. 위는 핀이 빼곡한 아랫면, 아래는 구릿빛 덮개가 있는 윗면이다",
+    "cap": "1.0GHz · 3차 캐시 3MB 제품(SL6P7). 위가 아랫면, 아래가 윗면이다. CPU와 전원 접점이 길쭉한 판 하나에 모여 있다.",
+    "by": "htomari",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Itanium2_McKinley_SL6P7_(16267787890).jpg",
+    "lic": "CC BY-SA 2.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Exynos 5 Dual 5250": [
+   {
+    "f": "exynos-5250.webp",
+    "w": 850,
+    "h": 817,
+    "alt": "은색 덮개에 Samsung Exynos 5250이라고 적힌 칩이 파란 기판에 붙어 있다",
+    "cap": "기판에 붙은 엑시노스 5250. 뒤에 나온 휴대폰 칩과 달리 D램을 위에 얹지 않아 이름이 그대로 보인다.",
+    "by": "ZyMOS",
+    "src": "https://commons.wikimedia.org/wiki/File:Samsung-Exynos-5250-AEON.webp",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Exynos 5 Octa 5420": [
+   {
+    "f": "exynos-5420-arndale-board.webp",
+    "w": 581,
+    "h": 494,
+    "alt": "연결 단자가 빙 둘러선 초록 개발용 기판. 아래쪽 가운데에 Exynos라고 적힌 큰 칩이 있다",
+    "cap": "개발자용 기판 아른데일 옥타. 아래쪽 가운데 Exynos라고 적힌 큰 칩이 5420이다.",
+    "by": "Insignal.co.kr",
+    "src": "https://commons.wikimedia.org/wiki/File:5420_board.png",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "MediaTek MT6575": [
+   {
+    "f": "mt6575-lg-optimus-l5-ii.webp",
+    "w": 850,
+    "h": 850,
+    "alt": "MEDIATEK ARM MT6575A라고 적힌 검은 칩이 파란 기판에 붙어 있다",
+    "cap": "LG 옵티머스 L5 II 듀얼의 기판에 붙은 MT6575A. 둘째 줄의 1309는 2013년 9번째 주에 만들었다는 뜻이다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:LG_E455_Optimus_L5_II_Dual_-_Mediatek_MT6575A-3157.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "MediaTek MT6580": [
+   {
+    "f": "mt6580-wiko-lenny-2.webp",
+    "w": 850,
+    "h": 850,
+    "alt": "MEDIATEK ARM MT6580A라고 적힌 검은 칩이 초록 기판에 붙어 있다",
+    "cap": "프랑스 상표 위코의 보급형 휴대폰 레니 2에 든 MT6580A.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Wiko_Lenny_2_-_board_-_Mediatek_MT6580A-9245.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "MediaTek MT6582": [
+   {
+    "f": "mt6582-wiko-rainbow-4g.webp",
+    "w": 850,
+    "h": 850,
+    "alt": "MEDIATEK ARM MT6582V라고 적힌 검은 칩이 파란 기판에 붙어 있다",
+    "cap": "위코 레인보우 4G의 기판에 붙은 MT6582V.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Wiko_Rainbow_4G_-_main_printed_circuit_board_-_Mediatek_MT6582V-8620.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "MediaTek MT6739": [
+   {
+    "f": "mt6739-nokia-1-plus.webp",
+    "w": 850,
+    "h": 850,
+    "alt": "MEDIATEK ARM MT6739V라고 적힌 회색 칩이 초록 기판에 붙어 있다",
+    "cap": "노키아 1 플러스의 기판에 붙은 MT6739V.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Nokia_1_Plus_-_board_1_-_MediaTek_MT6739V-3111.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Helio A22": [
+   {
+    "f": "helio-a22-huawei-y6.webp",
+    "w": 850,
+    "h": 850,
+    "alt": "MEDIATEK ARM MT6761V라고 적힌 검은 칩",
+    "cap": "화웨이 Y6(2019)의 기판에 붙은 헬리오 A22. 겉에는 헬리오라는 이름 대신 제품 번호 MT6761V가 적혀 있다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Huawei_Y6_(2019,_model_MRD-LX1)_-_board_1_-_Mediatek_MT6761V-7108.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Helio G85": [
+   {
+    "f": "helio-g85-redmi-note-8.webp",
+    "w": 850,
+    "h": 850,
+    "alt": "MEDIATEK ARM MT6769V라고 적힌 검은 칩",
+    "cap": "레드미 노트 8의 기판에 붙은 헬리오 G85(겉에는 제품 번호 MT6769V). 2019년판은 스냅드래곤을 썼고, 2021년판이 이 칩을 썼다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Redmi_Note_8_-_board_-_Mediatek_MT6769V-4935.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
   ]
  },
  "gpu": {
@@ -2065,6 +3211,212 @@
     "src": "https://commons.wikimedia.org/wiki/File:Intel_Arc_Battlemage_B580_Limited_Edition.jpg",
     "lic": "CC0(자유 이용)",
     "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Radeon VII": [
+   {
+    "f": "radeon-vii-card.webp",
+    "w": 1100,
+    "h": 675,
+    "alt": "은색 덮개에 팬 세 개가 나란히 달린 그래픽 카드",
+    "cap": "카드 전체(AMD 기준 디자인). 오른쪽 귀퉁이의 빨간 네모에 라데온의 R이 새겨져 있다.",
+    "by": "Verte95",
+    "src": "https://commons.wikimedia.org/wiki/File:Radeon_VII_(Vorderseite).jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Radeon RX 5700 XT": [
+   {
+    "f": "radeon-rx-5700-xt-die.webp",
+    "w": 1100,
+    "h": 883,
+    "alt": "위아래 가장자리에 밝은 띠가 있는 회색 다이의 적외선 사진",
+    "cap": "다이(Navi 10)를 적외선으로 찍은 사진. 실리콘은 적외선을 통과시키므로 뒤쪽에서도 안쪽 회로가 비쳐 보인다. 위아래의 밝은 띠는 그래픽 메모리와 잇는 회로다.",
+    "by": "Fritzchens Fritz",
+    "src": "https://commons.wikimedia.org/wiki/File:AMD@7nm@RDNA_1th_gen@Navi10@Radeon_RX_5700_XT@215-0917210@_DSCx2@NIR_-_Flickr_-_FritzchensFritz.jpg",
+    "lic": "CC0(자유 이용)",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Radeon RX Vega 64": [
+   {
+    "f": "radeon-rx-vega-64-die.webp",
+    "w": 1200,
+    "h": 897,
+    "alt": "초록빛 무늬가 가로로 되풀이되는 다이 사진",
+    "cap": "다이(Vega 10, 시제품). 가로로 되풀이되는 같은 무늬가 계산 장치다.",
+    "by": "Fritzchens Fritz",
+    "src": "https://commons.wikimedia.org/wiki/File:AMD@14nm@GCN_5th_gen@Vega10@Radeon_RX_Vega_64@ES-Sample@_DSCx6_polysilicon_microscope_stitched@5x.jpg",
+    "lic": "CC0(자유 이용)",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mod": "크기만 줄임"
+   },
+   {
+    "f": "radeon-rx-vega-64-interposer-hbm.webp",
+    "w": 1200,
+    "h": 1135,
+    "alt": "검은 바탕에 큰 판의 앞뒤와 작은 칩 여섯 장이 이름표와 함께 놓여 있다",
+    "cap": "시제품을 층층이 분해해 앞면(위)과 뒷면(아래)을 늘어놓은 사진. 왼쪽 큰 판이 GPU와 HBM을 함께 얹는 실리콘 인터포저, 오른쪽이 HBM 더미를 이루는 로직 다이와 D램이다.",
+    "by": "Fritzchens Fritz",
+    "src": "https://commons.wikimedia.org/wiki/File:AMD@14nm@GCN_5th_gen@Vega10@Radeon_RX_Vega_64@ES-Sample@_DSCx5_Interposer_HBM_comparison.jpg",
+    "lic": "CC0(자유 이용)",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "GeForce RTX 2080 Ti": [
+   {
+    "f": "geforce-rtx-2080-ti-die.webp",
+    "w": 877,
+    "h": 1100,
+    "alt": "검은 다이에 NVIDIA와 TU102-300A라는 글자가 밝게 보인다",
+    "cap": "다이(TU102)를 적외선으로 찍은 사진. 실리콘은 적외선을 통과시키므로 겉에 새긴 글자와 안쪽 회로가 함께 보인다. 1834는 2018년 34번째 주에 만들었다는 뜻이다.",
+    "by": "Fritzchens Fritz",
+    "src": "https://commons.wikimedia.org/wiki/File:Nvidia@12nm@Turing@TU102@GeForce_RTX_2080_Ti@S_TAIWAN_1834A1_PKVA94.002_TU102-300A-K1-A1_DSCx2_polysilicon@IR_Macro.jpg",
+    "lic": "CC0(자유 이용)",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "GeForce GTX 980 Ti": [
+   {
+    "f": "geforce-gtx-980-ti-die.webp",
+    "w": 1100,
+    "h": 696,
+    "alt": "보라색에서 주황색으로 물든 네모난 다이를 비스듬히 찍은 사진",
+    "cap": "비스듬히 찍은 다이(GM200). 같은 무늬 여섯 묶음이 가운데 십자 모양 통로를 둘러싸고 있다. 색은 빛이 회로 무늬에서 꺾이며 생긴 것이다.",
+    "by": "Fritzchens Fritz",
+    "src": "https://commons.wikimedia.org/wiki/File:Nvidia_GM200_GeForce_GTX_980_Ti_die_shot.jpg",
+    "lic": "CC0(자유 이용)",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Radeon HD 7970": [
+   {
+    "f": "radeon-hd-7970-board.webp",
+    "w": 1100,
+    "h": 506,
+    "alt": "냉각기를 떼어 낸 파란 그래픽 카드 기판. 가운데에 은빛 다이가 비스듬히 놓여 있다",
+    "cap": "냉각기를 떼어 낸 카드. 가운데 은색 틀 안에 45도 돌려 앉힌 네모가 GPU 다이다.",
+    "by": "Aunva6",
+    "src": "https://commons.wikimedia.org/wiki/File:Radeon_7970.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Radeon HD 4870": [
+   {
+    "f": "radeon-hd-4870-card.webp",
+    "w": 1100,
+    "h": 772,
+    "alt": "RADEON이라고 적힌 빨간 그래픽 카드. 한쪽 끝에 둥근 팬이 있다",
+    "cap": "카드 전체(기준 디자인). 오른쪽 팬이 빨아들인 바람을 카드 길이로 흘려 뒤쪽으로 내보낸다.",
+    "by": "TorQue Astur",
+    "src": "https://commons.wikimedia.org/wiki/File:Radeon4870.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Radeon HD 2900 XT": [
+   {
+    "f": "radeon-hd-2900-xt-card.webp",
+    "w": 1100,
+    "h": 578,
+    "alt": "불꽃 무늬가 그려진 빨간 그래픽 카드",
+    "cap": "카드 전체. 덮개에 불꽃 무늬를 그려 넣었다.",
+    "by": "F2FTech",
+    "src": "https://commons.wikimedia.org/wiki/File:HD_2900_XT.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   },
+   {
+    "f": "radeon-hd-2900-xt-die.webp",
+    "w": 1100,
+    "h": 1069,
+    "alt": "네모난 다이. 가운데에 같은 무늬가 바둑판처럼 놓여 있다",
+    "cap": "HD 2900 XT에 쓴 칩 R600의 다이. 가운데 바둑판처럼 반복되는 부분이 통합 셰이더 장치다.",
+    "by": "Martijn Boer",
+    "src": "https://commons.wikimedia.org/wiki/File:ATI_R600_die_shot.jpg",
+    "lic": "퍼블릭 도메인",
+    "licUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "GeForce 7900 GTX": [
+   {
+    "f": "geforce-7900-gtx-g71-die.webp",
+    "w": 1000,
+    "h": 1000,
+    "alt": "은색 금속 위에 놓인 짙은 남색 다이. 노란 세로선이 하나 보인다",
+    "cap": "7900 GTX에 쓴 칩 G71의 다이. 어느 카드에서 떼어 낸 것인지는 원본에 적혀 있지 않다. 밑에 깔린 은색 판은 인텔 CPU의 덮개다.",
+    "by": "Martijn Boer",
+    "src": "https://commons.wikimedia.org/wiki/File:Nvidia_G71_die_shot.jpg",
+    "lic": "퍼블릭 도메인",
+    "licUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Radeon 9800 XT": [
+   {
+    "f": "radeon-9800-xt-r360-die.webp",
+    "w": 1000,
+    "h": 799,
+    "alt": "은색 금속 위에 놓인 회색 다이",
+    "cap": "9800 XT에 쓴 칩 R360의 다이. 어느 카드에서 떼어 낸 것인지는 원본에 적혀 있지 않다.",
+    "by": "Martijn Boer",
+    "src": "https://commons.wikimedia.org/wiki/File:ATI_R360_die_shot.jpg",
+    "lic": "퍼블릭 도메인",
+    "licUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "mod": "일부만 자르고 크기를 줄임"
+   }
+  ],
+  "GeForce FX 5800 Ultra": [
+   {
+    "f": "geforce-fx-5800-ultra-card.webp",
+    "w": 1100,
+    "h": 653,
+    "alt": "형광 연두색 투명 덮개와 둥근 팬이 달린 초록 그래픽 카드",
+    "cap": "양산 전 시제품(ES) 카드. 연두색 투명 덮개가 구리 방열판과 팬을 감싸 바람을 카드 바깥으로 몰아 낸다. 이 냉각기가 소음으로 이름났다.",
+    "by": "Hyins",
+    "src": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_FX_5800_Ultra_ES.jpg",
+    "lic": "퍼블릭 도메인",
+    "licUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Radeon 8500": [
+   {
+    "f": "radeon-8500-card.webp",
+    "w": 1100,
+    "h": 825,
+    "alt": "작은 팬이 달린 초록 그래픽 카드. 왼쪽에 파란 모니터 단자가 있다",
+    "cap": "카드 전체(클럽 3D가 만든 128MB 제품). 이때는 GPU 위에 작은 팬 하나로 충분했다.",
+    "by": "Raptor3388",
+    "src": "https://commons.wikimedia.org/wiki/File:ATI_Radeon_8500.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Radeon 9700 Pro": [
+   {
+    "f": "radeon-9700-pro-card.webp",
+    "w": 990,
+    "h": 667,
+    "alt": "ATI 상표가 붙은 검은 팬이 가운데 달린 검붉은 그래픽 카드",
+    "cap": "카드 전체. 가운데 검은 팬 밑에 GPU가 있다. 그래픽 메모리와 전원부에 붙은 작은 방열판은 카드 주인이 나중에 붙인 것으로, 원래 제품에는 없다.",
+    "by": "Bloodshedder",
+    "src": "https://commons.wikimedia.org/wiki/File:ATI-Radeon-9700-Pro.png",
+    "lic": "퍼블릭 도메인",
+    "licUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "mod": "크기만 줄임"
    }
   ]

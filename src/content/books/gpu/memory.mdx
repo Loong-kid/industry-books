@@ -114,6 +114,8 @@ HBM을 처음 단 GPU는 2015년 6월 24일 나온 AMD 라데온 R9 퓨리 X(피
 
 HBM은 1,024비트, 곧 선 1,000여 가닥을 GPU와 이어야 한다. 보통의 인쇄 회로 기판에는 그렇게 가는 선을 그렇게 많이 깔 수 없다. 그래서 GPU와 HBM을 얇은 실리콘 판, <Term en="Interposer" tip="여러 칩을 나란히 올리고 그 사이를 아주 가는 배선으로 잇는 얇은 실리콘(또는 유기물) 판. 칩과 기판 사이에 끼운다">인터포저</Term> 위에 나란히 올린다. 실리콘 위에는 반도체 공정으로 아주 가는 선을 빽빽하게 깔 수 있다.
 
+<ChipPhoto data="gpu" name="Radeon RX Vega 64" n={1} />
+
 TSMC는 이 포장을 <Term en="CoWoS, Chip-on-Wafer-on-Substrate" tip="TSMC의 2.5D 포장. 칩들을 실리콘 인터포저 웨이퍼 위에 올리고(칩 온 웨이퍼), 그것을 다시 기판 위에 올린다(웨이퍼 온 서브스트레이트)">CoWoS</Term>라 부른다. 2011년 개발해 2012년 양산을 시작했고, 첫 손님은 자일링스의 고급 FPGA(버텍스-7 2000T)였다. 28나노 FPGA 칩 4개를 인터포저 하나에 올린 제품이었다.[^cowos-eet][^cowos-tsmc] <Claim level="press" /> 처음에는 비싸고 쓰는 곳이 적은 기술이었다. HBM을 단 GPU가 데이터센터로 가면서 CoWoS의 주 손님이 바뀌었다.
 
 인터포저는 점점 커졌다. 노광 장비가 한 번에 찍을 수 있는 넓이(약 26×33mm, 약 858mm²)를 넘어서, TSMC는 그 3.3배까지 키운 실리콘 인터포저를 만들었다. 2024년부터는 작은 실리콘 다리를 유기물 판에 박은 CoWoS-L로 3.5배 크기를 양산한다.[^cowos-tsmc] <Claim level="official" /> B200은 GPU 칩 2개와 HBM3E 스택 8개를 이 큰 판 하나에 올린다.[^bw-wiki] <Claim level="press" />
