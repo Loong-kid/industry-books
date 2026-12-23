@@ -145,6 +145,398 @@
     "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
     "mod": "여백을 자르고 크기를 줄임"
    }
+  ],
+  "Intel 8008": [
+   {
+    "f": "intel-8008-chip.webp",
+    "w": 698,
+    "h": 541,
+    "alt": "갈색 세라믹 몸체에 금색 뚜껑을 덮은 인텔 C8008-1. 금색 다리가 한쪽에 9개씩 있다",
+    "cap": "칩 겉모습. 다리가 한쪽에 9개씩 18개뿐이라, 주소와 데이터가 같은 다리를 번갈아 썼다.",
+    "by": "Konstantin Lanzet",
+    "src": "https://commons.wikimedia.org/wiki/File:KL_Intel_C8008-1.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Intel 8080": [
+   {
+    "f": "intel-8080-open.webp",
+    "w": 960,
+    "h": 680,
+    "alt": "흰 세라믹 몸체의 8080 두 개. 앞쪽 것은 뚜껑이 벗겨져 한가운데 작은 네모 칩이 보인다",
+    "cap": "8080 두 개. 앞쪽은 뚜껑을 벗긴 것으로, 한가운데 작은 네모가 실제 회로(다이)이고 나머지는 전기를 이어 주는 포장이다. 다리는 40개로 늘었다.",
+    "by": "The Science Museum UK",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_8080_open-closed.jpg",
+    "lic": "CC BY 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Intel 8085": [
+   {
+    "f": "intel-8085-chip.webp",
+    "w": 800,
+    "h": 339,
+    "alt": "검은 플라스틱 몸체에 P8085AH-2라고 적힌 칩",
+    "cap": "칩 겉모습(P8085AH-2). 앞 글자 P는 값싼 플라스틱 포장을 뜻한다.",
+    "by": "Konstantin Lanzet",
+    "src": "https://commons.wikimedia.org/wiki/File:KL_Intel_P8085AH.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Intel 8086": [
+   {
+    "f": "intel-8086-chip.webp",
+    "w": 960,
+    "h": 640,
+    "alt": "갈색 세라믹 몸체에 검은 뚜껑을 덮은 인텔 C8086",
+    "cap": "칩 겉모습. 5MHz로 도는 세라믹 포장 제품(C8086)이다. 다리는 40개다.",
+    "by": "Thomas Nguyen",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_C8086.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   },
+   {
+    "f": "intel-8086-die.webp",
+    "w": 559,
+    "h": 544,
+    "alt": "8086의 다이. 오른쪽 아래에 촘촘한 격자 무늬가 보인다",
+    "cap": "뚜껑을 연 8086의 다이. 가장자리에서 뻗은 가는 선이 칩과 다리를 잇는다.",
+    "by": "Pdesousa359",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_8086_CPU_Die.JPG",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Intel 8088": [
+   {
+    "f": "intel-8088-chip.webp",
+    "w": 800,
+    "h": 341,
+    "alt": "갈색 세라믹 몸체에 TD8088이라고 적힌 칩",
+    "cap": "칩 겉모습. IBM PC에 들어간 것과 같은 종류다. 겉으로는 8086과 거의 구별되지 않고, 바깥으로 나가는 데이터 길만 8비트로 좁다.",
+    "by": "Konstantin Lanzet",
+    "src": "https://commons.wikimedia.org/wiki/File:KL_Intel_TD8088.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Intel 80186": [
+   {
+    "f": "intel-80186-chip.webp",
+    "w": 592,
+    "h": 700,
+    "alt": "네모난 회색 세라믹 몸체에 A80186이라고 적힌 칩",
+    "cap": "칩 겉모습. 길쭉한 몸체 대신 네모난 몸체를 쓰고 다리를 바닥에 바둑판처럼 깔았다.",
+    "by": "Konstantin Lanzet",
+    "src": "https://commons.wikimedia.org/wiki/File:KL_Intel_i186.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   },
+   {
+    "f": "intel-80186-die.webp",
+    "w": 1000,
+    "h": 894,
+    "alt": "80186의 다이. 여러 회로 덩어리가 네모 안에 빽빽하다",
+    "cap": "80186의 다이. 따로 꽂던 주변 칩(타이머 · DMA · 인터럽트 제어기)을 CPU와 한 칩에 넣었다.",
+    "by": "Pauli Rautakorpi",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_80186_die.JPG",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Intel 80286": [
+   {
+    "f": "intel-80286-chip.webp",
+    "w": 587,
+    "h": 700,
+    "alt": "네모난 회색 세라믹 몸체에 A80286-8이라고 적힌 칩",
+    "cap": "칩 겉모습. 끝의 8은 8MHz라는 뜻이다.",
+    "by": "Konstantin Lanzet",
+    "src": "https://commons.wikimedia.org/wiki/File:KL_Intel_i286.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   },
+   {
+    "f": "intel-80286-die.webp",
+    "w": 1000,
+    "h": 991,
+    "alt": "80286의 다이. 회로 덩어리가 띠를 이루어 놓여 있다",
+    "cap": "80286의 다이(8MHz판).",
+    "by": "Pauli Rautakorpi",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_80286_die.JPG",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Intel 80386DX": [
+   {
+    "f": "intel-80386dx-chip.webp",
+    "w": 616,
+    "h": 700,
+    "alt": "회색 세라믹 몸체에 intel i386 상표와 A80386DX-16이 적힌 칩",
+    "cap": "칩 겉모습(16MHz). 오른쪽 아래 ΣΣ는 32비트 곱셈 검사를 통과했다는 표시다. 초기 제품 일부에 그 계산을 틀리는 결함이 있었다.",
+    "by": "Konstantin Lanzet",
+    "src": "https://commons.wikimedia.org/wiki/File:KL_Intel_i386DX.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   },
+   {
+    "f": "intel-80386dx-die.webp",
+    "w": 1000,
+    "h": 930,
+    "alt": "80386DX의 다이. 위쪽에 세로줄이 고른 띠가 있고 왼쪽 아래에 밝은 네모가 있다",
+    "cap": "386DX의 다이(20MHz판). 세로줄이 고르게 늘어선 위쪽 띠처럼, 32개 비트를 똑같은 모양으로 나란히 처리하는 회로는 줄무늬로 보인다.",
+    "by": "Pdesousa359",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_A80386DX-20_CPU_Die_Image.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Intel 80486DX": [
+   {
+    "f": "intel-80486dx-chip.webp",
+    "w": 674,
+    "h": 700,
+    "alt": "회색 세라믹 몸체에 intel i486 상표와 A80486DX-25가 적힌 칩",
+    "cap": "칩 겉모습(25MHz).",
+    "by": "Andrzej w k 2",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_i486_DX_25MHz_SX328.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "여백을 자르고 크기를 줄임"
+   },
+   {
+    "f": "intel-286-386-486.webp",
+    "w": 1000,
+    "h": 456,
+    "alt": "왼쪽부터 80286, i386, i486 칩이 나란히 놓여 있고 오른쪽으로 갈수록 크다",
+    "cap": "왼쪽부터 80286, 386DX, 486DX. 새 세대일수록 다리가 늘어 포장도 커졌다. 386과 486의 본래 빛깔은 보랏빛 회색인데 이 사진에서는 더 푸르게 보인다.",
+    "by": "Sgroey",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_chips_286_386_486_size_comparison.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "6800": [
+   {
+    "f": "motorola-6800-chip.webp",
+    "w": 800,
+    "h": 426,
+    "alt": "보라색 세라믹 몸체에 금색 뚜껑을 덮은 모토로라 MC6800L",
+    "cap": "칩 겉모습. 세라믹 포장 제품(MC6800L)이다.",
+    "by": "Michael Holley",
+    "src": "https://commons.wikimedia.org/wiki/File:Motorola_MC6800_microprocessor.jpg",
+    "lic": "퍼블릭 도메인",
+    "licUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   },
+   {
+    "f": "motorola-6800-die.webp",
+    "w": 1000,
+    "h": 963,
+    "alt": "6800의 다이. 위와 아래에 가로로 긴 회로 띠가 있다",
+    "cap": "6800의 다이. 1977년 말에 만든 칩이다.",
+    "by": "Pauli Rautakorpi",
+    "src": "https://commons.wikimedia.org/wiki/File:Motorola_6800_die.jpg",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "6502": [
+   {
+    "f": "mos-6502-chip.webp",
+    "w": 700,
+    "h": 254,
+    "alt": "검은 플라스틱 몸체에 MOS 상표와 6502AD가 적힌 칩",
+    "cap": "칩 겉모습. 1985년 말에 만든 6502A다.",
+    "by": "Dirk Oppelt",
+    "src": "https://commons.wikimedia.org/wiki/File:MOS_6502AD_4585_top.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "mod": "크기만 줄임"
+   },
+   {
+    "f": "mos-6502-die.webp",
+    "w": 900,
+    "h": 1000,
+    "alt": "6502의 다이. 위쪽에 가로로 고른 무늬의 띠, 아래쪽에 세로줄 무늬가 있다",
+    "cap": "6502의 다이(초기 A판). 위쪽의 고른 띠가 명령을 풀어 신호로 바꾸는 표(해독기)이고, 아래쪽이 계산과 레지스터다.",
+    "by": "Pauli Rautakorpi",
+    "src": "https://commons.wikimedia.org/wiki/File:MOS_6502_die.jpg",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Z80": [
+   {
+    "f": "zilog-z80-chip.webp",
+    "w": 588,
+    "h": 324,
+    "alt": "흰 세라믹 몸체에 금색 뚜껑을 덮은 자일로그 Z80",
+    "cap": "아주 초기의 Z80. 뚜껑의 7623은 1976년 23번째 주에 만들었다는 뜻이다.",
+    "by": "Gennadiy Shvets",
+    "src": "https://commons.wikimedia.org/wiki/File:Zilog_Z80.jpg",
+    "lic": "CC BY 2.5",
+    "licUrl": "https://creativecommons.org/licenses/by/2.5",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "A12 Bionic": [
+   {
+    "f": "a12-iphone-xs-board.webp",
+    "w": 1100,
+    "h": 455,
+    "alt": "아이폰 XS 기판. 가운데 A12라고 적힌 칩에 빨간 테두리가 있다",
+    "cap": "아이폰 XS의 기판. 빨간 테두리가 A12이고 마이크론 D램 4GB와 한 덩어리로 겹쳐 있다. 노란색 셋은 소리를 키우는 증폭 칩이고, 초록색 · 파란색 · 보라색은 전원과 충전을 맡는 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/iPhone+XS+and+XS+Max+Teardown/113021",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "A15 Bionic": [
+   {
+    "f": "a15-iphone-13-pro-board.webp",
+    "w": 1100,
+    "h": 891,
+    "alt": "아이폰 13 프로 기판 두 장. 아래쪽 판의 A15 칩에 빨간 테두리가 있다",
+    "cap": "둘로 가른 아이폰 13 프로의 기판. 빨간 테두리가 A15다. 주황색은 애플 U1(초광대역), 노란색 · 파란색 · 보라색은 전원 관리 칩, 초록색 · 하늘색은 무선 신호를 키우고 거르는 부품이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/iPhone+13+Pro+Teardown/144928",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Exynos 7 Octa 7420": [
+   {
+    "f": "exynos-7420-galaxy-s6-board.webp",
+    "w": 1100,
+    "h": 706,
+    "alt": "갤럭시 S6 기판. 위쪽의 큰 검은 칩에 빨간 테두리, 옆 칩에 주황 테두리가 있다",
+    "cap": "갤럭시 S6의 기판. 빨간 테두리에서 보이는 것은 D램 3GB의 윗면이고 엑시노스 7420은 그 밑에 있다. 주황색은 저장장치 32GB다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+S6+Teardown/39174",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Snapdragon 820 MSM8996": [
+   {
+    "f": "snapdragon-820-galaxy-s7-board.webp",
+    "w": 1100,
+    "h": 682,
+    "alt": "갤럭시 S7 기판. 아래쪽 가운데 큰 칩에 빨간 테두리, 바로 옆 칩에 주황 테두리가 있다",
+    "cap": "갤럭시 S7의 기판. 빨간 테두리에서 보이는 것은 SK하이닉스 D램 4GB이고 스냅드래곤 820은 그 밑에 있다. 주황색은 저장장치다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+S7+Teardown/56686",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Snapdragon 835": [
+   {
+    "f": "snapdragon-835-galaxy-s8-board.webp",
+    "w": 1100,
+    "h": 512,
+    "alt": "갤럭시 S8의 기판과 작은 부품 판. 기판 가운데 칩에 빨간 테두리가 있다",
+    "cap": "갤럭시 S8의 기판(오른쪽). 빨간 테두리가 삼성 D램 4GB를 얹은 스냅드래곤 835, 주황색이 도시바 저장장치 64GB다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+S8+Teardown/87136",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Snapdragon 845": [
+   {
+    "f": "snapdragon-845-galaxy-s9-board.webp",
+    "w": 1100,
+    "h": 513,
+    "alt": "갤럭시 S9 기판. 가운데 칩에 빨간 테두리, 왼쪽 칩에 주황 테두리가 있다",
+    "cap": "갤럭시 S9의 기판(왼쪽). 빨간 테두리가 삼성 D램 4GB를 얹은 스냅드래곤 845, 주황색이 도시바 저장장치 64GB다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+S9+Teardown/104322",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Snapdragon 865": [
+   {
+    "f": "snapdragon-865-galaxy-s20-board.webp",
+    "w": 1100,
+    "h": 877,
+    "alt": "갤럭시 S20 울트라 기판 세 장. 가운데 판에 빨강, 주황, 노랑 테두리 칩이 붙어 있다",
+    "cap": "갤럭시 S20 울트라의 기판. 빨간 테두리가 삼성 D램 12GB를 얹은 스냅드래곤 865이고, 노란색이 따로 붙인 X55 5G 모뎀이다. 865에는 모뎀이 들어 있지 않아 칩이 둘 필요했다. 주황색은 저장장치다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+S20+Ultra+Teardown/131607",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Snapdragon 888": [
+   {
+    "f": "snapdragon-888-galaxy-s21-board.webp",
+    "w": 1100,
+    "h": 657,
+    "alt": "갤럭시 S21 울트라 기판 두 장. 오른쪽 판 아래 큰 칩에 빨간 테두리가 있다",
+    "cap": "갤럭시 S21 울트라의 기판. 빨간 테두리에서 보이는 것은 D램 12GB이고 스냅드래곤 888은 그 밑에 있다. 모뎀이 칩 안으로 들어가 865 때의 따로 붙인 모뎀이 사라졌다. 주황색은 저장장치다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+S21+Ultra+Teardown/141188",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Snapdragon 800 MSM8974": [
+   {
+    "f": "snapdragon-800-nexus-5-board.webp",
+    "w": 1000,
+    "h": 795,
+    "alt": "넥서스 5 기판. 한가운데 SK hynix라고 적힌 큰 칩에 빨간 테두리가 있다",
+    "cap": "넥서스 5의 기판. 한가운데 SK hynix라고 적힌 것은 D램 2GB이고, 스냅드래곤 800은 그 밑에 있다. 초록색은 전원 관리, 파란색은 충전, 주황색은 소리, 보라색은 무선 증폭 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Nexus+5+Teardown/19016",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Snapdragon QSD8250": [
+   {
+    "f": "snapdragon-qsd8250-nexus-one-board.webp",
+    "w": 1000,
+    "h": 750,
+    "alt": "넥서스 원 기판을 가까이 찍은 사진. QUALCOMM QSD8250이라고 적힌 큰 칩에 주황 테두리가 있다",
+    "cap": "넥서스 원의 기판. 주황색 테두리가 스냅드래곤 QSD8250, 왼쪽 빨간색이 무선 신호를 주고받는 칩(RTR6285)이다. 뒤 세대와 달리 D램을 위에 얹지 않아 칩 이름이 그대로 보인다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Nexus+One+Teardown/1654",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "크기만 줄임"
+   }
   ]
  },
  "gpu": {

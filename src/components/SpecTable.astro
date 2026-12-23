@@ -15,8 +15,8 @@ const json = JSON.stringify({ ...doc, photos: pics, base: import.meta.env.BASE_U
 <div class="spec-t" data-label={label}>
   <div class="spec-bar">
     <input type="search" placeholder="이름 · 설계 · 메모 찾기" aria-label={`${label} 찾기`} data-q />
-    <select aria-label="만든 곳" data-mk><option value="">만든 곳 모두</option></select>
-    <select aria-label="용도" data-us><option value="">용도 모두</option></select>
+    <div class="spec-ms" data-ms="maker" data-name="만든 곳"></div>
+    <div class="spec-ms" data-ms="use" data-name="용도"></div>
     <select aria-label="보는 열" data-vw></select>
     <button type="button" data-pic aria-pressed="false" hidden></button>
     <button type="button" data-full>넓게 보기</button>
@@ -33,8 +33,23 @@ const json = JSON.stringify({ ...doc, photos: pics, base: import.meta.env.BASE_U
 <style is:global>
   .spec-t { margin: 1.6rem 0; }
   .spec-bar { display: flex; flex-wrap: wrap; gap: .45rem; }
-  .spec-bar input, .spec-bar select, .spec-bar button, .spec-x { font: inherit; font-size: .87rem; padding: .38rem .6rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
-  .spec-bar input { flex: 1 1 11rem; }
+  .spec-bar input[type='search'], .spec-bar select, .spec-bar button, .spec-x { font: inherit; font-size: .87rem; padding: .38rem .6rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+  .spec-bar input[type='search'] { flex: 1 1 11rem; }
+  .spec-ms { position: relative; }
+  .spec-ms > button { display: flex; align-items: center; gap: .45rem; width: 100%; max-width: 13rem; }
+  .spec-ms > button span { flex: 1; overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+  .spec-ms > button::after { content: ''; flex: none; width: .4rem; height: .4rem; margin-top: -.2rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .spec-ms > button.on { color: var(--accent); border-color: var(--accent); font-weight: 700; }
+  .spec-pop { position: absolute; top: calc(100% + .3rem); left: 0; z-index: 20; width: max-content; min-width: 100%; max-width: min(19rem, calc(100vw - 2.5rem)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 24px rgb(0 0 0 / .16); }
+  .spec-pop[hidden] { display: none; }
+  .spec-pop > div { max-height: min(19rem, 50vh); overflow-y: auto; padding: .35rem; }
+  .spec-pop label { display: flex; align-items: center; gap: .55rem; padding: .36rem .5rem; font-size: .87rem; line-height: 1.35; border-radius: 5px; cursor: pointer; }
+  .spec-pop label:hover { background: var(--surface-2); }
+  .spec-pop label span { flex: 1; }
+  .spec-pop label small { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .spec-pop input { flex: none; width: 1rem; height: 1rem; margin: 0; accent-color: var(--accent); }
+  .spec-pop > p { display: flex; justify-content: space-between; gap: .5rem; margin: 0; padding: .45rem; border-top: 1px solid var(--line); }
+  .spec-pop > p button:disabled { opacity: .45; cursor: default; }
   .spec-bar select { flex: 0 1 auto; max-width: 11.5rem; }
   .spec-bar button, .spec-x { cursor: pointer; }
   .spec-bar button[aria-pressed='true'] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
@@ -70,7 +85,7 @@ const json = JSON.stringify({ ...doc, photos: pics, base: import.meta.env.BASE_U
   .spec-d dl { display: grid; grid-template-columns: 7.5rem 1fr; gap: .35rem .8rem; margin: 0; font-size: .88rem; }
   .spec-d dt { color: var(--ink-3); }
   .spec-d dd { margin: 0; overflow-wrap: anywhere; }
-  @media (max-width: 600px) { .spec-t tr > :first-child { min-width: 7.2rem; max-width: 7.8rem; } .spec-bar select { flex: 1 1 40%; max-width: none; } }
+  @media (max-width: 600px) { .spec-t tr > :first-child { min-width: 7.2rem; max-width: 7.8rem; } .spec-bar select, .spec-ms { flex: 1 1 40%; max-width: none; } .spec-ms > button { max-width: none; } }
 </style>
 <script>
   type Row = [(string | number)[], number, number[]];
@@ -96,9 +111,24 @@ const json = JSON.stringify({ ...doc, photos: pics, base: import.meta.env.BASE_U
   document.querySelectorAll<HTMLElement>('.spec-t').forEach((root) => {
     const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
     const doc: Doc = JSON.parse($('script[type="application/json"]').textContent!), C = doc.columns, at = (id: string) => C.findIndex((c) => c.id === id);
-    const q = $<HTMLInputElement>('[data-q]'), mk = $<HTMLSelectElement>('[data-mk]'), us = $<HTMLSelectElement>('[data-us]'), vw = $<HTMLSelectElement>('[data-vw]'), dlg = $<HTMLDialogElement>('dialog');
+    const q = $<HTMLInputElement>('[data-q]'), vw = $<HTMLSelectElement>('[data-vw]'), dlg = $<HTMLDialogElement>('dialog');
     const cnt = (i: number) => { const m = new Map<string, number>(); doc.rows.forEach((r) => m.set(String(r[0][i]), (m.get(String(r[0][i])) ?? 0) + 1)); return [...m].sort((a, b) => b[1] - a[1]); };
-    cnt(at('maker')).forEach(([n, k]) => mk.add(new Option(`${n} (${k})`, n))); cnt(at('use')).forEach(([n, k]) => us.add(new Option(`${n} (${k})`, n)));
+    // 만든 곳 · 용도: 체크한 것끼리는 "또는", 두 목록 사이는 "그리고"
+    const picks = [...root.querySelectorAll<HTMLElement>('[data-ms]')].map((box) => {
+      const i = at(box.dataset.ms!), name = box.dataset.name!, on = new Set<string>();
+      box.innerHTML = `<button type="button" aria-expanded="false"><span>${name} 모두</span></button><div class="spec-pop" role="group" aria-label="${name} 고르기" hidden><div>${cnt(i).map(([n, k]) => `<label><input type="checkbox" value="${esc(n)}"><span>${esc(n)}</span><small>${k}</small></label>`).join('')}</div><p><button type="button" data-clear disabled>선택 지우기</button><button type="button" data-done>닫기</button></p></div>`;
+      const b = box.querySelector('button')!, pop = box.querySelector<HTMLElement>('.spec-pop')!, clear = box.querySelector<HTMLButtonElement>('[data-clear]')!;
+      const open = (v: boolean) => { pop.hidden = !v; b.setAttribute('aria-expanded', String(v)); if (v) { pop.style.left = '0'; const r = pop.getBoundingClientRect(), W = document.documentElement.clientWidth; pop.style.left = `${Math.max(8 - r.left, Math.min(0, W - 8 - r.right))}px`; } }; // 창이 화면 밖으로 나가지 않게 옆으로 민다
+      const sync = () => { const a = [...on]; b.firstElementChild!.textContent = !a.length ? `${name} 모두` : a.length === 1 ? a[0] : `${a[0]} 외 ${a.length - 1}`; b.classList.toggle('on', !!a.length); b.setAttribute('aria-label', a.length ? `${name}: ${a.join(', ')}` : `${name} 모두`); clear.disabled = !a.length; draw(); };
+      b.addEventListener('click', () => open(pop.hidden));
+      pop.addEventListener('change', (e) => { const c = e.target as HTMLInputElement; if (c.checked) on.add(c.value); else on.delete(c.value); sync(); });
+      clear.addEventListener('click', () => { on.clear(); pop.querySelectorAll('input').forEach((c) => (c.checked = false)); sync(); b.focus(); open(true); });
+      box.querySelector('[data-done]')!.addEventListener('click', () => { open(false); b.focus(); });
+      box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { e.stopPropagation(); open(false); b.focus(); } });
+      document.addEventListener('pointerdown', (e) => { if (!pop.hidden && !box.contains(e.target as Node)) open(false); });
+      box.addEventListener('focusout', (e) => { const t = (e as FocusEvent).relatedTarget as Node | null; if (t && !box.contains(t)) open(false); });
+      return { i, on };
+    });
     doc.views.forEach((v) => vw.add(new Option(v.label, v.id)));
     const home = at('rel'); let sort = home, dir = 1; // 처음 순서 = 출시가 이른 것부터
     const right = (t: string) => !['s', 'd', 'u'].includes(t), nowrap = (x: string | number, t: string) => t === 'd' ? String(x).length < 13 : t !== 's' && String(x).length < 18;
@@ -109,7 +139,7 @@ const json = JSON.stringify({ ...doc, photos: pics, base: import.meta.env.BASE_U
     const fig = (p: Pic) => `<figure class="chip-photo"><a class="chip-zoom" href="${doc.base}photos/chips/${esc(p.f)}" target="_blank" rel="noopener" title="크게 보기"><img src="${doc.base}photos/chips/${esc(p.f)}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}" decoding="async"></a><figcaption>${esc(p.cap)}<small>사진: <a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(p.by)}</a> · <a href="${esc(p.licUrl)}" target="_blank" rel="noopener license">${esc(p.lic)}</a> · ${esc(p.mod)}</small></figcaption></figure>`;
     function draw() {
       const v = doc.views.find((x) => x.id === vw.value)!, ix = v.cols.map(at), s = q.value.trim().toLowerCase();
-      const rows = doc.rows.filter((r) => (!only || doc.photos[String(r[0][0])]) && (!mk.value || r[0][at('maker')] === mk.value) && (!us.value || r[0][at('use')] === us.value) && (!s || r[0].some((x) => String(x).toLowerCase().includes(s))));
+      const rows = doc.rows.filter((r) => (!only || doc.photos[String(r[0][0])]) && picks.every((p) => !p.on.size || p.on.has(String(r[0][p.i]))) && (!s || r[0].some((x) => String(x).toLowerCase().includes(s))));
       const t = C[sort].type, K = new Map(rows.map((r) => [r, key(r[0][sort], t)])), nil = (x: unknown) => x === '' || (typeof x === 'number' && isNaN(x));
       rows.sort((a, b) => { const x = K.get(a)!, y = K.get(b)!; if (nil(x) || nil(y)) return +nil(x) - +nil(y); return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'ko', { numeric: true })) * dir; });
       $('thead').innerHTML = `<tr>${ix.map((i) => `<th scope="col" class="${right(C[i].type) ? 'r' : ''}" aria-sort="${i === sort ? (dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-s="${i}">${C[i].label}${i === sort ? (dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr>`;
@@ -134,6 +164,6 @@ const json = JSON.stringify({ ...doc, photos: pics, base: import.meta.env.BASE_U
     });
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !dlg.open && root.classList.contains('full')) $<HTMLButtonElement>('[data-full]').click(); });
-    q.addEventListener('input', draw); [mk, us, vw].forEach((x) => x.addEventListener('change', draw)); draw();
+    q.addEventListener('input', draw); vw.addEventListener('change', draw); draw();
   });
 </script>
