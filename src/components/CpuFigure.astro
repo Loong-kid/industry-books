@@ -1,6 +1,6 @@
 ---
-// CPU의 역사 개념도. mode: encode(명령 32비트의 칸) · pipe(다섯 단계 파이프라인과 두 가지 멈춤) · cache(주소를 세 토막으로) · p6(비순차 엔진의 방들)
-interface Props { mode: 'encode' | 'pipe' | 'cache' | 'p6' }
+// 「CPU와 모바일 AP의 역사」 개념도. mode: encode(명령 32비트의 칸) · pipe(다섯 단계 파이프라인과 두 가지 멈춤) · cache(주소를 세 토막으로) · p6(비순차 엔진의 방들) · layers(캐시의 세 층) · race(멜트다운의 시간 경주) · module(불도저 모듈과 다른 두 방식)
+interface Props { mode: 'encode' | 'pipe' | 'cache' | 'p6' | 'layers' | 'race' | 'module' }
 const { mode } = Astro.props;
 const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
 const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="qf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
@@ -43,6 +43,34 @@ if (mode === 'encode') {
   ['0번 묶음', '1번 묶음', '2번 묶음', '63번 묶음'].forEach((t, i) => { const y = y0 + i * 26 + (i === 3 ? 12 : 0), on = i === 2; svg += T(150, y + 16, t, on ? 'sm acc' : 'sm', 'end'); for (let k = 0; k < 8; k++) svg += R(160 + k * 56, y, 52, 21, on ? (k === 5 ? 'qf-chip' : 'qf-key') : 'qf-box', 3); if (on) svg += T(160 + 5 * 56 + 26, y + 15, '맞음', 'xs on', 'middle'); });
   svg += T(150, y0 + 88, '⋮', 'sm', 'end') + arrow(385, 68, 385, 150, 'qf-acc', 'qf-ha') + arrow(120, 68, 150, 98, 'qf-hot', 'qf-hh') + T(8, 92, '여덟 칸의 꼬리표와', 'xs hot') + T(8, 106, '한꺼번에 견준다', 'xs hot');
   cap = '칸 하나에 64바이트가 들어간다. 64묶음 × 8칸 × 64바이트 = 32KB. 메모리 전체를 뒤지지 않고 여덟 칸만 보면 있는지 없는지 안다.';
+} else if (mode === 'layers') {
+  vb = '0 0 640 304'; aria = '코어마다 작은 L1과 L2가 붙어 있고, 네 코어가 큰 L3 하나를 함께 쓰며, 그 아래 메모리가 있다';
+  for (let i = 0; i < 4; i++) { const x = 92 + i * 88; svg += R(x, 10, 78, 40, 'qf-hotbox') + T(x + 39, 35, `코어 ${i + 1}`, 'b', 'middle') + L(x + 39, 50, x + 39, 60) + R(x + 22, 60, 34, 22, 'qf-chip', 4) + T(x + 39, 75, 'L1', 'xs on', 'middle') + L(x + 39, 82, x + 39, 92) + R(x + 8, 92, 62, 34, 'qf-key', 4) + T(x + 39, 113, 'L2', 'b', 'middle') + L(x + 39, 126, x + 39, 142); }
+  svg += R(92, 142, 342, 54, 'qf-key') + T(263, 174, 'L3', 'b', 'middle') + L(263, 196, 263, 226) + L(20, 211, 620, 211, 'qf-grid') + R(92, 226, 342, 64, 'qf-box') + T(263, 263, '메모리(D램)', 'b', 'middle');
+  svg += T(12, 82, '코어마다', 'sm') + T(12, 98, '따로', 'sm') + T(12, 166, '여럿이', 'sm') + T(12, 182, '함께', 'sm') + T(12, 256, '칩 밖', 'sm');
+  ([[76, '32KB', '4박자'], [114, '512KB', '12박자'], [174, '16MB', '47박자'], [263, '16GB', '약 376박자']] as [number, string, string][]).forEach(([y, a, b]) => { svg += T(456, y, a, 'sm') + T(530, y, b, 'b'); });
+  cap = '젠 3의 숫자로 그렸다(코어는 넷만). 아래로 갈수록 크고 멀고 느리다. 네모의 크기는 실제 비율이 아니다. 실제로는 L3가 L1의 512배다.';
+} else if (mode === 'race') {
+  vb = '0 0 640 262'; aria = '비밀 읽기가 먼저 끝나 다음 명령들이 배열을 읽고, 권한 검사가 늦게 끝나 모두 지우지만 캐시의 흔적은 남는다';
+  const row = (i: number) => 34 + i * 38, nm = ['① 비밀 한 글자 읽기', '권한 검사', '② 4,096을 곱하기', '③ 배열의 그 칸 읽기', '캐시'];
+  nm.forEach((t, i) => { svg += T(8, row(i) + 18, t, i === 1 ? 'sm hot' : 'sm'); });
+  svg += T(176, 20, '시간 →', 'xs') + R(176, row(0), 76, 27, 'qf-key', 4) + T(214, row(0) + 18, "'T' = 84", 'xs', 'middle');
+  svg += R(176, row(1), 288, 27, 'qf-hotbox', 4) + T(320, row(1) + 18, '이 프로그램이 읽어도 되나? 확인하는 중', 'xs', 'middle');
+  svg += R(256, row(2), 62, 27, 'qf-key', 4) + T(287, row(2) + 18, '344,064', 'xs', 'middle') + R(322, row(3), 116, 27, 'qf-key', 4) + T(380, row(3) + 18, '84번 칸을 가져온다', 'xs', 'middle');
+  svg += R(438, row(4), 194, 27, 'qf-chip', 4) + T(535, row(4) + 18, '84번 칸이 남아 있다', 'xs on', 'middle');
+  svg += `<path class="qf-dash" d="M466 24 V${row(4) - 6}"/>` + T(474, row(0) + 10, '안 된다!', 'sm hot') + T(474, row(0) + 27, '①②③의 결과를 지운다', 'sm') + T(474, row(2) + 18, '레지스터는 깨끗하다', 'sm') + T(176, 250, '검사가 끝나기 전에 ②와 ③이 끼어들 틈이 있다. 지우개는 캐시까지 닿지 않는다.', 'sm');
+  cap = '멜트다운의 세 명령을 시간 순으로 놓았다. 막대 길이는 어림이다. 비밀이 다른 글자였다면 다른 칸이 남았을 것이다.';
+} else if (mode === 'module') {
+  vb = '0 0 640 318'; aria = '하이퍼스레딩 코어 하나, 불도저 모듈 하나, 독립 코어 둘이 해석기, 정수 장치, 부동소수점 장치, L2를 어떻게 나누거나 따로 두는지 견준 그림';
+  const parts = ['앞단(해석기)', '정수 장치 · L1D', '부동소수점', 'L2 캐시'];
+  const col = (x: number, t: string, s: string, split: boolean[]) => {
+    svg += T(x + 98, 18, t, 'b', 'middle') + R(x, 60, 196, 208, 'qf-area', 8) + T(x + 50, 40, '일 A', 'sm acc', 'middle') + T(x + 146, 40, '일 B', 'sm acc', 'middle') + arrow(x + 50, 44, x + 50, 58) + arrow(x + 146, 44, x + 146, 58);
+    parts.forEach((q, i) => { const y = 70 + i * 48; if (split[i]) [0, 1].forEach((k) => { svg += R(x + 8 + k * 92, y, 88, 40, 'qf-key', 4) + T(x + 52 + k * 92, y + 25, q, 'xs', 'middle'); }); else svg += R(x + 8, y, 180, 40, 'qf-hotbox', 4) + T(x + 98, y + 25, q, 'xs', 'middle'); });
+    svg += T(x + 98, 288, s, 'sm', 'middle');
+  };
+  col(8, '하이퍼스레딩 코어 1개', '모두 나눠 쓴다', [false, false, false, false]); col(222, '불도저 모듈 1개', '정수 쪽만 따로', [false, true, false, false]); col(436, '독립 코어 2개', '모두 따로', [true, true, true, true]);
+  svg += R(170, 300, 14, 12, 'qf-hotbox', 2) + T(190, 311, '둘이 나눠 쓰는 것', 'xs') + R(330, 300, 14, 12, 'qf-key', 2) + T(350, 311, '저마다 갖는 것', 'xs');
+  cap = '일 두 개를 동시에 돌리는 세 가지 방법. 불도저는 가운데 길을 골랐다. 그런데 운영체제와 상자에는 "코어 두 개"로 적었다.';
 } else {
   vb = '0 0 640 300'; aria = '명령이 순서대로 들어와 이름이 바뀌고, 대기소에서 준비된 것부터 실행 장치로 나가고, 재정렬 버퍼에서 다시 순서대로 확정된다';
   const bx = (x: number, y: number, w: number, h: number, t: string, s: string, c = 'qf-key') => R(x, y, w, h, c) + T(x + w / 2, y + h / 2 - 3, t, 'b', 'middle') + T(x + w / 2, y + h / 2 + 14, s, 'xs', 'middle');

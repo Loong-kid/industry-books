@@ -1,0 +1,79 @@
+---
+// 「CPU와 모바일 AP의 역사」 39장: 지운 계산이 캐시에 남긴 흔적으로 글자 하나를 알아내는 세 단계(비우기 → 몰래 읽기 → 시간 재기)를 따라간다.
+---
+<div class="sim" id="csp-sim">
+  <div class="sim-head"><span class="tag">따라가기</span><h4>캐시 발자국으로 글자 하나 알아내기</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>비밀 글자(공격자는 모른다)<output></output><select id="csp-k"></select></label>
+      <label>칩과 대책<output></output><select id="csp-d"><option value="0">대책 없음</option><option value="1">권한 검사를 끝낸 뒤에만 읽는 칩</option><option value="2">1,000박자 단위로만 재는 무딘 시계</option></select></label>
+    </div>
+    <div class="csp-btns"><button type="button" id="csp-n"></button><button type="button" id="csp-r">처음으로</button></div>
+    <p class="csp-msg" id="csp-m" aria-live="polite"></p>
+    <svg viewBox="0 0 400 232" role="img" aria-label="배열 256칸을 16줄 16칸으로 늘어놓고 칸마다 읽는 데 걸린 시간을 색으로 나타낸 그림"><g id="csp-g"></g></svg>
+    <div class="sim-out">
+      <div><span>가장 빨리 돌아온 칸</span><strong id="csp-o1"></strong></div>
+      <div><span>그 칸 · 나머지 칸의 시간</span><strong id="csp-o2"></strong></div>
+      <div><span>공격자가 짐작한 글자</span><strong id="csp-o3"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>버튼을 세 번 눌러 보자. 비밀 글자는 화면 어디에도 전해지지 않았는데, 한 칸의 <strong>시간</strong>이 그 글자를 말해 준다.</li>
+      <li>글자를 바꿔 다시 해 보자. 빨라지는 칸의 번호가 곧 글자의 번호다. T는 84번, A는 65번이다.</li>
+      <li>"권한 검사를 끝낸 뒤에만 읽는 칩"으로 바꾸자. 두 번째 단계에서 아무 칸도 캐시에 들어오지 않는다. 멜트다운이 통하지 않는 칩이다.</li>
+      <li>"무딘 시계"로 바꾸자. 흔적은 남았는데 시계가 200박자와 400박자를 가리지 못한다. 2018년 브라우저들이 먼저 쓴 대책이 이것이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">시간은 멜트다운 논문의 그림을 본떠, 캐시에 있으면 약 210박자, 없으면 390~510박자로 지어낸 값이다. 실제 공격은 잡음 때문에 같은 일을 여러 번 되풀이하고, 시계가 무뎌도 되풀이해 재거나 다른 시계를 만들어 돌아가는 방법이 있다. 원리를 보이는 그림이며 실제로 메모리를 읽지는 않는다.</p>
+</div>
+<style is:global>
+  #csp-sim select { grid-column: 1 / -1; margin-top: .3rem; padding: .25rem .4rem; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; max-width: 100%; }
+  #csp-sim .csp-btns { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+  #csp-sim .csp-btns button { padding: .35rem .8rem; font: inherit; font-size: .9rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #csp-sim .csp-btns button:first-child { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  #csp-sim .csp-btns button:disabled { opacity: .45; cursor: default; }
+  #csp-sim .csp-msg { min-height: 5em; margin: .8rem 0; line-height: 1.65; }
+  #csp-sim svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+  #csp-sim svg text { font-family: var(--sans); font-size: 9.5px; fill: var(--ink-3); }
+  #csp-sim svg text.on { fill: var(--bg); font-weight: 700; }
+  #csp-sim svg rect { stroke: var(--line); stroke-width: .7; }
+</style>
+<script>
+  const root = document.getElementById('csp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const K = $('csp-k') as HTMLSelectElement, D = $('csp-d') as HTMLSelectElement, N = $('csp-n') as HTMLButtonElement;
+    for (let c = 65; c <= 90; c++) K.add(new Option(`${String.fromCharCode(c)} (${c}번)`, String(c)));
+    K.value = '84';
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; $('csp-g').appendChild(e); };
+    let st = 0;
+    const miss = (i: number) => 390 + (i * 73) % 61 + ((i * 37) % 23 === 0 ? 60 : 0);
+    function draw() {
+      const k = +K.value, d = +D.value, left = d !== 1, ch = String.fromCharCode(k);
+      const t = Array.from({ length: 256 }, (_, i) => { const v = left && i === k ? 210 : miss(i); return d === 2 ? Math.floor(v / 1000) * 1000 : v; });
+      const min = Math.min(...t), found = st === 3 && left && d !== 2;
+      N.textContent = ['① 캐시 비우기', '② 금지된 글자를 읽는 세 명령', '③ 256칸의 시간 재기', '끝'][st]; N.disabled = st === 3;
+      $('csp-m').textContent = [
+        '공격자는 자기 배열을 하나 갖고 있다. 0번부터 255번까지 256칸이고, 칸 사이는 4,096바이트씩 떨어져 있다. 지금 무엇이 캐시에 있는지는 모른다.',
+        '배열 256칸을 캐시에서 모두 내쫓았다. 이제 어느 칸을 읽어도 메모리까지 가야 하니 똑같이 느리다.',
+        left ? '금지된 글자를 읽고, 4,096을 곱하고, 배열의 그 자리를 읽는 세 명령을 넣었다. 칩은 권한 검사가 끝나기 전에 셋을 미리 해 버렸다. 검사에서 걸리자 결과를 지웠지만 배열 한 칸은 캐시에 들어왔다. 그림의 점선 칸이다. 공격자의 눈에는 아직 보이지 않는다.' : '같은 세 명령을 넣었지만 칩은 권한 검사가 끝날 때까지 첫 글자를 내주지 않았다. 뒤의 두 명령은 재료가 없어 시작하지 못했다. 캐시에 들어온 칸이 없다.',
+        found ? `0번부터 255번까지 차례로 읽으며 시간을 쟀다. 나머지는 모두 390박자 이상인데 ${k}번만 ${t[k]}박자다. 이 칸은 이미 캐시에 있었다. 그러므로 비밀 글자의 번호는 ${k}, 곧 "${ch}"다.` : d === 2 ? '시간을 쟀지만 시계의 눈금이 1,000박자다. 210박자도 400박자도 똑같이 "0"으로 보인다. 흔적은 있는데 읽을 수가 없다.' : '시간을 쟀지만 256칸이 모두 비슷하게 느리다. 남은 흔적이 없으니 알아낼 것도 없다.'][st];
+      $('csp-g').replaceChildren();
+      for (let r = 0; r < 16; r++) el('text', { x: 24, y: 13 + r * 13.6, 'text-anchor': 'end' }, String(r * 16));
+      for (let i = 0; i < 256; i++) {
+        const x = 30 + (i % 16) * 23, y = 4 + Math.floor(i / 16) * 13.6, hot = found && i === k;
+        el('rect', { x, y, width: 21.5, height: 12, rx: 2, fill: st < 3 ? 'var(--bg)' : hot ? 'var(--qday)' : 'var(--accent)', 'fill-opacity': st < 3 || hot ? 1 : d === 2 ? 0.25 : ((t[i] - 340) / 260).toFixed(2) });
+        if (st === 2 && left && i === k) el('rect', { x, y, width: 21.5, height: 12, rx: 2, fill: 'none', style: 'stroke:var(--qday);stroke-width:2;stroke-dasharray:3 2' });
+        if (hot) el('text', { x: x + 10.7, y: y + 9.4, 'text-anchor': 'middle', class: 'on' }, String(i));
+      }
+      const wait = '아직 재지 않았다';
+      $('csp-o1').textContent = st < 3 ? wait : found ? `${k}번` : '가릴 수 없다';
+      $('csp-o2').textContent = st < 3 ? wait : found ? `${min} · 390~510박자` : d === 2 ? '모두 0' : '모두 390~510박자';
+      $('csp-o3').textContent = st < 3 ? wait : found ? ch : '모른다';
+    }
+    N.addEventListener('click', () => { if (st < 3) st++; draw(); });
+    $('csp-r').addEventListener('click', () => { st = 0; draw(); });
+    [K, D].forEach((e) => e.addEventListener('input', () => { st = 0; draw(); }));
+    draw();
+  }
+</script>

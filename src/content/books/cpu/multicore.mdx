@@ -50,15 +50,15 @@ asOf: 2026-12-17
 | 2011 | 톡(32nm) | 샌디브리지 | 칩 안 그래픽, 링 버스, AVX |
 | 2012 | 틱(22nm) | 아이비브리지 | 3D 트랜지스터(핀펫) |
 | 2013 | 톡(22nm) | 하스웰 | 전압 조정기 통합, AVX2 |
-| 2014 | 틱(14nm) | 브로드웰 | 늦어짐(18장) |
+| 2014 | 틱(14nm) | 브로드웰 | 늦어짐(39장) |
 
 출처: 위키백과 틱톡 · 인텔 마이크로아키텍처 목록, 이 책 정리.[^ticktock][^uarch] 공정 쪽 이야기(high-k 금속 게이트 · 핀펫)는 「반도체 미세화의 역사」 9 · 11장에 있다.
 
-네할렘(2008)은 AMD가 옵테론에서 먼저 한 일, 곧 메모리 컨트롤러를 칩 안에 넣고 칩끼리 직통으로 잇는 일을 인텔도 했다(15장). 첫 코어 i7-920(2008-11, 4코어 2.66GHz, 45nm, 7억 3,100만 개, 263mm², 130W)의 1,000개 묶음 값은 284달러였다.[^bloomfield] 샌디브리지(2011)는 그래픽을 같은 칩 안에 넣고 코어 · 그래픽 · 캐시를 고리 모양 버스로 이었다. 코어 i7-2600K(2011-01, 4코어 3.4GHz, 95W)가 317달러였다.[^snb] 오래 쓰인 칩으로 지금도 회자된다.
+네할렘(2008)은 AMD가 옵테론에서 먼저 한 일, 곧 메모리 컨트롤러를 칩 안에 넣고 칩끼리 직통으로 잇는 일을 인텔도 했다(15장). 첫 코어 i7-920(2008-11, 4코어 2.66GHz, 45nm, 7억 3,100만 개, 263mm², 130W)의 1,000개 묶음 값은 284달러였다.[^bloomfield] 캐시도 이때 오늘의 모양을 갖췄다. 10장에서 본 세 층 가운데 L1과 L2는 코어마다 따로 두고, L3 8MB 하나를 네 코어가 함께 썼다.[^wikicache] 샌디브리지(2011)는 그래픽을 같은 칩 안에 넣고 코어 · 그래픽 · 캐시를 고리 모양 버스로 이었다. 코어 i7-2600K(2011-01, 4코어 3.4GHz, 95W)가 317달러였다.[^snb] 오래 쓰인 칩으로 지금도 회자된다.
 
 <Box kind="money">
 
-**2009년 반독점 합의.** 2009년 11월 12일 인텔과 AMD는 모든 반독점 · 특허 분쟁을 끝내는 합의를 발표했다. 인텔이 AMD에 12억 5천만 달러를 주고, 새 5년 교차 라이선스를 맺고, PC 회사에 AMD를 배제하는 조건으로 할인을 주는 행위를 그만두기로 했다.[^settle] 같은 해 AMD는 공장을 떼어 내 아랍에미리트 자본과 함께 글로벌파운드리스를 세웠다. AMD는 설계만 하는 회사로 가는 첫걸음을 뗐고, 이 결정이 2019년 TSMC 7나노로 가는 길을 열었다(19장).
+**2009년 반독점 합의.** 2009년 11월 12일 인텔과 AMD는 모든 반독점 · 특허 분쟁을 끝내는 합의를 발표했다. 인텔이 AMD에 12억 5천만 달러를 주고, 새 5년 교차 라이선스를 맺고, PC 회사에 AMD를 배제하는 조건으로 할인을 주는 행위를 그만두기로 했다.[^settle] 같은 해 AMD는 공장을 떼어 내 아랍에미리트 자본과 함께 글로벌파운드리스를 세웠다. AMD는 설계만 하는 회사로 가는 첫걸음을 뗐고, 이 결정이 2019년 TSMC 7나노로 가는 길을 열었다(40장).
 
 </Box>
 
@@ -124,5 +124,6 @@ POWER4(2001)를 첫 상용 듀얼 코어 칩으로 보는 정리는 이 책이 �
 [^ticktock]: Wikipedia, "Tick–tock model". https://wikipedia.com/wiki/Intel_Tick-Tock
 [^uarch]: Wikipedia, "List of Intel CPU microarchitectures". https://www.wikipedia.com/wiki/List_of_Intel_CPU_microarchitectures
 [^bloomfield]: Wikipedia, "Bloomfield (microprocessor)"(i7-920 2008-11-17, 284달러 1,000개 묶음, 130W, 7억 3,100만 개, 263mm², 45nm). https://en.wikipedia.org/wiki/Bloomfield_(microprocessor)
+[^wikicache]: Wikipedia, "CPU cache"(2008년 코어 i7의 8MB L3를 모든 코어가 공유). https://en.wikipedia.org/wiki/CPU_cache
 [^snb]: Wikipedia, "Sandy Bridge"(i7-2600K 2011-01-09, 317달러, 95W, 32nm). https://en.wikipedia.org/wiki/Sandy_Bridge
 [^settle]: AMD · Intel, "AMD and Intel Announce Settlement of All Antitrust and IP Disputes"(2009-11-12, 12억 5천만 달러). https://ir.amd.com/news-events/press-releases/detail/321/amd-and-intel-announce-settlement-of-all-antitrust-and-ip-disputes

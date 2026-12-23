@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { books } from '../data/books';
+import cpuSpec from '../data/specs/cpu.json';
+import gpuSpec from '../data/specs/gpu.json';
+import aiSpec from '../data/specs/gpuai.json';
 const base = import.meta.env.BASE_URL;
 const all = await getCollection('chapters');
 const shelves = [...new Set(books.map((b) => b.shelf))];
@@ -54,7 +57,19 @@ const stats = Object.fromEntries(books.map((b) => {
       return (
         <section class="shelf-group">
           <h2>{sh}</h2>
-          {g.main.length > 0 && <div class="book-grid">{g.main.map(card)}</div>}
+          {g.main.length > 0 && (
+            <div class="book-grid">
+              {sh === '반도체' && (
+                <a class="book-card" href={`${base}chips/`}>
+                  <span class="eyebrow">비교표 모음</span>
+                  <h3>반도체 제품 리스트</h3>
+                  <p class="sub">CPU · GPU 탭에서 실제 제품의 사양 · 공정 · 전력 · 값을 찾아 견준다</p>
+                  <p class="meta">CPU {cpuSpec.rows.length}개 · GPU {gpuSpec.rows.length}개 · AI 가속기 {aiSpec.rows.length}개</p>
+                </a>
+              )}
+              {g.main.map(card)}
+            </div>
+          )}
           {g.subs.map((sg) => (
             <div class="shelf-sub">
               <h3 class="shelf-sub-title">{sg.name}</h3>

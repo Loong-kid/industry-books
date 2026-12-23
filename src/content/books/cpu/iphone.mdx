@@ -1,0 +1,117 @@
+---
+title: "첫 아이폰: 412MHz와 인텔의 거절"
+part: p6
+order: 24
+question: "2007년 첫 아이폰에는 어떤 칩이 들어갔고, 그 자리를 얻을 수 있었던 인텔은 왜 거절했나?"
+goals:
+  - "첫 아이폰부터 아이폰 3GS까지의 칩(삼성 S5L8900 · S5PC100)의 사양을 안다"
+  - "첫 아이폰 칩이 클럭을 낮춰 돌린 까닭을 와트당 성능의 관점에서 안다"
+  - "인텔이 아이폰 칩을 거절한 경위와 그 뒤 스마트폰 물량이 얼마나 커졌는지 안다"
+status: draft
+updated: 2026-12-20
+asOf: 2026-12-20
+---
+
+2007년 1월 스티브 잡스가 무대에서 꺼낸 첫 아이폰은 "인터넷 통신기"이자 "휴대전화"이자 "아이팟"이었다. 화면 전체가 터치로 움직였고, 진짜 웹 브라우저가 들어 있었다. 그 모든 것을 돌린 칩은 애플이 만든 것이 아니었다. 삼성이 설계하고 만든 ARM 칩이었다.[^a4wiki]
+
+이 장은 그 칩과, 그 자리를 얻을 수 있었던 인텔의 선택을 본다. 인텔이 뒤늦게 뛰어든 10년은 27장에서 따로 다룬다.
+
+## S5L8900
+
+첫 아이폰의 칩 이름은 S5L8900이다. 삼성의 90나노 공정으로 만들었고, CPU는 ARM1176JZF-S 코어 하나였다.[^early][^anand2782]
+
+| 항목 | 첫 아이폰(2007) 칩 |
+|---|---|
+| 설계 · 제조 | 삼성 |
+| 공정 | 90nm |
+| CPU | ARM1176JZF-S 1코어, 412MHz(최대 667MHz급 코어를 낮춰 씀) |
+| GPU | 이매지네이션 파워VR MBX 라이트 |
+| 메모리 | 128MB, 칩과 같은 패키지에 적층 |
+| 배터리 | 1,400mAh · 5.18Wh |
+
+출처: 위키백과 · 아난드텍 · 인포메이션위크 · 맥월드.[^early][^anand2782][^infoweek][^macworld-batt] <Claim level="press" />
+
+눈에 띄는 숫자는 412MHz다. 이 코어는 667MHz까지 돌릴 수 있었는데 애플은 전력을 아끼려고 클럭을 낮춰 썼다.[^anand2782] 같은 해 PC용 코어 2가 3GHz 언저리였으니 7분의 1이다. 18장에서 본 대로 클럭을 낮추면 전압을 함께 낮출 수 있어 전력은 클럭보다 더 크게 준다. 5.18와트시 배터리로 하루를 버텨야 하는 기계에서 그 선택은 당연했다. **스마트폰은 처음부터 성능이 아니라 와트당 성능의 싸움**이었다.
+
+GPU가 따로 들어 있었다는 점도 중요하다. 아이폰의 화면은 손가락을 따라 부드럽게 미끄러져야 했다. 그 움직임은 CPU가 아니라 파워VR GPU가 그렸다. 첫날부터 아이폰은 CPU 하나가 아니라 SoC였다(19장).
+
+## 3G에서 3GS로
+
+이듬해 아이폰 3G는 3G 통신을 더했지만 칩은 크게 바뀌지 않았다. 큰 도약은 2009년 아이폰 3GS였다. 삼성 S5PC100으로 바꿔 CPU가 코텍스-A8(600MHz)이 됐다(23장).[^ing][^appins-3gs] 한 클럭에 명령어 두 개를 내보내는 코어에 클럭도 1.5배가 되어, 애플은 3GS의 S가 속도(Speed)를 뜻한다고 했다.
+
+| 기기 | 해 | 칩 | CPU | 공정 |
+|---|---|---|---|---|
+| 아이폰 | 2007 | 삼성 S5L8900 | ARM1176 412MHz | 90nm |
+| 아이폰 3GS | 2009 | 삼성 S5PC100 | 코텍스-A8 600MHz | (확인 못 함) |
+| 아이폰 4 | 2010 | 애플 A4(삼성 제조) | 코텍스-A8 800MHz | 45nm |
+
+출처: 위키백과 · 인게니외렌.[^early][^ing][^a4wiki] S5PC100의 공정은 확인하지 못했다. <Claim level="press" />
+
+처음 세 아이폰의 칩은 삼성이 설계했다. 애플이 직접 설계한 첫 칩은 2010년 아이패드와 아이폰 4의 A4다.[^a4wiki] 애플이 어떻게 칩 회사가 되었는지는 26장에서 본다.
+
+## 인텔의 거절
+
+인텔은 이 자리를 얻을 수 있었다. 2013년 5월 퇴임을 앞둔 인텔 CEO 폴 오텔리니는 미국 잡지 「애틀랜틱」 인터뷰에서, 애플이 아이폰에 인텔 칩을 쓰려 했지만 애플이 제시한 값이 인텔이 예상한 원가보다 낮아 거절했다고 말했다. 그는 "직감을 따랐어야 했다"고 했고, 실제 물량은 누구의 예측보다도 100배 많았다고 덧붙였다.[^appleinsider][^stratechery] <Claim level="press" />
+
+인텔이 거절한 이유는 단순했다. 인텔은 PC 칩 하나에 수백 달러를 받으며 높은 이익률을 누렸다. 수십 달러짜리 휴대전화 칩은 그 구조에 맞지 않았다.[^stratechery] 게다가 그 무렵 인텔에는 아이폰에 맞는 저전력 칩이 없었다. 1년 전 ARM 칩 사업(엑스스케일)을 팔았고(23장), x86 저전력 칩 아톰은 2008년에야 나온다(27장).
+
+## 100배의 물량
+
+오텔리니가 말한 물량은 이랬다. 아이폰은 2016년 한 해에 2억 1,500만 대가 팔렸다. 그해가 아이폰 출하가 처음으로 줄어든 해였는데도 그랬다.[^cw2016] 2025년 애플은 아이폰 2억 4,780만 대를 출하해 처음으로 연간 1위가 됐다.[^idc2025] 안드로이드 폰까지 합친 세계 스마트폰 시장은 2025년 12억 6천만 대였다.
+
+이 물량이 ARM 생태계를 키웠다. 칩 하나의 로열티가 센트 단위라도(21장) 수십억 개가 쌓이면 큰돈이 되고, 그 돈으로 ARM은 더 좋은 코어를 설계했다. 반대로 인텔은 지구에서 가장 많이 팔리는 컴퓨터에서 자리를 얻지 못했다.
+
+<Box kind="mobile">
+
+**AP 계산서: 2007년 칩 한 장.** 첫 아이폰 칩은 ARM1176 코어 하나를 412MHz로 돌리고 메모리 128MB를 같은 패키지에 얹었다. 배터리는 5.18Wh였다.[^anand2782][^macworld-batt] 20장의 ARM1(8MHz)과 비교하면 22년 만에 클럭이 약 50배가 됐다. 칩 넓이는 이 장이 읽은 자료에서 확인하지 못했다. 38장에서는 2007년 칩을 계산서에 넣지 않고, 넓이가 공개된 2010년 A4(53.3mm², 26장)부터 원가를 셈한다.
+
+</Box>
+
+<Box kind="check">
+
+"애플의 제안 값이 인텔의 예상 원가보다 낮았다"는 설명은 인터뷰를 옮긴 보도에 기댄다. S5L8900의 넓이와 S5PC100의 공정은 확인하지 못했다. 3GS의 S가 속도를 뜻한다는 애플의 설명은 널리 알려졌지만 1차 자료로 확인하지 않았다(부록 D).
+
+</Box>
+
+<Box kind="summary">
+
+1. 첫 아이폰(2007)의 칩은 삼성이 설계 · 제조한 S5L8900으로, ARM1176 코어를 412MHz로 낮춰 돌리고 파워VR GPU와 128MB 메모리를 함께 담았다.
+2. 클럭을 낮춘 것은 5.18Wh 배터리로 하루를 버티기 위해서였다. 스마트폰은 처음부터 와트당 성능의 싸움이었다.
+3. 2009년 아이폰 3GS는 코텍스-A8(600MHz)로 올라섰다. 처음 세 아이폰의 칩은 삼성 설계였고, 애플 첫 자체 칩은 2010년 A4다.
+4. 인텔은 애플의 제시 가격이 예상 원가보다 낮아 아이폰 칩을 거절했고, 오텔리니는 2013년 이를 후회했다.
+5. 아이폰은 2016년 2억 1,500만 대, 2025년 2억 4,780만 대가 팔렸다. 이 물량이 ARM 생태계를 키웠다.
+
+</Box>
+
+<Quiz
+  q="첫 아이폰 칩이 코어의 최고 클럭(667MHz급)보다 낮은 412MHz로 돌았던 까닭은?"
+  choices={['삼성 공장의 수율이 나빠서', '전압과 전력을 낮춰 작은 배터리로 하루를 버티기 위해', '당시 iOS가 412MHz보다 빠른 클럭을 아직 지원하지 못해서', '인텔과의 계약 조건 때문에']}
+  answer={1}
+  why="클럭을 낮추면 전압도 낮출 수 있어 전력이 클럭보다 크게 준다(18장). 5.18Wh 배터리로 하루를 버텨야 했기 때문에 와트당 성능을 택한 것이다."
+/>
+
+<Quiz
+  q="애플이 직접 설계한 첫 아이폰용 칩은?"
+  choices={['S5L8900', 'S5PC100', 'A4', 'A7']}
+  answer={2}
+  why="첫 아이폰(S5L8900)과 아이폰 3GS(S5PC100)까지 처음 세 아이폰의 칩은 삼성이 설계했다. 애플이 설계한 첫 칩은 2010년 아이패드와 아이폰 4의 A4다. A7은 첫 64비트 칩이다."
+/>
+
+<Quiz
+  q="오텔리니가 밝힌 인텔의 아이폰 칩 거절 이유로 맞는 것은?"
+  choices={['애플이 ARM 명령어를 고집해서', '애플이 제시한 값이 인텔이 예상한 원가보다 낮아서', '미국 정부가 수출을 막아서', '인텔 공장의 생산 능력이 아이폰 물량에 모자라서']}
+  answer={1}
+  why="오텔리니는 애플이 제시한 칩 값이 인텔이 예상한 원가보다 낮아 거절했고, 실제 물량은 예측의 100배였다며 직감을 따랐어야 했다고 말했다."
+/>
+
+[^a4wiki]: Wikipedia, "Apple A4"(애플이 처음 직접 설계한 SoC, 처음 세 아이폰의 칩은 삼성 설계, 삼성 45nm, 53.3mm², 아이폰 4에서 800MHz). https://en.wikipedia.org/wiki/Apple_A4
+[^early]: Wikipedia, "Early iPhone systems-on-chip"(S5L8900 ARM1176 · 90nm · 약 412MHz, 파워VR MBX 라이트). https://en.wikipedia.org/wiki/Early_iPhone_systems-on-chip
+[^anand2782]: AnandTech, 아이폰 3GS 분석(2009, 첫 아이폰 ARM1176JZF-S는 667MHz까지 가능하나 낮춰 씀, 128MB 같은 패키지, 3GS 코텍스-A8). https://anandtech.com/print/2782
+[^infoweek]: InformationWeek, "Under the Hood: Inside The Apple iPhone"(2007, 3단 적층 패키지). https://www.informationweek.com/it-leadership/under-the-hood-inside-the-apple-iphone
+[^macworld-batt]: Macworld, "iPhone battery capacities compared"(첫 아이폰 1,400mAh · 5.18Wh). https://www.macworld.com/article/678413/iphone-battery-capacities-compared-all-iphones-battery-life-in-mah-and-wh.html
+[^ing]: Ingeniøren(덴마크어), "Samsung runder en gigahertz med ny processor til smartphone"(2009-07, 아이폰 3GS의 S5PC100 600MHz). https://ing.dk/artikel/samsung-runder-en-gigahertz-med-ny-processor-til-smartphone
+[^appins-3gs]: AppleInsider 포럼, "A closer look at iPhone 3G S Cortex-A8 ARM and PowerVR chips". https://forums.appleinsider.com/discussion/99087
+[^appleinsider]: AppleInsider, "Intel chips could have powered first iPhone, CEO Otellini says"(2013-05-16). https://appleinsider.com/articles/13/05/16/intel-chips-could-have-powered-first-iphone-ceo-otelini-says
+[^stratechery]: Stratechery, "Paul Otellini's Intel"(2013, 마진 구조 해설). https://stratechery.com/2013/paul-otellinis-intel/
+[^cw2016]: Computerworld, "First-ever down year for Apple in a 'roller coaster' market, IDC says"(2016년 아이폰 2억 1,500만 대, 7% 감소). https://www.computerworld.com/article/3164261/apple-and-samsung-see-smartphone-declines-in-full-year-2016.html
+[^idc2025]: GSMArena, "IDC: Smartphone shipments up 2.3% in Q4 2025, Apple is the clear winner". https://www.gsmarena.com/idc_smartphone_shipments_up_23_in_q4_2025_apple_is_the_clear_winner_-news-71096.php

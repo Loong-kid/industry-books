@@ -1,0 +1,130 @@
+---
+title: "화웨이 기린: 제재 속에서 다시 만든 칩"
+part: p7
+order: 32
+question: "미국 제재로 TSMC를 잃은 화웨이는 어떻게 3년 만에 중국 공장에서 만든 7나노 칩으로 돌아왔고, 그 칩은 어디까지 따라왔나?"
+goals:
+  - "2020년 9월 15일 제재 시한과 마지막 TSMC 칩 기린 9000의 사연을 안다"
+  - "2023년 기린 9000s가 SMIC 7나노(N+2)로 만들어졌다는 분해 분석의 내용을 안다"
+  - "기린 9020 · 9030과 SMIC N+3이 업계 선두와 얼마나 떨어져 있는지에 대한 엇갈린 평가를 안다"
+status: draft
+updated: 2026-12-20
+asOf: 2026-12-20
+---
+
+2023년 8월 말, 화웨이는 예고도 없이 새 폰 메이트 60 프로를 팔기 시작했다. 사양표에는 칩 이름조차 없었다. 며칠 뒤 캐나다의 분해 분석 회사 테크인사이츠가 폰을 뜯어 결과를 내놓았다. 안에 든 칩 기린 9000s는 중국 SMIC가 7나노급 공정(N+2)으로 만든 칩이었다.[^ti-9000s] 미국이 3년 넘게 막아 온 바로 그 수준의 칩이 중국 공장에서 나온 것이다.
+
+이 장은 그 3년의 공백과 그 뒤를 본다. 화웨이는 자기 폰이라는 확실한 고객을 가진 칩 회사였고(25장), 그 점이 제재를 견디게 했다. 그러나 공정에서는 아직 업계 선두와 몇 세대 떨어져 있다.
+
+## 하이실리콘과 기린
+
+화웨이의 칩 설계 자회사는 하이실리콘이다. 하이실리콘은 2010년대 기린이라는 이름으로 화웨이 폰용 AP를 만들었고, 다른 칩 회사들처럼 ARM 코어와 ARM 말리 GPU를 사서 쓰고 TSMC에서 칩을 찍었다. 2019년 무렵 기린은 퀄컴 · 애플과 비슷한 시기에 TSMC 최신 공정을 쓰는 몇 안 되는 칩이었다. 2020년 화웨이는 기린 990을 P40에, 5나노 기린 9000을 메이트 40에 넣었다.[^itpro-0915]
+
+## 2020년 9월 15일
+
+2019년 미국은 화웨이를 수출 제한 명단에 올렸다. 그래도 TSMC는 한동안 기린 칩을 만들 수 있었다. 2020년 미국은 규정을 바꿔, 미국 기술이 들어간 장비로 만든 칩을 화웨이에 보내려면 미국 상무부 허가를 받도록 했다. TSMC 공장의 장비 대부분이 여기에 걸렸다. 시한은 2020년 9월 15일이었다.[^itpro-0915]
+
+화웨이 소비자 부문장 리처드 위는 그해 8월 9월 15일로 고급 기린 생산이 멈춘다고 밝히며 2020년이 마지막 고급 기린 세대일 수 있다고 말했다.[^itpro-0915] 화웨이는 시한 전에 최대한 칩을 쌓으려 했다. 보도에 따르면 기린 9000 주문은 1,500만 개에 이르렀지만 TSMC가 시한까지 넘긴 것은 880만 개였다.[^pa-88]
+
+| 기린 9000 | 숫자 |
+|---|---|
+| 공정 | TSMC 5nm |
+| 주문 | 약 1,500만 개(보도) |
+| 실제 인도 | 약 880만 개(보도) |
+| 들어간 폰 | 메이트 40 시리즈 |
+
+출처: 폰아레나 · ITPro.[^pa-88][^itpro-0915] <Claim level="press" />
+
+그 뒤 2년 넘게 화웨이 폰은 퀄컴의 4G 칩을 허가받아 쓰거나 남은 재고로 버텼다. 5G 칩은 쓸 수 없었다. 화웨이의 중국 시장 점유율은 크게 떨어졌고, 저가 브랜드 아너는 따로 떼어 팔았다.
+
+## 기린 9000s: 분해가 밝힌 것
+
+2023년 9월 블룸버그와 로이터가 테크인사이츠의 분해 결과를 보도했다. 기린 9000s의 다이는 107mm²로, 5나노 기린 9000(105mm²)보다 약 2% 컸다.[^ti-9000s] 테크인사이츠는 논리 게이트 간격 · 핀 간격 · 아래쪽 배선 간격을 재 7나노급으로 분류했다. 그리고 SMIC의 이전 7나노(N+1)보다 셀 높이와 표준 셀 넓이가 작아 이를 "N+2"라고 불렀다.[^ti-n2]
+
+같은 넓이에 5나노 칩과 비슷한 일을 넣으려면 7나노에서는 다이가 커지거나 기능을 덜어야 한다. 기린 9000s는 두 가지를 조금씩 했다. 더 큰 문제는 만드는 방식이었다. SMIC는 극자외선(EUV) 노광 장비를 살 수 없어, 기존 심자외선(DUV) 장비로 패턴을 여러 번 겹쳐 찍는다. 단계가 늘어나는 만큼 비용이 오르고 수율이 떨어진다(반도체 미세화의 역사 참조).
+
+SMIC와 화웨이는 분해 결과에 공식적으로 답하지 않았다. SMIC가 7나노급 양산을 공식 확인한 적도 없다.[^th-7nm]
+
+## 9010 · 9020 · 9030
+
+| 칩 | 해 | 폰 | 공정 | 분석 |
+|---|---|---|---|---|
+| 기린 9000s | 2023 | 메이트 60 | SMIC N+2(7nm급) | 107mm² |
+| 기린 9010 | 2024 | 퓨라 70 | SMIC 7nm급 | |
+| 기린 9020 | 2024 말 | 메이트 70 · 퓨라 80 | SMIC 7nm급 | 9010보다 다이 약 15% 큼, 큰 재설계 없음 |
+| 기린 9030 | 2025 말 | 메이트 80 | SMIC N+3 | 9020보다 성능 최대 42%(화웨이) |
+
+출처: 테크인사이츠 · 톰스하드웨어 · 노트북체크.[^ti-9020][^nbc-9020][^ti-9030] <Claim level="press" />
+
+기린 9020은 테크인사이츠가 메이트 70 프로+를 뜯어 찾았다. 전 세대보다 조금 고친 설계였고, 블룸버그는 "중국의 칩 발전이 멈춰 서고 있다"고 썼다.[^ti-9020] 화웨이는 그 뒤 퓨라 80을 내며 처음으로 기린 9020이라는 이름을 공식적으로 밝혔다.[^nbc-9020]
+
+2025년 말 메이트 80의 기린 9030은 SMIC의 다음 공정 N+3으로 만들어졌다. 테크인사이츠는 N+3이 N+2의 "늘린 연장선"이며, "절대적으로 보면 TSMC와 삼성의 5나노 공정보다 상당히 덜 미세하다"고 평가했다.[^ti-9030] 평가는 엇갈린다. 세미애널리시스는 최소 금속 간격 32.5nm로 TSMC N6급 논리 밀도에 닿았다고 봤고, 하이제는 테크인사이츠를 인용해 TSMC N7 개선판에 가깝다고 썼다.[^sa-n3] 화웨이는 기린 9030이 9020보다 최대 42% 빠르다고 발표했다.
+
+그해 10월 중국 상무부는 테크인사이츠를 "신뢰할 수 없는 기업" 명단에 올려 중국과의 거래를 막았다.[^ti-9030] 중국 칩의 수준을 밝혀 온 분석 회사가 중국에서 쫓겨난 셈이다.
+
+## 자기 폰이라는 버팀목
+
+화웨이가 제재를 견딘 데는 자기 폰이 있었다는 점이 컸다. 25장에서 본 것처럼, 칩을 사 줄 자기 폰이 있는 회사는 칩이 경쟁 칩보다 조금 못해도 계속 투자할 수 있다. IDC 집계로 화웨이는 2025년 2분기 4년 만에 중국 스마트폰 시장 1위(18.1%)에 돌아왔다.[^idc-hw] 17장의 칩 점유율 표에서 하이실리콘은 2025년 3분기 3%에서 2026년 3분기 6%로 올랐다.
+
+반대로 한계도 분명하다. 화웨이 폰은 대부분 중국 안에서 팔리고, 해외에서는 구글 서비스를 쓸 수 없다. 칩은 TSMC 3나노 · 2나노 칩보다 두 세대쯤 뒤처져 있고, EUV 없이 그 간격을 좁히기는 갈수록 비싸진다.
+
+<Box kind="mobile">
+
+**AP 계산서: 1,000만 개의 기린을 찍으려면.** 38장 계산기의 식으로 300mm 웨이퍼에서 107mm² 다이가 몇 개 나오는지 센다(이 책 계산). 웨이퍼 한 장의 다이 후보는 π × 150² ÷ 107 − π × 300 ÷ √(2 × 107) ≈ 661 − 64 = **약 596개**다. SMIC N+2의 수율은 공개되지 않았으므로 두 가지로 가정한다.
+
+| 수율 가정 | 웨이퍼당 좋은 다이 | 1,000만 개에 필요한 웨이퍼 |
+|---|---|---|
+| 50% | 약 298개 | 약 3만 4천 장 |
+| 30% | 약 179개 | 약 5만 6천 장 |
+
+수율이 낮을수록 같은 칩 수에 웨이퍼가 크게 늘고, 여러 번 겹쳐 찍는 DUV 공정은 웨이퍼 한 장 값 자체도 비싸다. 화웨이 칩의 원가가 TSMC 칩보다 높을 수밖에 없는 이유다.
+
+</Box>
+
+<Box kind="check">
+
+SMIC N+2 · N+3의 수율과 웨이퍼 값은 공개되지 않았다. 기린 9030의 TSMC 대응 공정은 분석 회사마다 N6급과 N7 개선판으로 다르다. 기린 9000 주문 1,500만 개와 인도 880만 개는 보도에 기댄다. 하이실리콘의 설립 연도와 초기 기린 칩의 내력은 이 장이 1차 자료로 확인하지 않아 적지 않았다. 계산서의 수율 50% · 30%는 가정이다(부록 D).
+
+</Box>
+
+<Box kind="summary">
+
+1. 하이실리콘은 화웨이의 칩 자회사로, ARM 코어를 사서 쓰고 TSMC에서 기린 칩을 만들었다. 2020년 5나노 기린 9000까지 TSMC 최신 공정을 썼다.
+2. 미국 규정 변경으로 2020년 9월 15일 이후 TSMC는 화웨이에 칩을 보낼 수 없었다. 기린 9000은 1,500만 개 주문 중 880만 개만 인도됐다(보도).
+3. 2023년 메이트 60 프로의 기린 9000s는 테크인사이츠 분해로 SMIC 7나노급(N+2), 107mm²로 밝혀졌다.
+4. 기린 9020(메이트 70)은 큰 재설계가 없었고, 기린 9030(메이트 80)은 SMIC N+3을 썼다. N+3의 수준은 TSMC N6급부터 N7 개선판까지로 평가가 엇갈린다.
+5. 화웨이는 자기 폰 덕분에 버텼고 2025년 2분기 중국 1위(18.1%)에 돌아왔지만, EUV 없이 선두와의 공정 격차를 좁히기는 갈수록 비싸다.
+
+</Box>
+
+<Quiz
+  q="2023년 테크인사이츠가 메이트 60 프로를 분해해 밝힌 기린 9000s의 제조 공정은?"
+  choices={['TSMC 5나노(N5)', '삼성 4나노', 'SMIC 7나노급(N+2)', '인텔 7 공정']}
+  answer={2}
+  why="테크인사이츠는 게이트 · 핀 · 배선 간격을 재 SMIC의 7나노급 N+2 공정으로 판단했다. 다이는 107mm²로 TSMC 5나노 기린 9000보다 약 2% 컸다."
+/>
+
+<Quiz
+  q="2020년 9월 15일이 화웨이 칩에 중요한 날짜였던 이유는?"
+  choices={['화웨이가 ARM 라이선스를 잃은 날이다', '이날 이후 TSMC가 허가 없이 화웨이에 칩을 보낼 수 없게 됐다', '화웨이가 자체 공장을 처음 가동한 날이다', 'SMIC가 화웨이 기린을 위해 EUV 없이 5나노 양산을 처음 시작한 날이다']}
+  answer={1}
+  why="미국은 미국 기술이 들어간 장비로 만든 칩을 화웨이에 보내려면 허가를 받도록 규정을 바꿨고, 시한이 2020년 9월 15일이었다. TSMC는 그때까지 기린 9000 약 880만 개를 넘겼다."
+/>
+
+<Quiz
+  q="107mm² 다이가 300mm 웨이퍼에서 약 596개 후보로 나올 때, 수율을 50%에서 30%로 낮추면 1,000만 개를 만드는 데 필요한 웨이퍼 수는?"
+  choices={['약 3만 4천 장에서 약 5만 6천 장으로 는다', '변하지 않는다', '약 3만 4천 장에서 약 2만 장으로 준다', '약 3만 4천 장에서 약 34만 장으로 열 배 는다']}
+  answer={0}
+  why="좋은 다이가 웨이퍼당 약 298개에서 약 179개로 줄어, 1,000만 개에 필요한 웨이퍼는 약 3만 4천 장에서 약 5만 6천 장으로 는다."
+/>
+
+[^ti-9000s]: TechInsights, "TechInsights finds SMIC 7nm (N+2) in Huawei Mate 60 Pro"(2023-09, 다이 107mm², 기린 9000의 105mm²보다 약 2% 큼). https://www.techinsights.com/ko/node/53079
+[^ti-n2]: TechInsights, "Huawei Strikes Back: What TechInsights found, how it did it, why it matters, and what it means"(셀 높이 · 표준 셀 넓이가 N+1보다 작아 N+2). https://www.techinsights.com/ko/node/53317
+[^th-7nm]: Tom's Hardware, "Huawei's New Mystery 7nm Chip from Chinese Fab Defies US Sanctions"(2023-09, SMIC가 7나노급 양산을 공식 확인한 적 없음). https://www.tomshardware.com/news/huaweis-new-mystery-7nm-chip-from-chinese-fab-defies-us-sanctions
+[^itpro-0915]: ITPro, "US sanctions force Huawei to halt smartphone chip production"(2020-08, 리처드 위, 9월 15일, 기린 9000 메이트 40, 기린 990 P40). https://www.itpro.com/hardware/356713/us-sanctions-force-huawei-to-halt-smartphone-chip-production
+[^pa-88]: PhoneArena, "U.S. export rule change puts TSMC and Huawei in a bind over shipments of cutting-edge 5nm silicon"(주문 1,500만 개, 인도 880만 개). https://phonearena.com/news/tsmc-delivered-under-9-million-5nm-kirin-chips-to-huawei_id127441
+[^ti-9020]: Bloomberg, "Huawei's New Mate 70 Phone Shows Its Chip Advances Are Stalling"(2024-12-11, 테크인사이츠 분석, 9010보다 다이 약 15% 큼). https://www.bloomberg.com/news/articles/2024-12-11/huawei-s-new-mate-70-phone-shows-its-chip-advances-are-stalling
+[^nbc-9020]: Notebookcheck, "Huawei names Kirin 9020 in Pura 80, ending years of silence on flagship chips". https://www.notebookcheck.net/Huawei-names-Kirin-9020-in-Pura-80-ending-years-of-silence-on-flagship-chips.1092953.0.html
+[^ti-9030]: TechInsights, "SMIC N+3 Confirmed: Kirin 9030 Analysis Reveals How Close SMIC Is to 5nm"(N+3은 N+2의 연장, 5나노보다 상당히 덜 미세). https://www.techinsights.com/node/60833 및 SCMP, "Huawei's Kirin 9030 processor shows China's chip progress despite US export curbs: report"(성능 최대 42%, 테크인사이츠의 신뢰할 수 없는 기업 명단 등재). https://www.scmp.com/tech/tech-war/article/3336501/huaweis-kirin-9030-processor-shows-chinas-chip-progress-despite-us-export-curbs-report
+[^sa-n3]: SemiAnalysis, "Steel: SMIC N3 teardown"(최소 금속 간격 32.5nm, TSMC N6급 논리 밀도). https://newsletter.semianalysis.com/p/steel-smic-n3-teardown 및 heise(독일어), "China further improves its 7-nanometer technology"(TSMC N7 개선판에 가까움). https://heise.de/-11114194
+[^idc-hw]: SCMP, "Tech war: Huawei reveals Kirin chip inside 5G smartphones as firm overcomes US sanctions"(2025, IDC: 화웨이 6월 분기 4년 만에 중국 1위, 18.1%). https://www.scmp.com/tech/big-tech/article/3322397/tech-war-huawei-reveals-kirin-chip-inside-5g-smartphones-firm-overcomes-us-sanctions

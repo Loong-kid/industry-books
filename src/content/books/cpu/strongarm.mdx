@@ -1,0 +1,111 @@
+---
+title: "스트롱암에서 코텍스까지: 빠른 ARM의 등장"
+part: p5
+order: 23
+question: "작은 휴대전화 코어였던 ARM은 언제부터 '빠른 CPU'가 됐고, 인텔은 왜 손에 쥔 ARM 사업을 아이폰 직전에 팔았나?"
+goals:
+  - "DEC 스트롱암이 ARM을 고성능 칩으로 끌어올린 것과, 그것이 소송 합의로 인텔에 넘어간 경위를 안다"
+  - "인텔 엑스스케일과 2006년 매각의 의미를 안다"
+  - "코텍스-A8(ARMv7)과 말리 GPU가 스마트폰 직전에 준비된 과정을 안다"
+status: draft
+updated: 2026-12-20
+asOf: 2026-12-20
+---
+
+1990년대 중반까지 ARM은 "작고 전기를 적게 먹는 칩"이었다. 빠른 칩은 아니었다. 그 인상을 바꾼 것은 뜻밖에도 미국 미니컴퓨터 회사 DEC였다. 당시 세계에서 가장 빠른 CPU 알파를 만들던 DEC 엔지니어들이 ARM 명령어로 칩을 만들자, ARM 칩의 클럭이 단숨에 몇 배로 뛰었다.
+
+그 칩 스트롱암은 소송 합의의 일부로 인텔에 넘어가 엑스스케일이 됐고, 인텔은 그 사업을 2006년에 팔았다. 첫 아이폰이 나오기 꼭 1년 전이다. 이 장은 스마트폰 이전 10년 동안 ARM이 어떻게 빨라졌는지, 그리고 스마트폰이 올 때 무엇이 이미 준비돼 있었는지를 본다.
+
+## DEC의 스트롱암
+
+스트롱암 SA-110은 1996년에 나왔다. DEC의 허드슨 공장에서 0.35µm 공정으로 만들었고 최고 233MHz로 돌았다.[^wikichip-sa] 같은 시기 ARM7 칩이 수십 MHz였으니 몇 배였다. 전력은 233MHz에서 360~420밀리와트 안팎이었다.[^sa110][^mpr98] <Claim level="press" /> 데스크톱 펜티엄이 십수 와트를 쓰던 때, 수백 MHz를 1와트도 안 되는 전력으로 낸 것이다.
+
+알파 설계팀의 기법, 곧 짧은 파이프라인 단계와 손으로 다듬은 회로를 ARM의 단순한 명령어에 입히자 클럭과 전력의 균형이 새로 잡혔다. ARM 명령어가 "느린 칩용"이 아니라는 것이 처음 증명됐다. 이어 나온 SA-1100은 휴대용 컴퓨터 PDA를 겨냥했고, 1990년대 말~2000년대 초 윈도 CE PDA들이 스트롱암을 썼다.[^sa1100]
+
+## 소송 합의로 인텔에
+
+1997년 DEC의 사정은 나빴다. 허드슨 공장 가동률이 40% 안팎에 그쳤다는 추정이 있었다.[^wikichip-sa] 그해 5월 DEC는 인텔이 펜티엄을 만들며 DEC 특허 10건을 고의로 침해했다고 소송을 냈고, 인텔이 맞소송을 냈다.[^ftc] 10월 26일 두 회사는 합의했다. 인텔이 DEC의 반도체 제조 자산을 사들이고, 앞으로 여러 세대의 알파 칩을 위탁 생산하기로 했다.[^ftc] 스트롱암도 이때 인텔로 넘어갔다.[^sa-wiki] 당시 보도는 합의 가치를 15억~16억 달러로 추정했다.[^cnn97][^wired97] <Claim level="press" />
+
+인텔은 스트롱암을 이어 엑스스케일이라는 이름의 ARM 칩을 만들었다. PDA와 초기 스마트폰, 네트워크 장비에 들어갔다. 그러나 인텔에게 ARM 칩은 늘 곁가지였다. 회사의 정체성은 x86이었다.
+
+2006년 인텔은 엑스스케일 휴대 기기 칩 사업을 마벨에 6억 달러에 팔았다.[^infoworld] 아이폰이 나오기 꼭 1년 전이다. 인텔은 그 뒤 x86 칩 아톰으로 모바일을 다시 두드리지만 10년 만에 물러난다(27장).
+
+## ARM11과 첫 스마트폰들
+
+ARM 자신도 코어를 빠르게 만들었다. 2000년대 중반의 ARM11 계열은 수백 MHz로 돌며 멀티미디어 명령어를 더했다. 2007년 첫 아이폰은 ARM1176 코어를 412MHz로 돌렸다(24장). 같은 해 퀄컴 MSM7200도 ARM11 코어를 넣었다.[^msm7] 아이폰 이전의 스마트폰과 PDA도 대부분 ARM 칩을 썼다. 휴대전화 칩의 ARM 생태계가 그대로 이어진 것이다.
+
+퀄컴은 한 걸음 더 나갔다. 2005년 11월 퀄컴은 아키텍처 라이선스로 직접 설계한 ARM 코어 스콜피언을 발표하며, 모뎀 칩에 넣으려고 처음부터 설계한 마이크로프로세서라고 소개했다.[^qc2005] 휴대전화 회사가 아니라 칩 회사가 ARM 코어를 직접 설계한 첫 큰 사례였다. 스콜피언은 2008년 스냅드래곤과 함께 휴대전화 CPU 최초의 1GHz 시대를 연다(25장).
+
+## 코텍스-A8: ARMv7
+
+2005년 10월 ARM은 코텍스-A8을 발표했다. ARMv7 명령어 집합의 첫 애플리케이션 프로세서였다. ARM은 이 코어를 저전력 모바일 · 소비자 기기용으로는 업계에서 가장 빠른 프로세서라고 소개했고, 발표 때 이미 프리스케일 · 마쓰시타 · 삼성 · TI 등 다섯 곳이 라이선스를 샀다.[^phys-a8] 코텍스-A8은 한 클럭에 명령어 두 개를 내보내는 슈퍼스칼라 코어였고, 미디어 처리를 위한 128비트 SIMD 명령어 네온을 넣었다.
+
+이 이름에는 ARM의 제품 정리도 담겨 있다. ARM은 코어를 세 갈래로 나눴다. 운영체제와 앱을 돌리는 **코텍스-A**(Application), 자동차 · 저장장치처럼 실시간 응답이 중요한 곳의 **코텍스-R**(Real-time), 가전 · 센서 속 작은 제어용 **코텍스-M**(Microcontroller)이다. 스마트폰의 AP는 코텍스-A, 그 옆 모뎀과 저장장치 안에는 코텍스-R과 M이 들어간다. 스마트폰 한 대에 ARM 코어가 여러 개 들어가는 까닭이다.
+
+코텍스-A8이 처음 들어간 폰은 2009년에 나왔다. 1월에 발표된 팜 프리는 TI OMAP 3430(약 600MHz), 6월에 나온 아이폰 3GS는 삼성 S5PC100(600MHz)을 썼다.[^anand3547][^ing] 같은 코어를 두 회사가 각자 칩으로 만들어 두 폰에 넣은 셈이다. 21장에서 본 라이선스 모델 그대로다.
+
+## 말리: GPU를 사다
+
+스마트폰은 CPU만으로 부족했다. 화면이 커지고 터치로 움직이며 3D 게임이 들어오자 GPU가 필요해졌다. ARM은 2006년 6월 노르웨이 트론헤임의 그래픽 설계 회사 팔랑스를 샀다. 1998년 노르웨이 과학기술대학 연구 과제에서 나온 회사였고, 인수가는 공개되지 않았다.[^falanx] 팔랑스는 ARM 노르웨이가 됐고, 그 GPU에 말리라는 이름이 붙었다. ARM 이름을 단 첫 GPU 말리-200은 2007년 2월에 나왔다.[^mali10]
+
+같은 무렵 다른 GPU들도 자리를 잡았다. 영국 이매지네이션 테크놀로지스의 파워VR은 첫 아이폰부터 애플 칩에 들어갔고(33 · 34장), 퀄컴은 2009년 AMD의 휴대용 그래픽 사업을 사서 아드레노로 키운다(34장). 스마트폰이 왔을 때, CPU와 GPU 설계를 모두 빌려 쓸 수 있는 시장이 이미 만들어져 있었다.
+
+<Box kind="mobile">
+
+**AP 계산서: 233MHz를 0.4와트로.** 스트롱암 SA-110은 233MHz에서 약 0.36~0.42와트를 썼다.[^sa110][^mpr98] MHz당 약 1.5~1.8밀리와트다. 1985년 ARM1은 8MHz에 약 0.1와트로 MHz당 약 12밀리와트였다(20장). 11년 만에 같은 클럭을 내는 데 드는 전력이 약 7분의 1이 됐다. 공정이 3µm에서 0.35µm로 줄며 전압과 정전 용량이 내려간 몫(18장)과 회로를 손으로 다듬은 몫이 함께 들어 있다.
+
+</Box>
+
+<Box kind="check">
+
+스트롱암 SA-110의 정확한 출시 시점과 클럭별 전력은 자료마다 조금씩 다르다. 합의 가치 15억~16억 달러는 당시 보도의 추정이고, 스트롱암 사업만의 값은 알려지지 않았다. 코텍스-R · M 구분이 생긴 해는 확인하지 못해 적지 않았다(부록 D).
+
+</Box>
+
+<Box kind="summary">
+
+1. DEC의 스트롱암 SA-110(1996, 0.35µm)은 233MHz를 약 0.4와트로 내며 ARM이 빠른 CPU가 될 수 있음을 보였다.
+2. 1997년 10월 DEC와 인텔의 특허 소송 합의로 인텔이 DEC 반도체 제조 자산과 스트롱암을 넘겨받았다.
+3. 인텔은 엑스스케일로 ARM 칩을 팔다가 2006년 마벨에 6억 달러에 팔았다. 첫 아이폰 1년 전이다.
+4. 퀄컴은 2005년 직접 설계한 ARM 코어 스콜피언을 발표했다. ARM은 2005년 코텍스-A8(ARMv7)을 내놓았고 2009년 팜 프리와 아이폰 3GS에 들어갔다.
+5. ARM은 2006년 팔랑스를 사서 말리 GPU를 만들었다. 스마트폰 직전에 CPU와 GPU 설계를 빌려 쓰는 시장이 갖춰졌다.
+
+</Box>
+
+<Quiz
+  q="스트롱암이 인텔로 넘어간 경위로 맞는 것은?"
+  choices={['인텔이 ARM에서 아키텍처 라이선스를 사서 직접 설계했다', 'DEC와 인텔의 특허 소송 합의에 따라 넘어갔다', 'ARM이 인텔에 스트롱암 팀을 팔았다', '마벨이 DEC를 인수한 뒤 인텔에 넘겼다']}
+  answer={1}
+  why="1997년 DEC가 인텔을 특허 침해로 고소하고 인텔이 맞소송을 낸 뒤, 10월 합의로 인텔이 DEC 반도체 제조 자산을 사들였고 스트롱암도 이때 넘어갔다. 마벨은 2006년 인텔에서 엑스스케일을 샀다."
+/>
+
+<Quiz
+  q="2009년 팜 프리와 아이폰 3GS의 칩을 비교한 것으로 맞는 것은?"
+  choices={['둘 다 퀄컴 스냅드래곤을 썼다', '같은 코텍스-A8 코어를 TI와 삼성이 각자 칩으로 만들었다', '팜 프리는 x86, 아이폰 3GS는 ARM이었다', '둘 다 애플이 설계한 칩이었다']}
+  answer={1}
+  why="팜 프리는 TI OMAP 3430, 아이폰 3GS는 삼성 S5PC100을 썼고 둘 다 코텍스-A8 코어였다. 같은 코어 설계를 여러 칩 회사가 사서 쓰는 ARM 라이선스 모델의 전형이다."
+/>
+
+<Quiz
+  q="ARM이 2006년 팔랑스를 인수한 목적은?"
+  choices={['모뎀 기술을 얻기 위해', '휴대 기기용 GPU 설계를 갖추기 위해', '칩 공장을 갖기 위해', '인텔과 겨룰 x86 특허를 얻기 위해']}
+  answer={1}
+  why="팔랑스는 노르웨이의 그래픽 설계 회사였고, ARM 노르웨이가 되어 말리 GPU를 만들었다. 첫 말리-200은 2007년 2월에 나왔다."
+/>
+
+[^wikichip-sa]: WikiChip, "StrongARM - Microarchitectures - DEC"(0.35µm 허드슨 공장, 1997년 공장 가동률 40% 이하 추정). https://en.wikichip.org/wiki/dec/strongarm_(microarch)
+[^sa110]: Intel/DEC, "SA-110 Microprocessor" 제품 요약(233MHz · 2.0V에서 420mW). https://datasheets.chipdb.org/Intel/STRONG/SA110.HTM
+[^mpr98]: Microprocessor Report(1998-06, 233MHz 부품 전형 전력 360mW). https://www.cecs.uci.edu/~papers/mpr/MPR/19980601/1207cw.pdf
+[^sa1100]: Wikipedia, "SA-1100"(휴대 기기용 스트롱암, 인텔이 1997년 DEC에서 인수). https://wikipedia.com/wiki/SA-1100
+[^ftc]: 미국 연방거래위원회(FTC), "Analysis to Aid Public Comment"(1997-05 DEC 제소, 1997-10-26 합의, 인텔의 DEC 반도체 제조 자산 인수와 알파 위탁 생산). https://www.ftc.gov/sites/default/files/documents/cases/1998/04/9810040.ana_.htm
+[^sa-wiki]: Wikipedia, "StrongARM"(1997년 소송 합의의 일부로 인텔이 인수). https://en.wikipedia.org/wiki/StrongARM
+[^cnn97]: CNN Money, "Intel to buy DEC's Alpha?"(1997-10, 15억 달러 보도). https://money.cnn.com/1997/10/06/technology/digital/
+[^wired97]: Wired News, "Intel, DEC Settle Alpha Chip Dispute"(1997-10, 분석가 추정 16억 달러). https://wirednews.pages.dev/1997/10/intel-dec-settle-alpha-chip-dispute
+[^infoworld]: InfoWorld, "How Intel knocked itself out of the smartphone chip market"(엑스스케일을 마벨에 6억 달러에 매각). https://www.infoworld.com/article/2253535/how-intel-knocked-itself-out-of-the-smartphone-chip-market-3.html
+[^msm7]: Wikipedia, "List of Qualcomm Snapdragon systems on chips"(MSM7200 · MSM7200A ARM11). https://Www.wikipedia.org/wiki/MSM7230
+[^qc2005]: Qualcomm, "Qualcomm Introduces World's Most Advanced Mobile Microprocessor"(2005-11, 스콜피언). https://www.qualcomm.com/news/releases/2005/11/qualcomm-introduces-worlds-most-advanced-mobile-microprocessor
+[^phys-a8]: Phys.org, "ARM Introduces Industry's Fastest Processor For Low-Power Mobile And Consumer Applications"(2005-10, 코텍스-A8, 라이선스 5곳). https://m.phys.org/news/2005-10-arm-industry-fastest-processor-low-power.html
+[^anand3547]: AnandTech, 팜 프리 분석(TI OMAP 3430, 코텍스-A8 약 600MHz). https://www.anandtech.com/show/3547
+[^ing]: Ingeniøren(덴마크어), "Samsung runder en gigahertz med ny processor til smartphone"(2009-07, 아이폰 3GS의 S5PC100 600MHz). https://ing.dk/artikel/samsung-runder-en-gigahertz-med-ny-processor-til-smartphone
+[^falanx]: Wikipedia, "Arm Norway"(2006-06 인수, 트론헤임, 1998년 대학 연구 과제에서 분사, 말리). https://en.wikipedia.org/wiki/Arm_Norway
+[^mali10]: Arm Community, "Happy 10th birthday Mali"(첫 ARM 브랜드 GPU 말리-200, 2007-02). https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/happy-10th-birthday-mali

@@ -1,0 +1,134 @@
+---
+title: "삼성 엑시노스: 칩도 만들고 폰도 만드는 회사의 딜레마"
+part: p7
+order: 30
+question: "칩 설계 · 파운드리 · 스마트폰을 모두 가진 삼성은 왜 자기 폰에 남의 칩을 사서 넣는 일이 잦아졌나?"
+goals:
+  - "허밍버드에서 엑시노스 2600까지 삼성 AP의 주요 세대를 안다"
+  - "자체 CPU(몽구스) 포기, AMD 그래픽 도입, GOS 사건이 무엇이었는지 안다"
+  - "3나노 수율 문제가 갤럭시와 구글 텐서의 칩 선택에 어떤 결과를 낳았는지 안다"
+status: draft
+updated: 2026-12-20
+asOf: 2026-12-20
+---
+
+삼성은 모바일 칩 산업에서 드문 위치에 있다. 칩을 설계하는 시스템LSI, 칩을 찍는 파운드리, 칩을 사서 폰을 만드는 MX(모바일) 사업부가 한 회사 안에 있다. 애플이 설계와 폰을, TSMC가 제조를, 퀄컴이 설계를 나눠 맡는 일을 삼성은 혼자 다 한다.
+
+그런데 이 구조는 강점만큼 약점도 컸다. 칩이 나쁘면 폰 사업부가 남의 칩을 산다. 공정이 나쁘면 칩 사업부가 남의 공장에서 칩을 찍고 싶어진다. 이 장은 삼성 AP가 걸어 온 길을, 성공과 실패가 서로 맞물린 과정으로 읽는다.
+
+## 아이폰의 칩을 만들던 회사
+
+24장에서 본 것처럼 첫 아이폰부터 아이폰 4의 A4까지, 애플 칩은 삼성 공장에서 나왔다. 삼성은 그 경험으로 자기 AP를 만들었다. 2009년 발표한 허밍버드(S5PC110)는 ARM 코텍스-A8을 인트린시티와 함께 손본 칩이었고, 2010년 첫 갤럭시 S에 들어갔다. 나중에 이름이 엑시노스 3110으로 바뀌었다.[^exy-wiki]
+
+2011년 2월 삼성은 갤럭시 S II에 엑시노스 4210을 넣었다. ARM 코텍스-A9 두 개(1.2GHz)와 ARM 말리-400 그래픽을 쓴 칩으로, 이때부터 엑시노스가 삼성 AP의 대표 이름이 됐다.[^bw-4210] 갤럭시 S II는 안드로이드 진영 최고의 폰으로 꼽혔고, 엑시노스는 퀄컴과 맞서는 유일한 안드로이드 플래그십 칩처럼 보였다.
+
+| 칩 | 해 | 공정 | 갤럭시 | 비고 |
+|---|---|---|---|---|
+| 허밍버드(엑시노스 3110) | 2010 | 45nm | S | 코텍스-A8 손본 판 |
+| 엑시노스 4210 | 2011 | 45nm | S II | 듀얼 A9, 말리-400 |
+| 엑시노스 5410 | 2013 | 28nm | S4 일부 | 첫 옥타(28장) |
+| 엑시노스 7420 | 2015 | 14nm 핀펫 | S6 | 스냅드래곤 810 대신(28장) |
+| 엑시노스 8890 | 2016 | 14nm | S7 일부 | 첫 자체 CPU 몽구스 M1 |
+| 엑시노스 990 | 2020 | 7nm | S20 일부 | 마지막 몽구스 M5 |
+| 엑시노스 2200 | 2022 | 4nm | S22 일부 | AMD 그래픽, GOS 사건 |
+| 엑시노스 2500 | 2025 | 3nm GAA | Z 플립7 | S25에서 빠짐 |
+| 엑시노스 2600 | 2026 | 2nm GAA | S26 · S26+ 일부 지역 | 첫 2나노 폰 칩 |
+
+출처: 위키백과 · 삼성 · 각 장의 출처. 허밍버드와 4210의 공정은 위키백과 기준이다.[^exy-wiki] <Claim level="press" />
+
+## 몽구스: 자체 CPU의 7년
+
+애플이 2012년 자체 CPU(A6)를 내자 삼성도 따라갔다. 미국 텍사스 오스틴의 삼성 연구소(SARC)에서 2012년 무렵 자체 ARMv8 코어 개발이 시작됐다. 그 결과물이 몽구스로, 2016년 엑시노스 8890의 M1부터 2020년 엑시노스 990의 M5까지 다섯 세대가 나왔다.[^at-mongoose]
+
+몽구스는 끝내 ARM 코텍스나 애플 코어를 확실히 앞서지 못했다. 마지막 세대 즈음에는 같은 해 ARM 코텍스를 쓴 스냅드래곤보다 전력 효율이 나쁘다는 평가가 나왔다. 2019년 11월 삼성은 텍사스주에 대량 해고 통지(WARN)를 내고 CPU 개발팀 약 290명을 그해 말로 해고한다고 알렸다.[^gsm-mongoose] 그 뒤 엑시노스는 다시 ARM 코텍스 코어를 그대로 쓴다.
+
+28장에서 본 퀄컴의 크라이오와 같은 결론이다. 자체 CPU는 애플처럼 같은 팀이 10년 넘게 꾸준히 투자하고, 그 칩을 쓸 폰이 확실할 때에만 남는 장사다. 삼성 폰 사업부는 매년 엑시노스와 스냅드래곤 중 더 나은 쪽을 고를 수 있었고, 그 선택권이 칩 팀에 꾸준한 투자를 보장하지 못하게 했다.
+
+## AMD 그래픽과 GOS
+
+2019년 6월 4일 삼성과 AMD는 여러 해짜리 협력을 발표했다. AMD가 RDNA 그래픽 설계를 모바일용으로 고쳐 삼성에 빌려주고, 삼성은 기술 사용료와 로열티를 낸다는 내용이었다.[^samsung-amd] 3년 뒤 그 결과물인 엑시노스 2200의 엑스클립스 920 GPU가 나왔다. 모바일 GPU로는 처음으로 하드웨어 광선 추적을 넣었다고 삼성은 설명했다.
+
+결과는 기대에 못 미쳤다. 3D마크 와일드 라이프 시험에서 엑시노스 2200은 같은 해 스냅드래곤 8 Gen 1보다 40% 넘게 느렸다.[^th-amd] 그리고 2022년 초 GOS 사건이 터졌다.
+
+GOS(게임 최적화 서비스)는 갤럭시 S22에 기본으로 들어간 앱으로, 게임을 오래 할 때 CPU와 GPU 성능을 낮춰 과열을 막는다는 기능이었다. 문제는 사용자가 끌 수 없었고, 게임뿐 아니라 1만 개가 넘는 앱에서 성능을 깎는다는 점이 드러났다는 것이다. 엑시노스 모델의 엑스클립스 920은 오래 돌리면 최고 성능의 절반도 안 되는 수준으로 떨어졌다.[^bgr-gos] 18장에서 본 몇 와트의 열 한도를 숫자 경쟁이 넘어선 결과였다.
+
+삼성은 3월 업데이트로 GOS를 끌 수 있게 했고, 그달 주주총회에서 한종희 DX부문장이 고개 숙여 사과했다. 이듬해 갤럭시 S23은 전 세계 모든 모델에 스냅드래곤을 넣었다.[^bgr-gos] 2026년 9월에는 한국 공정거래위원회가 GOS가 지속 사용 시 GPU 최고 성능을 절반 넘게 깎을 수 있었는데도 이를 알리지 않은 광고가 기만적이었다고 판단했다는 보도가 나왔다.[^sam-ftc] <Claim level="press" />
+
+## 3나노의 대가
+
+삼성 파운드리는 2022년 세계 최초로 GAA 트랜지스터(MBCFET)를 쓴 3나노 양산을 발표했다. 그러나 수율이 따라오지 않았다. 2025년 초 보도는 삼성 3나노 수율을 50% 아래, 삼성 내부 범위로는 20~40%로 전했다.[^pa-2500] 엑시노스 2500은 이 공정으로 만든 칩이었다.
+
+수율 문제는 곧바로 갤럭시의 칩 선택에 반영됐다. 2025년 갤럭시 S25는 모든 나라의 모든 모델이 스냅드래곤 8 엘리트 포 갤럭시를 썼다. 엑시노스 2500은 2025년 6월 발표돼 폴더블 Z 플립7로 옮겨 갔다.[^pa-2500]
+
+같은 해 구글도 떠났다. 픽셀의 자체 칩 텐서는 G1부터 G4까지 네 세대를 삼성 파운드리에서 만들었는데, 2025년 픽셀 10의 텐서 G5는 TSMC의 N3P로 옮겼다.[^th-tensor] 한국 언론은 업계 전문가를 인용해 삼성 3나노의 성능이 TSMC 3나노보다 10~20% 낮다고 전했다. <Claim level="press" /> 삼성 파운드리는 외부 고객 하나와 자기 칩의 플래그십 자리를 한꺼번에 잃은 셈이다.
+
+## 2나노로의 반격
+
+2025년 12월 삼성은 엑시노스 2600을 발표했다. 2나노 GAA 공정으로 만든 첫 스마트폰 칩이며, 10코어 CPU에 엑시노스 2500보다 최대 39% 빠르다고 했다. 18장에서 본 열 통로 블록(HPB)이라는 새 냉각 구조도 함께 넣었다.[^gsm-2600]
+
+| 갤럭시 S26 | 칩 |
+|---|---|
+| S26 울트라 | 모든 지역 스냅드래곤 8 엘리트 Gen 5 포 갤럭시 |
+| S26 · S26+ 북미 · 일본 · 중국 | 스냅드래곤 |
+| S26 · S26+ 한국 · 유럽 등 | 엑시노스 2600 |
+
+출처: 폰아레나 · T3 · 삼모바일 인용 보도.[^pa-s26][^t3-s26] 판매량 중 스냅드래곤 비중은 전자신문이 70%로, 다른 보도가 퀄컴과의 계약상 최소 75%로 전해 엇갈린다. <Claim level="disputed" />
+
+갤럭시 S22 이후 4년 만에 엑시노스가 플래그십 일부에 돌아왔다. 그러나 가장 비싼 울트라는 여전히 스냅드래곤이다. 삼성 폰 사업부가 자기 칩을 얼마나 믿는지가 이 표에 그대로 드러난다.
+
+<Box kind="mobile">
+
+**AP 계산서: 삼성이 퀄컴에 내는 칩 값.** 가정을 분명히 하고 대략을 잡아 본다(이 책 계산). 갤럭시 S26 시리즈가 한 해 3,000만 대 팔리고 그중 70%가 스냅드래곤이라면 2,100만 개다. 칩 하나를 8 엘리트 Gen 5의 유출 공급가 범위 가운데인 260달러로 잡으면 2,100만 × 260 = **약 55억 달러**다. 퀄컴 2025 회계연도 핸드셋 칩 매출(278억 달러, 29장)의 약 5분의 1에 해당하는 규모다. 판매량 · 비중 · 칩 값이 모두 가정이므로 크기만 보는 숫자다. 엑시노스 비중을 10%포인트 올릴 때마다 약 8억 달러가 삼성 안에 남는다는 계산도 같은 식에서 나온다.
+
+</Box>
+
+<Box kind="check">
+
+표의 공정(특히 허밍버드와 엑시노스 4210의 45nm)은 이 장이 읽은 1차 자료로 하나하나 확인하지 않았다. 몽구스가 마지막 세대에 ARM 코어보다 효율이 나빴다는 평가는 일반적 평가를 요약한 것으로, 특정 측정 자료를 인용하지 않았다. 공정위 판단의 과징금 액수와 집단 소송 진행 상황은 확인하지 못했다. 갤럭시 S26의 지역별 칩과 스냅드래곤 비중(70% 대 75%)은 출시 전 보도에 기댄다. 계산서의 판매량 3,000만 대는 가정이다(부록 D).
+
+</Box>
+
+<Box kind="summary">
+
+1. 삼성은 칩 설계 · 파운드리 · 폰을 모두 가진다. 2010년 허밍버드, 2011년 엑시노스 4210으로 시작해 한때 안드로이드 최고의 칩을 만들었다.
+2. 2012년 무렵 시작한 자체 CPU 몽구스는 M1(2016)부터 M5(2020)까지 다섯 세대를 내고, 2019년 11월 약 290명 해고와 함께 끝났다.
+3. 2019년 AMD 그래픽 협력의 결과물 엑스클립스 920은 경쟁 칩보다 40% 넘게 느렸고, 2022년 GOS 사건 뒤 갤럭시 S23은 전부 스냅드래곤을 썼다.
+4. 3나노 수율 문제(보도상 20~50%) 때문에 S25는 전부 스냅드래곤이 됐고, 구글 텐서 G5는 TSMC로 옮겼다.
+5. 2025년 12월 발표한 2나노 엑시노스 2600은 S26 · S26+ 일부 지역에 들어갔지만, 울트라는 모든 지역에서 스냅드래곤을 쓴다.
+
+</Box>
+
+<Quiz
+  q="삼성이 2019년 자체 CPU 몽구스 개발을 끝낸 뒤 엑시노스의 CPU는 어떻게 됐나?"
+  choices={['AMD가 설계한 x86 코어를 썼다', 'ARM 코텍스 코어를 다시 그대로 썼다', '퀄컴 오라이온 코어를 빌려 썼다', 'CPU 없이 GPU만으로 동작하게 했다']}
+  answer={1}
+  why="삼성은 2019년 11월 오스틴 CPU 팀을 해고하고 몽구스를 끝냈다. 그 뒤 엑시노스는 ARM 코텍스 코어를 그대로 쓴다. AMD와의 협력은 CPU가 아니라 그래픽(RDNA)이었다."
+/>
+
+<Quiz
+  q="2022년 갤럭시 S22의 GOS 사건이 문제가 된 이유로 맞는 것은?"
+  choices={['배터리가 부풀어 리콜했다', '모뎀이 5G를 잡지 못했다', '게임과 많은 앱의 성능을 사용자가 끌 수 없게 깎았다', '카메라 앱이 사용자 몰래 사진을 삼성 서버로 보낸 것이 드러났다']}
+  answer={2}
+  why="GOS는 과열을 막는다며 게임과 1만 개가 넘는 앱의 CPU · GPU 성능을 낮췄고, 사용자가 끌 수 없었다. 삼성은 업데이트로 끌 수 있게 하고 주주총회에서 사과했다."
+/>
+
+<Quiz
+  q="2025년 갤럭시 S25가 모든 지역에서 스냅드래곤을 쓰게 된 가장 직접적인 이유로 보도된 것은?"
+  choices={['퀄컴이 칩 값을 크게 내려서', '엑시노스 2500을 만든 삼성 3나노 공정의 수율이 낮아서', '미국 정부가 엑시노스 수출을 막아서', 'ARM이 엑시노스에 쓸 최신 코어의 라이선스를 갱신해 주지 않아서']}
+  answer={1}
+  why="삼성 3나노 GAA 공정의 수율이 보도상 20~50%에 머물러 엑시노스 2500을 충분히 만들 수 없었다. 이 칩은 폴더블 Z 플립7로 옮겨 갔다."
+/>
+
+[^exy-wiki]: Wikipedia, "Exynos"(허밍버드 S5PC110 2009년 발표, 갤럭시 S 2010, 엑시노스 3110으로 개명). https://www.wikipedia.org/wiki/Exynos
+[^bw-4210]: Samsung(Business Wire), "Samsung's Low power Dual Core Application Processor Powers Samsung Galaxy S II"(2011-02-15). https://www.businesswire.com/news/home/20110215005741/en/Samsung%E2%80%99s-Low-power-Dual-Core-Application-Processor-Powers-Samsung-Galaxy-S-II
+[^at-mongoose]: AnandTech, "Samsung Confirms Custom CPU Development Cancellation"(2019-11, 약 290명, 2012년 무렵 시작, 엑시노스 8890의 M1부터 990의 M5까지). https://www.anandtech.com/show/15061
+[^gsm-mongoose]: GSMArena, "Samsung is shutting down its custom CPU core department, will use standard ARM cores"(2019-11, 텍사스 WARN 통지). https://m.gsmarena.com/samsung_is_shutting_down_its_custom_cpu_core_department_will_license_arm_cores_instead-news-39940.php
+[^samsung-amd]: Samsung Newsroom, "Samsung and AMD Announce Strategic Partnership in Ultra Low Power, High Performance Graphics Technologies"(2019-06-04, 기술 사용료와 로열티). https://news.samsung.com/my/samsung-and-amd-announce-strategic-partnership-in-ultra-low-power-high-performance-graphics-technologies
+[^th-amd]: Tom's Hardware, "Samsung Extends AMD Radeon Licensing Deal"(2023-04, 엑시노스 2200이 와일드 라이프에서 스냅드래곤 8 Gen 1보다 40% 넘게 느림). https://www.tomshardware.com/uk/news/samsung-extends-amd-radeon-licensing-deal
+[^bgr-gos]: BGR, "Samsung Rethinking Exynos Strategy After Galaxy S22 Processor Throttling Mess"(2022, 엑스클립스 920 지속 성능 절반 이하, 주총 사과, S23 전량 스냅드래곤). https://bgr.com/tech/samsung-rethinking-exynos-strategy-after-galaxy-s22-processor-throttling-mess/
+[^sam-ftc]: SamMobile, "Galaxy S22 GOS issue: fine potential"(2026-09, 공정위의 기만 광고 판단, 약 1,800명 집단 소송). https://sammobile.com/news/galaxy-s22-gos-issue-usd-24-million-fine-potential
+[^pa-2500]: PhoneArena, "Samsung Foundry's yield woes continue as AP powering the Galaxy Z Flip 7 starts mass production"(2025, 3나노 수율 50% 아래 · 20~40%, S25 전량 스냅드래곤). https://www.phonearena.com/news/mass-production-of-exynos-2500-starts_id167868
+[^th-tensor]: Tom's Hardware, "Google switches from Samsung to TSMC — Pixel 10 and Tensor G5 chip use TSMC's N3P process"(2025-08). https://www.tomshardware.com/tech-industry/semiconductors/google-switches-from-samsung-to-tsmc-pixel-10-and-g5-use-tsmcs-n3p-process
+[^gsm-2600]: GSMArena, "Samsung announces Exynos 2600, the world's first 2nm mobile chip"(2025-12, 최대 39%, 10코어, 열 통로 블록). https://www.gsmarena.com/samsung_announces_exynos_2600_the_worlds_first_2nm_mobile_chip-news-70790.php
+[^pa-s26]: PhoneArena, "The Exynos and Snapdragon split is real in the Galaxy S26 lineup". https://www.phonearena.com/news/the-exynos-and-snapdragon-split-is-real-in-the-galaxy-s26-lineup_id178509
+[^t3-s26]: T3, "Samsung just pulled off a world first for Android phones"(S26 · S26+ 일부 지역 엑시노스 2600, 울트라는 모든 지역 스냅드래곤). https://www.t3.com/tech/phones/samsung-just-pulled-off-a-world-first-for-android-phones
