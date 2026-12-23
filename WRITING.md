@@ -87,6 +87,8 @@ asOf: 2026-12-01         # 본문 숫자의 기준일 (숫자가 있으면 필�
 
 자료는 `src/data/chip-photos.json`(표 → 제품 이름 → 사진 목록), 그림은 `public/photos/chips/*.webp`. 여기 넣으면 제품 표의 상세 창에 저절로 나오고, 본문에는 `<ChipPhoto data="cpu" name="Intel 4004" n={0} />` 로 넣는다. 이름이 표와 다르면 빌드가 멈춘다.
 
+보석 도감도 같은 틀이다. 자료는 `src/data/gem-photos.json`(보석 이름 → 사진 목록), 그림은 `public/photos/gems/*.webp`, 본문에는 `<GemPhoto name="스피넬" n={0} />` 로 넣는다. 도감 표의 원본은 `scripts/specs/gems.txt` 이고 장 번호를 바꾸면 `python -X utf8 scripts/specs/gems.py` 를 다시 돌린다.
+
 - **표에 있는 바로 그 제품의 사진만** 쓴다. 비슷한 칩으로 채우지 않는다. 맞는 사진이 없으면 비운다.
 - 자유 이용 사진(CC0 · CC BY · CC BY-SA)을 먼저 쓴다. iFixit(CC BY-NC-SA 3.0)은 기판에 꽂힌 모습이 꼭 필요할 때만 쓴다. 서가가 비영리라서 쓸 수 있는 사진이다. 회사 홍보 사진은 조건을 확인하기 전에는 쓰지 않는다.
 - 만든 이, 원본 주소, 라이선스, 고친 내용(크기만 줄임 등)을 빠짐없이 적는다.

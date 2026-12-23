@@ -3,20 +3,26 @@
 import cpu from '../data/specs/cpu.json';
 import gpu from '../data/specs/gpu.json';
 import gpuai from '../data/specs/gpuai.json';
-import photos from '../data/chip-photos.json';
-interface Props { data: 'cpu' | 'gpu' | 'gpuai'; label: string }
+import gems from '../data/specs/gems.json';
+import chipPhotos from '../data/chip-photos.json';
+import gemPhotos from '../data/gem-photos.json';
+const photos = { ...chipPhotos, gems: gemPhotos };
+interface Props { data: 'cpu' | 'gpu' | 'gpuai' | 'gems'; label: string }
 const { data, label } = Astro.props;
-const doc = { cpu, gpu, gpuai }[data];
+// ui: 표마다 다른 말과 거르개. 없으면 칩 표의 기본값을 쓴다
+const CHIP = { home: 'rel', book: '', photos: 'chips', noun: '제품', first: '출시순', find: '이름 · 설계 · 메모 찾기', filters: [['maker', '만든 곳'], ['use', '용도']] };
+const doc: any = { cpu, gpu, gpuai, gems }[data];
+const ui = { ...CHIP, ...doc.ui };
+const marked = doc.rows.some((r: any) => r[1] || r[2].length);
 const pics = (photos as Record<string, Record<string, unknown[]>>)[data] ?? {};
 const names = new Set(doc.rows.map((r: any) => r[0][0]));
 for (const k of Object.keys(pics)) if (!names.has(k)) throw new Error(`사진 자료의 이름이 표에 없다: ${data} / ${k}`);
-const json = JSON.stringify({ ...doc, photos: pics, base: import.meta.env.BASE_URL }).replace(/</g, '\\u003c');
+const json = JSON.stringify({ ...doc, ui, photos: pics, base: import.meta.env.BASE_URL }).replace(/</g, '\\u003c');
 ---
 <div class="spec-t" data-label={label}>
   <div class="spec-bar">
-    <input type="search" placeholder="이름 · 설계 · 메모 찾기" aria-label={`${label} 찾기`} data-q />
-    <div class="spec-ms" data-ms="maker" data-name="만든 곳"></div>
-    <div class="spec-ms" data-ms="use" data-name="용도"></div>
+    <input type="search" placeholder={ui.find} aria-label={`${label} 찾기`} data-q />
+    {ui.filters.map(([id, name]: string[]) => <div class="spec-ms" data-ms={id} data-name={name}></div>)}
     <select aria-label="보는 열" data-vw></select>
     <button type="button" data-pic aria-pressed="false" hidden></button>
     <button type="button" data-full>넓게 보기</button>
@@ -25,7 +31,7 @@ const json = JSON.stringify({ ...doc, photos: pics, base: import.meta.env.BASE_U
   <div class="spec-scroll" tabindex="0" role="region" aria-label={`${label}. 가로와 세로로 밀어서 본다`}>
     <table><thead></thead><tbody></tbody></table>
   </div>
-  <p class="spec-k"><span class="dot"></span> 이 책이 보탠 값 · 제목을 누르면 그 열로 줄을 세우고, 한 번 더 누르면 거꾸로, 세 번째에는 처음 순서(출시순)로 돌아간다. 이름을 누르면 전체 사양이 나온다. 이름 옆에 사진기 표시가 있는 제품은 실물 사진도 함께 나온다.</p>
+  <p class="spec-k">{marked && <><span class="dot"></span> 이 책이 보탠 값 · </>}제목을 누르면 그 열로 줄을 세우고, 한 번 더 누르면 거꾸로, 세 번째에는 처음 순서({ui.first})로 돌아간다. 이름을 누르면 {ui.noun === '제품' ? '전체 사양' : '모든 항목'}이 나온다. 이름 옆에 사진기 표시가 있는 {ui.noun}은 실물 사진도 함께 나온다.</p>
   <noscript><p>이 표는 자바스크립트를 켜야 보인다.</p></noscript>
   <dialog class="spec-d"><button type="button" class="spec-x">닫기</button><div></div></dialog>
   <script type="application/json" set:html={json}></script>
@@ -89,12 +95,12 @@ const json = JSON.stringify({ ...doc, photos: pics, base: import.meta.env.BASE_U
 </style>
 <script>
   type Row = [(string | number)[], number, number[]];
-  type Doc = { columns: { id: string; label: string; type: string; w: number }[]; views: { id: string; label: string; cols: string[] }[]; rows: Row[]; asOf: string; photos: Record<string, Pic[]>; base: string };
+  type Doc = { columns: { id: string; label: string; type: string; w: number }[]; views: { id: string; label: string; cols: string[] }[]; rows: Row[]; asOf: string; photos: Record<string, Pic[]>; base: string; chapters?: Record<string, string>; ui: { home: string; book: string; photos: string; noun: string } };
   type Pic = { f: string; w: number; h: number; alt: string; cap: string; by: string; src: string; lic: string; licUrl: string; mod: string };
   const num = (s: string) => { const m = s.replace(/,/g, '').match(/\d+(?:\.\d+)?/); return m ? +m[0] : NaN; };
   const unit = (s: string, u: Record<string, number>) => { const m = s.replace(/,/g, '').match(new RegExp(`(\\d+(?:\\.\\d+)?)\\s*(${Object.keys(u).join('|')})`)); return m ? +m[1] * u[m[2]] : num(s); };
   const key = (v: string | number, t: string): number | string => {
-    if (v === '') return NaN; if (typeof v === 'number') return v;
+    if (v === '') return NaN; if (typeof v === 'number') return v; if (t === 'q') return num(v);
     if (t === 'd') { const m = v.match(/(\d{4})(?:-(Q\d|H\d|\d\d))?(?:-(\d\d))?/); if (!m) return 9999; const q = m[2] ?? ''; const mo = q[0] === 'Q' ? +q[1] * 3 - 1 : q[0] === 'H' ? +q[1] * 6 - 3 : q ? +q : 6; return +m[1] + mo / 13 + (+(m[3] ?? 0)) / 400; }
     if (t === 'c') { const a = [...v.matchAll(/(\d+(?:\.\d+)?)\s*(MHz|GHz)?/g)].map((m) => +m[1] * (m[2] === 'MHz' ? 1 : m[2] === 'GHz' || /GHz/.test(v) ? 1000 : 1)); return a.length ? Math.max(...a) : NaN; }
     if (t === 'g') return unit(v, { 'TB/s': 1000, 'GB/s': 1, 'MB/s': 0.001 }); if (t === 'b') return unit(v, { KB: 1, MB: 1024, GB: 1048576, TB: 1073741824 });
@@ -112,7 +118,8 @@ const json = JSON.stringify({ ...doc, photos: pics, base: import.meta.env.BASE_U
     const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
     const doc: Doc = JSON.parse($('script[type="application/json"]').textContent!), C = doc.columns, at = (id: string) => C.findIndex((c) => c.id === id);
     const q = $<HTMLInputElement>('[data-q]'), vw = $<HTMLSelectElement>('[data-vw]'), dlg = $<HTMLDialogElement>('dialog');
-    const cnt = (i: number) => { const m = new Map<string, number>(); doc.rows.forEach((r) => m.set(String(r[0][i]), (m.get(String(r[0][i])) ?? 0) + 1)); return [...m].sort((a, b) => b[1] - a[1]); };
+    const vals = (r: Row, i: number) => C[i].type === 'k' ? String(r[0][i]).split(' · ') : [String(r[0][i])]; // k: 여러 값을 가진 열
+    const cnt = (i: number) => { const m = new Map<string, number>(); doc.rows.forEach((r) => vals(r, i).forEach((x) => m.set(x, (m.get(x) ?? 0) + 1))); return [...m].sort((a, b) => b[1] - a[1]); };
     // 만든 곳 · 용도: 체크한 것끼리는 "또는", 두 목록 사이는 "그리고"
     const picks = [...root.querySelectorAll<HTMLElement>('[data-ms]')].map((box) => {
       const i = at(box.dataset.ms!), name = box.dataset.name!, on = new Set<string>();
@@ -130,34 +137,35 @@ const json = JSON.stringify({ ...doc, photos: pics, base: import.meta.env.BASE_U
       return { i, on };
     });
     doc.views.forEach((v) => vw.add(new Option(v.label, v.id)));
-    const home = at('rel'); let sort = home, dir = 1; // 처음 순서 = 출시가 이른 것부터
-    const right = (t: string) => !['s', 'd', 'u'].includes(t), nowrap = (x: string | number, t: string) => t === 'd' ? String(x).length < 13 : t !== 's' && String(x).length < 18;
+    const home = at(doc.ui.home); let sort = home, dir = 1; // 처음 순서 = 출시가 이른 것부터
+    const right = (t: string) => !['s', 'd', 'u', 'k', 'h'].includes(t), nowrap = (x: string | number, t: string) => t === 'd' ? String(x).length < 13 : !['s', 'k'].includes(t) && String(x).length < 18;
     const link = (u: string) => /^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace(/^www\./, ''))}</a>` : '—';
+    const chap = (x: string) => `<a href="${doc.base}${doc.ui.book}/${doc.chapters![x]}/">${esc(x)}</a>`;
     const pic = $<HTMLButtonElement>('[data-pic]'), np = Object.keys(doc.photos).length; let only = false;
     if (np) { pic.hidden = false; pic.textContent = `실물 사진 (${np})`; }
     const CAM = '<svg class="cam" viewBox="0 0 16 13" role="img" aria-label="실물 사진 있음"><path d="M1 3.5h3.2L5.5 1.5h5l1.3 2H15v8.5H1z"/><circle cx="8" cy="7.4" r="2.4"/></svg>';
-    const fig = (p: Pic) => `<figure class="chip-photo"><a class="chip-zoom" href="${doc.base}photos/chips/${esc(p.f)}" target="_blank" rel="noopener" title="크게 보기"><img src="${doc.base}photos/chips/${esc(p.f)}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}" decoding="async"></a><figcaption>${esc(p.cap)}<small>사진: <a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(p.by)}</a> · <a href="${esc(p.licUrl)}" target="_blank" rel="noopener license">${esc(p.lic)}</a> · ${esc(p.mod)}</small></figcaption></figure>`;
+    const fig = (p: Pic) => `<figure class="chip-photo"><a class="chip-zoom" href="${doc.base}photos/${doc.ui.photos}/${esc(p.f)}" target="_blank" rel="noopener" title="크게 보기"><img src="${doc.base}photos/${doc.ui.photos}/${esc(p.f)}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}" decoding="async"></a><figcaption>${esc(p.cap)}<small>사진: <a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(p.by)}</a> · <a href="${esc(p.licUrl)}" target="_blank" rel="noopener license">${esc(p.lic)}</a> · ${esc(p.mod)}</small></figcaption></figure>`;
     function draw() {
       const v = doc.views.find((x) => x.id === vw.value)!, ix = v.cols.map(at), s = q.value.trim().toLowerCase();
-      const rows = doc.rows.filter((r) => (!only || doc.photos[String(r[0][0])]) && picks.every((p) => !p.on.size || p.on.has(String(r[0][p.i]))) && (!s || r[0].some((x) => String(x).toLowerCase().includes(s))));
+      const rows = doc.rows.filter((r) => (!only || doc.photos[String(r[0][0])]) && picks.every((p) => !p.on.size || vals(r, p.i).some((x) => p.on.has(x))) && (!s || r[0].some((x) => String(x).toLowerCase().includes(s))));
       const t = C[sort].type, K = new Map(rows.map((r) => [r, key(r[0][sort], t)])), nil = (x: unknown) => x === '' || (typeof x === 'number' && isNaN(x));
       rows.sort((a, b) => { const x = K.get(a)!, y = K.get(b)!; if (nil(x) || nil(y)) return +nil(x) - +nil(y); return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'ko', { numeric: true })) * dir; });
       $('thead').innerHTML = `<tr>${ix.map((i) => `<th scope="col" class="${right(C[i].type) ? 'r' : ''}" aria-sort="${i === sort ? (dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-s="${i}">${C[i].label}${i === sort ? (dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr>`;
       $('tbody').innerHTML = rows.map((r) => `<tr>${ix.map((i, k) => {
         const c = C[i], x = r[0][i]; if (!k) return `<th scope="row" class="${r[1] ? 'new' : ''}"><button type="button" data-r="${doc.rows.indexOf(r)}">${esc(String(x))}${doc.photos[String(x)] ? CAM : ''}</button></th>`;
-        const tx = c.type === 'u' ? link(String(x)) : esc(show(x, c.type));
+        const tx = c.type === 'u' ? link(String(x)) : c.type === 'h' ? chap(String(x)) : esc(show(x, c.type));
         return `<td class="${right(c.type) ? 'r' : ''}${nowrap(x, c.type) ? ' nw' : ''}${r[2].includes(i) ? ' a' : ''}"${String(x).length > 26 && c.type !== 'u' ? ` title="${esc(String(x))}"` : ''}><span>${tx}</span></td>`;
-      }).join('')}</tr>`).join('') || `<tr><td colspan="${ix.length}">맞는 제품이 없다.</td></tr>`;
+      }).join('')}</tr>`).join('') || `<tr><td colspan="${ix.length}">맞는 ${doc.ui.noun}이 없다.</td></tr>`;
       $('[data-n]').textContent = `${rows.length.toLocaleString('ko-KR')}개 / 모두 ${doc.rows.length.toLocaleString('ko-KR')}개`;
     }
     root.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest<HTMLElement>('[data-s],[data-r],[data-full],[data-pic],.spec-x'); if (!b) return;
       if (b.dataset.s) {
-        const i = +b.dataset.s, first = ['s', 'd'].includes(C[i].type) ? 1 : -1;
+        const i = +b.dataset.s, first = ['s', 'd', 'k', 'h'].includes(C[i].type) ? 1 : -1;
         if (i !== sort) { sort = i; dir = first; } else if (dir === first) dir = -first; else { sort = home; dir = 1; } // 세 번째 누르면 처음 순서로
         draw(); $(`[data-s="${i}"]`).focus({ preventScroll: true });
       }
-      else if (b.dataset.r) { const r = doc.rows[+b.dataset.r]; dlg.querySelector('div')!.innerHTML = `<h4>${esc(String(r[0][0]))}</h4>${(doc.photos[String(r[0][0])] ?? []).map(fig).join('')}<dl>${C.map((c, i) => i && r[0][i] !== '' ? `<dt>${c.label}</dt><dd>${c.type === 'u' ? link(String(r[0][i])) : esc(show(r[0][i], c.type))}${r[2].includes(i) ? ' <span class="dot"></span>' : ''}</dd>` : '').join('')}</dl>`; dlg.showModal(); dlg.scrollTop = 0; }
+      else if (b.dataset.r) { const r = doc.rows[+b.dataset.r]; dlg.querySelector('div')!.innerHTML = `<h4>${esc(String(r[0][0]))}</h4>${(doc.photos[String(r[0][0])] ?? []).map(fig).join('')}<dl>${C.map((c, i) => i && r[0][i] !== '' ? `<dt>${c.label}</dt><dd>${c.type === 'u' ? link(String(r[0][i])) : c.type === 'h' ? chap(String(r[0][i])) : esc(show(r[0][i], c.type))}${r[2].includes(i) ? ' <span class="dot"></span>' : ''}</dd>` : '').join('')}</dl>`; dlg.showModal(); dlg.scrollTop = 0; }
       else if (b === pic) { only = !only; pic.setAttribute('aria-pressed', String(only)); draw(); }
       else if (b.classList.contains('spec-x')) dlg.close();
       else { const on = root.classList.toggle('full'); b.textContent = on ? '돌아가기' : '넓게 보기'; document.documentElement.style.overflow = on ? 'hidden' : ''; }

@@ -1,13 +1,15 @@
 ---
-// 칩 실물 사진 한 장(본문용). 자료는 src/data/chip-photos.json, 그림은 public/photos/chips/. 표의 상세 창(SpecTable)도 같은 자료를 쓴다.
-import photos from '../data/chip-photos.json';
-interface Props { data: 'cpu' | 'gpu' | 'gpuai'; name: string; n?: number }
+// 실물 사진 한 장(본문용). 칩은 chip-photos.json과 public/photos/chips/, 보석은 gem-photos.json과 public/photos/gems/. 표의 상세 창(SpecTable)도 같은 자료를 쓴다.
+import chipPhotos from '../data/chip-photos.json';
+import gemPhotos from '../data/gem-photos.json';
+const photos = { ...chipPhotos, gems: gemPhotos };
+interface Props { data: 'cpu' | 'gpu' | 'gpuai' | 'gems'; name: string; n?: number }
 const { data, name, n = 0 } = Astro.props;
 const p = (photos as Record<string, Record<string, any[]>>)[data]?.[name]?.[n];
-if (!p) throw new Error(`칩 사진이 없다: ${data} / ${name} / ${n}`);
-const base = import.meta.env.BASE_URL;
+if (!p) throw new Error(`사진이 없다: ${data} / ${name} / ${n}`);
+const dir = `${import.meta.env.BASE_URL}photos/${data === 'gems' ? 'gems' : 'chips'}/`;
 ---
 <figure class="chip-photo">
-  <a class="chip-zoom" href={`${base}photos/chips/${p.f}`} target="_blank" rel="noopener" title="크게 보기"><img src={`${base}photos/chips/${p.f}`} width={p.w} height={p.h} alt={p.alt} loading="lazy" decoding="async" /></a>
+  <a class="chip-zoom" href={`${dir}${p.f}`} target="_blank" rel="noopener" title="크게 보기"><img src={`${dir}${p.f}`} width={p.w} height={p.h} alt={p.alt} loading="lazy" decoding="async" /></a>
   <figcaption>{p.cap}<small>사진: <a href={p.src} target="_blank" rel="noopener">{p.by}</a> · <a href={p.licUrl} target="_blank" rel="noopener license">{p.lic}</a> · {p.mod}</small></figcaption>
 </figure>

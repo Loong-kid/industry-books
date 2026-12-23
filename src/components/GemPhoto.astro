@@ -1,0 +1,7 @@
+---
+// 보석 실물 사진 한 장. 이름은 보석 도감 표의 이름과 같아야 한다.
+import ChipPhoto from './ChipPhoto.astro';
+interface Props { name: string; n?: number }
+const { name, n = 0 } = Astro.props;
+---
+<ChipPhoto data="gems" name={name} n={n} />
