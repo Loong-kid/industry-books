@@ -1,0 +1,79 @@
+---
+// 이리듐 책: 2030년의 공급과 수요를 다섯 손잡이로 맞춰 본다.
+---
+<div class="sim" id="irbal-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>2030년의 저울</h4>
+  </div>
+  <div class="sim-body">
+    <div class="irbal-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>한 해에 짓는 수전해(GW)<output id="irbal-n-out"></output><input id="irbal-n" type="range" min="0" max="30" step="0.5" value="5" /></label>
+      <label>1GW에 드는 이리듐(kg)<output id="irbal-k-out"></output><input id="irbal-k" type="range" min="30" max="600" step="1" value="526" /></label>
+      <label>도가니와 전극의 변화(%)<output id="irbal-e-out"></output><input id="irbal-e" type="range" min="-40" max="80" step="1" value="0" /></label>
+      <label>점화 플러그의 변화(%)<output id="irbal-s-out"></output><input id="irbal-s" type="range" min="-80" max="30" step="1" value="0" /></label>
+      <label>남아프리카 생산의 변화(%)<output id="irbal-z-out"></output><input id="irbal-z" type="range" min="-30" max="20" step="1" value="0" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 226" role="img" aria-label="왼쪽에 공급, 오른쪽에 수요를 쌓은 두 막대와 그 차이"><g id="irbal-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>공급</span><strong id="irbal-q"></strong></div>
+      <div><span>수요</span><strong id="irbal-d"></strong></div>
+      <div><span>남음(모자람)</span><strong id="irbal-b"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"지금 막으로 5GW"에서 시작하자. 수전해 하나가 2.6톤을 달라고 해서 저울이 크게 기운다.</li>
+      <li>"저이리듐 막으로 5GW"를 누르자. 같은 규모인데 0.5톤이다. 모자람이 2.7톤에서 0.6톤으로 준다.</li>
+      <li>거기서 남아프리카 생산을 10% 줄여 보자. 0.6톤이 사라진다. <strong>아낀 막으로 지은 5GW가 통째로 쓰는 양보다 많다.</strong></li>
+      <li>점화 플러그를 50% 줄여 보자. 전기차가 풀어 주는 이리듐이 0.5톤 남짓이다. 저이리듐 막 5GW와 맞바꿀 만하다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 바탕은 2026년 전망이다. 화학 0.9톤, 도가니와 전극(전기 · 전자 1.0톤 + 전기화학 가운데 수전해를 뺀 3.1톤), 점화 플러그 1.1톤, 나머지 1.1톤. 전기화학 3.4톤 가운데 수전해를 0.3톤으로, 그 밖 2.2톤의 반을 점화 플러그로 놓은 것은 이 책의 가정이다. 공급은 7.1톤이고 83%를 남아프리카로 보았다. 되찾아 쓰는 몫과 쌓아 둔 재고, 값이 올라 물러서는 손님은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #irbal-sim svg { width: 100%; height: auto; display: block; }
+  #irbal-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #irbal-sim svg { min-width: 540px; } }
+  #irbal-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #irbal-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #irbal-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #irbal-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #irbal-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('irbal-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('irbal-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['n', 'k', 'e', 's', 'z'];
+    const box = root.querySelector('.irbal-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['지금 막으로 5GW', [5, 526, 0, 0, 0]], ['저이리듐 막으로 5GW', [5, 96, 0, 0, 0]], ['붐과 아끼기', [20, 96, 30, -20, 0]], ['광산이 줄면', [5, 96, 0, 0, -15]]]);
+    const S = ['fill:var(--ink-3)', 'fill:#d9730d', 'fill:#f0cc3c', 'fill:var(--ink-3);opacity:.4', 'fill:var(--accent)'];
+    function upd() {
+      const n = val('n'), k = val('k'), e = val('e'), s = val('s'), z = val('z'), pm = (x: number) => `${x > 0 ? '+' : ''}${num(x)}%`;
+      $('n-out').textContent = `${num(n, 1)}GW`; $('k-out').textContent = `${num(k)}kg`; $('e-out').textContent = pm(e); $('s-out').textContent = pm(s); $('z-out').textContent = pm(z);
+      const sup = 7.1 * (0.17 + 0.83 * (1 + z / 100)), D: [string, number][] = [['화학', 0.9], ['도가니 · 전극', 4.1 * (1 + e / 100)], ['점화 플러그', 1.1 * (1 + s / 100)], ['나머지', 1.1], ['수전해', n * k / 1000]];
+      const dem = D.reduce((a, x) => a + x[1], 0), mx = Math.max(12, dem), X = (v: number) => 20 + 580 * v / mx, b = sup - dem;
+      g.innerHTML = '';
+      add('text', { x: 20, y: 22, class: 'big' }, `공급 ${num(sup, 1)}톤`);
+      add('rect', { x: 20, y: 30, width: X(sup) - 20, height: 32, rx: 3, style: 'fill:var(--ink-3);opacity:.3' });
+      add('text', { x: 20, y: 90, class: 'big' }, `수요 ${num(dem, 1)}톤`);
+      let at = 0;
+      D.forEach(([t, v], i) => { const x = X(at), w = X(at + v) - x; add('rect', { x, y: 98, width: Math.max(0.5, w - 1.5), height: 32, style: S[i] }); if (w > 28) add('text', { x: x + w / 2, y: 145, 'text-anchor': 'middle' }, num(v, 1)); at += v; const lx = 20 + i * 116; add('rect', { x: lx, y: 164, width: 12, height: 12, style: S[i] }); add('text', { x: lx + 17, y: 174 }, t); });
+      add('line', { x1: X(sup), x2: X(sup), y1: 26, y2: 136, style: 'stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3' });
+      const r = Math.round(b * 10) / 10;
+      add('text', { x: 20, y: 210, class: 'big' }, r < 0 ? `${num(-r, 1)}톤이 모자란다. 누군가는 물러서야 한다` : r > 0 ? `${num(r, 1)}톤이 남는다` : '저울이 맞는다');
+      $('q').textContent = `${num(sup, 1)}톤`; $('d').textContent = `${num(dem, 1)}톤`; $('b').textContent = `${r < 0 ? '−' : ''}${num(Math.abs(r), 1)}톤`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

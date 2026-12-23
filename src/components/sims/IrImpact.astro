@@ -1,0 +1,76 @@
+---
+// 이리듐 책: 점토층의 이리듐에서 떨어진 소행성의 지름을 셈한다.
+---
+<div class="sim" id="iri-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>점토 한 줌으로 소행성 재기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="iri-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>점토의 이리듐(ppb)<output id="iri-c-out"></output><input id="iri-c" type="range" min="0.1" max="60" step="0.1" value="8.4" /></label>
+      <label>점토층의 두께(cm)<output id="iri-h-out"></output><input id="iri-h" type="range" min="0.1" max="5" step="0.1" value="1" /></label>
+      <label>온 세계로 퍼진 몫(%)<output id="iri-f-out"></output><input id="iri-f" type="range" min="5" max="100" step="1" value="20" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 230" role="img" aria-label="셈으로 얻은 소행성의 크기를 에베레스트산의 높이와 견준 그림"><g id="iri-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>1㎠에 쌓인 이리듐</span><strong id="iri-a"></strong></div>
+      <div><span>떨어진 이리듐</span><strong id="iri-i"></strong></div>
+      <div><span>소행성의 무게</span><strong id="iri-m"></strong></div>
+      <div><span>소행성의 지름</span><strong id="iri-d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"구비오"에서 시작하자. 1㎠에 쌓인 이리듐은 10억분의 17g뿐인데, 지구 넓이를 곱하면 수십만 톤이 된다.</li>
+      <li>"모두 퍼졌다면"을 누르자. 퍼진 몫을 20%에서 100%로 바꾸면 무게는 5분의 1이 되지만 지름은 8.7km에서 5.1km로만 준다.</li>
+      <li>이리듐 농도를 두 배인 16.8로 옮겨 보자. 지름은 두 배가 아니라 <strong>1.26배</strong>가 된다.</li>
+      <li>"보통 석회암"을 누르자. 층이 없는 곳의 0.3ppb도 지름으로는 3km쯤으로 나온다. 그래서 농도만이 아니라 <strong>얇은 한 층에 몰렸다</strong>는 사실이 증거가 된다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 이리듐의 무게 = 농도 × 두께 × 점토 밀도 2.0g/㎤ × 지구 겉넓이 5.1억㎢ ÷ 퍼진 몫. 운석의 이리듐은 0.5ppm, 소행성의 밀도는 2.5g/㎤로 놓았다. 온 세계에 고르게 덮였다고 보았고, 점토에 본디 있던 이리듐은 빼지 않았다.</p>
+</div>
+<style is:global>
+  #iri-sim svg { width: 100%; height: auto; display: block; }
+  #iri-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #iri-sim svg { min-width: 540px; } }
+  #iri-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #iri-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #iri-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #iri-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #iri-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('iri-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('iri-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['c', 'h', 'f'];
+    const box = root.querySelector('.iri-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['구비오', [8.4, 1, 20]], ['모두 퍼졌다면', [8.4, 1, 100]], ['덴마크처럼 진하면', [42, 1, 20]], ['보통 석회암', [0.3, 1, 20]]]);
+    const ton = (t: number) => t >= 1e12 ? `${num(t / 1e12, 1)}조 톤` : t >= 1e8 ? `${num(t / 1e8)}억 톤` : t >= 1e4 ? `${num(t / 1e4, t < 1e5 ? 1 : 0)}만 톤` : `${num(t)}톤`;
+    function upd() {
+      const c = val('c'), h = val('h'), f = val('f') / 100;
+      $('c-out').textContent = `${num(c, 1)}ppb`; $('h-out').textContent = `${num(h, 1)}cm`; $('f-out').textContent = `${num(f * 100)}%`;
+      const a = c * 1e-9 * 2 * h, ir = a * 5.1e18 / f / 1e6, m = ir / 0.5e-6, d = Math.cbrt(6 * m * 1e6 / 2.5 / Math.PI) / 1e5;
+      const s = Math.min(9, 184 / Math.max(d, 1)), k = Math.min(s, 14), r = d * k / 2, base = 204;
+      g.innerHTML = '';
+      add('line', { x1: 20, x2: 600, y1: base, y2: base, style: 'stroke:var(--line)' });
+      add('circle', { cx: 190, cy: base - r, r, style: 'fill:var(--accent);opacity:.75' });
+      const e = 8.85 * k;
+      add('path', { d: `M${400 - e * 1.1} ${base} L${400 - e * 0.25} ${base - e * 0.72} L400 ${base - e} L${400 + e * 0.4} ${base - e * 0.6} L${400 + e * 1.2} ${base} Z`, style: 'fill:var(--ink-3);opacity:.6' });
+      add('text', { x: 190, y: 222, 'text-anchor': 'middle', class: 'big' }, `소행성 ${num(d, 1)}km`);
+      add('text', { x: 400, y: 222, 'text-anchor': 'middle' }, '에베레스트산의 높이 8.8km(같은 눈금)');
+      $('a').textContent = `10억분의 ${num(a * 1e9, 1)}g`; $('i').textContent = ton(ir); $('m').textContent = ton(m); $('d').textContent = `${num(d, 1)}km`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

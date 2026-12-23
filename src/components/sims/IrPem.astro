@@ -1,0 +1,76 @@
+---
+// 이리듐 책: 막에 입힌 양과 전압, 전류에서 1GW에 드는 이리듐을 셈한다.
+---
+<div class="sim" id="irp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>양성자 교환막 1GW에 드는 이리듐</h4>
+  </div>
+  <div class="sim-body">
+    <div class="irp-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>입힌 이리듐(mg/㎠)<output id="irp-l-out"></output><input id="irp-l" type="range" min="0.05" max="3" step="0.05" value="2" /></label>
+      <label>전압(V)<output id="irp-v-out"></output><input id="irp-v" type="range" min="1.5" max="2.2" step="0.01" value="1.9" /></label>
+      <label>전류(A/㎠)<output id="irp-j-out"></output><input id="irp-j" type="range" min="0.5" max="6" step="0.1" value="2" /></label>
+      <label>한 해에 짓는 규모(GW)<output id="irp-n-out"></output><input id="irp-n" type="range" min="0" max="50" step="1" value="10" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 216" role="img" aria-label="한 해에 드는 이리듐을 세계 공급 7.1톤과 견준 막대"><g id="irp-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>1GW에 드는 이리듐</span><strong id="irp-k"></strong></div>
+      <div><span>1kW의 이리듐 값</span><strong id="irp-d"></strong></div>
+      <div><span>한 해에 드는 양</span><strong id="irp-t"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"지금까지의 막"에서 시작하자. 한 해에 10GW를 지으면 세계 공급의 4분의 3이 든다.</li>
+      <li>"저이리듐 막"을 누르자. 같은 10GW인데 1톤 아래로 내려온다. 입힌 양이 4분의 1이 되고 전류가 세져 둘이 곱해진 것이다.</li>
+      <li>"지금까지의 막"에서 전류만 2에서 4로 올려 보자. 이리듐을 덜 입히지 않아도 <strong>1㎠에서 더 많이 뽑으면</strong> 반이 된다. 대신 실제로는 전압이 올라 전기를 더 먹는다.</li>
+      <li>"연구실"에서 규모를 50GW까지 밀어 보자. 그래도 공급의 5분의 2쯤이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 이리듐(kg/GW) = 입힌 양 ÷ (전압 × 전류) × 1,000. 이리듐 값은 1kg에 30만 달러로 놓았다. 공장에서 버리는 몫, 되찾아 다시 쓰는 몫, 막의 수명은 넣지 않았다. 전압과 전류는 실제로는 함께 움직이지만 여기서는 따로 움직인다.</p>
+</div>
+<style is:global>
+  #irp-sim svg { width: 100%; height: auto; display: block; }
+  #irp-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #irp-sim svg { min-width: 540px; } }
+  #irp-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #irp-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #irp-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #irp-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #irp-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('irp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('irp-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['l', 'v', 'j', 'n'];
+    const box = root.querySelector('.irp-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['지금까지의 막', [2, 1.9, 2, 10]], ['저이리듐 막', [0.5, 1.74, 3, 10]], ['연구실', [0.2, 1.9, 2, 10]]]);
+    function upd() {
+      const l = val('l'), v = val('v'), j = val('j'), n = val('n'), k = l / (v * j) * 1000, t = k * n / 1000;
+      $('l-out').textContent = `${num(l, 2)}mg`; $('v-out').textContent = `${num(v, 2)}V`; $('j-out').textContent = `${num(j, 1)}A`; $('n-out').textContent = `${num(n)}GW`;
+      const X = (x: number) => 20 + 560 * Math.min(x, 14) / 14;
+      g.innerHTML = '';
+      add('text', { x: 20, y: 24 }, '세계의 한 해 공급 7.1톤');
+      add('rect', { x: 20, y: 32, width: X(7.1) - 20, height: 34, rx: 3, style: 'fill:var(--ink-3);opacity:.55' });
+      add('text', { x: 20, y: 96 }, `한 해에 ${num(n)}GW를 지을 때 드는 양`);
+      add('rect', { x: 20, y: 104, width: Math.max(1, X(t) - 20), height: 34, rx: 3, style: 'fill:var(--accent)' });
+      add('line', { x1: X(7.1), x2: X(7.1), y1: 28, y2: 146, style: 'stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3' });
+      for (let x = 0; x <= 14; x += 2) add('text', { x: X(x), y: 164, 'text-anchor': 'middle' }, `${x}톤`);
+      if (t > 14) add('text', { x: 584, y: 126, class: 'big' }, '▶');
+      add('text', { x: 20, y: 200, class: 'big' }, t > 7.1 ? `세계 공급의 ${num(t / 7.1, 1)}배. 지을 수 없다` : `세계 공급의 ${num(100 * t / 7.1)}%`);
+      $('k').textContent = `${num(k)}kg`; $('d').textContent = `${num(k * 0.3)}달러`; $('t').textContent = `${num(t, 1)}톤`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

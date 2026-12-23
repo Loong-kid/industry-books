@@ -1,0 +1,128 @@
+---
+// 이리듐 책의 개념도. mode: residue(왕수에 남은 찌꺼기) · anode(양성자 교환막 수전해) · triplet(단일항과 삼중항) · clad(플루토늄 껍질) · price(2016~2026년 값)
+interface Props { mode: 'residue' | 'anode' | 'triplet' | 'clad' | 'price' }
+const { mode } = Astro.props;
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="irf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const C = (x: number, y: number, r: number, c: string) => `<circle class="${c}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'irf-ln') => `<line class="${c}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+const head = (x1: number, y1: number, x2: number, y2: number, c = 'irf-ah') => {
+  const a = Math.atan2(y2 - y1, x2 - x1), p = (s: number) => `${(x2 - 8 * Math.cos(a + 0.45 * s)).toFixed(1)} ${(y2 - 8 * Math.sin(a + 0.45 * s)).toFixed(1)}`;
+  return `<path class="${c}" d="M${x2.toFixed(1)} ${y2.toFixed(1)} L${p(1)} L${p(-1)} Z"/>`;
+};
+const arrow = (x1: number, y1: number, x2: number, y2: number, c = 'irf-ln', h = 'irf-ah') => L(x1, y1, x2, y2, c) + head(x1, y1, x2, y2, h);
+let svg = '', vb = '0 0 640 240', aria = '', cap = '';
+
+if (mode === 'residue') {
+  vb = '0 0 640 268'; aria = '백금 광석을 왕수에 녹이면 백금은 액으로 가고 검은 찌꺼기가 남으며, 찌꺼기를 알칼리와 산으로 번갈아 처리해 오스뮴과 이리듐으로 가른다';
+  svg += R(12, 84, 104, 52, 'irf-box') + T(64, 106, '백금 알갱이', 'b', 'middle') + T(64, 123, '남아메리카에서', 'xs', 'middle');
+  svg += arrow(116, 110, 152, 110) + R(154, 84, 104, 52, 'irf-key') + T(206, 106, '왕수', 'b', 'middle') + T(206, 123, '염산 + 질산', 'xs', 'middle');
+  svg += arrow(206, 84, 206, 48) + T(206, 24, '백금 · 팔라듐 · 로듐은', 'sm', 'middle') + T(206, 40, '녹아서 나간다', 'sm', 'middle');
+  svg += arrow(258, 110, 296, 110, 'irf-hot', 'irf-hh') + R(298, 84, 104, 52, 'irf-hotbox') + T(350, 106, '검은 찌꺼기', 'b', 'middle') + T(350, 123, '모두가 버리던 것', 'xs', 'middle');
+  svg += L(402, 110, 436, 110) + arrow(436, 110, 468, 62, 'irf-acc', 'irf-ha') + arrow(436, 110, 468, 160, 'irf-acc', 'irf-ha');
+  svg += R(470, 34, 158, 52, 'irf-box') + T(549, 56, '오스뮴', 'b', 'middle') + T(549, 73, '알칼리 뒤 증류: 독한 냄새', 'xs', 'middle');
+  svg += R(470, 136, 158, 52, 'irf-key') + T(549, 158, '이리듐', 'b', 'middle') + T(549, 175, '산에서: 색이 많은 소금', 'xs', 'middle');
+  svg += T(350, 160, '알칼리와 산을', 'xs', 'middle') + T(350, 175, '번갈아 쓴다', 'xs', 'middle');
+  svg += T(320, 238, '녹지 않는다는 성질이 이리듐을 골라 남겼다. 골라 남긴 것을 들여다본 사람이 발견자가 되었다', 'sm', 'middle');
+  cap = '1803년 테넌트의 길을 줄여 그렸다. 오늘의 정제소는 광석을 염산과 염소로 거의 다 녹인 뒤 차례로 가르지만, 이리듐이 맨 끝에 나오는 것은 같다.';
+} else if (mode === 'anode') {
+  vb = '0 0 640 306'; aria = '왼쪽 산화 전극에서 물이 산소와 양성자와 전자로 갈라지고, 양성자는 막을 지나 오른쪽에서 수소가 되는 장치의 단면';
+  svg += R(60, 46, 128, 186, 'irf-box', 4) + R(188, 46, 34, 186, 'irf-hotbox', 0) + R(222, 46, 96, 186, 'irf-key', 0) + R(318, 46, 24, 186, 'irf-o', 0) + R(342, 46, 128, 186, 'irf-box', 4);
+  svg += T(124, 34, '산소 쪽(+)', 'b', 'middle') + T(270, 34, '막', 'b', 'middle') + T(406, 34, '수소 쪽(−)', 'b', 'middle');
+  svg += T(124, 74, '티타늄 그물', 'xs', 'middle') + T(406, 74, '탄소 종이', 'xs', 'middle');
+  svg += T(78, 132, '물 H₂O', 'sm') + arrow(126, 128, 186, 128, 'irf-acc', 'irf-ha');
+  svg += arrow(186, 176, 112, 176) + T(78, 180, '산소', 'sm');
+  svg += arrow(224, 104, 316, 104, 'irf-acc', 'irf-ha') + arrow(224, 150, 316, 150, 'irf-acc', 'irf-ha') + arrow(224, 196, 316, 196, 'irf-acc', 'irf-ha');
+  svg += T(270, 94, '양성자 H⁺', 'sm', 'middle') + T(270, 222, '센 산성', 'xs', 'middle');
+  svg += arrow(344, 150, 402, 150, 'irf-acc', 'irf-ha') + T(410, 154, '수소', 'sm');
+  svg += L(205, 232, 205, 262, 'irf-ln') + L(205, 262, 330, 262, 'irf-ln') + arrow(330, 262, 330, 234) + T(268, 278, '전자는 바깥 전선으로', 'xs', 'middle');
+  svg += T(486, 76, '이리듐', 'b') + T(486, 94, '1㎠에 0.5~2mg', 'sm') + T(486, 110, '산 + 산소 + 높은 전압', 'xs') + `<path class="irf-ev" style="fill:none" d="M482 72 L466 60 L205 60"/>` + C(205, 60, 3.5, 'irf-pt');
+  svg += T(486, 166, '백금', 'b') + T(486, 184, '훨씬 적게', 'sm') + T(486, 200, '순한 자리라 쉽다', 'xs') + `<path class="irf-ev" style="fill:none" d="M482 162 L472 212 L330 212"/>` + C(330, 212, 3.5, 'irf-pt');
+  svg += T(320, 298, '물에서 전자를 뜯는 힘이 전극에도 똑같이 미친다', 'sm', 'middle');
+  cap = '두께는 알아보기 쉽게 고쳤다. 실제 막은 0.1~0.2mm, 이리듐 층은 몇 마이크로미터다.';
+} else if (mode === 'triplet') {
+  vb = '0 0 640 306'; aria = '들뜸 넷 가운데 단일항 하나는 빛을 내고 삼중항 셋은 막혀 열이 되지만, 이리듐이 있으면 넷이 모두 빛을 낸다';
+  const spin = (x: number, y: number, up: boolean, c: string, h: string) => up ? arrow(x, y + 9, x, y - 9, c, h) : arrow(x, y - 9, x, y + 9, c, h);
+  const side = (x0: number, ir: boolean) => {
+    let s = T(x0 + 150, 24, ir ? '이리듐 분자(인광)' : '보통 유기물(형광)', 'b', 'middle');
+    s += R(x0 + 14, 56, 58, 38, 'irf-key') + spin(x0 + 34, 75, true, 'irf-acc', 'irf-ha') + spin(x0 + 52, 75, false, 'irf-acc', 'irf-ha') + T(x0 + 43, 48, '단일항 1', 'sm', 'middle');
+    for (let i = 0; i < 3; i++) s += R(x0 + 106 + i * 62, 82, 54, 38, 'irf-box') + spin(x0 + 124 + i * 62, 101, true, 'irf-acc', 'irf-ha') + spin(x0 + 142 + i * 62, 101, true, 'irf-acc', 'irf-ha');
+    s += T(x0 + 195, 74, '삼중항 3', 'sm', 'middle') + L(x0 + 8, 236, x0 + 292, 236, 'irf-lv') + T(x0 + 150, 254, '바닥 상태', 'xs', 'middle');
+    if (!ir) {
+      s += arrow(x0 + 43, 94, x0 + 43, 232, 'irf-hot', 'irf-hh') + T(x0 + 50, 190, '빛', 'b');
+      for (let i = 0; i < 3; i++) s += `<path class="irf-gh" style="fill:none" d="M${x0 + 133 + i * 62} 120 V170"/>` + L(x0 + 123 + i * 62, 170, x0 + 143 + i * 62, 170, 'irf-lv');
+      s += T(x0 + 195, 192, '길이 막힘 → 열', 'sm', 'middle');
+    } else {
+      s += arrow(x0 + 72, 78, x0 + 104, 92) + T(x0 + 86, 134, '넘어간다', 'xs', 'middle');
+      for (let i = 0; i < 3; i++) s += arrow(x0 + 133 + i * 62, 120, x0 + 133 + i * 62, 232, 'irf-hot', 'irf-hh') + T(x0 + 140 + i * 62, 190, '빛', 'b');
+    }
+    return s;
+  };
+  svg += side(6, false) + L(320, 16, 320, 262) + side(334, true);
+  svg += T(163, 286, '넷 가운데 하나만 빛', 'sm', 'middle') + T(484, 286, '넷 모두 빛', 'sm', 'middle');
+  cap = '화살표 둘은 전자 둘의 스핀이다. 바닥으로 내려오려면 서로 반대여야 한다. 무거운 이리듐이 이 규칙을 흐린다.';
+} else if (mode === 'clad') {
+  vb = '0 0 640 290'; aria = '산화플루토늄 알갱이를 이리듐 합금 컵 두 개가 감싸고, 한쪽에 헬륨이 빠지는 거름 구멍이 있으며, 바깥에 흑연 껍질이 있는 단면';
+  svg += R(92, 38, 238, 200, 'irf-o', 14) + R(142, 74, 138, 128, 'irf-key', 12) + R(154, 86, 114, 104, 'irf-hotbox', 6);
+  svg += T(211, 134, '산화플루토늄', 'b', 'middle') + T(211, 152, '약 150g', 'sm', 'middle') + T(211, 168, '스스로 뜨겁다', 'xs', 'middle');
+  svg += `<path class="irf-ev" style="fill:none" d="M142 138 H154 M268 138 H280"/>`;
+  svg += R(203, 72, 16, 16, 'irf-box', 2) + arrow(211, 72, 211, 18, 'irf-acc', 'irf-ha') + T(222, 26, '헬륨은 나간다', 'sm');
+  svg += arrow(384, 82, 334, 70) + T(390, 78, '흑연 껍질', 'b') + T(390, 95, '떨어질 때의 열과 충격을 먼저 받는다', 'xs');
+  svg += arrow(384, 146, 284, 122) + T(390, 142, '이리듐 합금 컵 둘', 'b') + T(390, 159, '텅스텐 0.3%, 토륨 100만분의 60', 'xs') + T(390, 174, '뜨거운 산화물과 반응하지 않는다', 'xs');
+  svg += arrow(384, 218, 222, 84) + T(390, 214, '이리듐 가루 거름 구멍', 'b') + T(390, 231, '헬륨만 지나고 먼지는 못 지난다', 'xs');
+  svg += T(320, 274, '알갱이마다 한 벌. 하나가 상해도 나머지는 닫혀 있다', 'sm', 'middle');
+  cap = '안쪽의 구조만 보인 그림이다. 실제로는 알갱이 네 개와 흑연 껍질 여러 겹이 벽돌 모양 하나를 이루고, 화성 탐사차에는 벽돌 여덟 개가 들어 있다.';
+} else {
+  vb = '0 0 640 326'; aria = '2016년부터 2025년까지 이리듐 연평균 값의 막대와 2026년의 날짜별 값 꺾은선, 해마다 거의 같은 공급량';
+  const A: [number, number][] = [[2016, 587], [2017, 908], [2018, 1293], [2019, 1486], [2020, 1634], [2021, 5158], [2022, 4582], [2023, 4673], [2024, 4810], [2025, 4400]];
+  const X = (y: number) => 64 + (y - 2016) * 50, Y = (v: number) => 262 - (v / 11000) * 218;
+  [0, 2000, 4000, 6000, 8000, 10000].forEach((v) => { svg += L(58, Y(v), 630, Y(v), 'irf-gr') + T(52, Y(v) + 4, v.toLocaleString('ko-KR'), 'xs', 'end'); });
+  A.forEach(([y, v]) => { svg += R(X(y) + 6, Y(v), 36, Y(0) - Y(v), 'irf-bar', 2) + T(X(y) + 24, Y(v) - 6, v.toLocaleString('ko-KR'), 'xs', 'middle') + T(X(y) + 24, 278, String(y), 'xs', 'middle'); });
+  svg += L(X(2021) + 24, Y(6300), X(2021) + 24, Y(6000), 'irf-ev') + C(X(2021) + 24, Y(6300), 3.5, 'irf-pt') + T(X(2021) + 24, Y(6300) - 8, '봄 6,300', 'xs', 'middle');
+  const M: [number, number][] = [[0, 4633], [2.6, 8000], [6.2, 7750], [7.1, 7850], [9.4, 8850], [10.4, 10150], [11.3, 9850], [11.75, 9750]];
+  const MX = (m: number) => 566 + m * 5;
+  svg += R(562, 44, 68, 218, 'irf-band', 0) + `<path class="irf-pr" d="${M.map(([m, v], i) => `${i ? 'L' : 'M'}${MX(m).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ')}"/>`;
+  M.forEach(([m, v]) => { svg += C(MX(m), Y(v), 2.6, 'irf-pt'); });
+  svg += T(596, 278, '2026(날짜별)', 'xs', 'middle') + T(612, Y(10150) - 8, '10,150', 'b', 'middle') + T(572, Y(4633) + 18, '4,630', 'xs');
+  svg += T(14, 18, '달러/온스', 'xs') + T(320, 306, '이 열한 해 동안 광산의 공급은 해마다 7톤 언저리였다', 'sm', 'middle');
+  cap = '막대는 미국 지질조사국의 연평균(2025년은 추정), 오른쪽 띠는 2026년의 고시값과 시세를 이은 것이다. 띠의 가로 눈금은 열두 달이고 점 사이는 곧게 이었다.';
+}
+---
+<figure class="ir-fig">
+  <div class="irf-wrap"><svg viewBox={vb} role="img" aria-label={aria}><Fragment set:html={svg} /></svg></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .ir-fig { margin: 1.8rem 0; padding: 1rem 1.1rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .ir-fig svg { display: block; width: 100%; height: auto; }
+  .irf-wrap { overflow-x: auto; }
+  @media (max-width: 640px) { .ir-fig svg { min-width: 560px; } }
+  .ir-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .irf-t { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+  .irf-t.b { font-weight: 700; }
+  .irf-t.sm { font-size: 11.5px; fill: var(--ink-2); }
+  .irf-t.xs { font-size: 10.5px; fill: var(--ink-2); }
+  .irf-box { fill: var(--bg); stroke: var(--ink-3); }
+  .irf-key { fill: var(--accent-soft); stroke: var(--accent); }
+  .irf-hotbox { fill: var(--qday-soft); stroke: var(--qday); }
+  .irf-band { fill: var(--accent-soft); }
+  .irf-o { fill: var(--surface-2); stroke: var(--ink-3); }
+  .irf-ir { fill: var(--accent); }
+  .irf-fe { fill: var(--ink-2); }
+  .irf-pt { fill: var(--qday); }
+  .irf-bar { fill: var(--accent); opacity: .55; }
+  .irf-well { fill: none; stroke: var(--ink-2); stroke-width: 2; }
+  .irf-well.a { stroke: var(--accent); }
+  .irf-pr { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linejoin: round; }
+  .irf-pr.dash { stroke-dasharray: 5 4; stroke-width: 1.8; }
+  .irf-ev { stroke: var(--qday); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .irf-gr { stroke: var(--line); }
+  .irf-gh { stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .irf-lv { stroke: var(--ink); stroke-width: 2.4; }
+  .irf-ln { stroke: var(--ink-3); stroke-width: 1.4; }
+  .irf-ah { fill: var(--ink-3); }
+  .irf-hot { stroke: var(--qday); stroke-width: 2; }
+  .irf-hh { fill: var(--qday); }
+  .irf-acc { stroke: var(--accent); stroke-width: 2; }
+  .irf-ha { fill: var(--accent); }
+</style>

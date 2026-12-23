@@ -1,5 +1,5 @@
 ---
-// 광산 책 23장: 원소 37개를 생산량(가로)과 값(세로)으로 흩어 놓은 로그 지도. 빗금은 시장 크기(생산 × 값)가 같은 선.
+// 광산 책 23장: 원소 38개를 생산량(가로)과 값(세로)으로 흩어 놓은 로그 지도. 빗금은 시장 크기(생산 × 값)가 같은 선.
 // q: 톤, p: 달러/kg. 2025년 USGS MCS 2026 기준, 예외는 note에 적음.
 const base = import.meta.env.BASE_URL;
 const D = [
@@ -28,6 +28,7 @@ const D = [
   { id: 'tin', s: 'Sn', n: '주석', q: 290000, p: 33.1, top: '중국 24%', cn: 1, by: 0, dx: 14, dy: 20, note: 'LME 연평균' },
   { id: 'antimony', s: 'Sb', n: '안티모니', q: 110000, p: 55.1, top: '중국 36%', cn: 1, by: 0, dx: -38, dy: -3, note: '미국 금속 연평균' },
   { id: 'tungsten', s: 'W', n: '텅스텐', q: 85000, p: 47.9, top: '중국 79%', cn: 1, by: 0, dx: -28, dy: 14, note: '로테르담 정광 380달러/mtu를 텅스텐 함량으로 환산' },
+  { id: 'iridium', s: 'Ir', n: '이리듐', q: 7.1, p: 141460, top: '남아공 80% 이상', cn: 0, by: 1, dx: 11, dy: 4, note: '2025년 새로 캔 공급(존슨매티)과 연평균 값 온스당 4,400달러. 2026년 말에는 값이 두 배가 넘는다' },
   { id: 'gold', s: 'Au', n: '금', q: 3300, p: 106097, top: '중국 12%', cn: 1, by: 0, dx: 11, dy: 4, note: '온스당 3,300달러' },
   { id: 'lead', s: 'Pb', n: '납', q: 4500000, p: 2.34, top: '중국 42%', cn: 1, by: 0, dx: -2, dy: 21, note: '북미 연평균' },
   { id: 'uranium', s: 'U', n: '우라늄', q: 61924, p: 233, top: '카자흐스탄 39%', cn: 0, by: 0, dx: 10, dy: 0, note: '생산은 2024년(레드북), 값은 2026년 11월 현물(카메코), 1위 몫은 2025년. 다른 원소와 기준 해가 다름' },
@@ -68,7 +69,7 @@ const D = [
     </div>
     <p class="mem-note"><span id="mem-note"></span> <a id="mem-link" href="#"></a></p>
     <ol class="sim-try">
-      <li>같은 빗금 위의 원소는 시장 크기가 같다. 금은 왼쪽 위, 철광석은 오른쪽 아래 끝에 있지만 둘 다 1,000억 달러 선을 넘는다.</li>
+      <li>같은 빗금 위의 원소는 시장 크기가 같다. 금은 맨 위쪽, 철광석은 오른쪽 아래 끝에 있지만 둘 다 1,000억 달러 선을 넘는다. 왼쪽 위 구석의 이리듐은 금보다 비싼데도 물량이 7톤이라 10억 달러 선에 겨우 걸친다.</li>
       <li>"시장 10억 달러 밑"을 눌러 보자. 저마늄 · 갈륨 · 인듐 · 베릴륨 · 스트론튬과 희토류 다섯이 남는다. 베릴륨과 스트론튬을 빼면 모두 중국의 수출 통제 목록에 오른 이름이다(20장).</li>
       <li>"주로 덤으로 나옴"을 누르면 왼쪽의 작은 원소가 많이 켜진다. 스스로 광산을 열 만큼 시장이 크지 않기 때문이다(24장).</li>
       <li>점을 누르거나 목록에서 고르면 그 원소 책으로 가는 길이 나온다.</li>
@@ -104,7 +105,7 @@ const D = [
     const won = (v: number) => v.toLocaleString('ko-KR', { maximumSignificantDigits: 3 });
     const ton = (q: number) => q >= 1e8 ? `${won(q / 1e8)}억 톤` : q >= 1e4 ? `${won(q / 1e4)}만 톤` : `${won(q)}톤`;
     const usd = (v: number) => v >= 1e8 ? `약 ${won(v / 1e8)}억 달러` : `약 ${won(v / 1e4)}만 달러`;
-    const L = 58, R = 690, T = 14, B = 428, x0 = 1.7, x1 = 9.7, y0 = -1.4, y1 = 5.4;
+    const L = 58, R = 690, T = 14, B = 428, x0 = 0.6, x1 = 9.7, y0 = -1.4, y1 = 5.9;
     const X = (q: number) => L + (R - L) * (Math.log10(q) - x0) / (x1 - x0);
     const Y = (p: number) => B - (B - T) * (Math.log10(p) - y0) / (y1 - y0);
     // 색만으로 나누지 않는다: 중국 주황 네모, 다른 나라 파랑 동그라미, 희토류 노랑 마름모
@@ -118,7 +119,7 @@ const D = [
     D.forEach((d) => { const o = document.createElement('option'); o.value = d.id; o.textContent = `${d.s} ${d.n}`; pick.appendChild(o); });
     const draw = () => {
       const g = $('mem-draw'); g.innerHTML = '';
-      const xl: [number, string][] = [[2, '100톤'], [4, '1만 톤'], [6, '100만 톤'], [8, '1억 톤']];
+      const xl: [number, string][] = [[1, '10톤'], [2, '100톤'], [4, '1만 톤'], [6, '100만 톤'], [8, '1억 톤']];
       xl.forEach(([k, t]) => { const x = X(10 ** k); g.appendChild(el('line', { x1: x, x2: x, y1: T, y2: B, stroke: 'var(--line)' })); g.appendChild(el('text', { x, y: B + 16, 'text-anchor': 'middle' }, t)); });
       const yl: [number, string][] = [[-1, '0.1달러'], [0, '1달러'], [1, '10달러'], [2, '100달러'], [3, '1천 달러'], [4, '1만 달러'], [5, '10만 달러']];
       yl.forEach(([k, t]) => { const y = Y(10 ** k); g.appendChild(el('line', { x1: L, x2: R, y1: y, y2: y, stroke: 'var(--line)' })); g.appendChild(el('text', { x: L - 5, y: y + 4, 'text-anchor': 'end' }, t)); });
@@ -128,7 +129,7 @@ const D = [
         const lv = Math.log10(v) - 3; // log q + log p
         const a = Math.max(x0, lv - y1), b = Math.min(x1, lv - y0);
         g.appendChild(el('line', { x1: X(10 ** a), y1: Y(10 ** (lv - a)), x2: X(10 ** b), y2: Y(10 ** (lv - b)), stroke: 'var(--ink-3)', 'stroke-dasharray': '5 5', opacity: 0.6 }));
-        const tx = a + 0.32; g.appendChild(el('text', { x: X(10 ** tx) + 6, y: Y(10 ** (lv - tx)) }, t));
+        const tx = a + (v === 1e9 ? 1.15 : 0.55); g.appendChild(el('text', { x: X(10 ** tx) + 6, y: Y(10 ** (lv - tx)) }, t));
       });
       D.forEach((d) => {
         const x = X(d.q), y = Y(d.p);

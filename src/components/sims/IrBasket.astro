@@ -1,0 +1,78 @@
+---
+// 이리듐 책: 백금족 다섯 금속의 값과 광석의 비율로 광산이 받는 바구니 값을 쌓는다.
+---
+<div class="sim" id="irb-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>바구니의 무게: 이리듐 값이 광산을 움직이나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="irb-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>백금(달러/온스)<output id="irb-pt-out"></output><input id="irb-pt" type="range" min="500" max="3000" step="1" value="1688" /></label>
+      <label>팔라듐<output id="irb-pd-out"></output><input id="irb-pd" type="range" min="400" max="3500" step="1" value="1152" /></label>
+      <label>로듐<output id="irb-rh-out"></output><input id="irb-rh" type="range" min="1000" max="30000" step="50" value="9300" /></label>
+      <label>루테늄<output id="irb-ru-out"></output><input id="irb-ru" type="range" min="100" max="3000" step="5" value="1795" /></label>
+      <label>이리듐<output id="irb-ir-out"></output><input id="irb-ir" type="range" min="500" max="20000" step="50" value="8850" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="UG2와 메렌스키 두 광맥의 바구니 값을 금속별로 쌓은 막대 둘"><g id="irb-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>UG2 바구니</span><strong id="irb-u"></strong></div>
+      <div><span>UG2에서 이리듐의 몫</span><strong id="irb-s"></strong></div>
+      <div><span>메렌스키 바구니</span><strong id="irb-m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"2026년 10월"에서 시작하자. 이리듐은 값이 기록에 가까운데도 UG2 벌이의 13%다.</li>
+      <li>"이리듐만 두 배"를 누르자. 바구니는 13%만 무거워진다. 새 갱을 팔 만한 변화인가?</li>
+      <li>"2026년 10월"로 돌아가 백금을 40% 올려 보자(2,360달러쯤). <strong>이리듐이 두 배 된 것과 같은 효과</strong>다. 광산은 백금을 본다.</li>
+      <li>"자동차가 식으면"을 누르자. 이리듐 값은 그대로인데 백금 · 팔라듐 · 로듐이 반이 되었다. 바구니가 가벼워져 갱이 닫히면 이리듐도 함께 준다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 1온스의 백금족에 든 비율은 마리카나 UG2(백금 47.9 · 팔라듐 23.6 · 로듐 9.2 · 루테늄 15.2 · 이리듐 3.7%)와 메렌스키(56.9 · 25.8 · 3.1 · 6.5 · 1.2%)를 썼다. 금, 크로뮴, 회수율의 차이, 정제 수수료는 넣지 않았다. 2026년 10월 값은 헤라우스의 12일 시세, 2025년 값은 그해 평균의 어림이다.</p>
+</div>
+<style is:global>
+  #irb-sim svg { width: 100%; height: auto; display: block; }
+  #irb-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #irb-sim svg { min-width: 540px; } }
+  #irb-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #irb-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #irb-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #irb-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #irb-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('irb-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('irb-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['pt', 'pd', 'rh', 'ru', 'ir'];
+    const box = root.querySelector('.irb-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['2026년 10월', [1688, 1152, 9300, 1795, 8850]], ['2025년 평균', [1200, 1100, 5800, 690, 4400]], ['이리듐만 두 배', [1688, 1152, 9300, 1795, 17700]], ['자동차가 식으면', [844, 576, 4650, 1795, 8850]]]);
+    const N = ['백금', '팔라듐', '로듐', '루테늄', '이리듐'], U = [47.9, 23.6, 9.2, 15.2, 3.7], M = [56.9, 25.8, 3.1, 6.5, 1.2];
+    const S = ['fill:var(--ink-3)', 'fill:var(--ink-3);opacity:.4', 'fill:#d9730d', 'fill:#f0cc3c', 'fill:var(--accent)'];
+    function upd() {
+      const p = IDS.map(val); IDS.forEach((id, i) => { $(id + '-out').textContent = `${num(p[i])}달러`; });
+      const cu = U.map((x, i) => x * p[i] / 100), cm = M.map((x, i) => x * p[i] / 100), sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
+      const mx = Math.max(3000, sum(cu), sum(cm)), X = (v: number) => 20 + 580 * v / mx;
+      g.innerHTML = '';
+      ([['UG2 광맥 1온스', cu, 34], ['메렌스키 광맥 1온스', cm, 116]] as [string, number[], number][]).forEach(([t, a, y]) => {
+        add('text', { x: 20, y: y - 8, class: 'big' }, `${t}: ${num(sum(a))}달러`);
+        let at = 0;
+        a.forEach((v, i) => { const x = X(at), w = X(at + v) - x; add('rect', { x, y, width: Math.max(0.5, w - 1.5), height: 40, style: S[i] }); if (w > 24) add('text', { x: x + w / 2, y: y + 54, 'text-anchor': 'middle' }, `${w > 58 ? N[i] + ' ' : ''}${num(100 * v / sum(a))}%`); at += v; });
+      });
+      N.forEach((n, i) => { const x = 20 + i * 116; add('rect', { x, y: 200, width: 12, height: 12, style: S[i] }); add('text', { x: x + 18, y: 210 }, n); });
+      add('text', { x: 20, y: 238 }, '막대 아래 숫자는 그 금속이 벌이에서 차지하는 몫');
+      $('u').textContent = `${num(sum(cu))}달러`; $('s').textContent = `${num(100 * cu[4] / sum(cu), 1)}%`; $('m').textContent = `${num(sum(cm))}달러`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

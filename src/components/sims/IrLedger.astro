@@ -1,0 +1,72 @@
+---
+// 이리듐 책: 이리듐 값이 바뀔 때 손님마다 느끼는 무게를 견준다.
+---
+<div class="sim" id="irl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>이리듐 1kg 계산서: 누가 먼저 물러서나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="irl-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>이리듐 값(달러/온스)<output id="irl-p-out"></output><input id="irl-p" type="range" min="500" max="20000" step="50" value="9330" /></label>
+      <label>플러그 한 개의 이리듐(mg)<output id="irl-g-out"></output><input id="irl-g" type="range" min="1" max="10" step="0.5" value="4" /></label>
+      <label>수전해 1GW의 이리듐(kg)<output id="irl-k-out"></output><input id="irl-k" type="range" min="30" max="600" step="1" value="526" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="제품 값에서 이리듐이 차지하는 몫을 로그 눈금 막대로 견준 그림"><g id="irl-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>1kg의 값</span><strong id="irl-w"></strong></div>
+      <div><span>1kg으로 만드는 플러그</span><strong id="irl-n"></strong></div>
+      <div><span>1kg으로 짓는 수전해</span><strong id="irl-m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"2026년 겨울"에서 시작하자. 맨 위 도가니는 값의 대부분이 이리듐이고, 맨 아래 전화기는 거의 0이다. 세로줄 한 칸이 백 배다.</li>
+      <li>"2016년"을 누르자. 플러그와 수전해의 몫이 열 배 넘게 줄어든다. 수전해를 설계하던 사람들이 이리듐 걱정을 덜 하던 때다.</li>
+      <li>"2026년 겨울"에서 1GW의 이리듐을 96kg으로 내려 보자. 수전해의 몫이 5분의 1이 된다. <strong>값을 정할 수 없는 손님이 고를 수 있는 것은 쓰는 양</strong>이다.</li>
+      <li>"두 배가 되면"을 누르고 플러그를 보자. 두 배가 되어도 한 개에 1.2달러가 늘 뿐이다. 도가니 회사와 견줘 보자.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 1kg = 32.15온스. 제품 값에서 이리듐의 몫 = 이리듐 값 ÷ (이리듐 값 + 나머지 값). 나머지 값은 도가니(1.77kg) 가공비 3만 달러, 전극 1㎡(이리듐 16g) 3,000달러, 수전해 1kW에 1,000달러, 점화 플러그 10달러, 전화기(이리듐 0.02mg) 800달러로 놓은 이 책의 가정이다. 도가니의 이리듐은 대부분 돌려받으므로 실제로 드는 돈은 이보다 적다.</p>
+</div>
+<style is:global>
+  #irl-sim svg { width: 100%; height: auto; display: block; }
+  #irl-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #irl-sim svg { min-width: 540px; } }
+  #irl-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #irl-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #irl-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #irl-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #irl-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('irl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('irl-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['p', 'g', 'k'];
+    const box = root.querySelector('.irl-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['2026년 겨울', [9350, 4, 526]], ['2016년', [600, 4, 526]], ['저이리듐 막', [9350, 4, 96]], ['두 배가 되면', [18700, 4, 526]]]);
+    const X = (f: number) => 190 + 410 * Math.max(0, Math.min(1, (Math.log10(f) + 6) / 6));
+    const pc = (f: number) => f >= 0.1 ? `${num(f * 100)}%` : f >= 0.001 ? `${num(f * 100, 1)}%` : `${num(f * 100, 4)}%`;
+    function upd() {
+      const p = val('p'), mg = val('g'), k = val('k'), kg = p * 32.1507;
+      $('p-out').textContent = `${num(p)}달러`; $('g-out').textContent = `${num(mg, 1)}mg`; $('k-out').textContent = `${num(k)}kg`;
+      const P: [string, number, number][] = [['도가니(지름 10cm)', 1.77 * kg, 30000], ['티타늄 전극 1㎡', 0.016 * kg, 3000], ['수전해 1kW', k / 1e6 * kg, 1000], ['점화 플러그 하나', mg / 1e6 * kg, 10], ['전화기 화면', 0.02 / 1e6 * kg, 800]];
+      g.innerHTML = '';
+      ([[1e-6, '0.0001%'], [1e-4, '0.01%'], [1e-2, '1%'], [1, '100%']] as [number, string][]).forEach(([v, t]) => { add('line', { x1: X(v), x2: X(v), y1: 24, y2: 216, style: 'stroke:var(--line)' }); add('text', { x: X(v), y: 232, 'text-anchor': 'middle' }, t); });
+      add('text', { x: 190, y: 14 }, '제품 값에서 이리듐이 차지하는 몫(한 칸이 100배)');
+      P.forEach(([n, a, o], i) => { const f = a / (a + o), y = 30 + i * 37, ins = X(f) > 420; add('text', { x: 182, y: y + 17, 'text-anchor': 'end' }, n); add('rect', { x: 190, y, width: Math.max(2, X(f) - 190), height: 24, rx: 3, style: `fill:var(--accent);opacity:${i < 1 ? 1 : 0.85}` }); const t = `${pc(f)} · ${a >= 100 ? num(a) : a >= 0.1 ? num(a, 1) : sig(a)}달러`; add('text', { x: ins ? X(f) - 6 : X(f) + 6, y: y + 17, class: 'big', 'text-anchor': ins ? 'end' : 'start', ...(ins ? { style: 'fill:var(--bg)' } : {}) }, t); });
+      $('w').textContent = `${num(kg / 10000, 1)}만 달러`; $('n').textContent = `${num(100 / mg, 1)}만 개`; $('m').textContent = `${num(1000 / k, 1)}MW`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>
