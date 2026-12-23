@@ -14,7 +14,7 @@ const tabs = [
 <Base title="반도체 제품 리스트 — 리서치 서가" description="CPU와 GPU, AI 가속기 제품을 사양 · 공정 · 전력 · 값으로 견주는 비교표" crumbs={[{ href: `${base}chips/`, text: '반도체 제품 리스트' }]}>
   <main class="shelf chips">
     <h1>반도체 제품 리스트</h1>
-    <p class="intro">책마다 부록에 있던 제품 비교표를 한곳에 모았다. 탭을 골라 이름이나 설계로 찾고, 제목을 눌러 줄을 세운다. 이름을 누르면 전체 사양이 나온다.</p>
+    <p class="intro">책마다 부록에 있던 제품 비교표를 한곳에 모았다. 탭을 골라 이름이나 설계로 찾고, 제목을 눌러 줄을 세운다. 이름을 누르면 전체 사양이 나온다. "실물 사진"을 누르면 칩 사진이 있는 제품만 모아 본다.</p>
     <div class="chip-tabs" role="tablist" aria-label="제품 종류">
       {tabs.map((t, i) => (
         <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={t.id}>{t.label}<span>{t.n}</span></button>

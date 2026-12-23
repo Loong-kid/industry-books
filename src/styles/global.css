@@ -334,3 +334,10 @@ footer.site { border-top: 1px solid var(--line); padding: 2rem 16px; text-align:
   article.chapter { padding-top: 1.5rem; }
   body { font-size: 16px; }
 }
+
+/* 칩 실물 사진: 본문(ChipPhoto)과 제품 표의 상세 창(SpecTable)이 함께 쓴다 */
+.chip-photo { margin: 1.8rem 0; padding: .7rem .7rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.chip-photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: 30rem; margin: 0 auto; border-radius: 4px; }
+.chip-photo figcaption { margin-top: .7rem; font-size: .84rem; line-height: 1.6; color: var(--ink-2); }
+.chip-photo small { display: block; margin-top: .25rem; font-size: .76rem; color: var(--ink-3); overflow-wrap: anywhere; }
+.chip-zoom { display: block; cursor: zoom-in; }

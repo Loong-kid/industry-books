@@ -1,0 +1,208 @@
+{
+ "cpu": {
+  "Intel 4004": [
+   {
+    "f": "intel-4004-chip.webp",
+    "w": 960,
+    "h": 640,
+    "alt": "흰 세라믹 몸체에 금색 뚜껑을 덮은 인텔 C4004. 양옆으로 금색 다리가 나와 있다",
+    "cap": "칩 겉모습. 흰 세라믹에 금색 뚜껑을 덮은 C4004다. 다리는 한쪽에 8개씩 16개다.",
+    "by": "Thomas Nguyen",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_C4004.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   },
+   {
+    "f": "intel-4004-board.webp",
+    "w": 960,
+    "h": 833,
+    "alt": "계산기 기판 위쪽에 4004와 4001, 4002가 나란히 꽂혀 있고 화살표로 이름이 적혀 있다",
+    "cap": "기판에 꽂힌 모습. 비지콤 141-PF를 NCR 이름으로 판 계산기(NCR 18-36)의 기판이다. 위쪽 가운데 밝은 칩이 4004이고, 둘레의 4001(ROM) · 4002(RAM) · 4003(시프트 레지스터)과 한 벌로 일한다.",
+    "by": "MaltaGC",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_4004_on_Busicom_calculator_circuit_board.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Pentium 100 MHz": [
+   {
+    "f": "pentium-100-die.webp",
+    "w": 1100,
+    "h": 737,
+    "alt": "펜티엄 100의 다이. 네모난 회로 덩어리가 모여 있고 가장자리마다 가는 선이 촘촘히 이어져 있다",
+    "cap": "뚜껑을 연 펜티엄 100의 다이(칩 속 회로). 가장자리의 가는 선들이 칩과 포장을 잇는다. 색은 얇은 층에서 빛이 간섭해 생긴 것이라 회로의 종류를 뜻하지 않는다.",
+    "by": "Fritzchens Fritz",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Pentium100_2015-03-14_12-51-30_M%3DB_R%3D50_S%3D10_-_Stack-DSC10427-DSC10553_(16639016489).jpg",
+    "lic": "CC0(자유 이용)",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Pentium Pro 200": [
+   {
+    "f": "pentium-pro-200-open.webp",
+    "w": 960,
+    "h": 785,
+    "alt": "뚜껑을 뗀 펜티엄 프로 200의 바닥. 다리 사이 한가운데에 칩 두 개가 나란히 들어 있다",
+    "cap": "바닥 덮개를 뗀 펜티엄 프로 200(캐시 256KB). 포장 하나에 다이가 둘이다. 왼쪽이 CPU, 오른쪽이 2차 캐시다.",
+    "by": "Moshen",
+    "src": "https://commons.wikimedia.org/wiki/File:Pentiumpro_moshen.jpg",
+    "lic": "CC BY-SA 2.5",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "mod": "크기만 줄임"
+   },
+   {
+    "f": "pentium-pro-200-board.webp",
+    "w": 960,
+    "h": 640,
+    "alt": "초록 메인보드의 큰 소켓에 금색 뚜껑의 펜티엄 프로가 꽂혀 있다",
+    "cap": "메인보드 소켓에 꽂힌 모습. 다이 두 개를 나란히 담느라 포장이 직사각형으로 길다.",
+    "by": "Oligopolism",
+    "src": "https://commons.wikimedia.org/wiki/File:Pentium_Pro-200.jpg",
+    "lic": "CC0(자유 이용)",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Core i9-13900K": [
+   {
+    "f": "core-i9-13900k-die.webp",
+    "w": 1280,
+    "h": 589,
+    "alt": "코어 i9-13900K 다이에 구역 이름을 색으로 덧칠한 사진. 큰 코어 8개와 작은 코어 16개, 캐시, 그래픽이 표시돼 있다",
+    "cap": "구역 이름을 덧그린 다이(시제품). 하늘색 Raptor Cove 8개가 큰 코어(P), 남색 Gracemont 16개가 작은 코어(E)다. 작은 코어 네 개 묶음이 큰 코어 하나보다 조금 넓을 뿐이다. 이름표는 인텔이 아니라 사진을 만든 사람이 붙였다.",
+    "by": "JmsDoug · Fritzchens Fritz",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Core_i9-13900K_Labelled_Die_Shot.jpg",
+    "lic": "CC0(자유 이용)",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Exynos 4 Quad 4412": [
+   {
+    "f": "exynos-4412-chip.webp",
+    "w": 800,
+    "h": 800,
+    "alt": "갤럭시 S III 기판 위의 검은 칩. Exynos, GREEN MEMORY, 4412라는 글자가 찍혀 있다",
+    "cap": "갤럭시 S III 기판의 엑시노스 4412. 윗줄 K3PE7E로 시작하는 번호는 AP가 아니라 위에 얹은 삼성 D램의 부품 번호이고, 아랫줄 4412가 AP의 번호다. 눈에 보이는 것은 D램의 윗면이고 AP는 그 밑에 있다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S_III_(GT-I9300)_-_board_-_Exynos_ARM-1305.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   },
+   {
+    "f": "exynos-4412-board.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "비스듬히 찍은 갤럭시 S III 기판. 가운데 엑시노스 칩이 둘레 부품보다 크고 두껍다",
+    "cap": "비스듬히 본 갤럭시 S III 기판. D램을 얹은 만큼 칩이 두껍다.",
+    "by": "Köf3",
+    "src": "https://commons.wikimedia.org/wiki/File:Samsung-Exynos-4412-Quad_SoC_used_in_I9300.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "A14 Bionic": [
+   {
+    "f": "a14-iphone12-board.webp",
+    "w": 1200,
+    "h": 900,
+    "alt": "둘로 갈라 놓은 아이폰 12 기판. 위쪽 판 한가운데 A14 칩에 빨간 테두리가 있다",
+    "cap": "둘로 가른 아이폰 12의 기판. 빨간 테두리가 A14이고 그 위에 마이크론 D램이 얹혀 있다. 노란색은 퀄컴 5G 송수신 칩, 초록색은 퀄컴 X55 모뎀, 하늘색은 애플 U1(초광대역), 파란색은 전력 증폭기다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/iPhone+12+and+12+Pro+Teardown/137669",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "M1": [
+   {
+    "f": "m1-open.webp",
+    "w": 1100,
+    "h": 733,
+    "alt": "왼쪽에 애플 로고가 있는 금속 덮개, 오른쪽에 덮개를 벗긴 M1 칩. 큰 다이 옆에 검은 D램 두 개가 있다",
+    "cap": "금속 덮개(왼쪽)를 벗긴 M1. 한가운데 큰 네모가 M1 다이이고, 오른쪽 끝의 검은 칩 두 개가 D램이다. 폰용 AP와 달리 D램을 위가 아니라 옆에 두었다.",
+    "by": "Sonic8400",
+    "src": "https://commons.wikimedia.org/wiki/File:Apple_M1_-_APL1102_-_IHS_removed.jpg",
+    "lic": "CC0(자유 이용)",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mod": "크기만 줄임"
+   },
+   {
+    "f": "m1-imac-board.webp",
+    "w": 1200,
+    "h": 294,
+    "alt": "가로로 긴 아이맥 M1 기판. 왼쪽 M1에 빨간 테두리, 그 아래 메모리에 주황 테두리가 있다",
+    "cap": "24인치 아이맥(2021)의 기판. 빨간 테두리가 M1, 바로 아래 주황색이 SK하이닉스 메모리 두 개(8GB)다. 노란색은 낸드 저장장치, 초록색은 와이파이 · 블루투스, 하늘색 · 파란색 · 보라색은 전원 관리 칩이다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/iMac+M1+24-Inch+Teardown/142850",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ]
+ },
+ "gpu": {
+  "Voodoo Graphics": [
+   {
+    "f": "voodoo-fbi-die.webp",
+    "w": 892,
+    "h": 900,
+    "alt": "부두 그래픽스의 FBI 칩 다이. 갈색 회로 덩어리가 모자이크처럼 나뉘어 있다",
+    "cap": "화면 메모리를 맡는 칩(FBI)의 다이. 8.34 × 8.41mm다. 색은 얇은 층에서 빛이 간섭해 생긴 것이라 회로의 종류를 뜻하지 않는다.",
+    "by": "Fritzchens Fritz",
+    "src": "https://commons.wikimedia.org/wiki/File:3Dfx@500nm@Fixed-pipeline@SST-1_(FBI)@Voodoo_Graphics@500-0003-03_F805291.1_FBI_9804_20005_Taiwan_DSCx1_top-layer_microscope_stitched@10x.jpg",
+    "lic": "CC0(자유 이용)",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mod": "크기만 줄임"
+   },
+   {
+    "f": "voodoo-tmu-die.webp",
+    "w": 900,
+    "h": 828,
+    "alt": "부두 그래픽스의 TMU 칩 다이. 큰 갈색 회로 덩어리 여러 개로 되어 있다",
+    "cap": "텍스처를 맡는 칩(TMU)의 다이. 8.42 × 7.75mm다. 두 칩을 더하면 약 135mm²다.",
+    "by": "Fritzchens Fritz",
+    "src": "https://commons.wikimedia.org/wiki/File:3Dfx@500nm@Fixed-pipeline@SST-1_(TMU)@Voodoo_Graphics@500-0004-02_F805021.1_TMU_9802_20005_Taiwan_DSCx1_top-layer_microscope_stitched@10x.jpg",
+    "lic": "CC0(자유 이용)",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "GeForce 8800 GTX": [
+   {
+    "f": "geforce-8800-gtx-die.webp",
+    "w": 1000,
+    "h": 955,
+    "alt": "보라와 파랑으로 빛나는 G80 다이. 네 귀퉁이 쪽에 같은 무늬가 되풀이된다",
+    "cap": "8800 GTX에 든 G80 다이. 같은 무늬가 네 군데에서 되풀이된다. 색은 얇은 층에서 빛이 간섭해 생긴 것이라 회로의 종류를 뜻하지 않는다.",
+    "by": "Fritzchens Fritz",
+    "src": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_8800GTX_G80_Stack-DSC04539-DSC04554_-_ZS-PMax_(23648913974).jpg",
+    "lic": "CC0(자유 이용)",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mod": "크기만 줄임"
+   }
+  ]
+ },
+ "gpuai": {
+  "Tesla P100 SXM2 16GB": [
+   {
+    "f": "tesla-p100-die.webp",
+    "w": 1000,
+    "h": 820,
+    "alt": "초록빛 GP100 다이. 같은 모양의 계산 블록이 바둑판처럼 놓여 있다",
+    "cap": "P100에 든 GP100 다이. 배선층을 벗겨 트랜지스터 층을 찍었다. 같은 블록 여섯이 좌우로 세 개씩 놓였다. 옆에 붙는 HBM은 이 사진에 없다.",
+    "by": "Fritzchens Fritz",
+    "src": "https://commons.wikimedia.org/wiki/File:Nvidia@16nm@Pascal@GP100@Tesla_P100@T_Taiwan_1912A1_PN9G70.S6W_GP100-897-A1_DSCx05_poly@5x.jpg",
+    "lic": "CC0(자유 이용)",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mod": "크기만 줄임"
+   }
+  ]
+ }
+}
