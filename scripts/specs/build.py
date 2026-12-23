@@ -4,6 +4,7 @@
 import json,sys,os,re
 sys.path.insert(0,os.path.dirname(__file__))
 from cpu_add import DIE,NEW,POWER_FIX
+from ap_add import AP
 from gpu_add import GNEW,GFILL,ANEW,AFILL
 here=os.path.dirname(os.path.abspath(__file__)); out=os.path.join(here,'..','..','src','data','specs')
 dash=sys.argv[1] if len(sys.argv)>1 else os.path.expanduser('~/Desktop/코딩/industry-dashboard')
@@ -44,6 +45,8 @@ miss=[k for k in list(DIE)+list(P) if k not in names]; print('이름 안 맞음:
 K='maker use name rel proc ct base boost isa arch tr die tdp price l1 l2 l3 note src'.split()
 for a in NEW:
     assert len(a)==len(K),a[2]; assert a[2] not in names,a[2]; rows.append((dict(zip(K,a)),1,[]))
+for v in AP:
+    assert v['name'] not in names,v['name']; names.add(v['name']); rows.append((v,1,[]))
 save('cpu',C,V,rows,'2026-10-25')
 # ---- GPU
 C=[('name','GPU','s',180),('maker','만든 곳','s',80),('use','형태','s',120),('rel','출시','d',100),('arch','설계 · 코드명','s',130),('proc','공정','n',110),('sh','계산 장치','n',110),('core','코어 구성','s',130),('rt','광선 추적 장치','s',110),('ai','AI 장치','s',120),('clk','최대 클럭','c',90),('fp','FP32 성능','f',90),('vr','메모리','b',86),('vt','메모리 종류','s',96),('bus','버스','n',80),('bw','메모리 대역폭','g',100),('tr','트랜지스터','t',96),('die','다이 면적','m',84),('tdp','전력','n',96),('price','출시가','p',80),('up','업스케일','s',110),('ts','타임 스파이','n',84),('ocl','GB7 OpenCL','n',88),('vk','GB7 Vulkan','n',88),('host','들어간 CPU','s',150),('note','메모','s',250),('src','출처','u',60)]

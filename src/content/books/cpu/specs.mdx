@@ -9,10 +9,10 @@ goals:
   - "트랜지스터 · 전력 · 값이 50년 동안 어떻게 움직였는지 본다"
 status: draft
 updated: 2026-12-23
-asOf: 2026-12-22
+asOf: 2026-12-23
 ---
 
-실제로 팔린 CPU와 그것을 담은 칩 **365개**를 모았다. 1971년의 4004에서 2026년에 발표된 칩까지다. 인텔 · AMD의 데스크톱과 노트북과 서버, 애플 · 퀄컴의 휴대폰과 노트북 칩, 클라우드 회사들의 서버 칩, 그리고 지금은 사라진 알파 · MIPS · 파워PC가 함께 있다. 미디어텍과 삼성 엑시노스는 아직 표에 없다. 이 표와 GPU 표만 탭으로 모아 보려면 [반도체 제품 리스트](../../chips/)로 가면 된다.
+실제로 팔린 CPU와 그것을 담은 칩 **565개**를 모았다. 1971년의 4004에서 2026년에 발표된 칩까지다. 인텔 · AMD의 데스크톱과 노트북과 서버, 애플 · 퀄컴 · 삼성 엑시노스 · 미디어텍의 휴대폰과 노트북 칩, 클라우드 회사들의 서버 칩, 그리고 지금은 사라진 알파 · MIPS · 파워PC가 함께 있다. 이 표와 GPU 표만 탭으로 모아 보려면 [반도체 제품 리스트](../../chips/)로 가면 된다.
 
 ## 한 장으로 보기
 
@@ -31,6 +31,8 @@ asOf: 2026-12-22
 - **"크기 · 전력 · 값"** 으로 바꾸고 전력으로 줄을 세우면 14장의 이야기가 그대로 나온다. 데스크톱 칩은 1990년대에 10와트대였다가 2005년 무렵 130와트에 닿은 뒤, 20년째 기본 전력이 125~170와트에 머문다. 서버 칩만 600와트까지 갔다.
 - **"긱벤치"** 에서 GB6 싱글로 줄을 세워 보자. 코어 하나의 빠르기로는 휴대폰과 노트북에서 온 설계가 위쪽에 모여 있다(41장).
 - 찾기에 **"Zen"** 이나 **"Lake"** 를 넣으면 한 집안의 변천이 보인다.
+- **만든 곳**에서 Samsung을 고르면 허밍버드(엑시노스 3110)에서 2나노 엑시노스 2600까지가 한 줄로 선다. "코어 · 클럭 · 설계"로 보면 자체 코어 몽구스(Exynos M1~M5)가 2016년에 나타나 2020년에 사라지는 것이 보인다(30장).
+- **만든 곳**에서 MediaTek을 고르고 메모를 읽어 보자. 디멘시티 6020은 700의, 7050은 1080의 새 이름이고, 9400e는 9300+와, 9500s는 9400+와 같은 칩이다. **이름의 숫자가 새것이라고 칩까지 새것은 아니다.** 공정과 코어 구성을 봐야 안다(31장).
 - **값**으로 줄을 세우면 1997년의 펜티엄 II가 1,981달러로 오늘의 데스크톱 최고급보다 비싸다.
 
 ## 읽을 때 조심할 것
@@ -39,14 +41,24 @@ asOf: 2026-12-22
 - **전력은 재는 법이 시대마다 다르다.** 옛 칩은 최대나 대표 전력, 인텔의 요즘 칩은 "기본 / 최대"다. AMD의 TDP는 냉각 설계 기준이고 실제로는 더 쓴다.
 - **값은 발표 때의 미국 달러다.** 인텔은 1,000개 묶음 값이 많고 AMD의 데스크톱은 소비자 값이다. 물가는 반영하지 않았다.
 - **트랜지스터 수**는 한 칩에 든 것 전부다. 애플 칩에는 GPU와 AI 장치가 함께 들어 있어 CPU만 든 칩과 그대로 견줄 수 없다. 조각을 이어 붙인 칩은 합계다. 세는 법이 회사마다 달라 몇 %쯤 차이가 난다.
+- **스마트폰 칩에는 전력과 값이 거의 비어 있다.** 휴대폰 칩은 상자에 담아 팔지 않아서, 회사가 전력 한도도 값도 공개하지 않는다. 삼성은 엑시노스의 트랜지스터 수도 밝히지 않았다. 그래서 엑시노스는 위 그림에 점이 없다.
+- **스마트폰 칩의 캐시는 층이 하나 더 있다.** CPU의 L3 바깥에 GPU · AI 장치와 함께 쓰는 시스템 캐시(SLC)가 붙는다. 엑시노스와 미디어텍은 이 값을 메모에 따로 적었고, 애플 칩은 L3 칸에 적힌 값이 시스템 캐시다.
 - 빈칸(—)은 공개되지 않았거나 확인하지 못한 값이다. 0이 아니다.
 
 <Box kind="check">
 
-**출처와 확인할 것.** 줄마다 달린 출처(대개 제조사 제품 문서)를 바탕으로 2026년 10월 25일에 정리한 292개에, 이 책이 역사적 제품 73개와 트랜지스터 · 다이 면적 · 전력 · 값을 보탰다(빨간 점). 보탠 값은 위키백과의 제품 목록과 트랜지스터 수 문서에서 2026년 12월 22일에 옮긴 것이라 2차 자료다.[^wtc][^wcore][^wamd] <Claim level="press" /> 486의 다이 면적은 자료마다 다르다. 본문 10장의 81mm²는 더 작은 공정으로 옮긴 뒤의 값일 수 있어 표에는 첫 공정(1µm)의 173mm²를 적었다. 4004의 클럭은 본문 5장과 같은 740kHz로 적었다. 2026년 하반기 이후 출시로 적힌 칩은 발표 자료 기준이다.
+**출처와 확인할 것.** 줄마다 달린 출처(대개 제조사 제품 문서)를 바탕으로 2026년 10월 25일에 정리한 292개에, 이 책이 역사적 제품 73개, 엑시노스 56개, 미디어텍 144개와 트랜지스터 · 다이 면적 · 전력 · 값을 보탰다(빨간 점). 보탠 값은 위키백과의 제품 목록과 트랜지스터 수 문서에서 2026년 12월 22일에 옮긴 것이라 2차 자료다.[^wtc][^wcore][^wamd] <Claim level="press" /> 엑시노스와 미디어텍은 위키백과의 제품 목록을 2026년 12월 23일에 옮겼다.[^wexy][^wmtk] 디멘시티 8300 · 8400 · 9000 · 9400 · 9500 · 9600 프로의 캐시는 미디어텍 제품 페이지에서,[^mtkp] 엑시노스 9810 · 9820의 캐시는 아난드텍의 리뷰에서 확인했다.[^at9820] 엑시노스 2600의 캐시는 제삼자가 다이 사진을 읽은 것이고,[^tpu2600] 엑시노스 2400 · 2500의 L3는 사양 모음 사이트에 기댄 값이라 약하다. 디멘시티의 트랜지스터 수는 발표를 옮긴 보도의 값이다.[^nb9300][^reg9400][^ed9500] 그 가운데 9600 프로의 330억은 검색 결과에 실린 문구로만 보았고 기사 원문은 열지 못했다. 이름 끝 글자만 다른 변형, 모뎀만 뺀 판, 접는 폰용(X)까지 24가지는 본 제품 한 줄로 묶었다. 출시 분기는 목록마다 발표와 판매가 섞여 있어 한두 분기 다를 수 있다. 486의 다이 면적은 자료마다 다르다. 본문 10장의 81mm²는 더 작은 공정으로 옮긴 뒤의 값일 수 있어 표에는 첫 공정(1µm)의 173mm²를 적었다. 4004의 클럭은 본문 5장과 같은 740kHz로 적었다. 2026년 하반기 이후 출시로 적힌 칩은 발표 자료 기준이다.
 
 </Box>
 
 [^wtc]: Wikipedia, "Transistor count"(2026-12-22 확인). https://en.wikipedia.org/wiki/Transistor_count
+[^wexy]: Wikipedia, "Exynos"(2026-12-23 확인). https://en.wikipedia.org/wiki/Exynos
+[^wmtk]: Wikipedia, "List of MediaTek systems on chips"(2026-12-23 확인). https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips
+[^mtkp]: MediaTek, "Dimensity 9600 Pro" 등 제품 사양(2026-12-23 확인). https://www.mediatek.com/products/smartphones/mediatek-dimensity-9600-pro
+[^at9820]: AnandTech, "The Samsung Galaxy S10+ Snapdragon & Exynos Review"(2019, 엑시노스 9810 · 9820의 L2 · L3 표. 웹 아카이브로 확인). https://web.archive.org/web/2023/https://www.anandtech.com/show/14072/the-samsung-galaxy-s10plus-review/4
+[^tpu2600]: TechPowerUp, "Samsung Exynos 2600 SoC Annotated"(2026-05-28). https://www.techpowerup.com/349448/samsung-exynos-2600-soc-annotated-showcases-3-tier-cpu-amd-rdna-4-igpu
+[^reg9400]: The Register, 디멘시티 9400 발표 보도(2024-10-09, 트랜지스터 291억 개). https://www.theregister.com/2024/10/09/mediatek_dimensity_9400/
+[^nb9300]: Notebookcheck, "MediaTek Dimensity 9300 foregoes efficiency cores …"(2023-11, 트랜지스터 227억 개). https://www.notebookcheck.net/MediaTek-Dimensity-9300-foregoes-efficiency-cores-for-quad-Cortex-X4-config-up-to-40-higher-peak-performance-with-33-power-savings-over-Dimensity-9200.765634.0.html
+[^ed9500]: Electronic Design, 디멘시티 9500 소개(2025, 트랜지스터 300억 개). https://www.electronicdesign.com/technologies/embedded/article/55318210/electronic-design-mediatek-dimensity-9500-with-multiple-big-cores-targets-smartphones
 [^wcore]: Wikipedia, "List of Intel Core processors" 등 인텔 제품 목록(2026-12-22 확인). https://en.wikipedia.org/wiki/List_of_Intel_Core_processors
 [^wamd]: Wikipedia, "List of AMD Ryzen processors" · "List of AMD Epyc processors" 등(2026-12-22 확인). https://en.wikipedia.org/wiki/List_of_AMD_Ryzen_processors
