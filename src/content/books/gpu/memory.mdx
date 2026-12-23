@@ -8,7 +8,7 @@ goals:
   - "GDDR에서 HBM으로 간 그래픽 메모리의 길과 대역폭 숫자를 안다"
   - "CoWoS 포장이 왜 AI 가속기 공급의 병목이 됐는지 안다"
 status: draft
-updated: 2026-12-17
+updated: 2026-12-23
 asOf: 2026-12-17
 ---
 
@@ -88,6 +88,8 @@ GDDR은 핀 하나의 속도를 끌어올리는 길로 갔다. 2008년 6월 25�
 <Term en="HBM, High Bandwidth Memory" tip="D램 칩 여러 장을 수직으로 쌓아 TSV로 잇고, 1,024~2,048비트의 넓은 버스로 프로세서와 같은 패키지 안에서 연결한 메모리">HBM</Term>은 D램 칩을 4~16장 쌓아 실리콘 관통 전극(TSV)으로 잇고, 스택 하나에 1,024비트 버스를 낸다. 구조와 세대, 만드는 회사들의 싸움은 「D램과 HBM의 역사」 20~30장에 있다. 여기서는 GPU 쪽에서 본다.
 
 HBM을 처음 단 GPU는 2015년 6월 24일 나온 AMD 라데온 R9 퓨리 X(피지 칩)였다. HBM 스택 4개(합계 4GB)를 GPU 바로 옆 실리콘 인터포저 위에 올려 대역폭 512GB/s를 냈다. 핀당 속도는 1Gb/s로 GDDR5보다 훨씬 느렸지만 폭이 4배 넓었다. 값은 649달러였다.[^fury-toms][^fury-pcw] <Claim level="press" /> 같은 해 경쟁 제품 GTX 980 Ti의 GDDR5는 336GB/s였다.
+
+<ChipPhoto data="gpu" name="Radeon R9 Fury X" n={0} />
 
 퓨리 X는 상업적으로 크게 성공하지 못했다. 4GB라는 용량이 4K 게임에 모자란다는 지적을 받았고, HBM은 비쌌다. 이후 게임 카드는 대부분 GDDR로 돌아갔다. HBM이 자리를 잡은 곳은 데이터센터였다. 2016년 엔비디아 P100이 HBM2 16GB로 732GB/s를 냈고, 이후 엔비디아 · AMD의 데이터센터 GPU는 모두 HBM을 달았다.[^tesla] <Claim level="official" />
 
