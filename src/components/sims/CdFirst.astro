@@ -1,0 +1,71 @@
+---
+// 화학 의약품 개요: 장벽과 간의 효소를 지나 온몸에 닿는 몫.
+---
+<div class="sim" id="cfi-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>간이라는 검문소</h4>
+  </div>
+  <div class="sim-body">
+    <div class="cfi-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>장벽에 스며든 몫(%)<output id="cfi-a-out"></output><input id="cfi-a" type="range" min="5" max="100" step="1" value="100" /></label>
+      <label>장벽의 효소가 바꾸는 몫(%)<output id="cfi-u-out"></output><input id="cfi-u" type="range" min="0" max="95" step="1" value="65" /></label>
+      <label>간이 바꾸는 몫(%)<output id="cfi-l-out"></output><input id="cfi-l" type="range" min="0" max="99" step="1" value="64" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 230" role="img" aria-label="먹은 약이 장벽과 간을 지나며 줄어드는 막대"><g id="cfi-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>온몸에 닿는 몫</span><strong id="cfi-f"></strong></div>
+      <div><span>같은 농도를 내려면 주사의 몇 배를 먹나</span><strong id="cfi-r"></strong></div>
+      <div><span>장벽의 효소가 멈추면</span><strong id="cfi-d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"펠로디핀 같은 약"과 "자몽 주스"를 견주자. 바뀐 것은 장벽 하나인데 온몸의 농도가 <strong>세 배 가까이</strong> 된다.</li>
+      <li>"거의 다 바뀌는 약"에서 간이 바꾸는 몫을 95%에서 90%로만 내려 보자. 온몸에 닿는 약이 두 배가 된다.</li>
+      <li>"잘 견디는 약"에서 같은 5%를 움직여 보자. 거의 달라지지 않는다. 많이 바뀌는 약일수록 예민하다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 세 몫을 곱했다(스며든 몫 × 장벽을 견딘 몫 × 간을 견딘 몫). 보기의 숫자는 성질을 보이려고 고른 값이고, 약을 먹는 기준으로 쓰면 안 된다.</p>
+</div>
+<style is:global>
+  #cfi-sim svg { width: 100%; height: auto; display: block; }
+  #cfi-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #cfi-sim svg { min-width: 540px; } }
+  #cfi-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #cfi-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #cfi-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #cfi-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #cfi-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #cfi-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('cfi-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('cfi-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['a', 'u', 'l'];
+    const box = root.querySelector('.cfi-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['펠로디핀 같은 약', [100, 65, 64]], ['자몽 주스와 함께', [100, 0, 64]], ['거의 다 바뀌는 약', [100, 0, 95]], ['잘 견디는 약', [95, 0, 5]]]);
+    function upd() {
+      const a = val('a') / 100, u = val('u') / 100, l = val('l') / 100, F = a * (1 - u) * (1 - l); $('a-out').textContent = `${num(a * 100)}%`; $('u-out').textContent = `${num(u * 100)}%`; $('l-out').textContent = `${num(l * 100)}%`; g.innerHTML = '';
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const ln = (a: number, b: number, c: number, d: number, s = 'var(--line)', w = 1, dash = '') => add('line', { x1: a, y1: b, x2: c, y2: d, style: `stroke:${s};stroke-width:${w};${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const bar = (x: number, y: number, w: number, h: number, c: string, o = 1) => add('rect', { x, y, width: Math.max(0, w), height: Math.max(0, h), rx: 2, style: `fill:${c};opacity:${o}` });
+      const D: [string, number, string][] = [['삼킨 약', 1, ''], ['장벽에 스며듦', a, '흡수되지 못함'], ['장벽을 지남', a * (1 - u), '장벽이 바꿈'], ['온몸의 피', F, '간이 바꿈']]; let p = 1;
+      D.forEach(([t, v, w], i) => { const y = 14 + i * 52, X = 130, W = 420; tx(120, y + 22, t, 'end', 'big'); bar(X, y, W * p, 32, 'var(--ink-3)', 0.22); bar(X, y, W * v, 32, i === 3 ? '#d9730d' : 'var(--accent)'); tx(X + W * p + 8, y + 21, `${num(v * 100, v < 0.1 ? 1 : 0)}%`, 'start', 'big'); if (w && W * (p - v) > 78) tx(X + W * (v + p) / 2, y + 21, w, 'middle'); p = v; });
+      $('f').textContent = `${num(F * 100, 1)}%`; $('r').textContent = `${num(1 / F, 1)}배`; $('d').textContent = u ? `${num(1 / (1 - u), 1)}배로 는다` : '이미 멈춰 있다';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

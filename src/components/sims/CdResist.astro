@@ -1,0 +1,73 @@
+---
+// 화학 의약품 개요: 세균의 수와 돌연변이율, 약의 수에서 미리 있는 내성균의 수.
+---
+<div class="sim" id="crs-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>내성은 곱셈으로 막는다</h4>
+  </div>
+  <div class="sim-body">
+    <div class="crs-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>몸속 세균의 수(눈금은 열 배씩)<output id="crs-n-out"></output><input id="crs-n" type="range" min="4" max="13" step="0.1" value="10" /></label>
+      <label>약 하나를 견디는 돌연변이(몇 마리에 하나)<output id="crs-m-out"></output><input id="crs-m" type="range" min="5" max="10" step="0.1" value="8" /></label>
+      <label>함께 쓰는 약의 수<output id="crs-k-out"></output><input id="crs-k" type="range" min="1" max="4" step="1" value="1" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 260" role="img" aria-label="약의 수에 따라 미리 있는 내성균의 기대 마릿수"><g id="crs-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>약을 쓰기 전에 이미 견디는 세균</span><strong id="crs-x"></strong></div>
+      <div><span>한 마리라도 있을 확률</span><strong id="crs-p"></strong></div>
+      <div><span>한마디로</span><strong id="crs-v"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>약 하나에서는 100마리가 이미 견딘다. 약을 둘로 늘리면 몇 마리인가?</li>
+      <li>"결핵 병소"처럼 세균이 많고 돌연변이가 잦으면 둘로도 아슬아슬하다. <strong>셋 넷을 함께 쓰는 까닭</strong>이다.</li>
+      <li>한 돌연변이가 두 약을 모두 견딘다면 약의 수를 하나 줄여 읽으면 된다. 곱셈이 한 번 사라진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 약마다 견디는 돌연변이가 서로 따로 생긴다고 보고, 있을 확률은 1 − e^(−기대 마릿수)로 셈했다. 이웃 세균에게서 내성 유전자를 얻는 일은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #crs-sim svg { width: 100%; height: auto; display: block; }
+  #crs-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #crs-sim svg { min-width: 540px; } }
+  #crs-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #crs-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #crs-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #crs-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #crs-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #crs-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('crs-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('crs-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['n', 'm', 'k'];
+    const box = root.querySelector('.crs-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['약 하나', [10, 8, 1]], ['약 둘', [10, 8, 2]], ['결핵 병소', [9, 6, 1]], ['세균이 적을 때', [6, 8, 1]]]);
+    const kn = (x: number): string => x >= 1e12 ? `${sig(x / 1e12)}조` : x >= 1e8 ? `${sig(x / 1e8)}억` : x >= 1e4 ? `${sig(x / 1e4)}만` : sig(x);
+    const ex = (x: number) => x >= 1 ? `${kn(x)}마리` : x > 0.01 ? `${sig(x)}마리` : `${kn(1 / x)}분의 1마리`;
+    function upd() {
+      const n = val('n'), m = val('m'), k = val('k'); $('n-out').textContent = `${kn(10 ** n)}마리`; $('m-out').textContent = `${kn(10 ** m)}에 하나`; $('k-out').textContent = `${k}가지`; g.innerHTML = '';
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const ln = (a: number, b: number, c: number, d: number, s = 'var(--line)', w = 1, dash = '') => add('line', { x1: a, y1: b, x2: c, y2: d, style: `stroke:${s};stroke-width:${w};${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const bar = (x: number, y: number, w: number, h: number, c: string, o = 1) => add('rect', { x, y, width: Math.max(0, w), height: Math.max(0, h), rx: 2, style: `fill:${c};opacity:${o}` });
+      const Y = (l: number) => 30 + (13 - Math.max(-20, l)) / 33 * 190; [10, 5, 0, -5, -10, -15].forEach((l) => { ln(150, Y(l), 600, Y(l), l ? 'var(--line)' : '#d9730d', l ? 1 : 2); }); tx(142, Y(0) + 4, '한 마리', 'end', 'big'); tx(142, Y(10) + 4, '100억', 'end'); tx(142, Y(5) + 4, '10만', 'end'); tx(142, Y(-5) + 4, '10만분의 1', 'end'); tx(142, Y(-10) + 4, '100억분의 1', 'end');
+      for (let i = 0; i <= 4; i++) { const l = n - m * i, x = 175 + i * 86, on = i === k, y = Y(l), b = Y(-20); bar(x, y, 56, b - y, on ? 'var(--accent)' : 'var(--ink-3)', on ? 1 : 0.35); tx(x + 28, 240, i ? `약 ${i}가지` : '세균 전체', 'middle', on ? 'big' : ''); if (l < -20) tx(x + 28, b - 6, '더 아래', 'middle'); }
+      const x = 10 ** (n - m * k), p = -Math.expm1(-x); $('x').textContent = ex(x); $('p').textContent = p > 0.995 ? '거의 확실' : p < 1e-4 ? `${kn(1 / p)}분의 1` : `${sig(p * 100)}%`; $('v').textContent = x > 5 ? '약이 내성균을 골라낸다' : x > 0.01 ? '아슬아슬하다' : '사실상 없다';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

@@ -1,0 +1,73 @@
+---
+// 화학 의약품 개요: 알갱이의 크기와 녹는 빠르기.
+---
+<div class="sim" id="cds-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>녹아야 스민다</h4>
+  </div>
+  <div class="sim-body">
+    <div class="cds-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>알갱이의 지름(눈금은 로그)<output id="cds-d-out"></output><input id="cds-d" type="range" min="0" max="2.3" step="0.01" value="2" /></label>
+      <label>더 녹을 수 없는 농도(눈금은 열 배씩)<output id="cds-s-out"></output><input id="cds-s" type="range" min="-3" max="1" step="0.02" value="-2" /></label>
+      <label>약의 양(mg)<output id="cds-m-out"></output><input id="cds-m" type="range" min="1" max="500" step="1" value="10" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 280" role="img" aria-label="시간에 따라 녹은 몫과 스며든 몫"><g id="cds-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>장을 지날 때까지 녹은 몫</span><strong id="cds-q"></strong></div>
+      <div><span>장을 지날 때까지 스민 몫</span><strong id="cds-b"></strong></div>
+      <div><span>무엇이 발목을 잡나</span><strong id="cds-w"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"거친 가루"에서 "곱게 갈기"로 옮겨 보자. 분자도 양도 같은데 녹은 몫이 몇 배로 뛴다.</li>
+      <li>"양이 많은 약"은 곱게 갈아도 모자란다. 물이 이미 가득 찼기 때문이다. 이제 <strong>더 녹을 수 없는 농도</strong>를 올려 보자.</li>
+      <li>물에 잘 녹는 약에서는 알갱이를 어떻게 바꾸어도 차이가 거의 없다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 똑같은 공 모양 알갱이가 물 250mL에서 녹고, 녹은 약은 한 시간에 1.5의 빠르기로 스민다고 보았다. 장을 지나는 시간은 200분, 고인 물층은 알갱이의 반지름과 30µm 가운데 작은 쪽, 확산 계수는 7×10⁻⁶cm²/s다.</p>
+</div>
+<style is:global>
+  #cds-sim svg { width: 100%; height: auto; display: block; }
+  #cds-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #cds-sim svg { min-width: 540px; } }
+  #cds-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #cds-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #cds-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #cds-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #cds-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #cds-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('cds-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('cds-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['d', 's', 'm'];
+    const box = root.querySelector('.cds-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['거친 가루(100µm)', [2, -2, 10]], ['곱게 갈기(10µm)', [1, -2, 10]], ['양이 많은 약', [1, -2, 300]], ['흩어 굳히기', [1, -1, 300]], ['잘 녹는 약', [2, 1, 10]]]);
+    function upd() {
+      const d = 10 ** val('d'), Cs = 10 ** val('s'), M = val('m'); $('d-out').textContent = `${sig(d)}µm`; $('s-out').textContent = `${sig(Cs)}mg/mL`; $('m-out').textContent = `${M}mg`; g.innerHTML = '';
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const ln = (a: number, b: number, c: number, d: number, s = 'var(--line)', w = 1, dash = '') => add('line', { x1: a, y1: b, x2: c, y2: d, style: `stroke:${s};stroke-width:${w};${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const bar = (x: number, y: number, w: number, h: number, c: string, o = 1) => add('rect', { x, y, width: Math.max(0, w), height: Math.max(0, h), rx: 2, style: `fill:${c};opacity:${o}` });
+      const r0 = d / 2 * 1e-4, rho = 1300, D = 7e-6, V = 250, ka = 1.5 / 3600, dt = 2; let r = r0, B = 0; const A: number[][] = [[0, 0]], S: number[][] = [[0, 0]];
+      for (let i = 1; i <= 6000; i++) { const solid = M * (r / r0) ** 3, dis = M - solid - B, C = Math.max(0, dis) / V, h = Math.min(r, 30e-4); if (r > 0) { r -= Math.min(r, D * Math.max(0, Cs - C) / (rho * Math.max(h, 1e-6)) * dt); } B += ka * Math.max(0, dis) * dt; if (i % 60 === 0) { A.push([i * dt / 60, 1 - (r / r0) ** 3]); S.push([i * dt / 60, B / M]); } }
+      const X = (t: number) => 60 + t / 200 * 480, Y = (v: number) => 230 - v * 200; [0, 0.25, 0.5, 0.75, 1].forEach((v) => { ln(60, Y(v), 540, Y(v)); tx(52, Y(v) + 4, `${v * 100}%`, 'end'); }); [0, 50, 100, 150, 200].forEach((t) => tx(X(t), 248, `${t}분`, 'middle'));
+      poly(A.map(([t, v]) => [X(t), Y(v)]), 'var(--accent)', 3); poly(S.map(([t, v]) => [X(t), Y(v)]), '#d9730d', 3, '7 4'); const q = A[A.length - 1][1], b = S[S.length - 1][1]; let y1 = Y(q) + 4, y2 = Y(b) + 4; if (y2 - y1 < 15) { y1 -= 7; y2 = y1 + 15; } tx(546, y1, '녹은 몫', 'start', 'big'); tx(546, y2, '스민 몫', 'start', 'big'); tx(60, 271, '실선: 녹은 몫, 점선: 장벽에 스민 몫');
+      $('q').textContent = `${num(q * 100)}%`; $('b').textContent = `${num(b * 100)}%`; $('w').textContent = q > 0.95 ? '없다. 다 녹았다' : M / V > 10 * Cs ? '더 녹을 수 없는 농도' : '알갱이의 겉넓이';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

@@ -1,0 +1,73 @@
+---
+// 화학 의약품 개요: 단계별 통과율과 비용에서 허가 하나의 값.
+---
+<div class="sim" id="cpi-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>허가 하나의 값</h4>
+  </div>
+  <div class="sim-body">
+    <div class="cpi-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>1상 통과율(%)<output id="cpi-a-out"></output><input id="cpi-a" type="range" min="20" max="95" step="0.1" value="52" /></label>
+      <label>2상 통과율(%)<output id="cpi-b-out"></output><input id="cpi-b" type="range" min="10" max="90" step="0.1" value="28.9" /></label>
+      <label>3상 통과율(%)<output id="cpi-c-out"></output><input id="cpi-c" type="range" min="20" max="95" step="0.1" value="57.8" /></label>
+      <label>3상 한 번의 비용(백만 달러)<output id="cpi-d-out"></output><input id="cpi-d" type="range" min="20" max="600" step="10" value="150" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 230" role="img" aria-label="허가 하나를 얻는 데 단계마다 들어가는 약의 수와 돈"><g id="cpi-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>허가 하나의 값</span><strong id="cpi-t"></strong></div>
+      <div><span>1상에 들어가야 할 후보</span><strong id="cpi-n"></strong></div>
+      <div><span>처음과 견주면</span><strong id="cpi-v"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"지금"에서 어느 막대가 가장 긴가? 3상은 한 번이 비싸고, 2상은 여러 번 해야 한다.</li>
+      <li>"1상을 잘 넘는다"와 "2상을 잘 넘는다"를 견주자. 2상이 <strong>두 배 넘게</strong> 아낀다. 3상은 어떤가? 뒤에서 떨어질수록 버리는 돈이 많다.</li>
+      <li>모든 통과율을 95%와 90%로 올려도 값이 0이 되지는 않는다. 남는 것은 무엇인가?</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 1상 1천만, 2상 3천만 달러와 허가 심사 통과율 90.6%를 고정했다. 비용은 보기로 든 값이고 실험실 단계와 시간의 값은 넣지 않아 본문의 연구들보다 작게 나온다.</p>
+</div>
+<style is:global>
+  #cpi-sim svg { width: 100%; height: auto; display: block; }
+  #cpi-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #cpi-sim svg { min-width: 540px; } }
+  #cpi-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #cpi-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #cpi-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #cpi-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #cpi-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #cpi-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('cpi-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('cpi-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['a', 'b', 'c', 'd'];
+    const box = root.querySelector('.cpi-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['지금', [52, 28.9, 57.8, 150]], ['1상을 잘 넘는다', [85, 28.9, 57.8, 150]], ['2상을 잘 넘는다', [52, 45, 57.8, 150]], ['3상을 잘 넘는다', [52, 28.9, 75, 150]]]);
+    function upd() {
+      const a = val('a') / 100, b = val('b') / 100, c = val('c') / 100, d = val('d'); $('a-out').textContent = `${num(a * 100, 1)}%`; $('b-out').textContent = `${num(b * 100, 1)}%`; $('c-out').textContent = `${num(c * 100, 1)}%`; $('d-out').textContent = `${num(d / 100, 1)}억 달러`; g.innerHTML = '';
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const ln = (a: number, b: number, c: number, d: number, s = 'var(--line)', w = 1, dash = '') => add('line', { x1: a, y1: b, x2: c, y2: d, style: `stroke:${s};stroke-width:${w};${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const bar = (x: number, y: number, w: number, h: number, c: string, o = 1) => add('rect', { x, y, width: Math.max(0, w), height: Math.max(0, h), rx: 2, style: `fill:${c};opacity:${o}` });
+      const s = 0.906, n3 = 1 / (c * s), n2 = n3 / b, n1 = n2 / a, C = [n1 * 10, n2 * 30, n3 * d], N = [n1, n2, n3], t = C[0] + C[1] + C[2], S = Math.min(0.9, 360 / Math.max(...C));
+      ['1상', '2상', '3상'].forEach((q, i) => { const y = 14 + i * 54; tx(140, y + 16, q, 'end', 'big'); tx(140, y + 32, `후보 ${num(N[i], 1)}개`, 'end'); bar(150, y, C[i] * S, 38, i === 1 ? '#d9730d' : 'var(--accent)', i === 0 ? 0.6 : 1); tx(158 + C[i] * S, y + 24, `${num(C[i] / 100, 2)}억 달러`, 'start', 'big'); });
+      ln(20, 178, 600, 178); tx(20, 202, `더하면 ${num(t / 100, 2)}억 달러`, 'start', 'big'); tx(20, 221, '막대의 길이 = 들어간 후보의 수 × 한 번의 비용');
+      $('t').textContent = `${num(t / 100, 2)}억 달러`; $('n').textContent = `${num(n1, 1)}개`; const z = t / 611.6 - 1; $('v').textContent = Math.abs(z) < 0.002 ? '같다' : `${num(Math.abs(z) * 100)}% ${z < 0 ? '싸다' : '비싸다'}`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

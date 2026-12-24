@@ -23,6 +23,7 @@
 | 물리 | [해석역학](https://loong-kid.github.io/industry-books/mechanics/) | 진자 하나로 배우는 라그랑주와 해밀턴의 역학 |
 | 물리 | [전자기학](https://loong-kid.github.io/industry-books/em/) | 전파 한 줄기를 따라가며 배우는 전하와 빛 |
 | 물리 | [밀도범함수이론](https://loong-kid.github.io/industry-books/dft/) | 파동함수에서 전자밀도로, 규소 한 칸으로 따라가는 길 |
+| 바이오 | [화학 의약품 개요](https://loong-kid.github.io/industry-books/chemdrug/) | 콜레스테롤 약 한 알을 따라가며 배우는 알약의 과학과 돈 |
 | 바이오 | [암 치료제의 역사](https://loong-kid.github.io/industry-books/cancer/) | 독가스의 사촌에서 한 사람을 위한 백신까지, 네 세대와 그 왕들 |
 | 바이오 | [홀로토모그래피](https://loong-kid.github.io/industry-books/holotomo/) | 렌즈 한 알에서 살아 있는 세포의 3D 굴절률 지도까지 |
 | 반도체 | [화합물 반도체](https://loong-kid.github.io/industry-books/compound/) | 실리콘이 못 하는 일에서 실리콘 대 화합물 계산서까지 |

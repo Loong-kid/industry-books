@@ -1,0 +1,74 @@
+---
+// 화학 의약품 개요: 미국 약의 정가, 리베이트, 환자의 몫.
+---
+<div class="sim" id="cpb-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>정가 100달러는 누구에게 가나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="cpb-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>정가(달러)<output id="cpb-l-out"></output><input id="cpb-l" type="range" min="20" max="600" step="10" value="100" /></label>
+      <label>리베이트(정가의 %)<output id="cpb-r-out"></output><input id="cpb-r" type="range" min="0" max="80" step="1" value="50" /></label>
+      <label>환자의 몫(정가의 %)<output id="cpb-c-out"></output><input id="cpb-c" type="range" min="0" max="50" step="1" value="25" /></label>
+      <label>중간 회사가 남기는 몫(리베이트의 %)<output id="cpb-s-out"></output><input id="cpb-s" type="range" min="0" max="30" step="1" value="10" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="정가가 환자와 보험회사의 몫으로 나뉘고 제약회사와 중간 회사로 가는 막대"><g id="cpb-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>제약회사가 받는 값</span><strong id="cpb-m"></strong></div>
+      <div><span>보험회사가 실제로 낸 돈</span><strong id="cpb-i"></strong></div>
+      <div><span>환자가 낸 돈</span><strong id="cpb-p"></strong></div>
+      <div><span>중간 회사의 몫</span><strong id="cpb-b"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"가"와 "나"를 견주자. 보험회사는 가가 싸고 환자는 나가 싸다. <strong>고르는 사람과 내는 사람이 다르다.</strong></li>
+      <li>"정가만 두 배"에서 제약회사가 받는 값은 그대로다. 늘어난 것은 환자의 몫과 중간 회사의 몫이다.</li>
+      <li>"정해진 수수료"처럼 중간 회사의 몫을 0으로 두면 정가를 올릴 까닭이 하나 사라진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 도매상과 약국의 몫, 환자 할인 카드, 본인 부담 상한은 넣지 않았다. 중간 회사가 남기는 비율은 계약마다 다르고 대개 공개되지 않아 보기로 든 값이다.</p>
+</div>
+<style is:global>
+  #cpb-sim svg { width: 100%; height: auto; display: block; }
+  #cpb-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #cpb-sim svg { min-width: 540px; } }
+  #cpb-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #cpb-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #cpb-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #cpb-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #cpb-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #cpb-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('cpb-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('cpb-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['l', 'r', 'c', 's'];
+    const box = root.querySelector('.cpb-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['가: 정가 100', [100, 50, 25, 10]], ['나: 정가 60', [60, 0, 25, 10]], ['정가만 두 배', [200, 75, 25, 10]], ['정해진 수수료', [100, 50, 25, 0]]]);
+    function upd() {
+      const l = val('l'), r = val('r') / 100, c = val('c') / 100, s = val('s') / 100; $('l-out').textContent = `${num(l)}달러`; $('r-out').textContent = `${num(r * 100)}%`; $('c-out').textContent = `${num(c * 100)}%`; $('s-out').textContent = `${num(s * 100)}%`; g.innerHTML = '';
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const ln = (a: number, b: number, c: number, d: number, s = 'var(--line)', w = 1, dash = '') => add('line', { x1: a, y1: b, x2: c, y2: d, style: `stroke:${s};stroke-width:${w};${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const bar = (x: number, y: number, w: number, h: number, c: string, o = 1) => add('rect', { x, y, width: Math.max(0, w), height: Math.max(0, h), rx: 2, style: `fill:${c};opacity:${o}` });
+      const R = l * r, P = l * c, B = R * s, M = l - R, I = l - P - R + B, W = 500 / Math.max(l, 200), d = (v: number) => num(v, v % 1 ? 1 : 0), seg = (y: number, D: [string, number, string, number][]) => { let x = 100; D.forEach(([t, v, k, o]) => { if (v <= 0) return; bar(x, y, v * W - 1.5, 38, k, o); if (v * W > 62) { add('text', { x: x + v * W / 2, y: y + 24, 'text-anchor': 'middle', style: o === 1 ? 'fill:var(--bg);font-weight:700' : 'fill:var(--ink);font-weight:700' }, `${t} ${d(v)}`); } x += v * W; }); };
+      tx(92, 48, '정가', 'end', 'big'); seg(24, [['정가', l, 'var(--ink-3)', 0.3]]); tx(92, 112, '낸 사람', 'end', 'big'); seg(88, [['환자', P, '#d9730d', 1], ['보험', l - P, 'var(--accent)', 0.35]]); tx(92, 176, '간 곳', 'end', 'big'); seg(152, [['제약', M, 'var(--accent)', 1], ['중간', B, '#d9730d', 1], ['보험에 되돌아감', R - B, 'var(--accent)', 0.35]]);
+      tx(100, 216, `환자의 몫은 실제 값 ${d(M)}달러의 ${M > 0 ? num(P / M * 100) : '-'}%다`, 'start', 'big'); tx(100, 236, '낸 돈을 모두 더하면 간 돈과 같다');
+      $('m').textContent = `${d(M)}달러`; $('i').textContent = `${d(I)}달러`; $('p').textContent = `${d(P)}달러`; $('b').textContent = `${d(B)}달러`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

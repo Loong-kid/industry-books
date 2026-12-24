@@ -1,0 +1,71 @@
+---
+// 화학 의약품 개요: 복제약 회사의 수와 값, 처방이 옮겨 가는 몫.
+---
+<div class="sim" id="ccl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>경쟁자의 수와 절벽</h4>
+  </div>
+  <div class="sim-body">
+    <div class="ccl-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>복제약을 파는 회사의 수<output id="ccl-n-out"></output><input id="ccl-n" type="range" min="0" max="10" step="1" value="2" /></label>
+      <label>복제약으로 옮겨 간 처방(%)<output id="ccl-s-out"></output><input id="ccl-s" type="range" min="0" max="98" step="1" value="80" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="복제약 회사의 수에 따른 복제약의 값"><g id="ccl-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>복제약의 값(원래 약 = 100)</span><strong id="ccl-g"></strong></div>
+      <div><span>원래 회사에 남은 매출</span><strong id="ccl-b"></strong></div>
+      <div><span>약값으로 나가는 돈 전체</span><strong id="ccl-t"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>회사를 하나에서 여섯으로 늘려 보자. 값이 크게 꺾이는 것은 첫 복제약이 아니라 <strong>그 뒤의 경쟁</strong>이다.</li>
+      <li>"경쟁이 붙은 약"에서 원래 회사의 매출과 나라가 쓰는 돈을 함께 보자. 한쪽의 절벽이 다른 쪽의 절약이다.</li>
+      <li>"싸지만 옮기지 않는다"는 어떤 나라의 모습과 닮았나? 32장에서 다시 만난다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 회사가 1 · 2 · 4 · 6곳일 때의 값은 미국 식품의약국의 분석(제조사가 받는 평균 값 기준, 각각 39 · 54 · 79 · 95% 낮음)이고 3 · 5곳은 그 사이를 이어 채웠다. 원래 약은 값을 내리지 않는다고 보았다.</p>
+</div>
+<style is:global>
+  #ccl-sim svg { width: 100%; height: auto; display: block; }
+  #ccl-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #ccl-sim svg { min-width: 540px; } }
+  #ccl-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #ccl-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #ccl-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #ccl-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #ccl-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #ccl-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('ccl-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('ccl-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['n', 's'];
+    const box = root.querySelector('.ccl-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['첫 복제약', [1, 40]], ['둘', [2, 80]], ['경쟁이 붙은 약', [6, 93]], ['싸지만 옮기지 않는다', [6, 30]], ['특허가 있을 때', [0, 0]]]);
+    const PR = [100, 61, 46, 31.1, 21, 10.2, 5, 5, 5, 5, 5];
+    function upd() {
+      const n = val('n'), s = n ? val('s') / 100 : 0; $('n-out').textContent = n ? `${n}곳` : '없음'; $('s-out').textContent = `${num(s * 100)}%`; g.innerHTML = '';
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const ln = (a: number, b: number, c: number, d: number, s = 'var(--line)', w = 1, dash = '') => add('line', { x1: a, y1: b, x2: c, y2: d, style: `stroke:${s};stroke-width:${w};${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const bar = (x: number, y: number, w: number, h: number, c: string, o = 1) => add('rect', { x, y, width: Math.max(0, w), height: Math.max(0, h), rx: 2, style: `fill:${c};opacity:${o}` });
+      const Y = (v: number) => 220 - v * 1.9; [0, 50, 100].forEach((v) => { ln(60, Y(v), 600, Y(v)); tx(52, Y(v) + 4, `${v}`, 'end'); });
+      PR.forEach((v, i) => { const x = 70 + i * 48, on = i === n; bar(x, Y(v), 34, 220 - Y(v), on ? '#d9730d' : 'var(--accent)', on ? 1 : 0.4); tx(x + 17, 238, `${i}`, 'middle', on ? 'big' : ''); if (on || i === 1 || i === 2 || i === 4 || i === 6) tx(x + 17, Y(v) - 7, num(v), 'middle', on ? 'big' : ''); }); tx(330, 260, '복제약 회사의 수. 세로는 값(원래 약 = 100)', 'middle');
+      const t = (1 - s) * 100 + s * PR[n]; $('g').textContent = n ? num(PR[n]) : '아직 없다'; $('b').textContent = `${num((1 - s) * 100)}%`; $('t').textContent = `${num(t, 1)}% (${num(100 - t, 1)}% 절약)`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

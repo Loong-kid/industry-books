@@ -1,0 +1,75 @@
+---
+// 화학 의약품 개요: 농도와 효과의 S자 곡선, 부분 작용제와 길항제.
+---
+<div class="sim" id="cdo-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>농도와 효과</h4>
+  </div>
+  <div class="sim-body">
+    <div class="cdo-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>농도(해리 상수의 몇 배, 눈금은 열 배씩)<output id="cdo-c-out"></output><input id="cdo-c" type="range" min="-2" max="4" step="0.01" value="0" /></label>
+      <label>약이 낼 수 있는 끝 효과(%)<output id="cdo-e-out"></output><input id="cdo-e" type="range" min="0" max="100" step="5" value="100" /></label>
+      <label>함께 있는 길항제(그 해리 상수의 몇 배)<output id="cdo-b-out"></output><input id="cdo-b" type="range" min="0" max="100" step="1" value="0" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 290" role="img" aria-label="농도를 열 배씩 늘릴 때 효과가 S자로 오르는 곡선"><g id="cdo-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>약이 차지한 과녁</span><strong id="cdo-o"></strong></div>
+      <div><span>효과</span><strong id="cdo-f"></strong></div>
+      <div><span>곡선이 옮겨 간 정도</span><strong id="cdo-h"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"보통 약"에서 농도를 1배, 10배, 100배로 올려 보자. 찬 몫이 50%, 91%, 99%다. 뒤로 갈수록 적게 얻는다.</li>
+      <li>"부분 작용제"는 과녁을 다 차지해도 효과가 천장의 40%에서 멈춘다. <strong>붙는 것과 켜는 것은 다르다.</strong></li>
+      <li>"길항제와 함께"에서 농도를 끝까지 올려 보자. 곡선이 오른쪽으로 밀렸을 뿐 천장은 그대로다. 많이 넣으면 이긴다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 약 하나가 자리 하나에 붙고, 효과가 찬 몫에 비례한다고 보았다. 실제 조직에서는 과녁의 일부만 차도 최대 효과가 나기도 한다.</p>
+</div>
+<style is:global>
+  #cdo-sim svg { width: 100%; height: auto; display: block; }
+  #cdo-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #cdo-sim svg { min-width: 540px; } }
+  #cdo-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #cdo-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #cdo-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #cdo-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #cdo-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #cdo-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('cdo-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('cdo-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['c', 'e', 'b'];
+    const box = root.querySelector('.cdo-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['보통 약', [0, 100, 0]], ['농도 열 배', [1, 100, 0]], ['부분 작용제', [2, 40, 0]], ['길항제와 함께', [1, 100, 99]]]);
+    function upd() {
+      const c = val('c'), e = val('e'), b = val('b'), x = 10 ** c; $('c-out').textContent = `${x >= 100 ? num(x) : sig(x)}배`; $('e-out').textContent = `${e}%`; $('b-out').textContent = `${b}배`; g.innerHTML = '';
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const ln = (a: number, b: number, c: number, d: number, s = 'var(--line)', w = 1, dash = '') => add('line', { x1: a, y1: b, x2: c, y2: d, style: `stroke:${s};stroke-width:${w};${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const bar = (x: number, y: number, w: number, h: number, c: string, o = 1) => add('rect', { x, y, width: Math.max(0, w), height: Math.max(0, h), rx: 2, style: `fill:${c};opacity:${o}` });
+      const X = (l: number) => 60 + (l + 2) / 6 * 530, Y = (v: number) => 240 - v * 2, f = (l: number, em: number, bb: number) => em * 10 ** l / (10 ** l + 1 + bb);
+      [0, 25, 50, 75, 100].forEach((v) => { ln(60, Y(v), 590, Y(v)); tx(52, Y(v) + 4, `${v}%`, 'end'); });
+      ['0.01', '0.1', '1', '10', '100', '1천', '1만'].forEach((t, i) => tx(X(i - 2), 258, t, 'middle')); tx(325, 280, '농도(해리 상수의 몇 배)', 'middle');
+      const S = (em: number, bb: number) => Array.from({ length: 121 }, (_, i) => { const l = -2 + i / 20; return [X(l), Y(f(l, em, bb))]; });
+      if (e < 100 || b > 0) { poly(S(100, 0), 'var(--ink-3)', 1.6, '5 4'); tx(X(0.55), Y(f(0.55, 100, 0)) - 12, '점선: 보통 약', 'end'); }
+      poly(S(e, b), 'var(--accent)', 3); ln(X(c), 240, X(c), Y(f(c, e, b)), '#d9730d', 1.5, '3 3'); dot(X(c), Y(f(c, e, b)), 7, '#d9730d');
+      $('o').textContent = `${num(f(c, 100, b), 1)}%`; $('f').textContent = `${num(f(c, e, b), 1)}%`; $('h').textContent = b ? `오른쪽으로 ${1 + b}배` : '옮기지 않았다';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

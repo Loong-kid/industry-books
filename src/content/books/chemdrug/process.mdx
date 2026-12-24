@@ -1,0 +1,88 @@
+---
+title: "플라스크에서 공장으로"
+part: p3
+order: 16
+question: "실험실에서 1g 만든 분자를 어떻게 톤으로 만드나?"
+goals:
+  - "단계 수와 수율의 셈을 해 본다"
+  - "효소가 화학 공장에 들어온 까닭을 안다"
+  - "발사르탄 불순물 사건에서 공정의 책임을 배운다"
+status: draft
+updated: 2026-12-24
+---
+
+실험실의 화학자는 분자를 만들었다는 것만으로 기뻐한다. 공장의 화학자는 다른 것을 묻는다. 몇 단계인가? 폭발하지 않는가? 쓰레기는 얼마나 나오는가? 매번 똑같은가?
+
+## 곱셈의 무서움
+
+한 단계에서 재료의 90%가 다음 물질이 된다고 하자. 훌륭한 솜씨다. 열 단계를 거치면 $0.9^{10}=0.35$, 재료의 <strong>35%</strong>만 남는다. 단계마다 80%라면 11%다.[^own]
+
+그래서 두 가지를 한다. 단계를 줄인다. 그리고 갈래로 나누어 따로 만든 토막을 끝에 가서 합친다. 다섯 단계짜리 두 갈래를 합치면 곱셈이 열 번에서 여섯 번쯤으로 준다. 이런 방식을 수렴 합성이라고 한다.
+
+버리는 양도 잰다. 제품 1kg에 폐기물이 몇 kg 나오는지를 <Term en="E factor" tip="제품 1kg을 만들 때 나오는 폐기물의 kg 수">E 인자</Term>라고 한다. 석유화학은 1이 안 되고, 약은 수십에서 백을 넘기도 한다. 단계가 많고, 단계마다 녹이고 씻는 용매가 들기 때문이다.
+
+## 효소를 고용하다
+
+아토르바스타틴의 옆 사슬에는 손 모양이 정해진 자리가 둘 있다. 처음에는 왼손과 오른손을 반반 만들어 하나를 버리거나, 뜨거운 알칼리에서 사이안화물을 써서 부산물이 많이 나왔다.
+
+미국의 코덱시스는 효소를 길들였다. 자연의 효소 유전자를 섞고 고르기를 되풀이해, 한 효소의 생산성을 2,500배로 끌어올렸다. 효소의 홈은 한쪽 손만 만든다. 상온의 물에서 일한다. 이 중간체 1kg에 나오는 폐기물은 물을 빼고 **5.8kg**이 되었다.[^codexis] <Claim level="peer" /> 2006년 미국 정부의 녹색화학상을 받았고, 화이자의 약에 들어가는 재료를 이 방법으로 만들었다.[^epa06] <Claim level="official" />
+
+화학 의약품이지만 생물의 도구로 만드는 셈이다. 두 세계의 경계는 만드는 자리에서 자주 흐려진다.
+
+## 0.3ppm이 부른 회수
+
+2018년 여름 혈압약 **발사르탄**이 세계에서 회수되었다. 중국 저장화하이가 만든 원료에서 암을 일으킬 수 있는 NDMA가 나왔기 때문이다. 하루 허용량은 96나노그램, 하루 320mg을 먹는 약이라면 0.3ppm이다.[^ndma] <Claim level="official" />
+
+조사는 2012년의 **공정 변경**을 가리켰다.[^ndma2] <Claim level="press" /> 더 싸고 수율이 좋은 방법으로 바꾸면서 용매 DMF와 아질산을 한 솥에서 만나게 했다. DMF에서 조금 떨어져 나온 아민이 아질산과 만나 NDMA가 된다. 화학 교과서에 있는 반응이었다. 그런데 아무도 찾아보지 않았고, 검사표에 없으니 6년 동안 드러나지 않았다.
+
+미국 식품의약국은 가장 많은 양을 4년 내내 먹은 8,000명에게서 평생 암이 한 건 더 생길 정도로 추정했다. 한 사람의 위험은 작다. 그래도 회수한 까닭은 분명하다. 피할 수 있는 위험이고, 수백만 명이 매일 평생 먹는 약이기 때문이다. 그 뒤로 회사들은 모든 합성 약에서 이런 물질이 생길 수 있는지 따져 보고해야 했다.
+
+<Box kind="note" title="원료는 어디서 오나">
+
+약의 효과를 내는 성분을 <Term en="Active pharmaceutical ingredient" tip="약에서 효과를 내는 성분 자체. 줄여서 API">원료의약품</Term>이라고 한다. 미국약전의 분석으로 2025년 미국에 새로 낸 원료 등록 서류의 90%가 중국과 인도에서 나왔다.[^usp] <Claim level="press" /> 물량으로 보면 그림이 다르다. 2024년 미국 처방약 원료의 절반 넘게가 인도와 유럽에서 왔고 중국은 8%였다.[^uspvol] <Claim level="press" /> 다만 인도의 공장도 그 앞 단계의 재료를 중국에서 많이 산다. "의존도"라는 숫자를 보면 어느 단계를 센 것인지 먼저 보아야 한다.
+
+</Box>
+
+<Box kind="pill" title="알약 한 알의 계산서: 쓰레기">
+
+옆 사슬의 재료 1kg에 폐기물 5.8kg, 물까지 치면 18kg이다. 10mg 한 알에 든 성분은 먼지만큼이지만 그 뒤로 그 몇십 배의 용매와 부산물이 흘러간다. 녹색화학이 구호가 아니라 원가인 까닭이다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 수율은 단계마다 곱해지므로 단계를 줄이고 갈래로 나누어 만든다.
+2. 약은 제품보다 훨씬 많은 폐기물을 낸다. 대부분이 용매다.
+3. 효소는 한쪽 손만 만들고 순한 조건에서 일해 아토르바스타틴의 재료를 바꾸었다.
+4. 발사르탄의 NDMA는 공정을 바꾸며 생겼고, 찾지 않았기에 보이지 않았다.
+5. 원료의 나라별 몫은 서류 수와 물량, 앞 단계 재료 가운데 무엇을 세느냐에 따라 달라진다.
+
+</Box>
+
+<Box kind="check" title="확인할 것">
+
+발사르탄에서 DMF와 아질산이 만났다는 설명은 규제기관과 논문에 널리 실린 것이지만, 이 책이 각주로 단 문서에는 공정 변경까지만 확인된다. 반응 단계의 원문은 부록 D에 숙제로 남긴다.
+
+</Box>
+
+<Quiz
+  q="열 단계 합성을, 다섯 단계짜리 두 토막을 따로 만들어 마지막에 잇는 방식으로 바꾸었다. 각 단계의 수율이 같을 때 좋아지는 까닭은?"
+  choices={['단계의 전체 수가 절반이 되어서', '마지막 단계의 수율이 100%가 되어서', '처음 재료가 거치는 곱셈의 수가 줄어서', '용매를 쓰지 않아도 되어서']}
+  answer={2}
+  why="만드는 반응의 수는 거의 같다. 그러나 재료 하나가 끝까지 가며 겪는 손실의 횟수가 준다. 비싼 토막을 뒤에서 잇는 것도 같은 까닭이다."
+/>
+
+<Quiz
+  q="발사르탄 불순물이 6년 동안 드러나지 않은 가장 큰 까닭은?"
+  choices={['공정에서 생길 수 있는 물질을 따지지 않아 검사하지 않았다', '그 시절의 기술로는 그만한 양의 물질을 잴 방법이 없었다', '불순물이 알약이 된 뒤에야 생겨 원료에서는 보이지 않았다', '환자들이 부작용을 신고했지만 규제기관이 알리지 않았다']}
+  answer={0}
+  why="정해 둔 불순물만 찾는 검사는 예상하지 못한 물질을 보여 주지 않는다. 공정을 바꿀 때 어떤 부산물이 생길 수 있는지 먼저 따져야 무엇을 잴지 안다."
+/>
+
+[^own]: 이 책의 계산(2026-12-24). 쓴 숫자와 식은 본문에 있다.
+[^codexis]: S. K. Ma 외, "A green-by-design biocatalytic process for atorvastatin intermediate", Green Chemistry 12, 81 (2010): 물을 빼면 1kg에 폐기물 5.8kg, 넣으면 18kg. https://pubs.rsc.org/en/content/articlehtml/2010/gc/b919115c
+[^epa06]: 미국 환경보호청, 2006년 대통령 녹색화학상 반응 조건 부문(코덱시스). https://19january2021snapshot.epa.gov/greenchemistry/presidential-green-chemistry-challenge-2006-greener-reaction-conditions-award_.html
+[^ndma]: 미국 식품의약국, 발사르탄 등에서 나온 NDMA 관련 발표 모음(2018~2019): 하루 허용량 96ng, 8,000명에 1명이라는 위험 추정. https://www.fda.gov/Drugs/DrugSafety/ucm613916.htm
+[^ndma2]: RAPS, "FDA takes steps to address root causes of sartan impurities": 2012년 제조 공정 변경이 출발점이라는 조사. https://www.raps.org/resource/fda-takes-steps-to-address-root-causes-of-sartan-s.html
+[^usp]: Becker’s Hospital Review, "2 countries now supply 90% of new US drug ingredient filings"(미국약전 분석, 2025-09): 원료 등록 서류의 나라별 몫과 처방 물량. https://www.beckershospitalreview.com/pharmacy/2-countries-now-supply-90-of-new-us-drug-ingredient-filings-5-notes/
+[^uspvol]: 미국약전 Quality Matters, "Over half of the active pharmaceutical ingredients (API) for prescription medicines in the U.S. come from India and the European Union" (2025-04): 2024년 물량에서 중국은 8%. https://qualitymatters.usp.org/over-half-active-pharmaceutical-ingredients-api-prescription-medicines-us-come-india-and-european

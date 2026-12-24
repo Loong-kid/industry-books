@@ -1,0 +1,110 @@
+---
+// 화학 의약품 개요의 그림. 모두 개념도다. size 의 동그라미만 분자량의 세제곱근에 비례하게 그렸고 funnel 은 BIO(2021)의 통과율이다. 파랑 = 약과 몸의 정상 흐름, 주황 = 눈여겨볼 곳.
+interface Props { mode: 'size' | 'targets' | 'hands' | 'journey' | 'funnel' | 'fake' | 'money' }
+const { mode } = Astro.props;
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="cdf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const C = (x: number, y: number, r: number, c: string) => `<circle class="${c}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'cdf-ln') => `<line class="${c}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+const head = (x1: number, y1: number, x2: number, y2: number, c = 'cdf-ah') => {
+  const a = Math.atan2(y2 - y1, x2 - x1), p = (s: number) => `${(x2 - 8 * Math.cos(a + 0.45 * s)).toFixed(1)} ${(y2 - 8 * Math.sin(a + 0.45 * s)).toFixed(1)}`;
+  return `<path class="${c}" d="M${x2.toFixed(1)} ${y2.toFixed(1)} L${p(1)} L${p(-1)} Z"/>`;
+};
+const arrow = (x1: number, y1: number, x2: number, y2: number, c = 'cdf-ln', h = 'cdf-ah') => L(x1, y1, x2, y2, c) + head(x1, y1, x2, y2, h);
+const acc = (a: number, b: number, c: number, d: number) => arrow(a, b, c, d, 'cdf-acc', 'cdf-ha');
+const hot = (a: number, b: number, c: number, d: number) => arrow(a, b, c, d, 'cdf-hot', 'cdf-hh');
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+let svg = '', vb = '0 0 640 240', aria = '', cap = '';
+
+if (mode === 'size') {
+  vb = '0 0 640 232'; aria = '물, 아스피린, 아토르바스타틴, 인슐린, 항체의 크기 비교';
+  const D: [string, string, number, number, string][] = [['물', '18', 18, 50, 'cdf-fe'], ['아스피린', '180', 180, 140, 'cdf-ir'], ['아토르바스타틴', '559', 559, 250, 'cdf-ir'], ['인슐린', '5,808', 5808, 370, 'cdf-pt'], ['항체', '약 148,000', 148000, 535, 'cdf-pt']];
+  for (const [n, m, w, x, c] of D) { const r = 1.25 * Math.cbrt(w); svg += C(x, 160 - r, +r.toFixed(1), c) + T(x, 186, n, 'b', 'middle') + T(x, 206, m, 'sm', 'middle'); }
+  svg += L(20, 160.5, 620, 160.5) + T(20, 24, '화학 의약품', 'b') + T(20, 42, '원자 수십 개. 막을 지난다', 'sm') + T(330, 24, '바이오 의약품', 'b') + T(330, 42, '원자 수백에서 수만 개', 'sm');
+  cap = '아래 숫자는 분자량이다. 동그라미의 부피가 분자량에 비례하게 그렸다. 실제 분자는 공 모양이 아니고, 항체는 Y자에 가깝다.';
+} else if (mode === 'targets') {
+  vb = '0 0 640 300'; aria = '세포의 겉과 속에 있는 네 가지 과녁. 수용체, 이온 통로, 효소, 운반체';
+  svg += R(20, 92, 600, 24, 'cdf-band', 0) + T(28, 84, '세포 밖', 'sm') + T(28, 136, '세포 속', 'sm') + T(612, 109, '세포막', 'xs', 'end');
+  svg += R(92, 78, 44, 56, 'cdf-key', 10) + C(114, 70, 9, 'cdf-pt') + acc(114, 138, 114, 170) + T(114, 38, '수용체', 'b', 'middle') + T(114, 190, '신호를 안으로', 'sm', 'middle');
+  svg += R(232, 78, 18, 56, 'cdf-key') + R(268, 78, 18, 56, 'cdf-key') + acc(259, 56, 259, 164) + C(259, 106, 8, 'cdf-pt') + T(259, 38, '이온 통로', 'b', 'middle') + T(259, 190, '전기 알갱이의 문', 'sm', 'middle');
+  svg += P('M386 78 L430 78 L416 106 L430 134 L386 134 L400 106 Z', 'cdf-key') + C(408, 80, 9, 'cdf-pt') + hot(446, 128, 446, 84) + T(408, 38, '운반체', 'b', 'middle') + T(408, 190, '물질을 나르는 회전문', 'sm', 'middle');
+  svg += P('M540 172 a30 30 0 1 0 0.1 0 Z', 'cdf-key') + C(540, 172, 11, 'cdf-pt') + T(540, 156, '효소', 'b', 'middle') + T(540, 254, '물질을 바꾸는 일꾼', 'sm', 'middle');
+  svg += C(40, 262, 8, 'cdf-pt') + T(56, 267, '주황 동그라미가 약이다. 켜거나, 막거나, 끼어서 멈춘다.', 'sm') + T(20, 291, '효소는 세포 속에 많다. 약이 막을 지나야 닿는다.', 'sm');
+  cap = '저분자 약이 붙는 네 가지 단백질이다. 이 밖에 유전자를 켜는 핵 수용체와, 세균의 리보솜 같은 병원체의 기계도 있다.';
+} else if (mode === 'hands') {
+  vb = '0 0 640 258'; aria = '거울에 비친 두 분자 가운데 한쪽만 단백질의 홈에 세 자리가 맞는다';
+  const mol = (x: number, s: number) => { const y = 92; const p: [number, number, string, string][] = [[0, -46, '가', 'cdf-box'], [-40 * s, 32, '나', 'cdf-ir'], [40 * s, 32, '다', 'cdf-pt'], [0, 16, '라', 'cdf-fe']]; let o = ''; for (const [u, v] of p) o += L(x, y, x + u, y + v, 'cdf-lv'); o += C(x, y, 5, 'cdf-fe'); for (const [u, v, t, c] of p) o += C(x + u, y + v, 13, c) + `<text x="${x + u}" y="${y + v + 5}" text-anchor="middle" style="font-family:var(--sans);font-size:13px;font-weight:700;fill:${c === 'cdf-box' ? 'var(--ink)' : 'var(--bg)'}">${t}</text>`; return o; };
+  const poc = (x: number) => P(`M${x - 74} 160 L${x - 60} 160 L${x - 60} 178 L${x - 20} 178 L${x - 20} 160 L${x + 18} 160 L${x + 18} 178 L${x + 62} 178 L${x + 62} 160 L${x + 74} 160 L${x + 74} 204 L${x - 74} 204 Z`, 'cdf-o') + T(x - 40, 174, '나', 'b', 'middle') + T(x + 40, 174, '다', 'b', 'middle') + T(x, 197, '단백질의 홈', 'sm', 'middle');
+  svg += mol(170, 1) + poc(170) + mol(470, -1) + poc(470) + L(320, 14, 320, 206, 'cdf-gh') + T(320, 226, '거울', 'sm', 'middle') + T(170, 228, '자리가 맞는다', 'b', 'middle') + T(470, 228, '나와 다가 뒤바뀐다', 'b', 'middle') + T(470, 247, '돌려도 넷이 한꺼번에 맞지 않는다', 'sm', 'middle');
+  cap = '탄소 하나에 서로 다른 네 조각이 붙으면 거울상끼리 겹쳐지지 않는다. 입체를 평면에 옮긴 그림이다. "라"는 읽는 사람 쪽으로 나와 있다고 보면 된다.';
+} else if (mode === 'journey') {
+  vb = '0 0 640 250'; aria = '삼킨 알약이 부서지고 녹고 장벽을 넘고 간을 지나 온몸의 피에 이르는 다섯 문';
+  const D: [string, string, string][] = [['1 부서진다', '알약이', '덩어리로 남는다'], ['2 녹는다', '알갱이가', '그대로 나간다'], ['3 장벽', '못 넘거나', '바뀌거나 퍼내진다'], ['4 간', '효소가', '먼저 바꾼다'], ['5 온몸의 피', '', '']];
+  D.forEach(([a, b, c], i) => { const x = 12 + i * 126, last = i === 4; svg += R(x, 70, 104, 50, last ? 'cdf-key' : 'cdf-box') + T(x + 52, 100, a, 'b', 'middle'); if (!last) svg += acc(x + 106, 95, x + 124, 95) + hot(x + 52, 124, x + 52, 158) + T(x + 52, 176, b, 'sm', 'middle') + T(x + 52, 193, c, 'sm', 'middle'); });
+  svg += T(12, 32, '삼킨 약 10mg', 'b') + acc(64, 40, 64, 66) + T(628, 32, '도착한 약 1.4mg', 'b', 'end') + T(628, 52, '아토르바스타틴의 약 14%', 'sm', 'end') + T(320, 232, '주황 화살표: 문마다 떨어져 나가는 몫', 'sm', 'middle');
+  cap = '문마다 얼마씩 잃는지는 약마다 다르다. 아토르바스타틴은 장벽과 간의 효소에서 많이 바뀐다. 간에서 일하는 약이라 그것이 꼭 손해는 아니다.';
+} else if (mode === 'funnel') {
+  vb = '0 0 640 232'; aria = '임상시험에 들어온 약 100개가 단계마다 52, 15, 8.7개로 줄어 7.9개가 허가된다';
+  const D: [string, number, string][] = [['1상에 들어감', 100, '100'], ['2상에 들어감', 52, '52'], ['3상에 들어감', 15, '15'], ['허가 신청', 8.7, '8.7'], ['허가', 7.9, '7.9']];
+  D.forEach(([n, v, t], i) => { const y = 22 + i * 40; svg += T(118, y + 18, n, 'b', 'end') + R(130, y, v * 4.3, 26, i === 2 ? 'cdf-pt' : 'cdf-bar', 3) + T(138 + v * 4.3, y + 18, t, 'b'); });
+  svg += T(262, 120, '가장 많이 떨어지는 곳은 2상이다', 'sm');
+  cap = '2011~2020년 개발 과제의 단계별 통과율을 이어 곱했다. 병마다 크게 다르다. 자료: BIO · QLS Advisors · Informa(2021).';
+} else if (mode === 'fake') {
+  vb = '0 0 640 300'; aria = 'HMG-CoA의 한쪽 끝과 스타틴의 한쪽 끝이 산, 알코올이 달린 같은 모양의 사슬이다';
+  svg += R(28, 34, 249, 226, 'cdf-hotbox', 12) + T(152, 24, '효소의 홈에 들어가는 끝', 'b', 'middle');
+  const z = (y: number) => [[86, y + 11], [124, y - 11], [162, y + 11], [200, y - 11], [238, y + 11], [282, y - 11]];
+  const zig = (y: number, n: number) => P('M' + z(y).slice(0, n).map((a) => a.join(' ')).join(' L'), 'cdf-pr');
+  svg += T(80, 100, 'HOOC', 'b', 'end') + zig(86, 6) + L(162, 97, 162, 121, 'cdf-lv') + T(162, 137, 'OH', 'b', 'middle') + L(162, 97, 186, 113, 'cdf-lv') + T(191, 122, 'CH₃', 'sm') + L(236, 97, 236, 119, 'cdf-lv') + L(241, 97, 241, 119, 'cdf-lv') + T(238, 135, 'O', 'b', 'middle') + T(290, 80, 'S', 'b') + acc(304, 76, 330, 76) + R(334, 52, 150, 48, 'cdf-box') + T(409, 82, '커다란 CoA', 'b', 'middle') + T(500, 72, '원래 재료', 'b') + T(500, 91, 'HMG-CoA', 'sm');
+  svg += T(80, 214, 'HOOC', 'b', 'end') + zig(200, 6) + L(162, 211, 162, 233, 'cdf-lv') + T(162, 249, 'OH', 'b', 'middle') + L(238, 211, 238, 233, 'cdf-lv') + T(238, 249, 'OH', 'b', 'middle') + acc(286, 189, 330, 189) + R(334, 164, 150, 48, 'cdf-key') + T(409, 194, '기름진 고리들', 'b', 'middle') + T(500, 184, '가짜 열쇠', 'b') + T(500, 203, '스타틴', 'sm');
+  svg += T(334, 240, '고리는 재료가 붙지 않는 옆자리까지', 'sm') + T(334, 257, '파고들어 훨씬 세게 매달린다', 'sm') + T(20, 288, '재료는 붙었다가 바뀌어 떠난다. 스타틴은 바뀌지 않고 자리를 지킨다.', 'sm');
+  cap = '꺾인 줄의 꼭짓점마다 탄소가 있다. 산이 달린 끝에서 세 번째 탄소의 알코올까지 닮았다. 약으로 먹을 때 고리로 닫혀 있는 스타틴은 몸속에서 열려 이 모양이 된다.';
+} else if (mode === 'money') {
+  vb = '0 0 640 330'; aria = '미국에서 약은 제약회사에서 약국을 거쳐 환자에게 가고, 돈은 보험회사와 약제급여관리회사를 거쳐 거꾸로 흐르며 일부가 리베이트로 되돌아온다';
+  const b = (x: number, y: number, t: string, s: string, c = 'cdf-box', w = 132) => R(x, y, w, 54, c) + T(x + w / 2, y + 23, t, 'b', 'middle') + T(x + w / 2, y + 42, s, 'xs', 'middle');
+  svg += b(14, 40, '제약회사', '정가를 정한다') + b(254, 40, '도매상 · 약국', '약을 건넨다') + b(494, 40, '환자', '정가로 몫을 낸다');
+  svg += b(254, 210, '중간 회사(PBM)', '목록을 정한다', 'cdf-hotbox') + b(494, 210, '보험회사', '보험료를 받는다');
+  svg += acc(150, 58, 250, 58) + acc(390, 58, 490, 58) + T(200, 50, '약', 'sm', 'middle') + T(440, 50, '약', 'sm', 'middle') + hot(250, 82, 150, 82) + hot(490, 82, 390, 82) + T(200, 100, '약값', 'sm', 'middle') + T(440, 100, '본인 부담', 'sm', 'middle');
+  svg += hot(320, 206, 320, 98) + T(312, 158, '약값', 'sm', 'end') + hot(490, 226, 390, 226) + T(440, 218, '약값', 'sm', 'middle') + hot(390, 252, 490, 252) + T(440, 270, '리베이트 대부분', 'sm', 'middle') + hot(560, 98, 560, 206) + T(568, 158, '보험료', 'sm');
+  svg += P('M80 98 L80 237 L246 237', 'cdf-well') + P('M250 237 l-9 -5 l0 10 Z', 'cdf-hh') + T(88, 158, '리베이트', 'b') + T(88, 176, '좋은 자리의 값', 'sm');
+  svg += T(14, 300, '파랑: 약의 흐름', 'sm') + T(130, 300, '주황과 굵은 선: 돈의 흐름', 'sm') + T(14, 320, '환자의 몫은 리베이트를 빼기 전의 정가로 셈하는 경우가 많다.', 'b');
+  cap = '크게 줄인 그림이다. 실제로는 도매상과 약국이 따로 있고, 정부 보험과 할인 프로그램이 더 얽힌다.';
+}
+---
+<figure class="cd-fig">
+  <div class="cdf-wrap"><svg viewBox={vb} role="img" aria-label={aria} set:html={svg} /></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .cd-fig { margin: 1.8rem 0; padding: 1rem 1.1rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .cd-fig svg { display: block; width: 100%; height: auto; }
+  .cdf-wrap { overflow-x: auto; }
+  @media (max-width: 640px) { .cd-fig svg { min-width: 560px; } }
+  .cd-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .cdf-t { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+  .cdf-t.b { font-weight: 700; }
+  .cdf-t.sm { font-size: 11.5px; fill: var(--ink-2); }
+  .cdf-t.xs { font-size: 10.5px; fill: var(--ink-2); }
+  .cdf-box { fill: var(--bg); stroke: var(--ink-3); }
+  .cdf-key { fill: var(--accent-soft); stroke: var(--accent); }
+  .cdf-hotbox { fill: color-mix(in srgb, #d9730d 14%, var(--bg)); stroke: #d9730d; }
+  .cdf-band { fill: var(--accent-soft); }
+  .cdf-o { fill: var(--surface-2); stroke: var(--ink-3); }
+  .cdf-ir { fill: var(--accent); }
+  .cdf-fe { fill: var(--ink-2); }
+  .cdf-pt { fill: #d9730d; }
+  .cdf-bar { fill: var(--accent); opacity: .55; }
+  .cdf-well { fill: none; stroke: var(--ink-2); stroke-width: 2; }
+  .cdf-well.a { stroke: var(--accent); }
+  .cdf-pr { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linejoin: round; }
+  .cdf-pr.dash { stroke-dasharray: 5 4; stroke-width: 1.8; }
+  .cdf-ev { stroke: #d9730d; stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .cdf-gr { stroke: var(--line); }
+  .cdf-gh { stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .cdf-lv { stroke: var(--ink); stroke-width: 2.4; }
+  .cdf-ln { stroke: var(--ink-3); stroke-width: 1.4; }
+  .cdf-ah { fill: var(--ink-3); }
+  .cdf-hot { stroke: #d9730d; stroke-width: 2; }
+  .cdf-hh { fill: #d9730d; }
+  .cdf-acc { stroke: var(--accent); stroke-width: 2; }
+  .cdf-ha { fill: var(--accent); }
+</style>
