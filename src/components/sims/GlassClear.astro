@@ -1,0 +1,45 @@
+---
+// 유리 책 7장: 유리의 두께에 따라 남는 빛.
+---
+<div class="sim srx alx" id="glc-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>이 두께를 지나면 빛이 얼마나 남나</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="거리 고르기"></div>
+    <div class="sim-controls"><label>유리의 두께<output data-k="lo"></output><input type="range" min="-2.3" max="6" step="0.02" data-k="len" /></label></div>
+    <div class="al-scroll"><svg viewBox="0 0 620 262" role="img" aria-label="여섯 가지 유리에서 그 거리를 지난 뒤 남는 빛의 비율"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>창유리에 남는 빛</span><strong data-k="a"></strong></div>
+      <div><span>보통 광섬유에 남는 빛</span><strong data-k="b"></strong></div>
+      <div><span>절반 넘게 남는 유리</span><strong data-k="c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"창 한 장"에서는 여섯이 거의 같다. 눈으로는 가릴 수 없다.</li>
+      <li>"수족관 벽"에서 창유리와 철을 줄인 유리가 갈린다. 큰 수족관과 태양광 판이 철을 줄이는 까닭이다.</li>
+      <li>"서울에서 부산"에 놓아 보자. 유리 섬유는 65dB, 곧 300만분의 1만 남는다. 그래서 가는 길에 빛을 다시 키우는 장치를 둔다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 남는 빛 = 10의 (-데시벨 ÷ 10)제곱. 1km의 손실은 창유리 2만 dB, 철을 줄인 유리 5,000dB(두 값은 6mm 판의 투과율에서 어림), 1960년대의 좋은 유리 1,000dB, 1970년의 광섬유 17dB, 지금의 보통 광섬유 0.2dB, 속이 빈 광섬유 0.091dB이다. 앞뒤 면에서 되튀는 빛(약 8%)은 뺐다.</p>
+</div>
+<script>
+  const root = document.getElementById('glc-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw'), inp = $('len') as HTMLInputElement;
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    ([['창 한 장(6mm)', 0.006], ['수족관 벽(50cm)', 0.5], ['10미터', 10], ['1km', 1000], ['서울에서 부산(325km)', 325000]] as [string, number][]).forEach(([n, m]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { inp.value = String(Math.log10(m)); press(b); upd(m); }); box.appendChild(b); });
+    inp.addEventListener('input', () => { press(null); upd(10 ** +inp.value); });
+    const GL: [string, number][] = [['창유리', 20000], ['철을 줄인 유리', 5000], ['1960년대의 좋은 유리', 1000], ['1970년의 광섬유', 17], ['지금의 보통 광섬유', 0.2], ['속이 빈 광섬유', 0.091]];
+    const dist = (m: number) => (m < 0.01 ? `${(m * 1000).toFixed(0)}mm` : m < 1 ? `${(m * 100).toFixed(m < 0.1 ? 1 : 0)}cm` : m < 1000 ? `${m < 10 ? m.toFixed(1) : Math.round(m)}m` : `${m < 10000 ? (m / 1000).toFixed(1) : Math.round(m / 1000)}km`);
+    const pct = (db: number) => { const f = 10 ** (-db / 10); return f > 0.001 ? `${(f * 100).toFixed(f > 0.095 ? 0 : 1)}%` : db < 80 ? `약 ${10 ** (db / 10) < 1e4 ? (Math.round(10 ** (db / 10) / 100) * 100).toLocaleString() : `${Math.round(10 ** (db / 10) / 1e4).toLocaleString()}만`}분의 1` : '사실상 0'; };
+    function upd(m: number) {
+      $('lo').textContent = dist(m); g.innerHTML = '';
+      [0, 50, 100].forEach((v) => { const x = 170 + v * 2.9; add('line', { x1: x, x2: x, y1: 22, y2: 246, stroke: 'var(--line)' }); add('text', { x, y: 16, 'text-anchor': 'middle' }, `${v}%`); });
+      const ok: string[] = [];
+      GL.forEach(([n, d], i) => { const db = (d * m) / 1000, f = 10 ** (-db / 10), y = 30 + i * 37; if (f >= 0.5) ok.push(n); add('text', { x: 162, y: y + 18, 'text-anchor': 'end' }, n); add('rect', { x: 170, y, width: 290, height: 26, fill: 'var(--bg)', stroke: 'var(--ink-3)', 'stroke-dasharray': '4 3' }); add('rect', { x: 170, y, width: 290 * f, height: 26, fill: f >= 0.5 ? 'var(--accent)' : 'var(--sr-o)' }); add('text', { x: 468, y: y + 18, class: 'b' }, pct(db)); });
+      $('a').textContent = pct(20 * m); $('b').textContent = pct(0.0002 * m); $('c').textContent = ok.length === 6 ? '여섯 모두' : ok.length ? `${ok.length}가지` : '없음';
+    }
+    (box.children[1] as HTMLButtonElement).click();
+  }
+</script>

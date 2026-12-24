@@ -1,0 +1,127 @@
+---
+// 유리 책의 그림. mode: network(그물 셋) · temper(겉과 속의 힘) · float(플로트 줄) · fiber(광섬유 단면) · fusion(넘침 인출)
+// 색은 파랑 · 주황 · 노랑 · 회색만 쓰고 글자와 무늬로도 구별한다.
+interface Props { mode: 'network' | 'temper' | 'float' | 'fiber' | 'fusion' }
+const { mode } = Astro.props;
+const n = (v: number) => +v.toFixed(1);
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="${c}" x="${n(x)}" y="${n(y)}" text-anchor="${a}">${t}</text>`;
+const M = (x: number, y: number, t: string, c = '') => T(x, y, t, c, 'middle');
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 5) => `<rect class="${c}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${rx}"/>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'gf-ln') => `<line class="${c}" x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}"/>`;
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+const C = (x: number, y: number, r: number, c: string) => `<circle class="${c}" cx="${n(x)}" cy="${n(y)}" r="${r}"/>`;
+// 화살표: (x,y)에서 dx,dy 만큼
+const A = (x: number, y: number, dx: number, dy: number, c = 'gf-ar') => {
+  const l = Math.hypot(dx, dy), u = dx / l, v = dy / l, X = x + dx, Y = y + dy;
+  return `<line class="${c}" x1="${n(x)}" y1="${n(y)}" x2="${n(X - u * 6)}" y2="${n(Y - v * 6)}"/><path class="${c}h" d="M${n(X)} ${n(Y)} L${n(X - u * 9 - v * 5)} ${n(Y - v * 9 + u * 5)} L${n(X - u * 9 + v * 5)} ${n(Y - v * 9 - u * 5)} Z"/>`;
+};
+let svg = '', vb = '0 0 640 330', aria = '', cap = '';
+
+if (mode === 'network') {
+  vb = '0 0 640 292';
+  aria = '세 그림. 왼쪽은 육각형이 되풀이되는 수정, 가운데는 크기가 제각각인 고리로 이어진 유리, 오른쪽은 나트륨이 다리 몇 개를 끊은 소다 유리';
+  // 씨앗 점들의 보로노이 그물: 꼭짓점이 규소(이웃 셋), 변의 가운데가 산소
+  const net = (jit: number, seed: number) => {
+    let s = seed; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647) - 0.5;
+    const pt: number[][] = [];
+    for (let r = -2; r < 9; r++) for (let c = -2; c < 8; c++) pt.push([c * 34 + (r % 2 ? 17 : 0) + rnd() * jit, r * 29.44 + rnd() * jit]);
+    const tri: { v: number[]; x: number; y: number }[] = [];
+    for (let i = 0; i < pt.length; i++) for (let j = i + 1; j < pt.length; j++) {
+      if (Math.hypot(pt[i][0] - pt[j][0], pt[i][1] - pt[j][1]) > 95) continue;
+      for (let k = j + 1; k < pt.length; k++) {
+        const [ax, ay] = pt[i], [bx, by] = pt[j], [cx, cy] = pt[k], d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
+        if (Math.abs(d) < 1) continue;
+        const a2 = ax * ax + ay * ay, b2 = bx * bx + by * by, c2 = cx * cx + cy * cy;
+        const x = (a2 * (by - cy) + b2 * (cy - ay) + c2 * (ay - by)) / d, y = (a2 * (cx - bx) + b2 * (ax - cx) + c2 * (bx - ax)) / d, q = Math.hypot(ax - x, ay - y);
+        if (q > 60) continue;
+        if (pt.every((p, m) => m === i || m === j || m === k || Math.hypot(p[0] - x, p[1] - y) > q - 1e-6)) tri.push({ v: [i, j, k], x, y });
+      }
+    }
+    const ed: number[][] = [];
+    for (let a = 0; a < tri.length; a++) for (let b = a + 1; b < tri.length; b++) if (tri[a].v.filter((q) => tri[b].v.includes(q)).length === 2) ed.push([a, b]);
+    return { tri, ed };
+  };
+  const draw = (ox: number, jit: number, seed: number, cut: boolean) => {
+    const { tri, ed } = net(jit, seed), inb = (p: { x: number; y: number }) => p.x > 4 && p.x < 190 && p.y > 4 && p.y < 186;
+    let a = '', o = '', na = '', k = 0;
+    ed.forEach(([i, j]) => {
+      const p = tri[i], q = tri[j]; if (!inb(p) || !inb(q)) return; k++;
+      const x1 = ox + p.x, y1 = 40 + p.y, x2 = ox + q.x, y2 = 40 + q.y, mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      if (cut && k % 6 === 2 && Math.hypot(x1 - x2, y1 - y2) > 14) {
+        const f = 0.3; a += L(x1, y1, x1 + (x2 - x1) * f, y1 + (y2 - y1) * f, 'gf-bond');
+        o += C(x1 + (x2 - x1) * f, y1 + (y2 - y1) * f, 3.4, 'gf-o'); na += C(x1 + (x2 - x1) * 0.72, y1 + (y2 - y1) * 0.72, 6.5, 'gf-na') + `<text class="gf-nat" x="${n(x1 + (x2 - x1) * 0.72)}" y="${n(y1 + (y2 - y1) * 0.72 + 3)}" text-anchor="middle">+</text>`;
+      } else { a += L(x1, y1, x2, y2, 'gf-bond'); o += C(mx, my, 3.4, 'gf-o'); }
+    });
+    return a + o + tri.filter(inb).map((p) => C(ox + p.x, 40 + p.y, 4.6, 'gf-si')).join('') + na;
+  };
+  svg += draw(14, 0.01, 7, false) + draw(222, 19, 11, false) + draw(430, 19, 11, true);
+  svg += M(111, 24, '수정(결정)', 'b') + M(319, 24, '석영유리', 'b') + M(527, 24, '소다 유리', 'b');
+  svg += M(111, 246, '고리가 모두 여섯 칸', '') + M(319, 246, '고리의 크기가 제각각', '') + M(527, 246, '나트륨이 다리를 끊었다', '');
+  svg += C(148, 274, 4.6, 'gf-si') + T(158, 278, '규소') + C(218, 274, 3.4, 'gf-o') + T(227, 278, '산소(다리)') + C(318, 274, 6.5, 'gf-na') + `<text class="gf-nat" x="318" y="277" text-anchor="middle">+</text>` + T(330, 278, '나트륨: 옆의 산소가 한쪽 규소에만 매달린다');
+  cap = '평면에 그린 어림 그림이다. 실제로는 규소 하나에 산소 넷이 입체로 붙는다. 여기서는 셋만 보인다.';
+} else if (mode === 'temper') {
+  aria = '강화유리의 두께를 따라 힘의 방향을 그린 그림. 겉 두 면은 눌리고 속은 당겨진다. 열 강화는 눌린 층이 두껍고 이온 교환은 얇지만 훨씬 세게 눌린다';
+  const panel = (ox: number, t: string, s: string, w: number, f: (u: number) => number, foot: string) => {
+    let o = M(ox + 140, 24, t, 'b') + M(ox + 140, 42, s, 'xs') + R(ox + 20, 58, 240, 180, 'gf-gl', 2);
+    o += R(ox + 20, 58, w, 180, 'gf-cmp', 0) + R(ox + 260 - w, 58, w, 180, 'gf-cmp', 0);
+    let d = ''; for (let i = 0; i <= 160; i++) { const u = i / 160; d += `${i ? 'L' : 'M'}${n(ox + 20 + 240 * u)} ${n(148 + f(u))} `; }
+    o += L(ox + 20, 148, ox + 260, 148, 'gf-zero') + P(d, 'gf-cur');
+    o += M(ox + 140, 100, '속: 당겨진다', 'b') + A(ox + 118, 112, -34, 0) + A(ox + 162, 112, 34, 0);
+    return o + M(ox + 140, 258, foot, '');
+  };
+  svg += panel(20, '열 강화(찬바람)', '창과 자동차, 두께 6mm', 50, (u) => { const z = 2 * u - 1; return 74 * (1.5 * z * z - 0.5); }, '눌린 층이 두께의 5분의 1쯤, 겉은 약 69MPa 이상');
+  svg += panel(340, '이온 교환(녹인 칼륨염)', '전화기 덮개, 두께 0.5~0.8mm', 16, (u) => { const e = Math.min(u, 1 - u) * 240; return e < 16 ? 84 - e * 6 : -12; }, '눌린 층은 수십 마이크로미터, 겉은 약 690MPa까지');
+  svg += R(118, 278, 18, 14, 'gf-cmp', 0) + T(143, 290, '눌린 층') + L(230, 285, 256, 285, 'gf-cur') + T(263, 290, '힘의 세기: 가운데 점선 아래가 누름, 위가 당김');
+  svg += M(320, 316, '흠집의 끝이 파란 층 안에 있으면 다물어져 있다. 층을 지나 속에 닿으면 한꺼번에 깨진다', 'b');
+  cap = '가로가 유리의 두께다. 두 그림의 세로 눈금은 서로 다르다. 누르는 넓이와 당기는 넓이는 늘 비긴다.';
+} else if (mode === 'float') {
+  vb = '0 0 640 268'; aria = '왼쪽부터 가마, 녹은 주석 욕조, 식힘 가마, 자르는 곳으로 이어지는 플로트 공정. 유리는 주석 위에 떠서 평평해진다';
+  svg += R(14, 62, 138, 104, 'gf-brick', 4) + R(24, 98, 128, 56, 'gf-hot', 2) + M(83, 84, '가마', 'b') + M(86, 130, '유리 1,200톤', '');
+  svg += R(168, 74, 226, 92, 'gf-box', 4) + R(176, 122, 210, 36, 'gf-tin', 2) + M(281, 146, '녹은 주석', 'b') + M(281, 94, '질소 + 수소 조금', '');
+  svg += P('M152 100 L168 100 Q176 100 178 108 L190 113 L386 116 L620 116 L620 122 L386 122 L176 122 L170 112 L152 112 Z', 'gf-hot');
+  svg += R(410, 74, 134, 42, 'gf-box', 4) + M(477, 100, '식힘 가마', 'b'); for (let x = 402; x < 620; x += 21) svg += C(x, 129, 6.5, 'gf-roll');
+  svg += L(580, 86, 580, 114, 'gf-cut') + M(584, 78, '자르기', 'b');
+  const t = (x: number, a: string, b: string) => { svg += L(x, 168, x, 184, 'gf-lead') + M(x, 200, a, 'b') + M(x, 218, b, ''); };
+  t(83, '약 1,550°C', '거품을 뺀다'); t(186, '1,100°C', '퍼진다'); t(281, '1,000~800°C', '두께를 정한다'); t(392, '600°C', '들어 올린다'); t(520, '600 → 60°C', '천천히 식힌다');
+  svg += A(560, 244, 60, 0) + T(20, 249, '불을 붙이면 10~15년 동안 띠가 끊기지 않는다', '');
+  cap = '가로와 세로의 비율은 실제와 다르다. 실제로는 가마에서 끝까지 400미터가 넘는다.';
+} else if (mode === 'fiber') {
+  aria = '왼쪽은 가운데에 심이 있는 유리 광섬유의 단면, 오른쪽은 가운데가 비어 있고 둘레에 얇은 유리관이 겹쳐 서 있는 속 빈 광섬유의 단면';
+  svg += C(160, 160, 104, 'gf-gl') + C(160, 160, 13, 'gf-core') + M(160, 34, '보통 광섬유', 'b') + L(170, 152, 264, 88, 'gf-lead') + T(268, 84, '심 약 9µm', 'b') + T(268, 101, '저마늄을 조금', '') + M(160, 214, '껍질: 순수한 실리카', '') + M(160, 232, '지름 125µm', '');
+  svg += C(480, 160, 104, 'gf-gl') + C(480, 160, 76, 'gf-air');
+  for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5, r = (q: number) => 76 - q; [[25, 25], [16, 16], [7, 7]].forEach(([q]) => { svg += C(480 + Math.cos(a) * r(q), 160 + Math.sin(a) * r(q), q, 'gf-tube'); }); }
+  svg += C(480, 160, 19, 'gf-beam') + M(480, 34, '속이 빈 광섬유', 'b') + M(480, 164, '빛', 'b') + L(398, 222, 346, 262, 'gf-lead') + T(238, 262, '얇은 유리관의 벽이', '') + T(238, 279, '빛을 안으로 되돌린다', '');
+  svg += M(160, 292, '빛이 유리 속을 간다', 'b') + M(160, 311, '1km에 약 0.2dB, 가장 좋은 것 0.14쯤', '') + M(480, 292, '빛이 공기 속을 간다', 'b') + M(480, 311, '1km에 0.091dB(2025년 실험)', '');
+  cap = '관의 수와 크기는 만드는 곳마다 다르다. 두 그림의 축척도 같지 않다.';
+} else {
+  vb = '0 0 640 340'; aria = '가운데가 파인 홈통에서 녹은 유리가 양옆으로 넘쳐 쐐기 밑에서 만나 한 장으로 떨어지는 단면 그림';
+  svg += P('M262 84 L262 176 L320 262 L378 176 L378 84 L352 84 L352 142 L288 142 L288 84 Z', 'gf-brick');
+  svg += P('M288 142 L352 142 L352 80 Q372 66 389 84 L389 179 L326 272 L326 328 L314 328 L314 272 L251 179 L251 84 Q268 66 288 80 Z M262 84 L262 176 L320 262 L378 176 L378 84 L352 84 L352 142 L288 142 L288 84 Z', 'gf-hot gf-eo');
+  svg += A(320, 26, 0, 48) + M(320, 20, '녹은 유리를 붓는다', 'b') + M(320, 118, '홈통', 'b') + A(236, 96, 0, 60) + A(404, 96, 0, 60);
+  svg += T(20, 84, '바깥 면', 'b') + T(20, 102, '공기만 만난다.', '') + T(20, 119, '끝까지 아무것도 닿지 않는다', '') + L(178, 96, 248, 120, 'gf-lead');
+  svg += T(440, 196, '안쪽 면', 'b') + T(440, 214, '홈통에 닿았지만', '') + T(440, 231, '붙어서 속으로 사라진다', '') + L(436, 210, 352, 218, 'gf-lead');
+  svg += T(20, 268, '쐐기 끝에서', 'b') + T(20, 286, '두 갈래가 한 장이 된다', '') + L(162, 280, 306, 272, 'gf-lead') + T(346, 318, '두께 0.5mm 안팎의 판', 'b') + A(320, 300, 0, 34, 'gf-ar');
+  cap = '단면을 그린 어림 그림이다. 홈통의 길이가 판의 폭이 되고, 당기는 빠르기가 두께를 정한다.';
+}
+---
+<figure class="alx gl-fig srx">
+  <div class="al-scroll"><svg viewBox={vb} role="img" aria-label={aria}>
+    <defs><pattern id={`gfh-${mode}`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" class="gf-hb" /><line x1="0" y1="0" x2="0" y2="8" class="gf-hl" /></pattern></defs>
+    <Fragment set:html={svg.replaceAll('class="gf-brick"', `class="gf-brick" fill="url(#gfh-${mode})"`)} />
+  </svg></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .gl-fig { margin: 1.8rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .gl-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .gf-ln { stroke: var(--ink-3); } .gf-lead { stroke: var(--ink-3); stroke-dasharray: 3 3; } .gf-zero { stroke: var(--ink-3); stroke-dasharray: 5 4; }
+  .gf-bond { stroke: var(--ink-3); stroke-width: 1.6; } .gf-si { fill: var(--accent); } .gf-o { fill: var(--bg); stroke: var(--ink-2); stroke-width: 1.4; }
+  .gf-na { fill: var(--sr-y); stroke: var(--ink); stroke-width: 1.2; } .alx svg text.gf-nat { font-size: 11px; font-weight: 700; fill: #1b1b1b; }
+  .gf-gl { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; } .gf-cmp { fill: var(--accent); opacity: .42; }
+  .gf-cur { fill: none; stroke: var(--sr-o); stroke-width: 2.8; }
+  .gf-ar { stroke: var(--ink-2); stroke-width: 2; } .gf-arh { fill: var(--ink-2); }
+  .gf-brick { stroke: var(--ink-3); } .gf-hb { fill: var(--surface-2); } .gf-hl { stroke: var(--ink-3); opacity: .3; }
+  .gf-hot { fill: var(--sr-os); stroke: var(--sr-o); stroke-width: 1.4; } .gf-eo { fill-rule: evenodd; } .gf-box { fill: var(--bg); stroke: var(--ink-3); }
+  .gf-tin { fill: var(--accent-soft); stroke: var(--accent); } .gf-roll { fill: var(--bg); stroke: var(--ink-2); stroke-width: 1.5; } .gf-cut { stroke: var(--ink); stroke-width: 2.4; }
+  .gf-core { fill: var(--sr-o); } .gf-air { fill: var(--bg); stroke: var(--accent); } .gf-tube { fill: none; stroke: var(--accent); stroke-width: 2; } .gf-beam { fill: var(--sr-y); stroke: var(--sr-o); }
+</style>

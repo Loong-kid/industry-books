@@ -1,0 +1,55 @@
+---
+// 유리 책 3장: 성분표에서 재료 봉투와 이산화탄소, 원료값을 셈한다.
+---
+<div class="sim srx alx" id="glb-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>유리 1kg의 재료 봉투</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="유리 고르기"></div>
+    <div class="sim-controls">
+      <label>산화나트륨(소다)<output data-k="no"></output><input type="range" min="0" max="30" step="0.5" data-k="na" /></label>
+      <label>산화칼슘(석회)<output data-k="co"></output><input type="range" min="0" max="16" step="0.5" data-k="ca" /></label>
+      <label>산화마그네슘<output data-k="mo"></output><input type="range" min="0" max="5" step="0.1" data-k="mg" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 214" role="img" aria-label="재료마다 넣는 무게를 유리에 남는 몫과 이산화탄소로 날아가는 몫으로 나눈 가로 막대"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>넣는 재료</span><strong data-k="a"></strong></div>
+      <div><span>날아가는 이산화탄소</span><strong data-k="b"></strong></div>
+      <div><span>원료값</span><strong data-k="c"></strong></div>
+      <div><span>그 가운데 소다회</span><strong data-k="d"></strong></div>
+      <div><span>이런 유리가 된다</span><strong data-k="e"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"창"에서 석회와 마그네슘을 0으로 내려 보자. 이산화탄소는 줄지만 물에 녹는 유리가 된다.</li>
+      <li>"석영유리"는 재료값이 가장 싸고 이산화탄소도 나오지 않는다. 대신 1,723°C를 넘겨야 녹는다.</li>
+      <li>소다를 1%포인트 올릴 때마다 원료값이 얼마나 오르는지 보자. 같은 만큼 준 모래의 값은 거의 티가 나지 않는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 산화나트륨은 모두 소다회로, 산화마그네슘은 백운석으로 넣고 모자란 산화칼슘을 석회석으로 채운다. 나머지는 실리카로 본다(알루미나와 철은 뺐다). 값은 2025년 한국의 수입 평균으로 규사 1kg 5.8센트, 소다회 21.4센트이고 돌은 4센트로 어림했다. "이런 유리가 된다"는 성질을 크게 가른 것이다.</p>
+</div>
+<script>
+  const root = document.getElementById('glb-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const I = (id: string) => $(id) as HTMLInputElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    ([['창', 14, 9, 4], ['병', 13, 10.5, 0.2], ['소다만(물유리)', 25, 0, 0], ['석영유리', 0, 0, 0]] as [string, number, number, number][]).forEach(([n, a, c, m]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { I('na').value = String(a); I('ca').value = String(c); I('mg').value = String(m); press(b); upd(); }); box.appendChild(b); });
+    ['na', 'ca', 'mg'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    function upd() {
+      const na = +I('na').value, mg = +I('mg').value; let ca = +I('ca').value;
+      $('no').textContent = `${na}%`; $('co').textContent = `${ca}%`; $('mo').textContent = `${mg}%`;
+      const si = 100 - na - ca - mg, soda = (na * 10) / 0.5848, dol = (mg * 10) / 0.2186, lime = Math.max(0, ca * 10 - dol * 0.3041) / 0.5603;
+      const row: [string, number, number, number][] = [['규사', si * 10, 0, 0.058], ['소다회', soda, 0.4152, 0.214], ['백운석', dol, 0.4773, 0.04], ['석회석', lime, 0.4397, 0.04]];
+      const tot = row.reduce((s, r) => s + r[1], 0), co2 = row.reduce((s, r) => s + r[1] * r[2], 0), val = row.reduce((s, r) => s + (r[1] * r[3]) / 10, 0);
+      g.innerHTML = '';
+      add('rect', { x: 100, y: 6, width: 16, height: 14, fill: 'var(--accent)' }); add('text', { x: 122, y: 18 }, '유리에 남는 몫');
+      add('rect', { x: 240, y: 6, width: 16, height: 14, fill: 'var(--sr-os)', stroke: 'var(--sr-o)', 'stroke-dasharray': '4 3' }); add('text', { x: 262, y: 18 }, '이산화탄소로 날아가는 몫');
+      row.forEach(([n, w, f], i) => { const y = 36 + i * 44, k = 400 / 1000; add('text', { x: 92, y: y + 20, 'text-anchor': 'end', class: 'b' }, n); add('rect', { x: 100, y, width: w * (1 - f) * k, height: 30, fill: 'var(--accent)' }); if (f && w > 0) add('rect', { x: 100 + w * (1 - f) * k, y, width: w * f * k, height: 30, fill: 'var(--sr-os)', stroke: 'var(--sr-o)', 'stroke-dasharray': '4 3' }); add('text', { x: 108 + w * k, y: y + 20 }, `${Math.round(w)}g`); });
+      $('a').textContent = `${Math.round(tot).toLocaleString()}g`; $('b').textContent = `${Math.round(co2)}g`; $('c').textContent = `약 ${val.toFixed(1)}센트`; $('d').textContent = `${Math.round((soda * 0.0214 * 100) / val)}%`;
+      $('e').textContent = na < 4 ? '1,700°C 가까이 올려야 녹는다' : ca + mg < 5 ? '물에 녹거나 뿌예진다' : na < 10 ? '녹이기 어렵다' : na > 19 ? '물에 약하다' : ca > 13 ? '굳을 때 결정이 돋기 쉽다' : '쓸 만한 창과 병';
+    }
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

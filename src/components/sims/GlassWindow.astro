@@ -1,0 +1,43 @@
+---
+// 유리 책 18장: 창으로 새는 열.
+---
+<div class="sim srx alx" id="glw-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>창으로 새는 열</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>창의 넓이<output data-k="ao"></output><input type="range" min="1" max="60" step="1" value="15" data-k="ar" /></label>
+      <label>안팎의 온도 차<output data-k="to"></output><input type="range" min="5" max="40" step="1" value="20" data-k="dt" /></label>
+      <label>열 1kWh의 값<output data-k="po"></output><input type="range" min="50" max="300" step="5" value="100" data-k="pr" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 214" role="img" aria-label="네 가지 창으로 새는 열을 비교한 가로 막대"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>홑겹 → 복층, 100일에</span><strong data-k="a"></strong></div>
+      <div><span>복층 → 로이 복층, 100일에</span><strong data-k="b"></strong></div>
+      <div><span>로이 복층 → 삼중, 100일에</span><strong data-k="c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>한 단계씩 좋아질 때마다 아끼는 돈이 어떻게 줄어드는지 보자. 앞의 단계일수록 크다.</li>
+      <li>온도 차를 40도로 올리면 삼중 유리의 뜻이 달라진다. 추운 나라에서 먼저 퍼진 까닭이다.</li>
+      <li>넓이를 60m²로 늘려 보자. 유리 벽으로 된 집에서 창은 벽이 아니라 난방 설계가 된다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 새는 열 = 열관류율 × 넓이 × 온도 차. 열관류율은 홑겹 5.8, 복층 2.7, 은을 입히고 기체를 넣은 복층 1.0, 삼중 0.5다. 100일 내내 같은 온도 차라고 보았고 창틀과 틈바람, 낮에 들어오는 햇볕은 넣지 않았다. 열의 값은 직접 정한다.</p>
+</div>
+<script>
+  const root = document.getElementById('glw-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const V = (k: string) => +($(k) as HTMLInputElement).value;
+    const W: [string, number][] = [['홑겹', 5.8], ['복층', 2.7], ['로이 복층', 1.0], ['로이 삼중', 0.5]];
+    function upd() {
+      const A = V('ar'), d = V('dt'), p = V('pr'), won = (v: number) => (v >= 10000 ? `약 ${(v / 10000).toFixed(1)}만 원` : `약 ${(Math.round(v / 100) * 100).toLocaleString()}원`);
+      $('ao').textContent = `${A}m²`; $('to').textContent = `${d}°C`; $('po').textContent = `${p}원`; g.innerHTML = '';
+      const w = W.map(([, u]) => u * A * d), k = 330 / w[0], cost = w.map((x) => (x * 24 * 100 * p) / 1000);
+      W.forEach(([n, u], i) => { const y = 12 + i * 50; add('text', { x: 104, y: y + 15, 'text-anchor': 'end', class: 'b' }, n); add('text', { x: 104, y: y + 31, 'text-anchor': 'end' }, `열관류율 ${u}`); add('rect', { x: 114, y, width: w[i] * k, height: 34, fill: ['var(--sr-o)', 'var(--sr-os)', 'var(--accent-soft)', 'var(--accent)'][i], stroke: i < 2 ? 'var(--sr-o)' : 'var(--accent)', 'stroke-dasharray': i === 1 ? '6 3' : '' }); add('text', { x: 122 + w[i] * k, y: y + 15, class: 'b' }, `${Math.round(w[i]).toLocaleString()}W`); add('text', { x: 122 + w[i] * k, y: y + 31 }, `100일 ${won(cost[i])}`); });
+      ['a', 'b', 'c'].forEach((q, i) => { $(q).textContent = `${won(cost[i] - cost[i + 1])} 덜 샌다`; });
+    }
+    ['ar', 'dt', 'pr'].forEach((k) => $(k).addEventListener('input', upd)); upd();
+  }
+</script>

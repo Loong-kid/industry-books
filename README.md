@@ -35,6 +35,7 @@
 | 반도체 | [HDD와 낸드의 역사](https://loong-kid.github.io/industry-books/storage/) | 자기 원판에서 400층 낸드까지, 저장장치 70년 |
 | 광물과 금속 | [광산에서 금속까지](https://loong-kid.github.io/industry-books/mining/) | 광물 개요. 돌 1톤에서 금속 1톤까지, 그리고 원소 38개의 지도 |
 | 광물과 금속 | [지질학](https://loong-kid.github.io/industry-books/geology/) | 바탕 지질학. 왜 거기에 묻혀 있나, 북한산 화강암이 들려주는 46억 년 |
+| 광물과 금속 | [유리와 모래](https://loong-kid.github.io/industry-books/glass/) | 1kg에 6센트인 모래가 수백 달러의 유리가 되기까지 |
 | 광물과 금속 | [합금](https://loong-kid.github.io/industry-books/alloys/) | 안 해 본 조합이 정말 없을까, 청동에서 고엔트로피 합금까지 |
 | 광물과 금속 | [보석](https://loong-kid.github.io/industry-books/gems/) | 1센트에서 119만 달러까지, 같은 루비의 1억 배 |
 | 광물과 금속 | [석회석과 시멘트](https://loong-kid.github.io/industry-books/cement/) | 1kg에 92원짜리 돌이 인류가 만든 물건의 절반이 되기까지 |

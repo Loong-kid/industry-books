@@ -1,0 +1,62 @@
+---
+// 유리 책 5장: 흠집의 깊이와 겉 누름이 깨지는 힘을 어떻게 바꾸나.
+---
+<div class="sim srx alx" id="glf-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>흠집 하나가 정하는 세기</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>금의 깊이<output data-k="ao"></output><input type="range" min="-2.3" max="3.3" step="0.02" data-k="fa" /></label>
+      <label>겉을 누르는 힘<output data-k="so"></output><input type="range" min="0" max="900" step="1" data-k="cs" /></label>
+      <label>눌린 층의 깊이<output data-k="lo"></output><input type="range" min="1" max="3.2" step="0.02" data-k="ly" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="금의 깊이와 버티는 힘의 관계. 눌린 층이 있으면 그 깊이까지 선이 위로 올라간다"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>그냥 유리라면</span><strong data-k="a"></strong></div>
+      <div><span>겉을 누른 유리</span><strong data-k="b"></strong></div>
+      <div><span>1cm²에 매달 수 있는 무게</span><strong data-k="c"></strong></div>
+      <div><span>금의 끝은</span><strong data-k="d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>금의 깊이를 네 배로 하면 힘이 절반이 되는지 확인해 보자.</li>
+      <li>"전화기 덮개"에서 금을 눌린 층보다 깊게 해 보자. 690MPa의 보탬이 한순간에 사라진다. 모래알에 긁힌 전화기가 다음 번에 잘 깨지는 까닭이다.</li>
+      <li>"갓 뽑은 섬유"는 겉을 누르지 않아도 강철선보다 세다. 흠집이 원자 몇십 개 크기이기 때문이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 버티는 힘 = 0.75 ÷ (1.12 × √(π × 깊이)), 겉에 길게 난 금 하나를 가정했다. 겉을 누른 힘은 금의 끝이 눌린 층 안에 있을 때만 그대로 더했다. 실제로는 층의 안쪽으로 갈수록 누르는 힘이 줄고, 물기와 시간이 세기를 더 깎는다. 층을 지난 금은 강화유리를 저절로 터뜨릴 수 있다.</p>
+</div>
+<script>
+  const root = document.getElementById('glf-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const I = (id: string) => $(id) as HTMLInputElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const lg = Math.log10;
+    ([['오래 쓴 창', 100, 0, 1200], ['강화유리 창', 100, 69, 1200], ['전화기 덮개', 10, 690, 50], ['유리칼로 그은 창', 1000, 0, 1200], ['갓 뽑은 섬유', 0.006, 0, 10]] as [string, number, number, number][]).forEach(([n, a, c, l]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { I('fa').value = String(lg(a)); I('cs').value = String(c); I('ly').value = String(lg(l)); press(b); upd(); }); box.appendChild(b); });
+    ['fa', 'cs', 'ly'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    const S = (um: number) => 0.75 / (1.12 * Math.sqrt(Math.PI * um * 1e-6));
+    const len = (u: number) => (u < 1 ? `${u < 0.01 ? (u * 1000).toFixed(0) : Math.round(u * 1000)}나노미터` : u < 1000 ? `${u < 10 ? u.toFixed(1) : Math.round(u)}마이크로미터` : `${(u / 1000).toFixed(1)}mm`);
+    const mp = (v: number) => `${v >= 100 ? Math.round(v / 10) * 10 : v.toFixed(0)}MPa`.replace(/(\d)(\d{3})M/, '$1,$2M');
+    function upd() {
+      const a = 10 ** +I('fa').value, cs = +I('cs').value, ly = 10 ** +I('ly').value, s0 = S(a), inside = a <= ly, s1 = s0 + (inside ? cs : 0);
+      $('ao').textContent = len(a); $('so').textContent = `${cs}MPa`; $('lo').textContent = cs ? len(ly) : '(누르지 않음)';
+      g.innerHTML = '';
+      const X = (u: number) => 70 + ((lg(u) + 2.3) / 5.6) * 520, Y = (m: number) => 250 - ((lg(m) - 0.7) / 3.2) * 222;
+      ([[10, '10'], [100, '100'], [1000, '1,000'], [5000, '5,000']] as [number, string][]).forEach(([m, t]) => { add('line', { x1: 70, x2: 590, y1: Y(m), y2: Y(m), stroke: 'var(--line)' }); add('text', { x: 64, y: Y(m) + 4, 'text-anchor': 'end' }, t); });
+      ([[0.01, '10nm'], [0.1, '0.1µm'], [1, '1µm'], [10, '10µm'], [100, '100µm'], [1000, '1mm']] as [number, string][]).forEach(([u, t]) => { add('line', { x1: X(u), x2: X(u), y1: 250, y2: 255, stroke: 'var(--ink-3)' }); add('text', { x: X(u), y: 269, 'text-anchor': 'middle' }, t); });
+      add('text', { x: 70, y: 18, class: 'b' }, '버티는 힘(MPa)'); add('text', { x: 330, y: 291, 'text-anchor': 'middle' }, '금의 깊이(칸마다 10배)');
+      if (cs) { add('rect', { x: 70, y: 28, width: Math.max(0, X(Math.min(ly, 2000)) - 70), height: 222, fill: 'var(--accent)', opacity: 0.13 }); add('text', { x: X(ly) - 6, y: 243, 'text-anchor': 'end' }, '눌린 층의 끝'); }
+      const pth = (f: (u: number) => number, lo: number, hi: number) => { let d = ''; for (let i = 0; i <= 120; i++) { const u = 10 ** (lo + ((hi - lo) * i) / 120); d += `${i ? 'L' : 'M'}${X(u).toFixed(1)} ${Y(f(u)).toFixed(1)} `; } return d; };
+      add('path', { d: pth(S, -2.3, 3.3), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.4 });
+      if (cs) add('path', { d: pth((u) => S(u) + cs, -2.3, Math.min(3.3, lg(ly))) + `L${X(ly)} ${Y(S(ly))}`, fill: 'none', stroke: 'var(--sr-o)', 'stroke-width': 2.6, 'stroke-dasharray': '7 4' });
+      add('circle', { cx: X(a), cy: Y(s1), r: 7, fill: 'var(--sr-y)', stroke: 'var(--ink)', 'stroke-width': 2 });
+      add('line', { x1: 380, x2: 410, y1: 16, y2: 16, stroke: 'var(--accent)', 'stroke-width': 2.4 }); add('text', { x: 416, y: 20 }, '그냥 유리'); add('line', { x1: 486, x2: 516, y1: 16, y2: 16, stroke: 'var(--sr-o)', 'stroke-width': 2.6, 'stroke-dasharray': '7 4' }); add('text', { x: 522, y: 20 }, '겉을 누름');
+      $('a').textContent = `약 ${mp(s0)}`; $('b').textContent = cs ? `약 ${mp(s1)}` : '누르지 않음'; const kg = s1 * 10.2; $('c').textContent = kg > 1000 ? `약 ${(kg / 1000).toFixed(1)}톤` : `약 ${Math.round(kg / 10) * 10}kg`;
+      $('d').textContent = !cs ? '벌어질 수 있다' : inside ? '눌려 다물어져 있다' : '속에 닿아 통째로 깨질 수 있다';
+    }
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

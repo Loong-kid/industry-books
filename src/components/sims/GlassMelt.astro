@@ -1,0 +1,50 @@
+---
+// 유리 책 31장: 유리 조각과 전기로 바뀌는 에너지와 이산화탄소.
+---
+<div class="sim srx alx" id="glm-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>유리 1톤을 녹이는 불</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>재활용 유리 조각<output data-k="co"></output><input type="range" min="0" max="90" step="1" data-k="cu" /></label>
+      <label>전기로 녹이는 몫<output data-k="eo"></output><input type="range" min="0" max="100" step="1" data-k="el" /></label>
+      <label>전기 1kWh의 이산화탄소<output data-k="go"></output><input type="range" min="0" max="800" step="10" data-k="gr" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 176" role="img" aria-label="이산화탄소를 가스, 재료, 전기의 세 몫으로 나눈 막대를 기준과 비교한 그림"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>녹이는 에너지</span><strong data-k="a"></strong></div>
+      <div><span>이산화탄소</span><strong data-k="b"></strong></div>
+      <div><span>기준보다</span><strong data-k="c"></strong></div>
+      <div><span>필요한 전기(하루 600톤 가마)</span><strong data-k="d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"모두 전기"에서 전기의 이산화탄소를 0으로 내려 보자. 그래도 재료의 몫이 남는다.</li>
+      <li>전기의 이산화탄소가 370g 언저리를 넘으면 전기로 녹이는 쪽이 가스보다 나빠진다. 가마를 바꾸기 전에 발전소를 먼저 보아야 하는 까닭이다.</li>
+      <li>전기를 쓰지 않고 유리 조각만 90%까지 올려 보자. 공장을 바꾸지 않고 얼마나 주는지 보인다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 새 재료만 쓸 때 가스로 7.6GJ, 유리 조각 10%포인트마다 2.75%씩 준다(연구소 안내서의 2~3.5% 가운데 값). 가스는 1GJ에 56kg, 재료에서는 새 재료 1톤 몫에 214kg이 나온다. 전기로 녹이면 연기로 새는 열이 없어 같은 몫을 55%의 에너지로 녹인다고 가정했다. 기준은 유리 조각 20%, 전기 0%인 판유리 가마다. 식힘 가마와 가공은 뺐다.</p>
+</div>
+<script>
+  const root = document.getElementById('glm-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const I = (id: string) => $(id) as HTMLInputElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    ([['보통 판유리 가마', 20, 0, 400], ['유리 조각을 많이 넣는 병', 80, 0, 400], ['전기 60%를 섞은 가마', 70, 60, 200], ['모두 전기', 20, 100, 400]] as [string, number, number, number][]).forEach(([n, c, e, r]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { I('cu').value = String(c); I('el').value = String(e); I('gr').value = String(r); press(b); upd(); }); box.appendChild(b); });
+    ['cu', 'el', 'gr'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    const calc = (c: number, e: number, r: number) => { const need = 7.6 * (1 - 0.00275 * c), gas = need * (1 - e / 100), el = (need * e * 0.55) / 100; return { gas, el, f: gas * 56, m: 214 * (1 - c / 100), p: (el / 3.6) * r }; };
+    function upd() {
+      const c = +I('cu').value, e = +I('el').value, r = +I('gr').value, a = calc(c, e, r), b = calc(20, 0, 400), s = (o: typeof a) => o.f + o.m + o.p;
+      $('co').textContent = `${c}%`; $('eo').textContent = `${e}%`; $('go').textContent = `${r}g`; g.innerHTML = '';
+      ([['가스', 'var(--sr-o)', 'var(--sr-o)', ''], ['재료(소다와 돌)', 'var(--ink-3)', 'var(--ink-3)', ''], ['전기를 만들 때', 'var(--accent-soft)', 'var(--accent)', '5 3']] as string[][]).forEach(([t, f, st, d], i) => { add('rect', { x: 110 + i * 130, y: 6, width: 16, height: 14, fill: f, stroke: st, 'stroke-dasharray': d }); add('text', { x: 132 + i * 130, y: 18 }, t); });
+      const k = 400 / Math.max(700, s(a));
+      ([['기준', b], ['지금 고른 것', a]] as [string, typeof a][]).forEach(([n, o], i) => { const y = 38 + i * 64; let x = 110; add('text', { x: 102, y: y + 27, 'text-anchor': 'end', class: 'b' }, n); ([[o.f, 'var(--sr-o)', 'var(--sr-o)', ''], [o.m, 'var(--ink-3)', 'var(--ink-3)', ''], [o.p, 'var(--accent-soft)', 'var(--accent)', '5 3']] as [number, string, string, string][]).forEach(([v, f, st, d]) => { if (v > 0.5) add('rect', { x, y, width: v * k, height: 44, fill: f, stroke: st, 'stroke-dasharray': d }); x += v * k; }); add('text', { x: x + 8, y: y + 27, class: 'b' }, `${Math.round(s(o))}kg`); });
+      $('a').textContent = `${(a.gas + a.el).toFixed(1)}GJ`; $('b').textContent = `${Math.round(s(a))}kg`; const q = Math.round((1 - s(a) / s(b)) * 100); $('c').textContent = q === 0 ? '같다' : q > 0 ? `${q}% 적다` : `${-q}% 많다`; $('d').textContent = e ? `약 ${Math.round((a.el * 600) / 3.6 / 24)}MW` : '0';
+    }
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>
