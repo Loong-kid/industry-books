@@ -60,7 +60,7 @@
     function upd() {
       const v = IDS.map(val), sum = v.reduce((a, x) => a + x, 0) || 1, B = 174.8;
       IDS.forEach((id, i) => { $(id + '-out').textContent = `${num(100 * v[i] / sum)}%`; });
-      const N = ['유리섬유', '비료', '강판', '자석', '탄화붕소'], C = ['var(--accent)', 'var(--qday)', 'var(--ink-3)', '#f0cc3c', 'var(--ink)'];
+      const N = ['유리섬유', '비료', '강판', '자석', '탄화붕소'], C = ['var(--accent)', '#d9730d', 'var(--ink-3)', '#f0cc3c', 'var(--ink)'];
       const K = v.map((x) => B * x / sum), W = [K[0] / 0.02484, K[1] / 0.1134, K[2] / 3e-5, K[3] / 0.01, K[4] / 0.7826];
       const M = [`${wt(W[0])}`, `배추밭 ${sig(W[1] / 12.5)}헥타르`, `${wt(W[2])}, 자동차 ${sig(W[2] / 100)}대`, `${wt(W[3])}, 전기차 ${sig(W[3] / 2)}대`, `${wt(W[4])}, 방탄판 ${sig(W[4] / 2.5)}장`];
       g.innerHTML = ''; let x = 20;

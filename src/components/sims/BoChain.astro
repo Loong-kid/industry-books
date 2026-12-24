@@ -60,7 +60,7 @@
       $('q-out').textContent = `${num(q * 100)}%`; $('r-out').textContent = `${num(r * 100)}%`; $('c-out').textContent = `${num(c * 100)}%`; $('a-out').textContent = `${num(a)}달러`;
       const ore = 0.563 / (q * r), acid = 0.529 * c + 0.397 * (1 - c), gyp = 0.928 * c, na = 0.574 * (1 - c);
       const pure = 0.563 / (0.508 * c + 0.365 * (1 - c)), waste = Math.max(0, ore - pure * 0.98);
-      const rows: [string, number, string, string][] = [['광석', ore, 'var(--ink-3)', '들어감'], ['황산', acid, 'var(--qday)', '들어감'], ['붕산', 1, 'var(--accent)', '나옴'], ['석고', gyp, 'var(--line)', '나옴'], ['황산나트륨', na, 'var(--line)', '나옴'], ['돌과 못 건진 광석', waste, 'var(--line)', '나옴']];
+      const rows: [string, number, string, string][] = [['광석', ore, 'var(--ink-3)', '들어감'], ['황산', acid, '#d9730d', '들어감'], ['붕산', 1, 'var(--accent)', '나옴'], ['석고', gyp, 'var(--line)', '나옴'], ['황산나트륨', na, 'var(--line)', '나옴'], ['돌과 못 건진 광석', waste, 'var(--line)', '나옴']];
       const mx = Math.max(2.2, ore, waste), X = (v: number) => 440 * v / mx;
       g.innerHTML = '';
       rows.forEach(([n, v, col, d], i) => {
