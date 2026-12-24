@@ -1,0 +1,56 @@
+---
+// 마그네슘 책 13장: 1kg 값이 아니라 부품 하나의 값.
+---
+<div class="sim srx alx" id="mgs-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>1kg 값과 부품값은 다르다</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="시장 고르기"></div>
+    <div class="sim-controls">
+      <label>마그네슘 합금 1kg(달러)<output data-k="mo"></output><input type="range" min="1.5" max="12" step="0.05" value="2.6" data-k="m" /></label>
+      <label>알루미늄 합금 1kg(달러)<output data-k="ao"></output><input type="range" min="1.5" max="6" step="0.05" value="3.3" data-k="a" /></label>
+      <label>알루미늄 부품의 무게(kg)<output data-k="wo"></output><input type="range" min="0.5" max="20" step="0.5" value="6" data-k="w" /></label>
+      <label>마그네슘에 더 드는 칠과 와셔(달러)<output data-k="xo"></output><input type="range" min="0" max="15" step="0.5" value="4" data-k="x" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 208" role="img" aria-label="같은 모양의 부품을 알루미늄과 마그네슘으로 만들 때의 무게와 값을 견준 가로 막대"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>무게</span><strong data-k="a2"></strong></div>
+      <div><span>재료값의 차이</span><strong data-k="b"></strong></div>
+      <div><span>칠까지 넣은 차이</span><strong data-k="c"></strong></div>
+      <div><span>재료값이 비기는 마그네슘 1kg 값</span><strong data-k="d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"2026년 중국 언저리"에서는 마그네슘이 두 번 이긴다. 1kg이 싸고 무게도 3분의 2다.</li>
+      <li>"미국의 울타리 안"으로 바꾸어 보자. 같은 부품인데 답이 뒤집힌다.</li>
+      <li>칠과 와셔의 값을 올려 보자. 부품이 작을수록 재료값의 이득이 쉽게 지워진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 두 부품의 모양과 두께가 같다고 놓고 밀도 1.81과 2.70으로 무게를 셈했다. 단추의 값은 각 시장의 대략을 흉내 낸 보기다. 쏘는 값, 버리는 꼬리, 틀의 수명, 관세가 붙은 부품값은 넣지 않았다.</p>
+</div>
+<script>
+  const root = document.getElementById('mgs-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('2026년 중국 언저리', () => set({ m: 2.6, a: 3.3, w: 6, x: 4 })); btn('2021년 가을', () => set({ m: 9, a: 3.2, w: 6, x: 4 })); btn('미국의 울타리 안', () => set({ m: 7.6, a: 4.1, w: 6, x: 4 }));
+    function upd() {
+      const m = +I('m').value, a = +I('a').value, w = +I('w').value, x = +I('x').value, wm = w * (1.81 / 2.7), ca = w * a, cm = wm * m; g.innerHTML = '';
+      $('mo').textContent = `${m.toFixed(2)}달러`; $('ao').textContent = `${a.toFixed(2)}달러`; $('wo').textContent = `${w}kg`; $('xo').textContent = `${x}달러`;
+      const say = (d: number) => (Math.abs(d) < 0.05 ? '비긴다' : d < 0 ? `마그네슘이 ${(-d).toFixed(1)}달러 싸다` : `마그네슘이 ${d.toFixed(1)}달러 비싸다`);
+      $('a2').textContent = `${w.toFixed(1)}kg → ${wm.toFixed(1)}kg`; $('b').textContent = say(cm - ca); $('c').textContent = say(cm + x - ca); $('d').textContent = `${(a * (2.7 / 1.81)).toFixed(2)}달러`;
+      const mx = Math.max(ca, cm + x), S = 330 / mx, sw = 330 / w;
+      txt(10, 20, '무게', 'b'); bar(120, 30, w * sw, 22, 'var(--ink-3)'); txt(112, 46, '알루미늄', '', 'end'); txt(126 + w * sw, 46, `${w.toFixed(1)}kg`, 'b'); bar(120, 58, wm * sw, 22, 'var(--accent)'); txt(112, 74, '마그네슘', '', 'end'); txt(126 + wm * sw, 74, `${wm.toFixed(1)}kg`, 'b');
+      txt(10, 112, '값', 'b'); bar(120, 122, ca * S, 22, 'var(--ink-3)'); txt(112, 138, '알루미늄', '', 'end'); txt(126 + ca * S, 138, `${ca.toFixed(1)}달러`, 'b'); bar(120, 150, cm * S, 22, 'var(--accent)'); if (x) bar(120 + cm * S, 150, x * S, 22, 'var(--sr-y)', '5 3'); txt(112, 166, '마그네슘', '', 'end'); txt(126 + (cm + x) * S, 166, `${(cm + x).toFixed(1)}달러`, 'b');
+      bar(120, 186, 14, 14, 'var(--sr-y)', '5 3'); txt(140, 198, '칠과 와셔처럼 마그네슘이라서 더 드는 값');
+    }
+    ['m', 'a', 'w', 'x'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>

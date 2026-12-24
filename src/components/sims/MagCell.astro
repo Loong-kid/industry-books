@@ -1,0 +1,56 @@
+---
+// 마그네슘 책 7장: 녹인 염화마그네슘을 전기로 가르는 데 드는 전기.
+---
+<div class="sim srx alx" id="mgc-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>1kg을 뜯는 데 드는 전기</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="통 고르기"></div>
+    <div class="sim-controls">
+      <label>통의 전압<output data-k="vo"></output><input type="range" min="2.5" max="8" step="0.1" value="5.5" data-k="v" /></label>
+      <label>전류 효율<output data-k="eo"></output><input type="range" min="50" max="100" step="1" value="85" data-k="e" /></label>
+      <label>전기 1킬로와트시의 값(원)<output data-k="wo"></output><input type="range" min="30" max="250" step="5" value="130" data-k="w" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 170" role="img" aria-label="마그네슘 1kg을 전기로 만들 때 이론 전기와 실제 전기를 견준 가로 막대"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>1kg에 드는 전기(킬로와트시)</span><strong data-k="a"></strong></div>
+      <div><span>그 가운데 이론으로 꼭 필요한 몫</span><strong data-k="b"></strong></div>
+      <div><span>전기값</span><strong data-k="c"></strong></div>
+      <div><span>함께 나오는 염소</span><strong data-k="d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>전압을 2.5볼트까지 내려 보자. 이보다 낮으면 아예 갈라지지 않는다. 그 위의 전압은 모두 소금물 같은 액체를 데우는 열이 된다.</li>
+      <li>효율을 60%로 낮춰 보자. 떠오른 금속이 염소와 다시 붙으면 전기를 쓰고도 남는 것이 없다.</li>
+      <li>전기값만 두 배로 올려 보자. 2025년 유럽의 마그네슘값(1kg에 약 3,500원)과 견주면 전기 싼 곳에만 공장이 서는 까닭이 보인다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 전기 = 2.205 × 전압 ÷ 전류 효율. 이론 전압은 2.5볼트로 놓았다. 염화마그네슘을 말리는 열과 공장의 다른 전기는 빠졌다. 보기 단추의 값은 특정 회사의 실제 값이 아니다.</p>
+</div>
+<script>
+  const root = document.getElementById('mgc-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('이론의 바닥', () => set({ v: 2.5, e: 100 })); btn('옛 통', () => set({ v: 7, e: 75 })); btn('요즘 통', () => set({ v: 5, e: 90 }));
+    function upd() {
+      const v = +I('v').value, e = +I('e').value, w = +I('w').value, k = (2.205 * v) / (e / 100), th = 2.205 * 2.5; g.innerHTML = '';
+      $('vo').textContent = `${v.toFixed(1)}볼트`; $('eo').textContent = `${e}%`; $('wo').textContent = `${w}원`;
+      $('a').textContent = k.toFixed(1); $('b').textContent = `${Math.round((th / k) * 100)}%`; $('c').textContent = `약 ${Math.round(k * w).toLocaleString()}원`; $('d').textContent = '2.9kg';
+      const S = 15, a = th, b = 2.205 * (v - 2.5), c = k - a - b;
+      txt(10, 24, '마그네슘 1kg에 드는 전기', 'b'); let x = 10;
+      ([[a, 'var(--accent)', ''], [b, 'var(--sr-o)', ''], [c, 'var(--sr-y)', '5 3']] as [number, string, string][]).forEach(([q, f, d]) => { if (q > 0.02) { bar(x, 38, q * S, 40, f, d); x += q * S; } });
+      txt(Math.min(x + 8, 500), 63, `${k.toFixed(1)}킬로와트시`, 'b');
+      ([['var(--accent)', '', '원자를 떼는 몫'], ['var(--sr-o)', '', '액체를 데운 몫'], ['var(--sr-y)', '5 3', '도로 붙어 헛쓴 몫']] as [string, string, string][]).forEach(([f, d, t], i) => { bar(10 + i * 200, 104, 18, 18, f, d); txt(34 + i * 200, 118, t); });
+      txt(10, 152, `염소 2.9kg은 전기를 어떻게 바꾸어도 똑같이 나온다`);
+    }
+    ['v', 'e', 'w'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[2] as HTMLButtonElement).click();
+  }
+</script>

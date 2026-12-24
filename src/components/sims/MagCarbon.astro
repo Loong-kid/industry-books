@@ -1,0 +1,57 @@
+---
+// 마그네슘 책 11장: 만들 때 더 나온 이산화탄소를 몇 km에 갚는가.
+---
+<div class="sim srx alx" id="mgk-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>몇 km를 달려야 갚나</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="짝 고르기"></div>
+    <div class="sim-controls">
+      <label>마그네슘 1kg의 이산화탄소<output data-k="mo"></output><input type="range" min="5" max="30" step="0.1" value="21.8" data-k="m" /></label>
+      <label>바꿀 알루미늄 1kg의 이산화탄소<output data-k="ao"></output><input type="range" min="2" max="20" step="0.5" value="8" data-k="a" /></label>
+      <label>자동차<select data-k="k"><option value="gas">휘발유차</option><option value="ev">전기차(1킬로와트시에 0.4kg)</option><option value="evc">전기차(1킬로와트시에 0.1kg)</option></select></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="달린 거리에 따라 마그네슘 부품과 알루미늄 부품의 이산화탄소 합계가 어떻게 바뀌는지 나타낸 선 그래프"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>만들 때의 차이</span><strong data-k="a2"></strong></div>
+      <div><span>1만 km마다 아끼는 양</span><strong data-k="b"></strong></div>
+      <div><span>갚는 데 걸리는 거리</span><strong data-k="c"></strong></div>
+      <div><span>20만 km 뒤의 셈</span><strong data-k="d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>피전의 평균(21.8)과 석탄 전기로 만든 알루미늄(16)을 견주어 보자. 처음부터 마그네슘이 이긴다.</li>
+      <li>알루미늄을 수력으로 만든 것(4)으로 바꾸어 보자. 휘발유차라도 폐차할 때까지 못 갚는다.</li>
+      <li>전기차로 바꾸어 보자. 아끼는 양이 줄어 선이 거의 눕는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 알루미늄 부품 1.49kg을 같은 크기의 마그네슘 1kg으로 바꾼다. 100kg이 줄면 100km에 휘발유 0.35리터나 전기 0.6킬로와트시를 아낀다고 놓았다. 휘발유 1리터는 2.9kg으로 쳤다. 되쓰기, 부품을 만들 때 생기는 부스러기, 덮는 기체는 빠졌다.</p>
+</div>
+<script>
+  const root = document.getElementById('mgk-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('피전 평균 ↔ 석탄 전기 알루미늄', () => set({ m: 21.8, a: 16, k: 'gas' })); btn('피전 평균 ↔ 중간 알루미늄', () => set({ m: 21.8, a: 12, k: 'gas' })); btn('피전 평균 ↔ 수력 알루미늄', () => set({ m: 21.8, a: 4, k: 'gas' })); btn('칭하이 전기 분해 ↔ 수력 알루미늄', () => set({ m: 8.5, a: 4, k: 'gas' }));
+    function upd() {
+      const m = +I('m').value, a = +I('a').value, k = I('k').value, extra = m - 1.49 * a, per = (0.49 / 100) * (k === 'gas' ? 0.35 * 2.9 : 0.6 * (k === 'ev' ? 0.4 : 0.1)) * 100; g.innerHTML = '';
+      const D = extra <= 0 ? 0 : extra / per, end = extra - per * 20;
+      $('mo').textContent = `${m.toFixed(1)}kg`; $('ao').textContent = `${a.toFixed(1)}kg`; $('a2').textContent = `${extra >= 0 ? '+' : '−'}${Math.abs(extra).toFixed(1)}kg`; $('b').textContent = `${per.toFixed(2)}kg`;
+      $('c').textContent = extra <= 0 ? '이미 이득이다' : D > 100 ? '100만 km 넘게' : `약 ${Math.round(D * 10).toLocaleString()}천 km`.replace(/약 (\d+)천 km/, (_, q) => `약 ${(+q / 10).toFixed(1)}만 km`); $('d').textContent = end <= 0 ? `${Math.abs(end).toFixed(1)}kg 이득` : `${end.toFixed(1)}kg 손해`;
+      const mx = Math.max(10, Math.abs(extra), Math.abs(end)) * 1.15, X = (q: number) => 120 + (q / 20) * 420, Y = (v: number) => 116 - (v / mx) * 88;
+      add('rect', { x: 120, y: 28, width: 420, height: 88, fill: 'var(--sr-os)' }); add('rect', { x: 120, y: 116, width: 420, height: 88, fill: 'var(--accent-soft)' });
+      add('line', { x1: 120, x2: 540, y1: 116, y2: 116, stroke: 'var(--ink)', 'stroke-width': 1.6 }); txt(114, 62, '마그네슘이', '', 'end'); txt(114, 78, '더 냈다', '', 'end'); txt(114, 160, '마그네슘이', '', 'end'); txt(114, 176, '덜 냈다', '', 'end');
+      add('line', { x1: X(0), y1: Y(extra), x2: X(20), y2: Y(end), stroke: 'var(--ink)', 'stroke-width': 3.4 }); add('circle', { cx: X(0), cy: Y(extra), r: 6, fill: 'var(--sr-o)', stroke: 'var(--ink)' }); add('circle', { cx: X(20), cy: Y(end), r: 6, fill: 'var(--accent)', stroke: 'var(--ink)' });
+      if (extra > 0 && D <= 20) { add('line', { x1: X(D), x2: X(D), y1: 30, y2: 204, stroke: 'var(--ink-2)', 'stroke-dasharray': '4 3' }); txt(X(D), 20, '여기서 갚는다', 'b', 'middle'); }
+      [0, 5, 10, 15, 20].forEach((q) => txt(X(q), 224, q ? `${q}만` : '0', '', 'middle')); txt(330, 244, '달린 거리(km)', '', 'middle');
+    }
+    ['m', 'a', 'k'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[1] as HTMLButtonElement).click();
+  }
+</script>

@@ -1,0 +1,53 @@
+---
+// 마그네슘 책 17장: 대신 녹는 막대의 수명.
+---
+<div class="sim srx alx" id="mga-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>막대는 몇 년 가나</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="자리 고르기"></div>
+    <div class="sim-controls">
+      <label>마그네슘의 무게(kg)<output data-k="mo"></output><input type="range" min="-1" max="1.7" step="0.02" value="-0.4" data-k="m" /></label>
+      <label>흐르는 전류(밀리암페어)<output data-k="io"></output><input type="range" min="0" max="3" step="0.02" value="1" data-k="i" /></label>
+      <label>강철로 가는 몫<output data-k="eo"></output><input type="range" min="20" max="70" step="1" value="50" data-k="e" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 176" role="img" aria-label="해마다 남은 마그네슘의 무게를 줄어드는 막대로 나타낸 그림"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>수명</span><strong data-k="a"></strong></div>
+      <div><span>한 해에 녹는 양</span><strong data-k="b"></strong></div>
+      <div><span>제자리에서 헛되이 녹는 양</span><strong data-k="c"></strong></div>
+      <div><span>바꿀 때(8할이 녹았을 때)</span><strong data-k="d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>온수기의 보기에서 전류를 두 배로 올려 보자. 물통 안의 칠이 벗겨져 지킬 넓이가 늘면 이런 일이 생긴다.</li>
+      <li>강철로 가는 몫을 60%로 올려 보자. 제자리에서 헛되이 녹는 마그네슘을 줄이면 수명이 늘어난다.</li>
+      <li>"바닷속 강철"을 눌러 보자. 전류가 크면 큰 덩어리도 한 해 남짓이다. 그래서 바다에서는 다른 금속을 쓴다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 수명 = 무게 × 2,205암페어시 × 몫 ÷ 전류. 전류가 늘 같다고 놓았다. 실제로는 막대가 가늘어지며 전류가 줄고, 물의 온도와 성분에 따라 크게 달라진다. 보기의 전류는 자릿수를 보이려고 고른 값이다.</p>
+</div>
+<script>
+  const root = document.getElementById('mga-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('집의 온수기', () => set({ m: Math.log10(0.4), i: Math.log10(10), e: 50 })); btn('땅에 묻은 가스관', () => set({ m: Math.log10(8), i: Math.log10(50), e: 50 })); btn('바닷속 강철', () => set({ m: Math.log10(8), i: 3, e: 50 }));
+    const yr = (y: number) => (y >= 0.96 ? `${y.toFixed(1)}년` : y >= 0.17 ? `${(y * 12).toFixed(0)}달` : `${Math.max(1, Math.round(y * 365))}일`), kg = (v: number) => (v >= 1 ? `${v.toFixed(1)}kg` : `${Math.round(v * 1000)}g`);
+    function upd() {
+      const m = 10 ** +I('m').value, i = 10 ** +I('i').value, e = +I('e').value / 100, y = (m * 2205 * e) / (i / 1000) / 8766, per = m / y; g.innerHTML = '';
+      $('mo').textContent = kg(m); $('io').textContent = `${i >= 10 ? Math.round(i).toLocaleString() : i.toFixed(1)}`; $('eo').textContent = `${Math.round(e * 100)}%`; $('a').textContent = `약 ${yr(y)}`; $('b').textContent = kg(per); $('c').textContent = `${kg(per * (1 - e))}(한 해)`; $('d').textContent = `약 ${yr(y * 0.8)} 뒤`;
+      txt(10, 20, '남은 막대', 'b'); add('line', { x1: 60, x2: 580, y1: 78, y2: 78, stroke: 'var(--ink)', 'stroke-width': 3 });
+      for (let k = 0; k <= 5; k++) { const f = 1 - k / 5, h = Math.sqrt(f) * 60, x = 70 + k * 88; if (k < 5) add('rect', { x, y: 78 - h / 2, width: 50, height: h, rx: 5, fill: f <= 0.21 ? 'var(--sr-y)' : 'var(--accent)', stroke: 'var(--ink-2)', 'stroke-dasharray': f <= 0.21 ? '5 3' : '' }); txt(x + 25, 134, k ? yr((y * k) / 5) : '처음', 'b', 'middle'); txt(x + 25, 154, `${Math.round(f * 100)}%`, '', 'middle'); }
+      txt(10, 173, '노란 점선 토막이 바꿀 때다. 다 녹으면 그날부터 강철이 녹슨다.');
+    }
+    ['m', 'i', 'e'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>

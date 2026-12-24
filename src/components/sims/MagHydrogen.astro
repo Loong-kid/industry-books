@@ -1,0 +1,57 @@
+---
+// 마그네슘 책 30장: 수소화마그네슘에서 수소를 꺼내는 값.
+---
+<div class="sim srx alx" id="mgh-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>문을 여는 값</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="재료 고르기"></div>
+    <div class="sim-controls">
+      <label>담는 재료<select data-k="k"><option value="mg">마그네슘</option><option value="ni">마그네슘-니켈</option><option value="la">란타넘-니켈</option></select></label>
+      <label>온도<output data-k="to"></output><input type="range" min="0" max="400" step="1" value="80" data-k="t" /></label>
+      <label>꺼낼 수소(kg)<output data-k="ho"></output><input type="range" min="1" max="1000" step="1" value="5" data-k="h" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="온도에 따라 세 재료가 내놓는 수소의 압력을 로그 눈금으로 그린 그래프"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>이 온도에서 나오는 압력</span><strong data-k="a"></strong></div>
+      <div><span>재료의 무게</span><strong data-k="b"></strong></div>
+      <div><span>꺼내는 데 드는 열</span><strong data-k="c"></strong></div>
+      <div><span>수소가 가진 에너지에서 그 몫</span><strong data-k="d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>연료 전지의 온도(80도)에서 마그네슘을 골라 보자. 압력이 1기압의 1만분의 1에도 못 미친다.</li>
+      <li>란타넘-니켈로 바꾸면 방 온도에서도 열린다. 대신 재료의 무게가 다섯 배 넘게 는다.</li>
+      <li>마그네슘에서 온도를 올려 1기압 줄을 넘는 곳을 찾아보자. 어떤 촉매를 넣어도 이 온도는 바뀌지 않는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 압력 = exp(−반응열 ÷ (R·T) + 엔트로피 ÷ R). 마그네슘은 75킬로줄과 134줄, 마그네슘-니켈은 64킬로줄과 122줄, 란타넘-니켈은 31킬로줄과 109줄로 놓았다. 담는 양은 7.66 · 3.6 · 1.4%다. 통과 열을 나르는 관의 무게는 빠졌다.</p>
+</div>
+<script>
+  const root = document.getElementById('mgh-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    const D: Record<string, [string, number, number, number, string, string]> = { mg: ['마그네슘', 75, 134, 7.66, 'var(--accent)', ''], ni: ['마그네슘-니켈', 64, 122, 3.6, 'var(--sr-o)', '8 4'], la: ['란타넘-니켈', 31, 109, 1.4, 'var(--ink-3)', '2 4'] };
+    btn('연료 전지의 버리는 열', () => set({ k: 'mg', t: 80, h: 5 })); btn('유리 공장의 버리는 열', () => set({ k: 'mg', t: 330, h: 500 })); btn('방 온도의 란타넘-니켈', () => set({ k: 'la', t: 25, h: 5 }));
+    const pb = (k: string, t: number) => Math.exp((-D[k][1] * 1000) / (8.314 * (t + 273.15)) + D[k][2] / 8.314);
+    function upd() {
+      const k = I('k').value, t = +I('t').value, h = +I('h').value, p = pb(k, t), q = (h * 1000 * D[k][1]) / 2.016 / 3600; g.innerHTML = '';
+      $('to').textContent = `${t}°C`; $('ho').textContent = `${h.toLocaleString()}kg`; $('a').textContent = p >= 0.1 ? `${p >= 10 ? Math.round(p) : p.toFixed(1)}기압` : p >= 1e-4 ? `${(p * 100).toFixed(2)}%기압` : '거의 0'; const w = (h / D[k][3]) * 100; $('b').textContent = w >= 1000 ? `${(w / 1000).toFixed(1)}톤` : `${Math.round(w)}kg`; $('c').textContent = `${Math.round(q).toLocaleString()}킬로와트시`; $('d').textContent = `${Math.round((D[k][1] / 242) * 100)}%`;
+      const X = (v: number) => 90 + (v / 400) * 420, Y = (v: number) => 208 - ((Math.log10(v) + 4) / 6) * 186;
+      ([[1e-4, '1만분의 1'], [1e-2, '100분의 1'], [1, '1기압'], [100, '100']] as [number, string][]).forEach(([v, n]) => { add('line', { x1: 90, x2: 510, y1: Y(v), y2: Y(v), stroke: v === 1 ? 'var(--ink)' : 'var(--line)', 'stroke-width': v === 1 ? 1.8 : 1 }); txt(84, Y(v) + 5, n, v === 1 ? 'b' : '', 'end'); });
+      [0, 100, 200, 300, 400].forEach((v) => txt(X(v), 228, `${v}°C`, '', 'middle'));
+      Object.keys(D).forEach((q2) => { let d = '', ly = 0, lx = 0; for (let v = 0; v <= 400; v += 4) { const y = Y(pb(q2, v)); if (y < 20 || y > 210) continue; d += `${d ? 'L' : 'M'}${X(v).toFixed(1)} ${y.toFixed(1)} `; lx = X(v); ly = y; } add('path', { d, fill: 'none', stroke: D[q2][4], 'stroke-width': q2 === k ? 4 : 2, 'stroke-dasharray': D[q2][5] }); if (q2 === 'mg') txt(516, ly + 16, D[q2][0], 'b'); else if (q2 === 'ni') txt(516, ly - 4, D[q2][0], 'b'); else txt(lx + 6, ly + 6, D[q2][0], 'b'); });
+      add('circle', { cx: X(t), cy: Math.max(20, Math.min(210, Y(p))), r: 7, fill: p >= 1 ? 'var(--sr-y)' : 'var(--surface)', stroke: 'var(--ink)', 'stroke-width': 2 });
+      txt(300, 247, p >= 1 ? '1기압 줄 위: 저절로 나온다' : '1기압 줄 아래: 문이 닫혀 있다', 'b', 'middle');
+    }
+    ['k', 't', 'h'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>

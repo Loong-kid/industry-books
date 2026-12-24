@@ -1,0 +1,156 @@
+---
+// 마그네슘 책의 그림. mode: usage(쓰임) · sea(바닷물 공정) · retort(피전 통) · ring(푸구의 고리) · slip(미끄럼 면) · galv(철 섬) · chloro(엽록소와 헴) · price(값)
+// 색은 파랑 · 주황 · 노랑 · 회색만 쓰고 글자와 무늬로도 구별한다.
+interface Props { mode: 'usage' | 'sea' | 'retort' | 'ring' | 'slip' | 'galv' | 'chloro' | 'price' }
+const { mode } = Astro.props;
+const n = (v: number) => +v.toFixed(1);
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="${c}" x="${n(x)}" y="${n(y)}" text-anchor="${a}">${t}</text>`;
+const M = (x: number, y: number, t: string, c = '') => T(x, y, t, c, 'middle');
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 3) => `<rect class="${c}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${rx}"/>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'mf-ln') => `<line class="${c}" x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}"/>`;
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+const C = (x: number, y: number, r: number, c: string) => `<circle class="${c}" cx="${n(x)}" cy="${n(y)}" r="${r}"/>`;
+const A = (x: number, y: number, dx: number, dy: number, c = 'mf-ar') => {
+  const l = Math.hypot(dx, dy), u = dx / l, v = dy / l, X = x + dx, Y = y + dy;
+  return `<line class="${c}" x1="${n(x)}" y1="${n(y)}" x2="${n(X - u * 6)}" y2="${n(Y - v * 6)}"/><path class="${c}h" d="M${n(X)} ${n(Y)} L${n(X - u * 9 - v * 5)} ${n(Y - v * 9 + u * 5)} L${n(X - u * 9 + v * 5)} ${n(Y - v * 9 - u * 5)} Z"/>`;
+};
+const box = (x: number, y: number, w: number, h: number, t: string, s = '', c = 'mf-box') => R(x, y, w, h, c, 6) + M(x + w / 2, y + (s ? h / 2 - 3 : h / 2 + 5), t, 'b') + (s ? M(x + w / 2, y + h / 2 + 15, s, 'mf-sm') : '');
+let svg = '', vb = '0 0 640 300', aria = '', cap = '';
+
+if (mode === 'usage') {
+  vb = '0 0 640 236';
+  aria = '2025년 세계 마그네슘 소비 120만 톤의 쓰임. 합금 부품 54%, 쇳물의 황 빼기 21%, 알루미늄에 섞기 15%, 다른 금속 만들기 10%';
+  const D: [string, string, number, string, string][] = [['합금 부품', '자동차 · 전자 · 자전거', 54, '65만 톤', 'mf-a'], ['쇳물의 황 빼기', '찌꺼기가 되어 사라진다', 21, '25만 톤', 'mf-o'], ['알루미늄에 섞기', '캔 · 창틀 · 문짝', 15, '18만 톤', 'mf-y'], ['다른 금속 만들기', '티타늄 · 지르코늄', 10, '12만 톤', 'mf-g']];
+  D.forEach(([a, b, p, q, c], i) => { const y = 14 + i * 54; svg += T(8, y + 16, a, 'b') + T(8, y + 33, b, 'mf-sm') + R(176, y, p * 6, 36, c, 3) + T(176 + p * 6 + 10, y + 23, `${p}% · ${q}`, 'b'); });
+  svg += L(176, 8, 176, 224, 'mf-ln');
+  cap = '푸구 마그네슘산업협회의 2025년 추정을 증권사가 옮긴 값이다. 되찾은 금속과 재고가 섞여 새로 만든 양(약 110만 톤)보다 많다.';
+}
+
+if (mode === 'sea') {
+  vb = '0 0 640 250';
+  aria = '바닷물에서 마그네슘까지. 바닷물에 석회를 넣어 하얀 앙금을 얻고, 염산으로 녹이고, 말려서, 전기로 가른다. 나온 염소는 염산이 되어 되돌아간다';
+  const X = [8, 136, 264, 392, 520], w = 112;
+  const S: [string, string][] = [['바닷물', '마그네슘 0.13%'], ['하얀 앙금', '수산화마그네슘'], ['녹은 염화물', '물에 풀린 것'], ['마른 염화물', '물을 거의 뗀 것'], ['마그네슘', '녹은 금속']];
+  S.forEach(([a, b], i) => { svg += box(X[i], 92, w, 56, a, b, i === 4 ? 'mf-box mf-hi' : 'mf-box'); if (i < 4) svg += A(X[i] + w + 1, 120, 14, 0); });
+  const I = ['굴 껍데기 석회', '염산', '열', '전기'];
+  I.forEach((t, i) => { const x = X[i] + w + 8; svg += M(x, 28, `${i + 1}`, 'b') + C(x, 23, 11, 'mf-num') + M(x, 52, t, '') + A(x, 58, 0, 46, 'mf-ao'); });
+  svg += P(`M576 150 V196 H264 V160`, 'mf-loop') + P('M264 151 L259 162 H269 Z', 'mf-arh') + M(420, 216, '염소가 염산이 되어 돌아온다', '') ;
+  svg += M(64, 176, '1톤에 1.3kg', 'mf-sm') + M(192, 176, '소금은 물에 남는다', 'mf-sm');
+  cap = '1번이 재주다. 석회를 넣으면 마그네슘만 가라앉고 소금은 물에 남아, 물을 끓이지 않아도 된다. 3번의 말리기가 가장 까다롭다.';
+}
+
+if (mode === 'retort') {
+  vb = '0 0 640 300';
+  aria = '피전 공정의 통을 옆에서 자른 그림. 왼쪽은 가마 속에서 달궈지는 조개탄, 오른쪽은 가마 밖에서 물로 식는 끝이다. 마그네슘 김이 왼쪽에서 오른쪽으로 가서 고리로 굳는다';
+  svg += R(20, 40, 380, 190, 'mf-brick', 6) + R(44, 64, 356, 142, 'mf-fire', 4);
+  for (let i = 0; i < 9; i++) svg += P(`M${66 + i * 38} 204 q-9 -14 0 -26 q9 12 0 26 Z`, 'mf-flame');
+  svg += P('M62 100 H560 V170 H62 Z', 'mf-tube') + P('M74 111 H560 V159 H74 Z', 'mf-in');
+  for (let i = 0; i < 12; i++) for (let j = 0; j < 3; j++) svg += `<ellipse class="mf-bri" cx="${88 + i * 21 + (j % 2) * 6}" cy="${121 + j * 14}" rx="9" ry="6"/>`;
+  svg += L(346, 111, 346, 159, 'mf-gate') + [0, 1, 2].map((i) => A(356, 121 + i * 14, 84, 0, 'mf-ao')).join('');
+  svg += P('M456 111 H536 V121 H456 Z', 'mf-crown') + P('M456 149 H536 V159 H456 Z', 'mf-crown') + R(446, 82, 100, 14, 'mf-water', 3) + R(446, 174, 100, 14, 'mf-water', 3) + R(560, 94, 14, 82, 'mf-cap', 2);
+  svg += A(576, 135, 44, 0) + T(580, 122, '진공', 'b') + M(210, 26, '가마 속: 약 1,200°C', 'b') + M(496, 26, '가마 밖: 식힌다', 'b');
+  svg += L(496, 82, 496, 60, 'mf-lead') + M(496, 54, '물', '') + L(500, 154, 500, 214, 'mf-lead') + M(500, 230, '크라운(굳은 마그네슘)', 'b');
+  svg += L(150, 135, 150, 250, 'mf-lead') + M(150, 268, '구운 백운석 + 페로실리콘 조개탄', 'b') + M(400, 268, '마그네슘 김', 'b') + L(400, 254, 400, 140, 'mf-lead') + M(150, 286, '일이 끝나면 하얀 찌꺼기로 남는다', 'mf-sm');
+  cap = '통 하나를 옆에서 자른 어림 그림이다. 실제로는 이런 통 수십 개를 줄지어 꽂는다. 새 공장은 통을 세로로 세워 위에서 채우고 아래로 쏟는다.';
+}
+
+if (mode === 'ring') {
+  vb = '0 0 640 330';
+  aria = '푸구의 고리. 석탄을 반성탄 가마에서 구우면 가스와 반성탄이 나온다. 가스는 마그네슘 통과 발전소로 가고, 전기와 반성탄은 페로실리콘을 만들고, 페로실리콘이 마그네슘 통으로 들어간다';
+  svg += box(20, 24, 120, 50, '석탄', '1톤에 가스 600㎥') + A(141, 49, 58, 0) + box(200, 24, 150, 50, '반성탄 가마', '600~700°C');
+  svg += A(351, 49, 118, 0) + M(408, 40, '콜타르', 'mf-sm') + box(470, 24, 150, 50, '밖에 판다', '기름과 반성탄');
+  svg += A(240, 75, 0, 74, 'mf-ao') + T(250, 116, '버리던 가스', 'b');
+  svg += box(140, 150, 200, 56, '마그네슘 통', '1톤에 가스 1만 2천~1만 5천㎥', 'mf-box mf-hi');
+  svg += P('M330 75 V112 H545 V149', 'mf-loop') + P('M545 158 L540 147 H550 Z', 'mf-arh') + T(400, 104, '가스와 반성탄', '');
+  svg += box(470, 158, 150, 48, '발전소') + A(545, 207, 0, 52) + T(553, 238, '전기', '');
+  svg += box(420, 260, 200, 50, '페로실리콘 가마', '규석 + 반성탄 + 전기') + P('M419 285 H290 V216', 'mf-loop') + P('M290 207 L285 218 H295 Z', 'mf-arh') + M(358, 277, '1톤에 1.05톤', 'mf-sm');
+  svg += box(20, 260, 150, 50, '백운석', '1톤에 11톤') + P('M95 259 V178 H131', 'mf-loop') + P('M140 178 L129 173 V183 Z', 'mf-arh');
+  cap = '주황 화살표의 가스가 고리의 심장이다. 반성탄 가마가 멈추면 불과 전기와 페로실리콘이 한꺼번에 모자란다. 양은 협회와 지방 정부의 값이다.';
+}
+
+if (mode === 'slip') {
+  vb = '0 0 640 300';
+  aria = '두 가지 쌓기. 왼쪽 육각기둥에서는 잘 미끄러지는 면이 가로 한 방향뿐이고, 오른쪽 정육면체에서는 네 방향으로 비스듬한 면이 있다';
+  const hex = (cy: number, c: string) => { const p = [0, 1, 2, 3, 4, 5].map((i) => { const a = (i * Math.PI) / 3; return `${n(150 + 86 * Math.cos(a))} ${n(cy + 26 * Math.sin(a))}`; }); return P(`M${p.join(' L')} Z`, c); };
+  const at = (cy: number) => C(150, cy, 6, 'mf-at') + [0, 1, 2, 3, 4, 5].map((i) => { const a = (i * Math.PI) / 3; return C(150 + 86 * Math.cos(a), cy + 26 * Math.sin(a), 6, 'mf-at'); }).join('');
+  svg += [0, 1, 2, 3, 4, 5].map((i) => { const a = (i * Math.PI) / 3, x = 150 + 86 * Math.cos(a), d = 26 * Math.sin(a); return L(x, 76 + d, x, 206 + d); }).join('');
+  svg += hex(206, 'mf-plane') + at(206) + hex(141, 'mf-plane') + hex(76, 'mf-plane') + at(76) + A(150, 141, 116, 0, 'mf-ao');
+  svg += M(150, 28, '마그네슘: 육각으로 쌓음', 'b') + M(150, 262, '잘 미끄러지는 면이 한 방향', 'b') + M(150, 281, '두께로 누르면 받아 줄 면이 없다', '');
+  const F = [[400, 92], [512, 92], [512, 204], [400, 204]], G = F.map(([x, y]) => [x + 48, y - 34]);
+  const poly = (a: number[][], c: string) => P(`M${a.map((q) => q.map(n).join(' ')).join(' L')} Z`, c);
+  svg += poly([F[0], G[1], F[2]], 'mf-p1') + poly([F[1], G[0], F[3]], 'mf-p2');
+  for (let i = 0; i < 4; i++) svg += L(F[i][0], F[i][1], F[(i + 1) % 4][0], F[(i + 1) % 4][1], 'mf-ed') + L(G[i][0], G[i][1], G[(i + 1) % 4][0], G[(i + 1) % 4][1], i === 1 || i === 0 ? 'mf-ed' : 'mf-hid') + L(F[i][0], F[i][1], G[i][0], G[i][1], i === 3 ? 'mf-hid' : 'mf-ed');
+  svg += [...F, ...G].map(([x, y]) => C(x, y, 6, 'mf-at')).join('');
+  svg += M(480, 28, '알루미늄: 입방으로 쌓음', 'b') + M(480, 262, '잘 미끄러지는 면이 네 방향', 'b') + M(480, 281, '어디서 눌러도 받아 줄 면이 있다', '');
+  cap = '색칠한 면이 가장 빽빽해서 잘 미끄러지는 면이다. 오른쪽은 네 방향 가운데 둘만 그렸다(주황 실선과 파란 점선). 나머지 원자는 빼고 모서리만 나타냈다.';
+}
+
+if (mode === 'galv') {
+  vb = '0 0 640 290';
+  aria = '소금물에 젖은 마그네슘의 단면 둘. 왼쪽은 철이 적어 겉이 고르게 조금만 녹고, 오른쪽은 철 알갱이마다 수소 거품이 나고 둘레의 마그네슘이 깊이 파인다';
+  const pan = (x: number, bad: boolean) => {
+    let s = R(x, 44, 290, 76, 'mf-water', 4);
+    if (!bad) { s += R(x, 116, 290, 100, 'mf-met', 0); for (let i = 0; i < 5; i++) s += C(x + 40 + i * 52, 160 + (i % 2) * 22, 1.8, 'mf-fe'); s += C(x + 90, 100, 4, 'mf-bub') + C(x + 210, 92, 4, 'mf-bub'); return s; }
+    s += P(`M${x} 116 H${x + 24} Q${x + 44} 176 ${x + 68} 128 H${x + 92} Q${x + 116} 184 ${x + 138} 118 H${x + 154} Q${x + 176} 180 ${x + 200} 128 H${x + 224} Q${x + 246} 172 ${x + 268} 116 H${x + 290} V216 H${x} Z`, 'mf-met');
+    [80, 212].forEach((d) => { s += P(`M${x + d - 13} 126 h26 l-4 16 h-18 Z`, 'mf-fe'); for (let i = 0; i < 6; i++) s += C(x + d - 12 + (i * 11) % 27, 112 - i * 10, 3 + (i % 3), 'mf-bub'); s += A(x + d - 44, 184, 34, -34, 'mf-ao') + A(x + d + 44, 184, -34, -34, 'mf-ao'); });
+    return s;
+  };
+  svg += pan(16, false) + pan(334, true) + M(161, 30, '철이 0.017%보다 적을 때', 'b') + M(479, 30, '문턱을 넘었을 때', 'b');
+  svg += M(161, 238, '겉만 천천히 녹는다', '') + M(479, 238, '철 섬 둘레가 깊이 파인다', '');
+  svg += P('M36 262 h18 l-3 13 h-12 Z', 'mf-fe') + T(62, 274, '철 알갱이') + C(170, 269, 5, 'mf-bub') + T(181, 274, '수소 거품') + A(290, 269, 30, 0, 'mf-ao') + T(328, 274, '마그네슘이 내놓은 전자의 길');
+  cap = '철은 한 톨도 녹지 않는다. 전자를 받아 수소를 만드는 자리를 내줄 뿐이고, 그 값을 둘레의 마그네슘이 치른다. 크기는 과장했다.';
+}
+
+if (mode === 'chloro') {
+  vb = '0 0 640 300';
+  aria = '같은 고리에 다른 원자를 앉힌 두 그림. 왼쪽은 마그네슘이 앉은 엽록소로 받은 빛의 에너지가 이웃 고리로 건너간다. 오른쪽은 철이 앉은 헴으로 산소를 붙들었다 놓는다';
+  const ring = (cx: number, cy: number, t: string, c: string) => {
+    let s = '';
+    for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + (i * Math.PI) / 2, x = cx + 46 * Math.cos(a), y = cy + 46 * Math.sin(a); s += L(cx, cy, x, y, 'mf-bond'); const p = [0, 1, 2, 3, 4].map((k) => { const b = a + Math.PI + (k * 2 * Math.PI) / 5; return `${n(x + a * 0 + 20 * Math.cos(b) + 16 * Math.cos(a))} ${n(y + 20 * Math.sin(b) + 16 * Math.sin(a))}`; }); s += P(`M${p.join(' L')} Z`, 'mf-pyr'); s += C(x - 4 * Math.cos(a), y - 4 * Math.sin(a), 9, 'mf-n') + M(x - 4 * Math.cos(a), y - 4 * Math.sin(a) + 4, 'N', 'mf-sm'); }
+    return s + C(cx, cy, 17, c) + M(cx, cy + 5, t, c === 'mf-y' ? 'b mf-dk' : 'b');
+  };
+  svg += ring(130, 150, 'Mg', 'mf-y') + ring(494, 150, 'Fe', 'mf-o2');
+  svg += P('M20 52 q9 -10 18 0 t18 0 t18 0', 'mf-wave') + A(74, 56, 18, 28, 'mf-ao') + T(20, 34, '빛', 'b');
+  svg += A(216, 150, 84, 0) + T(224, 138, '에너지가', '') + T(224, 172, '이웃으로', '') + `<g opacity="0.45">${C(330, 150, 17, 'mf-y')}${P('M296 116 H364 V184 H296 Z', 'mf-dash')}</g>`;
+  svg += C(486, 66, 10, 'mf-ox') + C(504, 58, 10, 'mf-ox') + L(494, 132, 490, 78, 'mf-lead') + T(522, 60, '산소', 'b') + T(522, 78, '붙들었다 놓는다', 'mf-sm');
+  svg += M(130, 262, '엽록소: 방이 꽉 찬 원자', 'b') + M(130, 282, '에너지를 가로채지 않는다', '') + M(494, 262, '헴: 방이 반쯤 빈 원자', 'b') + M(494, 282, '전자를 주고받을 수 있다', '');
+  cap = '고리의 뼈대만 그렸다. 실제 엽록소에는 긴 꼬리가 달려 있고, 헴의 산소는 고리 면의 위쪽에 붙는다. 같은 의자에 일에 맞는 손님을 앉힌 셈이다.';
+}
+
+if (mode === 'price') {
+  vb = '0 0 640 320';
+  aria = '2020년부터 2025년까지 마그네슘 1톤의 값. 유럽은 2,149에서 2022년 5,206달러까지 올랐다가 2,500달러로 내렸고, 미국은 5,500에서 1만 6,700달러까지 올랐다가 7,100달러로 내렸다';
+  const E = [2149, 5011, 5206, 3240, 2850, 2500], U = [5467, 8223, 16733, 10979, 7760, 7055];
+  const X = (i: number) => 74 + i * 96, Y = (v: number) => 268 - (v / 18000) * 226;
+  [0, 5000, 10000, 15000].forEach((v) => { svg += L(74, Y(v), 570, Y(v), 'mf-grid') + T(66, Y(v) + 5, v ? `${v.toLocaleString('en-US')}` : '0', '', 'end'); });
+  const line = (D: number[], c: string) => P(`M${D.map((v, i) => `${n(X(i))} ${n(Y(v))}`).join(' L')}`, c);
+  svg += line(U, 'mf-lu') + line(E, 'mf-le');
+  U.forEach((v, i) => { svg += R(X(i) - 5, Y(v) - 5, 10, 10, 'mf-pu', 0) + M(X(i) + [0, -18, 0, 22, 4, 0][i], Y(v) - 13, (Math.round(v / 100) * 100).toLocaleString('en-US'), i === 2 ? 'b' : ''); });
+  E.forEach((v, i) => { svg += C(X(i), Y(v), 5.5, 'mf-pe') + M(X(i), Y(v) + (i === 0 ? -13 : 21), v.toLocaleString('en-US'), ''); svg += M(X(i), 304, `${2020 + i}`, 'b'); });
+  svg += T(74, 20, '1톤에 달러', '') + T(X(5) + 14, Y(U[5]) + 5, '미국', 'b') + T(X(5) + 14, Y(E[5]) + 5, '유럽', 'b');
+  cap = '미국 지질조사국의 연평균이고 2025년은 추정이다. 네모와 굵은 줄이 미국 현물, 동그라미와 점선이 유럽 시장이다. 두 줄 사이의 틈이 관세와 끊어진 공급의 값이다.';
+}
+---
+<figure class="alx mf-fig srx">
+  <div class="al-scroll"><svg viewBox={vb} role="img" aria-label={aria}><Fragment set:html={svg} /></svg></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .mf-fig { margin: 1.8rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .mf-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .alx svg text.mf-sm { font-size: 11px; }
+  .alx svg text.mf-dk { fill: #1c1a16; }
+  .mf-ln { stroke: var(--ink-3); } .mf-lead { stroke: var(--ink-3); stroke-dasharray: 3 3; } .mf-grid { stroke: var(--line); }
+  .mf-ar { stroke: var(--ink); stroke-width: 2.2; } .mf-arh { fill: var(--ink); } .mf-ao { stroke: var(--sr-o); stroke-width: 2.6; } .mf-aoh { fill: var(--sr-o); }
+  .mf-a { fill: var(--accent); } .mf-o { fill: var(--sr-o); } .mf-y { fill: var(--sr-y); stroke: var(--ink); stroke-width: 1; } .mf-g { fill: var(--ink-3); }
+  .mf-box { fill: var(--surface-2); stroke: var(--ink-3); } .mf-hi { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+  .mf-num { fill: none; stroke: var(--ink-2); } .mf-loop { fill: none; stroke: var(--ink); stroke-width: 2.2; }
+  .mf-brick { fill: var(--surface-2); stroke: var(--ink-3); } .mf-fire { fill: var(--sr-os); } .mf-flame { fill: var(--sr-o); } .mf-tube { fill: var(--ink-2); } .mf-in { fill: var(--surface); }
+  .mf-bri { fill: var(--ink-3); stroke: var(--ink); stroke-width: .8; } .mf-gate { stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 4 3; } .mf-crown { fill: var(--sr-y); stroke: var(--ink); stroke-width: 1; } .mf-water { fill: var(--accent-soft); stroke: var(--accent); } .mf-cap { fill: var(--ink); }
+  .mf-plane { fill: var(--sr-os); stroke: var(--sr-o); stroke-width: 1.8; fill-opacity: .85; } .mf-p1 { fill: var(--sr-os); stroke: var(--sr-o); stroke-width: 2; fill-opacity: .8; } .mf-p2 { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 3; fill-opacity: .75; }
+  .mf-at { fill: var(--ink-2); stroke: var(--surface); } .mf-ed { stroke: var(--ink-2); stroke-width: 1.5; } .mf-hid { stroke: var(--ink-3); stroke-dasharray: 3 3; }
+  .mf-met { fill: var(--surface-2); stroke: var(--ink-2); stroke-width: 1.4; } .mf-fe { fill: var(--ink); } .mf-bub { fill: var(--surface); stroke: var(--accent); stroke-width: 1.6; }
+  .mf-bond { stroke: var(--ink-2); stroke-width: 1.6; stroke-dasharray: 3 2; } .mf-pyr { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; } .mf-n { fill: var(--surface); stroke: var(--ink-3); } .mf-o2 { fill: var(--sr-os); stroke: var(--sr-o); stroke-width: 3; } .mf-ox { fill: var(--ink-3); }
+  .mf-wave { fill: none; stroke: var(--sr-o); stroke-width: 2.6; } .mf-dash { fill: none; stroke: var(--accent); stroke-dasharray: 5 4; stroke-width: 2; }
+  .mf-lu { fill: none; stroke: var(--sr-o); stroke-width: 3.4; } .mf-le { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-dasharray: 7 4; } .mf-pu { fill: var(--sr-o); stroke: var(--surface); } .mf-pe { fill: var(--accent); stroke: var(--surface); }
+</style>

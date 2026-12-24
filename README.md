@@ -35,7 +35,7 @@
 | 반도체 | [자동차 칩과 MCU](https://loong-kid.github.io/industry-books/autochip/) | 창문을 올리는 10센트 칩에서 스스로 달리는 두뇌까지, 차를 움직이는 작은 컴퓨터 50년 |
 | 반도체 | [아날로그와 전력관리 칩](https://loong-kid.github.io/industry-books/analog/) | 밥 와이들러의 증폭기에서 GPU 심장의 1,000암페어까지, 작아지지 않는 칩 60년 |
 | 반도체 | [HDD와 낸드의 역사](https://loong-kid.github.io/industry-books/storage/) | 자기 원판에서 400층 낸드까지, 저장장치 70년 |
-| 광물과 금속 | [광산에서 금속까지](https://loong-kid.github.io/industry-books/mining/) | 광물 개요. 돌 1톤에서 금속 1톤까지, 그리고 원소 38개의 지도 |
+| 광물과 금속 | [광산에서 금속까지](https://loong-kid.github.io/industry-books/mining/) | 광물 개요. 돌 1톤에서 금속 1톤까지, 그리고 원소 39개의 지도 |
 | 광물과 금속 | [지질학](https://loong-kid.github.io/industry-books/geology/) | 바탕 지질학. 왜 거기에 묻혀 있나, 북한산 화강암이 들려주는 46억 년 |
 | 광물과 금속 | [유리와 모래](https://loong-kid.github.io/industry-books/glass/) | 1kg에 6센트인 모래가 수백 달러의 유리가 되기까지 |
 | 광물과 금속 | [점토와 세라믹](https://loong-kid.github.io/industry-books/ceramics/) | 1kg에 38센트인 흙이 접시와 변기와 콘덴서가 되기까지 |
@@ -44,6 +44,7 @@
 | 광물과 금속 | [석회석과 시멘트](https://loong-kid.github.io/industry-books/cement/) | 1kg에 92원짜리 돌이 인류가 만든 물건의 절반이 되기까지 |
 | 광물과 금속 | [형석과 불소](https://loong-kid.github.io/industry-books/fluorspar/) | 3만 원어치 돌이 배터리와 에어컨과 칩을 멈춘다 |
 | 광물과 금속 | [구리](https://loong-kid.github.io/industry-books/copper/) | 전기가 지나가는 금속, 1만 년과 다음 10년 |
+| 광물과 금속 | [마그네슘](https://loong-kid.github.io/industry-books/magnesium/) | 바다에 가득한 금속을 왜 세계는 중국의 한 고을에 맡겼나 |
 | 광물과 금속 | [알루미늄](https://loong-kid.github.io/industry-books/aluminum/) | 고체가 된 전기, 은보다 비쌌던 금속에서 캔까지 |
 | 광물과 금속 | [금](https://loong-kid.github.io/industry-books/gold/) | 녹슬지 않는 돈, 3,300톤의 광산과 22만 톤의 장부 |
 | 광물과 금속 | [티타늄](https://loong-kid.github.io/industry-books/titanium/) | 흔한데 비싼 금속, 흰 가루 980만 톤과 금속 37만 톤 |
