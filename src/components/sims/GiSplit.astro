@@ -1,0 +1,75 @@
+---
+// 게임 산업의 역사: 플레이어가 낸 만 원을 시대마다 누가 나누었나.
+---
+<div class="sim" id="gsp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>만 원은 누구에게 갔나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gsp-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>파는 가게의 몫(%)<output id="gsp-s-out"></output><input id="gsp-s" type="range" min="0" max="50" step="0.1" value="25" /></label>
+      <label>플랫폼의 몫(%)<output id="gsp-f-out"></output><input id="gsp-f" type="range" min="0" max="50" step="0.1" value="18.8" /></label>
+      <label>물건을 찍고 나르는 값(%)<output id="gsp-m-out"></output><input id="gsp-m" type="range" min="0" max="40" step="0.1" value="3.8" /></label>
+      <label>광고 · 반품처럼 팔기 위해 쓰는 값(%)<output id="gsp-u-out"></output><input id="gsp-u" type="range" min="0" max="60" step="0.1" value="7.5" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 210" role="img" aria-label="만 원을 네 몫과 만드는 쪽의 몫으로 나눈 막대"><g id="gsp-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>만드는 쪽에 남는 돈</span><strong id="gsp-r"></strong></div>
+      <div><span>플랫폼이 가져간 돈</span><strong id="gsp-p"></strong></div>
+      <div><span>만드는 쪽이 1억 원을 모으려면</span><strong id="gsp-n"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"1997년 카트리지"와 "1997년 CD"를 견주자. 가게의 몫은 같다. 무엇이 줄어 만드는 쪽의 몫이 두 배 넘게 되었나?</li>
+      <li>"스팀"에는 가게도 공장도 없다. 만드는 쪽의 몫이 70%로 뛴다. 그런데 이 돈으로 <strong>알리는 일까지</strong> 해야 한다. 마지막 막대를 30%까지 올려 보자.</li>
+      <li>"모바일, 광고로 모음"에서 플랫폼 몫을 30%에서 20%로 내려 보자. 만드는 쪽의 몫은 몇 배가 되나?</li>
+    </ol>
+  </div>
+  <p class="sim-assume">1997년은 CIBC 오펜하이머의 원가표, 2010년은 온라이브의 추정(가게 25%, 플랫폼 7달러, 반품 7달러, 배급사 절반 가까이)에서 옮긴 비율이다. 스팀은 기본 수수료 30%만 넣었다. 모바일의 광고비 35%는 보기로 든 가정이다. 만드는 쪽은 개발사와 배급사를 합친 것이고 세금은 뺐다.</p>
+</div>
+<style is:global>
+  #gsp-sim svg { width: 100%; height: auto; display: block; }
+  #gsp-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #gsp-sim svg { min-width: 540px; } }
+  #gsp-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #gsp-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #gsp-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #gsp-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gsp-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #gsp-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gsp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('gsp-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['s', 'f', 'm', 'u'];
+    const box = root.querySelector('.gsp-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['1997년 카트리지', [25, 31.7, 20, 5]], ['1997년 CD', [25, 18.8, 3.8, 7.5]], ['2010년 상자 게임', [25, 11.7, 6.6, 11.7]], ['스팀', [0, 30, 0, 0]], ['모바일, 광고로 모음', [0, 30, 0, 35]]]);
+    function upd() {
+      const v = IDS.map(val), r = Math.max(0, 100 - v.reduce((a, b) => a + b, 0)); IDS.forEach((k, i) => ($(k + '-out').textContent = `${num(v[i], 1)}%`)); g.innerHTML = '';
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const ln = (a: number, b: number, c: number, d: number, s = 'var(--line)', w = 1, dash = '') => add('line', { x1: a, y1: b, x2: c, y2: d, style: `stroke:${s};stroke-width:${w};${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const bar = (x: number, y: number, w: number, h: number, c: string, o = 1) => add('rect', { x, y, width: Math.max(0, w), height: Math.max(0, h), rx: 2, style: `fill:${c};opacity:${o}` });
+      const N = ['가게', '플랫폼', '물건', '팔기', '만드는 쪽'], V = [...v, r], tot = V.reduce((a, b) => a + b, 0), C = ['var(--ink-3)', 'var(--accent)', 'var(--accent)', 'var(--ink-3)', '#d9730d'], Op = [0.55, 1, 0.45, 0.3, 1]; let x = 20;
+      tx(20, 26, '플레이어가 낸 10,000원', 'start', 'big');
+      V.forEach((q, i) => { const w = q / tot * 580; bar(x, 42, Math.max(0, w - 2), 56, C[i], Op[i]); x += w; });
+      V.forEach((q, i) => { const px = 20 + i * 118; bar(px, 124, 12, 12, C[i], Op[i]); tx(px + 18, 135, N[i], 'start', 'big'); tx(px + 18, 154, `${num(q * 100 * (100 / Math.max(100, tot)))}원`); });
+      tx(20, 192, r === 0 ? '남는 것이 없다. 팔수록 손해다.' : `만드는 쪽은 ${num(r * 100)}원을 받는다.`, 'start', 'big');
+      $('r').textContent = `${num(r * 100)}원`; $('p').textContent = `${num(v[1] * 100)}원`; $('n').textContent = r > 0 ? `만 원짜리 ${num(1e8 / (r * 100))}개` : '아무리 팔아도 안 된다';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

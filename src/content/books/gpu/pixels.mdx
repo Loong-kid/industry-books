@@ -8,9 +8,15 @@ goals:
   - "해상도 · 프레임률로 1초에 칠해야 하는 픽셀 수(필레이트)를 셈할 수 있다"
   - "파이프라인의 어느 단계가 언제 하드웨어로 옮겨 갔는지 안다"
 status: draft
-updated: 2026-12-17
+updated: 2026-12-24
 asOf: 2026-12-17
 ---
+
+1995년 무렵까지 집에서 하던 게임은 대부분 평평했다. 미리 그린 그림을 붙이거나, 「울펜슈타인 3D」처럼 평평한 지도에서 벽까지의 거리를 재어 입체처럼 보이게 했다. 1996년 「퀘이크」가 세계를 통째로 삼각형 같은 면으로 만들자 할 일이 달라졌다.[^g-quake] 이제 화면은 **붙이는 것이 아니라 셈하는 것**이다. 얼마나 셈해야 하는지 먼저 느껴 보자.
+
+<GiFill />
+
+"퀘이크, 1996년"에서 화면만 640×480으로 키우면 CPU가 할 수 있는 일의 세 배가 넘는다. 점을 칠하는 일은 단순하고, 점끼리 서로 기다릴 필요가 없다. 떼어 내기 좋은 일이다. 그림이 평평하던 때부터 여기까지 온 네 걸음은 [1장](../overview/)의 그림에, 게임 쪽 이야기는 [평면에서 입체로](../../game/to-3d/)에 있다.
 
 GPU의 역사는 하나의 파이프라인을 따라 하드웨어가 거꾸로 올라온 역사다. 1990년대 중반 PC의 3D 카드는 맨 끝, 픽셀을 칠하는 일만 맡았다. 1999년 지포스 256이 그 앞의 정점 계산을 가져왔다. 2001년부터는 각 단계를 프로그래머가 짠 작은 프로그램, 셰이더로 바꿀 수 있게 됐다. 2006년에는 모든 단계가 같은 계산 장치를 나눠 쓰게 됐다. 그래서 이 파이프라인을 먼저 알아야 뒤의 30년이 읽힌다.
 
@@ -136,6 +142,7 @@ $$
   why="네 칸 벡터에 4×4 행렬을 곱하면 결과 네 칸마다 곱셈 4번씩, 모두 16번이다. 덧셈은 12번이다."
 />
 
+[^g-quake]: Wikipedia, "Quake (video game)"(1996년 6월, 완전한 3D. 1997년 1월 GLQuake). https://en.wikipedia.org/wiki/Quake_(video_game)
 [^catmull]: Wikipedia, "Edwin Catmull"(1974 유타대 박사 논문, 텍스처 매핑 · Z 버퍼, 슈트라서가 8개월 먼저 Z 버퍼 기술). https://en.wikipedia.org/wiki/Edwin_Catmull
 [^utah]: University of Utah, J. Willard Marriott Digital Library, Edwin Catmull, "A subdivision algorithm for computer display of curved surfaces"(1974, 사진을 곡면 조각에 매핑). https://collections.lib.utah.edu/details?id=2111909
 [^voodoo]: TechPowerUp GPU Database, "3dfx Voodoo Graphics 4 MB"(1996, 500nm, 135mm², 코어 · 메모리 50MHz, TMU 1 · ROP 1). https://techpowerup.com/gpu-specs/voodoo-graphics-4-mb.c3570

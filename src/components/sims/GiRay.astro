@@ -1,0 +1,80 @@
+---
+// 게임 산업의 역사: 광선 던지기로 평면 지도를 입체로 그리는 방법.
+---
+<div class="sim" id="gra-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>평면 지도로 만든 3D</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gra-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>바라보는 방향(도)<output id="gra-a-out"></output><input id="gra-a" type="range" min="0" max="359" step="1" value="20" /></label>
+      <label>서 있는 자리(왼쪽에서 오른쪽)<output id="gra-x-out"></output><input id="gra-x" type="range" min="1.4" max="9.6" step="0.05" value="3" /></label>
+      <label>쏘는 광선의 수<output id="gra-n-out"></output><input id="gra-n" type="range" min="8" max="160" step="1" value="80" /></label>
+      <label>한눈에 보는 각도(도)<output id="gra-v-out"></output><input id="gra-v" type="range" min="30" max="110" step="1" value="66" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 640 262" role="img" aria-label="왼쪽은 위에서 본 지도와 광선, 오른쪽은 광선의 거리로 세운 벽"><g id="gra-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>한 장면에 잰 거리의 수</span><strong id="gra-r"></strong></div>
+      <div><span>점마다 셈할 때와 견주면</span><strong id="gra-p"></strong></div>
+      <div><span>한가운데 벽까지의 거리</span><strong id="gra-d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>방향을 천천히 돌려 보자. 왼쪽은 평면 지도인데 오른쪽은 방 안을 둘러보는 것 같다. 벽의 높이는 <strong>거리의 역수</strong>일 뿐이다.</li>
+      <li>"거친 광선"과 "촘촘한 광선"을 견주자. 광선 하나가 세로줄 하나를 맡는다. 화면의 점이 아니라 <strong>세로줄의 수만큼만</strong> 셈하면 된다.</li>
+      <li>이 방법으로 위를 올려다보거나 방 위에 방을 얹을 수 있을까? 지도가 평면이라 안 된다. 그것을 풀려면 삼각형이 필요하다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">「울펜슈타인 3D」가 쓴 광선 던지기의 원리를 단순하게 옮겼다. 벽은 바둑판 칸에 맞추어 서 있고 높이가 모두 같다. 견준 화면은 가로 320점, 세로 200점이다.</p>
+</div>
+<style is:global>
+  #gra-sim svg { width: 100%; height: auto; display: block; }
+  #gra-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #gra-sim svg { min-width: 540px; } }
+  #gra-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #gra-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #gra-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #gra-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gra-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #gra-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gra-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('gra-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['a', 'x', 'n', 'v'];
+    const box = root.querySelector('.gra-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['방 안을 보기', [20, 3, 80, 66]], ['기둥 사이', [335, 4.5, 80, 66]], ['거친 광선', [20, 3, 16, 66]], ['촘촘한 광선', [20, 3, 160, 66]]]);
+    const MAP = ['###########', '#.........#', '#..#...#..#', '#......#..#', '#..#......#', '#.....##..#', '#.........#', '###########'];
+    function upd() {
+      const a = val('a'), px = val('x'), n = val('n'), fv = val('v'), py = 6.4, R = Math.PI / 180; $('a-out').textContent = `${a}도`; $('x-out').textContent = num(px, 1); $('n-out').textContent = `${n}개`; $('v-out').textContent = `${fv}도`; g.innerHTML = '';
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const ln = (a: number, b: number, c: number, d: number, s = 'var(--line)', w = 1, dash = '') => add('line', { x1: a, y1: b, x2: c, y2: d, style: `stroke:${s};stroke-width:${w};${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const bar = (x: number, y: number, w: number, h: number, c: string, o = 1) => add('rect', { x, y, width: Math.max(0, w), height: Math.max(0, h), rx: 2, style: `fill:${c};opacity:${o}` });
+      const c = 24, ox = 8, oy = 34, solid = (x: number, y: number) => (MAP[Math.floor(y)]?.[Math.floor(x)] ?? '#') === '#';
+      tx(8, 20, '위에서 본 지도', 'start', 'big'); tx(300, 20, '플레이어가 보는 화면', 'start', 'big');
+      MAP.forEach((r, y) => [...r].forEach((q, x) => add('rect', { x: ox + x * c, y: oy + y * c, width: c - 1, height: c - 1, style: q === '#' ? 'fill:var(--ink-3)' : 'fill:none;stroke:var(--line)' })));
+      const VX = 300, VY = 34, VW = 330, VH = 192; bar(VX, VY, VW, VH / 2, 'var(--ink-3)', 0.12); bar(VX, VY + VH / 2, VW, VH / 2, 'var(--ink-3)', 0.28); let mid = 0;
+      for (let i = 0; i < n; i++) { const th = (a - fv / 2 + fv * (i + 0.5) / n) * R, dx = Math.cos(th), dy = -Math.sin(th) * -1; let d = 0, side = 0, X = Math.floor(px), Y = Math.floor(py); const sx = dx > 0 ? 1 : -1, sy = dy > 0 ? 1 : -1, tx1 = Math.abs(1 / (dx || 1e-9)), ty1 = Math.abs(1 / (dy || 1e-9)); let mX = (dx > 0 ? X + 1 - px : px - X) * tx1, mY = (dy > 0 ? Y + 1 - py : py - Y) * ty1;
+        for (let k = 0; k < 60; k++) { if (mX < mY) { d = mX; mX += tx1; X += sx; side = 0; } else { d = mY; mY += ty1; Y += sy; side = 1; } if (solid(X + 0.5, Y + 0.5)) break; }
+        if (i % Math.max(1, Math.round(n / 40)) === 0) ln(ox + px * c, oy + py * c, ox + (px + dx * d) * c, oy + (py + dy * d) * c, '#d9730d', 0.8);
+        const pd = d * Math.cos(th - a * R), H = Math.min(VH, VH * 0.95 / Math.max(0.25, pd)); if (i === Math.floor(n / 2)) mid = pd; add('rect', { x: VX + i * VW / n, y: VY + (VH - H) / 2, width: VW / n + 0.4, height: H, style: `fill:var(--accent);opacity:${(side ? 0.62 : 1) * Math.max(0.35, 1 - pd / 14)}` }); }
+      dot(ox + px * c, oy + py * c, 6, '#d9730d'); tx(300, 248, '가까운 벽은 높고 먼 벽은 낮다. 옆을 향한 벽은 조금 어둡게 칠했다.');
+      $('r').textContent = `${n}번`; $('p').textContent = `6만 4천 번의 ${num(64000 / n)}분의 1`; $('d').textContent = `${num(mid, 1)}칸`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

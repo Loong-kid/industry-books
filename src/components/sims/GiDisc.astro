@@ -1,0 +1,75 @@
+---
+// 게임 산업의 역사: 카트리지와 CD에서 주문이 빗나갔을 때의 손익.
+---
+<div class="sim" id="gdi-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>몇 장을 찍을 것인가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gdi-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>미리 주문한 양(만 장)<output id="gdi-q-out"></output><input id="gdi-q" type="range" min="1" max="50" step="1" value="10" /></label>
+      <label>실제로 찾는 사람(만 명)<output id="gdi-d-out"></output><input id="gdi-d" type="range" min="1" max="50" step="1" value="5" /></label>
+      <label>한 장에 먼저 내는 돈(달러)<output id="gdi-t-out"></output><input id="gdi-t" type="range" min="5" max="40" step="0.5" value="12" /></label>
+      <label>가게에 넘기는 값(달러)<output id="gdi-w-out"></output><input id="gdi-w" type="range" min="20" max="60" step="1" value="30" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 226" role="img" aria-label="들어온 돈과 나간 돈, 남은 돈"><g id="gdi-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>개발비까지 뺀 손익</span><strong id="gdi-z"></strong></div>
+      <div><span>팔리지 않은 것에 묶인 돈</span><strong id="gdi-l"></strong></div>
+      <div><span>모자라서 못 판 매출</span><strong id="gdi-m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"CD, 절반만 팔림"과 "카트리지, 절반만 팔림"을 견주자. 같은 실수인데 손해가 <strong>세 배</strong>다.</li>
+      <li>"카트리지, 겁먹고 조금"은 재고가 없는 대신 팔 기회를 놓친다. 카트리지는 다시 찍는 데 50일쯤 걸려 유행이 지나간다.</li>
+      <li>CD에서 주문을 줄이고 찾는 사람을 늘려 보자. CD는 2주면 다시 찍으므로 처음부터 많이 걸 까닭이 없다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">한 장에 먼저 내는 돈과 넘기는 값은 1997년 CIBC 오펜하이머의 원가표(플레이스테이션 12달러와 30달러, 닌텐도 64 34달러와 45달러)다. 개발비는 100만 달러로 놓았다. 다시 찍어 파는 것과 떨이는 넣지 않았다.</p>
+</div>
+<style is:global>
+  #gdi-sim svg { width: 100%; height: auto; display: block; }
+  #gdi-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #gdi-sim svg { min-width: 540px; } }
+  #gdi-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #gdi-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #gdi-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #gdi-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gdi-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #gdi-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gdi-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('gdi-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['q', 'd', 't', 'w'];
+    const box = root.querySelector('.gdi-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['CD, 절반만 팔림', [10, 5, 12, 30]], ['카트리지, 절반만 팔림', [10, 5, 34, 45]], ['카트리지, 딱 맞힘', [10, 10, 34, 45]], ['카트리지, 겁먹고 조금', [3, 10, 34, 45]]]);
+    function upd() {
+      const q = val('q'), d = val('d'), t = val('t'), w = val('w'); $('q-out').textContent = `${q}만 장`; $('d-out').textContent = `${d}만 명`; $('t-out').textContent = `${num(t, 1)}달러`; $('w-out').textContent = `${w}달러`; g.innerHTML = '';
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const ln = (a: number, b: number, c: number, d: number, s = 'var(--line)', w = 1, dash = '') => add('line', { x1: a, y1: b, x2: c, y2: d, style: `stroke:${s};stroke-width:${w};${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const bar = (x: number, y: number, w: number, h: number, c: string, o = 1) => add('rect', { x, y, width: Math.max(0, w), height: Math.max(0, h), rx: 2, style: `fill:${c};opacity:${o}` });
+      const s = Math.min(q, d), inn = s * w, out = q * t, dev = 100, z = inn - out - dev, S = 400 / Math.max(inn, out + dev), M = (v: number) => `${num(Math.abs(v))}만 달러`;
+      tx(110, 44, '들어온 돈', 'end', 'big'); bar(120, 24, inn * S, 32, 'var(--accent)'); tx(128 + inn * S, 45, M(inn));
+      tx(110, 100, '나간 돈', 'end', 'big'); bar(120, 80, s * t * S, 32, 'var(--ink-3)', 0.5); bar(120 + s * t * S, 80, (q - s) * t * S, 32, '#d9730d'); bar(120 + out * S, 80, dev * S, 32, 'var(--ink-3)', 0.85); tx(128 + (out + dev) * S, 101, M(out + dev));
+      bar(120, 134, 11, 11, 'var(--ink-3)', 0.5); tx(136, 144, '팔린 것에 낸 돈'); bar(250, 134, 11, 11, '#d9730d'); tx(266, 144, '안 팔린 것에 낸 돈'); bar(400, 134, 11, 11, 'var(--ink-3)', 0.85); tx(416, 144, '개발비');
+      tx(20, 188, z >= 0 ? `${M(z)}를 벌었다` : `${M(z)}를 잃었다`, 'start', 'big'); tx(20, 210, `본전을 하려면 이 주문량에서 ${num((out + dev) / w, 1)}만 장이 팔려야 한다.`);
+      $('z').textContent = `${z >= 0 ? '+' : '−'}${M(z)}`; $('l').textContent = q > s ? M((q - s) * t) : '없다'; $('m').textContent = d > q ? M((d - q) * w) : '없다';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

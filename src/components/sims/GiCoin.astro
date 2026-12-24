@@ -1,0 +1,75 @@
+---
+// 게임 산업의 역사: 오락기 한 대가 본전을 뽑는 데 걸리는 시간.
+---
+<div class="sim" id="gco-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>오락기 한 대의 셈</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gco-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>기계 값(달러)<output id="gco-c-out"></output><input id="gco-c" type="range" min="500" max="6000" step="100" value="2500" /></label>
+      <label>한 판이 끝나는 시간(분)<output id="gco-m-out"></output><input id="gco-m" type="range" min="0.5" max="15" step="0.5" value="2" /></label>
+      <label>하루에 사람이 붙어 있는 시간<output id="gco-h-out"></output><input id="gco-h" type="range" min="1" max="14" step="0.5" value="8" /></label>
+      <label>장소를 빌려준 가게의 몫(%)<output id="gco-s-out"></output><input id="gco-s" type="range" min="0" max="70" step="5" value="50" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="주마다 쌓이는 기계 주인의 몫과 기계 값"><g id="gco-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>한 주에 들어온 동전</span><strong id="gco-w"></strong></div>
+      <div><span>기계 주인이 본전을 뽑는 때</span><strong id="gco-p"></strong></div>
+      <div><span>한 해 뒤 기계 주인에게 남은 돈</span><strong id="gco-y"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"보통 기계"에서 한 판을 2분에서 6분으로 늘려 보자. 손님은 더 만족하는데 본전은 언제로 밀리나?</li>
+      <li>"잘하는 손님"은 25센트로 오래 버틴다. 오락실 게임이 <strong>점점 어려워지는 까닭</strong>이 여기 있다.</li>
+      <li>"가게 주인이 직접"에서는 몫을 나누지 않는다. 얼마나 빨라지나?</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 한 판에 25센트, 한 주는 7일이다. 전기와 수리, 새 게임이 나오면 손님이 줄어드는 것은 넣지 않았다. 기계 주인과 장소가 반씩 나누는 것은 당시의 흔한 관행으로 놓은 가정이다.</p>
+</div>
+<style is:global>
+  #gco-sim svg { width: 100%; height: auto; display: block; }
+  #gco-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #gco-sim svg { min-width: 540px; } }
+  #gco-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #gco-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #gco-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #gco-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gco-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #gco-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gco-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('gco-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['c', 'm', 'h', 's'];
+    const box = root.querySelector('.gco-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['보통 기계', [2500, 2, 8, 50]], ['잘하는 손님', [2500, 6, 8, 50]], ['가게 주인이 직접', [2500, 2, 8, 0]], ['한산한 자리', [2500, 2, 3, 50]]]);
+    function upd() {
+      const c = val('c'), m = val('m'), h = val('h'), s = val('s') / 100; $('c-out').textContent = `${num(c)}달러`; $('m-out').textContent = `${num(m, 1)}분`; $('h-out').textContent = `${num(h, 1)}시간`; $('s-out').textContent = `${num(s * 100)}%`; g.innerHTML = '';
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const ln = (a: number, b: number, c: number, d: number, s = 'var(--line)', w = 1, dash = '') => add('line', { x1: a, y1: b, x2: c, y2: d, style: `stroke:${s};stroke-width:${w};${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const bar = (x: number, y: number, w: number, h: number, c: string, o = 1) => add('rect', { x, y, width: Math.max(0, w), height: Math.max(0, h), rx: 2, style: `fill:${c};opacity:${o}` });
+      const W = h * 60 / m * 0.25 * 7, own = W * (1 - s), wk = c / own, X = (w: number) => 70 + w / 52 * 520, mx = Math.max(c * 1.25, own * 52), Y = (v: number) => 205 - v / mx * 170;
+      ln(70, 205, 590, 205); [0, 13, 26, 39, 52].forEach((w) => tx(X(w), 223, `${w}주`, 'middle')); tx(330, 243, '기계를 들인 뒤 지난 시간', 'middle');
+      ln(70, Y(c), 590, Y(c), 'var(--ink-3)', 1.6, '6 4'); tx(588, Y(c) - 6, `기계 값 ${num(c)}달러`, 'end');
+      poly([[X(0), Y(0)], [X(52), Y(own * 52)]], 'var(--accent)', 3); if (wk <= 52) { dot(X(wk), Y(c), 7, '#d9730d'); tx(X(wk) + (wk > 40 ? -12 : 12), Y(c) + 20, `${num(wk, 1)}주`, wk > 40 ? 'end' : 'start', 'big'); }
+      tx(62, 40, '쌓인 돈', 'end');
+      $('w').textContent = `${num(W)}달러(${num(h * 60 / m * 7)}판)`; $('p').textContent = wk > 520 ? '10년이 넘는다' : `${num(wk, 1)}주`; $('y').textContent = `${num(own * 52 - c)}달러`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

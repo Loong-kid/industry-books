@@ -36,6 +36,7 @@
 //  magne — 책 전체를 관통하는 사례 "마그네슘 1kg 계산서" 에 이 장이 보태는 칸 (마그네슘 책)
 //  glass — 책 전체를 관통하는 사례 "유리 1kg의 값" 에 이 장이 보태는 칸 (유리와 모래 책)
 //  alloy — 책 전체를 관통하는 사례 "철 1kg의 갈림길" 에 이 장이 보태는 칸 (합금 책)
+//  coin — 책 전체를 관통하는 사례 "만 원의 행방" 에 이 장이 보태는 줄 (게임 산업의 역사)
 //  syringe — 책 전체를 관통하는 사례 "주사기 한 대의 계산서" 에 이 장이 보태는 줄 (바이오 의약품 개요)
 //  pill — 책 전체를 관통하는 사례 "알약 한 알의 계산서" 에 이 장이 보태는 줄 (화학 의약품 개요)
 //  beam — 책 전체를 관통하는 사례 "빛 한 줄기 계산서" 에 이 장이 보태는 줄 (전자기학 책)
@@ -57,7 +58,7 @@
 //  dia     — 책 전체를 관통하는 사례 "두 사람의 하루" 에 이 장이 보태는 줄 (당뇨 치료제의 역사 책)
 //  onco    — 책 전체를 관통하는 사례 "폐암 4기의 시간표" 에 이 장이 보태는 줄 (암 치료제의 역사 책)
 //  cell    — 책 전체를 관통하는 사례 "살아 있는 세포 계산서" 에 이 장이 보태는 칸 (홀로토모그래피 책)
-interface Props { kind: 'qday' | 'pend' | 'beam' | 'pill' | 'syringe' | 'dft' | 'clay' | 'hund' | 'dia' | 'onco' | 'magne' | 'glass' | 'lock' | 'plant' | 'reactor' | 'grid' | 'ess' | 'solar' | 'lng' | 'pnp' | 'matrix' | 'compound' | 'mine' | 'copper' | 'aluminum' | 'drone' | 'galois' | 'sets' | 'gold' | 'titanium' | 'cobalt' | 'chromium' | 'manganese' | 'scaling' | 'dram' | 'cpu' | 'gpu' | 'storage' | 'hbm' | 'mobile' | 'accel' | 'network' | 'analog' | 'scandium' | 'iridium' | 'alloy' | 'strontium' | 'gallium' | 'germanium' | 'indium' | 'phosphorus' | 'uranium' | 'neodymium' | 'molybdenum' | 'tungsten' | 'cerium' | 'lithium' | 'nickel' | 'silver' | 'zinc' | 'lead' | 'tin' | 'antimony' | 'silicon' | 'iron' | 'beryllium' | 'cell' | 'cathode' | 'circuit' | 'years' | 'rock' | 'gem' | 'cement' | 'fluor' | 'potassium' | 'wireless' | 'autochip' | 'money' | 'check' | 'note' | 'summary'; title?: string }
+interface Props { kind: 'qday' | 'pend' | 'beam' | 'pill' | 'syringe' | 'coin' | 'dft' | 'clay' | 'hund' | 'dia' | 'onco' | 'magne' | 'glass' | 'lock' | 'plant' | 'reactor' | 'grid' | 'ess' | 'solar' | 'lng' | 'pnp' | 'matrix' | 'compound' | 'mine' | 'copper' | 'aluminum' | 'drone' | 'galois' | 'sets' | 'gold' | 'titanium' | 'cobalt' | 'chromium' | 'manganese' | 'scaling' | 'dram' | 'cpu' | 'gpu' | 'storage' | 'hbm' | 'mobile' | 'accel' | 'network' | 'analog' | 'scandium' | 'iridium' | 'alloy' | 'strontium' | 'gallium' | 'germanium' | 'indium' | 'phosphorus' | 'uranium' | 'neodymium' | 'molybdenum' | 'tungsten' | 'cerium' | 'lithium' | 'nickel' | 'silver' | 'zinc' | 'lead' | 'tin' | 'antimony' | 'silicon' | 'iron' | 'beryllium' | 'cell' | 'cathode' | 'circuit' | 'years' | 'rock' | 'gem' | 'cement' | 'fluor' | 'potassium' | 'wireless' | 'autochip' | 'money' | 'check' | 'note' | 'summary'; title?: string }
 const { kind, title } = Astro.props;
 const defaults = {
   qday: 'Q-Day 계산서',
@@ -105,6 +106,7 @@ const defaults = {
   beam: '빛 한 줄기 계산서',
   pill: '알약 한 알의 계산서',
   syringe: '주사기 한 대의 계산서',
+  coin: '만 원의 행방',
   dft: '규소 한 칸 계산서',
   strontium: '탄산스트론튬 1톤 계산서',
   gallium: '갈륨 1kg 계산서',
@@ -174,6 +176,7 @@ const icons = {
   analog: 'M2 11.2h3.4L8 4l4.2 15L15.4 8l1.7 3.2H22v1.7h-5.9l-.6-1.1L12 24 7.9 9.2l-1.2 3.7H2z',
   network: 'M9 3h6v5H9zM2 16h6v5H2zM9 16h6v5H9zM16 16h6v5h-6zM11.3 8h1.4v3.3h7v4.7h-1.4v-3.3h-5.6v3.3h-1.4v-3.3H5.7v3.3H4.3v-4.7h7z',
   iridium: 'M12 3l7 4v8l-7 4-7-4V7zM5 7l7 4 7-4M12 11v8',
+  coin: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM7.5 8.5l2 7 2.5-6 2.5 6 2-7M7 12h10',
   syringe: 'M15 3l6 6M18 6l-3 3M8 10l6 6 4-4-6-6zM8 10l-2 2v4l2 2h2l4-2M7 17l-4 4M10 8l2 2',
   pill: 'M5.5 18.5a4.2 4.2 0 0 1 0-6l7-7a4.2 4.2 0 0 1 6 6l-7 7a4.2 4.2 0 0 1-6 0M9 9l6 6',
   beam: 'M4 4v16M8 12c1.6-7 3.2-7 4.8 0s3.2 7 4.8 0M17.6 12h3',

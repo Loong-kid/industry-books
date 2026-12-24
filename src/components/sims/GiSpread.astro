@@ -1,0 +1,74 @@
+---
+// 게임 산업의 역사: 친구가 친구를 부르는 게임이 퍼지고 식는 곡선.
+---
+<div class="sim" id="gsr-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>친구가 친구를 부르면</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gsr-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>한 사람이 불러오는 친구 수<output id="gsr-k-out"></output><input id="gsr-k" type="range" min="0" max="3" step="0.05" value="1.4" /></label>
+      <label>첫날 들어온 사람(만 명)<output id="gsr-s-out"></output><input id="gsr-s" type="range" min="0.5" max="50" step="0.5" value="2" /></label>
+      <label>좋아할 만한 사람 모두(만 명)<output id="gsr-m-out"></output><input id="gsr-m" type="range" min="100" max="3000" step="50" value="1500" /></label>
+      <label>질리기까지의 날<output id="gsr-t-out"></output><input id="gsr-t" type="range" min="3" max="60" step="1" value="14" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 260" role="img" aria-label="날마다 게임을 하는 사람의 수"><g id="gsr-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>모두 산 사람</span><strong id="gsr-n"></strong></div>
+      <div><span>가장 붐빈 날</span><strong id="gsr-p"></strong></div>
+      <div><span>그 뒤 사람이 10분의 1로 줄기까지</span><strong id="gsr-h"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"혼자 하는 게임"과 "넷이 하는 게임"은 첫날이 같다. 불러오는 친구 수가 <strong>1을 넘느냐</strong>가 모든 것을 가른다.</li>
+      <li>"유명 방송인이 크게"는 첫날이 스무 배인데 불러오는 친구가 적다. 어느 쪽이 더 많이 팔리나?</li>
+      <li>"넷이 하는 게임"에서 질리기까지의 날을 14에서 40으로 늘려 보자. 모두 산 사람 수는 거의 그대로다. 달라지는 것은 무엇인가?</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 병이 퍼지는 셈법을 빌렸다. 하는 사람은 질릴 때까지 정한 수의 친구를 부르고, 이미 산 사람을 부르면 헛일이 된다. 업데이트, 할인, 소문 밖의 광고는 넣지 않았다.</p>
+</div>
+<style is:global>
+  #gsr-sim svg { width: 100%; height: auto; display: block; }
+  #gsr-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #gsr-sim svg { min-width: 540px; } }
+  #gsr-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #gsr-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #gsr-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #gsr-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gsr-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #gsr-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gsr-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('gsr-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['k', 's', 'm', 't'];
+    const box = root.querySelector('.gsr-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['넷이 하는 게임', [1.6, 2, 1500, 14]], ['혼자 하는 게임', [0.4, 2, 1500, 14]], ['유명 방송인이 크게', [0.4, 40, 1500, 14]], ['오래 가는 게임', [1.6, 2, 1500, 40]]]);
+    function upd() {
+      const k = val('k'), s = val('s'), m = val('m'), t = val('t'); $('k-out').textContent = `${num(k, 2)}명`; $('s-out').textContent = `${num(s, 1)}만 명`; $('m-out').textContent = `${num(m)}만 명`; $('t-out').textContent = `${t}일`; g.innerHTML = '';
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const ln = (a: number, b: number, c: number, d: number, s = 'var(--line)', w = 1, dash = '') => add('line', { x1: a, y1: b, x2: c, y2: d, style: `stroke:${s};stroke-width:${w};${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const bar = (x: number, y: number, w: number, h: number, c: string, o = 1) => add('rect', { x, y, width: Math.max(0, w), height: Math.max(0, h), rx: 2, style: `fill:${c};opacity:${o}` });
+      let S = m - s, I = s, tot = s; const A = [I]; for (let i = 0; i < 365 * 4; i++) { const nw = Math.min(S, k / t * I * S / m / 4); S -= nw; I += nw - I / t / 4; tot += nw; if (i % 4 === 3) A.push(I); }
+      const pk = Math.max(...A), pi = A.indexOf(pk), en = A.findIndex((v, i) => i > pi && v < pk / 10), X = (d: number) => 60 + d / 365 * 530, Y = (v: number) => 205 - v / pk * 165;
+      ln(60, 205, 590, 205); [0, 60, 120, 180, 240, 300, 360].forEach((d) => tx(X(d), 223, `${d}일`, 'middle')); tx(325, 246, '나온 뒤 지난 날', 'middle'); g.appendChild(el('path', { d: `M60 205 ${A.map((v, d) => `L${X(d).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ')} L590 205 Z`, style: 'fill:var(--accent);opacity:0.18' })); poly(A.map((v, d) => [X(d), Y(v)]), 'var(--accent)', 2.6);
+      dot(X(pi), Y(pk), 6, '#d9730d'); tx(X(pi) + (pi > 250 ? -10 : 12), Y(pk) + 4, `${num(pk, pk < 10 ? 1 : 0)}만 명`, pi > 250 ? 'end' : 'start', 'big'); tx(60, 22, '그날 게임을 하는 사람', 'start', 'big');
+      $('n').textContent = `${num(tot, tot < 10 ? 1 : 0)}만 명`; $('p').textContent = pi === 0 ? '나온 첫날' : `${pi}일째`; $('h').textContent = en < 0 ? '한 해 안에 줄지 않는다' : `${en - pi}일`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

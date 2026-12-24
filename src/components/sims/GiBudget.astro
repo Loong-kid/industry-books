@@ -1,0 +1,75 @@
+---
+// 게임 산업의 역사: 개발비와 값에서 본전 판매량을 셈한다.
+---
+<div class="sim" id="gbu-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>몇 장을 팔아야 본전인가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gbu-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>개발비(백만 달러, 눈금은 배수로)<output id="gbu-b-out"></output><input id="gbu-b" type="range" min="-1.3" max="3.3" step="0.05" value="2.3" /></label>
+      <label>광고비(개발비의 %)<output id="gbu-m-out"></output><input id="gbu-m" type="range" min="0" max="150" step="5" value="75" /></label>
+      <label>정가(달러)<output id="gbu-p-out"></output><input id="gbu-p" type="range" min="5" max="100" step="1" value="70" /></label>
+      <label>평균 할인(%)<output id="gbu-d-out"></output><input id="gbu-d" type="range" min="0" max="75" step="5" value="25" /></label>
+      <label>플랫폼 수수료(%)<output id="gbu-f-out"></output><input id="gbu-f" type="range" min="0" max="35" step="1" value="30" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 230" role="img" aria-label="본전 판매량을 열 배씩 늘어나는 자 위에 찍은 그림"><g id="gbu-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>본전 판매량</span><strong id="gbu-n"></strong></div>
+      <div><span>한 장 팔아 남는 돈</span><strong id="gbu-g"></strong></div>
+      <div><span>게임을 만들고 알리는 데 든 돈</span><strong id="gbu-t"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"혼자 만든 게임"과 "큰 회사의 대작"의 본전 판매량은 몇 배 차이인가? 정가는 다섯 배도 차이 나지 않는다.</li>
+      <li>대작에서 할인을 25%에서 50%로 올려 보자. 본전 판매량이 어디까지 가나?</li>
+      <li>"아주 큰 대작"의 본전 판매량을 보자. 이만큼 팔릴 이름이 <strong>세상에 몇 개</strong>나 되나? 큰 회사가 속편만 만드는 까닭이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 값에서 할인과 수수료를 뺀 돈이 모두 만드는 쪽에 온다고 보았다. 세금, 환불, 게임 속 판매, 구독으로 들어오는 돈은 넣지 않았다. 보기의 숫자는 본문에 나온 규모에 맞춘 가정이다.</p>
+</div>
+<style is:global>
+  #gbu-sim svg { width: 100%; height: auto; display: block; }
+  #gbu-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #gbu-sim svg { min-width: 540px; } }
+  #gbu-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #gbu-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #gbu-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #gbu-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gbu-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #gbu-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gbu-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('gbu-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['b', 'm', 'p', 'd', 'f'];
+    const box = root.querySelector('.gbu-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['혼자 만든 게임', [-1, 20, 15, 25, 30]], ['작은 회사', [0.48, 30, 30, 25, 30]], ['큰 회사의 대작', [2.3, 75, 70, 25, 30]], ['아주 큰 대작', [3, 50, 80, 10, 30]]]);
+    function upd() {
+      const b = 10 ** val('b'), m = val('m') / 100, p = val('p'), d = val('d') / 100, f = val('f') / 100, M = (v: number) => v >= 100 ? `${num(v / 100, v < 1000 ? 1 : 0)}억 달러` : `${num(v * 100, v < 0.1 ? 1 : 0)}만 달러`; $('b-out').textContent = M(b); $('m-out').textContent = `${num(m * 100)}%`; $('p-out').textContent = `${p}달러`; $('d-out').textContent = `${num(d * 100)}%`; $('f-out').textContent = `${num(f * 100)}%`; g.innerHTML = '';
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const ln = (a: number, b: number, c: number, d: number, s = 'var(--line)', w = 1, dash = '') => add('line', { x1: a, y1: b, x2: c, y2: d, style: `stroke:${s};stroke-width:${w};${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const bar = (x: number, y: number, w: number, h: number, c: string, o = 1) => add('rect', { x, y, width: Math.max(0, w), height: Math.max(0, h), rx: 2, style: `fill:${c};opacity:${o}` });
+      const u = p * (1 - d) * (1 - f), T = b * (1 + m), n = T * 1e6 / u, X = (v: number) => 40 + (Math.log10(v) - 3) / 6 * 540, C = (v: number) => v >= 1e8 ? `${num(v / 1e8, 1)}억 장` : v >= 1e4 ? `${num(v / 1e4, v < 1e5 ? 1 : 0)}만 장` : `${num(v)}장`;
+      ln(40, 110, 580, 110, 'var(--ink-3)', 1.6); [['천 장', 3], ['만 장', 4], ['10만', 5], ['100만', 6], ['1천만', 7], ['1억', 8], ['10억', 9]].forEach(([t, l]) => { const x = 40 + (+l - 3) * 90; ln(x, 104, x, 116, 'var(--ink-3)', 1.5); tx(x, 134, String(t), 'middle'); });
+      const x = Math.min(590, Math.max(30, X(n))); dot(x, 110, 9, '#d9730d'); tx(Math.min(540, Math.max(80, x)), 86, C(n), 'middle', 'big'); tx(20, 28, '본전 판매량. 한 눈금마다 열 배다', 'start', 'big');
+      tx(20, 178, `정가 ${p}달러에서 할인과 수수료를 빼면 한 장에 ${num(u, 1)}달러가 온다.`); tx(20, 202, n > 2e7 ? '2천만 장을 넘겨야 한다. 이름난 시리즈가 아니면 엄두를 내기 어렵다.' : n > 1e6 ? '백만 장을 넘겨야 한다. 실패 한 번이 회사를 흔든다.' : '백만 장이 안 되어도 된다. 작은 게임은 작은 성공으로 산다.', 'start', 'big');
+      $('n').textContent = C(n); $('g').textContent = `${num(u, 1)}달러`; $('t').textContent = M(T);
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

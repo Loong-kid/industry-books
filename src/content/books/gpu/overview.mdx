@@ -8,7 +8,7 @@ goals:
   - "이 책을 관통하는 '1 페타플롭스 계산서'가 무엇을 재는지 안다"
   - "CPU와 GPU가 같은 트랜지스터로 다른 일을 하게 된 까닭을 한 문장으로 말할 수 있다"
 status: draft
-updated: 2026-12-17
+updated: 2026-12-24
 asOf: 2026-12-17
 ---
 
@@ -17,6 +17,21 @@ asOf: 2026-12-17
 2025년 1월 30일 나온 지포스 RTX 5090은 트랜지스터 922억 개, 칩 넓이 750mm², 메모리 대역폭 초당 1,792GB다. 32비트 부동소수점 계산을 1초에 약 104.8조 번 한다. 값은 1,999달러였다.[^gf50] 트랜지스터는 약 5,400배, 메모리 대역폭은 약 680배가 됐고, 값은 10배가 됐다.
 
 같은 시기 엔비디아는 게임 카드 회사에서 AI 칩 회사가 됐다. 2026 회계연도(2026년 1월 끝) 매출 2,159억 달러 가운데 데이터센터가 1,937억 달러였다.[^fy26] 2025년 10월 29일 엔비디아는 세계 최초로 시가총액 5조 달러를 넘긴 회사가 됐다.[^5t] 이 책은 그 30년을 제품 하나하나의 사양과 그 뒤의 이야기로 걷는다.
+
+## 그 전의 게임은 평평했다
+
+이 책은 곧바로 3D 게임 이야기로 들어간다. 그런데 GPU가 나오기 전 게임의 대부분은 3D가 아니었다. 1985년의 마리오는 뒤를 돌아볼 수 없었다. 화면에 왼쪽과 오른쪽, 위와 아래만 있었기 때문이다. 그때의 게임기는 화면을 **계산하지 않고 붙였다.** 미리 그려 둔 작은 그림(<Term en="Sprite" tip="배경 위에 겹쳐 붙이는 작은 그림. 자리만 바꾸면 움직이는 것처럼 보인다">스프라이트</Term>)을 꺼내 자리만 바꾸는 회로면 충분했다.[^g-sprite]
+
+평평한 게임이 입체가 되기까지는 네 걸음이 있었다.
+
+<GiFigure mode="scene" />
+
+1. **붙이는 그림.** 1980년대 게임기와 오락실. 정해진 그림을 옮기기만 한다.
+2. **눕힌 그림.** 1990년 슈퍼 패미컴은 배경 한 장을 줄마다 다르게 늘여 바닥처럼 보이게 했다.[^g-m7] 바닥은 끝까지 평평하다.
+3. **광선 던지기.** 1992년 「울펜슈타인 3D」는 PC의 CPU만으로 복도를 달렸다. 벽 높이가 모두 같다고 정해 두고 세로줄마다 거리를 한 번만 쟀다.[^g-wolf]
+4. **삼각형.** 1996년 「퀘이크」는 방과 괴물을 모두 삼각형 같은 면으로 만들었다. 어디서든 볼 수 있는 대신 **점마다 할 셈이 크게 늘었다.**[^g-quake] <Claim level="press" />
+
+넷째 걸음에서 CPU가 버티지 못했다. 화면을 조금만 키워도 느려졌다. 그래서 점을 칠하는 단순한 일만 떼어 맡을 칩이 필요해졌고, 그것이 1996년의 3D 카드다. 이 책은 바로 그 순간에서 시작한다. 네 걸음을 게임 쪽에서 자세히 본 이야기는 「게임 산업의 역사」 11장 [평면에서 입체로](../../game/to-3d/)에 있다.
 
 ## 왜 GPU인가: 한 문장 요약
 
@@ -114,4 +129,8 @@ GPU의 성능 숫자는 특히 조심해야 한다. 같은 카드라도 기본 �
 [^gf256]: IEEE Computer Society, Jon Peddie, "Nvidia's GeForce 256"(1999년 '최초의 GPU' 정의). https://computer.org/publications/tech-news/chasing-pixels/nvidias-geforce-256
 [^gf50]: Wikipedia, "GeForce 50 series"(RTX 5090 2025-01-30 · TSMC 4N · 922억 개 · 750mm² · GDDR7 32GB · 1,792GB/s · 104.8 TFLOPS · 575W · 1,999달러). https://en.wikipedia.org/wiki/GeForce_50_series
 [^fy26]: NVIDIA, "NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2026"(매출 2,159억 달러, 데이터센터 1,937억 달러). https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026
+[^g-sprite]: Wikipedia, "Sprite (computer graphics)"(배경 위에 겹쳐 그리는 작은 그림, TMS9918은 한 줄에 4개까지). https://en.wikipedia.org/wiki/Sprite_(computer_graphics)
+[^g-m7]: Wikipedia, "Mode 7"(슈퍼 패미컴의 배경 회전 · 확대, 줄마다 배율을 바꿔 원근을 냄). https://en.wikipedia.org/wiki/Mode_7
+[^g-wolf]: Wikipedia, "Wolfenstein 3D"(1992년 5월, 광선 던지기). https://en.wikipedia.org/wiki/Wolfenstein_3D
+[^g-quake]: Wikipedia, "Quake (video game)"(1996년 6월, 완전한 3D. 1997년 1월 GLQuake가 3D 가속 카드에서 돎). https://en.wikipedia.org/wiki/Quake_(video_game)
 [^5t]: TechCrunch, "Nvidia becomes first public company worth $5 trillion"(2025-10-29). https://techcrunch.com/2025/10/29/nvidia-becomes-first-public-company-worth-5-trillion

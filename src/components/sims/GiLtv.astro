@@ -1,0 +1,76 @@
+---
+// 게임 산업의 역사: 사람을 데려오는 값과 그 사람이 쓰는 돈.
+---
+<div class="sim" id="glt-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>데려오는 값, 쓰고 가는 돈</h4>
+  </div>
+  <div class="sim-body">
+    <div class="glt-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>한 사람을 데려오는 광고비(달러)<output id="glt-c-out"></output><input id="glt-c" type="range" min="0.1" max="12" step="0.1" value="2" /></label>
+      <label>한 번이라도 돈을 내는 사람(%)<output id="glt-r-out"></output><input id="glt-r" type="range" min="0.2" max="10" step="0.1" value="2" /></label>
+      <label>돈 내는 사람이 평생 쓰는 돈(달러)<output id="glt-a-out"></output><input id="glt-a" type="range" min="5" max="500" step="5" value="80" /></label>
+      <label>돈 안 내는 사람이 광고로 벌어 주는 돈(달러)<output id="glt-d-out"></output><input id="glt-d" type="range" min="0" max="2" step="0.05" value="0.2" /></label>
+      <label>플랫폼 수수료(%)<output id="glt-f-out"></output><input id="glt-f" type="range" min="0" max="30" step="1" value="30" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 226" role="img" aria-label="한 사람에게 쓴 돈과 번 돈"><g id="glt-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>한 사람이 벌어 주는 돈</span><strong id="glt-v"></strong></div>
+      <div><span>1만 명을 데려오면</span><strong id="glt-z"></strong></div>
+      <div><span>본전에 필요한 돈 내는 사람</span><strong id="glt-m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"평범한 퍼즐"은 받을수록 손해다. 광고비를 얼마까지 내려야 본전인가?</li>
+      <li>"많이 쓰는 사람을 잡는다"는 돈 내는 사람의 비율은 그대로 두고 쓰는 돈만 올렸다. 게임이 누구를 위해 만들어지게 될지 생각해 보자.</li>
+      <li>"수수료를 피한다"에서 달라진 것은 수수료뿐이다. 회사들이 왜 앱 밖 결제에 그토록 매달리나?</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 숫자는 보기로 고른 값이다. 광고 수익에는 플랫폼 수수료를 매기지 않았다. 실제로는 돈이 몇 달에 걸쳐 들어오므로 광고비를 먼저 내고 기다릴 돈이 있어야 한다.</p>
+</div>
+<style is:global>
+  #glt-sim svg { width: 100%; height: auto; display: block; }
+  #glt-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #glt-sim svg { min-width: 540px; } }
+  #glt-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #glt-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #glt-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #glt-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #glt-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #glt-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('glt-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('glt-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['c', 'r', 'a', 'd', 'f'];
+    const box = root.querySelector('.glt-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['평범한 퍼즐', [2, 2, 60, 0.3, 30]], ['많이 쓰는 사람을 잡는다', [2, 2, 160, 0.3, 30]], ['광고로만 번다', [0.3, 0.2, 5, 0.4, 30]], ['수수료를 피한다', [2, 2, 90, 0.3, 5]]]);
+    function upd() {
+      const c = val('c'), r = val('r') / 100, a = val('a'), d = val('d'), f = val('f') / 100; $('c-out').textContent = `${num(c, 1)}달러`; $('r-out').textContent = `${num(r * 100, 1)}%`; $('a-out').textContent = `${num(a)}달러`; $('d-out').textContent = `${num(d, 2)}달러`; $('f-out').textContent = `${num(f * 100)}%`; g.innerHTML = '';
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const ln = (a: number, b: number, c: number, d: number, s = 'var(--line)', w = 1, dash = '') => add('line', { x1: a, y1: b, x2: c, y2: d, style: `stroke:${s};stroke-width:${w};${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const bar = (x: number, y: number, w: number, h: number, c: string, o = 1) => add('rect', { x, y, width: Math.max(0, w), height: Math.max(0, h), rx: 2, style: `fill:${c};opacity:${o}` });
+      const pay = r * a * (1 - f), cut = r * a * f, ad = (1 - r) * d, L = pay + ad, S = 420 / Math.max(c, L + cut, 0.01), need = (c - d) / (a * (1 - f) - d);
+      tx(110, 44, '데려오는 값', 'end', 'big'); bar(120, 24, c * S, 32, 'var(--ink-3)', 0.7); tx(128 + c * S, 45, `${num(c, 2)}달러`);
+      tx(110, 104, '벌어 주는 돈', 'end', 'big'); bar(120, 84, pay * S, 32, 'var(--accent)'); bar(120 + pay * S, 84, ad * S, 32, 'var(--accent)', 0.45); add('rect', { x: 120 + L * S, y: 84, width: cut * S, height: 32, rx: 2, style: 'fill:none;stroke:#d9730d;stroke-width:1.5;stroke-dasharray:4 3' });
+      bar(120, 138, 11, 11, 'var(--accent)'); tx(136, 148, '결제에서 남은 돈'); bar(262, 138, 11, 11, 'var(--accent)', 0.45); tx(278, 148, '광고를 보여 주고 번 돈'); add('rect', { x: 432, y: 138, width: 11, height: 11, style: 'fill:none;stroke:#d9730d;stroke-dasharray:3 2' }); tx(448, 148, '플랫폼 수수료');
+      tx(20, 190, L >= c ? `한 사람마다 ${num(L - c, 2)}달러가 남는다. 광고를 늘릴수록 번다.` : `한 사람마다 ${num(c - L, 2)}달러를 잃는다. 광고를 늘릴수록 망한다.`, 'start', 'big'); tx(20, 212, `100명 가운데 ${num(100 - r * 100, 1)}명은 돈을 내지 않는다.`);
+      $('v').textContent = `${num(L, 2)}달러`; $('z').textContent = `${L >= c ? '+' : '−'}${num(Math.abs(L - c))}만 달러`; if (Math.abs(L - c) < 10) $('z').textContent = `${L >= c ? '+' : '−'}${num(Math.abs(L - c) * 10000)}달러`; $('m').textContent = need <= 0 ? '필요 없다' : need > 1 || a * (1 - f) <= d ? '불가능하다' : `${num(need * 100, 1)}%`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

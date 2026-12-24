@@ -1,0 +1,76 @@
+---
+// 게임 산업의 역사: 화면을 CPU 혼자 칠할 수 있는지 셈한다.
+---
+<div class="sim" id="gfi-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>CPU 혼자 그릴 수 있을까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gfi-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>화면 크기<output id="gfi-r-out"></output><input id="gfi-r" type="range" min="0" max="5" step="1" value="0" /></label>
+      <label>1초에 그리는 장면 수<output id="gfi-f-out"></output><input id="gfi-f" type="range" min="10" max="144" step="1" value="35" /></label>
+      <label>한 점을 겹쳐 칠하는 횟수<output id="gfi-o-out"></output><input id="gfi-o" type="range" min="1" max="5" step="0.1" value="1.2" /></label>
+      <label>점 하나를 칠하는 데 드는 CPU 박자<output id="gfi-k-out"></output><input id="gfi-k" type="range" min="4" max="400" step="1" value="10" /></label>
+      <label>CPU의 속도(MHz)<output id="gfi-c-out"></output><input id="gfi-c" type="range" min="16" max="5000" step="1" value="66" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 210" role="img" aria-label="CPU가 가진 박자와 그림에 필요한 박자를 견준 막대"><g id="gfi-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>1초에 칠하는 점</span><strong id="gfi-p"></strong></div>
+      <div><span>필요한 박자</span><strong id="gfi-n"></strong></div>
+      <div><span>CPU가 할 수 있는 일의 몇 배인가</span><strong id="gfi-x"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"둠, 1993년"은 CPU의 절반쯤으로 화면을 채웠다. 남는 힘으로 괴물을 움직이고 소리를 냈다.</li>
+      <li>"퀘이크, 큰 화면"에서 막히는 것을 보자. 점은 다섯 배 가까이 늘었는데 CPU는 그만큼 빨라지지 않았다. <strong>점을 칠하는 일만 떼어 줄 칩</strong>이 필요해진 순간이다.</li>
+      <li>"4K, 지금"에서 CPU 속도를 끝까지 올려도 모자란다. 속도가 아니라 <strong>일꾼의 수</strong>를 늘려야 풀린다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 점 하나에 드는 박자는 그림의 방식에 맞추어 보기로 고른 값이고, 실제 게임을 잰 것이 아니다. CPU가 박자마다 한 가지 일을 한다고 보았다. 게임의 규칙, 소리, 좌표 계산에 드는 힘은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #gfi-sim svg { width: 100%; height: auto; display: block; }
+  #gfi-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #gfi-sim svg { min-width: 540px; } }
+  #gfi-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #gfi-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #gfi-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #gfi-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gfi-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #gfi-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gfi-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('gfi-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['r', 'f', 'o', 'k', 'c'];
+    const box = root.querySelector('.gfi-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    const RS: [number, number][] = [[320, 200], [640, 480], [1024, 768], [1920, 1080], [2560, 1440], [3840, 2160]];
+    presets([['둠, 1993년', [0, 35, 1.2, 12, 66]], ['퀘이크, 1996년', [0, 30, 1.2, 40, 133]], ['퀘이크, 큰 화면', [1, 30, 1.2, 40, 133]], ['4K, 지금', [5, 60, 2.5, 300, 5000]]]);
+    function upd() {
+      const [w, h] = RS[val('r')], f = val('f'), o = val('o'), k = val('k'), c = val('c'); $('r-out').textContent = `${num(w)} × ${num(h)}`; $('f-out').textContent = `${f}장`; $('o-out').textContent = `${num(o, 1)}번`; $('k-out').textContent = `${k}`; $('c-out').textContent = `${num(c)}MHz`; g.innerHTML = '';
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const ln = (a: number, b: number, c: number, d: number, s = 'var(--line)', w = 1, dash = '') => add('line', { x1: a, y1: b, x2: c, y2: d, style: `stroke:${s};stroke-width:${w};${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const bar = (x: number, y: number, w: number, h: number, c: string, o = 1) => add('rect', { x, y, width: Math.max(0, w), height: Math.max(0, h), rx: 2, style: `fill:${c};opacity:${o}` });
+      const px = w * h * f * o, need = px * k / 1e6, x = need / c, big = Math.max(need, c), S = 440 / big, u = (v: number) => v >= 1e4 ? `${sig(v / 1e3)}GHz` : `${num(v)}MHz`;
+      tx(110, 50, 'CPU가 가진 박자', 'end'); bar(120, 30, Math.max(2, c * S), 32, 'var(--accent)'); tx(120, 80, u(c), 'start', 'big');
+      tx(110, 124, '그림에 드는 박자', 'end'); bar(120, 104, Math.max(2, need * S), 32, '#d9730d'); tx(120, 154, u(need), 'start', 'big');
+      tx(20, 194, x < 0.6 ? 'CPU 혼자 그리고도 힘이 남는다.' : x <= 1 ? '가까스로 그린다. 다른 일을 할 힘이 없다.' : `CPU가 ${num(Math.ceil(x))}개 있어야 한다. 전용 칩이 필요하다.`, 'start', 'big');
+      $('p').textContent = px >= 1e8 ? `${sig(px / 1e8)}억 개` : `${num(px / 1e4)}만 개`; $('n').textContent = u(need); $('x').textContent = `${x < 10 ? num(x, 2) : num(x)}배`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

@@ -1,0 +1,93 @@
+---
+// 게임 산업의 역사의 그림. 모두 개념도다(gens 만 팔린 수에 맞춘 막대). 파랑 = 보통의 흐름, 주황 = 눈여겨볼 곳.
+interface Props { mode: 'scene' | 'chain' | 'lock' | 'pay' | 'gens' }
+const { mode } = Astro.props;
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="gif-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const C = (x: number, y: number, r: number, c: string) => `<circle class="${c}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'gif-ln') => `<line class="${c}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+const head = (x1: number, y1: number, x2: number, y2: number, c = 'gif-ah') => {
+  const a = Math.atan2(y2 - y1, x2 - x1), p = (s: number) => `${(x2 - 8 * Math.cos(a + 0.45 * s)).toFixed(1)} ${(y2 - 8 * Math.sin(a + 0.45 * s)).toFixed(1)}`;
+  return `<path class="${c}" d="M${x2.toFixed(1)} ${y2.toFixed(1)} L${p(1)} L${p(-1)} Z"/>`;
+};
+const arrow = (x1: number, y1: number, x2: number, y2: number, c = 'gif-ln', h = 'gif-ah') => L(x1, y1, x2, y2, c) + head(x1, y1, x2, y2, h);
+const acc = (a: number, b: number, c: number, d: number) => arrow(a, b, c, d, 'gif-acc', 'gif-ha');
+const hot = (a: number, b: number, c: number, d: number) => arrow(a, b, c, d, 'gif-hot', 'gif-hh');
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+let svg = '', vb = '0 0 640 240', aria = '', cap = '';
+
+if (mode === 'scene') {
+  vb = '0 0 640 252'; aria = '붙이는 그림, 눕힌 그림, 광선 던지기, 삼각형으로 화면을 그리는 네 가지 방법';
+  const N: [string, string, string][] = [['1 붙이는 그림', '타일과 스프라이트', '앞뒤가 없다'], ['2 눕힌 그림', '한 장을 줄마다 늘인다', '바닥이 끝까지 평평하다'], ['3 광선 던지기', '세로줄마다 거리 하나', '벽 높이가 모두 같다'], ['4 삼각형', '모양을 점과 면으로 적는다', '어디서든 볼 수 있다']];
+  N.forEach(([a, b, c], i) => { const x = 8 + i * 158; svg += T(x + 75, 22, a, 'b', 'middle') + R(x, 34, 150, 120, 'gif-box', 4) + T(x + 75, 178, b, 'sm', 'middle') + T(x + 75, 197, c, 'sm', 'middle'); });
+  for (let i = 0; i < 9; i++) svg += R(10 + i * 16.2, 136, 15, 15, 'gif-o', 1); for (let i = 0; i < 3; i++) svg += R(88 + i * 16.2, 92, 15, 15, 'gif-key', 1);
+  const px = ['01110', '11111', '01010', '11111', '01110', '01010']; px.forEach((r, y) => [...r].forEach((q, x) => { if (q === '1') svg += `<rect class="gif-pt" x="${36 + x * 5}" y="${105 + y * 5}" width="5" height="5"/>`; })); svg += acc(68, 121, 84, 121);
+  const hy = 78, vx = 241; svg += L(166, hy, 316, hy); for (let i = -7; i <= 7; i++) { const bx = vx + i * 34, tx0 = vx + i * 5, k = Math.min(1, i === 0 ? 1 : 75 / Math.abs(i * 34)), s = (k * 34 * Math.abs(i) - 5 * Math.abs(i)) / (29 * Math.abs(i) || 1); svg += L(tx0, hy, i === 0 ? bx : tx0 + (bx - tx0) * Math.min(1, s), i === 0 ? 154 : hy + 76 * Math.min(1, s), 'gif-acc'); } [82, 88, 97, 110, 129].forEach((y) => { svg += L(166, y, 316, y, 'gif-acc'); });
+  const H = [112, 104, 92, 82, 72, 62, 52, 44, 38, 38, 38, 38, 44, 50, 58, 66, 76, 86, 97, 109]; H.forEach((h, i) => { svg += `<rect class="${i > 7 && i < 12 ? 'gif-pt' : 'gif-ir'}" opacity="${i > 7 && i < 12 ? 0.75 : 0.35 + h / 180}" x="${(326 + i * 7.3).toFixed(1)}" y="${94 - h / 2}" width="6.4" height="${h}"/>`; });
+  const V: [number, number][] = [[557, 46], [522, 66], [592, 62], [510, 100], [545, 88], [580, 84], [608, 98], [530, 134], [562, 142], [594, 128]];
+  const F = [[0, 1, 4], [0, 4, 5], [0, 5, 2], [1, 3, 4], [2, 5, 6], [3, 7, 4], [4, 7, 8], [4, 8, 5], [5, 8, 9], [5, 9, 6]]; F.forEach((t, i) => { svg += `<path class="${i === 7 ? 'gif-hotbox' : 'gif-key'}" d="M${t.map((k) => V[k].join(' ')).join(' L')} Z"/>`; });
+  svg += acc(20, 222, 620, 222) + T(20, 244, '셈할 것이 적고 자유가 적다', 'sm') + T(620, 244, '셈할 것이 많고 자유가 크다', 'sm', 'end');
+  cap = '왼쪽에서 오른쪽으로 갈수록 세계를 마음대로 볼 수 있고, 점 하나를 정하는 데 드는 셈이 늘어난다. 넷째 걸음에서 점을 칠하는 일을 맡을 칩이 필요해졌다.';
+} else if (mode === 'lock') {
+  vb = '0 0 640 214'; aria = '게임기의 자물쇠 칩과 카트리지의 열쇠 칩이 같은 신호를 내면 켜지고 다르면 되풀이해 꺼진다';
+  const row = (x: number, ok: boolean) => R(x, 88, 130, 74, 'gif-box') + R(x + 34, 108, 62, 34, 'gif-key') + T(x + 65, 130, '칩', 'b', 'middle') + T(x + 65, 182, '게임기', 'sm', 'middle') + R(x + 168, 88, 110, 74, 'gif-box') + R(x + 194, 108, 58, 34, ok ? 'gif-key' : 'gif-hotbox') + T(x + 223, 130, ok ? '칩' : '없음', 'b', 'middle') + T(x + 223, 182, '카트리지', 'sm', 'middle') + (ok ? acc(x + 98, 118, x + 190, 118) + acc(x + 192, 134, x + 100, 134) : hot(x + 98, 125, x + 190, 125));
+  svg += T(157, 26, '허락받은 게임', 'b', 'middle') + T(157, 48, '같은 신호를 주고받는다. 켜진다', 'sm', 'middle') + row(18, true) + T(483, 26, '허락받지 않은 게임', 'b', 'middle') + T(483, 48, '답이 없다. 1초마다 껐다 켠다', 'sm', 'middle') + row(344, false) + L(320, 14, 320, 196, 'gif-gh');
+  cap = '열쇠 칩은 닌텐도만 만들었다. 게임을 내려면 칩이 든 카트리지를 닌텐도에서 사야 했고, 그 자리에서 조건이 붙었다.';
+} else if (mode === 'chain') {
+  vb = '0 0 640 292'; aria = '시대마다 플레이어와 만드는 사람 사이에 선 이들. 오락실, 상자, 다운로드, 휴대폰';
+  const D: [string, string[], number][] = [['오락실', ['가게', '기계 주인'], -1], ['상자', ['가게', '공장', '게임기 회사', '배급사'], 2], ['PC 다운로드', ['스팀', '추천'], 0], ['휴대폰', ['앱 가게', '광고 회사'], 1]];
+  svg += T(106, 24, '플레이어', 'b', 'middle') + T(588, 24, '만드는 사람', 'b', 'middle');
+  D.forEach(([n, m, h], i) => { const y = 42 + i * 58; svg += T(8, y + 25, n, 'b') + C(106, y + 20, 11, 'gif-ir') + C(588, y + 20, 11, 'gif-pt'); const w = 86, gap = (450 - m.length * w) / (m.length + 1); let px = 118; m.forEach((t, k) => { const x = 120 + gap + k * (w + gap); svg += acc(px, y + 20, x - 3, y + 20) + R(x, y, w, 40, k === h ? 'gif-hotbox' : 'gif-key') + T(x + w / 2, y + 25, t, 'sm', 'middle'); px = x + w; }); svg += acc(px, y + 20, 574, y + 20); });
+  svg += T(320, 284, '주황 칸: 그 시대에 가장 센 문지기', 'sm', 'middle');
+  cap = '돈은 왼쪽에서 오른쪽으로 흐르고 칸마다 조금씩 떼인다. 칸의 이름은 바뀌었지만 문지기가 없던 때는 짧았다. 광고 회사로 가는 돈은 실제로는 만드는 사람이 받은 뒤에 낸다.';
+} else if (mode === 'pay') {
+  vb = '0 0 640 262'; aria = '동전, 상자, 월정액, 뽑기, 배틀패스에서 시간에 따라 돈을 내는 때';
+  const D: [string, number[], string][] = [['동전', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], '짧고 어렵게'], ['상자', [0], '길고 알차게'], ['월정액', [0, 3, 6, 9], '끝나지 않게'], ['뽑기', [2, 2.3, 2.6, 6, 6.2, 6.4, 6.6, 10], '모으고 싶게'], ['배틀패스', [0, 4, 8], '날마다 오게']];
+  D.forEach(([n, t, w], i) => { const y = 40 + i * 42; svg += T(10, y + 5, n, 'b') + L(96, y, 500, y) + T(516, y + 5, w, 'sm'); t.forEach((k) => { const big = n === '상자'; svg += C(104 + k * 34, y, big ? 13 : n === '뽑기' ? 6 : n === '동전' ? 4 : 8, 'gif-pt'); }); if (n === '배틀패스') [0, 4, 8].forEach((k) => { svg += `<rect class="gif-ir" opacity=".3" x="${114 + k * 34}" y="${y - 5}" width="112" height="10" rx="4"/>`; }); });
+  svg += T(516, 20, '게임이 닮는 모습', 'b') + T(104, 20, '돈을 내는 때', 'b') + acc(96, 244, 500, 244) + T(516, 248, '시간', 'sm');
+  cap = '주황 동그라미가 돈을 내는 때이고 크기는 한 번에 내는 돈을 어림한 것이다. 배틀패스의 파란 띠는 낸 돈의 상을 받으려고 게임을 하는 동안이다.';
+} else if (mode === 'gens') {
+  const D: [string, number][] = [['플레이스테이션 2', 160], ['스위치', 157.2], ['게임보이', 118.69], ['플레이스테이션', 102.49], ['위', 101], ['플레이스테이션 5', 97.9], ['NES', 61.91], ['SNES', 49.1], ['닌텐도 64', 32.93], ['제네시스', 30.75], ['스위치 2', 26.35], ['엑스박스', 24], ['새턴', 9.26], ['드림캐스트', 9.13]];
+  vb = '0 0 640 408'; aria = '게임기별 팔린 수 막대. 플레이스테이션 2가 1억 6천만 대로 가장 많다';
+  D.forEach(([n, v], i) => { const y = 14 + i * 27; svg += T(128, y + 15, n, 'sm', 'end') + R(138, y, v * 2.6, 19, v < 10 ? 'gif-pt' : 'gif-bar', 3) + T(146 + v * 2.6, y + 15, v >= 100 ? `1억 ${Math.round((v - 100) * 100).toLocaleString('ko-KR')}만` : `${Math.round(v * 100).toLocaleString('ko-KR')}만`, 'b'); });
+  cap = '단위는 대이고 만 단위에서 어림했다. 주황은 세가가 게임기를 접게 만든 두 기계다. 스위치, 스위치 2, 플레이스테이션 5는 2026년 9월까지의 수로 아직 늘고 있다.';
+}
+---
+<figure class="gi-fig">
+  <div class="gif-wrap"><svg viewBox={vb} role="img" aria-label={aria} set:html={svg} /></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .gi-fig { margin: 1.8rem 0; padding: 1rem 1.1rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .gi-fig svg { display: block; width: 100%; height: auto; }
+  .gif-wrap { overflow-x: auto; }
+  @media (max-width: 640px) { .gi-fig svg { min-width: 560px; } }
+  .gi-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .gif-t { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+  .gif-t.b { font-weight: 700; }
+  .gif-t.sm { font-size: 11.5px; fill: var(--ink-2); }
+  .gif-t.xs { font-size: 10.5px; fill: var(--ink-2); }
+  .gif-box { fill: var(--bg); stroke: var(--ink-3); }
+  .gif-key { fill: var(--accent-soft); stroke: var(--accent); }
+  .gif-hotbox { fill: color-mix(in srgb, #d9730d 14%, var(--bg)); stroke: #d9730d; }
+  .gif-band { fill: var(--accent-soft); }
+  .gif-o { fill: var(--surface-2); stroke: var(--ink-3); }
+  .gif-ir { fill: var(--accent); }
+  .gif-fe { fill: var(--ink-2); }
+  .gif-pt { fill: #d9730d; }
+  .gif-bar { fill: var(--accent); opacity: .55; }
+  .gif-well { fill: none; stroke: var(--ink-2); stroke-width: 2; }
+  .gif-well.a { stroke: var(--accent); }
+  .gif-pr { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linejoin: round; }
+  .gif-pr.dash { stroke-dasharray: 5 4; stroke-width: 1.8; }
+  .gif-ev { stroke: #d9730d; stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .gif-gr { stroke: var(--line); }
+  .gif-gh { stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .gif-lv { stroke: var(--ink); stroke-width: 2.4; }
+  .gif-ln { stroke: var(--ink-3); stroke-width: 1.4; }
+  .gif-ah { fill: var(--ink-3); }
+  .gif-hot { stroke: #d9730d; stroke-width: 2; }
+  .gif-hh { fill: #d9730d; }
+  .gif-acc { stroke: var(--accent); stroke-width: 2; }
+  .gif-ha { fill: var(--accent); }
+</style>

@@ -41,6 +41,7 @@
 | 반도체 | [자동차 칩과 MCU](https://loong-kid.github.io/industry-books/autochip/) | 창문을 올리는 10센트 칩에서 스스로 달리는 두뇌까지, 차를 움직이는 작은 컴퓨터 50년 |
 | 반도체 | [아날로그와 전력관리 칩](https://loong-kid.github.io/industry-books/analog/) | 밥 와이들러의 증폭기에서 GPU 심장의 1,000암페어까지, 작아지지 않는 칩 60년 |
 | 반도체 | [HDD와 낸드의 역사](https://loong-kid.github.io/industry-books/storage/) | 자기 원판에서 400층 낸드까지, 저장장치 70년 |
+| 게임 | [게임 산업의 역사](https://loong-kid.github.io/industry-books/game/) | 술집의 흰 점에서 하루 37억 달러까지, 플레이어가 낸 만 원의 행방 |
 | 광물과 금속 | [광산에서 금속까지](https://loong-kid.github.io/industry-books/mining/) | 광물 개요. 돌 1톤에서 금속 1톤까지, 그리고 원소 39개의 지도 |
 | 광물과 금속 | [지질학](https://loong-kid.github.io/industry-books/geology/) | 바탕 지질학. 왜 거기에 묻혀 있나, 북한산 화강암이 들려주는 46억 년 |
 | 광물과 금속 | [유리와 모래](https://loong-kid.github.io/industry-books/glass/) | 1kg에 6센트인 모래가 수백 달러의 유리가 되기까지 |

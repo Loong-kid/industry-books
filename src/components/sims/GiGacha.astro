@@ -1,0 +1,74 @@
+---
+// 게임 산업의 역사: 뽑기에서 원하는 것을 얻을 확률과 드는 돈.
+---
+<div class="sim" id="gga-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>백 번 뽑으면 나올까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gga-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>한 번에 나올 확률(%)<output id="gga-p-out"></output><input id="gga-p" type="range" min="0.1" max="10" step="0.1" value="1" /></label>
+      <label>뽑는 횟수<output id="gga-n-out"></output><input id="gga-n" type="range" min="1" max="300" step="1" value="100" /></label>
+      <label>한 번 뽑는 값(원)<output id="gga-c-out"></output><input id="gga-c" type="range" min="500" max="5000" step="100" value="2500" /></label>
+      <label>천장(이만큼 뽑으면 반드시, 0이면 없음)<output id="gga-t-out"></output><input id="gga-t" type="range" min="0" max="300" step="1" value="0" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="뽑는 횟수를 늘릴 때 원하는 것을 얻은 사람의 비율"><g id="gga-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>이만큼 뽑아 얻은 사람</span><strong id="gga-o"></strong></div>
+      <div><span>평균으로 드는 돈</span><strong id="gga-e"></strong></div>
+      <div><span>운이 나쁜 열에 하나는</span><strong id="gga-b"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"1%, 백 번"을 보자. 백 번이면 반드시 나올 것 같지만 <strong>셋 중 하나는 빈손</strong>이다.</li>
+      <li>"천장 있음"은 같은 확률에 끝을 정해 둔 것이다. 평균은 얼마나 줄고, 운 나쁜 사람은 얼마나 줄었나?</li>
+      <li>확률을 0.5%로 낮추고 값도 절반으로 내려 보자. 평균은 같은데 운 나쁜 사람이 쓰는 돈은 어떤가?</li>
+    </ol>
+  </div>
+  <p class="sim-assume">한 번 한 번이 서로 상관없는 뽑기로 셈했다. 확률과 값은 보기로 고른 것이고 특정 게임의 것이 아니다. 천장이 있으면 그 횟수째에 반드시 나온다고 보았다.</p>
+</div>
+<style is:global>
+  #gga-sim svg { width: 100%; height: auto; display: block; }
+  #gga-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #gga-sim svg { min-width: 540px; } }
+  #gga-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #gga-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #gga-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #gga-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gga-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #gga-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gga-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('gga-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['p', 'n', 'c', 't'];
+    const box = root.querySelector('.gga-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['1%, 백 번', [1, 100, 2500, 0]], ['1%, 서른 번', [1, 30, 2500, 0]], ['천장 있음', [1, 90, 2500, 90]], ['0.5%, 천장 없음', [0.5, 100, 2500, 0]]]);
+    function upd() {
+      const p = val('p') / 100, n = val('n'), c = val('c'), t = val('t'); $('p-out').textContent = `${num(p * 100, 1)}%`; $('n-out').textContent = `${n}번`; $('c-out').textContent = `${num(c)}원`; $('t-out').textContent = t ? `${t}번` : '없음'; g.innerHTML = '';
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const ln = (a: number, b: number, c: number, d: number, s = 'var(--line)', w = 1, dash = '') => add('line', { x1: a, y1: b, x2: c, y2: d, style: `stroke:${s};stroke-width:${w};${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const bar = (x: number, y: number, w: number, h: number, c: string, o = 1) => add('rect', { x, y, width: Math.max(0, w), height: Math.max(0, h), rx: 2, style: `fill:${c};opacity:${o}` });
+      const F = (k: number) => t && k >= t ? 1 : 1 - (1 - p) ** k, X = (k: number) => 60 + k / 300 * 530, Y = (v: number) => 215 - v * 180, won = (v: number) => v >= 1e4 ? `${num(v / 1e4, v < 1e5 ? 1 : 0)}만 원` : `${num(v)}원`;
+      [0, 0.25, 0.5, 0.75, 1].forEach((v) => { ln(60, Y(v), 590, Y(v)); tx(52, Y(v) + 4, `${v * 100}%`, 'end'); }); [0, 50, 100, 150, 200, 250, 300].forEach((k) => tx(X(k), 233, `${k}`, 'middle')); tx(325, 256, '뽑은 횟수', 'middle');
+      poly(Array.from({ length: 301 }, (_, k) => [X(k), Y(F(k))]), 'var(--accent)', 3); ln(X(n), 215, X(n), Y(F(n)), '#d9730d', 1.5, '3 3'); dot(X(n), Y(F(n)), 7, '#d9730d'); tx(n > 200 ? X(n) - 12 : X(n) + 12, Math.min(205, Y(F(n)) + 22), `${num(F(n) * 100)}%가 얻었다`, n > 200 ? 'end' : 'start', 'big');
+      const mean = t ? (1 - (1 - p) ** t) / p : 1 / p, k90 = Math.ceil(Math.log(0.1) / Math.log(1 - p)), b = t ? Math.min(t, k90) : k90;
+      $('o').textContent = `${num(F(n) * 100, 1)}%`; $('e').textContent = `${won(mean * c)}(${num(mean)}번)`; $('b').textContent = `${won(b * c)} 넘게 쓴다`; if (t && k90 >= t) $('b').textContent = `${won(t * c)}에서 끝난다`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>
