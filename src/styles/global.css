@@ -341,6 +341,9 @@ footer.site { border-top: 1px solid var(--line); padding: 2rem 16px; text-align:
 .chip-photo figcaption { margin-top: .7rem; font-size: .84rem; line-height: 1.6; color: var(--ink-2); }
 .chip-photo small { display: block; margin-top: .25rem; font-size: .76rem; color: var(--ink-3); overflow-wrap: anywhere; }
 .chip-zoom { display: block; cursor: zoom-in; }
+.photo-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 1.8rem 0; }
+.photo-pair .chip-photo { margin: 0; }
+.photo-pair .chip-photo img { max-height: 18rem; }
 
 /* 스트론튬 책의 그림 · 계산기 색: 적록색약도 구별되는 파랑(accent) · 주황 · 노랑 */
 .srx { --sr-o: #c2570c; --sr-os: #fdebd3; --sr-y: #f0cf4a; }

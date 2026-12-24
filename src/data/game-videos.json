@@ -1,0 +1,122 @@
+{
+ "tennis": {
+  "id": "6PG2mdU_i8k",
+  "t": "테니스 포 투",
+  "cap": "오실로스코프 화면 속 테니스. 옆에서 본 코트와 튀는 공이 전부다.",
+  "by": "The Dot Eaters"
+ },
+ "spacewar": {
+  "id": "JYUQkQfuXmM",
+  "t": "스페이스워!",
+  "cap": "컴퓨터 역사 박물관의 PDP-1 화면을 찍은 영상. 둥근 화면에서 우주선이 별 둘레를 돈다.",
+  "by": "Mark VandeWettering"
+ },
+ "cs": {
+  "id": "b3BQsCCwo8w",
+  "t": "컴퓨터 스페이스",
+  "cap": "로켓을 돌리고, 밀고, 쏜다. 술집 손님에게 왜 어려웠는지 보인다.",
+  "by": "Old Classic Retro Gaming"
+ },
+ "odyssey": {
+  "id": "UgcYyHsXZ50",
+  "t": "매그나복스 오디세이",
+  "cap": "텔레비전에 붙이는 셀로판지와 함께 들어 있던 놀이판을 눈여겨보자(영어 설명).",
+  "by": "Retro Game Living Room"
+ },
+ "pong": {
+  "id": "e4VRgY3tkh0",
+  "t": "퐁",
+  "cap": "막대 둘과 공 하나. 오래 주고받으면 공이 빨라진다.",
+  "by": "Old Classic Retro Gaming"
+ },
+ "si": {
+  "id": "MU4psw3ccUI",
+  "t": "스페이스 인베이더",
+  "cap": "외계인이 줄어들수록 빨라지는 것을 눈여겨보자.",
+  "by": "Game Archive"
+ },
+ "pac": {
+  "id": "dScq4P5gn4A",
+  "t": "팩맨",
+  "cap": "쏘지 않고 먹는 게임. 유령마다 쫓아오는 버릇이 다르다.",
+  "by": "Old Classic Retro Gaming"
+ },
+ "pitfall": {
+  "id": "FO9sZvelUcs",
+  "t": "핏폴!",
+  "cap": "아타리를 나온 크레인이 만든 정글 달리기. 같은 아타리 2600에서 도는 게임이다.",
+  "by": "VICIOGAME Retro Games"
+ },
+ "et": {
+  "id": "TvmMbQAyTu0",
+  "t": "E.T.",
+  "cap": "다섯 주 만에 만든 그 게임. 구덩이에 빠지고 올라오기를 되풀이한다.",
+  "by": "LITTLE"
+ },
+ "smb": {
+  "id": "ia8bhFoqkVE",
+  "t": "슈퍼 마리오브라더스",
+  "cap": "첫 장면이 말 없이 무엇을 가르치는지 보자.",
+  "by": "nesguide"
+ },
+ "peri": {
+  "id": "x5rpEyA8toQ",
+  "t": "페리스코프",
+  "cap": "그림이 아니라 진짜 모형이 움직인다. 잠망경 너머의 바다와 배를 보자.",
+  "by": "neiarcade99 Playagame"
+ },
+ "outrun": {
+  "id": "sCdGoJCPOkE",
+  "t": "아웃런",
+  "cap": "길이 달려드는 것 같지만 삼각형은 없다. 그림의 크기를 바꾸어 만든 속도감이다.",
+  "by": "Retro Hawk"
+ },
+ "sonic": {
+  "id": "W_nrYcYai6s",
+  "t": "소닉 더 헤지호그",
+  "cap": "세가가 게임기에 끼워 준 게임. 7장의 마리오 영상과 빠르기를 견주어 보자.",
+  "by": "TraXsiv2"
+ },
+ "tetris": {
+  "id": "BQwohHgrk2s",
+  "t": "테트리스(게임보이)",
+  "cap": "게임보이의 흑백 화면에서 떨어지는 블록.",
+  "by": "NintendoComplete"
+ },
+ "mk": {
+  "id": "_JWiVQjDSuI",
+  "t": "슈퍼 마리오 카트",
+  "cap": "바닥 한 장이 돌고 늘어난다. 언덕이 하나도 없다는 것을 확인해 보자.",
+  "by": "RetroLongplay"
+ },
+ "wolf": {
+  "id": "jND1EBIe-aQ",
+  "t": "울펜슈타인 3D",
+  "cap": "벽의 높이가 모두 같고 고개를 들 수 없다. 총을 쏘는 장면이 나온다.",
+  "by": "Dosgamert"
+ },
+ "quake": {
+  "id": "eYFaUipQfBM",
+  "t": "퀘이크: CPU로 그린 판과 3D 카드용 판",
+  "cap": "같은 게임을 CPU로 그렸을 때와 3D 카드 방식(OpenGL)으로 그렸을 때를 견주어 보여 준다.",
+  "by": "cartoonworld1000"
+ },
+ "ff7": {
+  "id": "h0mqRkhOvtY",
+  "t": "파이널 판타지 7",
+  "cap": "카트리지에는 담을 수 없던 긴 영상이 나온다.",
+  "by": "NintendoComplete"
+ },
+ "wii": {
+  "id": "OsnNlg_Sask",
+  "t": "위 스포츠",
+  "cap": "테니스부터 볼링까지 다섯 가지 운동.",
+  "by": "Mis"
+ },
+ "baram": {
+  "id": "bffYFjB8x58",
+  "t": "바람의 나라 클래식",
+  "cap": "옛 모습을 되살린 「바람의 나라 클래식」을 이용자가 하는 모습. 1996년 화면 그대로는 아니다.",
+  "by": "Chura Ka Gi"
+ }
+}

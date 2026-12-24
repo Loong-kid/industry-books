@@ -1,0 +1,7 @@
+---
+// 게임기·오락기 사진 한 장(게임 책 본문용). 이름은 src/data/game-photos.json 의 열쇠다.
+import ChipPhoto from './ChipPhoto.astro';
+interface Props { name: string }
+const { name } = Astro.props;
+---
+<ChipPhoto data="games" name={name} />

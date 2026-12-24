@@ -1,0 +1,39 @@
+---
+// 시연 영상 한 편(게임 책 본문용). 누르기 전에는 유튜브에 아무것도 요청하지 않는다. 자료는 src/data/game-videos.json.
+import videos from '../data/game-videos.json';
+interface Props { name: string }
+const { name } = Astro.props;
+const v = (videos as Record<string, { id: string; t: string; cap: string; by: string; s?: number }>)[name];
+if (!v) throw new Error(`영상이 없다: ${name}`);
+const at = v.s ? `&t=${v.s}` : '';
+---
+<figure class="gi-video">
+  <button type="button" class="giv-play" data-id={v.id} data-s={v.s ?? 0} data-t={v.t} aria-label={`${v.t} 영상 재생`}>
+    <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="var(--accent)" /><path d="M19 15 L34 24 L19 33 Z" fill="var(--bg)" /></svg>
+    <span class="giv-t">{v.t}</span>
+    <span class="giv-s">눌러서 움직이는 모습 보기</span>
+  </button>
+  <figcaption>{v.cap}<small>영상: <a href={`https://www.youtube.com/watch?v=${v.id}${at}`} target="_blank" rel="noopener">유튜브 {v.by}</a> · 게임 화면의 권리는 각 게임 회사에 있다 · 인터넷이 있어야 나온다</small></figcaption>
+</figure>
+
+<style>
+  .gi-video { margin: 1.6rem 0; }
+  .giv-play { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .55rem; width: 100%; aspect-ratio: 16 / 9; max-height: 15rem; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--ink); font: inherit; cursor: pointer; }
+  .giv-play:hover { border-color: var(--accent); }
+  .giv-play:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .giv-t { font-weight: 700; text-align: center; }
+  .giv-s { font-size: .85rem; color: var(--ink-2); }
+  .gi-video :global(iframe) { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }
+  figcaption { margin-top: .6rem; font-size: .9rem; line-height: 1.6; color: var(--ink-2); }
+  figcaption small { display: block; margin-top: .2rem; font-size: .8rem; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.giv-play').forEach((b) => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0&playsinline=1${b.dataset.s !== '0' ? `&start=${b.dataset.s}` : ''}`;
+    f.title = b.dataset.t!; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    b.replaceWith(f); f.focus();
+  }));
+</script>
