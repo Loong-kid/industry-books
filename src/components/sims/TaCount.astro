@@ -1,0 +1,51 @@
+---
+// 도교의 역사 50장: 도교인은 몇 명인가.
+---
+<div class="sim srx alx" id="tan-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>백 명에게 묻는 네 가지 물음</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="물음 고르기"></div>
+    <div class="sim-controls">
+      <label>물음(0에서 3)<output data-k="do"></output><input type="range" min="0" max="3" step="1" value="0" data-k="d" /></label>
+      <label>중국 어른의 수(억 명)<output data-k="no"></output><input type="range" min="9" max="12" step="0.1" value="11" data-k="n" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 640 250" role="img" aria-label="사람 백 명을 스무 명씩 다섯 줄로 세운 그림. 고른 물음에 그렇다고 답한 만큼 주황 네모 몸통으로 칠해진다"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>백 명 가운데</span><strong data-k="q0"></strong></div>
+      <div><span>어른 전체로 넓히면</span><strong data-k="q1"></strong></div>
+      <div><span>등록 도사 한 명에</span><strong data-k="q2"></strong></div>
+      <div><span>이 물음이 놓치는 것</span><strong data-k="q3"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>네 물음을 차례로 눌러 보자. 같은 나라, 같은 해인데 도교의 크기가 스무 배 넘게 달라진다.</li>
+      <li>"신선을 믿는다"와 "종교가 도교다"의 차이를 보자. 믿으면서도 스스로 도교인이라 부르지 않는 사람이 열여덟 가운데 열일곱쯤이다.</li>
+      <li>어른의 수를 9억에서 12억까지 움직여 보자. 이 어림이 틀려도 답은 조금 움직일 뿐이다. 답을 정하는 것은 사람 수가 아니라 물음이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">비율은 퓨리서치센터가 정리한 2018년의 두 설문에서 왔다. 도교 신자라는 답은 1퍼센트 미만이라 1퍼센트로 놓고 셈했으니 실제는 이보다 적다. 향을 올린 사람에는 부처와 조상에게 올린 사람도 들어 있다. 등록 도사는 약 4만 명으로 놓았다.</p>
+</div>
+<script>
+  const root = document.getElementById('tan-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    const D: [string, number, string][] = [['종교가 도교라고 답함', 1, '하면서도 이름 붙이지 않는 사람'], ['향을 다달이 올림', 11, '큰 명절에만 가는 사람'], ['신선을 믿는다고 답함', 18, '믿지 않지만 의례에 가는 사람'], ['향을 한 해 몇 번 올림', 26, '누구에게 올렸는지']];
+    D.forEach(([t], d) => btn(t, () => set({ d })));
+    function upd() {
+      const d = +I('d').value, n = +I('n').value, [t, p, miss] = D[d]; g.innerHTML = ''; const m = (n * 1e8 * p) / 100, s = m >= 1e8 ? `${(m / 1e8).toFixed(1)}억 명` : `${Math.round(m / 1e4).toLocaleString()}만 명`;
+      $('do').textContent = t; $('no').textContent = `${n.toFixed(1)}억 명`; $('q0').textContent = d ? `${p}명` : '1명이 안 됨'; $('q1').textContent = d ? s : `${s}보다 적음`; $('q2').textContent = `${Math.round(m / 40000).toLocaleString()}명${d ? '' : '보다 적음'}`; $('q3').textContent = miss;
+      txt(16, 22, `물음: ${t}`, 'b'); for (let i = 0; i < 100; i++) { const x = 28 + (i % 20) * 30.4, y = 44 + Math.floor(i / 20) * 38, on = i < p; add('circle', { cx: x, cy: y, r: 5.2, fill: on ? 'var(--sr-o)' : 'none', stroke: on ? 'var(--ink)' : 'var(--ink-3)', 'stroke-width': on ? 1 : 1.2 }); if (on) add('rect', { x: x - 8, y: y + 7, width: 16, height: 17, rx: 3, fill: 'var(--sr-o)', stroke: 'var(--ink)', 'stroke-dasharray': d ? '' : '3 2' }); else add('path', { d: `M${x - 7} ${y + 23} v-9 q0 -6 7 -6 q7 0 7 6 v9`, fill: 'none', stroke: 'var(--ink-3)', 'stroke-width': 1.2 }); }
+      txt(16, 244, d ? `칠한 사람이 그렇다고 답한 ${p}명` : '점선 테두리 한 명은 채 한 명이 안 된다는 뜻', '');
+    }
+    ['d', 'n'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>

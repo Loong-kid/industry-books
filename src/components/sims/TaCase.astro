@@ -1,0 +1,53 @@
+---
+// 도교의 역사 52장: 아픈 아이의 이천 년.
+---
+<div class="sim srx alx" id="tae-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>같은 아이, 아홉 개의 답</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="때 고르기"></div>
+    <div class="sim-controls">
+      <label>때(1에서 9)<output data-k="to"></output><input type="range" min="1" max="9" step="1" value="2" data-k="t" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 640 300" role="img" aria-label="가로는 아홉 시대, 세로는 병의 여덟 가지 까닭. 그 시대 이야기의 답은 큰 네모, 앞에서 생겨 어딘가에 이어지는 답은 작은 동그라미"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>두드린 문</span><strong data-k="q0"></strong></div>
+      <div><span>아픈 까닭</span><strong data-k="q1"></strong></div>
+      <div><span>할 일</span><strong data-k="q2"></strong></div>
+      <div><span>내는 것</span><strong data-k="q3"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>1에서 9까지 천천히 옮겨 보자. 오른쪽으로 갈수록 동그라미가 늘어난다. 새 답이 와도 앞의 답이 사라지지 않는다.</li>
+      <li>6을 보자. 네모가 없다. 1230년의 전진 도관은 병의 까닭을 묻지 않고 죽부터 먹였다.</li>
+      <li>7을 보자. 네모가 셋이다. 마을의 초제는 허물도 귀신도 빚도 한꺼번에 풀었다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">이 책의 사례 상자들을 모은 그림이고 부모와 아이는 지어낸 인물이다. 네모는 그 이야기에서 앞세운 답이다. 동그라미는 한 번 생긴 생각이 다른 곳에서 이어졌다는 표시로, 그 시대 모든 사람이 믿었다는 뜻이 아니다.</p>
+</div>
+<script>
+  const root = document.getElementById('tae-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    const Q = ['배고픈 조상', '어른의 허물', '빠진 등록', '몸의 증상', '바깥의 귀신', '갚지 않은 빚', '별이 준 명', '바이러스'];
+    const D: [string, string, string, string, string, number[]][] = [['기원전 3세기', '무당', '배고픈 조상', '돼지를 올린다', '돼지', [0]], ['200년', '좨주의 방', '어른의 허물', '고백을 세 벌 적는다', '쌀 다섯 말', [1]], ['460년', '치의 스승', '허물과 빠진 등록', '장부를 고친다', '종이와 붓', [1, 2]], ['660년', '천금방을 읽은 의원', '몸의 증상', '약을 달인다', '약값', [3]], ['1150년', '뇌법의 도사', '바깥의 귀신', '체포장을 쓴다', '향과 사례', [4]], ['1230년', '전진의 도관', '묻지 않는다', '죽을 먹이고 재운다', '이름을 올린다', []], ['1750년', '마을의 초제', '여럿이 겹침', '빌고 갚는다', '돼지와 등', [1, 4, 5]], ['1880년', '칠성님', '짧게 받은 명', '새벽마다 빈다', '물 한 그릇', [6]], ['2026년', '병원과 사당', '바이러스와 놀란 마음', '약을 먹고 넋을 부른다', '진료비와 작은 사례', [4, 7]]];
+    D.forEach((d, i) => btn(d[0], () => set({ t: i + 1 })));
+    function upd() {
+      const t = +I('t').value - 1, d = D[t]; g.innerHTML = ''; $('to').textContent = d[0]; $('q0').textContent = d[1]; $('q1').textContent = d[2]; $('q2').textContent = d[3]; $('q3').textContent = d[4];
+      const X = (i: number) => 142 + i * 57, Y = (j: number) => 52 + j * 28; bar(X(t) - 27, 8, 54, 260, 'var(--accent-soft)');
+      D.forEach((e, i) => txt(X(i), 26, i ? e[0].replace('년', '') : '기원전', i === t ? 'b' : '', 'middle')); Q.forEach((q, j) => { txt(6, Y(j) + 5, q, d[5].includes(j) ? 'b' : ''); add('line', { x1: 112, x2: 632, y1: Y(j) + 14, y2: Y(j) + 14, stroke: 'var(--line)' }); });
+      const first = Q.map((_, j) => D.findIndex((e) => e[5].includes(j)));
+      D.forEach((e, i) => Q.forEach((_, j) => { if (e[5].includes(j)) add('rect', { x: X(i) - 10, y: Y(j) - 10, width: 20, height: 20, rx: 3, fill: i === t ? 'var(--sr-o)' : i < t ? 'var(--accent)' : 'none', stroke: 'var(--ink)', 'stroke-width': i <= t ? 1.4 : 1, 'stroke-dasharray': i > t ? '3 2' : '' }); else if (i > first[j] && i <= t) add('circle', { cx: X(i), cy: Y(j), r: 4.5, fill: 'var(--ink-3)' }); }));
+      txt(6, 292, '네모는 그때 앞세운 답, 동그라미는 이어지는 앞의 답, 점선은 아직 오지 않은 답');
+    }
+    ['t'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[1] as HTMLButtonElement).click();
+  }
+</script>

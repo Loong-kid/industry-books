@@ -1,0 +1,53 @@
+---
+// 도교의 역사 19장: 도장의 나고 죽음.
+---
+<div class="sim srx alx" id="tac-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>그해에 남아 있던 도장</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="해 고르기"></div>
+    <div class="sim-controls">
+      <label>해<output data-k="yo"></output><input type="range" min="700" max="2026" step="1" value="1250" data-k="y" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 640 304" role="img" aria-label="여섯 도장이 있던 기간을 가로 막대로 그린 그림. 고른 해에 세로줄이 서고, 남아 있는 도장은 파란색, 이미 사라진 도장은 빗금, 아직 없는 도장은 점선 테두리"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>그해의 가장 큰 도장</span><strong data-k="q0"></strong></div>
+      <div><span>권수</span><strong data-k="q1"></strong></div>
+      <div><span>생긴 지</span><strong data-k="q2"></strong></div>
+      <div><span>앞서 잃은 도장</span><strong data-k="q3"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>1250년과 1300년을 견주어 보자. 그사이에 가장 큰 도장이 불탔다.</li>
+      <li>"빈 시간"을 눌러 보자. 큰 도장 없이 지낸 때가 여러 번 있었고, 원나라의 불 뒤에는 백 년이 넘었다.</li>
+      <li>2026년으로 옮겨 보자. 마지막 막대 하나가 오백 해 넘게 이어진다. 우리가 아는 도교 경전은 거의 다 이 막대에서 왔다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">막대가 끝나는 해는 전쟁이나 명령으로 크게 흩어진 해로 잡았다. 755년 안사의 난, 1127년 북송의 멸망, 1202년의 불, 1281년의 명령이다. 그 뒤에도 책 몇 권은 살아남아 다음 도장의 재료가 되었다. 개원도장은 741년, 만수도장은 1115년에 놓았고 권수는 옛 기록에 따라 다르다.</p>
+</div>
+<script>
+  const root = document.getElementById('tac-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    const D: [string, number, number, number, string][] = [['당 개원도장', 741, 755, 3744, '안사의 난'], ['송 천궁보장', 1019, 1127, 4565, '북송의 멸망'], ['송 만수도장', 1115, 1127, 5481, '북송의 멸망'], ['금 현도보장', 1192, 1202, 6455, '불'], ['원 현도보장', 1244, 1281, 7800, '태우라는 명령'], ['명 정통도장', 1445, 9999, 5305, '']];
+    ([['당나라 750년', 750], ['북송 1120년', 1120], ['전진의 1250년', 1250], ['빈 시간 1350년', 1350], ['명나라 1610년', 1610], ['오늘', 2026]] as [string, number][]).forEach(([t, y]) => btn(t, () => set({ y })));
+    function upd() {
+      const y = +I('y').value; g.innerHTML = ''; const vol = (d: (typeof D)[0]) => d[3] + (d[1] === 1445 && y >= 1607 ? 180 : 0), live = D.filter((d) => d[1] <= y && y < d[2]).sort((a, b) => vol(b) - vol(a))[0], gone = D.filter((d) => d[2] <= y).pop(), N = (q: number) => q.toLocaleString();
+      $('yo').textContent = `${y}년`; $('q0').textContent = live ? live[0] : '없다'; $('q1').textContent = live ? `${N(vol(live))}권${live[1] === 1244 ? ' 남짓' : ''}` : '0'; $('q2').textContent = live ? `${y - live[1]}해째` : '—'; $('q3').textContent = gone ? `${gone[0]}, ${gone[2]}년` : '아직 없다';
+      const X = (q: number) => 112 + (q - 700) * 0.386; for (let q = 800; q <= 2000; q += 200) { add('line', { x1: X(q), x2: X(q), y1: 26, y2: 256, stroke: 'var(--line)' }); txt(X(q), 274, `${q}`, '', 'middle'); }
+      add('line', { x1: X(y), x2: X(y), y1: 22, y2: 258, stroke: 'var(--ink)', 'stroke-width': 2.4 }); const halo = (x: number, yy: number, t: string, c: string, a: string) => add('text', { x, y: yy, class: c, 'text-anchor': a, stroke: 'var(--surface)', 'stroke-width': 5, 'paint-order': 'stroke' }, t);
+      D.forEach((d, i) => { const yy = 34 + i * 37, a = X(d[1]), e = X(Math.min(d[2], 2030)), w = Math.max(5, e - a), h = 12 + d[3] / 480, st = y < d[1] ? 0 : y < d[2] ? 1 : 2; txt(6, yy + 18, d[0], st === 1 ? 'b' : ''); bar(a, yy + 14 - h / 2, w, h, st === 1 ? 'var(--accent)' : st === 2 ? 'var(--sr-os)' : 'none', st ? '' : '4 3'); if (st === 2) { add('line', { x1: a, y1: yy + 14 - h / 2, x2: a + w, y2: yy + 14 + h / 2, stroke: 'var(--sr-o)', 'stroke-width': 2.4 }); add('line', { x1: a, y1: yy + 14 + h / 2, x2: a + w, y2: yy + 14 - h / 2, stroke: 'var(--sr-o)', 'stroke-width': 2.4 }); }
+        if (d[2] < 9999) { const right = a + w + 8; halo(right, yy + 18, `${N(d[3])}권, ${d[4]}`, st === 1 ? 'b' : '', 'start'); } else halo(a - 8, yy + 18, `${N(vol(d))}권`, st === 1 ? 'b' : '', 'end'); });
+      txt(Math.min(600, Math.max(130, X(y))), 15, `${y}년`, 'b', 'middle'); txt(6, 298, '파랑은 남아 있음, 가위표는 잃음, 점선은 아직 없음');
+    }
+    ['y'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[2] as HTMLButtonElement).click();
+  }
+</script>

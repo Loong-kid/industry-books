@@ -1,0 +1,59 @@
+---
+// 도교의 역사 39장: 하루의 장부.
+---
+<div class="sim srx alx" id="tal-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>오늘 하루는 공이 큰가 과가 큰가</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="하루 고르기"></div>
+    <div class="sim-controls">
+      <label>고쳐 준 무거운 병(명)<output data-k="ho"></output><input type="range" min="0" max="3" step="1" value="1" data-k="h" /></label>
+      <label>사례를 받았나(0 아니다, 1 받았다)<output data-k="wo"></output><input type="range" min="0" max="1" step="1" value="0" data-k="w" /></label>
+      <label>묻어 준 임자 없는 뼈<output data-k="bo"></output><input type="range" min="0" max="2" step="1" value="0" data-k="b" /></label>
+      <label>굶주린 이에게 준 끼니<output data-k="mo"></output><input type="range" min="0" max="20" step="1" value="3" data-k="m" /></label>
+      <label>길을 고친 날(0, 1)<output data-k="ro"></output><input type="range" min="0" max="1" step="1" value="0" data-k="r" /></label>
+      <label>남의 근심에 고소해한 일<output data-k="so"></output><input type="range" min="0" max="5" step="1" value="1" data-k="s" /></label>
+      <label>경을 읽다 빠뜨린 글자<output data-k="co"></output><input type="range" min="0" max="20" step="1" value="2" data-k="c" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 640 214" role="img" aria-label="가운데 줄 왼쪽은 과, 오른쪽은 공. 한 일마다 막대가 쌓이고 아래에 남은 점수가 나온다"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>공</span><strong data-k="q0"></strong></div>
+      <div><span>과</span><strong data-k="q1"></strong></div>
+      <div><span>오늘 남은 것</span><strong data-k="q2"></strong></div>
+      <div><span>이런 날이 한 달이면</span><strong data-k="q3"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"의원의 하루"와 "사례를 받은 의원"을 견주어 보자. 똑같이 두 사람을 고쳤는데 뒤쪽은 병을 고친 공이 0이고 끼니의 공 1만 남는다. 이 장부는 결과가 아니라 까닭을 센다.</li>
+      <li>"속으로 고소해한 하루"를 보자. 아무에게도 해를 끼치지 않았는데 과가 쌓인다. 마음속도 하늘이 보고 있다는 뜻이다.</li>
+      <li>뼈 하나를 묻어 주면 공이 50이다. 몇 달의 작은 허물이 한 번에 지워진다. 점수로 세는 도덕의 덫이 여기에 있다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">점수는 1171년 태미선군공과격의 원문을 따랐다. 무거운 병 10, 뼈 50, 끼니 1, 길 고치기 10, 고소해함 5, 빠뜨린 글자 1이다. 원문의 일흔다섯 조목 가운데 여섯 가지만 골랐다. 한 달은 서른 날로 셈했다.</p>
+</div>
+<script>
+  const root = document.getElementById('tal-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('조용한 하루', () => set({ h: 0, w: 0, b: 0, m: 2, r: 0, s: 0, c: 1 })); btn('의원의 하루', () => set({ h: 2, w: 0, b: 0, m: 1, r: 0, s: 0, c: 0 })); btn('사례를 받은 의원', () => set({ h: 2, w: 1, b: 0, m: 1, r: 0, s: 0, c: 0 })); btn('길을 고친 하루', () => set({ h: 0, w: 0, b: 0, m: 4, r: 1, s: 0, c: 0 })); btn('속으로 고소해한 하루', () => set({ h: 0, w: 0, b: 0, m: 1, r: 0, s: 3, c: 2 })); btn('뼈를 묻어 준 하루', () => set({ h: 0, w: 0, b: 1, m: 0, r: 0, s: 2, c: 5 }));
+    function upd() {
+      const v = (k: string) => +I(k).value; g.innerHTML = ''; const pos: [string, number][] = [['병', v('w') ? 0 : v('h') * 10], ['뼈', v('b') * 50], ['끼니', v('m')], ['길', v('r') * 10]], neg: [string, number][] = [['고소함', v('s') * 5], ['빠뜨림', v('c')]];
+      const P = pos.reduce((a, q) => a + q[1], 0), N = neg.reduce((a, q) => a + q[1], 0), d = P - N, sg = (q: number) => (q > 0 ? `공 ${q.toLocaleString()}` : q < 0 ? `과 ${(-q).toLocaleString()}` : '0');
+      $('ho').textContent = `${v('h')}명`; $('wo').textContent = v('w') ? '받았다' : '아니다'; $('bo').textContent = `${v('b')}구`; $('mo').textContent = `${v('m')}끼`; $('ro').textContent = v('r') ? '고쳤다' : '아니다'; $('so').textContent = `${v('s')}번`; $('co').textContent = `${v('c')}자`;
+      $('q0').textContent = `${P}`; $('q1').textContent = `${N}`; $('q2').textContent = sg(d); $('q3').textContent = sg(d * 30);
+      const O = 250, K = Math.min(370 / Math.max(P, 40), 230 / Math.max(N, 24)); txt(O + 12, 22, '공', 'b'); txt(O - 12, 22, '과', 'b', 'end');
+      const row = (L: [string, number][], s: number, F: string[]) => { let x = O; L.forEach(([t, q], i) => { if (!q) return; const w = q * K; bar(s > 0 ? x : x - w, 36, w, 48, F[i]); if (s < 0) for (let u = 6; u < w; u += 9) add('line', { x1: x - w + u, x2: x - w + u, y1: 36, y2: 84, stroke: 'var(--ink-2)', 'stroke-width': 1 }); if (w > 34) txt(x + (s * w) / 2, 104, `${t} ${q}`, 'b', 'middle'); x += s * w; }); };
+      row(pos, 1, ['var(--accent)', 'var(--accent-soft)', 'var(--sr-y)', 'var(--surface-2)']); row(neg, -1, ['var(--sr-o)', 'var(--sr-os)']);
+      txt(8, 136, '더하고 뺀 것', 'b'); if (d) bar(d > 0 ? O : O + d * K, 144, Math.abs(d) * K, 32, d > 0 ? 'var(--accent)' : 'var(--sr-o)'); add('line', { x1: O, x2: O, y1: 28, y2: 184, stroke: 'var(--ink)', 'stroke-width': 2 }); txt(O, 204, d > 0 ? `오늘은 공이 ${d} 남았다` : d < 0 ? `오늘은 과가 ${-d} 남았다` : '공과 과가 꼭 같다', 'b', 'middle');
+    }
+    ['h', 'w', 'b', 'm', 'r', 's', 'c'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[1] as HTMLButtonElement).click();
+  }
+</script>

@@ -1,0 +1,40 @@
+---
+// 도교의 역사 3장: 같은 대목을 세 판본으로 견주기. 다른 글자는 바탕색과 밑줄을 함께 쓴다.
+---
+<div class="sim srx alx" id="tat-sim">
+  <div class="sim-head"><span class="tag">견주기</span><h4>같은 대목, 다른 글자</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="대목 고르기"></div>
+    <div data-k="rows"></div>
+    <div class="sim-out">
+      <div><span>바뀐 것</span><strong data-k="q0"></strong></div>
+      <div><span>까닭으로 보는 것</span><strong data-k="q1"></strong></div>
+      <div><span>읽는 사람에게 달라지는 것</span><strong data-k="q2"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>19장에서 밑줄 친 글자만 읽어 보자. 공자의 무리를 겨눈 두 글자, 성(聖)과 인의(仁義)가 가장 오래된 대나무에는 없다.</li>
+      <li>41장은 한 글자가 세 번 바뀐다. 늦게 이룬다, 이루지 않는다, 천천히 이룬다. 우리가 격언으로 쓰는 대기만성은 그 가운데 하나다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">곽점본은 기원전 300년 무렵의 대나무, 마왕퇴본은 기원전 168년 이전의 비단, 통행본은 3세기 왕필의 주석으로 전해진 본문이다. 옛 글자는 지금 쓰는 글자로 바꾸어 적었고, 읽는 법에 다툼이 있는 글자는 널리 쓰이는 풀이 하나를 골랐다.</p>
+</div>
+<script>
+  const root = document.getElementById('tat-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement, box = root.querySelector('.al-btns')!;
+    const D: { t: string; r: [string, string, string][]; q: [string, string, string] }[] = [
+      { t: '1장: 첫 문장', r: [['곽점', '', '이 대목이 없다'], ['마왕퇴', '道可道也，非_恒_道也', '도를 말할 수 있으면 늘 그러한 도가 아니다'], ['통행본', '道可道，非_常_道', '뜻은 같다']], q: ['항(恒)이 상(常)으로', '한나라 문제의 이름 유항을 피함', '뜻은 그대로다. 책이 베껴진 때를 알려 준다'] },
+      { t: '18장: 인과 의', r: [['곽점', '大道廢，_安_有仁義', '큰 도가 무너지면 _어찌_ 인의가 있겠는가, 또는 _이에_ 인의가 있다'], ['마왕퇴', '大道廢，_案_有仁義', '같은 자리에 소리가 같은 글자'], ['통행본', '大道廢，有仁義', '큰 도가 무너지자 인의가 생겼다']], q: ['안(安)이 사라짐', '이에라는 뜻으로 읽고 줄였다는 풀이와, 어찌라는 뜻이었다는 풀이가 갈림', '인의를 아끼는 말일 수도, 비꼬는 말일 수도 있다'] },
+      { t: '19장: 끊고 버릴 것', r: [['곽점', '絕_智_棄_辯_ … 絕_偽_棄_慮_', '_꾀와 말재주_를 버리고, _거짓과 꾸밈_을 버린다'], ['마왕퇴', '絕_聖_棄_智_ … 絕_仁_棄_義_', '_성스러움과 지혜_를 버리고, _인과 의_를 버린다'], ['통행본', '絕_聖_棄_智_ … 絕_仁_棄_義_', '마왕퇴본과 같다']], q: ['꾸밈을 버리라던 말이 인의를 버리라는 말로', '유가와 도가의 다툼이 거세진 뒤의 손질로 보는 쪽이 많음', '처음부터 공자에게 맞선 책이었다고 말하기 어려워진다'] },
+      { t: '41장: 큰 그릇', r: [['곽점', '大器_曼_成', '큰 그릇은 _천천히_ 이루어진다, 또는 이루어짐이 없다'], ['마왕퇴', '大器_免_成', '큰 그릇은 이루어짐을 _벗어난다_'], ['통행본', '大器_晚_成', '큰 그릇은 _늦게_ 이루어진다']], q: ['만(曼), 면(免), 만(晚)', '소리와 모양이 가까운 글자가 오감', '앞뒤 줄이 큰 네모에는 모가 없다, 큰 소리는 들리지 않는다이니, 이루지 않는다가 더 어울린다는 풀이가 있다'] },
+    ];
+    const m = (s: string) => s.replace(/_([^_]+)_/g, '<mark>$1</mark>');
+    const show = (i: number) => { const d = D[i]; $('rows').innerHTML = d.r.map(([a, b, c]) => `<div class="ta-row"><b>${a}</b><div>${b ? `<p class="ta-han" lang="zh-Hant">${m(b)}</p>` : ''}<p>${m(c)}</p></div></div>`).join(''); d.q.forEach((q, k) => ($('q' + k).textContent = q)); box.querySelectorAll('button').forEach((x, k) => x.setAttribute('aria-pressed', String(k === i))); };
+    D.forEach((d, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = d.t; b.addEventListener('click', () => show(i)); box.appendChild(b); }); show(2);
+  }
+</script>
+<style is:global>
+  #tat-sim .ta-row { display: grid; grid-template-columns: 4.2rem 1fr; gap: 0.6rem; padding: 0.6rem 0; border-top: 1px solid var(--line); align-items: baseline; }
+  #tat-sim .ta-row p { margin: 0; font-size: 0.92rem; } #tat-sim .ta-row p.ta-han { font-size: 1.2rem; letter-spacing: 0.04em; margin-bottom: 0.15rem; }
+  #tat-sim mark { background: var(--sr-os); color: var(--ink); border-bottom: 3px solid var(--sr-o); font-weight: 700; padding: 0 0.1em; }
+</style>
