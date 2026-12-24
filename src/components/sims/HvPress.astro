@@ -1,0 +1,54 @@
+---
+// 심장과 혈관 치료제의 역사 4장: 혈압이 20 오를 때마다.
+---
+<div class="sim srx alx" id="hvq-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>20마다 두 배</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>나이<select data-k="g"><option value="1">40~69세</option><option value="0.75">70대</option><option value="0.5">80대</option></select></label>
+      <label>높은 쪽 혈압<output data-k="so"></output><input type="range" min="105" max="195" step="5" value="140" data-k="s" /></label>
+      <label>약으로 내릴 폭<output data-k="do"></output><input type="range" min="0" max="60" step="5" value="20" data-k="d" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 290" role="img" aria-label="가로는 혈압, 세로는 115일 때를 1로 놓은 뇌졸중과 심장병 사망 위험. 굵은 막대가 지금 혈압, 빗금 막대가 약을 먹은 뒤"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>115와 견준 위험</span><strong data-k="a"></strong></div>
+      <div><span>내린 뒤의 위험</span><strong data-k="b"></strong></div>
+      <div><span>줄어드는 폭</span><strong data-k="c"></strong></div>
+      <div><span>어디에 드나(미국 기준)</span><strong data-k="k"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>115에서 135, 155, 175로 옮겨 보자. 위험이 1, 2, 4, 8로 뛴다. 어디에도 낭떠러지가 없다. 140이라는 선은 자연이 아니라 사람이 그었다.</li>
+      <li>내릴 폭을 20으로 두고 혈압을 바꾸어 보자. 어디에서 시작하든 줄어드는 폭은 절반이다. 그러나 막대의 키, 곧 줄어드는 사람 수는 높은 데서 훨씬 크다.</li>
+      <li>나이를 80대로 바꾸어 보자. 곡선이 눕는다. 그렇다고 이득이 작은 것은 아니다. 늙은 사람은 바탕 위험이 커서 줄어드는 사람 수는 오히려 많을 수 있다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">백만 명을 묶은 분석(2002)에서 40~69세는 20 오를 때마다 두 배, 80대는 그 절반쯤 가파르다고 한 것을 식으로 옮겼다. 70대는 그 사이로 놓았다. 관찰로 얻은 관계라 약으로 내린 이득은 이보다 조금 작을 수 있다.</p>
+</div>
+<script>
+  const root = document.getElementById('hvq-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('검진에서 처음 앎', () => set({ g: '1', s: 150, d: 15 })); btn('루스벨트 1944', () => set({ g: '1', s: 190, d: 0 })); btn('선 바로 아래', () => set({ g: '1', s: 135, d: 10 })); btn('여든다섯', () => set({ g: '0.5', s: 165, d: 20 }));
+    function upd() {
+      const gx = +I('g').value, s = +I('s').value, d = +I('d').value, F = (v: number) => 2 ** ((gx * (v - 115)) / 20), e = Math.max(105, s - d), a = F(s), b = F(e); g.innerHTML = '';
+      $('so').textContent = `${s}`; $('do').textContent = `${d}`; $('a').textContent = `${a.toFixed(1)}배`; $('b').textContent = `${b.toFixed(1)}배`; $('c').textContent = d ? `${Math.round((1 - b / a) * 100)}%` : '그대로'; $('k').textContent = s >= 140 ? '고혈압 2단계' : s >= 130 ? '고혈압 1단계' : s >= 120 ? '조금 높음' : '정상';
+      const X = (v: number) => 60 + ((v - 100) / 100) * 540, Y = (v: number) => 246 - (Math.min(16, v) / 16) * 214; [1, 2, 4, 8, 16].forEach((v) => { add('line', { x1: 60, x2: 600, y1: Y(v), y2: Y(v), stroke: 'var(--line)' }); txt(52, Y(v) + 5, `${v}배`, '', 'end'); });
+      bar(X(s) - 9, Y(a), 18, 246 - Y(a), 'var(--sr-o)'); if (d) { bar(X(e) - 9, Y(b), 18, 246 - Y(b), 'var(--sr-y)', '5 3'); }
+      let q = ''; for (let v = 105; v <= 195; v++) q += `${q ? 'L' : 'M'}${X(v).toFixed(1)} ${Y(F(v)).toFixed(1)} `; add('path', { d: q, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 3.4 });
+      add('line', { x1: X(140), x2: X(140), y1: 30, y2: 246, stroke: 'var(--ink-3)', 'stroke-dasharray': '4 3' }); txt(X(140) + 6, 42, '140이라는 선', ''); [115, 135, 155, 175, 195].forEach((v) => txt(X(v), 264, `${v}`, '', 'middle'));
+      const lb = (v: number, h: number, t: string) => (v < 116 ? txt(X(v) + 14, Y(h) - 12, t, 'b') : txt(X(v) - 14, Y(h) - 6, t, 'b', 'end')); lb(s, a, '지금'); if (s - e >= 10) lb(e, b, '약 뒤'); txt(330, 284, '높은 쪽 혈압(mmHg)', '', 'middle');
+    }
+    ['g', 's', 'd'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>

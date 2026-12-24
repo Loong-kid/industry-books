@@ -1,0 +1,135 @@
+---
+// 심장과 혈관 치료제의 역사 책의 그림. mode: map(사고의 줄과 약의 자리) · plaque(죽상반) · raas(혈압의 사슬) · chol(콜레스테롤의 살림) · clot(피떡 두 겹) · failure(악순환) · throne(왕좌) · hundred(사망 감소의 몫)
+// 색은 파랑 · 주황 · 노랑 · 회색만 쓰고 글자와 무늬로도 구별한다. 바탕 모양(of-*)은 OncoFigure 와 같다.
+interface Props { mode: 'map' | 'plaque' | 'raas' | 'chol' | 'clot' | 'failure' | 'throne' | 'hundred' }
+const { mode } = Astro.props;
+const n = (v: number) => +v.toFixed(1);
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="${c}" x="${n(x)}" y="${n(y)}" text-anchor="${a}">${t}</text>`;
+const M = (x: number, y: number, t: string, c = '') => T(x, y, t, c, 'middle');
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 3) => `<rect class="${c}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${rx}"/>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'of-ln') => `<line class="${c}" x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}"/>`;
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+const C = (x: number, y: number, r: number, c: string) => `<circle class="${c}" cx="${n(x)}" cy="${n(y)}" r="${r}"/>`;
+const A = (x: number, y: number, dx: number, dy: number, c = 'of-ar') => {
+  const l = Math.hypot(dx, dy), u = dx / l, v = dy / l, X = x + dx, Y = y + dy;
+  return `<line class="${c}" x1="${n(x)}" y1="${n(y)}" x2="${n(X - u * 6)}" y2="${n(Y - v * 6)}"/><path class="${c}h" d="M${n(X)} ${n(Y)} L${n(X - u * 9 - v * 5)} ${n(Y - v * 9 + u * 5)} L${n(X - u * 9 + v * 5)} ${n(Y - v * 9 - u * 5)} Z"/>`;
+};
+// 막는 표시: 줄 끝에 가로 막대
+const B = (x: number, y: number, X: number, Y: number) => { const l = Math.hypot(X - x, Y - y), u = (X - x) / l, v = (Y - y) / l; return L(x, y, X, Y, 'of-ao') + L(X - v * 9, Y + u * 9, X + v * 9, Y - u * 9, 'of-stop'); };
+const box = (x: number, y: number, w: number, h: number, t: string, s = '', c = 'of-box') => R(x, y, w, h, c, 6) + M(x + w / 2, y + (s ? h / 2 - 3 : h / 2 + 5), t, 'b') + (s ? M(x + w / 2, y + h / 2 + 15, s, 'of-sm') : '');
+const pill = (x: number, y: number, w: number, t: string) => R(x, y, w, 24, 'of-y', 12) + M(x + w / 2, y + 16.5, t, 'dm-dk');
+let svg = '', vb = '0 0 640 300', aria = '', cap = '';
+
+if (mode === 'map') {
+  vb = '0 0 640 318';
+  aria = '한 줄로 이어진 사고. 높은 압력이 벽을 상하게 하고, 때가 끼고, 때가 터져 피가 굳고, 근육이 죽고, 심장이 지치고 박자가 틀린다. 약의 갈래가 저마다의 자리에 붙어 있다';
+  const S: [string, string, string[], string][] = [['압력', '벽이 상한다', ['이뇨제', '사르탄', '암로디핀'], '2부'], ['때', '벽에 기름이 낀다', ['스타틴', 'PCSK9 약'], '3부'], ['피떡', '터진 자리가 막힌다', ['아스피린', '엘리퀴스', 'tPA · 풍선'], '4부'], ['펌프', '근육이 죽고 지친다', ['베타 차단제', '엔트레스토', 'SGLT2 억제제'], '5부'], ['박자', '떨리고 멎는다', ['제세동기', '절제술'], '5부']];
+  S.forEach(([t, s, d, p], i) => { const x = 8 + i * 127; svg += R(x, 62, 116, 74, i % 2 ? 'of-tc' : 'of-cell', 8) + C(x + 4, 62, 12, 'of-num') + M(x + 4, 67, `${i + 1}`, 'b') + M(x + 58, 96, t, 'b') + M(x + 58, 118, s, 'of-sm') + (i < 4 ? A(x + 116, 99, 12, 0) : '') + M(x + 58, 160, p, 'b') + L(x + 58, 166, x + 58, 174); d.forEach((q, j) => { svg += pill(x + 2, 176 + j * 30, 112, q); }); });
+  svg += T(8, 26, '왼쪽일수록 먼저, 오른쪽일수록 급하다', 'b') + A(300, 21, 320, 0) + T(8, 292, '심장약의 역사는 오른쪽에서 왼쪽으로 거슬러 올라왔다.', 'b') + A(620, 306, -600, 0, 'of-ao');
+  cap = '노란 이름표는 그 자리를 막는 약과 기구의 보기다. 한 약이 여러 자리에 듣기도 한다. 아스피린과 스타틴은 겪기 전에도 겪은 뒤에도 쓰인다.';
+}
+
+if (mode === 'plaque') {
+  vb = '0 0 640 300';
+  aria = '동맥을 길이로 자른 그림 넷. 깨끗한 관, 줄무늬, 두꺼운 뚜껑의 단단한 고름, 얇은 뚜껑의 물렁한 고름이 터져 피떡이 생긴 관';
+  const W = 146; const D: [string, string][] = [['십 대', '기름 줄무늬'], ['단단한 때', '두꺼운 뚜껑, 많이 좁다'], ['물렁한 때', '얇은 뚜껑, 덜 좁다'], ['터진 날', '몇 분 만에 막힌다']];
+  D.forEach(([t, s], i) => { const x = 8 + i * 158; svg += R(x, 50, W, 150, 'of-n', 4) + R(x, 72, W, 106, 'of-ves', 0);
+    const h = [10, 62, 38, 38][i]; svg += P(`M${x + 14} 178 C${x + 34} ${178 - h * 1.32} ${x + W - 34} ${178 - h * 1.32} ${x + W - 14} 178 Z`, 'of-y'); if (i) svg += P(`M${x + 14} 178 C${x + 34} ${178 - h * 1.32} ${x + W - 34} ${178 - h * 1.32} ${x + W - 14} 178`, i === 1 ? 'hf-cap1' : 'hf-cap2');
+    if (i === 3) svg += P(`M${x + 50} 150 C${x + 40} 110 ${x + 44} 74 ${x + 60} 73 H${x + 96} C${x + 112} 80 ${x + 106} 120 ${x + 96} 152 L${x + 84} 162 L${x + 74} 146 L${x + 64} 162 Z`, 'of-o') + M(x + 77, 112, '피떡', 'dm-dk'); else svg += A(x + 20, [118, 92, 104][i], 104, 0, 'of-ar');
+    svg += M(x + W / 2, 40, t, 'b') + M(x + W / 2, 222, s, ''); });
+  svg += M(81, 244, '아무 느낌 없음', 'b') + M(239, 244, '계단에서 가슴이 아픔', 'b') + M(397, 244, '아무 느낌 없음', 'b') + M(555, 244, '심근경색', 'b') + L(326, 256, 626, 256, 'of-lo') + M(476, 274, '많은 심근경색이 이 길로 온다', 'b');
+  cap = '노랑은 벽 속의 기름, 그 위의 굵은 줄은 뚜껑이다. 가장 좁은 때와 가장 잘 터지는 때는 다르다. 사진에서 덜 좁아 보이는 셋째 그림이 하룻밤 사이에 넷째 그림이 된다.';
+}
+
+if (mode === 'raas') {
+  vb = '0 0 640 330';
+  aria = '레닌에서 안지오텐신2를 거쳐 알도스테론까지 이어지는 혈압의 사슬과, 어느 자리를 어떤 약이 막는지';
+  svg += box(14, 30, 150, 48, '안지오텐시노겐', '간이 만든다') + A(166, 54, 70, 0) + box(240, 30, 150, 48, '안지오텐신1', '아직 약하다') + A(392, 54, 70, 0) + box(466, 30, 160, 48, '안지오텐신2', '세게 조인다', 'of-cell');
+  svg += M(200, 44, '레닌', 'b') + M(427, 44, 'ACE', 'b') + A(546, 80, 0, 62) + box(466, 146, 160, 48, 'AT1 자물쇠', '혈관과 부신에 있다') + A(500, 196, -40, 56) + A(590, 196, 0, 56);
+  svg += box(376, 256, 128, 48, '알도스테론', '소금을 붙든다', 'of-tc') + box(514, 256, 120, 48, '혈관을 조인다', '', 'of-tc');
+  svg += pill(136, 108, 128, '질레베시란') + B(150, 106, 96, 84) + pill(300, 108, 150, 'ACE 억제제') + B(380, 106, 424, 66) + pill(282, 158, 150, '사르탄') + B(434, 170, 460, 170) + pill(190, 212, 150, '스피로놀락톤') + pill(190, 242, 150, '박스드로스타트') + B(342, 226, 392, 252) + B(342, 256, 370, 270);
+  svg += box(14, 146, 160, 48, '브라디키닌', 'ACE가 부순다. 넓힌다') + T(14, 216, 'ACE를 막으면 이것이 쌓여', 'of-sm') + T(14, 231, '혈압은 내리고 마른기침이 난다', 'of-sm') + T(14, 290, '콩팥이 피가 모자란다고', 'b') + T(14, 308, '느끼면 사슬이 돈다', 'b');
+  cap = '주황 막대가 약이 끊는 자리다. 질레베시란은 사슬의 첫 원료를 간에서 덜 만들게 하는 주사로 아직 시험 중이다. 스피로놀락톤은 알도스테론의 자물쇠를, 박스드로스타트는 알도스테론을 만드는 효소를 막는다.';
+}
+
+if (mode === 'chol') {
+  vb = '0 0 640 340';
+  aria = '간이 콜레스테롤을 만들고 LDL이 온몸으로 나르고 간의 수용체가 도로 거둔다. 스타틴은 만드는 공장을, 에제티미브는 창자의 문을, PCSK9 약은 수용체를 부수는 단백질을 막는다';
+  svg += R(14, 60, 236, 200, 'of-tc', 14) + T(28, 84, '간세포', 'b') + box(34, 98, 190, 44, '콜레스테롤 공장', '효소 HMG-CoA 환원효소') + A(128, 144, 0, 30) + box(34, 178, 190, 40, '모자라면 수용체를 늘린다', '');
+  for (let i = 0; i < 4; i++) svg += P(`M250 ${100 + i * 42} h14 m0 -9 v18 m0 -18 h10 m-10 18 h10`, 'of-abA');
+  svg += T(258, 84, '수용체', 'b');
+  const Q: [number, number][] = [[330, 104], [372, 142], [330, 186], [420, 112], [456, 168], [404, 204], [500, 120], [512, 198]]; Q.forEach(([x, y]) => { svg += C(x, y, 13, 'of-y') + M(x, y + 4, 'L', 'dm-dk'); });
+  svg += A(318, 146, -36, 0) + T(392, 78, '핏속을 떠다니는 LDL', 'b') + R(560, 66, 66, 190, 'of-cell', 6) + M(593, 150, '동맥', 'b') + M(593, 168, '벽', 'b') + A(528, 160, 28, 0, 'of-ao');
+  svg += box(356, 262, 180, 44, 'PCSK9', '수용체를 부순다', 'of-n') + P('M356 284 H300 V240', 'of-lo') + box(34, 282, 190, 40, '창자', '밥과 쓸개즙의 콜레스테롤') + A(128, 280, 0, -18);
+  svg += pill(60, 18, 140, '스타틴') + B(130, 44, 130, 92) + pill(258, 308, 110, '에제티미브') + B(256, 318, 230, 308) + pill(550, 272, 84, 'PCSK9 약') + B(548, 284, 542, 284);
+  cap = '노란 알갱이가 LDL이다. 스타틴으로 공장이 멎으면 간은 모자란 만큼 수용체를 늘려 핏속에서 거두어들인다. 피에서 LDL이 주는 것은 만드는 양이 줄어서가 아니라 거두는 손이 늘어서다. 에제티미브는 창자의 문을 막는다.';
+}
+
+if (mode === 'clot') {
+  vb = '0 0 640 340';
+  aria = '왼쪽은 동맥의 하얀 피떡. 혈소판이 많고 아스피린과 플라빅스가 막는다. 오른쪽은 고인 피의 붉은 피떡. 피브린이 많고 응고 인자를 막는 약이 듣는다. 아래에는 11번, 10번, 2번 인자와 피브린의 폭포';
+  svg += R(8, 34, 306, 124, 'of-n', 6) + R(8, 52, 306, 88, 'of-ves', 0) + R(326, 34, 306, 124, 'of-n', 6) + R(326, 52, 306, 88, 'of-ves', 0) + T(8, 24, '빠른 강: 동맥', 'b') + T(326, 24, '느린 강: 정맥과 떠는 심방', 'b');
+  const pl: [number, number][] = [[120, 130], [138, 122], [156, 128], [174, 120], [192, 130], [130, 108], [150, 106], [170, 102], [186, 112], [152, 90], [168, 86]]; pl.forEach(([x, y]) => { svg += C(x, y, 9, 'of-y'); });
+  svg += A(20, 78, 78, 0) + A(210, 70, 90, 0) + M(248, 110, '혈소판 덩어리', 'b');
+  for (let i = 0; i < 7; i++) svg += P(`M${400 + i * 22} 136 C${380 + i * 24} 110 ${430 + i * 14} 90 ${404 + i * 20} 60`, 'of-lk'); [[420, 116], [452, 84], [478, 118], [508, 88], [532, 116], [436, 70], [494, 66]].forEach(([x, y]) => { svg += C(x, y, 9, 'of-o'); });
+  svg += A(338, 96, 34, 0) + M(596, 90, '피브린', 'b') + M(596, 107, '그물', 'b');
+  svg += pill(20, 170, 128, '아스피린') + pill(158, 170, 146, '플라빅스 · 브릴린타') + pill(338, 170, 130, '와파린') + pill(478, 170, 146, '엘리퀴스 · 헤파린');
+  const F: [string, string, string][] = [['11번', '덩어리를 키울 때', 'of-tc'], ['10번', '두 갈래가 만나는 목', 'of-tc'], ['2번', '트롬빈', 'of-tc'], ['피브린', '실이 되어 묶는다', 'of-cell']];
+  F.forEach(([t, s, c], i) => { const x = 14 + i * 158; svg += box(x, 226, 132, 46, t, s, c) + (i < 3 ? A(x + 133, 249, 24, 0) : ''); });
+  svg += P('M396 274 V290 H80 V276', 'of-dash') + M(238, 304, '트롬빈이 되돌아와 11번을 깨우면 더 커진다', '') + T(180, 218, '상처에서는 여기로 바로 온다', 'b') + T(14, 218, '선하보', 'b') + T(488, 292, '녹이는 약: tPA', 'b');
+  cap = '노란 동그라미는 혈소판, 주황 동그라미는 그물에 갇힌 붉은 세포, 파란 줄은 피브린이다. 실제 피떡에는 둘이 섞여 있고 비율이 다를 뿐이다. 아래 폭포는 책에 나오는 인자만 남긴 것이다.';
+}
+
+if (mode === 'failure') {
+  vb = '0 0 640 350';
+  aria = '심부전의 악순환. 심장이 약해지면 몸이 피를 흘린 줄 알고 아드레날린과 안지오텐신과 알도스테론을 내보내고, 관이 조이고 물이 차고, 심장이 더 지친다. 네 기둥의 약이 고리를 끊는다';
+  svg += box(230, 20, 180, 52, '심장이 약해진다', '덜 내보낸다', 'of-cell') + box(452, 120, 176, 60, '몸이 착각한다', '피를 흘린 줄 안다') + box(230, 236, 180, 60, '채찍질', '조이고, 붙들고, 때린다', 'of-tc') + box(12, 120, 176, 60, '심장이 더 지친다', '늘어나고 얇아진다', 'of-cell');
+  svg += A(412, 50, 96, 66) + A(520, 182, -106, 70) + A(246, 234, -96, -50) + A(110, 118, 116, -66);
+  svg += M(320, 112, '돌수록 나빠지는 고리', 'b') + pill(246, 126, 148, '강심제(밀리논)') + M(320, 170, '힘만 세게 하면 고리가 더 빨리 돈다', 'of-sm');
+  svg += pill(8, 244, 148, '베타 차단제') + pill(8, 312, 148, 'ACE · 엔트레스토') + pill(166, 312, 148, '스피로놀락톤') + pill(324, 312, 148, 'SGLT2 억제제') + B(156, 256, 226, 262) + B(120, 310, 226, 286) + B(240, 310, 268, 300) + B(398, 310, 378, 300);
+  svg += T(484, 318, '네 기둥은 모두', 'b') + T(484, 336, '채찍을 붙든다', 'b');
+  cap = '굵은 화살표가 악순환이다. 주황 막대가 붙은 네 약은 심장을 돕는 것이 아니라 심장을 때리는 몸의 신호를 막는다. SGLT2 억제제가 어디를 끊는지는 아직 다툼이 있어 물을 붙드는 쪽에 그려 두었다.';
+}
+
+if (mode === 'throne') {
+  vb = '0 0 640 404';
+  aria = '1958년부터 2026년까지 심장약의 승인부터 이어지는 띠와 왕좌에 앉은 때. 다이유릴, 인데랄, 캡토프릴과 바소텍, 노바스크, 리피토, 플라빅스, 디오반, 엘리퀴스가 계단처럼 이어진다';
+  const X = (y: number) => 112 + ((y - 1956) / 72) * 520;
+  for (let y = 1960; y <= 2020; y += 10) svg += L(X(y), 26, X(y), 380, 'of-grid') + M(X(y), 397, `${y}`);
+  const D: [string, number, number, number, string, string][] = [['다이유릴', 1958, 1960, 1966, '첫 편한 혈압약', 'of-g'], ['인데랄', 1964, 1972, 1982, '첫 베타 차단제', 'of-o'], ['캡토프릴 · 바소텍', 1981, 1985, 1992, '한 해 10억 달러를 넘는다', 'of-y'], ['노바스크', 1992, 1998, 2006, '하루 한 알', 'of-a'], ['리피토', 1996.9, 2001, 2011, '2006년 129억 달러', 'of-g'], ['플라빅스', 1997.8, 2005, 2012, '2010년 90억 달러 넘음', 'of-o'], ['디오반', 1996.9, 2005, 2012, '2010년 61억 달러', 'of-y'], ['엘리퀴스', 2012.9, 2019, 2026.9, '2024년 133억 달러(한쪽 회사만)', 'of-a']];
+  D.forEach(([a, s, p, q, t, c], i) => { const y = 40 + i * 43; svg += T(4, y + 17, a, 'b') + R(X(s), y + 7, X(2027) - X(s), 10, 'of-n', 2) + R(X(p), y, X(q) - X(p), 24, c, 2) + (p < 1996 ? T(X(q) + 6, y - 1, t, 'b') : T(X(p) - 6, y - 1, t, 'b', 'end')); });
+  cap = '가는 띠는 처음 허락된 때부터 지금까지, 굵은 토막은 한창 많이 팔리던 때의 어림이다. 토막의 길이와 색은 매출의 크기가 아니다. 특허가 끝난 뒤에도 띠가 끊기지 않는 것이 이 그림의 요점이다. 모두 복제약으로 쓰이거나 갈래의 후배가 쓰인다.';
+}
+
+if (mode === 'hundred') {
+  vb = '0 0 640 330';
+  aria = '1980년에서 2000년 사이 미국 관상동맥 병 사망이 준 까닭을 나눈 막대. 콜레스테롤 24퍼센트, 혈압 20, 담배 12, 겪은 뒤의 약 11, 급한 치료 10, 심부전 9, 풍선과 수술 5, 운동 5, 몸무게는 마이너스 8, 당뇨는 마이너스 10';
+  const X = (v: number) => 260 + v * 13; for (let v = -10; v <= 25; v += 5) svg += L(X(v), 26, X(v), 304, v ? 'of-grid' : 'of-ln') + M(X(v), 322, `${v}%`);
+  const D: [string, number, number][] = [['콜레스테롤이 내려감', 24, 0], ['혈압이 내려감', 20, 0], ['담배가 줄어듦', 12, 0], ['그 밖의 치료', 12, 1], ['겪은 뒤의 예방약', 11, 1], ['급한 치료', 10, 1], ['심부전 치료', 9, 1], ['안정된 협심증의 풍선과 수술', 5, 1], ['몸을 더 움직임', 5, 0], ['몸무게가 늘어남', -8, 2], ['당뇨가 늘어남', -10, 2]];
+  D.forEach(([t, v, k], i) => { const y = 30 + i * 25; svg += v > 0 ? T(X(0) - 8, y + 15, t, '', 'end') + R(X(0), y, X(v) - X(0), 19, ['of-a', 'of-y', 'of-o'][k]) + T(X(v) + 6, y + 15, `${v}%`, 'b') : T(X(0) + 8, y + 15, `${t} ${v}%`, 'b') + R(X(v), y, X(0) - X(v), 19, 'of-o'); });
+  svg += R(420, 200, 16, 14, 'of-a') + T(442, 212, '삶과 위험 인자', 'b') + R(420, 224, 16, 14, 'of-y') + T(442, 236, '병원의 치료', 'b') + R(420, 248, 16, 14, 'of-o') + T(442, 260, '거꾸로 민 것', 'b');
+  cap = 'Ford 외(2007)의 셈이다. 34만 명이 덜 죽은 것을 100%로 놓았다. 모형으로 나눈 어림이고, 9%쯤은 어디에도 넣지 못했다. 콜레스테롤과 혈압의 몫에는 약으로 내린 것과 밥상으로 내린 것이 섞여 있다.';
+}
+---
+<figure class="alx of-fig srx">
+  <div class="al-scroll"><svg viewBox={vb} role="img" aria-label={aria}><Fragment set:html={svg} /></svg></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .alx svg text.dm-dk { font-size: 12.5px; font-weight: 700; fill: #1c1a16; } .alx svg text.of-big { font-size: 13.5px; font-weight: 700; fill: var(--surface); }
+  .hf-cap1 { fill: none; stroke: var(--ink); stroke-width: 7; } .hf-cap2 { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+
+  .of-fig { margin: 1.8rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .of-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .alx svg text.of-sm { font-size: 11px; } .alx svg text.of-inv { fill: var(--surface); } .alx svg text.of-dk { fill: #1c1a16; }
+  .of-ln { stroke: var(--ink-3); } .of-lead { stroke: var(--ink-3); stroke-dasharray: 3 3; } .of-grid { stroke: var(--line); } .of-now { stroke: var(--ink); stroke-dasharray: 4 3; }
+  .of-ar { stroke: var(--ink); stroke-width: 2.2; } .of-arh { fill: var(--ink); } .of-ao { stroke: var(--sr-o); stroke-width: 2.8; } .of-aoh { fill: var(--sr-o); } .of-stop { stroke: var(--sr-o); stroke-width: 5; }
+  .of-a { fill: var(--accent); } .of-o { fill: var(--sr-o); } .of-y { fill: var(--sr-y); stroke: var(--ink); stroke-width: 1; } .of-g { fill: var(--ink-3); fill-opacity: .55; stroke: var(--ink-2); }
+  .of-n { fill: var(--surface-2); stroke: var(--ink-2); } .of-q { fill: var(--sr-y); stroke: var(--ink); stroke-dasharray: 4 3; } .of-dot { fill: var(--ink); stroke: var(--surface); }
+  .of-box { fill: var(--surface-2); stroke: var(--ink-3); } .of-num { fill: var(--surface); stroke: var(--ink-2); }
+  .of-mem { fill: none; stroke: var(--ink-3); stroke-width: 2.4; } .of-dash { fill: none; stroke: var(--ink-3); stroke-dasharray: 5 4; stroke-width: 1.6; } .of-ant { fill: none; stroke: var(--ink-2); stroke-width: 4; stroke-linecap: round; }
+  .of-ab { fill: none; stroke: var(--ink-2); stroke-width: 6; stroke-linecap: round; } .of-abA { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; } .of-link { stroke: var(--ink-2); stroke-width: 2; }
+  .of-cell { fill: var(--sr-os); stroke: var(--sr-o); stroke-width: 2; } .of-cell2 { fill: var(--surface-2); stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 5 3; } .of-ves { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.6; } .of-tc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+  .of-go { fill: none; stroke: var(--accent); stroke-width: 4; } .of-brk { fill: none; stroke: var(--ink); stroke-width: 6; stroke-dasharray: 6 4; } .of-foot { fill: none; stroke: var(--sr-o); stroke-width: 9; }
+  .of-lk { fill: none; stroke: var(--accent); stroke-width: 3.2; } .of-lo { fill: none; stroke: var(--sr-o); stroke-width: 2.8; stroke-dasharray: 7 4; } .of-pk { fill: var(--accent); stroke: var(--surface); } .of-po { fill: var(--sr-o); stroke: var(--surface); }
+</style>

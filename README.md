@@ -27,6 +27,7 @@
 | 바이오 | [바이오 의약품 개요](https://loong-kid.github.io/industry-books/biodrug/) | 관절염 주사 한 대를 따라가며 배우는 단백질과 유전자 약(3부까지) |
 | 바이오 | [암 치료제의 역사](https://loong-kid.github.io/industry-books/cancer/) | 독가스의 사촌에서 한 사람을 위한 백신까지, 네 세대와 그 왕들 |
 | 바이오 | [당뇨 치료제의 역사](https://loong-kid.github.io/industry-books/diabetes/) | 굶기던 아이에게 온 병 하나에서 세계에서 가장 많이 팔린 주사까지 |
+| 바이오 | [심장과 혈관 치료제의 역사](https://loong-kid.github.io/industry-books/heart/) | 침대에 눕혀 두던 병에서 한 알씩 막는 병까지 |
 | 바이오 | [홀로토모그래피](https://loong-kid.github.io/industry-books/holotomo/) | 렌즈 한 알에서 살아 있는 세포의 3D 굴절률 지도까지 |
 | 반도체 | [화합물 반도체](https://loong-kid.github.io/industry-books/compound/) | 실리콘이 못 하는 일에서 실리콘 대 화합물 계산서까지 |
 | 반도체 | [반도체 미세화의 역사](https://loong-kid.github.io/industry-books/scaling/) | 10마이크로미터에서 2나노까지, 파운드리 노드 축소 55년 |

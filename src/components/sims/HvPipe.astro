@@ -1,0 +1,55 @@
+---
+// 심장과 혈관 치료제의 역사 2장: 관의 굵기와 흐름.
+---
+<div class="sim srx alx" id="hvp-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>네제곱의 관</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>남은 지름(%)<output data-k="ro"></output><input type="range" min="20" max="130" step="1" value="100" data-k="r" /></label>
+      <label>미는 압력(보통 = 100)<output data-k="po"></output><input type="range" min="60" max="200" step="5" value="100" data-k="p" /></label>
+      <label>좁은 자리의 길이(보통 = 1)<output data-k="lo"></output><input type="range" min="0.5" max="3" step="0.1" value="1" data-k="l" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 260" role="img" aria-label="왼쪽은 관의 자른 면, 오른쪽은 흐르는 양의 막대"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>흐르는 양</span><strong data-k="f"></strong></div>
+      <div><span>남은 넓이</span><strong data-k="a"></strong></div>
+      <div><span>흐름을 지키려면 압력이</span><strong data-k="n"></strong></div>
+      <div><span>느낌</span><strong data-k="k"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>지름을 100에서 80으로 내려 보자. 넓이는 3분의 2가 남는데 흐름은 절반도 안 된다.</li>
+      <li>"절반으로 좁아짐"에서 압력을 끝까지 올려 보자. 두 배로 밀어도 흐름은 8분의 1이다.</li>
+      <li>"근육을 조금 풀기"를 눌러 보자. 지름이 10%만 늘어도 흐름은 46% 는다. 혈압약이 적은 양으로 듣는 까닭이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">푸아죄유의 법칙(흐름은 지름의 네제곱과 압력에 비례하고 길이에 반비례)을 그대로 셈했다. 실제 관상동맥은 짧은 자리만 좁고, 뒤쪽의 잔 혈관이 풀려 지름이 절반쯤 될 때까지 흐름을 지킨다.</p>
+</div>
+<script>
+  const root = document.getElementById('hvp-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('보통 관', () => set({ r: 100, p: 100, l: 1 })); btn('조금 좁아짐', () => set({ r: 80, p: 100, l: 1 })); btn('절반으로 좁아짐', () => set({ r: 50, p: 100, l: 1 })); btn('근육을 조금 풀기', () => set({ r: 110, p: 100, l: 1 }));
+    function upd() {
+      const r = +I('r').value, p = +I('p').value, l = +I('l').value, f = ((r / 100) ** 4 * p) / l, need = (100 * l) / (r / 100) ** 4; g.innerHTML = '';
+      $('ro').textContent = `${r}%`; $('po').textContent = `${p}`; $('lo').textContent = `${l.toFixed(1)}배`;
+      $('f').textContent = `보통의 ${f < 10 ? f.toFixed(1) : Math.round(f)}%`; $('a').textContent = `보통의 ${Math.round((r * r) / 100)}%`; $('n').textContent = need > 999 ? '열 배 넘게' : `${(need / 100).toFixed(1)}배`; $('k').textContent = f >= 60 ? '쉬나 걸으나 넉넉하다' : f >= 25 ? '계단에서 모자랄 수 있다' : '가만히 있어도 모자란다';
+      add('circle', { cx: 120, cy: 122, r: 92, fill: 'var(--surface-2)', stroke: 'var(--ink-2)', 'stroke-width': 2 }); if (r < 100) add('circle', { cx: 120, cy: 122, r: 66, fill: 'var(--sr-y)', stroke: 'var(--ink)', 'stroke-width': 1 });
+      add('circle', { cx: 120, cy: 122, r: 0.66 * r, fill: 'var(--accent)', stroke: 'var(--surface)', 'stroke-width': 2 }); add('circle', { cx: 120, cy: 122, r: 66, fill: 'none', stroke: 'var(--ink)', 'stroke-dasharray': '4 3' });
+      txt(120, 240, r < 100 ? '파랑이 피가 흐르는 구멍, 노랑이 메운 때' : '끊긴 동그라미가 보통 관의 구멍', 'b', 'middle');
+      const W = 340, X = (v: number) => 250 + (Math.min(200, v) / 200) * W; [['지름', r], ['넓이', (r * r) / 100], ['흐름', f]].forEach(([t, v], i) => { const y = 40 + i * 62; txt(250, y - 6, `${t} ${Math.round(v as number)}%`, 'b'); bar(250, y, X(v as number) - 250, 26, i === 2 ? 'var(--sr-o)' : i ? 'var(--ink-3)' : 'var(--accent)'); });
+      add('line', { x1: X(100), x2: X(100), y1: 28, y2: 204, stroke: 'var(--ink)', 'stroke-dasharray': '4 3' }); txt(X(100), 222, '보통 = 100', '', 'middle');
+    }
+    ['r', 'p', 'l'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[1] as HTMLButtonElement).click();
+  }
+</script>

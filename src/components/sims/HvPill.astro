@@ -1,0 +1,52 @@
+---
+// 심장과 혈관 치료제의 역사 44장: 먹는 비율과 약의 힘.
+---
+<div class="sim srx alx" id="hva-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>새 약이냐, 마저 먹기냐</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>약이 없을 때 사고(백 명, 다섯 해)<output data-k="bo"></output><input type="range" min="5" max="40" step="1" value="20" data-k="b" /></label>
+      <label>다 먹을 때 줄이는 비율(%)<output data-k="ro"></output><input type="range" min="10" max="80" step="5" value="60" data-k="r" /></label>
+      <label>실제로 먹는 사람(%)<output data-k="ao"></output><input type="range" min="10" max="100" step="5" value="50" data-k="a" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 260" role="img" aria-label="세 막대. 약이 없을 때, 지금처럼 먹을 때, 모두 먹을 때의 사고 수"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>지금 막는 사고</span><strong data-k="n"></strong></div>
+      <div><span>모두 먹으면 막는 사고</span><strong data-k="f"></strong></div>
+      <div><span>버려지는 몫</span><strong data-k="w"></strong></div>
+      <div><span>같은 효과를 새 약으로 내려면</span><strong data-k="k"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>먹는 사람을 50에서 80으로 올려 보자. 새 분자 없이 막는 사고가 늘어난다.</li>
+      <li>거꾸로 줄이는 비율을 60에서 70으로 올려 보자. 몇 조 원을 들인 새 약의 일이다. 어느 쪽이 더 큰가?</li>
+      <li>"폴리필"을 눌러 보자. 힘은 조금 약해도 많이 먹으면 센 약을 이긴다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">막는 사고 = 바탕 위험 × 줄이는 비율 × 먹는 비율로 놓은 거친 셈이다. 먹는 사람과 안 먹는 사람의 위험이 같다고 놓았는데, 실제로는 잘 챙겨 먹는 사람이 원래 더 건강한 편이다.</p>
+</div>
+<script>
+  const root = document.getElementById('hva-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('퇴원 한 해 뒤', () => set({ b: 20, r: 60, a: 50 })); btn('모두 먹는다면', () => set({ b: 20, r: 60, a: 100 })); btn('더 센 새 약', () => set({ b: 20, r: 70, a: 50 })); btn('폴리필', () => set({ b: 20, r: 50, a: 80 }));
+    function upd() {
+      const b = +I('b').value, r = +I('r').value / 100, a = +I('a').value / 100, n = b * r * a, f = b * r, need = (r * Math.min(1, a + 0.2)) / a; g.innerHTML = ''; $('bo').textContent = `${b}명`; $('ro').textContent = `${Math.round(r * 100)}%`; $('ao').textContent = `${Math.round(a * 100)}%`;
+      $('n').textContent = `${n.toFixed(1)}명`; $('f').textContent = `${f.toFixed(1)}명`; $('w').textContent = f - n < 0.05 ? '없음' : `${(f - n).toFixed(1)}명`; $('k').textContent = a >= 1 ? '더 올릴 것이 없다' : need > 1 ? '20%p 더 먹이기를 못 따라잡는다' : `20%p 더 먹이기 = 비율 ${Math.round(need * 100)}%짜리 약`;
+      const X = (v: number) => 150 + (v / 40) * 380; [0, 10, 20, 30, 40].forEach((v) => { add('line', { x1: X(v), x2: X(v), y1: 20, y2: 206, stroke: 'var(--line)' }); txt(X(v), 224, `${v}명`, '', 'middle'); });
+      ([['약이 없을 때', 0], ['지금처럼 먹을 때', n], ['모두 먹을 때', f]] as [string, number][]).forEach(([t, s], i) => { const y = 30 + i * 60; txt(8, y + 26, t, 'b'); bar(150, y, X(b - s) - 150, 40, 'var(--sr-o)'); if (s) { bar(X(b - s), y, X(b) - X(b - s), 40, i === 1 ? 'var(--accent)' : 'var(--accent-soft)', i === 2 ? '5 3' : ''); } txt(X(b) + 8, y + 26, `사고 ${(b - s).toFixed(1)}명`, 'b'); });
+      bar(150, 240, 18, 12, 'var(--sr-o)'); txt(174, 251, '그래도 겪는 사고'); bar(330, 240, 18, 12, 'var(--accent)'); txt(354, 251, '막은 사고');
+    }
+    ['b', 'r', 'a'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>
