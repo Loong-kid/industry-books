@@ -1,0 +1,56 @@
+---
+// 점토와 세라믹 책 6장: 흩어지는 세기.
+---
+<div class="sim srx alx" id="cyw-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>몇 개나 깨질까</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="재료 고르기"></div>
+    <div class="sim-controls">
+      <label>고른 정도 m<output data-k="mo"></output><input type="range" min="3" max="60" step="1" value="10" data-k="m" /></label>
+      <label>주는 힘(작은 막대 평균의)<output data-k="so"></output><input type="range" min="5" max="120" step="1" value="60" data-k="s" /></label>
+      <label>부피<output data-k="vo"></output><input type="range" min="0" max="2" step="0.05" value="0" data-k="v" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 248" role="img" aria-label="주는 힘에 따라 깨지는 비율이 올라가는 두 곡선. 하나는 작은 막대, 하나는 고른 부피"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>깨지는 비율</span><strong data-k="a"></strong></div>
+      <div><span>백만 개에 하나만 깨지려면</span><strong data-k="b"></strong></div>
+      <div><span>부피 때문에 약해진 정도</span><strong data-k="c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>m을 10에 두고 힘을 100%로 올려 보자. 평균까지 힘을 주면 절반 가까이 깨진다.</li>
+      <li>m을 5와 20으로 바꾸며 백만 개에 하나만 깨지는 힘을 견주어 보자. 센 것보다 고른 것이 값지다.</li>
+      <li>부피를 100배로 늘려 보자. 같은 재료인데 약한 고리를 만날 기회가 늘어난다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 깨질 확률 = 1 − exp(−(부피의 배수) × (힘 ÷ 기준 힘)의 m제곱). 평균은 작은 막대로 잰 값이다. 흠집이 부피 전체에 고르게 흩어져 있고, 힘이 어디나 같다고 보았다. 물기를 만나 시간이 지나며 약해지는 일은 넣지 않았다.</p>
+</div>
+<script>
+  const root = document.getElementById('cyw-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    ([['벽돌', 3], ['도자기', 8], ['파인 세라믹', 15], ['강철처럼 고른 것', 55]] as [string, number][]).forEach(([n, v]) => btn(n, () => { I('m').value = String(v); }));
+    $('m').addEventListener('input', () => { press(null); upd(); }); ['s', 'v'].forEach((k) => $(k).addEventListener('input', upd));
+    const lg = (x: number) => { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.001208650973866179, -0.000005395239384953]; let y = x, s = 1.000000000190015; const t = x + 5.5 - (x + 0.5) * Math.log(x + 5.5); c.forEach((q) => { s += q / ++y; }); return -t + Math.log((2.5066282746310005 * s) / x); };
+    function upd() {
+      const m = +I('m').value, s = +I('s').value / 100, V = 10 ** +I('v').value, G = Math.exp(lg(1 + 1 / m)); g.innerHTML = '';
+      const F = (x: number, v: number) => -Math.expm1(-v * (x * G) ** m), p = F(s, V);
+      $('mo').textContent = String(m); $('so').textContent = `${Math.round(s * 100)}%`; $('vo').textContent = `${V < 10 ? V.toFixed(1) : Math.round(V)}배`;
+      const X = (x: number) => 56 + (x / 1.4) * 536, Y = (q: number) => 196 - q * 176;
+      [0, 0.5, 1].forEach((q) => { add('line', { x1: 56, x2: 592, y1: Y(q), y2: Y(q), stroke: 'var(--line)' }); add('text', { x: 50, y: Y(q) + 4, 'text-anchor': 'end' }, `${q * 100}%`); });
+      [0, 0.25, 0.5, 0.75, 1, 1.25].forEach((x) => add('text', { x: X(x), y: 214, 'text-anchor': 'middle' }, x === 1 ? '평균' : `${x * 100}%`));
+      const cv = (v: number) => { let d = ''; for (let x = 0; x <= 1.4; x += 0.01) d += `${d ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(F(x, v)).toFixed(1)}`; return d; };
+      add('path', { d: cv(1), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 3 }); if (V > 1.05) add('path', { d: cv(V), fill: 'none', stroke: 'var(--sr-o)', 'stroke-width': 3, 'stroke-dasharray': '7 4' });
+      add('line', { x1: X(s), x2: X(s), y1: 16, y2: 200, stroke: 'var(--ink-2)', 'stroke-dasharray': '3 3' }); add('circle', { cx: X(s), cy: Y(p), r: 6.5, fill: 'var(--sr-y)', stroke: 'var(--ink)', 'stroke-width': 1.8 });
+      add('line', { x1: 150, x2: 180, y1: 236, y2: 236, stroke: 'var(--accent)', 'stroke-width': 3 }); add('text', { x: 186, y: 241 }, '작은 막대'); add('line', { x1: 320, x2: 350, y1: 236, y2: 236, stroke: 'var(--sr-o)', 'stroke-width': 3, 'stroke-dasharray': '7 4' }); add('text', { x: 356, y: 241 }, '고른 부피');
+      $('a').textContent = p >= 0.9995 ? '거의 모두' : p >= 0.01 ? `${(p * 100).toFixed(p < 0.1 ? 1 : 0)}%` : p * 1e6 >= 1 ? `백만 개에 ${Math.round(p * 1e6).toLocaleString()}개` : '백만 개에 1개도 안 된다';
+      $('b').textContent = `평균의 ${(((1e-6 / V) ** (1 / m) / G) * 100).toFixed(0)}%까지만`; const q = (1 - V ** (-1 / m)) * 100; $('c').textContent = q < 0.5 ? '그대로' : `약 ${q.toFixed(0)}%`;
+    }
+    (box.children[1] as HTMLButtonElement).click();
+  }
+</script>

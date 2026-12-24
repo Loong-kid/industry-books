@@ -1,0 +1,53 @@
+---
+// 점토와 세라믹 책 42장: 1kg 값의 사다리. 두 칸을 골라 견준다.
+---
+<div class="sim srx alx" id="cyl-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>구운 흙 1kg의 사다리</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="견줄 짝 고르기"></div>
+    <div class="sim-controls">
+      <label>아래 칸<select data-k="lo"></select></label>
+      <label>위 칸<select data-k="hi"></select></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 520" role="img" aria-label="벤토나이트에서 공업용 세라믹까지 1kg의 수입값을 로그 눈금으로 나타낸 가로 막대"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>값의 차이</span><strong data-k="a"></strong></div>
+      <div><span>위 칸 값에서 고령토 38센트의 몫</span><strong data-k="b"></strong></div>
+      <div><span>100달러로 살 수 있는 양</span><strong data-k="c"></strong></div>
+      <div><span>위 칸이 오른 계단</span><strong data-k="d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"중국 접시 → 프랑스 접시"를 눌러 보자. 거의 같은 재료와 같은 불인데 열일곱 배다.</li>
+      <li>흙의 몫이 1% 아래로 내려가는 칸은 어디부터인지 찾아보자.</li>
+      <li>파란 테두리(이름)와 점선 칸(정밀함)이 겹치는 높이를 보자. 프랑스 접시는 공업용 세라믹의 평균보다 비싸다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">자료: 유엔 무역 통계의 2025년 한국 수입 금액 ÷ 무게. 배와 보험이 든 도착값이고, 한 칸 안에 여러 물건이 섞인 평균이다. 막대는 한 칸마다 10배인 눈금이라 길이의 차이보다 값의 차이가 훨씬 크다.</p>
+</div>
+<script>
+  const root = document.getElementById('cyl-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const lo = I('lo') as unknown as HTMLSelectElement, hi = I('hi') as unknown as HTMLSelectElement;
+    const D: [string, number, number][] = [['벤토나이트', 0.19, 0], ['타일(중국)', 0.29, 1], ['고령토', 0.38, 0], ['타일(평균)', 0.51, 1], ['변기', 1.1, 1], ['내화 벽돌', 1.1, 1], ['타일(이탈리아)', 1.3, 1], ['애자', 2, 1], ['접시(중국)', 3.6, 2], ['접시(일본)', 7.4, 2], ['공업용 (평균)', 25, 3], ['접시(독일)', 31, 2], ['접시(프랑스)', 61, 2], ['콘덴서(중국)', 176, 3], ['콘덴서(평균)', 270, 3], ['공업용 (일본)', 346, 3], ['콘덴서(일본)', 1050, 3], ['공업용 (미국)', 1480, 3]];
+    const ST = ['씻기', '한 번 굽기', '이름', '정밀함'], FL = [['var(--ink-3)', 'var(--ink-3)', ''], ['var(--sr-y)', 'var(--ink-2)', ''], ['var(--accent-soft)', 'var(--accent)', ''], ['var(--sr-os)', 'var(--sr-o)', '5 3']];
+    D.forEach(([n], i) => { [lo, hi].forEach((s) => { const o = document.createElement('option'); o.value = String(i); o.textContent = n; s.appendChild(o); }); });
+    ([['흙 → 타일', 2, 3], ['중국 접시 → 프랑스 접시', 8, 12], ['접시 → 콘덴서', 8, 14], ['맨 아래 → 맨 위', 0, 17]] as [string, number, number][]).forEach(([n, a, c]) => btn(n, () => { lo.value = String(a); hi.value = String(c); }));
+    [lo, hi].forEach((s) => s.addEventListener('change', () => { press(null); upd(); }));
+    function upd() {
+      const a = +lo.value, b = +hi.value, va = D[a][1], vb = D[b][1]; g.innerHTML = ''; const X = (v: number) => 130 + ((Math.log10(v) + 1) / 4.3) * 410;
+      ST.forEach((t, i) => { add('rect', { x: 130 + i * 112, y: 4, width: 16, height: 14, fill: FL[i][0], stroke: FL[i][1], 'stroke-width': i === 2 ? 2 : 1, 'stroke-dasharray': FL[i][2] }); add('text', { x: 152 + i * 112, y: 16 }, t); });
+      ([[0.1, '0.1달러'], [1, '1달러'], [10, '10달러'], [100, '100달러'], [1000, '1,000달러']] as [number, string][]).forEach(([v, t]) => { add('line', { x1: X(v), x2: X(v), y1: 28, y2: 498, stroke: 'var(--line)' }); add('text', { x: X(v), y: 514, 'text-anchor': 'middle' }, t); });
+      D.forEach(([n, v, k], i) => { const y = 32 + i * 26, on = i === a || i === b; if (on) add('rect', { x: 2, y: y - 3, width: 612, height: 24, fill: 'var(--accent)', opacity: 0.16, rx: 4 }); add('text', { x: 122, y: y + 14, 'text-anchor': 'end', class: on ? 'b' : '' }, n); add('rect', { x: 130, y, width: X(v) - 130, height: 18, fill: FL[k][0], stroke: FL[k][1], 'stroke-width': k === 2 ? 2 : 1, 'stroke-dasharray': FL[k][2] }); add('text', { x: X(v) + 7, y: y + 14, class: on ? 'b' : '' }, `${v.toLocaleString()}달러`); });
+      const r = vb / va, f = (0.38 / vb) * 100, kg = 100 / vb; $('a').textContent = r >= 1 ? `약 ${r >= 1000 ? (Math.round(r / 100) * 100).toLocaleString() : r >= 10 ? Math.round(r) : r.toFixed(1)}배` : '위 칸이 더 싸다';
+      $('b').textContent = f >= 100 ? '고령토보다 싸거나 고령토 자신이다' : `${f >= 1 ? Math.round(f) : f.toFixed(2)}%`; $('c').textContent = kg >= 10 ? `${Math.round(kg).toLocaleString()}kg` : kg >= 1 ? `${kg.toFixed(1)}kg` : `${Math.round(kg * 1000)}g`; $('d').textContent = ST[D[b][2]];
+    }
+    (box.children[1] as HTMLButtonElement).click();
+  }
+</script>

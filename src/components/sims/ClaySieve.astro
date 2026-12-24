@@ -1,0 +1,44 @@
+---
+// 점토와 세라믹 책 14장: 분자를 가리는 문.
+---
+<div class="sim srx alx" id="cyz-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>누가 문을 지날까</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="제올라이트 고르기"></div>
+    <div class="al-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="분자 열한 가지의 크기를 문의 크기와 견준 가로 막대"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>문의 크기</span><strong data-k="a"></strong></div>
+      <div><span>주로 하는 일</span><strong data-k="b"></strong></div>
+      <div><span>들어가는 분자</span><strong data-k="c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>3A와 4A를 번갈아 눌러 보자. 문이 0.1나노미터 넓어지면 무엇이 더 들어오는가?</li>
+      <li>5A에서 노말헥산과 이소부탄을 보자. 같은 탄화수소인데 곧은 것은 들어가고 가지가 난 것은 못 들어간다.</li>
+      <li>산소와 질소는 4A의 문을 둘 다 지난다. 그러니 산소 발생기는 크기로 가르는 것이 아니다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 분자의 크기는 기체의 흐름에서 구한 지름(나노미터)이고, 문보다 작으면 들어간다고 보았다. 실제로는 문도 분자도 떨려서 경계에 있는 것은 온도에 따라 드나든다. ZSM-5의 문은 타원이라 실제로 드나드는 분자에 맞추어 0.6으로 놓았다.</p>
+</div>
+<script>
+  const root = document.getElementById('cyz-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const Z: [string, number, string][] = [['3A', 0.3, '알코올과 유리창 속의 물기 빼기'], ['4A', 0.4, '세제에서 칼슘 받기, 기체 말리기'], ['5A', 0.5, '곧은 탄화수소 골라내기, 산소 만들기'], ['ZSM-5', 0.6, '휘발유의 옥탄가 올리기, 프로필렌 늘리기'], ['X · Y형', 0.74, '정유 공장에서 큰 기름 자르기']]; let cur = 0;
+    const D: [string, number][] = [['물', 0.265], ['수소', 0.289], ['이산화탄소', 0.33], ['산소', 0.346], ['질소', 0.364], ['메탄', 0.38], ['노말헥산(곧은)', 0.43], ['에탄올', 0.45], ['이소부탄(가지 난)', 0.5], ['벤젠', 0.585], ['이소옥탄(가지 난)', 0.62]];
+    Z.forEach(([n], i) => btn(n, () => { cur = i; }));
+    function upd() {
+      const [, w, job] = Z[cur]; g.innerHTML = ''; const X = (v: number) => 142 + (v / 0.8) * 380, pass = D.filter(([, s]) => s < w);
+      add('rect', { x: 142, y: 20, width: X(w) - 142, height: 256, fill: 'var(--accent-soft)' });
+      D.forEach(([n, s], i) => { const ok = s < w, y = 26 + i * 22.6; add('text', { x: 134, y: y + 13, 'text-anchor': 'end', class: ok ? 'b' : '' }, n); add('rect', { x: 142, y, width: X(s) - 142, height: 16, fill: ok ? 'var(--accent)' : 'var(--sr-os)', stroke: ok ? 'var(--accent)' : 'var(--sr-o)', 'stroke-dasharray': ok ? '' : '5 3' }); add('text', { x: Math.max(X(s), ok ? X(w) : 0) + 8, y: y + 13 }, `${s} ${ok ? '들어간다' : '막힌다'}`); });
+      add('line', { x1: X(w), x2: X(w), y1: 18, y2: 278, stroke: 'var(--ink)', 'stroke-width': 2.2, 'stroke-dasharray': '6 3' }); add('text', { x: X(w), y: 13, 'text-anchor': 'middle', class: 'b' }, `문 ${w}`); add('text', { x: 142, y: 294 }, '단위는 나노미터');
+      $('a').textContent = `약 ${w}나노미터`; $('b').textContent = job; $('c').textContent = `${D.length}가지 가운데 ${pass.length}가지`;
+    }
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>

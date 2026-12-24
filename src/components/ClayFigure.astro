@@ -1,0 +1,132 @@
+---
+// 점토와 세라믹 책의 그림. mode: layers(점토 셋) · cards(퀵클레이) · trap(변기의 물길) · toughen(변태 강화) · chuck(정전척 단면)
+// 색은 파랑 · 주황 · 노랑 · 회색만 쓰고 글자와 무늬로도 구별한다.
+interface Props { mode: 'layers' | 'cards' | 'trap' | 'toughen' | 'chuck' }
+const { mode } = Astro.props;
+const n = (v: number) => +v.toFixed(1);
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="${c}" x="${n(x)}" y="${n(y)}" text-anchor="${a}">${t}</text>`;
+const M = (x: number, y: number, t: string, c = '') => T(x, y, t, c, 'middle');
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 3, tr = '') => `<rect class="${c}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${rx}"${tr ? ` transform="${tr}"` : ''}/>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'cf-ln') => `<line class="${c}" x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}"/>`;
+const P = (d: string, c: string, e = '') => `<path class="${c}" d="${d}" ${e}/>`;
+const C = (x: number, y: number, r: number, c: string) => `<circle class="${c}" cx="${n(x)}" cy="${n(y)}" r="${r}"/>`;
+const A = (x: number, y: number, dx: number, dy: number, c = 'cf-ar') => {
+  const l = Math.hypot(dx, dy), u = dx / l, v = dy / l, X = x + dx, Y = y + dy;
+  return `<line class="${c}" x1="${n(x)}" y1="${n(y)}" x2="${n(X - u * 6)}" y2="${n(Y - v * 6)}"/><path class="${c}h" d="M${n(X)} ${n(Y)} L${n(X - u * 9 - v * 5)} ${n(Y - v * 9 + u * 5)} L${n(X - u * 9 + v * 5)} ${n(Y - v * 9 - u * 5)} Z"/>`;
+};
+let svg = '', vb = '0 0 640 330', aria = '', cap = '';
+
+if (mode === 'layers') {
+  vb = '0 0 640 330';
+  aria = '세 점토의 층을 옆에서 본 그림. 고령석은 규소 판과 알루미늄 판이 한 장씩, 일라이트와 스멕타이트는 규소 판 둘 사이에 알루미늄 판이 하나 든 샌드위치이고, 층 사이에 각각 칼륨과 물이 있다';
+  const W = 170;
+  const tri = (x: number, y: number, up: boolean) => { let s = ''; for (let i = 0; i < 7; i++) { const a = x + i * (W / 7), w = W / 7; s += up ? P(`M${n(a)} ${y + 18} L${n(a + w / 2)} ${y} L${n(a + w)} ${y + 18} Z`, 'cf-t') : P(`M${n(a)} ${y} L${n(a + w / 2)} ${y + 18} L${n(a + w)} ${y} Z`, 'cf-t'); } return s; };
+  const oct = (x: number, y: number) => R(x, y, W, 20, 'cf-oct', 2) + M(x + W / 2, y + 14.5, '알루미늄 판', 'cf-in');
+  // 고령석: T + O, 세 번
+  for (let k = 0; k < 4; k++) { const y = 48 + k * 52; svg += tri(20, y, false) + oct(20, y + 18); if (k < 3) for (let i = 0; i < 6; i++) svg += L(36 + i * 28, y + 39, 36 + i * 28, y + 51, 'cf-hb'); }
+  // 일라이트 · 스멕타이트: T O T
+  const tot = (x: number, y: number) => tri(x, y, false) + oct(x, y + 18) + tri(x, y + 38, true);
+  for (let k = 0; k < 3; k++) { const y = 48 + k * 74; svg += tot(228, y); if (k < 2) for (let i = 0; i < 6; i++) svg += C(248 + i * 26, y + 65, 7, 'cf-k'); }
+  for (let k = 0; k < 2; k++) svg += tot(436, 48 + k * 130);
+  for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) { const x = 446 + i * 19 + (j % 2) * 7, y = 114 + j * 17; svg += (i * 4 + j * 3) % 13 === 5 ? C(x, y, 7, 'cf-k') : C(x, y, 4, 'cf-w'); }
+  svg += M(105, 24, '고령석', 'b') + M(313, 24, '일라이트', 'b') + M(521, 24, '스멕타이트', 'b');
+  svg += M(105, 282, '층끼리 바로 붙는다', '') + M(313, 282, '칼륨이 자물쇠다', '') + M(521, 282, '물이 드나들며 부푼다', '');
+  svg += P('M66 306 l9 13 l9 -13 Z', 'cf-t') + T(90, 318, '규소 판의 한 칸') + C(240, 313, 7, 'cf-k') + T(253, 318, '층 사이의 이온') + C(384, 313, 4, 'cf-w') + T(394, 318, '물') + L(454, 306, 454, 320, 'cf-hb') + T(462, 318, '약한 끌림(수소)');
+  cap = '층을 옆에서 본 어림 그림이다. 한 층의 두께는 고령석이 약 0.7, 일라이트가 약 1.0나노미터이고, 스멕타이트는 물을 얼마나 머금느냐에 따라 1에서 2나노미터 넘게까지 벌어진다.';
+}
+
+if (mode === 'cards') {
+  vb = '0 0 640 268';
+  aria = '세 장면. 바다에서는 소금이 점토 카드 집을 붙들고, 빗물이 소금을 씻어 내면 카드 집만 남고, 건드리면 카드가 납작하게 무너져 물속에 뜬다';
+  const cards: [number, number, number][] = [[30, 60, 62], [58, 92, -8], [92, 62, 74], [122, 98, 12], [150, 64, 58], [40, 124, -58], [74, 136, 66], [106, 140, -14], [140, 132, 70], [168, 108, -66], [36, 172, 10], [72, 180, -62], [108, 178, 58], [142, 178, -10], [168, 162, 72], [88, 108, -50], [58, 154, 40]];
+  const bg = (x: number, c: string) => R(x, 36, 192, 178, c, 6);
+  const house = (x: number) => cards.map(([a, b, r]) => R(x + a - 27, b - 3 + 10, 54, 6, 'cf-card', 1.5, `rotate(${r} ${x + a} ${b + 10})`)).join('');
+  svg += bg(14, 'cf-sea') + bg(224, 'cf-fresh') + bg(434, 'cf-fresh') + house(14) + house(224);
+  [[24, 34], [70, 44], [128, 40], [176, 52], [20, 100], [106, 90], [64, 116], [130, 116], [182, 140], [24, 150], [92, 156], [124, 160], [158, 146], [54, 172], [180, 180]].forEach(([a, b]) => { svg += C(14 + a, b + 18, 4.6, 'cf-k'); });
+  [[52, 88, 3], [120, 98, -4], [168, 90, 5], [40, 116, -3], [96, 124, 2], [152, 120, -5], [58, 144, 4], [116, 148, -2], [166, 146, 3], [34, 168, -4], [88, 172, 3], [142, 172, -3], [60, 190, 2], [118, 194, -2], [168, 190, 2]].forEach(([a, b, r]) => { svg += R(434 + a - 21, b, 42, 6, 'cf-card', 1.5, `rotate(${r} ${434 + a} ${b})`); });
+  svg += A(462, 58, 132, 0);
+  svg += M(110, 24, '바다 밑에 쌓일 때', 'b') + M(320, 24, '소금이 씻긴 뒤', 'b') + M(530, 24, '건드린 뒤', 'b');
+  svg += M(110, 230, '소금이 풀이 된다', '') + M(320, 230, '모양은 같고 풀이 없다', '') + M(530, 230, '갇힌 물이 풀려 흐른다', '');
+  svg += R(196, 247, 30, 6, 'cf-card', 1.5) + T(232, 255, '점토 판') + C(326, 250, 4.6, 'cf-k') + T(336, 255, '소금의 이온');
+  cap = '크기와 수는 실제와 다르다. 가운데와 오른쪽은 물의 양이 같다. 달라진 것은 카드가 서 있느냐 누워 있느냐뿐이다.';
+}
+
+if (mode === 'trap') {
+  vb = '0 0 640 336';
+  aria = '변기를 옆에서 자른 두 그림. 왼쪽은 굽은 길에 고인 물이 하수구 냄새를 막고, 오른쪽은 물을 내릴 때 길이 가득 차 사이펀이 물을 끌어당긴다';
+  const one = (x: number, full: boolean, id: string) => {
+    const pipe = `M${x + 86} 150 V196 Q${x + 86} 232 ${x + 122} 232 Q${x + 158} 232 ${x + 158} 196 V166 Q${x + 158} 126 ${x + 194} 126 Q${x + 230} 126 ${x + 230} 166 V300`;
+    const bowl = `M${x + 8} 62 H${x + 164} Q${x + 150} 120 ${x + 100} 156 H${x + 72} Q${x + 22} 120 ${x + 8} 62 Z`;
+    const clip = `<clipPath id="${id}"><rect x="${x}" y="${full ? 84 : 141}" width="${full ? 260 : 194}" height="230"/></clipPath>`;
+    return `<defs>${clip}</defs>` + P(pipe, 'cf-pipeo') + P(bowl, 'cf-bowlo') + P(pipe, 'cf-pipei') + P(bowl, 'cf-bowli') + `<g clip-path="url(#${id})" opacity=".55">` + P(pipe, 'cf-pipew') + P(bowl, 'cf-boww') + '</g>' + L(x + 194, 306, x + 266, 306, 'cf-floor');
+  };
+  svg += one(20, false, 'cf-tr1') + one(346, true, 'cf-tr2');
+  svg += M(150, 28, '평소: 물이 마개다', 'b') + M(476, 28, '내릴 때: 길이 가득 찬다', 'b');
+  // 냄새 화살표
+  svg += A(250, 288, 0, -76, 'cf-ao') + T(272, 238, '냄새', '') + T(272, 254, '올라오다', '') + T(272, 270, '막힌다', '');
+  svg += L(150, 268, 144, 236, 'cf-lead') + M(140, 284, '늘 남아 있는 물', '');
+  svg += L(214, 88, 214, 108, 'cf-lead') + M(222, 80, '고개', '');
+  svg += A(432, 100, 0, 72) + A(576, 176, 0, 100) + T(598, 214, '떨어지며', 'cf-sm') + T(598, 230, '당긴다', 'cf-sm') + M(462, 284, '한꺼번에 쏟는다', '');
+  cap = '물을 내리면 고개를 넘은 물이 아래로 떨어지며 뒤의 물을 끌어당긴다. 공기가 들어와 끊기면 남은 물이 다시 마개가 된다.';
+}
+
+if (mode === 'toughen') {
+  vb = '0 0 640 300';
+  aria = '금이 다가오는 두 그림. 왼쪽 보통 세라믹에서는 금이 곧장 지나가고, 오른쪽 지르코니아에서는 금 둘레의 알갱이가 부풀어 금 끝을 조인다';
+  const panel = (x: number, tz: boolean) => {
+    let s = R(x, 40, 290, 180, 'cf-mat', 6);
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 11; c++) {
+      const X = x + 18 + c * 25.4, Y = 53 + r * 25.6, near = tz && r > 1 && r < 5 && c < 7;
+      s += near ? P(`M${n(X - 8.5)} ${n(Y - 9.5)} h20 l-4 19 h-20 Z`, 'cf-mono') : R(X - 7, Y - 7, 14, 14, 'cf-tetra', 1);
+    }
+    const e = tz ? 146 : 278;
+    s += P(`M${x} 121 L${x + e} 130 L${x} 139 Z`, 'cf-crack');
+    return s;
+  };
+  svg += panel(16, false) + panel(334, true);
+  svg += M(161, 26, '보통 세라믹', 'b') + M(479, 26, '지르코니아', 'b');
+  svg += A(490, 72, 0, 40) + A(490, 188, 0, -40);
+  svg += M(161, 244, '막는 것이 없어 끝까지 달린다', '') + M(479, 244, '부푼 알갱이가 금 끝을 조인다', '');
+  svg += R(120, 268, 14, 14, 'cf-tetra', 1) + T(142, 280, '정방: 억눌린 상태') + P('M328 266 h20 l-4 19 h-20 Z', 'cf-mono') + T(356, 280, '단사: 4%쯤 부풀었다');
+  cap = '알갱이의 크기와 부푼 정도는 크게 그렸다. 부푼 알갱이는 금이 지나온 길의 양옆에도 띠로 남아 계속 조인다.';
+}
+
+if (mode === 'chuck') {
+  vb = '0 0 640 336';
+  aria = '정전척의 단면. 위에서부터 웨이퍼, 돌기 사이의 헬륨, 세라믹 속의 전극과 발열선, 붙임층, 냉각수가 흐르는 금속 받침';
+  const x0 = 24, w = 400;
+  svg += [0, 1, 2, 3, 4, 5].map((i) => A(x0 + 40 + i * 64, 14, 0, 28, 'cf-ao')).join('') + T(440, 32, '플라스마의 열', '');
+  svg += R(x0 + 6, 48, w - 12, 20, 'cf-wafer', 2);
+  svg += R(x0, 82, w, 104, 'cf-cer', 2);
+  for (let i = 0; i < 14; i++) svg += R(x0 + 12 + i * 28.4, 68, 8, 14, 'cf-cer', 0);
+  for (let i = 0; i < 13; i++) svg += C(x0 + 26 + i * 28.4, 75, 2.6, 'cf-he');
+  svg += R(x0 + 14, 98, w / 2 - 24, 9, 'cf-el', 1) + R(x0 + w / 2 + 10, 98, w / 2 - 24, 9, 'cf-el2', 1);
+  for (let i = 0; i < 7; i++) svg += T(x0 + 34 + i * 24, 62.5, '−', 'cf-sg', 'middle') + T(x0 + 34 + i * 24, 95.5, '+', 'cf-sg', 'middle') + T(x0 + w / 2 + 30 + i * 24, 62.5, '+', 'cf-sg', 'middle') + T(x0 + w / 2 + 30 + i * 24, 95.5, '−', 'cf-sg', 'middle');
+  [0, 1, 2, 3].forEach((z) => { let d = `M${x0 + 18 + z * 97} 150`; for (let i = 0; i < 6; i++) d += ` q6.2 ${i % 2 ? 16 : -16} 12.4 0`; svg += P(d, 'cf-heat'); });
+  svg += R(x0, 186, w, 9, 'cf-bond', 0) + R(x0, 195, w, 104, 'cf-base', 3);
+  for (let i = 0; i < 6; i++) svg += R(x0 + 28 + i * 62, 230, 34, 30, 'cf-cool', 4);
+  const lab = (y: number, yy: number, t: string, s: string) => L(x0 + w, yy, 440, y - 5, 'cf-lead') + T(444, y, t, 'b') + T(444, y + 16, s, '');
+  svg += lab(60, 58, '웨이퍼', '반대 전기가 모인다') + lab(104, 102, '전극', '정전기로 붙든다') + lab(150, 150, '발열선', '구역마다 따로 켠다') + lab(194, 190, '붙임층', '두 재료의 늘어남을 받는다') + lab(246, 246, '냉각수 길', '금속 받침 속을 흐른다');
+  svg += C(34, 319, 2.6, 'cf-he') + T(44, 324, '헬륨: 돌기 사이로 흘러 열을 옮긴다') ;
+  cap = '두께의 비율은 실제와 다르다. 돌기는 수십 마이크로미터 높이이고, 전극 위의 세라믹은 1mm도 되지 않는다.';
+}
+---
+<figure class="alx cl-fig srx">
+  <div class="al-scroll"><svg viewBox={vb} role="img" aria-label={aria}><Fragment set:html={svg} /></svg></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .cl-fig { margin: 1.8rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .cl-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .cf-ln { stroke: var(--ink-3); } .cf-lead { stroke: var(--ink-3); stroke-dasharray: 3 3; } .cf-hb { stroke: var(--ink-2); stroke-width: 1.6; stroke-dasharray: 2 2.5; }
+  .cf-ar { stroke: var(--ink); stroke-width: 2.2; } .cf-arh { fill: var(--ink); } .cf-ao { stroke: var(--sr-o); stroke-width: 2.4; } .cf-aoh { fill: var(--sr-o); }
+  .cf-t { fill: var(--accent); stroke: var(--bg); stroke-width: 1; } .cf-oct { fill: var(--sr-os); stroke: var(--sr-o); stroke-width: 1.3; } .alx svg text.cf-in { font-size: 11px; }
+  .cf-k { fill: var(--sr-y); stroke: var(--ink); stroke-width: 1.1; } .cf-w { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; }
+  .cf-sea, .cf-fresh { fill: var(--accent-soft); stroke: var(--line); } .cf-card { fill: var(--ink-2); }
+  .cf-pipeo { fill: none; stroke: var(--ink-2); stroke-width: 36; } .cf-pipei { fill: none; stroke: var(--surface); stroke-width: 30; } .cf-pipew { fill: none; stroke: var(--accent); stroke-width: 30; }
+  .cf-bowlo { fill: var(--ink-2); stroke: var(--ink-2); stroke-width: 6; } .cf-bowli { fill: var(--surface); } .cf-boww { fill: var(--accent); } .cf-floor { stroke: var(--ink-2); stroke-width: 3; }
+  .alx svg text.cf-sm { font-size: 11px; }
+  .cf-mat { fill: var(--bg); stroke: var(--ink-3); } .cf-tetra { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.3; } .cf-mono { fill: var(--sr-o); stroke: var(--ink); stroke-width: 1; } .cf-crack { fill: var(--ink); }
+  .cf-wafer { fill: var(--surface-2); stroke: var(--ink-2); stroke-width: 1.4; } .cf-cer { fill: var(--sr-os); stroke: var(--sr-o); stroke-width: 1; } .cf-he { fill: var(--accent); } .cf-el { fill: var(--accent); } .cf-el2 { fill: var(--sr-y); stroke: var(--ink); stroke-width: 1; }
+  .alx svg text.cf-sg { font-size: 12px; font-weight: 700; } .cf-heat { fill: none; stroke: var(--ink); stroke-width: 2.4; } .cf-bond { fill: var(--sr-y); } .cf-base { fill: var(--surface-2); stroke: var(--ink-3); } .cf-cool { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+</style>

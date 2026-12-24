@@ -1,0 +1,55 @@
+---
+// 점토와 세라믹 책 3장: 알갱이가 잘수록 넓어지는 겉.
+---
+<div class="sim srx alx" id="cya-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>1g을 펼치면 얼마나 넓을까</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="알갱이 고르기"></div>
+    <div class="sim-controls">
+      <label>모양<select data-k="sh"><option value="p">얇은 판</option><option value="s">둥근 알</option></select></label>
+      <label>판의 두께 · 알의 지름<output data-k="so"></output><input type="range" min="0" max="6" step="0.02" value="0" data-k="sz" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 150" role="img" aria-label="1g의 겉넓이를 로그 눈금 위에 나타내고 명함, 종이, 거실, 테니스장과 견준 그림"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>1g의 겉넓이</span><strong data-k="a"></strong></div>
+      <div><span>견주면</span><strong data-k="b"></strong></div>
+      <div><span>겉을 물 두 겹으로 적시려면</span><strong data-k="c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>둥근 모래에서 고령석으로 바꾸어 보자. 같은 1g인데 겉이 몇 배로 느는가?</li>
+      <li>두께를 반으로 줄일 때마다 넓이가 두 배가 되는지 보자.</li>
+      <li>스멕타이트의 물 양을 보자. 제 무게의 절반 가까운 물이 겉을 적시는 데만 쓰인다. 벤토나이트가 물을 굳히는 까닭이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 밀도는 1세제곱센티미터에 2.6g으로 놓았다. 얇은 판의 넓이 = 2 ÷ (밀도 × 두께), 둥근 알의 넓이 = 6 ÷ (밀도 × 지름). 판의 옆면은 넣지 않았다. 물 두 겹의 두께는 0.56나노미터로 보았다. 실제 흙은 알갱이의 크기가 섞여 있다.</p>
+</div>
+<script>
+  const root = document.getElementById('cya-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const PR: [string, string, number][] = [['모래 0.5mm', 's', 5e5], ['고령석 50nm', 'p', 50], ['일라이트 10nm', 'p', 10], ['스멕타이트 1nm', 'p', 1]];
+    PR.forEach(([n, s, v]) => btn(n, () => { (I('sh') as unknown as HTMLSelectElement).value = s; I('sz').value = String(Math.log10(v)); }));
+    ['sh', 'sz'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    const f = (v: number) => (v >= 100 ? String(Math.round(v / 10) * 10) : v >= 10 ? v.toFixed(0) : v.toFixed(1));
+    function upd() {
+      const nm = 10 ** +I('sz').value, plate = $('sh') && I('sh').value === 'p', a = ((plate ? 2 : 6) / (2.6e6 * nm * 1e-9)); g.innerHTML = '';
+      $('so').textContent = nm < 1000 ? `${nm < 10 ? nm.toFixed(1) : Math.round(nm)}nm` : nm < 1e6 ? `${(nm / 1000).toFixed(nm < 1e4 ? 1 : 0)}마이크로미터` : '1mm';
+      $('a').textContent = a >= 1 ? `약 ${f(a)}제곱미터` : `약 ${f(a * 1e4)}제곱센티미터`;
+      const REF: [string, number][] = [['명함', 0.0045], ['A4 종이', 0.0624], ['거실', 15], ['테니스장', 261]];
+      const near = REF.reduce((p, c) => (Math.abs(Math.log(a / c[1])) < Math.abs(Math.log(a / p[1])) ? c : p)), r = a / near[1];
+      $('b').textContent = `${near[0]}의 ${r >= 0.95 ? (r < 1.05 ? '1' : r < 10 ? r.toFixed(1) : Math.round(r)) : r.toFixed(2)}배`;
+      const w = a * 0.56e-9 * 1e6; $('c').textContent = w >= 0.01 ? `물 ${w.toFixed(2)}g` : w >= 0.0001 ? `물 ${(w * 1000).toFixed(w < 0.001 ? 2 : 1)}mg` : `물 ${(w * 1e6).toFixed(0)}마이크로그램`;
+      const X = (v: number) => 30 + ((Math.log10(v) + 3) / 6.2) * 560;
+      add('rect', { x: 30, y: 54, width: Math.max(2, X(a) - 30), height: 30, fill: plate ? 'var(--accent)' : 'var(--sr-os)', stroke: plate ? 'var(--accent)' : 'var(--sr-o)', 'stroke-dasharray': plate ? '' : '5 3' });
+      add('text', { x: Math.min(560, Math.max(60, X(a))), y: 44, 'text-anchor': 'middle', class: 'b' }, $('a').textContent!.replace('약 ', ''));
+      REF.forEach(([n, v]) => { add('line', { x1: X(v), x2: X(v), y1: 52, y2: 108, stroke: 'var(--ink-2)', 'stroke-dasharray': '3 3' }); add('text', { x: X(v), y: 124, 'text-anchor': 'middle', class: 'b' }, n); add('text', { x: X(v), y: 140, 'text-anchor': 'middle' }, v < 1 ? `${Math.round(v * 1e4)}cm²` : `${v}m²`); });
+    }
+    (box.children[1] as HTMLButtonElement).click();
+  }
+</script>

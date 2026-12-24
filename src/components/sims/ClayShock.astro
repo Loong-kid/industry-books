@@ -1,0 +1,46 @@
+---
+// 점토와 세라믹 책 29장: 열충격.
+---
+<div class="sim srx alx" id="cys-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>갑자기 식히면 누가 깨질까</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="상황 고르기"></div>
+    <div class="sim-controls">
+      <label>한순간에 바뀌는 온도<output data-k="to"></output><input type="range" min="20" max="1200" step="10" value="300" data-k="t" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 292" role="img" aria-label="일곱 가지 세라믹이 버티는 온도 차이를 견준 가로 막대"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>버티는 것</span><strong data-k="a"></strong></div>
+      <div><span>깨지는 것</span><strong data-k="b"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>끓는 물에서 얼음물로 옮기는 100도에서 무엇이 깨지는지 보자. 가장 단단한 알루미나가 머그잔보다 먼저 깨진다.</li>
+      <li>600도로 올려 보자. 남는 둘 가운데 하나는 아주 세고, 다른 하나는 약하지만 거의 늘어나지 않는다. 길이 둘이다.</li>
+      <li>지르코니아는 표에서 가장 센데도 코디어라이트보다 낮은 온도에서 깨진다. 온도에 따라 많이 늘어나기 때문이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 버티는 온도 차이 = 세기 × (1 − 푸아송비) ÷ (탄성률 × 열팽창). 겉이 한순간에 식는 가장 가혹한 경우다. 숫자는 흔히 쓰는 값의 보기다. 얇은 물건은 이보다 더 버틴다. 벌집에 쓰는 코디어라이트는 구멍과 실금이 많아 촘촘한 것보다 훨씬 더 버틴다.</p>
+</div>
+<script>
+  const root = document.getElementById('cys-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const D: [string, number, number, number, number][] = [['알루미나', 350, 380, 0.23, 8], ['석기', 60, 60, 0.2, 6.2], ['자기', 80, 70, 0.2, 6], ['지르코니아', 900, 200, 0.3, 10.5], ['코디어라이트', 120, 130, 0.25, 1.7], ['질화규소', 800, 310, 0.27, 3], ['석영유리', 50, 73, 0.17, 0.55]];
+    const R = D.map(([n, s, E, v, a]) => ({ n, s, a, d: (s * (1 - v)) / (E * 1e3 * a * 1e-6) })).sort((p, q) => p.d - q.d);
+    ([['끓는 물에서 얼음물로', 100], ['오븐에서 찬물로', 200], ['엔진이 막 켜졌을 때', 350], ['벌겋게 단 것을 물에', 800]] as [string, number][]).forEach(([n, v]) => btn(n, () => { I('t').value = String(v); }));
+    $('t').addEventListener('input', () => { press(null); upd(); });
+    function upd() {
+      const t = +I('t').value; $('to').textContent = `${t.toLocaleString()}도`; g.innerHTML = ''; const X = (v: number) => 118 + (v / 1200) * 400;
+      R.forEach((r, i) => { const ok = r.d >= t, y = 26 + i * 35; add('text', { x: 110, y: y + 17, 'text-anchor': 'end', class: ok ? 'b' : '' }, r.n); add('rect', { x: 118, y, width: X(r.d) - 118, height: 25, fill: ok ? 'var(--accent)' : 'var(--sr-os)', stroke: ok ? 'var(--accent)' : 'var(--sr-o)', 'stroke-dasharray': ok ? '' : '5 3' }); const inside = r.d > 900; add('text', { x: inside && ok ? X(r.d) - 8 : (ok ? X(r.d) : X(t)) + 8, y: y + 17, 'text-anchor': inside && ok ? 'end' : 'start', class: 'b', ...(inside && ok ? { style: 'fill:var(--bg)' } : {}) }, `${Math.round(r.d / 10) * 10}도 ${ok ? '버틴다' : '깨진다'}`); });
+      add('line', { x1: X(t), x2: X(t), y1: 18, y2: 272, stroke: 'var(--ink)', 'stroke-width': 2, 'stroke-dasharray': '6 3' }); add('text', { x: Math.min(540, X(t)), y: 13, 'text-anchor': 'middle', class: 'b' }, `온도 차 ${t}도`);
+      const j = (q: boolean) => R.filter((r) => r.d >= t === q).map((r) => r.n).join(', ') || '없다'; $('a').textContent = j(true); $('b').textContent = j(false);
+    }
+    (box.children[1] as HTMLButtonElement).click();
+  }
+</script>

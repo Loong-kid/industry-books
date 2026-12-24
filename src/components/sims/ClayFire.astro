@@ -1,0 +1,58 @@
+---
+// 점토와 세라믹 책 5장: 가마의 온도와 흙.
+---
+<div class="sim srx alx" id="cyf-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>가마의 온도를 올리면</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="흙 고르기"></div>
+    <div class="sim-controls">
+      <label>가마의 온도<output data-k="to"></output><input type="range" min="20" max="1420" step="5" value="1250" data-k="t" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 262" role="img" aria-label="가마의 온도에 따라 구멍의 비율이 줄어드는 곡선과 큰 사건 다섯 가지"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>지금 벌어지는 일</span><strong data-k="a"></strong></div>
+      <div><span>물에 담그면</span><strong data-k="b"></strong></div>
+      <div><span>구멍</span><strong data-k="c"></strong></div>
+      <div><span>마른 때보다 줄어든 길이</span><strong data-k="d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>온도를 500도에서 650도로 옮기며 물에 담근 결과를 보자. 되돌아갈 수 없는 문턱이 거기 있다.</li>
+      <li>붉은 흙을 1,200도까지 올려 보자. 자기에게는 아직 모자란 온도가 붉은 흙에는 너무 높다.</li>
+      <li>자기를 1,300도로 구우면 길이가 얼마나 주는지 보자. 장인은 처음부터 그만큼 크게 만든다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 처음 구멍을 30%로 놓고, 흙마다 구멍이 메워지는 온도(붉은 흙 1,080도, 석기 1,170도, 자기 1,230도 언저리)를 정해 부드러운 곡선으로 이었다. 줄어든 길이는 메워진 구멍의 부피에서 셈했다. 실제로는 흙의 조합과 가마에 머무는 시간에 따라 수십 도씩 달라진다.</p>
+</div>
+<script>
+  const root = document.getElementById('cyf-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const BD: [string, number, number, number][] = [['붉은 흙', 1080, 60, 1150], ['석기 흙', 1170, 28, 1310], ['자기 흙', 1230, 25, 1390]]; let cur = 2;
+    BD.forEach(([n], i) => btn(n, () => { cur = i; }));
+    $('t').addEventListener('input', upd);
+    const por = (i: number, T: number) => 30 / (1 + Math.exp((T - BD[i][1]) / BD[i][2]));
+    function upd() {
+      const T = +I('t').value, slump = T > BD[cur][3], p = por(cur, T), s = (1 - Math.cbrt(0.7 / (1 - p / 100))) * 100; g.innerHTML = '';
+      $('to').textContent = `${T.toLocaleString()}°C`;
+      const X = (t: number) => 52 + (t / 1420) * 540, Y = (q: number) => 200 - (q / 32) * 150;
+      const EV: [number, number, string][] = [[100, 200, '물'], [500, 650, '박힌 물'], [900, 1100, '붙기'], [1100, 1420, '녹아 메우기']];
+      EV.forEach(([a, b, n], i) => { const on = T >= a && T < b; add('rect', { x: X(a), y: 28, width: X(b) - X(a), height: 172, fill: i % 2 ? 'var(--surface-2)' : 'var(--accent-soft)', opacity: on ? 1 : 0.45, stroke: on ? 'var(--ink-2)' : 'none' }); add('text', { x: (X(a) + X(b)) / 2, y: 20, 'text-anchor': 'middle', class: on ? 'b' : '' }, n); });
+      add('line', { x1: X(573), x2: X(573), y1: 28, y2: 200, stroke: 'var(--ink-3)', 'stroke-dasharray': '3 3' });
+      [0, 10, 20, 30].forEach((q) => { add('line', { x1: 52, x2: 592, y1: Y(q), y2: Y(q), stroke: 'var(--line)' }); add('text', { x: 46, y: Y(q) + 4, 'text-anchor': 'end' }, `${q}%`); });
+      [0, 300, 600, 900, 1200].forEach((t) => add('text', { x: X(t), y: 218, 'text-anchor': 'middle' }, `${t.toLocaleString()}`));
+      const ST = [['var(--sr-o)', '7 4', 2.4], ['var(--ink-3)', '2 3', 2.4], ['var(--accent)', '', 3]] as [string, string, number][];
+      BD.forEach(([n, , , mx], i) => { let d = ''; for (let t = 20; t <= mx; t += 10) d += `${d ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(por(i, t)).toFixed(1)}`; add('path', { d, fill: 'none', stroke: ST[i][0], 'stroke-width': i === cur ? 4.2 : ST[i][2] * 0.8, 'stroke-dasharray': ST[i][1] }); add('line', { x1: 150 + i * 130, x2: 178 + i * 130, y1: 244, y2: 244, stroke: ST[i][0], 'stroke-width': 3.4, 'stroke-dasharray': ST[i][1] }); add('text', { x: 184 + i * 130, y: 249, class: i === cur ? 'b' : '' }, n); });
+      add('line', { x1: X(T), x2: X(T), y1: 28, y2: 204, stroke: 'var(--ink)', 'stroke-width': 1.8 }); if (!slump) add('circle', { cx: X(T), cy: Y(p), r: 6.5, fill: 'var(--sr-y)', stroke: 'var(--ink)', 'stroke-width': 1.8 });
+      $('a').textContent = slump ? '너무 녹아 주저앉는다' : T < 100 ? '아직 마른 흙이다' : T < 200 ? '남은 물이 김으로 나간다' : T < 500 ? '풀과 나무 찌꺼기가 탄다' : T < 650 ? '광물에 박힌 물이 떠난다' : T < 900 ? '물을 잃은 채 버틴다' : p > 24 ? '알갱이가 붙기 시작한다' : p > 3 ? '구멍이 메워지며 줄어든다' : '구멍이 거의 다 메워졌다';
+      $('b').textContent = slump ? '이미 그릇이 아니다' : T < 500 ? '다시 진흙이 된다' : T < 650 ? '일부는 풀어진다' : p > 8 ? '모양은 남고 물이 스민다' : p > 2.5 ? '물이 조금 스민다' : '물이 스미지 않는다';
+      $('c').textContent = slump ? '셈할 수 없다' : `약 ${p < 1 ? '1% 아래' : `${Math.round(p)}%`}`; $('d').textContent = slump ? '셈할 수 없다' : s < 0.5 ? '거의 그대로' : `약 ${s.toFixed(0)}%`;
+    }
+    (box.children[2] as HTMLButtonElement).click();
+  }
+</script>
