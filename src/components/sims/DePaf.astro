@@ -1,0 +1,52 @@
+---
+// 치매 치료제의 역사 48장: 45%는 어떻게 나온 숫자인가.
+---
+<div class="sim srx alx" id="def-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>흔한 위험과 센 위험</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>위험을 몇 배로 늘리나<output data-k="ro"></output><input type="range" min="1" max="4" step="0.1" value="1.4" data-k="r" /></label>
+      <label>그 위험을 가진 사람(%)<output data-k="qo"></output><input type="range" min="1" max="90" step="1" value="59" data-k="q" /></label>
+      <label>실제로 없앨 수 있는 몫(%)<output data-k="co"></output><input type="range" min="0" max="100" step="5" value="100" data-k="c" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 260" role="img" aria-label="막대 둘. 위는 지금의 환자 백 명을 까닭으로 가른 것, 아래는 위험을 실제로 줄인 뒤에 남는 환자"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>이 위험의 몫</span><strong data-k="pa"></strong></div>
+      <div><span>실제로 줄어드는 환자</span><strong data-k="rl"></strong></div>
+      <div><span>그 위험을 가진 한 사람의 위험</span><strong data-k="on"></strong></div>
+      <div><span>무엇이 큰가</span><strong data-k="k"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"흔하고 약한 위험"과 "드물고 센 위험"을 번갈아 보자. 한 사람에게는 뒤가 훨씬 무섭지만 나라에는 앞이 훨씬 크다.</li>
+      <li>"흔하고 약한 위험"에서 없앨 수 있는 몫을 30까지 내려 보자. 45%라는 숫자가 실제에서 얼마나 줄어드는지 보인다.</li>
+      <li>위험을 1배로 놓아 보자. 원인이 아니라면 아무리 흔해도 몫은 0이다. 49장의 비타민과 은행잎에서 관찰이 틀렸을 때 생긴 일이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">인구 기여 분율 = p(r − 1) ÷ (1 + p(r − 1)). 그 위험이 정말 원인일 때만 맞는 셈이다. 위원회는 여러 위험이 겹치는 몫을 덜어 내므로 표의 숫자는 여기의 셈보다 작다. 보기의 값은 크기를 견주려고 이 책이 고른 것이다.</p>
+</div>
+<script>
+  const root = document.getElementById('def-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('흔하고 약한 위험', () => set({ r: 1.4, q: 59, c: 100 })); btn('드물고 센 위험', () => set({ r: 3, q: 2, c: 100 })); btn('흔하고 센 위험', () => set({ r: 2, q: 40, c: 100 })); btn('셋에 하나만 고친다면', () => set({ r: 1.4, q: 59, c: 35 }));
+    function upd() {
+      const r = +I('r').value, q = +I('q').value / 100, c = +I('c').value / 100, x = q * (r - 1), a = (x / (1 + x)) * 100, b = a * c; g.innerHTML = ''; $('ro').textContent = `${r.toFixed(1)}배`; $('qo').textContent = `${Math.round(q * 100)}%`; $('co').textContent = `${Math.round(c * 100)}%`;
+      $('pa').textContent = `${a.toFixed(1)}%`; $('rl').textContent = `백 명 가운데 ${b.toFixed(1)}명`; $('on').textContent = r > 1 ? `${r.toFixed(1)}배` : '늘지 않는다'; $('k').textContent = a < 0.5 ? '몫이 거의 없다' : r >= 2.5 && a < 10 ? '한 사람에게 크고 나라에는 작다' : r < 1.8 && a > 10 ? '한 사람에게 작고 나라에는 크다' : a > 20 ? '둘 다 크다' : '둘 다 그저 그렇다';
+      const W = (v: number) => (v / 100) * 590; txt(14, 26, '지금의 환자 백 명', 'b'); bar(14, 36, W(100 - a), 56, 'var(--surface-2)'); bar(14 + W(100 - a), 36, W(a), 56, 'var(--sr-o)'); txt(24, 69, '이 위험과 상관없이 생긴 환자', 'b'); if (W(a) > 40) add('text', { x: 14 + W(100 - a / 2), y: 70, class: 'dm-dk', 'text-anchor': 'middle' }, `${a.toFixed(0)}명`);
+      txt(14, 126, '위험을 실제로 줄인 뒤', 'b'); bar(14, 136, W(100 - a), 56, 'var(--surface-2)'); bar(14 + W(100 - a), 136, W(a - b), 56, 'var(--sr-o)'); bar(14 + W(100 - b), 136, W(b), 56, 'none', '5 4'); if (W(b) > 40) txt(14 + W(100 - b / 2), 169, `−${b.toFixed(0)}`, 'b', 'middle');
+      bar(14, 222, 18, 12, 'var(--sr-o)'); txt(38, 233, '이 위험 때문에 생긴 환자', 'b'); bar(250, 222, 18, 12, 'none', '5 4'); txt(274, 233, '생기지 않은 환자(끊긴 네모)', 'b');
+    }
+    ['r', 'q', 'c'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>

@@ -1,0 +1,51 @@
+---
+// 치매 치료제의 역사 37장: 같은 검사, 다른 뜻.
+---
+<div class="sim srx alx" id="dep-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>양성이면 정말 그 병인가</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>검사받는 사람 가운데 진짜 환자(%)<output data-k="vo"></output><input type="range" min="1" max="90" step="1" value="50" data-k="v" /></label>
+      <label>환자를 맞히는 비율(%)<output data-k="so"></output><input type="range" min="60" max="99" step="1" value="91" data-k="s" /></label>
+      <label>아닌 사람을 맞히는 비율(%)<output data-k="co"></output><input type="range" min="60" max="99" step="1" value="91" data-k="c" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="검사받은 천 명. 위 막대는 양성, 아래 막대는 음성. 파랑이 진짜 환자, 주황 빗금이 환자가 아닌 사람"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>양성일 때 진짜일 확률</span><strong data-k="pp"></strong></div>
+      <div><span>음성일 때 정말 아닐 확률</span><strong data-k="np"></strong></div>
+      <div><span>천 명 가운데 거짓 양성</span><strong data-k="fp"></strong></div>
+      <div><span>천 명 가운데 놓친 환자</span><strong data-k="fn"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"기억 클리닉"과 "멀쩡한 쉰다섯 살"을 번갈아 눌러 보자. 검사는 하나도 바뀌지 않았다. 바뀐 것은 앞에 앉은 사람이다.</li>
+      <li>멀쩡한 쉰다섯 살에서 아닌 사람을 맞히는 비율을 99까지 올려 보자. 드문 병을 찾을 때는 환자를 잘 맞히는 것보다 아닌 사람을 잘 가려내는 것이 훨씬 중요하다.</li>
+      <li>"멀쩡한 쉰다섯 살"의 음성을 보자. 거의 언제나 맞다. 이 검사는 걸렸다고 말할 때보다 아니라고 말할 때 더 믿을 만하다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">맞히는 비율 91%는 동네 의원 연구(2024)의 정확도를 두 비율에 똑같이 넣은 어림이다. 진짜 환자의 비율은 자리마다 이 책이 고른 값이다. 실제 검사는 애매한 가운데 값을 따로 두어 다시 검사하게 한다.</p>
+</div>
+<script>
+  const root = document.getElementById('dep-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('기억 클리닉', () => set({ v: 50, s: 91, c: 91 })); btn('깜박한다고 온 동네 의원', () => set({ v: 25, s: 91, c: 91 })); btn('멀쩡한 쉰다섯 살', () => set({ v: 5, s: 91, c: 91 }));
+    function upd() {
+      const v = +I('v').value / 100, s = +I('s').value / 100, c = +I('c').value / 100, tp = 1000 * v * s, fn = 1000 * v - tp, fp = 1000 * (1 - v) * (1 - c), tn = 1000 * (1 - v) * c; g.innerHTML = ''; $('vo').textContent = `${I('v').value}%`; $('so').textContent = `${I('s').value}%`; $('co').textContent = `${I('c').value}%`;
+      $('pp').textContent = `${Math.round((tp / (tp + fp)) * 100)}%`; $('np').textContent = `${((tn / (tn + fn)) * 100).toFixed(1)}%`; $('fp').textContent = `${Math.round(fp)}명`; $('fn').textContent = `${Math.round(fn)}명`;
+      const W = (n: number) => (n / 1000) * 590, row = (y: number, t: string, a: number, b: number) => { txt(14, y - 8, `${t} ${Math.round(a + b)}명`, 'b'); bar(14, y, W(a), 52, 'var(--accent)'); bar(14 + W(a), y, W(b), 52, 'var(--sr-o)'); for (let x = 14 + W(a) + 6; x < 14 + W(a) + W(b) - 6; x += 12) add('path', { d: `M${x} ${y + 48} L${Math.min(x + 12, 14 + W(a) + W(b) - 1)} ${y + 4}`, stroke: 'var(--ink)', 'stroke-width': 1.1, 'stroke-opacity': 0.55 }); const z = (n: number, x: number, k: string) => { if (W(n) > 60) { add('rect', { x: x + W(n) / 2 - 25, y: y + 15, width: 50, height: 22, rx: 4, fill: 'var(--surface)' }); txt(x + W(n) / 2, y + 31, k, 'b', 'middle'); } }; z(a, 14, `${Math.round(a)}`); z(b, 14 + W(a), `${Math.round(b)}`); };
+      row(34, '양성이 나온 사람', tp, fp); row(134, '음성이 나온 사람', fn, tn); bar(14, 226, 18, 12, 'var(--accent)'); txt(38, 237, '진짜 환자', 'b'); bar(150, 226, 18, 12, 'var(--sr-o)'); txt(174, 237, '환자가 아닌 사람(빗금)', 'b'); txt(14, 261, '위 막대에서 주황이 길수록 거짓말을 많이 하는 양성이다');
+    }
+    ['v', 's', 'c'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>

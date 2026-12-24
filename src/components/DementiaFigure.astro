@@ -1,0 +1,143 @@
+---
+// 치매 치료제의 역사 책의 그림. mode: map(네 갈래의 방법) · types(병의 겹침) · plaque(판과 엉킴) · app(가위 둘) · syn(시냅스와 억제제) · cascade(폭포) · bind(항체가 붙는 모양) · shuttle(뇌로 가는 문)
+// 색은 파랑 · 주황 · 노랑 · 회색만 쓰고 글자와 무늬로도 구별한다. 바탕 모양(of-*)은 OncoFigure 와 같다.
+interface Props { mode: 'map' | 'types' | 'plaque' | 'app' | 'syn' | 'cascade' | 'bind' | 'shuttle' }
+const { mode } = Astro.props;
+const n = (v: number) => +v.toFixed(1);
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="${c}" x="${n(x)}" y="${n(y)}" text-anchor="${a}">${t}</text>`;
+const M = (x: number, y: number, t: string, c = '') => T(x, y, t, c, 'middle');
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 3) => `<rect class="${c}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${rx}"/>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'of-ln') => `<line class="${c}" x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}"/>`;
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+const C = (x: number, y: number, r: number, c: string) => `<circle class="${c}" cx="${n(x)}" cy="${n(y)}" r="${r}"/>`;
+const A = (x: number, y: number, dx: number, dy: number, c = 'of-ar') => {
+  const l = Math.hypot(dx, dy), u = dx / l, v = dy / l, X = x + dx, Y = y + dy;
+  return `<line class="${c}" x1="${n(x)}" y1="${n(y)}" x2="${n(X - u * 6)}" y2="${n(Y - v * 6)}"/><path class="${c}h" d="M${n(X)} ${n(Y)} L${n(X - u * 9 - v * 5)} ${n(Y - v * 9 + u * 5)} L${n(X - u * 9 + v * 5)} ${n(Y - v * 9 - u * 5)} Z"/>`;
+};
+// 막는 표시: 줄 끝에 가로 막대
+const B = (x: number, y: number, X: number, Y: number) => { const l = Math.hypot(X - x, Y - y), u = (X - x) / l, v = (Y - y) / l; return L(x, y, X, Y, 'of-ao') + L(X - v * 9, Y + u * 9, X + v * 9, Y - u * 9, 'of-stop'); };
+const box = (x: number, y: number, w: number, h: number, t: string, s = '', c = 'of-box') => R(x, y, w, h, c, 6) + M(x + w / 2, y + (s ? h / 2 - 3 : h / 2 + 5), t, 'b') + (s ? M(x + w / 2, y + h / 2 + 15, s, 'of-sm') : '');
+const pill = (x: number, y: number, w: number, t: string) => R(x, y, w, 24, 'of-y', 12) + M(x + w / 2, y + 16.5, t, 'dm-dk');
+const ab = (x: number, y: number, c = 'of-abA', k = 1) => P(`M${x} ${y + 26 * k} V${y} M${x} ${y} L${x - 13 * k} ${y - 17 * k} M${x} ${y} L${x + 13 * k} ${y - 17 * k}`, c);
+const dots = (L: number[][], r: number, c: string) => L.map(([x, y]) => C(x, y, r, c)).join('');
+let svg = '', vb = '0 0 640 300', aria = '', cap = '';
+
+if (mode === 'map') {
+  vb = '0 0 640 318';
+  aria = '치매에 맞서는 네 갈래. 신호를 돕기, 단백질을 치우기, 마음과 행동을 달래기, 걸리지 않게 하기. 갈래마다 대표 방법과 하는 일이 적혀 있다';
+  const S: [string, string, string[], string, string][] = [['신호를 돕는다', '증상을 가볍게', ['도네페질', '메만틴'], '잠시 반 칸 위로', '10~17장'], ['단백질을 치운다', '병을 늦춘다', ['레카네맙', '도나네맙'], '반 칸을 번다', '18~37장'], ['마음을 달랜다', '초조 · 잠 · 우울', ['브렉스피프라졸', '돌봄 상담'], '약은 조심히', '41~46장'], ['걸리지 않게 한다', '첫 칸을 늦춘다', ['혈압약', '백신 · 학교'], '아직 확인하는 중', '47~50장']];
+  S.forEach(([t, s, d, r, p], i) => { const x = 6 + i * 159; svg += R(x, 44, 150, 66, i === 1 ? 'of-cell' : 'of-tc', 8) + M(x + 75, 72, t, 'b') + M(x + 75, 94, s, 'of-sm'); d.forEach((q, j) => { svg += pill(x + 8, 124 + j * 32, 134, q); }); svg += A(x + 75, 192, 0, 22) + R(x, 220, 150, 36, i === 1 ? 'of-a' : 'of-n', 6) + (i === 1 ? M(x + 75, 243, r, 'of-big') : M(x + 75, 243, r, 'b')) + M(x + 75, 276, p); });
+  svg += T(6, 24, '망가진 뇌를 되살리는 갈래는 아직 없다', 'b') + T(6, 308, '갈래 이름 아래의 노란 이름표는 대표 방법이다.', 'of-sm');
+  cap = '첫째와 둘째는 같은 병에 쓰지만 하는 일이 다르다. 첫째는 남은 신호를 크게 하고 둘째는 쌓이는 것을 치운다. 넷째에 약이 아닌 것이 가장 많다.';
+}
+
+if (mode === 'types') {
+  vb = '0 0 640 322';
+  aria = '치매라는 큰 울타리 안에 알츠하이머병, 혈관성, 루이소체, 전두측두가 있고 서로 겹친다. 알츠하이머병이 가장 크다. 울타리 바깥에는 되돌릴 수 있는 원인이 있다';
+  svg += R(6, 34, 500, 254, 'of-tc', 20) + T(20, 24, '치매라는 상태', 'b');
+  const E = (x: number, y: number, a: number, b: number, c: string) => `<ellipse class="${c}" cx="${x}" cy="${y}" rx="${a}" ry="${b}"/>`;
+  svg += E(200, 160, 150, 98, 'de-e1') + E(352, 118, 96, 56, 'de-e2') + E(338, 222, 92, 50, 'de-e3') + E(456, 176, 40, 74, 'de-e4');
+  svg += M(150, 136, '알츠하이머병', 'b') + M(150, 156, '아밀로이드 · 타우') + M(150, 178, '절반이 넘는다', 'of-sm') + M(382, 108, '혈관성', 'b') + M(382, 127, '막힌 혈관') + M(366, 222, '루이소체', 'b') + M(366, 241, '알파시누클레인', 'of-sm') + M(456, 166, '전두측두', 'b') + M(456, 185, '타우 ·', 'of-sm') + M(456, 199, 'TDP-43', 'of-sm');
+  svg += M(290, 134, '겹침', 'b') + M(286, 200, '겹침', 'b') + R(520, 34, 114, 254, 'of-cell2', 14) + M(577, 62, '치매처럼', 'b') + M(577, 80, '보이는 것', 'b') + M(577, 116, '갑상선') + M(577, 140, '비타민 B12') + M(577, 164, '우울') + M(577, 188, '약의 부작용') + M(577, 212, '물이 찬 뇌') + M(577, 248, '되돌릴 수', 'b') + M(577, 266, '있다(4장)', 'b');
+  svg += T(6, 312, '여든이 넘으면 두 가지 이상이 겹친 뇌가 보통이다.', 'b');
+  cap = '동그라미의 크기는 대강의 순서만 보인다. 겹친 넓이는 잰 값이 아니다. 테두리의 무늬로도 네 병을 구별했다. 전두측두 치매는 나머지와 겹치는 일이 드물어 따로 두었다.';
+}
+
+if (mode === 'plaque') {
+  vb = '0 0 640 300';
+  aria = '신경세포 두 개를 그린 그림. 세포 바깥에 아밀로이드 판이 있고, 오른쪽 세포 안에 실타래 같은 타우 엉킴이 있다';
+  const cell = (x: number) => P(`M${x - 44} 120 C${x - 70} 96 ${x - 84} 84 ${x - 92} 60 M${x - 30} 102 C${x - 40} 76 ${x - 44} 62 ${x - 40} 40 M${x + 30} 102 C${x + 40} 78 ${x + 48} 64 ${x + 46} 40 M${x + 46} 124 C${x + 72} 108 ${x + 84} 92 ${x + 92} 74 M${x} 178 C${x - 4} 214 ${x + 6} 240 ${x} 272`, 'de-nv') + `<ellipse class="of-tc" cx="${x}" cy="138" rx="54" ry="46"/>` + C(x, 134, 15, 'of-ves');
+  svg += cell(130) + cell(500);
+  const pl = (x: number, y: number, r: number) => { let q = C(x, y, r, 'of-o'); for (let i = 0; i < 14; i++) { const a = (i / 14) * 6.283; q += L(x + Math.cos(a) * r * 0.7, y + Math.sin(a) * r * 0.7, x + Math.cos(a) * r * 1.5, y + Math.sin(a) * r * 1.5, 'de-sp'); } return q; };
+  svg += pl(312, 122, 25) + pl(262, 208, 14) + pl(368, 214, 18);
+  [[-24, 0], [-8, 5], [8, -3]].forEach(([a, b]) => { svg += P(`M${500 + a} ${164 + b} c8 -24 18 10 12 -28 c-4 -20 16 -8 12 -30`, 'de-tg'); });
+  svg += M(312, 40, '아밀로이드 판', 'b') + M(312, 58, '세포 바깥') + L(312, 64, 312, 88, 'of-lead') + T(566, 196, '타우', 'b') + T(566, 213, '엉킴') + L(562, 190, 522, 160, 'of-lead') + M(130, 294, '멀쩡한 세포', 'b') + M(500, 294, '엉킴이 든 세포', 'b') + T(150, 236, '축삭');
+  cap = '주황이 판, 세포 안의 굵은 파랑 실이 엉킴이다. 모양은 아주 단순하게 그렸다. 알츠하이머가 1906년에 본 것이 이 둘이다. 판이 많은 뇌보다 엉킴이 많은 뇌가 더 깊이 병들어 있다.';
+}
+
+if (mode === 'app') {
+  vb = '0 0 640 292';
+  aria = '세포막을 뚫고 선 APP. 바깥쪽을 베타 가위가, 막 안을 감마 가위가 잘라 가운데 토막인 아밀로이드 베타가 나온다. 알파 가위가 먼저 자르면 토막이 두 동강 난다';
+  const mem = (x: number, w: number) => { let q = ''; for (let i = 0; i < w / 13; i++) q += C(x + 6 + i * 13, 158, 5, 'of-ves') + C(x + 6 + i * 13, 204, 5, 'of-ves') + L(x + 6 + i * 13, 163, x + 6 + i * 13, 179, 'of-grid') + L(x + 6 + i * 13, 183, x + 6 + i * 13, 199, 'of-grid'); return q; };
+  const app = (x: number) => R(x - 8, 44, 16, 68, 'of-n', 5) + R(x - 8, 112, 16, 72, 'of-o', 2) + R(x - 8, 184, 16, 60, 'of-n', 5);
+  svg += mem(6, 408) + app(80) + app(300) + T(6, 24, '병이 되는 길', 'b') + T(218, 24, '병이 되지 않는 길', 'b');
+  svg += T(100, 84, 'APP', 'b') + L(58, 112, 104, 112, 'of-stop') + T(110, 117, '베타 가위', 'b') + L(58, 184, 104, 184, 'of-stop') + T(110, 189, '감마 가위', 'b') + L(278, 146, 324, 146, 'de-al') + T(330, 151, '알파 가위', 'b') + T(330, 130, '가운데를 자른다');
+  svg += A(424, 146, 42, 0) + T(474, 40, '떨어져 나온 토막', 'b') + R(474, 52, 16, 72, 'of-o', 2) + T(500, 82, '아밀로이드 베타', 'b') + T(500, 101, '아미노산 40개 또는') + T(500, 118, '더 끈적한 42개');
+  let k = 0; for (let i = 0; i < 4; i++) for (let j = 0; j < 7; j++) { svg += R(478 + j * 15 + (i % 2) * 6, 150 + i * 13, 13, 10, 'of-o', 2); k++; } svg += T(474, 224, '모여서 판이 된다', 'b');
+  svg += T(14, 262, '세포 바깥은 위, 안은 아래', 'of-sm') + T(6, 284, '집안의 병은 원료(APP)나 감마 가위(프레세닐린)가 바뀐 것이다(8장).', 'b');
+  cap = '주황 토막이 아밀로이드 베타다. 굵은 주황 금이 병을 만드는 두 가위, 파랑 금이 알파 가위다. 20장의 약들은 주황 금을 막으려다 다른 단백질까지 못 자르게 했다.';
+}
+
+if (mode === 'syn') {
+  vb = '0 0 640 322';
+  aria = '두 신경세포 사이의 틈을 그린 그림 둘. 왼쪽은 약이 없을 때 효소가 아세틸콜린을 잘라 신호가 약하고, 오른쪽은 약이 효소를 막아 신호 물질이 오래 남는다';
+  const syn = (x: number, z: boolean) => { let q = P(`M${x + 90} 34 V62 C${x + 90} 74 ${x + 30} 76 ${x + 30} 102 V118 H${x + 270} V102 C${x + 270} 76 ${x + 210} 74 ${x + 210} 62 V34`, 'of-tc') + P(`M${x + 30} 238 H${x + 270} V262 C${x + 270} 276 ${x + 210} 276 ${x + 210} 290 H${x + 90} C${x + 90} 276 ${x + 30} 276 ${x + 30} 262 Z`, 'of-tc');
+    q += dots([[x + 112, 92], [x + 150, 84], [x + 190, 94]], 11, 'of-ves') + dots([[x + 109, 90], [x + 115, 95], [x + 147, 82], [x + 153, 87], [x + 187, 92], [x + 193, 97]], 3, 'of-a');
+    q += dots(z ? [[x + 70, 142], [x + 96, 166], [x + 118, 140], [x + 140, 176], [x + 158, 146], [x + 176, 188], [x + 200, 150], [x + 226, 174], [x + 110, 200], [x + 76, 206]] : [[x + 118, 140], [x + 170, 152], [x + 146, 192]], 5.5, 'of-a');
+    if (!z) [[x + 82, 160], [x + 206, 176], [x + 100, 204]].forEach(([a, b]) => { q += P(`M${a - 5} ${b - 3} a5 5 0 0 1 6 -3`, 'de-br') + P(`M${a + 5} ${b + 4} a5 5 0 0 1 -6 3`, 'de-br'); });
+    for (let i = 0; i < 5; i++) q += P(`M${x + 62 + i * 40} 238 v-10 h-6 M${x + 74 + i * 40} 238 v-10 h6`, 'de-rc');
+    [[x + 54, 186], [x + 240, 142]].forEach(([a, b]) => { q += P(`M${a} ${b} L${a + 17} ${b - 9} A19 19 0 1 0 ${a + 17} ${b + 9} Z`, 'of-o'); if (z) q += R(a + 2, b - 8, 16, 16, 'of-y', 3); }); return q; };
+  svg += syn(4, false) + syn(326, true) + M(154, 22, '약이 없을 때', 'b') + M(476, 22, '도네페질을 먹을 때', 'b') + M(154, 266, '받는 세포', 'b') + M(476, 266, '받는 세포', 'b') + M(154, 58, '보내는 세포', 'b') + M(476, 58, '보내는 세포', 'b');
+  svg += C(16, 309, 5.5, 'of-a') + T(28, 314, '아세틸콜린', 'b') + P('M136 309 L148 302 A13 13 0 1 0 148 316 Z', 'of-o') + T(156, 314, '자르는 효소', 'b') + R(258, 302, 14, 14, 'of-y', 3) + T(280, 314, '약', 'b') + P('M330 306 a5 5 0 0 1 6 -3 M342 314 a5 5 0 0 1 -6 3', 'de-br') + T(352, 314, '잘린 조각', 'b');
+  cap = '약은 신호 물질을 더 만들지 않는다. 가위의 입에 끼어 자르지 못하게 할 뿐이다. 그래서 보내는 세포가 다 죽으면 오래 남길 신호도 없어진다.';
+}
+
+if (mode === 'cascade') {
+  vb = '0 0 640 330';
+  aria = '위에서 아래로 떨어지는 폭포. 아밀로이드가 쌓이고, 염증이 일고, 타우가 엉키고, 세포가 죽고, 치매가 온다. 단마다 시작되는 때와 그 단을 노린 약이 적혀 있다';
+  const S: [string, string, string][] = [['아밀로이드가 쌓인다', '증상 20년 전', '백신 · 가위 약 · 항체'], ['면역세포가 들끓는다', '15년 전', '소염제 · 염증 약'], ['타우가 엉켜 번진다', '10년 전', '타우 항체 · 쪽지 찢는 약'], ['신경세포가 죽는다', '5년 전', '없음'], ['치매가 온다', '진단', '도네페질 · 메만틴']];
+  S.forEach(([t, w, d], i) => { const x = 12 + i * 56, y = 38 + i * 56; svg += R(x, y, 176, 38, i ? 'of-tc' : 'of-cell', 6) + M(x + 88, y + 24, t, 'b') + T(x + 190, y + 16, w, 'b') + T(x + 190, y + 33, `노린 약: ${d}`); if (i < 4) svg += P(`M${x + 24} ${y + 40} C${x + 24} ${y + 54} ${x + 46} ${y + 44} ${x + 62} ${y + 55}`, 'of-foot'); });
+  svg += T(12, 22, '맨 위를 잠그면 아래가 모두 멎을까', 'b') + P('M122 160 C66 140 66 204 110 186', 'of-lo') + P('M122 181 l-15 -3 l6 13 Z', 'of-o') + M(56, 158, '스스로', 'b') + M(52, 200, '번진다', 'b') + T(12, 324, '아래 단이 한번 시작되면 위를 잠가도 스스로 굴러갈지 모른다.', 'b');
+  cap = '굵은 주황이 폭포의 물이다. 때는 유전되는 병을 가진 집안에서 잰 것을 둥글린 어림이다. 타우 왼쪽의 끊긴 고리는 타우가 스스로 번지는 길이고, 그 힘이 얼마나 센지가 이 가설의 약한 곳이다.';
+}
+
+if (mode === 'bind') {
+  vb = '0 0 640 344';
+  aria = '아밀로이드가 한 조각에서 작은 덩어리, 가는 실, 굵은 판으로 자라는 네 단계와 항체 다섯이 붙는 자리의 표';
+  const X = [214, 322, 430, 554];
+  svg += dots([[X[0] - 14, 60], [X[0] + 4, 44], [X[0] + 14, 68]], 6, 'of-o') + dots([[X[1] - 12, 52], [X[1], 46], [X[1] + 10, 54], [X[1] - 6, 62], [X[1] + 5, 65]], 6, 'of-o') + dots(Array.from({ length: 9 }, (_, i) => [X[2] - 34 + i * 8.5, 56 + Math.sin(i) * 6]), 6, 'of-o');
+  for (let i = 0; i < 4; i++) svg += dots(Array.from({ length: 11 }, (_, j) => [X[3] - 46 + j * 9 + (i % 2) * 4, 38 + i * 11]), 6, 'of-o');
+  ['한 조각', '작은 덩어리', '가는 실', '굵은 판'].forEach((t, i) => { svg += M(X[i], 98, t, 'b'); if (i < 3) svg += A(X[i] + (i === 2 ? 44 : 28), 56, i === 2 ? 22 : 34, 0); });
+  const D: [string, number[], string][] = [['솔라네주맙', [2, 0, 0, 0], '졌다'], ['바피뉴주맙', [1, 1, 1, 1], '졌다'], ['아두카누맙', [0, 1, 1, 2], '갈렸다'], ['레카네맙', [0, 1, 2, 1], '이겼다'], ['도나네맙', [0, 0, 0, 2], '이겼다']];
+  D.forEach(([t, v, r], i) => { const y = 112 + i * 40; svg += R(4, y, 632, 34, i > 2 ? 'of-tc' : 'of-n', 4) + T(12, y + 22, t, 'b') + T(96, y + 22, r); v.forEach((q, j) => { svg += q === 2 ? C(X[j], y + 17, 12, 'of-a') + M(X[j], y + 22, '세게', 'de-in') : q === 1 ? C(X[j], y + 17, 10, 'de-w') + M(X[j], y + 21, '약', 'of-sm') : L(X[j] - 5, y + 17, X[j] + 5, y + 17, 'of-ln'); }); });
+  svg += T(4, 332, '채운 동그라미가 주로 붙는 자리, 빈 동그라미가 약하게 붙는 자리, 줄은 거의 붙지 않는 자리', 'of-sm') + T(4, 22, '자라는 아밀로이드', 'b');
+  cap = '붙는 세기를 셋으로만 나눈 표다. 판을 치운 항체는 모두 오른쪽에 붙는 것이었다. 도나네맙은 오래된 판에만 있는 모양을 잡는다. 이긴 까닭이 붙는 자리 하나만은 아니다. 사람을 고르고 양을 충분히 쓴 것도 함께 바뀌었다.';
+}
+
+if (mode === 'shuttle') {
+  vb = '0 0 640 322';
+  aria = '혈관벽을 건너는 두 항체. 왼쪽의 보통 항체는 벽에 막혀 천에 한둘만 들어가고, 오른쪽은 철의 문을 한 손으로 잡아 벽을 건너 뇌로 들어간다';
+  svg += R(4, 34, 632, 78, 'de-bl', 6) + T(14, 54, '핏속', 'b') + T(14, 300, '뇌', 'b');
+  for (let i = 0; i < 6; i++) svg += R(4 + i * 106, 116, 102, 70, 'of-tc', 10); svg += T(14, 156, '혈관벽', 'b');
+  svg += ab(120, 74) + ab(180, 76) + ab(240, 72) + A(180, 108, 0, 26, 'of-ao') + L(162, 138, 198, 138, 'of-stop') + M(180, 28, '보통의 항체', 'b') + ab(180, 236, 'of-abA', 0.8) + M(180, 284, '천에 한둘만 닿는다', 'b') + A(180, 190, 0, 22);
+  const tf = (x: number, y: number) => P(`M${x - 10} ${y} v-12 h-7 M${x + 10} ${y} v-12 h7`, 'de-rc2'); const sh = (x: number, y: number, k = 1) => ab(x, y, 'of-abA', k) + R(x - 6 * k, y + 24 * k, 12 * k, 12 * k, 'of-y', 2);
+  svg += M(486, 28, '손잡이를 단 항체', 'b') + sh(420, 66) + tf(420, 118) + `<circle class="de-vs" cx="486" cy="150" r="29"/>` + sh(486, 142, 0.7) + sh(556, 226) + sh(600, 236, 0.8) + sh(510, 238, 0.8) + A(436, 112, 26, 20) + A(504, 178, 26, 24) + M(556, 300, '뇌 전체에 고르게', 'b') + T(330, 100, '철의 문', 'b') + L(374, 99, 398, 108, 'of-lead');
+  svg += T(330, 216, '삼켜서 옮긴다', 'b') + L(414, 206, 458, 166, 'of-lead') + R(330, 240, 14, 14, 'of-y', 2) + T(350, 252, '한 손짜리 손잡이');
+  cap = '노란 네모가 철의 문을 잡는 손잡이다. 두 손으로 잡으면 놓지 못하고 벽 안에서 녹는다. 큰 혈관벽 한곳에 몰리지 않고 가는 혈관마다 들어가는 것이 뇌부종이 적은 까닭으로 꼽힌다. 크기의 비율은 실제와 다르다.';
+}
+---
+<figure class="alx of-fig srx">
+  <div class="al-scroll"><svg viewBox={vb} role="img" aria-label={aria}><Fragment set:html={svg} /></svg></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .alx svg text.dm-dk { font-size: 12.5px; font-weight: 700; fill: #1c1a16; } .alx svg text.of-big { font-size: 13.5px; font-weight: 700; fill: var(--surface); }
+  .de-e1 { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; } .de-e2 { fill: var(--sr-o); fill-opacity: .22; stroke: var(--sr-o); stroke-width: 3; stroke-dasharray: 10 4; } .de-e3 { fill: var(--sr-y); fill-opacity: .4; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 3 3; } .de-e4 { fill: var(--surface-2); stroke: var(--ink-2); stroke-width: 2; }
+  .de-nv { fill: none; stroke: var(--ink-3); stroke-width: 5; stroke-linecap: round; } .de-sp { stroke: var(--sr-o); stroke-width: 3; } .de-tg { fill: none; stroke: var(--accent); stroke-width: 4.6; stroke-linecap: round; } .de-al { stroke: var(--accent); stroke-width: 5; }
+  .de-br { fill: none; stroke: var(--ink-3); stroke-width: 3; } .de-rc { fill: none; stroke: var(--ink-2); stroke-width: 3; } .de-rc2 { fill: none; stroke: var(--ink); stroke-width: 4; }
+  .de-w { fill: var(--surface); stroke: var(--accent); stroke-width: 2.4; } .alx svg text.de-in { font-size: 10.5px; font-weight: 700; fill: var(--surface); } .de-bl { fill: var(--sr-os); stroke: none; } .de-vs { fill: var(--surface); stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 5 3; }
+
+  .of-fig { margin: 1.8rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .of-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .alx svg text.of-sm { font-size: 11px; } .alx svg text.of-inv { fill: var(--surface); } .alx svg text.of-dk { fill: #1c1a16; }
+  .of-ln { stroke: var(--ink-3); } .of-lead { stroke: var(--ink-3); stroke-dasharray: 3 3; } .of-grid { stroke: var(--line); } .of-now { stroke: var(--ink); stroke-dasharray: 4 3; }
+  .of-ar { stroke: var(--ink); stroke-width: 2.2; } .of-arh { fill: var(--ink); } .of-ao { stroke: var(--sr-o); stroke-width: 2.8; } .of-aoh { fill: var(--sr-o); } .of-stop { stroke: var(--sr-o); stroke-width: 5; }
+  .of-a { fill: var(--accent); } .of-o { fill: var(--sr-o); } .of-y { fill: var(--sr-y); stroke: var(--ink); stroke-width: 1; } .of-g { fill: var(--ink-3); fill-opacity: .55; stroke: var(--ink-2); }
+  .of-n { fill: var(--surface-2); stroke: var(--ink-2); } .of-q { fill: var(--sr-y); stroke: var(--ink); stroke-dasharray: 4 3; } .of-dot { fill: var(--ink); stroke: var(--surface); }
+  .of-box { fill: var(--surface-2); stroke: var(--ink-3); } .of-num { fill: var(--surface); stroke: var(--ink-2); }
+  .of-mem { fill: none; stroke: var(--ink-3); stroke-width: 2.4; } .of-dash { fill: none; stroke: var(--ink-3); stroke-dasharray: 5 4; stroke-width: 1.6; } .of-ant { fill: none; stroke: var(--ink-2); stroke-width: 4; stroke-linecap: round; }
+  .of-ab { fill: none; stroke: var(--ink-2); stroke-width: 6; stroke-linecap: round; } .of-abA { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; } .of-link { stroke: var(--ink-2); stroke-width: 2; }
+  .of-cell { fill: var(--sr-os); stroke: var(--sr-o); stroke-width: 2; } .of-cell2 { fill: var(--surface-2); stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 5 3; } .of-ves { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.6; } .of-tc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+  .of-go { fill: none; stroke: var(--accent); stroke-width: 4; } .of-brk { fill: none; stroke: var(--ink); stroke-width: 6; stroke-dasharray: 6 4; } .of-foot { fill: none; stroke: var(--sr-o); stroke-width: 9; }
+  .of-lk { fill: none; stroke: var(--accent); stroke-width: 3.2; } .of-lo { fill: none; stroke: var(--sr-o); stroke-width: 2.8; stroke-dasharray: 7 4; } .of-pk { fill: var(--accent); stroke: var(--surface); } .of-po { fill: var(--sr-o); stroke: var(--surface); }
+</style>

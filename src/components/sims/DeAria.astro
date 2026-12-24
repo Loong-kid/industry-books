@@ -1,0 +1,51 @@
+---
+// 치매 치료제의 역사 30장: 백 명이 레카네맙을 맞으면.
+---
+<div class="sim srx alx" id="dea-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>네 번째 글자가 몇 벌인가</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="유전자 고르기"></div>
+    <div class="sim-controls">
+      <label>뇌가 붓는 사람(백 명 가운데)<output data-k="eo"></output><input type="range" min="0" max="50" step="0.5" value="11" data-k="e" /></label>
+      <label>부은 사람 가운데 증상이 있는 비율(%)<output data-k="yo"></output><input type="range" min="0" max="60" step="1" value="16" data-k="y" /></label>
+      <label>이득으로 번 칸<output data-k="vo"></output><input type="range" min="0" max="1" step="0.05" value="0.45" data-k="v" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 292" role="img" aria-label="사람 백 명. 주황 가위표는 뇌가 붓고 증상이 있는 사람, 노랑 빗금은 사진에서만 부은 사람, 빈 동그라미는 붓지 않은 사람"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>뇌가 붓는 사람</span><strong data-k="n1"></strong></div>
+      <div><span>증상까지 있는 사람</span><strong data-k="n2"></strong></div>
+      <div><span>무사한 사람</span><strong data-k="n3"></strong></div>
+      <div><span>한 사람이 증상을 겪을 때 모두가 번 칸</span><strong data-k="k"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"4번 없음"과 "4번 두 벌"을 번갈아 보자. 같은 약인데 노랑과 주황이 여섯 배로 는다. 유럽이 두 벌인 사람을 빼자 저울이 기운 까닭이다.</li>
+      <li>주황이 적다고 안심하기는 이르다. 노랑도 사진을 찍어야 알 수 있다. 사진을 찍지 않으면 약을 멈출 때를 놓친다.</li>
+      <li>번 칸을 0.45에서 1로 올려 보자. 약이 두 배로 들으면 같은 위험도 다르게 보인다. 위험은 이득과 나란히 놓아야 뜻이 있다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">뇌가 붓는 비율은 CLARITY AD와 연장 시험, 증상이 있는 비율은 CLARITY AD에서 4번이 없을 때 1.4%, 한 벌 1.7%, 두 벌 9.2%에서 셈했다. 두 시험의 숫자를 함께 써서 어림이다. 작은 출혈은 넣지 않았다.</p>
+</div>
+<script>
+  const root = document.getElementById('dea-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('4번 없음', () => set({ e: 5.5, y: 26, v: 0.45 })); btn('4번 한 벌(순임 씨)', () => set({ e: 11, y: 16, v: 0.45 })); btn('4번 두 벌', () => set({ e: 34.5, y: 28, v: 0.45 }));
+    function upd() {
+      const e = +I('e').value, y = +I('y').value, v = +I('v').value, s = (e * y) / 100, a = Math.round(s), b = Math.round(e); g.innerHTML = ''; $('eo').textContent = `${e}명`; $('yo').textContent = `${y}%`; $('vo').textContent = `${v.toFixed(2)}칸`;
+      $('n1').textContent = `${e}명`; $('n2').textContent = `${s.toFixed(1)}명`; $('n3').textContent = `${(100 - e).toFixed(1).replace('.0', '')}명`; $('k').textContent = s ? `${((100 / s) * v).toFixed(0)}칸` : '겪는 사람이 없다';
+      for (let i = 0; i < 100; i++) { const x = 32 + (i % 20) * 29.2, z = 28 + Math.floor(i / 20) * 40, A = i < a, B0 = !A && i < b; add('circle', { cx: x, cy: z, r: 12, fill: A ? 'var(--sr-o)' : B0 ? 'var(--sr-y)' : 'var(--surface-2)', stroke: 'var(--ink-2)', 'stroke-width': 1.2 }); if (A) add('path', { d: `M${x - 7} ${z - 7} l14 14 M${x + 7} ${z - 7} l-14 14`, stroke: 'var(--ink)', 'stroke-width': 2.2 }); if (B0) add('path', { d: `M${x - 7} ${z + 7} l14 -14`, stroke: 'var(--ink)', 'stroke-width': 1.8 }); }
+      const K: [number, string, string][] = [[236, 'var(--sr-o)', '뇌가 붓고 증상이 있다(가위표)'], [258, 'var(--sr-y)', '사진에서만 부었다(빗금)'], [280, 'var(--surface-2)', '붓지 않았다']]; K.forEach(([z, f, t]) => { bar(24, z - 11, 18, 12, f); txt(50, z, t, 'b'); });
+    }
+    ['e', 'y', 'v'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[1] as HTMLButtonElement).click();
+  }
+</script>

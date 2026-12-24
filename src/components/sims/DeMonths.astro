@@ -1,0 +1,53 @@
+---
+// 치매 치료제의 역사 31장: 칸을 달로 바꾸기.
+---
+<div class="sim srx alx" id="dem-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>반 칸은 몇 달인가</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>가짜약이 내려간 칸<output data-k="po"></output><input type="range" min="0.8" max="3" step="0.01" value="1.66" data-k="p" /></label>
+      <label>약이 번 칸<output data-k="do"></output><input type="range" min="0" max="1.5" step="0.01" value="0.45" data-k="d" /></label>
+      <label>느낄 수 있는 가장 작은 칸<output data-k="mo"></output><input type="range" min="0.3" max="2" step="0.1" value="1" data-k="m" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 290" role="img" aria-label="가로는 열여덟 달, 세로는 내려간 칸. 약을 맞은 사람이 열여덟 달에 닿은 자리를 가짜약의 줄로 옮기면 몇 달을 벌었는지 보인다"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>번 시간</span><strong data-k="sv"></strong></div>
+      <div><span>늦춘 비율</span><strong data-k="pc"></strong></div>
+      <div><span>느낄 만한 칸에 닿나</span><strong data-k="k"></strong></div>
+      <div><span>이대로 가면 닿는 때</span><strong data-k="h"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"레카네맙"에서 아래의 세 답을 함께 읽어 보자. 27%, 0.45칸, 다섯 달. 같은 결과를 세 가지로 부른 것이다. 무엇을 앞에 쓰느냐로 기사의 표정이 바뀐다.</li>
+      <li>느낄 수 있는 칸을 0.4까지 내려 보자. 금을 어디에 긋느냐로 같은 약이 이기고 진다. 31장의 다툼은 약이 아니라 금의 다툼이다.</li>
+      <li>가짜약의 칸을 3으로 올려 보자. 같은 0.45칸이 몇 달로 줄어든다. 빨리 나빠지는 사람에게 같은 칸은 더 짧은 시간이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 두 줄이 곧게 내려간다고 놓았다. 닿는 때는 벌어지는 빠르기가 그대로 이어진다고 보았을 때의 셈이고 시험으로 확인된 것이 아니다. 느낄 수 있는 가장 작은 칸은 연구마다 다르며 한 사람의 변화를 두고 정한 값이라 두 무리의 평균 차이에 그대로 대는 것이 옳은지도 다툰다.</p>
+</div>
+<script>
+  const root = document.getElementById('dem-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('레카네맙', () => set({ p: 1.66, d: 0.45, m: 1 })); btn('도나네맙(타우가 적을 때)', () => set({ p: 1.88, d: 0.67, m: 1 })); btn('간테네루맙(졌다)', () => set({ p: 3, d: 0.2, m: 1 })); btn('두 배로 듣는 약', () => set({ p: 1.66, d: 0.9, m: 1 }));
+    function upd() {
+      const p = +I('p').value, d = Math.min(+I('d').value, p), m = +I('m').value, o = (d / p) * 18; g.innerHTML = ''; $('po').textContent = `${p.toFixed(2)}칸`; $('do').textContent = `${d.toFixed(2)}칸`; $('mo').textContent = `${m.toFixed(1)}칸`;
+      $('sv').textContent = `${o.toFixed(1)}달`; $('pc').textContent = `${Math.round((d / p) * 100)}%`; $('k').textContent = d >= m ? '닿는다' : `${(m - d).toFixed(2)}칸 모자란다`; $('h').textContent = d ? (d >= m ? '열여덟 달 안' : `${((m / d) * 1.5).toFixed(1)}년째`) : '닿지 않는다';
+      const X = (t: number) => 60 + (t / 18) * 500, Y = (v: number) => 34 + (v / 3) * 196; [0, 1, 2, 3].forEach((v) => { add('line', { x1: 60, x2: 560, y1: Y(v), y2: Y(v), stroke: 'var(--line)' }); txt(54, Y(v) + 5, v ? `−${v}` : '시작', '', 'end'); }); [0, 6, 12, 18].forEach((t) => txt(X(t), 250, `${t}달`, '', 'middle'));
+      add('line', { x1: X(0), y1: Y(0), x2: X(18), y2: Y(p), stroke: 'var(--sr-o)', 'stroke-width': 3.4, 'stroke-dasharray': '8 5' }); add('line', { x1: X(0), y1: Y(0), x2: X(18), y2: Y(p - d), stroke: 'var(--accent)', 'stroke-width': 4.4 });
+      if (d > 0.02) { add('line', { x1: X(18), x2: X(18 - o), y1: Y(p - d), y2: Y(p - d), stroke: 'var(--ink)', 'stroke-width': 2.4 }); add('path', { d: `M${X(18 - o)} ${Y(p - d)} l10 -6 v12 Z`, fill: 'var(--ink)' }); txt(X(18 - o / 2) + 6, Y((p - d) * (1 - o / 36)) - 12, `${o.toFixed(1)}달`, 'b', 'middle'); add('line', { x1: X(18) + 8, x2: X(18) + 8, y1: Y(p - d), y2: Y(p), stroke: 'var(--ink)', 'stroke-width': 4 }); txt(X(18) + 14, (Y(p - d) + Y(p)) / 2 + 5, `${d.toFixed(2)}`, 'b'); }
+      add('line', { x1: 70, x2: 100, y1: 278, y2: 278, stroke: 'var(--sr-o)', 'stroke-width': 3.4, 'stroke-dasharray': '8 5' }); txt(108, 283, '가짜약(끊긴 줄)', 'b'); add('line', { x1: 270, x2: 300, y1: 278, y2: 278, stroke: 'var(--accent)', 'stroke-width': 4.4 }); txt(308, 283, '약', 'b'); txt(560, 283, '내려간 칸', '', 'end');
+    }
+    ['p', 'd', 'm'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>

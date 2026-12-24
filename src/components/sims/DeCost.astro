@@ -1,0 +1,54 @@
+---
+// 치매 치료제의 역사 33장: 약값 말고도.
+---
+<div class="sim srx alx" id="dec-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>한 달을 버는 값</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>약값(한 해, 만 원)<output data-k="ao"></output><input type="range" min="0" max="5000" step="50" value="2400" data-k="a" /></label>
+      <label>검사와 링거와 오가는 돈(한 해, 만 원)<output data-k="mo"></output><input type="range" min="0" max="2000" step="50" value="600" data-k="m" /></label>
+      <label>내가 내는 몫(%)<output data-k="ho"></output><input type="range" min="0" max="100" step="5" value="100" data-k="h" /></label>
+      <label>몇 해를 맞나<output data-k="yo"></output><input type="range" min="0.5" max="6" step="0.5" value="1.5" data-k="y" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="한 해마다 쌓이는 돈. 파랑은 약값, 노랑은 검사와 링거. 까만 금까지가 내가 내는 돈"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>모두 든 돈</span><strong data-k="al"></strong></div>
+      <div><span>내가 내는 돈</span><strong data-k="me"></strong></div>
+      <div><span>번 시간</span><strong data-k="sv"></strong></div>
+      <div><span>한 달을 버는 데 모두 든 돈</span><strong data-k="pr"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"보험이 없는 두 주 링거"에서 맞는 해를 6까지 올려 보자. 끝이 없는 약은 돈도 끝이 없다.</li>
+      <li>"열여덟 달에 끝나는 약"에서 해를 바꾸지 말고 약값만 올려 보자. 해마다 비싸도 끝나는 날이 있으면 모두 든 돈은 작을 수 있다.</li>
+      <li>내가 내는 몫을 100에서 20으로 내려 보자. 내 돈은 줄지만 모두 든 돈은 그대로다. 나머지는 보험료로 모두가 낸다. 33장의 다툼은 이 칸에서 벌어진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 약을 맞는 동안 27%씩 시간을 번다고 놓았다. 열여덟 달에 다섯 달쯤이다. 한국의 값은 보도의 범위에서 고른 어림이고 키썬라의 한국 값은 아직 없다. 미국의 값은 1달러를 1,400원으로 셈했다. 벌어진 시간에 덜 드는 돌봄의 값은 넣지 않았다.</p>
+</div>
+<script>
+  const root = document.getElementById('dec-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('보험이 없는 두 주 링거', () => set({ a: 2400, m: 600, h: 100, y: 1.5 })); btn('미국의 메디케어', () => set({ a: 3700, m: 900, h: 20, y: 1.5 })); btn('열여덟 달에 끝나는 약', () => set({ a: 4500, m: 700, h: 20, y: 1.5 })); btn('집에서 맞고 값이 절반이면', () => set({ a: 1200, m: 250, h: 30, y: 3 }));
+    const W = (v: number) => (v >= 10000 ? `${(v / 10000).toFixed(2).replace(/\.?0+$/, '')}억 원` : `${Math.round(v).toLocaleString('ko-KR')}만 원`);
+    function upd() {
+      const a = +I('a').value, m = +I('m').value, h = +I('h').value / 100, y = +I('y').value, t = (a + m) * y, o = y * 12 * 0.27; g.innerHTML = ''; $('ao').textContent = W(a); $('mo').textContent = W(m); $('ho').textContent = `${Math.round(h * 100)}%`; $('yo').textContent = `${y}년`;
+      $('al').textContent = W(t); $('me').textContent = W(t * h); $('sv').textContent = `${o.toFixed(1)}달`; $('pr').textContent = W(t / o); const mx = Math.max(8000, Math.ceil(t / 4000) * 4000), X = (v: number) => 20 + (v / mx) * 576;
+      for (let i = 0; i <= 4; i++) { add('line', { x1: X((mx * i) / 4), x2: X((mx * i) / 4), y1: 40, y2: 172, stroke: 'var(--line)' }); txt(X((mx * i) / 4), 190, i ? W((mx * i) / 4).replace(' 원', '') : '0', '', i === 4 ? 'end' : i ? 'middle' : 'start'); }
+      let q = 0; for (let k = 0; k < y; k++) { const z = Math.min(1, y - k), w1 = a * z, w2 = m * z; bar(X(q), 62, X(q + w1) - X(q), 70, 'var(--accent)'); if (X(q + w1) - X(q) > 46) add('text', { x: (X(q) + X(q + w1)) / 2, y: 102, class: 'of-big', 'text-anchor': 'middle' }, `${k + 1}년째`); q += w1; bar(X(q), 62, X(q + w2) - X(q), 70, 'var(--sr-y)'); q += w2; }
+      add('path', { d: `M20 146 v14 H${X(t * h)} v-14`, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3 }); txt(Math.max(70, X((t * h) / 2)), 54, `내가 내는 돈 ${W(t * h)}`, 'b', 'middle'); bar(20, 220, 18, 12, 'var(--accent)'); txt(44, 231, '약값', 'b'); bar(110, 220, 18, 12, 'var(--sr-y)'); txt(134, 231, '검사 · 링거 · 오가는 돈', 'b'); add('line', { x1: 320, x2: 348, y1: 226, y2: 226, stroke: 'var(--ink)', 'stroke-width': 3 }); txt(356, 231, '내가 내는 몫의 길이', 'b');
+    }
+    ['a', 'm', 'h', 'y'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>
