@@ -1,0 +1,156 @@
+---
+title: "전자기학의 라그랑지언"
+part: p6
+order: 31
+question: "전하는 왜 보존되나?"
+goals:
+  - "로런츠 힘을 라그랑지언에서 얻는다"
+  - "장의 라그랑지언에서 맥스웰 방정식을 얻는다"
+  - "게이지 대칭이 전하 보존을 낳는 것을 본다"
+status: draft
+updated: 2026-12-24
+---
+
+「해석역학」에서 역학 전체를 한 줄로 줄였다. $\mathcal L=T-V$의 작용이 멈추는 길이 실제의 길이다. 전자기학도 그렇게 될까? 두 가지 어려움이 있어 보인다. 자기의 힘은 속도에 따라 변하고 일을 하지 않으니 위치 에너지가 없다. 그리고 장은 점이 아니다.
+
+## 전하 하나
+
+답은 이렇다.
+
+$$
+\mathcal L=\tfrac12mv^2-q\phi+q\,\mathbf v\cdot\mathbf A
+$$
+
+전위의 몫은 익숙하고, 자기의 몫이 $q\mathbf v\cdot\mathbf A$다. $\mathbf B$가 아니라 $\mathbf A$가 들어간다. $\mathbf B$만으로 이 일을 하는 라그랑지언은 없다. 12장에서 미뤄 둔 까닭이 이것이다.
+
+<Fold t="중간 단계: 로런츠 힘이 나오는 과정">
+
+$x$ 성분을 보자. $\frac{\partial\mathcal L}{\partial\dot x}=m\dot x+qA_x$. 시간으로 미분할 때 $A_x$는 시간에도, 움직이는 전하의 자리에도 달려 있으니 $\frac{dA_x}{dt}=\partial_tA_x+(\mathbf v\cdot\nabla)A_x$다. 오른쪽은 $\frac{\partial\mathcal L}{\partial x}=-q\partial_x\phi+q\,\partial_x(\mathbf v\cdot\mathbf A)$. 정리하면
+
+$$
+m\ddot x=q(-\partial_x\phi-\partial_tA_x)+q\big[\partial_x(\mathbf v\cdot\mathbf A)-(\mathbf v\cdot\nabla)A_x\big]
+$$
+
+첫 괄호는 $E_x$, 둘째 괄호는 $[\mathbf v\times(\nabla\times\mathbf A)]_x=(\mathbf v\times\mathbf B)_x$다.
+
+</Fold>
+
+
+켤레 운동량이 달라진다.
+
+$$
+\mathbf p=m\mathbf v+q\mathbf A,\qquad H=\frac{(\mathbf p-q\mathbf A)^2}{2m}+q\phi
+$$
+
+운동량은 $m\mathbf v$만이 아니다. **장 속에 넣어 둔 몫** $q\mathbf A$가 더 있다. 양자역학으로 넘어갈 때 $-i\hbar\nabla$로 바뀌는 것은 $m\mathbf v$가 아니라 이 $\mathbf p$다. 아하로노프 · 봄 효과가 여기서 나온다.
+
+<Solve title="자석을 끄면 날아가는 전하">
+
+긴 솔레노이드 바깥 $r$에 전하 $q$(질량 $m$)가 가만히 매달려 있다. 안쪽 자기장 $B$(반지름 $R$)를 갑자기 끄면 전하는 얼마의 속도를 얻나? 전하가 있는 곳에는 처음부터 끝까지 자기장이 없다.
+
+<Fold t="힌트">
+
+둥근 대칭이 있으니 축 둘레의 각운동량 $r(mv+qA)$가 보존된다. 12장에서 바깥의 $A=BR^2/2r$이다.
+
+</Fold>
+
+<Fold t="풀이">
+
+처음에는 $r(0+qA)$, 끝에는 $r(mv+0)$이다.
+
+</Fold>
+
+<Fold t="답">
+
+$v=\dfrac{qA}{m}=\dfrac{qBR^2}{2mr}$, 전류가 돌던 쪽이다. 14장의 유도 전기장으로 셈해도 같다. 멈춰 있던 전하의 $q\mathbf A$는 헛것이 아니라 저금해 둔 운동량이었다.
+
+</Fold>
+
+</Solve>
+
+## 장 전체
+
+장에는 자리마다 값이 있으니 1m³마다의 라그랑지언을 온 공간에서 더한다. 「해석역학」의 [27장](../../mechanics/fields/)에서 줄에 한 일이다.
+
+$$
+\mathscr L=\tfrac12\varepsilon_0E^2-\frac{1}{2\mu_0}B^2-\rho\phi+\mathbf J\cdot\mathbf A
+$$
+
+전기장의 에너지가 운동 에너지, 자기장의 에너지가 위치 에너지의 자리에 있다. $\mathbf E=-\nabla\phi-\partial_t\mathbf A$이니 $\mathbf A$가 자리, $\mathbf E$가 속도 노릇을 한다. $\phi$와 $\mathbf A$를 흔들어 작용이 멈추라고 하면 네 줄 가운데 두 줄이 나온다. 나머지 두 줄은 퍼텐셜로 적는 순간 저절로 지켜진다.
+
+<Solve title="가우스의 법칙 꺼내기">
+
+$\phi$를 $\phi+\eta$로 조금 흔들어 $\mathscr L$에서 가우스의 법칙을 얻어라.
+
+<Fold t="힌트">
+
+$\mathbf E$는 $-\nabla\eta$만큼 변한다. 부분적분으로 $\eta$에서 미분을 떼어 낸다.
+
+</Fold>
+
+<Fold t="풀이">
+
+1차 변화는 $\varepsilon_0\mathbf E\cdot(-\nabla\eta)-\rho\eta$다. 부분적분하면 $(\varepsilon_0\nabla\cdot\mathbf E-\rho)\,\eta$가 된다.
+
+</Fold>
+
+<Fold t="답">
+
+어떤 $\eta$에도 0이려면 $\nabla\cdot\mathbf E=\rho/\varepsilon_0$이다. $\mathbf A$를 흔들면 넷째 줄이 맥스웰의 항까지 함께 나온다. **변위 전류를 손으로 끼워 넣을 필요가 없다.** 처음부터 들어 있다.
+
+</Fold>
+
+</Solve>
+
+## 대칭과 전하
+
+뇌터의 정리는 대칭마다 보존되는 양이 하나씩 있다고 했다([「해석역학」 19장](../../mechanics/noether/)). 전자기학에는 게이지라는 커다란 대칭이 있다. 짝은 무엇일까?
+
+$\mathbf A\to\mathbf A+\nabla\chi$, $\phi\to\phi-\partial_t\chi$로 바꿔도 장은 그대로다. 라그랑지언에서는 원천의 항만 $\rho\,\partial_t\chi+\mathbf J\cdot\nabla\chi$만큼 바뀐다. 부분적분하면 $-\chi(\partial_t\rho+\nabla\cdot\mathbf J)$다. 어떤 $\chi$에도 작용이 그대로이려면
+
+$$
+\frac{\partial\rho}{\partial t}+\nabla\cdot\mathbf J=0
+$$
+
+이어야 한다. **전하의 보존은 퍼텐셜을 마음대로 고를 수 있다는 것의 다른 얼굴이다.** 거꾸로 읽으면 더 놀랍다. 자리마다 따로 고를 자유를 요구하면 전자기장이 있을 수밖에 없다. 지금의 입자물리는 이 순서로 힘을 세운다. 여덟째 권에서 다시 만난다.
+
+<Solve title="자기장 속 전하의 보존량">
+
+12장의 $\mathbf A_2=B(-y,0,0)$을 쓰면 라그랑지언에 $x$가 없다. 보존되는 양은 무엇이고 무슨 뜻인가?
+
+<Fold t="풀이">
+
+$p_x=m\dot x-qBy$가 일정하다.
+
+</Fold>
+
+<Fold t="답">
+
+$y_0=-p_x/qB$로 놓으면 $m\dot x=qB(y-y_0)$이다. $y=y_0$에서 $\dot x=0$이니 $y_0$은 원의 **가운데**다. 빙글빙글 도는 동안 원의 중심이 옮겨 가지 않는다는 말이다. 양자역학에서는 이 $p_x$로 상태를 세어 양자 홀 효과를 설명한다.
+
+</Fold>
+
+</Solve>
+
+<Box kind="summary">
+
+1. 전하의 라그랑지언에는 $q\mathbf v\cdot\mathbf A$가 들어가고 운동량은 $m\mathbf v+q\mathbf A$다.
+2. 장의 라그랑지언은 전기장의 에너지에서 자기장의 에너지를 뺀 것이다.
+3. 맥스웰의 항은 처음부터 그 안에 있다.
+4. 전하 보존은 게이지 대칭의 짝이다.
+
+</Box>
+
+<Quiz
+  q="자기장 속을 움직이는 전하의 켤레 운동량이 게이지에 따라 달라진다. 문제가 되나?"
+  choices={['된다. 운동량은 잴 수 있으므로 하나여야 한다', '안 된다. 잴 수 있는 것은 속도이고 그것은 같다', '된다. 게이지를 바꾸면 전하의 길이 달라진다', '안 된다. 자기장 속에서는 운동량이 늘 0이다']}
+  answer={1}
+  why="켤레 운동량은 고르는 방식에 달린 장부의 값이다. 속도와 자기장은 어떻게 골라도 같고, 보존된다는 사실로 얻은 결론도 같다."
+/>
+
+<Quiz
+  q="전하가 보존되지 않는 세계가 있다면 그곳의 전자기학은?"
+  choices={['지금과 달라지는 것이 없다', '빛의 속력만 조금 달라진다', '자기장이 있을 수 없게 된다', '맥스웰 방정식과 앞뒤가 맞지 않는다']}
+  answer={3}
+  why="넷째 줄에 발산을 취하면 연속 방정식이 저절로 나온다. 전하가 갑자기 사라지면 네 줄을 함께 만족하는 장이 없다."
+/>

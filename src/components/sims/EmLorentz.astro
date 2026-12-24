@@ -1,0 +1,76 @@
+---
+// 전자기학 책: 용수철에 매인 전자의 굴절률과 흡수를 그린다.
+---
+<div class="sim" id="emi-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>매인 전자가 만드는 굴절률</h4>
+  </div>
+  <div class="sim-body">
+    <div class="emi-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>빛의 진동수(공명을 1로)<output id="emi-w-out"></output><input id="emi-w" type="range" min="0.1" max="3" step="0.01" value="0.3" /></label>
+      <label>전자의 세기<output id="emi-p-out"></output><input id="emi-p" type="range" min="0.1" max="1.5" step="0.05" value="1.1" /></label>
+      <label>마찰<output id="emi-g-out"></output><input id="emi-g" type="range" min="0.02" max="0.5" step="0.01" value="0.1" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="빛의 진동수에 따른 굴절률과 흡수"><g id="emi-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>굴절률</span><strong id="emi-n"></strong></div>
+      <div><span>흡수(허수부)</span><strong id="emi-k"></strong></div>
+      <div><span>마루의 속력</span><strong id="emi-v"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"유리와 눈에 보이는 빛"에서 진동수를 조금씩 키워 보자. 굴절률이 천천히 커진다. 파란빛이 더 꺾이는 까닭이다.</li>
+      <li>"공명"에서는 흡수가 솟고 굴절률이 <strong>거꾸로 떨어진다</strong>.</li>
+      <li>"공명보다 위"에서는 굴절률이 1보다 작다. 마루가 진공의 빛보다 빠르지만 소식은 그렇지 않다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 공명이 하나뿐인 원자의 모임이다. 실제 유리는 여러 공명이 겹쳐 있고 적외선에도 원자의 떨림이 만드는 흡수가 있다.</p>
+</div>
+<style is:global>
+  #emi-sim svg { width: 100%; height: auto; display: block; }
+  #emi-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #emi-sim svg { min-width: 540px; } }
+  #emi-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #emi-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #emi-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #emi-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #emi-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #emi-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('emi-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('emi-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['w', 'p', 'g'];
+    const box = root.querySelector('.emi-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    const sq = (a: number, b: number): [number, number] => { const m = Math.hypot(a, b), k = Math.sqrt(Math.max(0, (m - a) / 2)); return [Math.sqrt(Math.max(0, (m + a) / 2)), k]; };
+    presets([['유리와 눈에 보이는 빛', [0.3, 1.1, 0.1]], ['공명', [1, 1.1, 0.1]], ['공명보다 위', [2.4, 1.1, 0.1]], ['성긴 기체', [0.3, 0.1, 0.1]]]);
+    function upd() {
+      const w = val('w'), p = val('p'), G = val('g'), f = (x: number) => { const a = 1 - x * x, b = G * x, D = a * a + b * b; return sq(1 + p * a / D, p * b / D); };
+      $('w-out').textContent = num(w, 2); $('p-out').textContent = num(p, 2); $('g-out').textContent = num(G, 2); g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const vl = (x: number, a: number, b: number, c = 'var(--ink-3)', dash = '3 3') => add('line', { x1: x, x2: x, y1: a, y2: b, style: `stroke:${c};stroke-dasharray:${dash}` });
+      const arr = (x: number, y: number, u: number, v: number, c: string, w = 2) => { const a = Math.atan2(v - y, u - x); add('line', { x1: x, y1: y, x2: u, y2: v, style: `stroke:${c};stroke-width:${w}` }); if (Math.hypot(u - x, v - y) > 4) add('path', { d: `M${u} ${v}L${u - 8 * Math.cos(a + 0.45)} ${v - 8 * Math.sin(a + 0.45)}L${u - 8 * Math.cos(a - 0.45)} ${v - 8 * Math.sin(a - 0.45)}Z`, style: `fill:${c}` }); };
+      let top = 2; const A: number[][] = []; for (let i = 0; i <= 580; i++) { const x = 0.1 + i / 580 * 2.9, [n, k] = f(x); A.push([x, n, k]); top = Math.max(top, n, k); } top = Math.ceil(top * 2) / 2;
+      const X = (x: number) => 45 + (x - 0.1) / 2.9 * 545, Y = (v: number) => 225 - v / top * 190; add('rect', { x: X(0.22), y: 30, width: X(0.4) - X(0.22), height: 195, style: 'fill:var(--accent-soft)' }); ax(45, 590, 225); add('line', { x1: 45, x2: 590, y1: Y(1), y2: Y(1), style: 'stroke:var(--ink-3);stroke-dasharray:3 3' }); tx(38, Y(1) + 4, '1', 'end'); tx(38, Y(top) + 4, num(top, 1), 'end'); tx(38, 229, '0', 'end');
+      poly(A.map(([x, , k]) => [X(x), Y(k)]), '#d9730d', 2.2, '7 3'); poly(A.map(([x, n]) => [X(x), Y(n)]), 'var(--accent)', 2.6); vl(X(w), 30, 225); const [n, k] = f(w); dot(X(w), Y(n), 5, 'var(--accent)'); dot(X(w), Y(k), 5, '#d9730d');
+      [0.5, 1, 1.5, 2, 2.5, 3].forEach((q) => tx(X(q), 242, num(q, 1), 'middle')); tx(X(0.31), 20, '눈에 보이는 빛', 'middle'); tx(590, 20, '파랑: 굴절률, 주황 점선: 흡수', 'end'); tx(318, 262, '빛의 진동수 ÷ 공명 진동수', 'middle');
+      $('n').textContent = num(n, 3); $('k').textContent = num(k, 3); $('v').textContent = `진공 빛의 ${num(1 / n, 2)}배`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

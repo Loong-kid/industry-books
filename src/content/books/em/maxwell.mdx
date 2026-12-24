@@ -1,0 +1,123 @@
+---
+title: "네 줄의 법칙"
+part: p3
+order: 17
+question: "스무 개였던 식은 어떻게 네 줄이 되었나?"
+goals:
+  - "네 방정식을 적분형과 미분형으로 쓴다"
+  - "경계에서 장이 어떻게 이어지는지 안다"
+  - "방정식의 수와 미지수의 수를 맞춰 본다"
+status: draft
+updated: 2026-12-24
+---
+
+이제 다 모였다. 한 표에 적어 보자. 이 책의 앞 절반은 이 표를 얻는 이야기였고, 뒤 절반은 이 표를 쓰는 이야기다.
+
+| 이름 | 한 점에서 | 울타리로 | 장 |
+|---|---|---|---|
+| 가우스 | $\nabla\cdot\mathbf E=\rho/\varepsilon_0$ | $\oint\mathbf E\cdot d\mathbf a=Q/\varepsilon_0$ | 4 |
+| 홀극 없음 | $\nabla\cdot\mathbf B=0$ | $\oint\mathbf B\cdot d\mathbf a=0$ | 11 |
+| 패러데이 | $\nabla\times\mathbf E=-\dfrac{\partial\mathbf B}{\partial t}$ | $\oint\mathbf E\cdot d\mathbf l=-\dfrac{d\Phi_B}{dt}$ | 14 |
+| 앙페르 · 맥스웰 | $\nabla\times\mathbf B=\mu_0\mathbf J+\mu_0\varepsilon_0\dfrac{\partial\mathbf E}{\partial t}$ | $\oint\mathbf B\cdot d\mathbf l=\mu_0I+\mu_0\varepsilon_0\dfrac{d\Phi_E}{dt}$ | 11 · 16 |
+
+여기에 $\mathbf F=q(\mathbf E+\mathbf v\times\mathbf B)$를 더하면 끝이다. <Term en="Maxwell's equations" tip="전하와 전류가 전기장과 자기장을 만들고 두 장이 서로를 만드는 법칙을 네 줄로 적은 것">맥스웰 방정식</Term>이다.
+
+발산 두 줄은 장이 **어디서 솟아나는지**, 회전 두 줄은 장이 **무엇을 감고 도는지** 말한다. 어떤 장이든 이 둘을 알고 멀리서 사라진다고 하면 하나로 정해진다. 그래서 네 줄이면 된다.
+
+## 스무 식에서 네 줄로
+
+맥스웰의 1865년 논문에는 식이 스무 개다.[^max65][^maxh] 성분마다 따로 적었고 퍼텐셜과 물질의 식도 섞여 있었다. 지금의 모양은 1880년대에 헤비사이드와 헤르츠가 각자 다듬은 것이다. 헤비사이드는 학교를 일찍 떠난 전신 기사였다. 그는 벡터 기호를 만들어 쓰고 퍼텐셜을 걷어 냈다.
+
+다만 헤비사이드가 네 줄을 처음부터 새로 만들었다고 하면 지나치다. 벡터로 묶는 일은 맥스웰 자신도 뒤의 책에서 시작했다. 그리고 걷어 낸 퍼텐셜은 양자역학에서 돌아왔다(12장).
+
+## 여덟 식에 미지수 여섯
+
+발산은 숫자 하나, 회전은 셋이다. 모두 더하면 식이 여덟 개다. 모르는 것은 $\mathbf E$와 $\mathbf B$의 성분 여섯이다. 남는 두 개가 서로 다투지는 않을까?
+
+<Solve title="남는 두 식">
+
+어느 순간 $\nabla\cdot\mathbf B=0$이면 그 뒤로도 줄곧 0임을 셋째 줄로 보여라. 가우스의 법칙도 마찬가지임을 넷째 줄과 연속 방정식으로 보여라.
+
+<Fold t="힌트">
+
+회전의 발산은 언제나 0이다.
+
+</Fold>
+
+<Fold t="풀이">
+
+$\frac{\partial}{\partial t}\nabla\cdot\mathbf B=-\nabla\cdot(\nabla\times\mathbf E)=0$. 넷째 줄에 발산을 취하면 $0=\nabla\cdot\mathbf J+\varepsilon_0\frac{\partial}{\partial t}\nabla\cdot\mathbf E$, 연속 방정식을 넣으면 $\frac{\partial}{\partial t}(\varepsilon_0\nabla\cdot\mathbf E-\rho)=0$.
+
+</Fold>
+
+<Fold t="답">
+
+발산 두 줄은 **출발선의 조건**이다. 한 번 맞으면 회전 두 줄이 지켜 준다. 시간을 움직이는 식은 회전 두 줄의 여섯 개이고 미지수도 여섯이다. 컴퓨터로 빛을 계산할 때도 이 두 줄만 번갈아 돌린다(18장).
+
+</Fold>
+
+</Solve>
+
+## 경계에서
+
+유리의 겉처럼 물질이 바뀌는 곳에서 장은 어떻게 이어지나? 납작한 상자와 얇은 고리를 경계에 걸쳐 네 줄을 쓰면 나온다.
+
+| 성분 | 이어지는 규칙 | 어느 줄에서 |
+|---|---|---|
+| $\mathbf E$의 나란한 성분 | 그대로 이어진다 | 패러데이 |
+| $\mathbf B$의 수직 성분 | 그대로 이어진다 | 홀극 없음 |
+| $\mathbf D$의 수직 성분 | 겉의 자유 전하만큼 뛴다 | 가우스 |
+| $\mathbf H$의 나란한 성분 | 겉의 자유 전류만큼 뛴다 | 앙페르 · 맥스웰 |
+
+유리와 공기의 경계에는 자유 전하도 자유 전류도 없으니 넷 모두 이어진다. 반사와 굴절의 모든 것이 이 표에서 나온다(21장).
+
+<Fold t="중간 단계: 얇은 고리 하나">
+
+경계를 사이에 두고 길이 $\ell$, 두께가 거의 0인 네모 고리를 놓는다. $\oint\mathbf E\cdot d\mathbf l=(E_1-E_2)\ell$이고 오른쪽은 고리의 넓이에 비례하니 두께를 줄이면 0이다. 그러니 나란한 성분은 $E_1=E_2$. $\mathbf H$도 같다. 다만 겉에만 흐르는 전류는 두께를 줄여도 고리 안에 남는다.
+
+</Fold>
+
+
+<Solve title="물질 속의 네 줄">
+
+물질 속에서 묶인 전하 $\rho_b=-\nabla\cdot\mathbf P$와 묶인 전류 $\mathbf J_b=\nabla\times\mathbf M+\partial\mathbf P/\partial t$를 넣어 자유 전하와 자유 전류만 남는 네 줄을 써라. 새로 나온 $\partial\mathbf P/\partial t$는 무슨 뜻인가?
+
+<Fold t="답">
+
+$\nabla\cdot\mathbf D=\rho_f$, $\nabla\cdot\mathbf B=0$, $\nabla\times\mathbf E=-\partial_t\mathbf B$, $\nabla\times\mathbf H=\mathbf J_f+\partial_t\mathbf D$. 분극이 변하면 묶인 전하가 실제로 조금 움직이니 그것도 전류다. **빛 속에서 유리의 전자가 떨리는 것이 바로 이 전류**이고, 유리 속의 빛이 느려 보이는 까닭이다(22장).
+
+</Fold>
+
+</Solve>
+
+<Box kind="note" title="대칭이 깨진 자리">
+
+네 줄을 나란히 놓으면 빈자리가 보인다. 전하 $\rho$와 전류 $\mathbf J$는 있는데 자기의 전하와 전류는 없다. 있다면 식이 완전히 대칭이 된다. 디랙은 홀극이 하나라도 있으면 전하가 왜 똑같은 알갱이로 나뉘는지가 설명된다는 것을 보였다. 그래서 아직도 찾는다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 네 줄은 장이 어디서 솟아나고 무엇을 감고 도는지 말한다.
+2. 지금의 네 줄은 헤비사이드와 헤르츠가 다듬은 모양이다.
+3. 시간을 움직이는 것은 회전 두 줄이고 발산 두 줄은 출발선의 조건이다.
+4. 경계에서는 $\mathbf E$와 $\mathbf H$의 나란한 성분, $\mathbf D$와 $\mathbf B$의 수직 성분을 잇는다.
+
+</Box>
+
+<Quiz
+  q="자기 홀극이 발견된다면 네 줄 가운데 어디를 고쳐야 하나?"
+  choices={['둘째 줄만 고치면 된다', '셋째 줄만 고치면 된다', '둘째 줄과 셋째 줄을 고쳐야 한다', '네 줄을 모두 새로 써야 한다']}
+  answer={2}
+  why="홀극이 있으면 자기장이 솟아나니 둘째 줄의 0이 자기 전하로 바뀐다. 홀극이 움직이면 전류가 자기장을 감듯 전기장을 감아야 하니 셋째 줄에도 항이 생긴다."
+/>
+
+<Quiz
+  q="경계에서 전기장의 나란한 성분이 이어져야 하는 까닭은?"
+  choices={['얇은 고리를 꿴 자기장이 0에 가까워지기 때문이다', '두 물질의 유전율이 같기 때문이다', '경계의 전하가 언제나 0이기 때문이다', '경계에서는 전류가 흐르지 않기 때문이다']}
+  answer={0}
+  why="고리의 두께를 줄이면 넓이가 0이 되어 꿴 자기장이 없다. 그러면 한 바퀴 더한 전기장이 0이라 양쪽이 같아야 한다. 겉에 전하가 있어도 뛰는 것은 수직 성분이다."
+/>
+
+[^max65]: J. C. Maxwell, "A Dynamical Theory of the Electromagnetic Field", Philosophical Transactions of the Royal Society 155, 459 (1865), 95~97절. 원문 스캔에서 숫자를 확인했다. https://doi.org/10.1098/rstl.1865.0008
+[^maxh]: 위키백과, "History of Maxwell’s equations": 1861~62년의 변위 전류, 1865년의 스무 식, 헤비사이드와 헤르츠의 네 식. https://en.wikipedia.org/wiki/History_of_Maxwell%27s_equations

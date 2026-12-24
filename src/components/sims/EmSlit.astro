@@ -1,0 +1,73 @@
+---
+// 전자기학 책: 여러 틈을 지난 빛의 무늬를 그린다.
+---
+<div class="sim" id="eml-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>틈을 늘리면 생기는 일</h4>
+  </div>
+  <div class="sim-body">
+    <div class="eml-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>틈의 수<output id="eml-n-out"></output><input id="eml-n" type="range" min="1" max="20" step="1" value="2" /></label>
+      <label>틈의 간격(파장의 몇 배)<output id="eml-d-out"></output><input id="eml-d" type="range" min="1" max="8" step="0.1" value="4" /></label>
+      <label>틈의 너비(파장의 몇 배)<output id="eml-a-out"></output><input id="eml-a" type="range" min="0.2" max="4" step="0.1" value="1" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 260" role="img" aria-label="각도에 따른 빛의 세기와 화면의 무늬"><g id="eml-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>첫 밝은 줄의 각</span><strong id="eml-m"></strong></div>
+      <div><span>가운데 줄의 폭</span><strong id="eml-w"></strong></div>
+      <div><span>가운데의 세기</span><strong id="eml-i"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"틈 둘"에서 수를 20까지 늘려 보자. 밝은 줄의 <strong>자리는 그대로</strong>이고 폭만 좁아진다.</li>
+      <li>"틈 하나"에서 너비를 줄여 보자. 좁을수록 넓게 퍼진다.</li>
+      <li>간격을 넓히면 줄이 촘촘해진다. 원자처럼 작은 간격을 보려면 파장도 작아야 한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 틈에서 아주 먼 곳의 무늬이고 틈은 종이에 직각으로 길다. 세로축은 가운데를 1로 맞췄다. 간격이 너비보다 좁을 수는 없어 그때는 너비를 간격에 맞춘다.</p>
+</div>
+<style is:global>
+  #eml-sim svg { width: 100%; height: auto; display: block; }
+  #eml-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #eml-sim svg { min-width: 540px; } }
+  #eml-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #eml-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #eml-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #eml-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #eml-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #eml-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('eml-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('eml-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['n', 'd', 'a'];
+    const box = root.querySelector('.eml-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['틈 둘', [2, 4, 1]], ['틈 열둘', [12, 4, 1]], ['틈 하나', [1, 4, 2]], ['촘촘한 격자', [20, 1.5, 0.5]]]);
+    function upd() {
+      const n = val('n'), d = val('d'), a = Math.min(val('a'), d), I = (q: number) => { const s = Math.sin(q), b = Math.PI * a * s, c = Math.PI * d * s, e = Math.abs(b) < 1e-9 ? 1 : Math.sin(b) / b, k = Math.abs(Math.sin(c)) < 1e-9 ? 1 : Math.sin(n * c) / (n * Math.sin(c)); return e * e * k * k; };
+      $('n-out').textContent = `${n}개`; $('d-out').textContent = `${num(d, 1)}배`; $('a-out').textContent = `${num(a, 1)}배`; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const vl = (x: number, a: number, b: number, c = 'var(--ink-3)', dash = '3 3') => add('line', { x1: x, x2: x, y1: a, y2: b, style: `stroke:${c};stroke-dasharray:${dash}` });
+      const arr = (x: number, y: number, u: number, v: number, c: string, w = 2) => { const a = Math.atan2(v - y, u - x); add('line', { x1: x, y1: y, x2: u, y2: v, style: `stroke:${c};stroke-width:${w}` }); if (Math.hypot(u - x, v - y) > 4) add('path', { d: `M${u} ${v}L${u - 8 * Math.cos(a + 0.45)} ${v - 8 * Math.sin(a + 0.45)}L${u - 8 * Math.cos(a - 0.45)} ${v - 8 * Math.sin(a - 0.45)}Z`, style: `fill:${c}` }); };
+      const M = 60, X = (q: number) => 310 + q / M * 270, Y = (v: number) => 170 - v * 135; ax(40, 580, 170); const P: number[][] = [], E: number[][] = []; for (let i = 0; i <= 1080; i++) { const q = (i / 1080 * 2 - 1) * M, r = q * Math.PI / 180, v = I(r), b = Math.PI * a * Math.sin(r); P.push([X(q), Y(v)]); E.push([X(q), Y(Math.abs(b) < 1e-9 ? 1 : (Math.sin(b) / b) ** 2)]); if (i % 4 === 0) add('rect', { x: X(q) - 1.05, y: 188, width: 2.2, height: 26, style: `fill:var(--accent);opacity:${Math.sqrt(v).toFixed(3)}` }); }
+      if (n > 1) poly(E, '#d9730d', 1.4, '5 4'); poly(P, 'var(--accent)', 2.2); [-60, -30, 0, 30, 60].forEach((q) => tx(X(q), 232, `${q < 0 ? '−' : ''}${Math.abs(q)}°`, 'middle')); tx(40, 22, n > 1 ? '파랑: 무늬, 주황 점선: 틈 하나일 때' : '파랑: 무늬'); tx(310, 252, '아래 띠: 화면에 보이는 밝기', 'middle');
+      const w = Math.asin(Math.min(1, n > 1 ? 1 / (n * d) : 1 / a)) * 360 / Math.PI; $('m').textContent = n > 1 ? `${num(Math.asin(1 / d) * 180 / Math.PI, 1)}°` : '틈이 하나라 없다'; $('w').textContent = n === 1 && a <= 1 ? '반대편 전체로 퍼진다' : `${num(w, 1)}°`; $('i').textContent = `틈 하나의 ${num(n * n)}배`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

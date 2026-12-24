@@ -1,0 +1,79 @@
+---
+// 전자기학 책: 점전하 둘의 전기력선을 그린다.
+---
+<div class="sim" id="ema-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>전하 둘이 만드는 전기력선</h4>
+  </div>
+  <div class="sim-body">
+    <div class="ema-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>오른쪽 전하(왼쪽은 +1)<output id="ema-q-out"></output><input id="ema-q" type="range" min="-3" max="3" step="0.25" value="-1" /></label>
+      <label>둘 사이의 거리<output id="ema-d-out"></output><input id="ema-d" type="range" min="1" max="6" step="0.1" value="3" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 330" role="img" aria-label="점전하 둘에서 나오고 들어가는 전기력선"><g id="ema-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>멀리서 보이는 전하</span><strong id="ema-t"></strong></div>
+      <div><span>장이 0인 자리</span><strong id="ema-z"></strong></div>
+      <div><span>한가운데의 장</span><strong id="ema-m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"쌍극자"에서 멀리 갈수록 선이 성기다. 전체 전하가 0이라 멀리서는 거의 보이지 않는다.</li>
+      <li>"같은 전하 둘"의 한가운데에는 선이 지나지 않는다. 두 장이 지워진 자리다.</li>
+      <li>"+1과 −3"에서 장이 0인 자리는 어디로 가나? <strong>약한 전하의 바깥쪽</strong>이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 평면에 그린 전기력선이라 촘촘함이 세기를 정확히 나타내지는 않는다. 세기는 +1에서 거리 1만큼 떨어진 곳을 1로 잡았다.</p>
+</div>
+<style is:global>
+  #ema-sim svg { width: 100%; height: auto; display: block; }
+  #ema-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #ema-sim svg { min-width: 540px; } }
+  #ema-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #ema-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #ema-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #ema-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #ema-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #ema-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('ema-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('ema-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['q', 'd'];
+    const box = root.querySelector('.ema-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['쌍극자', [-1, 3]], ['같은 전하 둘', [1, 3]], ['+1과 −3', [-3, 3]], ['+1과 +2', [2, 4]], ['하나만', [0, 3]]]);
+    function upd() {
+      const q2 = val('q'), d = val('d'), k = 36, cx = 310, cy = 165; $('q-out').textContent = `${q2 > 0 ? '+' : q2 < 0 ? '−' : ''}${num(Math.abs(q2), 2)}`; $('d-out').textContent = num(d, 1); g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const vl = (x: number, a: number, b: number, c = 'var(--ink-3)', dash = '3 3') => add('line', { x1: x, x2: x, y1: a, y2: b, style: `stroke:${c};stroke-dasharray:${dash}` });
+      const arr = (x: number, y: number, u: number, v: number, c: string, w = 2) => { const a = Math.atan2(v - y, u - x); add('line', { x1: x, y1: y, x2: u, y2: v, style: `stroke:${c};stroke-width:${w}` }); if (Math.hypot(u - x, v - y) > 4) add('path', { d: `M${u} ${v}L${u - 8 * Math.cos(a + 0.45)} ${v - 8 * Math.sin(a + 0.45)}L${u - 8 * Math.cos(a - 0.45)} ${v - 8 * Math.sin(a - 0.45)}Z`, style: `fill:${c}` }); };
+      const Q = [[-d / 2, 1], [d / 2, q2]];
+      const f = (x: number, y: number) => { let a = 0, b = 0; for (const [X, q] of Q) { const r = Math.max(1e-3, Math.hypot(x - X, y)) ** 3; a += q * (x - X) / r; b += q * y / r; } return [a, b]; };
+      const st = q2 >= 0 ? [0, 1] : [Math.abs(q2) > 1 ? 1 : 0];
+      for (const i of st) { const [X, q] = Q[i], n = Math.round(16 * Math.abs(q)), s = Math.sign(q); if (!n) continue;
+        for (let j = 0; j < n; j++) { const th = (j + 0.5) / n * 2 * Math.PI; let x = X + 0.16 * Math.cos(th), y = 0.16 * Math.sin(th); const P = [[cx + k * x, cy + k * y]]; let hit = false;
+          for (let m = 0; m < 1500; m++) { const h = 0.03, [a, b] = f(x, y), e = Math.hypot(a, b); if (e < 1e-7) break; const [a2, b2] = f(x + s * h / 2 * a / e, y + s * h / 2 * b / e), e2 = Math.hypot(a2, b2) || 1; x += s * h * a2 / e2; y += s * h * b2 / e2; if (m % 3 === 0) P.push([cx + k * x, cy + k * y]); if (Math.abs(x) > 9 || Math.abs(y) > 5) break; if (Q.some(([Y, r], v) => v !== i && r && Math.hypot(x - Y, y) < 0.15)) { hit = true; break; } }
+          poly(P, 'var(--ink-3)', 1.2); const u = Math.min(P.length - 2, hit ? Math.floor(P.length / 2) : 16); if (u > 1) { const [p, w] = s > 0 ? [P[u - 1], P[u + 1]] : [P[u + 1], P[u - 1]], a = Math.atan2(w[1] - p[1], w[0] - p[0]); add('path', { d: `M${w[0]} ${w[1]}L${w[0] - 7 * Math.cos(a + 0.45)} ${w[1] - 7 * Math.sin(a + 0.45)}L${w[0] - 7 * Math.cos(a - 0.45)} ${w[1] - 7 * Math.sin(a - 0.45)}Z`, style: 'fill:var(--ink-3)' }); } } }
+      Q.forEach(([X, q]) => { if (!q) return; const c = q > 0 ? '#d9730d' : 'var(--accent)'; dot(cx + k * X, cy, 11, c); add('text', { x: cx + k * X, y: cy + 5, 'text-anchor': 'middle', style: 'fill:var(--bg);font-size:16px;font-weight:700' }, q > 0 ? '+' : '−'); });
+      let z: number | null = null; if (q2 > 0) z = -d / 2 + d / (1 + Math.sqrt(q2)); else if (q2 < 0 && q2 !== -1) { const s = Math.sqrt(-q2); z = s < 1 ? d / 2 + d * s / (1 - s) : -d / 2 - d / (s - 1); }
+      if (z !== null && Math.abs(z) < 8.4) { add('path', { d: `M${cx + k * z - 6} ${cy - 6}l12 12m0 -12l-12 12`, style: 'stroke:var(--ink);stroke-width:2' }); tx(cx + k * z, cy - 13, '장이 0', 'middle', 'big'); }
+      $('t').textContent = `${1 + q2 > 0 ? '+' : 1 + q2 < 0 ? '−' : ''}${num(Math.abs(1 + q2), 2)}`; $('z').textContent = q2 === 0 ? '없다' : z === null ? '없다(한없이 멀다)' : z > -d / 2 && z < d / 2 ? '두 전하 사이' : z > 0 ? `오른쪽 전하의 바깥 ${num(z - d / 2, 1)}` : `왼쪽 전하의 바깥 ${num(-z - d / 2, 1)}`; $('m').textContent = num(Math.abs(1 - q2) / (d / 2) ** 2, 2);
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

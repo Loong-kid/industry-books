@@ -1,0 +1,76 @@
+---
+// 전자기학 책: 보내는 안테나에서 받는 안테나까지의 전력 장부를 셈한다.
+---
+<div class="sim" id="emp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>휴대폰에 닿는 전력</h4>
+  </div>
+  <div class="sim-body">
+    <div class="emp-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>진동수(GHz)<output id="emp-f-out"></output><input id="emp-f" type="range" min="0.7" max="30" step="0.05" value="2.45" /></label>
+      <label>거리(10의 거듭제곱 m)<output id="emp-d-out"></output><input id="emp-d" type="range" min="0" max="4" step="0.02" value="0.7" /></label>
+      <label>보내는 전력(mW)<output id="emp-p-out"></output><input id="emp-p" type="range" min="1" max="1000" step="1" value="100" /></label>
+      <label>벽과 몸이 덜어 낸 몫(dB)<output id="emp-w-out"></output><input id="emp-w" type="range" min="0" max="70" step="1" value="0" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="거리에 따른 받는 전력과 잡음의 바닥"><g id="emp-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>닿는 세기</span><strong id="emp-s"></strong></div>
+      <div><span>전기장의 진폭</span><strong id="emp-e"></strong></div>
+      <div><span>받는 전력</span><strong id="emp-r"></strong></div>
+      <div><span>잡음의 몇 배</span><strong id="emp-n"></strong></div>
+      <div><span>20MHz로 보낼 수 있는 한계</span><strong id="emp-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"우리 빛"의 값을 34장의 계산서와 견주어 보자.</li>
+      <li>진동수만 5.5로 올려 보자. 세기는 그대로인데 받는 전력이 <strong>5분의 1</strong>로 준다. 그물이 작아졌다.</li>
+      <li>"벽 셋 너머"처럼 벽이 40dB를 덜어 내면 거리를 100배로 늘린 것과 같다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 양쪽 모두 반파장 막대(이득 1.64)이고 되튄 빛이 없는 빈 공간이다. 잡음은 상온의 열잡음(폭 20MHz)만 넣었다. 실제 수신기의 잡음은 몇 배 더 크고, 한계는 섀넌의 식이라 실제 속도는 이보다 낮다.</p>
+</div>
+<style is:global>
+  #emp-sim svg { width: 100%; height: auto; display: block; }
+  #emp-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #emp-sim svg { min-width: 540px; } }
+  #emp-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #emp-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #emp-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #emp-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #emp-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #emp-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('emp-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('emp-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['f', 'd', 'p', 'w'];
+    const box = root.querySelector('.emp-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['우리 빛', [2.45, 0.7, 100, 0]], ['5GHz대', [5.5, 0.7, 100, 0]], ['벽 셋 너머', [2.45, 1.18, 100, 40]], ['28GHz로 100m', [28, 2, 100, 0]]]);
+    function upd() {
+      const f = val('f') * 1e9, ld = val('d'), d = Math.abs(ld - 0.7) < 1e-9 ? 5 : 10 ** ld, P = val('p') / 1000, w = val('w'), lam = 299792458 / f, G = 1.641, NB = 8.008e-14, S = (r: number) => P * G / (4 * Math.PI * r * r) * 10 ** (-w / 10), Pr = (r: number) => S(r) * G * lam * lam / 4 / Math.PI, dbm = (x: number) => 10 * Math.log10(x * 1000);
+      $('f-out').textContent = `${num(val('f'), 2)}GHz`; $('d-out').textContent = d < 1000 ? `${sig(d)}m` : `${sig(d / 1000)}km`; $('p-out').textContent = `${num(val('p'))}mW`; $('w-out').textContent = `${num(w)}dB`; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const vl = (x: number, a: number, b: number, c = 'var(--ink-3)', dash = '3 3') => add('line', { x1: x, x2: x, y1: a, y2: b, style: `stroke:${c};stroke-dasharray:${dash}` });
+      const arr = (x: number, y: number, u: number, v: number, c: string, w = 2) => { const a = Math.atan2(v - y, u - x); add('line', { x1: x, y1: y, x2: u, y2: v, style: `stroke:${c};stroke-width:${w}` }); if (Math.hypot(u - x, v - y) > 4) add('path', { d: `M${u} ${v}L${u - 8 * Math.cos(a + 0.45)} ${v - 8 * Math.sin(a + 0.45)}L${u - 8 * Math.cos(a - 0.45)} ${v - 8 * Math.sin(a - 0.45)}Z`, style: `fill:${c}` }); };
+      const X = (l: number) => 62 + l / 4 * 525, Y = (v: number) => 30 + (20 - v) / 170 * 200; add('rect', { x: 62, y: Y(-101), width: 525, height: Y(-150) - Y(-101), style: 'fill:color-mix(in srgb, #d9730d 16%, var(--bg))' }); ax(62, 587, Y(-150)); tx(580, Y(-101) + 18, '열잡음에 묻히는 곳', 'end', 'big');
+      [0, -50, -100].forEach((v) => { add('line', { x1: 62, x2: 587, y1: Y(v), y2: Y(v), style: 'stroke:var(--line)' }); tx(56, Y(v) + 4, `${v < 0 ? '−' : ''}${-v}`, 'end'); }); tx(12, 20, '받는 전력(dBm)', 'start', 'big'); const Q: number[][] = []; for (let l = 0; l <= 4.001; l += 0.05) { const v = dbm(Pr(10 ** l)); if (v > -150 && v < 24) Q.push([X(l), Y(v)]); } if (Q.length > 1) poly(Q, 'var(--accent)', 2.6); const r = Pr(d), v = dbm(r); vl(X(Math.log10(d)), 30, Y(-150)); if (v > -150) dot(X(Math.log10(d)), Y(v), 6, '#d9730d'); ['1m', '10m', '100m', '1km', '10km'].forEach((s, i) => tx(X(i), 248, s, 'middle')); tx(324, 266, '거리', 'middle');
+      const s = S(d), pw = (x: number, u: string) => x >= 0.1 ? `${sig(x)}${u}` : x >= 1e-4 ? `${sig(x * 1e3)}m${u}` : x >= 1e-7 ? `${sig(x * 1e6)}µ${u}` : x >= 1e-9 ? `${sig(x * 1e9)}n${u}` : x >= 1e-12 ? `${sig(x * 1e12)}p${u}` : `${sig(x * 1e15)}f${u}`; $('s').textContent = pw(s, 'W/m²'); $('e').textContent = pw(Math.sqrt(2 * 376.73 * s), 'V/m'); $('r').textContent = `${pw(r, 'W')}(${v < 0 ? '−' : ''}${num(Math.abs(v))}dBm)`; const q = r / NB; $('n').textContent = q > 1e8 ? `${sig(q / 1e8)}억 배` : q > 1e4 ? `${sig(q / 1e4)}만 배` : `${sig(q)}배`; const c = 20 * Math.log2(1 + q); $('c').textContent = c < 1 ? '거의 없다' : `1초에 ${num(c)}메가비트`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

@@ -1,0 +1,74 @@
+---
+// 전자기학 책: 여러 안테나의 박자를 어긋나게 해 방향을 바꾼다.
+---
+<div class="sim" id="emo-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>움직이지 않고 겨누기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="emo-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>안테나의 수<output id="emo-n-out"></output><input id="emo-n" type="range" min="1" max="16" step="1" value="8" /></label>
+      <label>안테나 사이(파장의 몇 배)<output id="emo-d-out"></output><input id="emo-d" type="range" min="0.25" max="1.5" step="0.05" value="0.5" /></label>
+      <label>이웃한 박자의 어긋남(°)<output id="emo-p-out"></output><input id="emo-p" type="range" min="-180" max="180" step="5" value="0" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="늘어선 안테나가 내보내는 빛의 방향 무늬"><g id="emo-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>겨눈 방향</span><strong id="emo-a"></strong></div>
+      <div><span>겨눈 곳의 세기</span><strong id="emo-g"></strong></div>
+      <div><span>빛줄기의 폭(어림)</span><strong id="emo-w"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"정면"에서 어긋남을 밀어 보자. 안테나는 가만히 있는데 빛줄기가 돌아간다.</li>
+      <li>안테나의 수를 1에서 16까지 늘리면 빛줄기가 좁고 멀리 간다.</li>
+      <li>"너무 벌린 배열"에서는 <strong>엉뚱한 쪽</strong>에도 똑같이 센 줄기가 생긴다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 안테나 하나하나는 앞쪽으로 고르게 낸다고 놓았고 서로의 영향은 뺐다. 그림의 길이는 전기장의 크기(가장 센 곳을 1로)다.</p>
+</div>
+<style is:global>
+  #emo-sim svg { width: 100%; height: auto; display: block; }
+  #emo-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #emo-sim svg { min-width: 540px; } }
+  #emo-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #emo-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #emo-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #emo-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #emo-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #emo-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('emo-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('emo-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['n', 'd', 'p'];
+    const box = root.querySelector('.emo-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['정면', [8, 0.5, 0]], ['30°로', [8, 0.5, 90]], ['하나뿐', [1, 0.5, 0]], ['너무 벌린 배열', [8, 1.2, 0]]]);
+    function upd() {
+      const n = val('n'), d = val('d'), p = val('p') * Math.PI / 180, F = (q: number) => { const c = Math.PI * d * Math.sin(q) - p / 2; return Math.abs(Math.sin(c)) < 1e-9 ? 1 : Math.abs(Math.sin(n * c) / (n * Math.sin(c))); };
+      $('n-out').textContent = `${n}개`; $('d-out').textContent = `${num(d, 2)}배`; $('p-out').textContent = `${val('p') < 0 ? '−' : ''}${num(Math.abs(val('p')))}°`; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const vl = (x: number, a: number, b: number, c = 'var(--ink-3)', dash = '3 3') => add('line', { x1: x, x2: x, y1: a, y2: b, style: `stroke:${c};stroke-dasharray:${dash}` });
+      const arr = (x: number, y: number, u: number, v: number, c: string, w = 2) => { const a = Math.atan2(v - y, u - x); add('line', { x1: x, y1: y, x2: u, y2: v, style: `stroke:${c};stroke-width:${w}` }); if (Math.hypot(u - x, v - y) > 4) add('path', { d: `M${u} ${v}L${u - 8 * Math.cos(a + 0.45)} ${v - 8 * Math.sin(a + 0.45)}L${u - 8 * Math.cos(a - 0.45)} ${v - 8 * Math.sin(a - 0.45)}Z`, style: `fill:${c}` }); };
+      const cx = 310, cy = 258, R = 225; [0.5, 1].forEach((k) => add('path', { d: `M${cx - R * k} ${cy}A${R * k} ${R * k} 0 0 1 ${cx + R * k} ${cy}`, style: 'fill:none;stroke:var(--line)' })); [-60, -30, 0, 30, 60].forEach((q) => { const s = Math.sin(q * Math.PI / 180), c = Math.cos(q * Math.PI / 180); add('line', { x1: cx, y1: cy, x2: cx + R * s, y2: cy - R * c, style: 'stroke:var(--line)' }); tx(cx + (R + 12) * s, cy - (R + 6) * c, `${q < 0 ? '−' : ''}${Math.abs(q)}°`, 'middle'); }); ax(60, 560, cy);
+      const P: number[][] = [[cx, cy]]; for (let i = 0; i <= 720; i++) { const q = (i / 720 - 0.5) * Math.PI, f = F(q) * R; P.push([cx + f * Math.sin(q), cy - f * Math.cos(q)]); } add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('') + 'Z', style: 'fill:color-mix(in srgb, var(--accent) 22%, transparent);stroke:var(--accent);stroke-width:2' });
+      for (let i = 0; i < n; i++) { const x = cx + (i - (n - 1) / 2) * d * 28; add('line', { x1: x, x2: x, y1: cy + 5, y2: cy + 23, style: 'stroke:#d9730d;stroke-width:4;stroke-linecap:round' }); } tx(12, 294, '주황: 안테나'); 
+      const s = p / (2 * Math.PI * d), A: number[] = []; for (let m = -3; m <= 3; m++) { const u = s + m / d; if (Math.abs(u) < 0.9999) A.push(Math.asin(u) * 180 / Math.PI); } A.sort((x, y) => Math.abs(x) - Math.abs(y)); $('a').textContent = n === 1 ? '모든 쪽' : A.length ? A.slice(0, 3).map((q) => `${q < -0.05 ? '−' : ''}${num(Math.abs(q))}°`).join(', ') : '앞쪽에는 없다'; $('g').textContent = `안테나 하나의 ${num(n * n)}배`; const u = Math.min(1, Math.abs(s)); $('w').textContent = n === 1 ? '퍼진다' : `${num(Math.min(180, 1 / (n * d * Math.max(0.2, Math.sqrt(1 - u * u))) * 57.3 * 0.886))}°`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

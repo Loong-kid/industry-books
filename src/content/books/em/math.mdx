@@ -1,0 +1,77 @@
+---
+title: "수학 도구"
+part: ap
+order: 101
+question: "벡터 미적분을 어디서 다시 보나?"
+goals:
+  - "기울기, 발산, 회전을 그림과 식으로 되살린다"
+  - "자주 쓰는 항등식과 좌표를 찾아 쓴다"
+status: draft
+updated: 2026-12-24
+---
+
+본문에서 쓴 수학만 모았다. 처음 배우는 자리는 4장(발산), 5장(기울기), 11장(회전)이다.
+
+## 벡터의 곱
+
+$\mathbf a\cdot\mathbf b=ab\cos\theta$는 나란한 만큼의 숫자다. $\mathbf a\times\mathbf b$는 크기가 $ab\sin\theta$이고 둘 다에 직각인 화살표다. 오른손 네 손가락을 $\mathbf a$에서 $\mathbf b$로 감으면 엄지가 방향이다. $\hat{\mathbf x}\times\hat{\mathbf y}=\hat{\mathbf z}$. 순서를 바꾸면 부호가 바뀐다.
+
+## 세 가지 미분
+
+| 이름 | 무엇에서 무엇으로 | 식 | 그림 |
+|---|---|---|---|
+| 기울기 $\nabla f$ | 숫자에서 화살표로 | $(\partial_xf,\partial_yf,\partial_zf)$ | 가장 가파른 오르막 |
+| 발산 $\nabla\cdot\mathbf F$ | 화살표에서 숫자로 | $\partial_xF_x+\partial_yF_y+\partial_zF_z$ | 솟아나는 정도 |
+| 회전 $\nabla\times\mathbf F$ | 화살표에서 화살표로 | $x$ 성분은 $\partial_yF_z-\partial_zF_y$, 나머지는 $x\to y\to z\to x$로 돌린다 | 바람개비가 도는 정도 |
+| 라플라시안 $\nabla^2f$ | 숫자에서 숫자로 | $\partial_x^2f+\partial_y^2f+\partial_z^2f$ | 이웃의 평균과의 차이 |
+
+## 울타리의 정리
+
+$$
+\int\nabla\cdot\mathbf F\,dV=\oint\mathbf F\cdot d\mathbf a,\qquad\int(\nabla\times\mathbf F)\cdot d\mathbf a=\oint\mathbf F\cdot d\mathbf l
+$$
+
+앞은 발산 정리, 뒤는 스토크스 정리다. 둘 다 속을 다 더하면 맞닿은 곳이 지워지고 겉만 남는다는 말이다. 미적분의 기본 정리 $\int_a^bf'dx=f(b)-f(a)$의 큰 형제다.
+
+## 꼭 쓰는 항등식
+
+| 항등식 | 쓰는 곳 |
+|---|---|
+| $\nabla\times(\nabla f)=0$ | 전위가 있으면 한 바퀴 돌아 0(5장) |
+| $\nabla\cdot(\nabla\times\mathbf F)=0$ | 벡터 퍼텐셜(12장), 맥스웰의 항(16장) |
+| $\nabla\times(\nabla\times\mathbf F)=\nabla(\nabla\cdot\mathbf F)-\nabla^2\mathbf F$ | 파동방정식(18장) |
+| $\nabla\cdot(\mathbf E\times\mathbf B)=\mathbf B\cdot(\nabla\times\mathbf E)-\mathbf E\cdot(\nabla\times\mathbf B)$ | 포인팅의 정리(19장) |
+
+앞의 둘은 $\partial_x\partial_y=\partial_y\partial_x$에서 바로 나온다. 한 번 손으로 써 보자.
+
+## 공 모양 좌표
+
+$r$은 거리, $\theta$는 위쪽에서 잰 각이다. 축 둘레로 대칭이면
+
+$$
+\nabla f=\frac{\partial f}{\partial r}\hat{\mathbf r}+\frac1r\frac{\partial f}{\partial\theta}\hat{\boldsymbol\theta},\qquad\nabla^2f=\frac1r\frac{\partial^2(rf)}{\partial r^2}\;(\text{거리에만 달렸을 때})
+$$
+
+넓이 조각은 $2\pi r^2\sin\theta\,d\theta$, 자주 쓰는 적분은 $\int_0^\pi\sin^3\theta\,d\theta=\tfrac43$이다.
+
+## 복소수로 쓰는 떨림
+
+$e^{-i\omega t}=\cos\omega t-i\sin\omega t$다. 떨리는 양을 $E_0e^{-i\omega t}$로 쓰면 미분이 $-i\omega$를 곱하는 일로 바뀐다. 끝에 실수부만 읽는다. 식이 1차일 때만 통하니 세기처럼 제곱하는 양은 실수로 돌아와 셈하거나 $\tfrac12\lvert E_0\rvert^2$을 쓴다. 공학 책은 $e^{+j\omega t}$를 써서 허수의 부호가 이 책과 반대다.
+
+## 단위
+
+이 책은 국제단위계(SI)를 쓴다. 옛 책과 이론 물리 책은 가우스 단위를 쓰기도 한다. 거기서는 쿨롱의 법칙이 $F=q_1q_2/r^2$, 로런츠 힘이 $q(\mathbf E+\frac{\mathbf v}{c}\times\mathbf B)$이고 $\varepsilon_0$과 $\mu_0$가 없다. 1T는 1만 가우스다.
+
+| 상수 | 값 |
+|---|---|
+| $\varepsilon_0$ | $8.854\times10^{-12}$F/m |
+| $\mu_0$ | $1.2566\times10^{-6}$N/A² |
+| $c$ | 299,792,458m/s(정해 둔 값) |
+| $\mu_0c$ | 376.73Ω |
+| $e$ | $1.602\times10^{-19}$C |
+| $e^2/4\pi\varepsilon_0$ | 1.44eV·nm |
+| $hc$ | 1,240eV·nm |
+
+앞의 네 값의 출처는 CODATA 2022다.[^codata]
+
+[^codata]: 미국 표준기술연구소, CODATA 2022 권장값: 진공의 유전율 8.8541878188×10⁻¹²F/m, 투자율 1.25663706127×10⁻⁶N/A², 임피던스 376.730313412Ω. https://physics.nist.gov/cuu/Constants/Table/allascii.txt

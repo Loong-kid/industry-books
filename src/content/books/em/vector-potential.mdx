@@ -1,0 +1,116 @@
+---
+title: "벡터 퍼텐셜"
+part: p2
+order: 12
+question: "자기장이 0인 곳에서도 자석을 느낄 수 있나?"
+goals:
+  - "A를 도입하는 까닭과 고르는 자유를 안다"
+  - "솔레노이드 바깥의 A를 구한다"
+  - "아하로노프 · 봄 효과가 말하는 것을 안다"
+status: draft
+updated: 2026-12-24
+---
+
+전기장은 전위라는 숫자 하나로 줄일 수 있었다. 자기장은 감아 도니 높이를 매길 수 없다. 대신 다른 성질이 있다. 어디서도 솟아나지 않는다. **솟아나지 않는 장은 언제나 다른 장의 회전으로 적을 수 있다.**
+
+$$
+\nabla\cdot\mathbf B=0\;\Rightarrow\;\mathbf B=\nabla\times\mathbf A
+$$
+
+이 $\mathbf A$가 <Term en="Vector potential" tip="회전을 취하면 자기장이 되는 장. 빛의 방출과 양자역학에서 자기장보다 다루기 쉽다">벡터 퍼텐셜</Term>이다. 어떤 장이든 회전을 취한 뒤 발산을 취하면 0이 된다는 수학(부록 A) 덕에 둘째 줄이 저절로 지켜진다.
+
+숫자 셋을 숫자 셋으로 바꿨으니 줄어든 것이 없어 보인다. 왜 쓸까? 까닭이 셋 있다. 전류에서 구하기 쉽고(이 장), 빛이 나오는 식이 깨끗해지며(26장), 양자역학에는 $\mathbf B$가 아니라 $\mathbf A$가 들어간다(31장).
+
+## 고를 자유
+
+$\mathbf A$에 어떤 함수의 기울기 $\nabla\chi$를 더해도 $\mathbf B$는 그대로다. 기울기는 감아 돌지 않기 때문이다. 전위의 0점을 마음대로 고르는 것과 비슷하지만 훨씬 넓은 자유다. 자리마다 다르게 고를 수 있다. 이것을 <Term en="Gauge transformation" tip="장을 바꾸지 않으면서 퍼텐셜을 바꾸는 일. 답은 어떻게 골라도 같다">게이지 변환</Term>이라고 한다.
+
+자유가 있으니 편한 것을 고른다. 정지한 문제에서는 $\nabla\cdot\mathbf A=0$이 되게 고르면 앙페르의 법칙이 이렇게 풀린다.
+
+$$
+\nabla^2\mathbf A=-\mu_0\mathbf J
+$$
+
+성분마다 5장의 푸아송 방정식이다. 답도 그대로 옮겨 적는다.
+
+$$
+\mathbf A(\mathbf r)=\frac{\mu_0}{4\pi}\int\frac{\mathbf J(\mathbf r')}{\lvert\mathbf r-\mathbf r'\rvert}dV'
+$$
+
+벡터 곱이 사라졌다. **$\mathbf A$는 전류와 같은 쪽을 향한다.** 안테나의 전류가 위아래로 떨리면 $\mathbf A$도 위아래로 떨린다. 28장에서 이 덕을 본다.
+
+<Solve title="코일 바깥의 A">
+
+반지름 $R$인 긴 솔레노이드 안쪽의 자기장은 $B$, 바깥은 0이다. 안팎의 $\mathbf A$를 구하라.
+
+<Fold t="힌트">
+
+스토크스 정리로 $\oint\mathbf A\cdot d\mathbf l=\int\mathbf B\cdot d\mathbf a$, 곧 고리를 꿴 자기장의 총량이다. 전류를 따라 둥글게 도는 $\mathbf A$를 생각하면 앙페르의 법칙과 똑같은 셈이다.
+
+</Fold>
+
+<Fold t="풀이">
+
+안쪽 $r\lt R$에서 $A\cdot2\pi r=B\pi r^2$이니 $A=Br/2$. 바깥에서 $A\cdot2\pi r=B\pi R^2$이니 $A=BR^2/2r$.
+
+</Fold>
+
+<Fold t="답">
+
+바깥에서도 $\mathbf A$는 0이 아니다. 회전만 0이다. 게이지를 바꿔도 **한 바퀴 더한 값** $B\pi R^2$은 바뀌지 않는다. 그러니 바깥의 $\mathbf A$를 모두 지울 방법은 없다.
+
+</Fold>
+
+</Solve>
+
+## A는 실재하나
+
+고전 물리에서 힘을 주는 것은 $\mathbf E$와 $\mathbf B$뿐이다. 솔레노이드 바깥을 지나는 전자는 아무 힘도 받지 않는다. $\mathbf A$는 셈의 도구일 뿐인 것 같다.
+
+1959년 아하로노프와 봄은 양자역학에서는 다르다고 했다.[^ab] <Claim level="peer" /> 전자의 물결을 둘로 갈라 솔레노이드 양쪽으로 보내면 $\mathbf A$가 두 물결의 위상을 다르게 돌린다. 다시 만나면 무늬가 옮겨 간다. 전자는 자기장이 있는 곳에 들어간 적이 없다. 1986년 도노무라의 팀이 고리 모양 자석을 초전도체로 감싸 자기장을 완전히 가두고 무늬가 옮겨 가는 것을 보았다.[^tono] <Claim level="peer" />
+
+무늬는 갇힌 자기장의 총량이 $h/e=4.1\times10^{-15}$T·m²씩 늘 때마다 제자리로 돌아온다. 게이지를 어떻게 골라도 이 값은 같다. 그래서 물리적인 것은 $\mathbf A$ 자체가 아니라 **한 바퀴 더한 값**이라고 말하는 편이 정확하다. 무엇이 실재하느냐는 물음에는 지금도 의견이 갈린다.
+
+<Solve title="같은 자기장, 다른 A">
+
+고른 자기장 $B$가 $z$ 방향이다. $\mathbf A_1=\tfrac B2(-y,x,0)$와 $\mathbf A_2=B(-y,0,0)$가 모두 이 자기장을 주는 것을 보이고, 둘을 잇는 $\chi$를 찾아라.
+
+<Fold t="풀이">
+
+회전의 $z$ 성분은 $\frac{\partial A_y}{\partial x}-\frac{\partial A_x}{\partial y}$다. 첫째는 $\frac B2+\frac B2=B$, 둘째는 $0+B=B$. 차이는 $\mathbf A_1-\mathbf A_2=\tfrac B2(y,x,0)$이다.
+
+</Fold>
+
+<Fold t="답">
+
+$\chi=\tfrac B2xy$이면 $\nabla\chi=\tfrac B2(y,x,0)$이다. 첫째는 둥근 대칭이, 둘째는 $x$ 방향으로 옮기는 대칭이 드러난다. 푸는 문제의 모양에 맞춰 고른다. 양자역학에서 자기장 속의 전자를 풀 때 둘 다 쓴다.
+
+</Fold>
+
+</Solve>
+
+<Box kind="summary">
+
+1. 자기장이 솟아나지 않으니 $\mathbf B=\nabla\times\mathbf A$로 적을 수 있다.
+2. $\mathbf A$에는 고를 자유가 있고 $\mathbf B$는 그대로다.
+3. 알맞게 고르면 $\mathbf A$는 전류를 거리로 나눠 더한 것이고 전류와 같은 쪽을 향한다.
+4. 자기장이 없는 곳을 지난 전자도 갇힌 자기장의 총량을 느낀다.
+
+</Box>
+
+<Quiz
+  q="두 사람이 같은 자석을 두고 서로 다른 벡터 퍼텐셜을 썼다. 옳은 것은?"
+  choices={['둘 가운데 하나는 반드시 틀렸다', '두 사람이 셈한 전자의 길이 다르다', '회전이 같다면 둘 다 옳다', '크기가 작은 쪽이 참값에 가깝다']}
+  answer={2}
+  why="잴 수 있는 것은 자기장과 한 바퀴 더한 값이고, 회전이 같으면 이것이 모두 같다. 퍼텐셜은 전위의 0점처럼 고르는 것이다."
+/>
+
+<Quiz
+  q="아하로노프 · 봄 효과가 고전 물리로 설명되지 않는 까닭은?"
+  choices={['전자가 자기장 없는 곳만 지났는데 무늬가 바뀐다', '전자가 자기장 속에서 너무 크게 휘어 버린다', '전자의 빠르기가 자기장 때문에 늘어난다', '자석이 전자와 부딪혀 흔들리기 때문이다']}
+  answer={0}
+  why="고전 물리에서는 힘이 없으면 아무 일도 없다. 양자역학의 전자는 물결이라 길을 따라 쌓인 위상이 뜻을 가지고, 그 위상에 벡터 퍼텐셜이 들어간다."
+/>
+
+[^ab]: Y. Aharonov, D. Bohm, "Significance of Electromagnetic Potentials in the Quantum Theory", Physical Review 115, 485 (1959). https://doi.org/10.1103/PhysRev.115.485
+[^tono]: A. Tonomura 외, "Evidence for Aharonov-Bohm effect with magnetic field completely shielded from electron wave", Physical Review Letters 56, 792 (1986). https://doi.org/10.1103/PhysRevLett.56.792

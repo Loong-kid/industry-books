@@ -1,0 +1,76 @@
+---
+// 전자기학 책: 자유 전자의 밀도로 반사와 스미는 깊이를 셈한다.
+---
+<div class="sim" id="emj-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>자유 전자의 거울</h4>
+  </div>
+  <div class="sim-body">
+    <div class="emj-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>빛의 진동수(10의 거듭제곱 Hz)<output id="emj-f-out"></output><input id="emj-f" type="range" min="5" max="17" step="0.05" value="14.7" /></label>
+      <label>전자 밀도(10의 거듭제곱 /m³)<output id="emj-n-out"></output><input id="emj-n" type="range" min="10" max="30" step="0.1" value="29.3" /></label>
+      <label>부딪히는 시간(10의 거듭제곱 초)<output id="emj-t-out"></output><input id="emj-t" type="range" min="-15" max="-3" step="0.1" value="-14" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 260" role="img" aria-label="빛의 진동수에 따른 자유 전자 물질의 반사율"><g id="emj-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>반사율</span><strong id="emj-r"></strong></div>
+      <div><span>장이 37%로 주는 깊이</span><strong id="emj-d"></strong></div>
+      <div><span>투명해지기 시작하는 곳</span><strong id="emj-p"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"알루미늄과 초록빛"에서 진동수를 키워 보자. 10의 15.6제곱 근처에서 거울이 <strong>갑자기 투명해진다</strong>.</li>
+      <li>"구리와 와이파이"의 깊이를 23장의 표와 견주어 보자.</li>
+      <li>"전리층과 단파"에서 진동수를 9.4까지 키우면 공유기의 빛이다. 하늘을 뚫고 나간다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 매여 있는 전자가 없는 드루데 금속이다. 금과 구리의 색, 은이 자외선에서 투명해지는 곳은 이 모형으로 맞지 않는다. 두껍고 매끈한 면에 수직으로 비춘 값이다.</p>
+</div>
+<style is:global>
+  #emj-sim svg { width: 100%; height: auto; display: block; }
+  #emj-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #emj-sim svg { min-width: 540px; } }
+  #emj-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #emj-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #emj-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #emj-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #emj-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #emj-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('emj-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('emj-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['f', 'n', 't'];
+    const box = root.querySelector('.emj-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    const sq = (a: number, b: number): [number, number] => { const m = Math.hypot(a, b), k = Math.sqrt(Math.max(0, (m - a) / 2)); return [Math.sqrt(Math.max(0, (m + a) / 2)), k]; };
+    presets([['알루미늄과 초록빛', [14.75, 29.3, -14]], ['구리와 와이파이', [9.4, 28.9, -13.6]], ['전리층과 단파', [6.8, 12, -3]], ['투명 전극', [14.75, 27, -14.3]]]);
+    const len = (m: number) => m < 1e-6 ? `${sig(m * 1e9)}nm` : m < 1e-3 ? `${sig(m * 1e6)}µm` : m < 1 ? `${sig(m * 1e3)}mm` : m < 1e4 ? `${sig(m)}m` : `${sig(m / 1e3)}km`;
+    const hz = (f: number) => f < 1e6 ? `${sig(f / 1e3)}kHz` : f < 1e9 ? `${sig(f / 1e6)}MHz` : f < 1e12 ? `${sig(f / 1e9)}GHz` : `${sig(f / 1e12)}THz`;
+    function upd() {
+      const n = 10 ** val('n'), tau = 10 ** val('t'), wp2 = n * 3182.6, opt = (lf: number): [number, number, number] => { const w = 2 * Math.PI * 10 ** lf, D = w * w + 1 / (tau * tau), a = 1 - wp2 / D, b = wp2 / (w * tau * D), [x, k] = sq(a, b), r = ((x - 1) ** 2 + k * k) / ((x + 1) ** 2 + k * k); return [r, k > 0 ? 299792458 / (w * k) : Infinity, k]; };
+      const F = 10 ** val('f'); $('f-out').textContent = hz(F); $('n-out').textContent = `10^${num(val('n'), 1)}`; $('t-out').textContent = `10^${num(val('t'), 1)}초`; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const vl = (x: number, a: number, b: number, c = 'var(--ink-3)', dash = '3 3') => add('line', { x1: x, x2: x, y1: a, y2: b, style: `stroke:${c};stroke-dasharray:${dash}` });
+      const arr = (x: number, y: number, u: number, v: number, c: string, w = 2) => { const a = Math.atan2(v - y, u - x); add('line', { x1: x, y1: y, x2: u, y2: v, style: `stroke:${c};stroke-width:${w}` }); if (Math.hypot(u - x, v - y) > 4) add('path', { d: `M${u} ${v}L${u - 8 * Math.cos(a + 0.45)} ${v - 8 * Math.sin(a + 0.45)}L${u - 8 * Math.cos(a - 0.45)} ${v - 8 * Math.sin(a - 0.45)}Z`, style: `fill:${c}` }); };
+      const X = (l: number) => 45 + (l - 5) / 12 * 545, Y = (v: number) => 210 - v * 175; add('rect', { x: X(14.6), y: 35, width: X(14.88) - X(14.6), height: 175, style: 'fill:var(--accent-soft)' }); ax(45, 590, 210); vl(X(9.389), 35, 210, 'var(--line)', '2 2'); tx(X(9.389), 28, '와이파이', 'middle'); tx(X(14.74), 28, '눈에 보이는 빛', 'middle');
+      const P: number[][] = []; for (let l = 5; l <= 17.001; l += 0.02) P.push([X(l), Y(opt(l)[0])]); poly(P, 'var(--accent)', 2.6); const [r, d] = opt(val('f')); vl(X(val('f')), 35, 210, '#d9730d'); dot(X(val('f')), Y(r), 6, '#d9730d'); tx(38, Y(1) + 4, '100%', 'end'); tx(38, 214, '0%', 'end');
+      ([[6, '1MHz'], [9, '1GHz'], [12, '1THz'], [15, '1,000THz']] as [number, string][]).forEach(([l, s]) => tx(X(l), 228, s, 'middle')); tx(318, 250, '빛의 진동수(한 칸마다 1,000배)', 'middle'); $('r').textContent = `${num(r * 100, r > 0.9995 ? 3 : 1)}%`; $('d').textContent = d > 1e6 ? '거의 줄지 않는다' : len(d); const fp = Math.sqrt(wp2) / 2 / Math.PI; $('p').textContent = `${hz(fp)}(파장 ${len(299792458 / fp)})`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

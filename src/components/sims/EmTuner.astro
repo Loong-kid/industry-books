@@ -1,0 +1,73 @@
+---
+// 전자기학 책: 축전기와 저항을 바꿔 방송국을 고른다.
+---
+<div class="sim" id="eme-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>방송국 고르기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="eme-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>축전기(pF)<output id="eme-c-out"></output><input id="eme-c" type="range" min="250" max="620" step="1" value="396" /></label>
+      <label>저항(Ω)<output id="eme-r-out"></output><input id="eme-r" type="range" min="1" max="60" step="1" value="6" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 260" role="img" aria-label="진동수에 따른 회로의 응답과 세 방송국"><g id="eme-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>맞춘 진동수</span><strong id="eme-f"></strong></div>
+      <div><span>울림의 날카로움 Q</span><strong id="eme-q"></strong></div>
+      <div><span>둘째로 큰 방송국과의 전력 비</span><strong id="eme-p"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"가운데 방송국"에서 축전기를 천천히 돌려 보자. 700kHz와 900kHz를 찾을 수 있다.</li>
+      <li>"무딘 회로"로 바꾸면 세 방송국이 함께 들린다.</li>
+      <li>"너무 날카로운 회로"의 폭은 1.6kHz다. 소리가 차지하는 <strong>약 10kHz의 폭</strong>보다 좁아 높은 소리가 잘려 나간다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: L = 100µH, 세 방송국의 신호는 안테나에서 같은 세기라고 놓았다. 세로축은 전류의 크기이고 맞춘 곳을 1로 잡았다.</p>
+</div>
+<style is:global>
+  #eme-sim svg { width: 100%; height: auto; display: block; }
+  #eme-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #eme-sim svg { min-width: 540px; } }
+  #eme-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #eme-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #eme-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #eme-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #eme-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #eme-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('eme-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('eme-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['c', 'r'];
+    const box = root.querySelector('.eme-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['가운데 방송국', [396, 6]], ['무딘 회로', [396, 50]], ['너무 날카로운 회로', [396, 1]], ['900kHz로', [313, 6]]]);
+    function upd() {
+      const C = val('c') * 1e-12, R = val('r'), L = 1e-4, f0 = 1 / (2 * Math.PI * Math.sqrt(L * C)), Q = 2 * Math.PI * f0 * L / R, a = (f: number) => { const x = 2 * Math.PI * f * L - 1 / (2 * Math.PI * f * C); return R / Math.hypot(R, x); };
+      $('c-out').textContent = `${num(val('c'))}pF`; $('r-out').textContent = `${num(R)}Ω`; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const vl = (x: number, a: number, b: number, c = 'var(--ink-3)', dash = '3 3') => add('line', { x1: x, x2: x, y1: a, y2: b, style: `stroke:${c};stroke-dasharray:${dash}` });
+      const arr = (x: number, y: number, u: number, v: number, c: string, w = 2) => { const a = Math.atan2(v - y, u - x); add('line', { x1: x, y1: y, x2: u, y2: v, style: `stroke:${c};stroke-width:${w}` }); if (Math.hypot(u - x, v - y) > 4) add('path', { d: `M${u} ${v}L${u - 8 * Math.cos(a + 0.45)} ${v - 8 * Math.sin(a + 0.45)}L${u - 8 * Math.cos(a - 0.45)} ${v - 8 * Math.sin(a - 0.45)}Z`, style: `fill:${c}` }); };
+      const X = (f: number) => 40 + (f / 1000 - 600) / 400 * 550, Y = (v: number) => 215 - v * 175; ax(40, 590, 215);
+      const D: number[][] = []; for (let i = 0; i <= 1100; i++) { const f = (600 + i / 1100 * 400) * 1000; D.push([X(f), Y(a(f))]); } poly(D, 'var(--accent)', 2.2);
+      const S = [700, 800, 900].map((f) => a(f * 1000)); S.forEach((v, i) => { const x = X((700 + i * 100) * 1000); add('rect', { x: x - 9, y: Y(v), width: 18, height: 215 - Y(v), style: 'fill:#d9730d;opacity:.8' }); tx(x, 234, `${700 + i * 100}kHz`, 'middle', 'big'); tx(x, Math.max(24, Y(v) - 7), `${num(v * 100)}%`, 'middle'); }); tx(40, 18, '파랑: 회로의 응답, 주황: 방송국의 세기'); tx(590, 254, '진동수', 'end');
+      const s = [...S].sort((x, y) => y - x); $('f').textContent = `${num(f0 / 1000)}kHz`; $('q').textContent = `${num(Q)} (폭 ${num(f0 / Q / 1000, 1)}kHz)`; $('p').textContent = `${num((s[0] / s[1]) ** 2, (s[0] / s[1]) ** 2 < 10 ? 1 : 0)}배`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

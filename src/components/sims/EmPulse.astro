@@ -1,0 +1,83 @@
+---
+// 전자기학 책: 회전 두 줄만 번갈아 셈해 빛을 달리게 한다.
+---
+<div class="sim" id="emf-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>두 줄로 달리는 빛</h4>
+  </div>
+  <div class="sim-body">
+    <div class="emf-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>오른쪽 물질의 굴절률<output id="emf-n-out"></output><input id="emf-n" type="range" min="1" max="4" step="0.1" value="1.5" /></label>
+      <label>걸음<output id="emf-t-out"></output><input id="emf-t" type="range" min="0" max="760" step="1" value="0" /></label>
+    </div>
+    <button type="button" class="me-play" id="emf-play" aria-pressed="false">움직이기</button>
+    <div class="srs-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="왼쪽에서 오른쪽으로 가는 전기장과 자기장의 펄스와 경계"><g id="emf-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>되돌아온 전기장</span><strong id="emf-r"></strong></div>
+      <div><span>되돌아온 에너지</span><strong id="emf-e"></strong></div>
+      <div><span>오른쪽에서의 속력</span><strong id="emf-v"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"진공만"에서 움직이기를 누르자. 파란 전기장과 주황 자기장이 <strong>함께</strong> 간다.</li>
+      <li>"유리"에서는 일부가 뒤집혀 돌아오고, 넘어간 펄스는 좁고 느리다.</li>
+      <li>"규소"에서 돌아온 몫은 얼마나 커지나? 21장에서 식으로 구한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 440칸에서 패러데이의 법칙과 앙페르 · 맥스웰의 법칙을 번갈아 한 걸음씩 셈했다. 한 걸음에 빛이 진공에서 반 칸 간다. 되돌아온 값은 계산한 펄스에서 직접 쟀다.</p>
+</div>
+<style is:global>
+  #emf-sim svg { width: 100%; height: auto; display: block; }
+  #emf-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #emf-sim svg { min-width: 540px; } }
+  #emf-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #emf-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #emf-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #emf-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #emf-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #emf-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('emf-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('emf-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['n', 't'];
+    const box = root.querySelector('.emf-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['유리', [1.5, 0]], ['진공만', [1, 0]], ['물', [1.3, 0]], ['규소', [3.9, 0]]]);
+    let key = -1, F: [Float64Array, Float64Array][] = [], back = 0;
+    function upd() {
+      const n = val('n'), t = val('t'), N = 440, M = 230;
+      if (key !== n) { key = n; F = []; const E = new Float64Array(N), H = new Float64Array(N); for (let i = 0; i < N; i++) { E[i] = Math.exp(-(((i - 70) / 13) ** 2)); H[i] = Math.exp(-(((i + 0.75 - 70) / 13) ** 2)); } F.push([E.slice(), H.slice()]);
+        for (let s = 1; s <= 760; s++) { for (let i = 0; i < N - 1; i++) H[i] -= 0.5 * (E[i + 1] - E[i]); const e1 = E[N - 2]; for (let i = 1; i < N - 1; i++) E[i] -= 0.5 / (i < M ? 1 : n * n) * (H[i] - H[i - 1]); const k = (0.5 / n - 1) / (0.5 / n + 1), z = E[N - 1]; E[N - 1] = e1 + k * (E[N - 2] - z); F.push([E.slice(), H.slice()]); }
+        const E5 = F[500][0]; back = 0; for (let i = 0; i < M - 10; i++) if (Math.abs(E5[i]) > Math.abs(back)) back = E5[i]; }
+      $('n-out').textContent = num(n, 1); $('t-out').textContent = num(t); g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const vl = (x: number, a: number, b: number, c = 'var(--ink-3)', dash = '3 3') => add('line', { x1: x, x2: x, y1: a, y2: b, style: `stroke:${c};stroke-dasharray:${dash}` });
+      const arr = (x: number, y: number, u: number, v: number, c: string, w = 2) => { const a = Math.atan2(v - y, u - x); add('line', { x1: x, y1: y, x2: u, y2: v, style: `stroke:${c};stroke-width:${w}` }); if (Math.hypot(u - x, v - y) > 4) add('path', { d: `M${u} ${v}L${u - 8 * Math.cos(a + 0.45)} ${v - 8 * Math.sin(a + 0.45)}L${u - 8 * Math.cos(a - 0.45)} ${v - 8 * Math.sin(a - 0.45)}Z`, style: `fill:${c}` }); };
+      const X = (i: number) => 20 + i / N * 580, a = 82, Y = (v: number) => 135 - v * a; if (n > 1) add('rect', { x: X(M), y: 20, width: 600 - X(M), height: 210, style: 'fill:var(--accent-soft)' }); ax(20, 600, 135);
+      const [E, H] = F[t]; poly(Array.from(H, (v, i) => [X(i + 0.5), Y(v / Math.max(1, n > 1 ? 1.35 : 1))]), '#d9730d', 1.9, '6 3'); poly(Array.from(E, (v, i) => [X(i), Y(v / (n > 1 ? 1.35 : 1))]), 'var(--accent)', 2.6);
+      tx(26, 34, '파랑: 전기장, 주황 점선: 자기장(진공에서 크기가 같게 그림)'); tx(X(M / 2), 244, '진공', 'middle', 'big'); tx(X((M + N) / 2), 244, n > 1 ? `굴절률 ${num(n, 1)}` : '진공', 'middle', 'big');
+      const seen = t > 420; $('r').textContent = n === 1 ? '없다' : seen ? `${back < 0 ? '−' : ''}${num(Math.abs(back) * 100, 1)}%` : '아직 닿지 않았다'; $('e').textContent = n === 1 ? '없다' : seen ? `${num(back * back * 100, 1)}%` : '아직 닿지 않았다'; $('v').textContent = `빛의 ${num(100 / n)}%`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+    const pb = $('play'), ts = $('t') as HTMLInputElement; let run = 0, last = 0;
+    const stop = () => { cancelAnimationFrame(run); run = 0; pb.textContent = '움직이기'; pb.setAttribute('aria-pressed', 'false'); };
+    const tick = (now: number) => { let v = +ts.value + (now - last) / 1000 * 110; last = now; if (v >= +ts.max) { ts.value = ts.max; upd(); stop(); return; } ts.value = String(v); upd(); run = requestAnimationFrame(tick); };
+    pb.addEventListener('click', () => { if (run) { stop(); return; } if (+ts.value >= +ts.max) ts.value = ts.min; last = performance.now(); pb.textContent = '멈추기'; pb.setAttribute('aria-pressed', 'true'); run = requestAnimationFrame(tick); });
+    ts.addEventListener('pointerdown', () => { if (run) stop(); });
+  }
+</script>

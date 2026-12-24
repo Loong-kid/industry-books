@@ -1,0 +1,82 @@
+---
+// 전자기학 책: 두 성분을 더해 편광을 만들고 편광판에 통과시킨다.
+---
+<div class="sim" id="emg-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>편광 만들기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="emg-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>세로 성분의 크기(가로를 1로)<output id="emg-b-out"></output><input id="emg-b" type="range" min="0" max="1" step="0.05" value="1" /></label>
+      <label>세로 성분이 어긋난 정도(°)<output id="emg-d-out"></output><input id="emg-d" type="range" min="0" max="180" step="5" value="90" /></label>
+      <label>편광판의 각도(°)<output id="emg-p-out"></output><input id="emg-p" type="range" min="0" max="180" step="5" value="0" /></label>
+      <label>떨림의 위상(°)<output id="emg-t-out"></output><input id="emg-t" type="range" min="0" max="720" step="1" value="60" /></label>
+    </div>
+    <button type="button" class="me-play" id="emg-play" aria-pressed="false">움직이기</button>
+    <div class="srs-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="왼쪽은 정면에서 본 전기장의 자취, 오른쪽은 편광판의 각도에 따른 세기"><g id="emg-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>편광의 모양</span><strong id="emg-k"></strong></div>
+      <div><span>편광판을 지난 세기</span><strong id="emg-i"></strong></div>
+      <div><span>돌리며 잰 가장 어두운 값</span><strong id="emg-x"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"원"에서 움직이기를 누르고 편광판의 각도를 돌려 보자. 세기가 변하지 않는다.</li>
+      <li>"직선"에서는 편광판을 돌리면 <strong>완전히 어두워지는</strong> 각이 있다. 몇 도인가?</li>
+      <li>어긋남을 0°에서 180°까지 밀어 보자. 직선이 타원과 원을 거쳐 반대로 기운 직선이 된다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 완전히 편광된 한 가지 색의 빛, 이상적인 편광판이다. 세기는 들어온 빛을 100%로 잡았다.</p>
+</div>
+<style is:global>
+  #emg-sim svg { width: 100%; height: auto; display: block; }
+  #emg-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #emg-sim svg { min-width: 540px; } }
+  #emg-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #emg-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #emg-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #emg-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #emg-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #emg-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('emg-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('emg-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['b', 'd', 'p', 't'];
+    const box = root.querySelector('.emg-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['원', [1, 90, 0, 60]], ['직선', [1, 0, 0, 60]], ['타원', [0.6, 60, 0, 60]], ['가로 직선', [0, 0, 30, 60]]]);
+    function upd() {
+      const b = val('b'), d = val('d') * Math.PI / 180, p = val('p') * Math.PI / 180, t = val('t') * Math.PI / 180, I = (q: number) => (Math.cos(q) ** 2 + b * b * Math.sin(q) ** 2 + 2 * b * Math.cos(q) * Math.sin(q) * Math.cos(d)) / (1 + b * b);
+      $('b-out').textContent = num(b, 2); $('d-out').textContent = `${num(val('d'))}°`; $('p-out').textContent = `${num(val('p'))}°`; $('t-out').textContent = `${num(val('t'))}°`; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const vl = (x: number, a: number, b: number, c = 'var(--ink-3)', dash = '3 3') => add('line', { x1: x, x2: x, y1: a, y2: b, style: `stroke:${c};stroke-dasharray:${dash}` });
+      const arr = (x: number, y: number, u: number, v: number, c: string, w = 2) => { const a = Math.atan2(v - y, u - x); add('line', { x1: x, y1: y, x2: u, y2: v, style: `stroke:${c};stroke-width:${w}` }); if (Math.hypot(u - x, v - y) > 4) add('path', { d: `M${u} ${v}L${u - 8 * Math.cos(a + 0.45)} ${v - 8 * Math.sin(a + 0.45)}L${u - 8 * Math.cos(a - 0.45)} ${v - 8 * Math.sin(a - 0.45)}Z`, style: `fill:${c}` }); };
+      const cx = 140, cy = 128, k = 88; ax(30, 250, cy); add('line', { x1: cx, x2: cx, y1: 22, y2: 234, style: 'stroke:var(--ink-3)' }); add('line', { x1: cx - 112 * Math.cos(p), y1: cy + 112 * Math.sin(p), x2: cx + 112 * Math.cos(p), y2: cy - 112 * Math.sin(p), style: 'stroke:#d9730d;stroke-width:2;stroke-dasharray:6 4' });
+      const P: number[][] = []; for (let i = 0; i <= 90; i++) { const u = i / 45 * Math.PI; P.push([cx + k * Math.cos(u), cy - k * b * Math.cos(u - d)]); } poly(P, 'var(--ink-3)', 1.6); const ex = Math.cos(t), ey = b * Math.cos(t - d), pr = ex * Math.cos(p) + ey * Math.sin(p);
+      arr(cx, cy, cx + k * ex, cy - k * ey, 'var(--accent)', 2.8); arr(cx, cy, cx + k * pr * Math.cos(p), cy - k * pr * Math.sin(p), '#d9730d', 3); tx(cx, 262, '파랑: 전기장, 주황: 편광판을 지나는 몫', 'middle');
+      const X = (q: number) => 310 + q / 180 * 280, Y = (v: number) => 220 - v * 180; ax(310, 590, 220); poly(Array.from({ length: 91 }, (_, i) => [X(i * 2), Y(I(i * 2 * Math.PI / 180))]), 'var(--accent)', 2.4); dot(X(val('p')), Y(I(p)), 6, '#d9730d'); tx(310, 28, '지난 세기', 'start', 'big'); [0, 90, 180].forEach((q) => tx(X(q), 238, `${q}°`, q ? q > 90 ? 'end' : 'middle' : 'start')); tx(450, 262, '편광판의 각도', 'middle');
+      let lo = 1; for (let i = 0; i < 1800; i++) lo = Math.min(lo, I(i / 1800 * Math.PI)); const sd = Math.abs(Math.sin(d)); $('k').textContent = b === 0 || sd < 1e-6 ? '직선' : b === 1 && Math.abs(d - Math.PI / 2) < 1e-6 ? '원' : '타원'; $('i').textContent = `${num(I(p) * 100)}%`; $('x').textContent = `${num(lo * 100)}%`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+    const pb = $('play'), ts = $('t') as HTMLInputElement; let run = 0, last = 0;
+    const stop = () => { cancelAnimationFrame(run); run = 0; pb.textContent = '움직이기'; pb.setAttribute('aria-pressed', 'false'); };
+    const tick = (now: number) => { let v = +ts.value + (now - last) / 1000 * 120; last = now; if (v >= +ts.max) { ts.value = ts.max; upd(); stop(); return; } ts.value = String(v); upd(); run = requestAnimationFrame(tick); };
+    pb.addEventListener('click', () => { if (run) { stop(); return; } if (+ts.value >= +ts.max) ts.value = ts.min; last = performance.now(); pb.textContent = '멈추기'; pb.setAttribute('aria-pressed', 'true'); run = requestAnimationFrame(tick); });
+    ts.addEventListener('pointerdown', () => { if (run) stop(); });
+  }
+</script>

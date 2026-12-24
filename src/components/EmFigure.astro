@@ -1,0 +1,123 @@
+---
+// 전자기학 책의 그림. 모두 개념도이고 wave 의 곡선은 식으로 그렸다. 주황 = 양전하 · 자기장, 파랑 = 음전하 · 전기장 (계산기와 같은 색).
+interface Props { mode: 'map' | 'flux' | 'slab' | 'gap' | 'wave' | 'wire' }
+const { mode } = Astro.props;
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="emf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const C = (x: number, y: number, r: number, c: string) => `<circle class="${c}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'emf-ln') => `<line class="${c}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+const head = (x1: number, y1: number, x2: number, y2: number, c = 'emf-ah') => {
+  const a = Math.atan2(y2 - y1, x2 - x1), p = (s: number) => `${(x2 - 8 * Math.cos(a + 0.45 * s)).toFixed(1)} ${(y2 - 8 * Math.sin(a + 0.45 * s)).toFixed(1)}`;
+  return `<path class="${c}" d="M${x2.toFixed(1)} ${y2.toFixed(1)} L${p(1)} L${p(-1)} Z"/>`;
+};
+const arrow = (x1: number, y1: number, x2: number, y2: number, c = 'emf-ln', h = 'emf-ah') => L(x1, y1, x2, y2, c) + head(x1, y1, x2, y2, h);
+const path = (P: number[][], c: string) => `<path class="${c}" d="${P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ')}"/>`;
+const Q = (x: number, y: number, s: '+' | '−', r = 8) => C(x, y, r, s === '+' ? 'emf-pt' : 'emf-ir') + `<text class="emf-q" x="${x.toFixed(1)}" y="${(y + r * 0.55).toFixed(1)}" text-anchor="middle" style="font-size:${r * 1.7}px">${s}</text>`;
+const E = (x1: number, y1: number, x2: number, y2: number) => arrow(x1, y1, x2, y2, 'emf-acc', 'emf-ha');
+const B = (x1: number, y1: number, x2: number, y2: number) => arrow(x1, y1, x2, y2, 'emf-hot', 'emf-hh');
+let svg = '', vb = '0 0 640 240', aria = '', cap = '';
+
+if (mode === 'map') {
+  vb = '0 0 640 330'; aria = '전하는 전기장을 만들고 전류는 자기장을 만들며, 변하는 자기장은 전기장을, 변하는 전기장은 자기장을 만든다. 두 장은 전하를 민다';
+  svg += R(20, 40, 150, 58, 'emf-box') + T(95, 66, '전하', 'b', 'middle') + T(95, 86, '가만히 있어도 된다', 'xs', 'middle') + R(20, 182, 150, 58, 'emf-box') + T(95, 208, '전류', 'b', 'middle') + T(95, 228, '흐르는 전하', 'xs', 'middle');
+  svg += R(300, 40, 140, 58, 'emf-key') + T(370, 74, '전기장 E', 'b', 'middle') + R(300, 182, 140, 58, 'emf-hotbox') + T(370, 216, '자기장 B', 'b', 'middle');
+  svg += E(174, 69, 295, 69) + T(234, 60, '솟아난다', 'sm', 'middle') + B(174, 211, 295, 211) + T(234, 202, '감아 돈다', 'sm', 'middle');
+  svg += B(345, 102, 345, 178) + T(336, 134, '변하는 E가', 'sm', 'end') + T(336, 151, 'B를 만든다', 'sm', 'end') + E(395, 178, 395, 102) + T(404, 134, '변하는 B가', 'sm') + T(404, 151, 'E를 만든다', 'sm');
+  svg += R(500, 106, 128, 68, 'emf-o') + T(564, 134, '전하를 민다', 'b', 'middle') + T(564, 156, 'F = q(E + v × B)', 'xs', 'middle') + E(444, 69, 530, 102) + B(444, 211, 530, 178);
+  svg += T(20, 274, '위 화살표: 가우스', 'sm') + T(190, 274, '아래 화살표: 앙페르', 'sm') + T(20, 298, '가운데 두 화살표: 맥스웰의 항과 패러데이', 'sm') + T(20, 320, '자기장이 솟아나는 상자는 없다: 홀극 없음', 'sm') + R(330, 256, 298, 62, 'emf-band') + T(479, 282, '가운데 고리만 남겨도 스스로 돈다', 'b', 'middle') + T(479, 304, '전하도 전류도 없는 곳을 가는 것이 빛이다', 'sm', 'middle');
+  cap = '맥스웰 방정식 네 줄과 힘 한 줄이다. 전하가 장을 만들고 장이 전하를 민다. 두 장은 변할 때 서로를 만든다.';
+} else if (mode === 'flux') {
+  vb = '0 0 640 268'; aria = '거리가 두 배가 되면 같은 화살표들이 네 배의 넓이를 지나고, 닫힌 면 밖의 전하에서 온 화살표는 들어온 만큼 나간다';
+  const cx = 50, cy = 124, g = (x: number, h: number, n: number) => { let s = ''; const w = h * 0.45; const p = (u: number, v: number) => [x + (u - 0.5) * w, cy + (v - 0.5) * h - (u - 0.5) * h * 0.3]; s += `<path class="emf-pane" d="M${p(0, 0).join(' ')} L${p(1, 0).join(' ')} L${p(1, 1).join(' ')} L${p(0, 1).join(' ')} Z"/>`; for (let i = 1; i < n; i++) { const a = p(i / n, 0), b = p(i / n, 1), c = p(0, i / n), d = p(1, i / n); s += L(a[0], a[1], b[0], b[1]) + L(c[0], c[1], d[0], d[1]); } return s; };
+  svg += g(165, 66, 1) + g(280, 132, 2);
+  for (const [u, v] of [[0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]]) { const y = (v - 0.5) * 132 - (u - 0.5) * 132 * 0.3, x = 280 + (u - 0.5) * 59.4; const k = 1.16; svg += E(cx, cy, cx + (x - cx) * k, cy + y * k); }
+  svg += Q(cx, cy, '+', 11) + T(165, 220, '거리 r', 'sm', 'middle') + T(165, 239, '넓이 1, 장 4', 'b', 'middle') + T(280, 220, '거리 2r', 'sm', 'middle') + T(280, 239, '넓이 4, 장 1', 'b', 'middle') + T(222, 260, '곱은 둘 다 4', 'sm', 'middle');
+  const ex = 392, ey = 124, ox = 530, rr = 58; svg += L(362, 14, 362, 254, 'emf-gr') + `<circle class="emf-pane" cx="${ox}" cy="${ey}" r="${rr}"/>`;
+  for (const a of [-0.3, -0.1, 0.1, 0.3]) { svg += E(ex, ey, ex + 232 * Math.cos(a), ey + 232 * Math.sin(a)); const d = ox - ex, h = d * Math.sin(Math.abs(a)), m = Math.sqrt(rr * rr - h * h), t0 = d * Math.cos(a) - m, t1 = d * Math.cos(a) + m; svg += C(ex + t0 * Math.cos(a), ey + t0 * Math.sin(a), 4, 'emf-pt') + C(ex + t1 * Math.cos(a), ey + t1 * Math.sin(a), 4, 'emf-fe'); }
+  svg += Q(ex, ey, '+', 11) + T(505, 232, '들어온 넷이 그대로 나간다', 'b', 'middle') + T(505, 256, '밖의 전하는 합이 0', 'sm', 'middle');
+  cap = '왼쪽: 화살표 네 개가 지나는 넓이는 네 배가 되고 장은 4분의 1이 된다. 오른쪽: 닫힌 면 밖의 전하에서 온 화살표는 들어온 만큼 나간다.';
+} else if (mode === 'slab') {
+  vb = '0 0 640 268'; aria = '바깥 장 속의 유리판에서 원자마다 쌍극자가 되고, 안쪽은 지워져 양 겉면에만 전하가 남는다';
+  const x0 = 170, w = 220; svg += R(x0, 24, w, 176, 'emf-o', 2);
+  for (let j = 0; j < 4; j++) for (let i = 0; i < 5; i++) { const x = x0 + 22 + i * 44, y = 48 + j * 43; svg += `<ellipse class="emf-atom" cx="${x}" cy="${y}" rx="20" ry="14"/>` + Q(x - 11, y, '−', 6) + Q(x + 11, y, '+', 6); }
+  for (const y of [48, 91, 134, 177]) svg += E(60, y, 150, y) + E(410, y, 500, y);
+  svg += T(105, 34, '바깥 장', 'b', 'middle') + T(455, 34, '바깥 장', 'b', 'middle');
+  svg += T(x0, 222, '왼쪽 겉면에 −', 'b', 'middle') + T(x0 + w, 222, '오른쪽 겉면에 +', 'b', 'middle') + E(x0 + w - 26, 246, x0 + 26, 246) + T(x0 + w / 2, 263, '겉면의 전하가 만드는 반대쪽 장', 'sm', 'middle');
+  svg += R(516, 56, 114, 116, 'emf-band') + T(573, 82, '안쪽은', 'sm', 'middle') + T(573, 104, '+와 −가', 'sm', 'middle') + T(573, 126, '이웃끼리', 'sm', 'middle') + T(573, 150, '지워진다', 'b', 'middle');
+  cap = '어긋난 거리는 크게 부풀렸다. 실제로는 원자 크기의 만분의 1도 되지 않는 것이 보통이다.';
+} else if (mode === 'gap') {
+  vb = '0 0 640 262'; aria = '같은 고리를 테두리로 하는 두 면. 평평한 면은 전선이 뚫고, 부풀린 면은 두 판 사이를 지나 전선이 뚫지 않는다';
+  const y = 116; svg += L(20, y, 330, y, 'emf-lv') + L(330, 46, 330, 186, 'emf-lv') + L(430, 46, 430, 186, 'emf-lv') + L(430, y, 620, y, 'emf-lv');
+  svg += path(Array.from({ length: 41 }, (_, i) => { const t = -Math.PI / 2 + i / 40 * Math.PI; return [140 + 240 * Math.cos(t), y + 92 * Math.sin(t) ]; }), 'emf-bag');
+  svg += `<ellipse class="emf-pane" cx="140" cy="${y}" rx="20" ry="92"/><ellipse class="emf-loop" cx="140" cy="${y}" rx="20" ry="92"/>`;
+  svg += L(20, y, 140, y, 'emf-lv') + C(140, y, 5, 'emf-pt') + arrow(40, y - 14, 92, y - 14) + T(66, y - 24, '전류 I', 'b', 'middle') + arrow(540, y - 14, 592, y - 14) + T(566, y - 24, '전류 I', 'b', 'middle');
+  for (const d of [-54, -26, 26, 54]) svg += E(338, y + d, 422, y + d);
+  for (const d of [-60, -40, -20, 0, 20, 40, 60]) svg += Q(322, y + d, '+', 5.5) + Q(438, y + d, '−', 5.5);
+  svg += T(140, 232, '평평한 면: 전선이 뚫는다', 'b', 'middle') + T(140, 252, 'I', 'sm', 'middle') + T(400, 232, '부풀린 면: 판 사이를 지난다', 'b', 'middle') + T(400, 252, '0. 대신 커지는 전기장이 뚫는다', 'sm', 'middle') + T(380, 34, '커지는 E', 'b', 'middle');
+  cap = '주황 고리는 하나인데 그 고리를 테두리로 하는 면은 여럿이다. 회색 점선이 주머니처럼 부풀린 면이다.';
+} else if (mode === 'wave') {
+  vb = '0 0 640 270'; aria = '전기장은 위아래로, 자기장은 앞뒤로 흔들리며 둘이 함께 커지고 함께 0이 되면서 오른쪽으로 나아간다';
+  const x0 = 50, y0 = 132, N = 120, len = 470, X = (u: number) => x0 + u * len, S = (u: number) => Math.sin(u * 2 * Math.PI * 1.5);
+  const e = (u: number) => [X(u), y0 - 84 * S(u)], b = (u: number) => [X(u) - 44 * S(u), y0 + 40 * S(u)];
+  svg += arrow(30, y0, 580, y0) + T(590, y0 + 4, '방향 k', 'b');
+  for (let i = 1; i < 36; i++) { const u = i / 36; if (Math.abs(S(u)) < 0.12) continue; const p = e(u), q = b(u); svg += L(X(u), y0, q[0], q[1], 'emf-hot" style="stroke-width:1;opacity:.6') + L(X(u), y0, p[0], p[1], 'emf-acc" style="stroke-width:1;opacity:.6'); }
+  svg += path(Array.from({ length: N + 1 }, (_, i) => b(i / N)), 'emf-pe') + path(Array.from({ length: N + 1 }, (_, i) => e(i / N)), 'emf-pr');
+  const u1 = 1 / 6, u5 = 5 / 6; svg += E(X(u1), y0, X(u1), y0 - 84) + B(X(u1), y0, X(u1) - 44, y0 + 40) + E(X(u5), y0, X(u5), y0 - 84) + B(X(u5), y0, X(u5) - 44, y0 + 40);
+  svg += T(X(u1) + 8, y0 - 88, '전기장 E', 'b') + T(X(u1) - 50, y0 + 58, '자기장 B', 'b', 'middle');
+  for (const u of [1 / 3, 2 / 3]) svg += C(X(u), y0, 4.5, 'emf-fe'); svg += L(X(1 / 3), y0 + 4, X(1 / 3), 238, 'emf-gh') + L(X(2 / 3), y0 + 4, X(2 / 3), 238, 'emf-gh') + T(X(0.5), 256, '두 장이 함께 0이 되는 곳', 'sm', 'middle');
+  cap = '파랑은 위아래로 흔들리는 전기장, 주황은 앞뒤로 흔들리는 자기장이다(비스듬히 본 그림). 화살표는 그 자리의 장의 크기일 뿐 무엇인가 그만큼 움직인다는 뜻이 아니다.';
+} else if (mode === 'wire') {
+  vb = '0 0 640 292'; aria = '전선에 서서 보면 전선은 중성이고 자기의 힘이 끌며, 달리는 전자와 함께 보면 원자핵 줄이 촘촘해져 전기의 힘이 끈다';
+  const row = (x: number, y: number, n: number, d: number, s: '+' | '−') => Array.from({ length: n }, (_, i) => Q(x + 150 + (i - (n - 1) / 2) * d, y, s, 8)).join('');
+  const side = (x: number, t: string) => T(x + 150, 24, t, 'b', 'middle') + R(x, 40, 300, 88, 'emf-o', 10);
+  svg += side(10, '전선에 서서 보면') + row(10, 64, 9, 30, '+') + row(10, 104, 9, 30, '−') + arrow(122, 121, 198, 121) + Q(160, 196, '−', 11) + arrow(178, 196, 236, 196) + T(242, 200, 'v', 'b') + B(160, 182, 160, 142) + T(152, 166, '자기의 힘', 'b', 'end');
+  svg += T(160, 232, '간격이 같아 중성이다', 'sm', 'middle') + T(160, 252, '전기장은 없고 자기장만 있다', 'sm', 'middle');
+  svg += side(330, '전자와 함께 달리며 보면') + row(330, 64, 13, 22, '+') + row(330, 104, 7, 40, '−') + arrow(518, 82, 442, 82) + Q(480, 196, '−', 11) + T(498, 200, '멈춰 있다', 'b') + E(480, 182, 480, 142) + T(472, 166, '전기의 힘', 'b', 'end');
+  svg += T(480, 232, '원자핵의 줄은 짧아져 촘촘하고', 'sm', 'middle') + T(480, 252, '전자의 줄은 성겨서 전선이 양으로 보인다', 'sm', 'middle') + T(320, 282, '끌려간다는 사실은 같다. 이름만 다르다', 'b', 'middle');
+  cap = '간격의 차이는 엄청나게 부풀렸다. 가정용 전선에서 실제 차이는 10²⁵분의 1쯤이다.';
+}
+---
+<figure class="em-fig">
+  <div class="emf-wrap"><svg viewBox={vb} role="img" aria-label={aria}><Fragment set:html={svg} /></svg></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .em-fig { margin: 1.8rem 0; padding: 1rem 1.1rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .em-fig svg { display: block; width: 100%; height: auto; }
+  .emf-wrap { overflow-x: auto; }
+  @media (max-width: 640px) { .em-fig svg { min-width: 560px; } }
+  .em-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .emf-t { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+  .emf-t.b { font-weight: 700; }
+  .emf-t.sm { font-size: 11.5px; fill: var(--ink-2); }
+  .emf-t.xs { font-size: 10.5px; fill: var(--ink-2); }
+  .emf-box { fill: var(--bg); stroke: var(--ink-3); }
+  .emf-key { fill: var(--accent-soft); stroke: var(--accent); }
+  .emf-hotbox { fill: color-mix(in srgb, #d9730d 14%, var(--bg)); stroke: #d9730d; }
+  .emf-band { fill: var(--accent-soft); }
+  .emf-o { fill: var(--surface-2); stroke: var(--ink-3); }
+  .emf-ir { fill: var(--accent); }
+  .emf-fe { fill: var(--ink-2); }
+  .emf-pt { fill: #d9730d; }
+  .emf-bar { fill: var(--accent); opacity: .55; }
+  .emf-well { fill: none; stroke: var(--ink-2); stroke-width: 2; }
+  .emf-well.a { stroke: var(--accent); }
+  .emf-pr { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linejoin: round; }
+  .emf-pr.dash { stroke-dasharray: 5 4; stroke-width: 1.8; }
+  .emf-ev { stroke: #d9730d; stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .emf-gr { stroke: var(--line); }
+  .emf-gh { stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .emf-lv { stroke: var(--ink); stroke-width: 2.4; }
+  .emf-ln { stroke: var(--ink-3); stroke-width: 1.4; }
+  .emf-ah { fill: var(--ink-3); }
+  .emf-hot { stroke: #d9730d; stroke-width: 2; }
+  .emf-hh { fill: #d9730d; }
+  .emf-acc { stroke: var(--accent); stroke-width: 2; }
+  .emf-ha { fill: var(--accent); }
+  .emf-q { font-family: var(--sans); font-weight: 700; fill: var(--bg); }
+  .emf-pane { fill: var(--ink-3); fill-opacity: .16; stroke: var(--ink-2); stroke-width: 1.4; }
+  .emf-atom { fill: var(--bg); stroke: var(--ink-3); }
+  .emf-bag { fill: var(--ink-3); fill-opacity: .1; stroke: var(--ink-2); stroke-width: 1.6; stroke-dasharray: 5 4; }
+  .emf-loop { fill: none; stroke: #d9730d; stroke-width: 3; }
+  .emf-pe { fill: none; stroke: #d9730d; stroke-width: 2.6; }
+</style>

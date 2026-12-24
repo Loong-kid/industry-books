@@ -1,0 +1,81 @@
+---
+// 전자기학 책: 코일을 지나는 자석이 만드는 전압을 그린다.
+---
+<div class="sim" id="emd-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>코일을 지나는 자석</h4>
+  </div>
+  <div class="sim-body">
+    <div class="emd-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>자석의 빠르기(m/s)<output id="emd-v-out"></output><input id="emd-v" type="range" min="0.5" max="5" step="0.1" value="1" /></label>
+      <label>감은 수<output id="emd-n-out"></output><input id="emd-n" type="range" min="10" max="200" step="10" value="100" /></label>
+      <label>시간(밀리초)<output id="emd-t-out"></output><input id="emd-t" type="range" min="-100" max="100" step="0.5" value="-100" /></label>
+    </div>
+    <button type="button" class="me-play" id="emd-play" aria-pressed="false">움직이기</button>
+    <div class="srs-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="왼쪽은 코일을 지나는 자석, 오른쪽은 시간에 따른 전압"><g id="emd-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>가장 높은 전압</span><strong id="emd-p"></strong></div>
+      <div><span>첫 봉우리의 넓이</span><strong id="emd-s"></strong></div>
+      <div><span>지금의 전압</span><strong id="emd-w"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"1m/s"에서 움직이기를 누르자. 다가올 때와 멀어질 때 전압의 부호가 반대다.</li>
+      <li>"5m/s"로 바꾸면 다섯 배 높고 다섯 배 짧다. <strong>넓이는 그대로다.</strong></li>
+      <li>자석이 한가운데를 지날 때 전압은 0이다. 꿴 자기장이 가장 많지만 변하지 않는 순간이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 자석은 세기 1A·m²(네오디뮴 약 1cm³)의 점, 코일은 반지름 2cm의 얇은 고리다. 유도 전류가 자석을 늦추는 효과는 뺐다.</p>
+</div>
+<style is:global>
+  #emd-sim svg { width: 100%; height: auto; display: block; }
+  #emd-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #emd-sim svg { min-width: 540px; } }
+  #emd-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #emd-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #emd-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #emd-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #emd-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #emd-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('emd-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('emd-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['v', 'n', 't'];
+    const box = root.querySelector('.emd-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['1m/s', [1, 100, -100]], ['5m/s', [5, 100, -100]], ['0.5m/s', [0.5, 100, -100]], ['감은 수 두 배', [1, 200, -100]]]);
+    function upd() {
+      const v = val('v'), n = val('n'), t = val('t'), R = 0.02, F0 = 1.25664e-6 / (2 * R) * n, em = (s: number) => { const x = v * s / 1000 / R; return F0 * 3 * x * (1 + x * x) ** -2.5 * v / R; };
+      $('v-out').textContent = `${num(v, 1)}m/s`; $('n-out').textContent = `${num(n)}번`; $('t-out').textContent = `${num(t)}ms`; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const vl = (x: number, a: number, b: number, c = 'var(--ink-3)', dash = '3 3') => add('line', { x1: x, x2: x, y1: a, y2: b, style: `stroke:${c};stroke-dasharray:${dash}` });
+      const arr = (x: number, y: number, u: number, v: number, c: string, w = 2) => { const a = Math.atan2(v - y, u - x); add('line', { x1: x, y1: y, x2: u, y2: v, style: `stroke:${c};stroke-width:${w}` }); if (Math.hypot(u - x, v - y) > 4) add('path', { d: `M${u} ${v}L${u - 8 * Math.cos(a + 0.45)} ${v - 8 * Math.sin(a + 0.45)}L${u - 8 * Math.cos(a - 0.45)} ${v - 8 * Math.sin(a - 0.45)}Z`, style: `fill:${c}` }); };
+      const cy = 135, z = Math.max(-0.11, Math.min(0.11, v * t / 1000)), y = cy + z * 1050; add('ellipse', { cx: 105, cy, rx: 48, ry: 13, style: 'fill:none;stroke:#d9730d;stroke-width:4' });
+      add('rect', { x: 93, y: y - 15, width: 24, height: 15, style: 'fill:var(--accent)' }); add('rect', { x: 93, y, width: 24, height: 15, style: 'fill:var(--ink-3)' }); add('path', { d: `M57 ${cy}A48 13 0 0 0 153 ${cy}`, style: 'fill:none;stroke:#d9730d;stroke-width:4' }); tx(105, 262, '떨어지는 자석과 코일', 'middle');
+      const X = (s: number) => 400 + s * 1.95, pk = em(1000 * R / v / 2), top = [0.1, 0.2, 0.5, 1, 2].find((q) => q >= pk) ?? 2, Y = (e: number) => cy + e / top * 100; ax(205, 598, cy); vl(X(0), 25, 245);
+      const D: number[][] = []; for (let s = -100; s <= 100; s += 0.5) D.push([X(s), Y(em(s))]); poly(D, 'var(--accent)', 2.4); dot(X(t), Y(em(t)), 5, '#d9730d'); tx(212, 30, `+${num(top, 1)}V`); tx(212, 246, `−${num(top, 1)}V`); tx(X(-100), 262, '−100ms'); tx(X(100), 262, '100ms', 'end'); tx(X(0) + 6, 30, '한가운데'); 
+      $('p').textContent = `${num(pk, 2)}V`; $('s').textContent = `${num(F0 * (1 - (1 + (v * 0.1 / R) ** 2) ** -1.5) * 1000, 2)}mV·s`; $('w').textContent = `${num(-em(t), 3)}V`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+    const pb = $('play'), ts = $('t') as HTMLInputElement; let run = 0, last = 0;
+    const stop = () => { cancelAnimationFrame(run); run = 0; pb.textContent = '움직이기'; pb.setAttribute('aria-pressed', 'false'); };
+    const tick = (now: number) => { let v = +ts.value + (now - last) / 1000 * 45; last = now; if (v >= +ts.max) { ts.value = ts.max; upd(); stop(); return; } ts.value = String(v); upd(); run = requestAnimationFrame(tick); };
+    pb.addEventListener('click', () => { if (run) { stop(); return; } if (+ts.value >= +ts.max) ts.value = ts.min; last = performance.now(); pb.textContent = '멈추기'; pb.setAttribute('aria-pressed', 'true'); run = requestAnimationFrame(tick); });
+    ts.addEventListener('pointerdown', () => { if (run) stop(); });
+  }
+</script>

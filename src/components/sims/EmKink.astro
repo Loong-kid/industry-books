@@ -1,0 +1,79 @@
+---
+// 전자기학 책: 갑자기 멈춘 전하의 전기력선이 꺾이는 모습을 그린다.
+---
+<div class="sim" id="emm-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>멈춘 전하의 꺾인 선</h4>
+  </div>
+  <div class="sim-body">
+    <div class="emm-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>멈추기 전의 빠르기(빛의 %)<output id="emm-v-out"></output><input id="emm-v" type="range" min="10" max="50" step="1" value="30" /></label>
+      <label>멈추는 데 걸린 시간(나노초)<output id="emm-s-out"></output><input id="emm-s" type="range" min="0.2" max="2" step="0.1" value="0.5" /></label>
+      <label>멈춘 뒤의 시간(나노초)<output id="emm-t-out"></output><input id="emm-t" type="range" min="0" max="10" step="0.02" value="5" /></label>
+    </div>
+    <button type="button" class="me-play" id="emm-play" aria-pressed="false">움직이기</button>
+    <div class="srs-scroll"><svg viewBox="0 0 620 320" role="img" aria-label="멈춘 전하에서 퍼져 나가는 껍질과 그 속에서 꺾인 전기력선"><g id="emm-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>껍질의 반지름</span><strong id="emm-r"></strong></div>
+      <div><span>옆 방향에서 꺾인 정도</span><strong id="emm-k"></strong></div>
+      <div><span>바깥 선이 가리키는 곳</span><strong id="emm-d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"보통"에서 움직이기를 누르자. 바깥의 선은 전하가 <strong>계속 갔더라면</strong> 있었을 자리를 가리킨다.</li>
+      <li>"급하게 멈춤"에서는 껍질이 얇고 더 심하게 꺾인다. 가속이 클수록 빛이 세다.</li>
+      <li>가던 방향의 선은 꺾이지 않는다. 그쪽으로는 빛이 나가지 않는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 전하가 빛보다 훨씬 느릴 때의 그림이다. 빠르면 전기력선이 옆으로 몰리고 빛도 앞으로 쏠리는데 여기서는 뺐다. 빛은 1나노초에 30cm를 간다.</p>
+</div>
+<style is:global>
+  #emm-sim svg { width: 100%; height: auto; display: block; }
+  #emm-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #emm-sim svg { min-width: 540px; } }
+  #emm-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #emm-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #emm-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #emm-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #emm-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #emm-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('emm-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('emm-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['v', 's', 't'];
+    const box = root.querySelector('.emm-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['보통', [30, 0.5, 1.5]], ['급하게 멈춤', [30, 0.2, 1.5]], ['천천히 멈춤', [30, 2, 1.5]], ['빠르던 전하', [50, 0.5, 1.5]]]);
+    function upd() {
+      const v = val('v') / 100, s = val('s'), t = val('t'), k = 27, cx = 270, cy = 160, r1 = k * t, r2 = k * (t + s), D = v * k * (t + s / 2); $('v-out').textContent = `${num(v * 100)}%`; $('s-out').textContent = `${num(s, 1)}ns`; $('t-out').textContent = `${num(t, 1)}ns`; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const vl = (x: number, a: number, b: number, c = 'var(--ink-3)', dash = '3 3') => add('line', { x1: x, x2: x, y1: a, y2: b, style: `stroke:${c};stroke-dasharray:${dash}` });
+      const arr = (x: number, y: number, u: number, v: number, c: string, w = 2) => { const a = Math.atan2(v - y, u - x); add('line', { x1: x, y1: y, x2: u, y2: v, style: `stroke:${c};stroke-width:${w}` }); if (Math.hypot(u - x, v - y) > 4) add('path', { d: `M${u} ${v}L${u - 8 * Math.cos(a + 0.45)} ${v - 8 * Math.sin(a + 0.45)}L${u - 8 * Math.cos(a - 0.45)} ${v - 8 * Math.sin(a - 0.45)}Z`, style: `fill:${c}` }); };
+      add('circle', { cx, cy, r: r2, style: 'fill:color-mix(in srgb, #d9730d 16%, var(--bg));stroke:none' }); add('circle', { cx, cy, r: r1, style: 'fill:var(--bg);stroke:none' });
+      for (let i = 0; i < 24; i++) { const q = (i + 0.0) / 24 * 2 * Math.PI, c = Math.cos(q), z = Math.sin(q), b = D * c, u = -b + Math.sqrt(Math.max(0, b * b - D * D + r2 * r2)), px = cx + r1 * c, py = cy + r1 * z, ox = cx + D + u * c, oy = cy + u * z; poly([[cx, cy], [px, py]], 'var(--accent)', 1.7); poly([[px, py], [ox, oy]], '#d9730d', 2.6); poly([[ox, oy], [ox + 700 * c, oy + 700 * z]], 'var(--ink-3)', 1.2); }
+      add('rect', { x: -100, y: -200, width: 1, height: 1 }); dot(cx, cy, 7, 'var(--accent)'); add('circle', { cx: cx + D, cy, r: 7, style: 'fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:3 2' });
+      add('rect', { x: 6, y: 296, width: 420, height: 20, style: 'fill:var(--bg);opacity:.85' }); tx(12, 310, '파랑: 멈춘 전하의 선, 주황: 꺾인 껍질(빛), 회색: 아직 모르는 바깥'); $('r').textContent = `${num(0.3 * t, 2)}m`; $('k').textContent = `곧은 몫의 ${num(v * (t + s / 2) / s, 1)}배`; $('d').textContent = `${num(0.3 * v * (t + s / 2), 2)}m 앞`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+    const pb = $('play'), ts = $('t') as HTMLInputElement; let run = 0, last = 0;
+    const stop = () => { cancelAnimationFrame(run); run = 0; pb.textContent = '움직이기'; pb.setAttribute('aria-pressed', 'false'); };
+    const tick = (now: number) => { let v = +ts.value + (now - last) / 1000 * 1.6; last = now; if (v >= +ts.max) { ts.value = ts.max; upd(); stop(); return; } ts.value = String(v); upd(); run = requestAnimationFrame(tick); };
+    pb.addEventListener('click', () => { if (run) { stop(); return; } if (+ts.value >= +ts.max) ts.value = ts.min; last = performance.now(); pb.textContent = '멈추기'; pb.setAttribute('aria-pressed', 'true'); run = requestAnimationFrame(tick); });
+    ts.addEventListener('pointerdown', () => { if (run) stop(); });
+  }
+</script>

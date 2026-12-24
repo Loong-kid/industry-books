@@ -1,0 +1,78 @@
+---
+// 전자기학 책: 접지한 철사로 두른 철망 속에 남는 장을 셈한다.
+---
+<div class="sim" id="emb-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>철망은 얼마나 막나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="emb-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>철사의 수<output id="emb-n-out"></output><input id="emb-n" type="range" min="0" max="48" step="1" value="12" /></label>
+      <label>철사의 굵기(철망 반지름의 %)<output id="emb-r-out"></output><input id="emb-r" type="range" min="0.2" max="5" step="0.1" value="0.5" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 320" role="img" aria-label="고른 전기장 속에 놓인 둥근 철망과 등전위선"><g id="emb-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>가운데에 남은 장</span><strong id="emb-e"></strong></div>
+      <div><span>어림식의 값</span><strong id="emb-f"></strong></div>
+      <div><span>철사 사이의 간격(반지름의)</span><strong id="emb-g"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"12가닥, 가는 철사"에서 3분의 1이 남는다. 촘촘해 보이는데도 그렇다.</li>
+      <li>가닥을 24로 늘려 보자. 새는 몫이 <strong>절반쯤</strong>으로 줄 뿐이다.</li>
+      <li>가닥은 그대로 두고 굵기만 키워 보자. 굵기의 몫이 뜻밖에 크다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 종이에 직각으로 끝없이 긴 철사를 선전하로 보고, 철사마다 전위가 0이 되도록 전하를 풀었다. 정지한 장이고 물결의 효과는 없다. 철사가 서로 닿을 만큼 굵으면 어림이 나빠진다.</p>
+</div>
+<style is:global>
+  #emb-sim svg { width: 100%; height: auto; display: block; }
+  #emb-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #emb-sim svg { min-width: 540px; } }
+  #emb-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #emb-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #emb-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #emb-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #emb-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #emb-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('emb-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('emb-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['n', 'r'];
+    const box = root.querySelector('.emb-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['12가닥, 가는 철사', [12, 0.5]], ['24가닥', [24, 0.5]], ['12가닥, 굵은 철사', [12, 4]], ['철망 없음', [0, 0.5]]]);
+    function upd() {
+      const n = val('n'), rw = val('r') / 100; $('n-out').textContent = `${n}가닥`; $('r-out').textContent = `${num(rw * 100, 1)}%`; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const dot = (x: number, y: number, r: number, c: string) => add('circle', { cx: x, cy: y, r, style: `fill:${c}` });
+      const vl = (x: number, a: number, b: number, c = 'var(--ink-3)', dash = '3 3') => add('line', { x1: x, x2: x, y1: a, y2: b, style: `stroke:${c};stroke-dasharray:${dash}` });
+      const arr = (x: number, y: number, u: number, v: number, c: string, w = 2) => { const a = Math.atan2(v - y, u - x); add('line', { x1: x, y1: y, x2: u, y2: v, style: `stroke:${c};stroke-width:${w}` }); if (Math.hypot(u - x, v - y) > 4) add('path', { d: `M${u} ${v}L${u - 8 * Math.cos(a + 0.45)} ${v - 8 * Math.sin(a + 0.45)}L${u - 8 * Math.cos(a - 0.45)} ${v - 8 * Math.sin(a - 0.45)}Z`, style: `fill:${c}` }); };
+      const P = Array.from({ length: n }, (_, i) => { const t = 2 * Math.PI * (i + 0.5) / n; return [Math.cos(t), Math.sin(t)]; });
+      const A = P.map((p, i) => [...P.map((q, j) => -Math.log(i === j ? rw : Math.hypot(p[0] - q[0], p[1] - q[1]))), -p[1]]);
+      for (let i = 0; i < n; i++) { let p = i; for (let j = i; j < n; j++) if (Math.abs(A[j][i]) > Math.abs(A[p][i])) p = j; [A[i], A[p]] = [A[p], A[i]]; for (let j = i + 1; j < n; j++) { const f = A[j][i] / A[i][i]; for (let k = i; k <= n; k++) A[j][k] -= f * A[i][k]; } }
+      const q: number[] = Array(n).fill(0); for (let i = n - 1; i >= 0; i--) { let s = A[i][n]; for (let k = i + 1; k < n; k++) s -= A[i][k] * q[k]; q[i] = s / A[i][i]; }
+      const V = (x: number, y: number) => { let v = y; for (let i = 0; i < n; i++) v -= q[i] * Math.log(Math.max(rw, Math.hypot(x - P[i][0], y - P[i][1]))); return v; };
+      const cx = 310, cy = 160, k = 95, W = 124, H = 64, G: number[][] = []; for (let j = 0; j <= H; j++) { G.push([]); for (let i = 0; i <= W; i++) G[j].push(V((i * 5 - cx) / k, (cy - j * 5) / k)); }
+      for (let L = -8; L <= 8; L++) { const lv = L * 0.2 + 0.0001; let d = ''; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const a = G[j][i], b = G[j][i + 1], c = G[j + 1][i + 1], e = G[j + 1][i], X: string[] = [], c1 = (u: number, v: number, x: number, y: number, dx: number, dy: number) => { if ((u > lv) !== (v > lv)) { const t = (lv - u) / (v - u); X.push(`${(x + dx * t) * 5} ${(y + dy * t) * 5}`); } }; c1(a, b, i, j, 1, 0); c1(b, c, i + 1, j, 0, 1); c1(e, c, i, j + 1, 1, 0); c1(a, e, i, j, 0, 1); if (X.length >= 2) d += `M${X[0]}L${X[1]}`; } add('path', { d, style: `fill:none;stroke:${L > 0 ? '#d9730d' : L < 0 ? 'var(--accent)' : 'var(--ink-3)'};stroke-width:1.3` }); }
+      P.forEach(([x, y]) => dot(cx + k * x, cy - k * y, Math.max(2.2, rw * k), 'var(--ink)'));
+      let e = 1; P.forEach((p, i) => { e += q[i] * p[1]; }); const tight = n * rw >= 1; if (tight) e = 0; for (const y of [5, 297]) add('rect', { x: 6, y, width: 162, height: 20, style: 'fill:var(--bg);opacity:.88' }); tx(12, 20, '위쪽: 양의 전위(주황)', 'start', 'big'); tx(12, 312, '아래쪽: 음의 전위(파랑)', 'start', 'big'); if (n) tx(cx, cy + 4, `${num(e * 100)}%`, 'middle', 'big');
+      const u = n ? 2 / n * Math.log(1 / (n * rw)) : 0; $('e').textContent = tight ? '거의 0%' : `${num(e * 100, 1)}%`; $('f').textContent = n < 4 ? '가닥이 너무 적다' : u <= 0 ? '철사가 거의 맞닿았다' : `${num(100 * u / (1 + u), 1)}%`; $('g').textContent = n ? `${num(2 * Math.PI / n, 2)}배` : '없다';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>
