@@ -1,0 +1,83 @@
+---
+// 게임 기술 책: 32비트 소수의 눈금이 멀리 갈수록 성겨지는 모습을 고양이 그림으로 본다.
+---
+<div class="sim" id="gtfa-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>멀리 간 고양이</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gtfa-btns gts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>가운데에서 떨어진 거리(10의 몇 제곱 m)<output id="gtfa-k-out"></output><input id="gtfa-k" type="range" min="0" max="8" step="0.1" value="1" /></label>
+      <label>한 걸음 안의 자리(cm)<output id="gtfa-s-out"></output><input id="gtfa-s" type="range" min="0" max="50" step="1" value="0" /></label>
+    </div>
+    <div class="gts-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="왼쪽은 원래 고양이, 오른쪽은 소수의 눈금에 맞춰진 고양이"><g id="gtfa-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>떨어진 거리</span><strong id="gtfa-d"></strong></div>
+      <div><span>옆 눈금까지</span><strong id="gtfa-u"></strong></div>
+      <div><span>1초 5m로 걸을 때 한 장면</span><strong id="gtfa-w"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"마을"에서는 두 고양이가 똑같다.</li>
+      <li>"10만 미터"를 누르고 <strong>한 걸음 안의 자리</strong>를 천천히 밀어 보자. 귀와 꼬리가 따로 떤다.</li>
+      <li>"100만 미터"에서는 고양이가 벽돌처럼 각진다. 걷는 것도 뚝뚝 끊긴다.</li>
+      <li>눈금이 한 장면에 갈 거리의 두 배를 넘으면 고양이는 <strong>아무리 걸어도 제자리</strong>다. 어느 거리부터인가?</li>
+    </ol>
+  </div>
+  <p class="sim-assume">실제 32비트 소수 셈으로 점마다 눈금에 맞췄다. 고양이는 가로 60cm이고 가로와 세로가 같은 만큼 떨어져 있다고 놓았다. 진짜 엔진은 카메라 기준으로 바꿔 넘기는 따위로 이 떨림을 줄인다.</p>
+</div>
+<style is:global>
+  #gtfa-sim svg { width: 100%; height: auto; display: block; }
+  #gtfa-sim .gts-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #gtfa-sim svg { min-width: 540px; } }
+  #gtfa-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+  #gtfa-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #gtfa-sim .gts-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #gtfa-sim .gts-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gtfa-sim .gts-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gtfa-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('gtfa-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['k', 's'];
+    const box = root.querySelector('.gtfa-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+const ln = (x1: number, y1: number, x2: number, y2: number, s = 'stroke:var(--line)') => add('line', { x1, y1, x2, y2, style: s });
+    const tx = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const B = 'stroke:var(--accent);stroke-width:2.4;fill:none;stroke-linejoin:round', O = 'stroke:#d9730d;stroke-width:2.4;fill:none;stroke-linejoin:round', G = 'stroke:var(--ink-3);stroke-width:1.6;fill:none;stroke-dasharray:5 4';
+
+    presets([['마을(10m)', [1, 0]], ['1만 미터', [4, 0]], ['10만 미터', [5, 0]], ['100만 미터', [6, 0]], ['1천만 미터', [7, 0]]]);
+    const CAT: [number, number][] = [[0.02, 0], [0.02, 0.18], [0.06, 0.24], [0.3, 0.25], [0.36, 0.3], [0.37, 0.42], [0.41, 0.36], [0.47, 0.36], [0.51, 0.42], [0.52, 0.28], [0.47, 0.22], [0.46, 0], [0.41, 0], [0.4, 0.13], [0.14, 0.13], [0.13, 0], [0.08, 0], [0.07, 0.12], [0.06, 0]];
+    const TAIL: [number, number][] = [[0.03, 0.2], [-0.03, 0.27], [-0.05, 0.36], [-0.02, 0.43]];
+    function upd() {
+      const k = val('k'), s = val('s') / 100, D = Math.pow(10, k), e = Math.floor(Math.log2(D)), u = Math.pow(2, e - 23);
+      const far = (x: number) => Math.fround(D + x) - Math.fround(D);
+      const len = (m: number) => m >= 1000 ? `${sig(m / 1000)}km` : m >= 1 ? `${sig(m)}m` : m >= 0.01 ? `${sig(m * 100)}cm` : m >= 0.001 ? `${sig(m * 1000)}mm` : `${sig(m * 1e6)}마이크로미터`;
+      $('k-out').textContent = len(D); $('s-out').textContent = `${num(s * 100)}cm`;
+      g.innerHTML = '';
+      const P = 210, draw = (ox: number, q: (v: number) => number) => {
+        const m = ([x, y]: [number, number]) => { const X = ox + P * q(x + s) - 0 * P, Y = 212 - P * q(y); return `${Math.max(ox - 40, Math.min(ox + 250, X)).toFixed(1)} ${Math.max(26, Math.min(222, Y)).toFixed(1)}`; };
+        ln(ox - 30, 212, ox + 245, 212, 'stroke:var(--ink-3)');
+        add('path', { d: 'M' + CAT.map(m).join(' L') + ' Z', style: 'fill:var(--accent-soft);stroke:var(--accent);stroke-width:2;stroke-linejoin:round' });
+        add('path', { d: 'M' + TAIL.map(m).join(' L'), style: B });
+      };
+      if (u * P > 7 && u < 1.2) for (let i = 0; i * u < 1.2; i++) ln(370 + P * i * u, 40, 370 + P * i * u, 212);
+      draw(60, (v) => v); draw(370, far);
+      tx(60, 24, '원래 자리', 'big'); tx(370, 24, '32비트 소수로 적은 자리', 'big');
+      const st = 5 / 60; $('d').textContent = len(D); $('u').textContent = len(u);
+      $('w').textContent = u > 2 * st ? '제자리(눈금보다 짧다)' : u > st / 8 ? `들쭉날쭉(눈금 ${num(st / u, 1)}칸)` : '매끈하다';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement | null)?.click();
+  }
+</script>

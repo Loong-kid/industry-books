@@ -1,0 +1,73 @@
+---
+// 게임 기술 책: 평균 초당 장면 수가 같아도 튀는 장면이 얼마나 다르게 느껴지는지 본다.
+---
+<div class="sim" id="gtta-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>평균 뒤에 숨은 덜컥</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gtta-btns gts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>보통 장면(ms)<output id="gtta-n-out"></output><input id="gtta-n" type="range" min="4" max="30" step="0.5" value="10" /></label>
+      <label>튀는 장면(ms)<output id="gtta-p-out"></output><input id="gtta-p" type="range" min="10" max="300" step="5" value="200" /></label>
+      <label>몇 장에 한 번 튀나<output id="gtta-e-out"></output><input id="gtta-e" type="range" min="5" max="300" step="5" value="100" /></label>
+    </div>
+    <div class="gts-scroll"><svg viewBox="0 0 620 260" role="img" aria-label="장면 200개의 시간을 막대로 늘어놓은 그림. 주황 막대는 튀는 장면"><g id="gtta-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>평균</span><strong id="gtta-a"></strong></div>
+      <div><span>가장 느린 1%</span><strong id="gtta-l"></strong></div>
+      <div><span>덜컥이 오는 간격</span><strong id="gtta-s"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"평균 84장"을 보자. 숫자는 훌륭한데 1초 남짓마다 한 번씩 0.2초를 멈춘다.</li>
+      <li>"고른 60장"과 견주자. 평균은 <strong>더 낮은데</strong> 해 보면 이쪽이 낫다.</li>
+      <li>보통 장면을 10에서 5로 줄여 보자. 평균은 크게 오르지만 가장 느린 1%는 거의 그대로다.</li>
+      <li>튀는 장면을 200에서 30으로 줄여 보자. 평균은 조금만 바뀌고 느낌은 완전히 달라진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">장면의 시간이 두 가지뿐이라고 놓았다. 평균은 장면 수를 걸린 시간으로 나눈 것이고, 가장 느린 1%는 느린 쪽부터 1%의 장면을 모아 평균 시간을 낸 뒤 1초의 장면 수로 바꾼 것이다. 재는 프로그램마다 1%를 셈하는 법이 조금씩 다르다.</p>
+</div>
+<style is:global>
+  #gtta-sim svg { width: 100%; height: auto; display: block; }
+  #gtta-sim .gts-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #gtta-sim svg { min-width: 540px; } }
+  #gtta-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+  #gtta-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #gtta-sim .gts-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #gtta-sim .gts-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gtta-sim .gts-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gtta-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('gtta-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['n', 'p', 'e'];
+    const box = root.querySelector('.gtta-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+const ln = (x1: number, y1: number, x2: number, y2: number, s = 'stroke:var(--line)') => add('line', { x1, y1, x2, y2, style: s });
+    const tx = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const B = 'stroke:var(--accent);stroke-width:2.4;fill:none;stroke-linejoin:round', O = 'stroke:#d9730d;stroke-width:2.4;fill:none;stroke-linejoin:round', G = 'stroke:var(--ink-3);stroke-width:1.6;fill:none;stroke-dasharray:5 4';
+
+    presets([['평균 84장', [10, 200, 100]], ['고른 60장', [16.5, 20, 100]], ['자잘한 떨림', [12, 35, 5]], ['가끔 저장', [8, 120, 300]]]);
+    function upd() {
+      const n = val('n'), p = Math.max(val('p'), n), e = val('e'), avg = (n * (e - 1) + p) / e, share = Math.min(1, (1 / e) / 0.01), low = p * share + n * (1 - share);
+      $('n-out').textContent = `${num(n, 1)}ms`; $('p-out').textContent = `${num(val('p'))}ms`; $('e-out').textContent = `${num(e)}장`;
+      const Y = (v: number) => 236 - Math.min(210, v * Math.min(3.6, 205 / p)); g.innerHTML = '';
+      for (let i = 0; i < 200; i++) { const s = (i + 1) % e === Math.min(e - 1, 60) % e, v = s ? p : n; add('rect', { x: 50 + i * 2.8, y: Y(v), width: s ? 2.8 : 2.1, height: 236 - Y(v), style: s ? 'fill:#d9730d' : 'fill:var(--accent);opacity:.6' }); }
+      [[16.7, '60장'], [33.3, '30장']].forEach(([v, t]) => { ln(50, Y(+v), 612, Y(+v), 'stroke:var(--ink-2);stroke-dasharray:4 3'); if (t === '60장') tx(46, Y(+v) + 4, String(t), '', 'end'); else tx(612, Y(+v) - 4, '30장', '', 'end'); });
+      ln(50, 236, 612, 236, 'stroke:var(--ink-3)'); tx(331, 253, '장면 200개를 차례로 늘어놓음. 높을수록 오래 걸린 장면', '', 'middle');
+      $('a').textContent = `1초에 ${num(1000 / avg)}장`; $('l').textContent = `1초에 ${num(1000 / low)}장`; const gap = avg * e / 1000; $('s').textContent = p > n * 1.5 && p > 25 ? (gap < 0.95 ? `1초에 ${num(1 / gap, 1)}번` : `${num(gap, 1)}초마다`) : '느끼기 어렵다';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement | null)?.click();
+  }
+</script>

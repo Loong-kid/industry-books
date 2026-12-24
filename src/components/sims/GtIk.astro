@@ -1,0 +1,80 @@
+---
+// 게임 기술 책: 발이 닿을 자리에서 거꾸로 무릎과 엉덩이의 각도를 구한다.
+---
+<div class="sim" id="gtik-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>발을 계단에 맞추기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gtik-btns gts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>발의 앞뒤 자리(cm)<output id="gtik-x-out"></output><input id="gtik-x" type="range" min="-60" max="60" step="1" value="25" /></label>
+      <label>발 디딜 곳의 높이(cm)<output id="gtik-y-out"></output><input id="gtik-y" type="range" min="0" max="60" step="1" value="20" /></label>
+      <label>무릎이 굽는 쪽(0 앞, 1 뒤)<output id="gtik-k-out"></output><input id="gtik-k" type="range" min="0" max="1" step="1" value="0" /></label>
+    </div>
+    <div class="gts-scroll"><svg viewBox="0 0 620 280" role="img" aria-label="엉덩이에서 발까지 뼈 두 개. 점선은 판판한 땅에서 만든 동작, 실선은 발을 계단에 맞춘 다리"><g id="gtik-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>무릎 각도</span><strong id="gtik-n"></strong></div>
+      <div><span>엉덩이 각도</span><strong id="gtik-h"></strong></div>
+      <div><span>엉덩이에서 발까지</span><strong id="gtik-d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"계단"에서 점선을 보자. 판판한 땅의 동작을 그대로 틀면 발이 계단에 파묻힌다.</li>
+      <li><strong>발 디딜 곳의 높이</strong>를 올려 보자. 무릎이 저절로 접힌다. 각도를 정한 것은 사람이 아니라 삼각형이다.</li>
+      <li>"새의 다리"를 누르자. 발의 자리는 같은데 답이 하나 더 있다.</li>
+      <li>"너무 먼 발"에서는 다리가 다 펴져도 닿지 않는다. 게임은 이때 엉덩이를 내리거나 포기한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 위 뼈 45cm, 아래 뼈 42cm, 엉덩이 높이 78cm로 놓고 코사인 법칙으로 풀었다. 각도는 엉덩이가 똑바로 아래를 볼 때를 0, 무릎이 다 펴졌을 때를 180으로 적었다. 발목과 다른 쪽 다리는 그리지 않았다.</p>
+</div>
+<style is:global>
+  #gtik-sim svg { width: 100%; height: auto; display: block; }
+  #gtik-sim .gts-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #gtik-sim svg { min-width: 540px; } }
+  #gtik-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+  #gtik-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #gtik-sim .gts-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #gtik-sim .gts-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gtik-sim .gts-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gtik-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('gtik-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['x', 'y', 'k'];
+    const box = root.querySelector('.gtik-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+const ln = (x1: number, y1: number, x2: number, y2: number, s = 'stroke:var(--line)') => add('line', { x1, y1, x2, y2, style: s });
+    const tx = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const B = 'stroke:var(--accent);stroke-width:2.4;fill:none;stroke-linejoin:round', O = 'stroke:#d9730d;stroke-width:2.4;fill:none;stroke-linejoin:round', G = 'stroke:var(--ink-3);stroke-width:1.6;fill:none;stroke-dasharray:5 4';
+
+    presets([['계단', [25, 20, 0]], ['판판한 땅', [25, 0, 0]], ['높은 바위', [30, 50, 0]], ['새의 다리', [25, 20, 1]], ['너무 먼 발', [60, 0, 0]]]);
+    const A = 45, C = 42, HY = 78;
+    const solve = (x: number, y: number, k: number) => { const dy = HY - y, d0 = Math.hypot(x, dy), d = Math.min(A + C - 0.01, Math.max(Math.abs(A - C) + 0.01, d0)), base = Math.atan2(x, dy), a = Math.acos((A * A + d * d - C * C) / (2 * A * d)), kn = Math.acos((A * A + C * C - d * d) / (2 * A * C)), h = base + (k ? -a : a), kx = A * Math.sin(h), ky = HY - A * Math.cos(h), ux = Math.sin(base), uy = Math.cos(base); return { h, kn, kx, ky, fx: d * ux, fy: HY - d * uy, d0, ok: d0 <= A + C }; };
+    function upd() {
+      const x = val('x'), y = val('y'), k = val('k'), r = solve(x, y, k), f = solve(x, 0, k), X = (v: number) => 300 + v * 2.5, Y = (v: number) => 254 - v * 2.5;
+      $('x-out').textContent = `${num(x)}cm`; $('y-out').textContent = `${num(y)}cm`; $('k-out').textContent = k ? '뒤(새)' : '앞(사람)';
+      g.innerHTML = '';
+      const sx = x >= 0 ? X(x) - 24 : 20, sw = x >= 0 ? 600 - sx : X(x) + 24 - 20;
+      add('rect', { x: 20, y: 254, width: 580, height: 14, style: 'fill:var(--surface-2);stroke:var(--ink-3)' });
+      if (y) add('rect', { x: sx, y: Y(y), width: sw, height: 254 - Y(y), style: 'fill:var(--surface-2);stroke:var(--ink-3)' });
+      const leg = (q: typeof r, s: string) => add('path', { d: `M${X(0)} ${Y(HY)} L${X(q.kx)} ${Y(q.ky)} L${X(q.fx)} ${Y(q.fy)}`, style: s });
+      leg(f, G + ';stroke-width:3'); leg(r, 'stroke:var(--accent);stroke-width:11;fill:none;stroke-linejoin:round;stroke-linecap:round');
+      add('circle', { cx: X(0), cy: Y(HY), r: 9, style: 'fill:var(--ink)' }); add('circle', { cx: X(r.kx), cy: Y(r.ky), r: 7, style: 'fill:var(--bg);stroke:var(--ink);stroke-width:2' }); add('circle', { cx: X(x), cy: Y(y), r: 8, style: 'fill:none;stroke:#d9730d;stroke-width:3' }); add('circle', { cx: X(r.fx), cy: Y(r.fy), r: 4, style: 'fill:#d9730d' });
+      const l = r.kx >= 0; tx(X(0) + (l ? -14 : 14), Y(HY) + 5, '엉덩이', 'big', l ? 'end' : 'start'); tx(X(r.kx) + (l ? 13 : -13), Y(r.ky) + 4, '무릎', 'big', l ? 'start' : 'end'); tx(X(x) + 16, Y(y) - 8, r.ok ? '발' : '닿을 자리', 'big');
+      tx(20, 20, '실선: 거꾸로 푼 다리'); tx(20, 38, '점선: 판판한 땅에서 만든 동작');
+      const deg = 180 / Math.PI; $('n').textContent = `${num(r.kn * deg)}도`; $('h').textContent = `${r.h >= 0 ? '앞으로' : '뒤로'} ${num(Math.abs(r.h * deg))}도`; $('d').textContent = r.ok ? `${num(r.d0)}cm` : `${num(r.d0)}cm, 닿지 않는다`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement | null)?.click();
+  }
+</script>

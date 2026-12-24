@@ -1,0 +1,92 @@
+---
+// 게임 기술 책: 칸으로 된 땅에서 어림의 세기를 바꾸며 길 찾기가 뒤지는 칸을 견준다.
+---
+<div class="sim" id="gtpa-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>게가 길을 찾는다</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gtpa-btns gts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>남은 거리 어림의 세기<output id="gtpa-w-out"></output><input id="gtpa-w" type="range" min="0" max="5" step="0.5" value="1" /></label>
+    </div>
+    <div class="gtpa-maps gts-btns" role="group" aria-label="땅 고르기"></div>
+    <div class="gts-scroll"><svg viewBox="0 0 620 296" role="img" aria-label="칸으로 된 땅에서 게가 고양이에게 가는 길. 파란 칸은 뒤진 칸, 주황 선은 찾은 길"><g id="gtpa-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>뒤진 칸</span><strong id="gtpa-v"></strong></div>
+      <div><span>찾은 길</span><strong id="gtpa-l"></strong></div>
+      <div><span>가장 짧은 길</span><strong id="gtpa-s"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"물 붓기"는 게의 뒤쪽까지 고르게 뒤진다. "A*"로 바꾸면 고양이 쪽으로 쏠린다. 길의 길이는 같다.</li>
+      <li>땅을 "오목한 함정"으로 바꾸자. A*도 함정 안을 채운 다음에야 나온다. 어림은 벽을 모르기 때문이다.</li>
+      <li>함정에서 "어림 다섯 배"를 눌러 보자. 뒤지는 칸은 줄어도 <strong>길이 더 길어질 수 있다.</strong></li>
+      <li>칸을 누르면 벽이 생기고 다시 누르면 사라진다. 고양이를 벽으로 다 둘러싸면 어떻게 되나?</li>
+    </ol>
+  </div>
+  <p class="sim-assume">네 방향으로만 걷고 한 칸의 값이 모두 1인 땅이다. 어림은 벽을 무시하고 가로와 세로 칸 수를 더한 것이다. 세기 1까지는 가장 짧은 길이 보장되고 그 위로는 보장되지 않는다. 같은 점수면 고양이에 가까운 칸을 먼저 연다.</p>
+</div>
+<style is:global>
+  #gtpa-sim svg { width: 100%; height: auto; display: block; }
+  #gtpa-sim .gts-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #gtpa-sim svg { min-width: 540px; } }
+  #gtpa-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+  #gtpa-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #gtpa-sim .gts-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #gtpa-sim .gts-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gtpa-sim .gts-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gtpa-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('gtpa-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['w'];
+    const box = root.querySelector('.gtpa-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+const ln = (x1: number, y1: number, x2: number, y2: number, s = 'stroke:var(--line)') => add('line', { x1, y1, x2, y2, style: s });
+    const tx = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const B = 'stroke:var(--accent);stroke-width:2.4;fill:none;stroke-linejoin:round', O = 'stroke:#d9730d;stroke-width:2.4;fill:none;stroke-linejoin:round', G = 'stroke:var(--ink-3);stroke-width:1.6;fill:none;stroke-dasharray:5 4';
+
+    const W = 30, H = 13, S = 20, ST = 6 * W + 7, EN = 6 * W + 23; let wall = new Uint8Array(W * H), kind = 0;
+    const maps: [string, () => void][] = [
+      ['빈 들판', () => {}],
+      ['벽 하나', () => { for (let y = 2; y < 11; y++) wall[y * W + 15] = 1; }],
+      ['오목한 함정', () => { for (let y = 2; y < 11; y++) wall[y * W + 19] = 1; for (let x = 11; x < 19; x++) { wall[2 * W + x] = 1; wall[10 * W + x] = 1; } }],
+      ['바위밭', () => { let s = 11; for (let i = 0; i < W * H; i++) { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; if (s / 4294967296 < 0.28) wall[i] = 1; } }],
+    ];
+    const mb = root.querySelector('.gtpa-maps')!;
+    const setMap = (i: number) => { kind = i; wall = new Uint8Array(W * H); maps[i][1](); wall[ST] = wall[EN] = 0; [...mb.children].forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); };
+    maps.forEach(([n], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { setMap(i); upd(); }); mb.appendChild(b); });
+    setMap(1);
+    presets([['A*', [1]], ['물 붓기', [0]], ['어림 다섯 배', [5]]]);
+    const find = (w: number) => {
+      const h = (i: number) => Math.abs(i % W - EN % W) + Math.abs(Math.floor(i / W) - Math.floor(EN / W)), G = new Float64Array(W * H).fill(1e9), from = new Int32Array(W * H).fill(-1), shut = new Uint8Array(W * H), open = [ST], order: number[] = []; G[ST] = 0;
+      while (open.length) { let b = 0; for (let k = 1; k < open.length; k++) { const d = G[open[k]] + w * h(open[k]) - G[open[b]] - w * h(open[b]); if (d < 0 || (d === 0 && w > 0 && h(open[k]) < h(open[b]))) b = k; } const i = open.splice(b, 1)[0]; if (shut[i]) continue; shut[i] = 1; order.push(i); if (i === EN) break;
+        const x = i % W, y = Math.floor(i / W); ([[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]] as [number, number][]).forEach(([a, c]) => { if (a < 0 || c < 0 || a >= W || c >= H) return; const j = c * W + a; if (wall[j] || shut[j] || G[i] + 1 >= G[j]) return; G[j] = G[i] + 1; from[j] = i; open.push(j); }); }
+      const path: number[] = []; if (from[EN] >= 0) for (let i = EN; i >= 0; i = from[i]) path.push(i); return { order, path };
+    };
+    function upd() {
+      const w = val('w'), r = find(w), best = find(0), X = (i: number) => 10 + (i % W) * S, Y = (i: number) => 8 + Math.floor(i / W) * S;
+      $('w-out').textContent = w === 0 ? '0(물 붓기)' : w === 1 ? '1(A*)' : `${num(w, 1)}배`;
+      g.innerHTML = '';
+      const seen = new Map(r.order.map((i, k) => [i, k]));
+      for (let i = 0; i < W * H; i++) { const k = seen.get(i); add('rect', { x: X(i), y: Y(i), width: S, height: S, 'data-i': i, style: `cursor:pointer;stroke:var(--line);${wall[i] ? 'fill:var(--ink-2)' : k != null ? `fill:var(--accent);fill-opacity:${(0.5 - 0.34 * k / r.order.length).toFixed(2)}` : 'fill:var(--bg)'}` }); }
+      if (r.path.length) add('path', { d: 'M' + r.path.map((i) => `${X(i) + 10} ${Y(i) + 10}`).join(' L'), style: O + ';stroke-width:4;pointer-events:none' });
+      [[ST, '게'], [EN, '냥']].forEach(([i, t]) => { add('circle', { cx: X(+i) + 10, cy: Y(+i) + 10, r: 11, style: 'fill:var(--bg);stroke:var(--ink);stroke-width:2;pointer-events:none' }); add('text', { x: X(+i) + 10, y: Y(+i) + 14, 'text-anchor': 'middle', class: 'big', style: 'pointer-events:none' }, String(t)); });
+      tx(10, 288, '짙은 파랑: 먼저 뒤진 칸, 옅은 파랑: 나중에 뒤진 칸'); tx(610, 288, '칸을 눌러 벽을 놓는다', '', 'end');
+      $('v').textContent = `${num(r.order.length)}칸`; $('l').textContent = r.path.length ? `${num(r.path.length - 1)}칸` : '길이 없다'; $('s').textContent = best.path.length ? `${num(best.path.length - 1)}칸` : '길이 없다';
+    }
+    g.addEventListener('click', (e) => { const i = (e.target as Element).getAttribute('data-i'); if (i == null || +i === ST || +i === EN) return; wall[+i] ^= 1; [...mb.children].forEach((b) => b.setAttribute('aria-pressed', 'false')); upd(); });
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement | null)?.click();
+  }
+</script>

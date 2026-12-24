@@ -1,0 +1,170 @@
+---
+// 게임은 어떻게 돌아가나의 그림. 모두 개념도다. 파랑 = 보통의 흐름, 주황 = 눈여겨볼 곳.
+interface Props { mode: 'loop' | 'latency' | 'tree' | 'comp' | 'state' | 'save' | 'tunnel' | 'bt' | 'cull' | 'mip' | 'shadow' | 'audio' | 'lock' | 'rewind' | 'cache' | 'stream' }
+const { mode } = Astro.props;
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="gtf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const C = (x: number, y: number, r: number, c: string) => `<circle class="${c}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'gtf-ln') => `<line class="${c}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+const head = (x1: number, y1: number, x2: number, y2: number, c = 'gtf-ah') => {
+  const a = Math.atan2(y2 - y1, x2 - x1), p = (s: number) => `${(x2 - 8 * Math.cos(a + 0.45 * s)).toFixed(1)} ${(y2 - 8 * Math.sin(a + 0.45 * s)).toFixed(1)}`;
+  return `<path class="${c}" d="M${x2.toFixed(1)} ${y2.toFixed(1)} L${p(1)} L${p(-1)} Z"/>`;
+};
+const arrow = (x1: number, y1: number, x2: number, y2: number, c = 'gtf-ln', h = 'gtf-ah') => L(x1, y1, x2, y2, c) + head(x1, y1, x2, y2, h);
+const acc = (a: number, b: number, c: number, d: number) => arrow(a, b, c, d, 'gtf-acc', 'gtf-ha');
+const hot = (a: number, b: number, c: number, d: number) => arrow(a, b, c, d, 'gtf-hot', 'gtf-hh');
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+let svg = '', vb = '0 0 640 240', aria = '', cap = '';
+
+const box = (x: number, y: number, w: number, h: number, t: string, c = 'gtf-key', sub = '') => R(x, y, w, h, c) + T(x + w / 2, y + h / 2 + (sub ? -3 : 5), t, 'b', 'middle') + (sub ? T(x + w / 2, y + h / 2 + 15, sub, 'sm', 'middle') : '');
+const cat = (x: number, y: number, s: number, c = 'gtf-lvf') => P(`M${x} ${y} v${-0.8 * s} l${0.17 * s} ${-0.35 * s} l${0.22 * s} ${0.3 * s} h${0.22 * s} l${0.22 * s} ${-0.3 * s} l${0.17 * s} ${0.35 * s} v${0.8 * s} Z`, c);
+if (mode === 'loop') {
+  vb = '0 0 640 214'; aria = '보통 프로그램은 일이 생길 때까지 잠들고, 게임은 입력과 움직임과 그리기를 쉬지 않고 되풀이한다';
+  svg += T(120, 24, '보통 프로그램', 'b', 'middle') + box(40, 44, 160, 46, '잠든다') + box(40, 138, 160, 46, '글자를 넣는다') + hot(160, 92, 160, 135) + acc(80, 136, 80, 93) + T(170, 119, '글쇠가 눌리면', 'sm') + T(70, 119, '끝나면', 'sm', 'end');
+  svg += L(268, 14, 268, 200, 'gtf-gh') + T(454, 24, '게임', 'b', 'middle') + box(300, 60, 92, 50, '읽는다', 'gtf-key', '입력') + box(408, 60, 92, 50, '움직인다', 'gtf-key', '세계를 조금') + box(516, 60, 92, 50, '그린다', 'gtf-key', '그림 한 장') + acc(393, 85, 406, 85) + acc(501, 85, 514, 85);
+  svg += P('M562 112 V150 H346 V116', 'gtf-pr') + head(346, 130, 346, 113, 'gtf-ha') + T(454, 171, '1초에 60바퀴. 아무 일이 없어도 돈다', '', 'middle') + T(454, 191, '한 바퀴에 16.7밀리초', 'sm', 'middle');
+  cap = '왼쪽은 일이 생겨야 깨어나고 오른쪽은 스스로 돈다. 실제 엔진에서는 움직이는 일과 그리는 일이 서로 다른 일꾼에게 나뉘어 겹쳐 돌기도 한다.';
+} else if (mode === 'latency') {
+  vb = '0 0 640 196'; aria = '버튼을 누른 때부터 화면에 보일 때까지 거치는 다섯 칸과 걸리는 시간';
+  const D: [string, string, number, string][] = [['장치', '4', 4, 'gtf-key'], ['읽기 대기', '8', 8, 'gtf-key'], ['움직인다', '17', 17, 'gtf-key'], ['그린다', '17', 17, 'gtf-hotbox'], ['화면', '10', 10, 'gtf-key']];
+  let x = 40; const k = 10; D.forEach(([n, t, w, c], i) => { svg += R(x, 62, w * k, 48, c, 3) + (w > 4 ? T(x + w * k / 2, 83, n, 'b', 'middle') : T(x + 20, 52, n, 'b', 'middle')) + T(x + w * k / 2, w > 4 ? 101 : 91, t, 'sm', 'middle'); x += w * k; });
+  svg += hot(40, 32, 40, 58) + T(34, 24, '누름', 'b') + hot(x, 32, x, 58) + T(x + 6, 24, '보임', 'b', 'end') + acc(40, 134, x, 134) + T(320, 156, '모두 더해 56밀리초쯤', 'b', 'middle') + T(320, 180, '그리기를 기다리는 줄이 한 장면 늘 때마다 17밀리초가 더 붙는다', 'sm', 'middle');
+  cap = '1초 60장인 게임의 어림값이고 단위는 밀리초다. 맨 앞 장치의 4까지 넣은 합이라 계산서의 "약 50"보다 조금 크다.';
+} else if (mode === 'tree') {
+  vb = '0 0 640 218'; aria = '섬, 배, 고양이, 모자가 부모와 자식으로 이어져 있고 배를 옮기면 모두 따라 움직인다';
+  const N: [string, string][] = [['섬(세계)', '0, 0, 0'], ['배', '섬에서 40, 0, 12'], ['고양이', '배에서 앞으로 1'], ['모자', '고양이에서 위로 0.2']];
+  svg += T(140, 22, '적어 두는 것', 'b', 'middle'); N.forEach(([a, b], i) => { const y = 34 + i * 45; svg += box(50 + i * 14, y, 180, 34, '', i === 1 ? 'gtf-hotbox' : 'gtf-key') + T(62 + i * 14, y + 22, a, 'b') + T(222 + i * 14, y + 22, b, 'sm', 'end'); if (i) svg += P(`M${42 + i * 14} ${y - 11} V${y + 17} H${48 + i * 14}`, 'gtf-well'); });
+  svg += T(470, 22, '배만 옮기면', 'b', 'middle');
+  const boat = (x: number, o: string) => `<g opacity="${o}">` + P(`M${x} 160 h110 l-16 24 h-78 Z`, 'gtf-hotbox') + cat(x + 44, 160, 28) + P(`M${x + 45} ${128} h22 l-5 -14 h-12 Z`, 'gtf-ir') + '</g>';
+  svg += L(320, 184, 630, 184) + boat(330, '0.35') + boat(500, '1') + hot(446, 112, 496, 112) + T(470, 206, '고양이도 모자도 따라온다. 고친 줄은 하나다', 'sm', 'middle');
+  cap = '세계에서의 자리는 위에서 아래로 곱해 내려가며 그때그때 얻는다.';
+} else if (mode === 'comp') {
+  vb = '0 0 640 250'; aria = '부품을 골라 꽂아 걷는 나무와 불타는 닭과 갈매기를 만드는 표';
+  const C1 = ['모양', '몸집', '걷기', '날기', '적의 머리', '불'], O: [string, number[]][] = [['나무', [0, 1]], ['걷는 나무', [0, 1, 2, 4]], ['불타는 닭', [0, 2, 5]], ['갈매기', [0, 3]], ['게', [0, 1, 2, 4]]];
+  C1.forEach((c, i) => { svg += T(172 + i * 84, 24, c, 'b', 'middle'); });
+  O.forEach(([n, a], r) => { const y = 38 + r * 38; svg += T(112, y + 20, n, 'b', 'end'); C1.forEach((_, i) => { const on = a.includes(i), key = (r === 1 && i > 1) || (r === 2 && i === 5); svg += R(136 + i * 84, y, 72, 28, on ? (key ? 'gtf-hotbox' : 'gtf-key') : 'gtf-o', 4) + T(172 + i * 84, y + 19, on ? '있음' : '', 'sm', 'middle'); }); });
+  svg += T(320, 243, '새 물건은 새 프로그램이 아니라 새 줄이다', '', 'middle');
+  cap = '걷는 나무는 나무에 걷기와 적의 머리를 더 꽂은 것이다. 가계도였다면 나무와 동물 가운데 어디에 둘지부터 막혔을 것이다.';
+} else if (mode === 'state') {
+  vb = '0 0 640 260'; aria = '고양이의 다섯 상태와 그 사이의 화살표. 뛰기에서 다시 뛰기로 가는 화살표는 없다';
+  svg += box(40, 110, 110, 46, '서기') + box(220, 34, 110, 46, '달리기') + box(400, 110, 110, 46, '뛰기', 'gtf-hotbox') + box(220, 188, 110, 46, '매달리기') + box(510, 194, 110, 46, '내리꽂기');
+  svg += acc(110, 108, 218, 62) + acc(236, 82, 142, 122) + acc(332, 62, 420, 106) + acc(152, 133, 397, 133) + acc(432, 158, 332, 202) + acc(332, 216, 412, 160) + acc(486, 158, 548, 191);
+  svg += T(138, 76, '스틱', 'sm', 'end') + T(275, 126, '뛰기 단추', 'sm', 'middle') + T(388, 78, '뛰기 단추', 'sm') + T(350, 178, '턱에 닿음', 'sm', 'end') + T(532, 172, '아래 + 단추', 'sm');
+  svg += P('M500 108 C540 60 590 80 514 122', 'gtf-ev') + T(560, 62, '공중에서 또 뛰기', 'b', 'middle') + T(560, 80, '이 길은 없다', 'sm', 'middle') + T(20, 252, '뛰기와 내리꽂기는 땅에 닿으면 서기로 간다(선은 뺐다)', 'sm');
+  cap = '한 번에 상자 하나에만 있을 수 있고 화살표가 있는 곳으로만 간다. 막은 것이 아니라 길을 안 만든 것이다.';
+} else if (mode === 'save') {
+  vb = '0 0 640 236'; aria = '새 이름으로 다 쓴 뒤 이름을 바꾸는 세 단계와, 어디에서 멈춰도 온전한 파일이 하나 남는 모습';
+  const S1: [string, string, string, string][] = [['쓰는 중', '옛 저장', '새 저장(반)', '옛것이 온전하다'], ['다 썼다', '옛 저장', '새 저장', '둘 다 온전하다'], ['이름을 바꿨다', '', '새 저장', '새것이 온전하다']];
+  S1.forEach(([a, b, c, d], i) => { const x = 18 + i * 208; svg += T(x + 90, 24, `${i + 1} ${a}`, 'b', 'middle') + R(x, 36, 180, 120, 'gtf-box'); if (b) svg += box(x + 14, 50, 152, 38, b); svg += box(x + 14, b ? 104 : 76, 152, 38, c, i === 0 ? 'gtf-hotbox' : 'gtf-key'); if (i < 2) svg += acc(x + 183, 96, x + 205, 96); svg += T(x + 90, 180, '여기서 전기가 나가면', 'sm', 'middle') + T(x + 90, 200, d, 'b', 'middle'); });
+  svg += T(320, 228, '옛 파일 위에 바로 쓰면 1번에서 둘 다 잃는다', 'sm', 'middle');
+  cap = '이름 바꾸기는 되거나 안 되거나 둘 중 하나로 끝난다. 그래서 반만 바뀐 상태가 없다.';
+} else if (mode === 'tunnel') {
+  vb = '0 0 640 246'; aria = '한 걸음에 16미터를 가는 총알은 벽 앞과 벽 뒤에만 나타나 부딪힘을 놓치고, 쓸고 간 자국으로 재면 벽에서 멈춘다';
+  const wall = (y: number) => R(344, y, 12, 78, 'gtf-fe', 1);
+  svg += T(16, 24, '걸음마다 자리만 보면', 'b') + wall(36) + L(20, 76, 620, 76, 'gtf-gh'); [40, 220, 400, 580].forEach((x, i) => { svg += C(x, 76, 8, i > 1 ? 'gtf-pt' : 'gtf-ir') + T(x, 104, `걸음 ${i + 1}`, 'sm', 'middle'); }); svg += T(350, 130, '벽', 'sm', 'middle') + T(620, 60, '벽 뒤에 있다', 'b', 'end');
+  svg += T(16, 158, '쓸고 간 자국을 보면', 'b') + wall(154) + R(32, 184, 188, 16, 'gtf-key', 8) + R(212, 184, 132, 16, 'gtf-hotbox', 8) + C(40, 192, 8, 'gtf-ir') + C(220, 192, 8, 'gtf-ir') + C(336, 192, 8, 'gtf-pt') + T(370, 196, '걸음 3 도중에 닿은 자리를 찾아 세운다', '') + T(278, 222, '자국이 벽과 겹친다', 'sm', 'middle');
+  cap = '1초에 800미터를 나는 총알과 1초 50걸음을 그린 것이다. 벽의 두께는 잘 보이게 부풀렸다.';
+} else if (mode === 'bt') {
+  vb = '0 0 640 232'; aria = '행동 나무. 수류탄 피하기, 숨기, 쏘기, 어슬렁거리기를 왼쪽부터 차례로 묻는다';
+  svg += box(240, 12, 160, 38, '할 수 있는 첫째 것'); const Bt: [string, string, string][] = [['수류탄이 가깝나?', '피한다', '아니다'], ['많이 다쳤나?', '숨는다', '아니다'], ['적이 보이나?', '쏜다', '그렇다'], ['언제나', '어슬렁거린다', '묻지 않는다']];
+  Bt.forEach(([a, b, c], i) => { const x = 12 + i * 158, on = i === 2; svg += (on ? hot : arrow)(320, 52, x + 71, 88) + box(x, 92, 142, 40, a, on ? 'gtf-hotbox' : 'gtf-box') + (on ? hot : arrow)(x + 71, 134, x + 71, 154) + box(x, 158, 142, 38, b, on ? 'gtf-hotbox' : 'gtf-o') + T(x + 71, 218, c, on ? 'b' : 'sm', 'middle'); });
+  svg += acc(18, 72, 150, 72) + T(18, 64, '왼쪽부터 묻는다', 'sm');
+  cap = '여기서는 셋째가 걸려 쏜다. 다음에 물을 때 수류탄이 굴러오면 첫째가 걸려 쏘기를 그만두고 피한다.';
+} else if (mode === 'cull') {
+  vb = '0 0 640 278'; aria = '위에서 본 카메라의 시야. 창문 밖의 것, 벽에 가린 것, 먼 것, 가까운 것으로 나뉜다';
+  svg += P('M90 140 L430 18 V262 Z', 'gtf-band') + L(90, 140, 430, 18, 'gtf-acc') + L(90, 140, 430, 262, 'gtf-acc') + C(90, 140, 9, 'gtf-lvf') + T(80, 122, '카메라', 'sm', 'middle') + R(236, 96, 12, 62, 'gtf-fe', 1) + P('M248 82.4 L430 14 V178 L248 159 Z', 'gtf-shade');
+  const dots: [number, number, number][] = [[150, 40, 0], [60, 60, 0], [200, 240, 0], [60, 230, 0], [260, 40, 0], [120, 250, 0], [300, 122, 1], [350, 92, 1], [330, 150, 1], [400, 120, 1], [180, 132, 2], [200, 160, 2], [250, 184, 2], [360, 200, 3], [400, 222, 3], [410, 192, 3]];
+  dots.forEach(([x, y, k]) => { svg += k === 0 ? `<circle class="gtf-well" cx="${x}" cy="${y}" r="7"/>` : k === 1 ? `<rect class="gtf-o" x="${x - 6}" y="${y - 6}" width="12" height="12"/>` : C(x, y, k === 2 ? 8 : 4, k === 2 ? 'gtf-pt' : 'gtf-ir'); });
+  const LG: [string, string][] = [['창문 밖', '여섯 면으로 거른다'], ['벽에 가림', '표나 앞 장면으로 거른다'], ['가까움', '자세한 모양으로 그린다'], ['멂', '거친 모양으로 그린다']]; LG.forEach(([a, b], i) => { const y = 56 + i * 52; svg += (i === 0 ? `<circle class="gtf-well" cx="456" cy="${y - 5}" r="7"/>` : i === 1 ? `<rect class="gtf-o" x="450" y="${y - 11}" width="12" height="12"/>` : C(456, y - 5, i === 2 ? 8 : 4, i === 2 ? 'gtf-pt' : 'gtf-ir')) + T(474, y, a, 'b') + T(474, y + 18, b, 'sm'); });
+  cap = '물건 열여섯 가운데 자세히 그리는 것은 셋뿐이다. 회색 벽 뒤의 어두운 곳이 가려진 자리다.';
+} else if (mode === 'mip') {
+  vb = '0 0 640 226'; aria = '큰 그림을 절반씩 줄여 놓은 여러 장과 넓이의 합';
+  let x = 24, s = 128; const nm = ['1', '1/4', '1/16', '1/64', '1/256']; for (let i = 0; i < 5; i++) { const n = 8 >> i, c = s / Math.max(1, n); svg += R(x, 36, s, s, 'gtf-key', 1); if (n > 0) for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) { if ((a + b) % 2) svg += `<rect class="gtf-ir" opacity="${i === 0 ? 0.85 : i === 1 ? 0.7 : i === 2 ? 0.55 : 0.5}" x="${x + a * c}" y="${36 + b * c}" width="${c}" height="${c}"/>`; } else svg += ''; if (i === 3 || i === 4) svg += `<rect class="gtf-ir" opacity=".45" x="${x}" y="36" width="${s}" height="${s}"/>`; svg += T(x + s / 2, 24, nm[i], 'b', 'middle'); x += s + 30; s /= 2; }
+  svg += acc(24, 186, 392, 186) + T(24, 207, '가까우면 왼쪽 그림을 읽는다', 'sm') + T(392, 207, '멀면 오른쪽 그림을 읽는다', 'sm', 'end');
+  svg += T(420, 118, '넓이를 모두 더하면', 'b') + T(420, 140, '1 + 1/4 + 1/16 + … = 4/3') + T(420, 162, '3분의 1만 더 든다', 'sm');
+  cap = '작은 그림의 점 하나는 큰 그림의 여러 점을 미리 평균한 것이다. 멀리서 점 하나만 읽어도 자글거리지 않는다.';
+} else if (mode === 'shadow') {
+  vb = '0 0 640 262'; aria = '빛이 본 가장 가까운 거리 5미터보다 바닥까지의 거리 8미터가 멀면 그늘이다';
+  svg += C(110, 36, 15, 'gtf-sun') + T(134, 34, '빛', 'b') + L(40, 226, 610, 226) + R(236, 118, 62, 62, 'gtf-hotbox', 3) + T(267, 154, '상자', 'b', 'middle');
+  svg += acc(118, 48, 240, 122) + L(302, 160, 406, 223, 'gtf-ev') + acc(108, 54, 126, 222) + C(410, 226, 7, 'gtf-pt') + C(126, 226, 7, 'gtf-ir') + `<rect class="gtf-fe" opacity=".45" x="330" y="226" width="150" height="9"/>`;
+  svg += T(202, 76, '빛이 본 거리 5', 'b') + T(150, 208, '빛까지 6, 적힌 거리 6', 'sm') + T(452, 217, '빛까지 8, 적힌 거리 5', 'sm') + T(410, 252, '앞에 무언가 있다. 그늘', 'b', 'middle') + T(126, 252, '같다. 환하다', 'b', 'middle');
+  svg += P('M584 96 l26 -13 v26 Z M560 84 h26 v26 h-26 Z', 'gtf-lvf') + T(556, 72, '우리 카메라', 'sm') + L(566, 112, 418, 218, 'gtf-gh');
+  cap = '먼저 빛의 자리에서 한 번 그려 거리만 적고, 우리 카메라로 그리면서 점마다 그 거리와 견준다.';
+} else if (mode === 'audio') {
+  vb = '0 0 640 236'; aria = '게임이 물통을 채우고 스피커가 비운다. 물통이 제때 차지 않으면 소리가 끊긴다';
+  const row = (y: number, n: string, w: number, m: number, late: string) => { svg += T(16, y + 26, n, 'b'); for (let i = 0; i < Math.ceil(m); i++) { const miss = n === '작은 물통' && i === 5; svg += R(110 + i * w, y, Math.min(w - 4, 606 - 110 - i * w), 40, miss ? 'gtf-hotbox' : i % 2 ? 'gtf-o' : 'gtf-key', 3) + (miss ? T(110 + i * w + (w - 4) / 2, y + 25, '빔', 'b', 'middle') : ''); } svg += T(110, y + 60, late, 'sm'); };
+  svg += T(110, 22, '스피커가 비워 가는 차례', 'sm') + acc(270, 18, 610, 18); row(36, '작은 물통', 50, 10, '256개짜리 둘: 11밀리초 늦게 들린다. 한 번 늦으면 바로 틱 소리가 난다'); row(118, '큰 물통', 200, 2.5, '1,024개짜리 둘: 43밀리초 늦게 들린다. 조금 늦어도 견딘다');
+  svg += T(320, 216, '끊김과 늦음은 서로 맞바꾼다', 'b', 'middle');
+  cap = '1초에 48,000개를 내보낸다고 셈했다. 그림은 한 장을 건너뛰어도 되지만 물통은 한 번도 비어서는 안 된다.';
+} else if (mode === 'lock') {
+  vb = '0 0 640 244'; aria = '1번 턴에 내린 명령은 서로에게 전해진 뒤 3번 턴에 두 컴퓨터에서 함께 실행된다';
+  [1, 2, 3, 4].forEach((n, i) => { const x = 104 + i * 130; svg += T(x + 65, 22, `${n}번 턴`, 'b', 'middle') + L(x, 30, x, 206, 'gtf-gh'); }); svg += L(624, 30, 624, 206, 'gtf-gh');
+  [['갑', 74], ['을', 168]].forEach(([n, y]) => { svg += T(20, +y + 5, `${n}의 컴퓨터`, 'b') + L(104, +y, 624, +y); });
+  svg += C(150, 74, 9, 'gtf-pt') + T(150, 56, '갑의 명령', 'sm', 'middle') + C(190, 168, 9, 'gtf-ir') + T(190, 192, '을의 명령', 'sm', 'middle') + hot(158, 80, 306, 160) + acc(198, 162, 330, 82);
+  svg += R(376, 58, 100, 32, 'gtf-hotbox') + R(376, 152, 100, 32, 'gtf-hotbox') + T(426, 79, '둘 다 실행', 'b', 'middle') + T(426, 173, '둘 다 실행', 'b', 'middle') + T(300, 125, '가는 시간', 'sm') + T(426, 126, '같은 턴, 같은 차례', 'sm', 'middle');
+  svg += T(364, 232, '한 턴은 200밀리초. 두 턴 뒤에 실행하기로 약속해 도착할 시간을 번다', '', 'middle');
+  cap = '명령이 두 턴 안에 안 오면 모두가 멈춰 기다린다. 그래서 회선이 가장 느린 사람이 모두의 빠르기를 정한다.';
+} else if (mode === 'rewind') {
+  vb = '0 0 640 250'; aria = '쏜 사람의 화면, 소식이 온 때의 서버, 되감은 서버의 세 장면';
+  const N3: [string, string, string][] = [['쏜 사람의 화면', '머리를 겨누고 쐈다', '0.15초 전의 적'], ['소식이 온 때의 서버', '적은 벽 뒤에 있다', '그대로 재면 빗나감'], ['되감은 서버', '쏜 때의 자리로 되돌린다', '맞았다']];
+  N3.forEach(([a, b, c], i) => { const x = 14 + i * 210, ex = i === 1 ? x + 150 : x + 92; svg += T(x + 96, 22, a, 'b', 'middle') + R(x, 34, 192, 130, 'gtf-box') + (i === 1 ? cat(ex, 128, 28, 'gtf-ghost') : '') + R(x + 130, 62, 14, 100, 'gtf-fe', 1) + (i !== 1 ? cat(ex, 128, 28) : '') + (i === 2 ? cat(x + 150, 128, 28, 'gtf-ghost') : ''); svg += (i === 1 ? arrow : hot)(x + 12, 108, i === 1 ? x + 126 : x + 88, 108) + T(x + 96, 186, b, 'sm', 'middle') + T(x + 96, 206, c, 'b', 'middle'); if (i < 2) svg += ''; });
+  svg += T(320, 238, '맞은 사람은 이미 숨었다고 느낀다. 두 사람의 화면이 모두 참이다', '', 'middle');
+  cap = '회색 고양이가 지금의 진짜 자리다. 서버는 판정하는 순간에만 되감고 곧바로 지금으로 돌아온다.';
+} else if (mode === 'cache') {
+  vb = '0 0 640 246'; aria = '한 덩어리로 적으면 가져온 묶음에 자리가 하나뿐이고, 자리만 모아 적으면 묶음 전체가 자리다';
+  const cells = (y: number, f: (i: number) => [string, string]) => { for (let i = 0; i < 16; i++) { const [t, c] = f(i); svg += R(24 + i * 37, y, 35, 34, c, 2) + T(41 + i * 37, y + 22, t, 'xs', 'middle'); } };
+  const F = ['자리', '이름', '그림', '울음']; svg += T(24, 24, '갈매기마다 한 덩어리로 적으면', 'b'); cells(36, (i) => [F[i % 4], i % 4 === 0 ? 'gtf-hotbox' : 'gtf-o']); svg += R(20, 32, 298, 42, 'gtf-well', 4) + T(24, 94, '한 번에 가져온 묶음: 쓸 것은 둘뿐이다', 'sm');
+  svg += T(24, 138, '자리만 모아 적으면', 'b'); cells(150, () => ['자리', 'gtf-hotbox']); svg += R(20, 146, 298, 42, 'gtf-well', 4) + T(24, 208, '한 번에 가져온 묶음: 여덟이 모두 쓸 것이다', 'sm') + T(616, 208, '주황: 이번 셈에 쓰는 값', 'sm', 'end') + T(320, 238, '같은 셈인데 창고에 다녀오는 횟수가 4분의 1이다', '', 'middle');
+  cap = '묶음 하나에 여덟 칸이 든다고 놓고 그렸다. 실제 묶음은 흔히 64글자다.';
+} else if (mode === 'stream') {
+  vb = '0 0 640 270'; aria = '고양이 둘레의 칸만 메모리에 두고, 가는 쪽의 칸을 부르고 지나온 칸을 버린다';
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 8; c++) { const x = 20 + c * 46, y = 16 + r * 46, d = Math.max(Math.abs(c - 3), Math.abs(r - 2)), nx = c === 5 && Math.abs(r - 2) <= 1, old = c === 1 && Math.abs(r - 2) <= 1; svg += R(x, y, 44, 44, d <= 1 ? 'gtf-key' : nx ? 'gtf-hotbox' : old ? 'gtf-o' : 'gtf-box', 2) + (nx ? T(x + 22, y + 27, '부름', 'sm', 'middle') : old ? T(x + 22, y + 27, '버림', 'sm', 'middle') : ''); }
+  svg += cat(168, 144, 26) + hot(204, 130, 244, 130);
+  svg += T(412, 48, '파랑: 지금 메모리에 있는 칸', 'b') + T(412, 82, '주황: 가는 쪽, 미리 부르는 칸', 'b') + T(412, 116, '회색: 지나온 칸, 버린다', 'b') + T(412, 160, '지켜야 할 것', 'b') + T(412, 182, '부르는 시간이 다음 칸까지', '') + T(412, 202, '가는 시간보다 짧아야 한다', '') + T(412, 236, '칸 100m, 1초 10m면 10초', 'sm') + T(412, 254, '칸 100m, 1초 50m면 2초', 'sm');
+  cap = '세계가 아무리 넓어도 메모리에는 아홉 칸과 오는 중인 칸만 있다. 못 맞추면 텅 빈 땅이나 흐린 그림이 보인다.';
+}
+---
+<figure class="gt-fig">
+  <div class="gtf-wrap"><svg viewBox={vb} role="img" aria-label={aria} set:html={svg} /></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .gt-fig { margin: 1.8rem 0; padding: 1rem 1.1rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .gt-fig svg { display: block; width: 100%; height: auto; }
+  .gtf-wrap { overflow-x: auto; }
+  @media (max-width: 640px) { .gt-fig svg { min-width: 560px; } }
+  .gt-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .gtf-t { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+  .gtf-t.b { font-weight: 700; }
+  .gtf-t.sm { font-size: 11.5px; fill: var(--ink-2); }
+  .gtf-t.xs { font-size: 10.5px; fill: var(--ink-2); }
+  .gtf-box { fill: var(--bg); stroke: var(--ink-3); }
+  .gtf-key { fill: var(--accent-soft); stroke: var(--accent); }
+  .gtf-hotbox { fill: color-mix(in srgb, #d9730d 14%, var(--bg)); stroke: #d9730d; }
+  .gtf-band { fill: var(--accent-soft); }
+  .gtf-o { fill: var(--surface-2); stroke: var(--ink-3); }
+  .gtf-lvf { fill: var(--ink); }
+  .gtf-grid { fill: none; stroke: var(--line); stroke-width: .8; }
+  .gtf-ir { fill: var(--accent); }
+  .gtf-fe { fill: var(--ink-2); }
+  .gtf-pt { fill: #d9730d; }
+  .gtf-bar { fill: var(--accent); opacity: .55; }
+  .gtf-well { fill: none; stroke: var(--ink-2); stroke-width: 2; }
+  .gtf-well.a { stroke: var(--accent); }
+  .gtf-pr { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linejoin: round; }
+  .gtf-pr.dash { stroke-dasharray: 5 4; stroke-width: 1.8; }
+  .gtf-ev { stroke: #d9730d; stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .gtf-gr { stroke: var(--line); }
+  .gtf-gh { stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .gtf-lv { stroke: var(--ink); stroke-width: 2.4; }
+  .gtf-ln { stroke: var(--ink-3); stroke-width: 1.4; }
+  .gtf-ah { fill: var(--ink-3); }
+  .gtf-hot { stroke: #d9730d; stroke-width: 2; }
+  .gtf-hh { fill: #d9730d; }
+  .gtf-acc { stroke: var(--accent); stroke-width: 2; }
+  .gtf-ev { fill: none; }
+  .gtf-shade { fill: var(--ink-3); opacity: .3; }
+  .gtf-sun { fill: #f0cc3c; stroke: #d9730d; stroke-width: 1.5; }
+  .gtf-ghost { fill: var(--ink-3); opacity: .45; }
+  .gtf-ha { fill: var(--accent); }
+</style>

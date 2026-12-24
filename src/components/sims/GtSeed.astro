@@ -1,0 +1,82 @@
+---
+// 게임 기술 책: 씨앗 하나와 겹치는 물결로 땅의 옆모습을 빚는다.
+---
+<div class="sim" id="gtse-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>씨앗으로 섬 빚기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gtse-btns gts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>씨앗<output id="gtse-s-out"></output><input id="gtse-s" type="range" min="1" max="999" step="1" value="248" /></label>
+      <label>겹치는 물결의 수(0은 칸마다 주사위)<output id="gtse-o-out"></output><input id="gtse-o" type="range" min="0" max="7" step="1" value="5" /></label>
+      <label>잔물결의 세기<output id="gtse-r-out"></output><input id="gtse-r" type="range" min="0.2" max="0.8" step="0.05" value="0.5" /></label>
+    </div>
+    <div class="gts-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="씨앗으로 만든 섬의 옆모습과 바다의 높이"><g id="gtse-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>가장 높은 곳</span><strong id="gtse-h"></strong></div>
+      <div><span>물에 잠긴 땅</span><strong id="gtse-w"></strong></div>
+      <div><span>저장할 것</span><strong id="gtse-m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"섬"에서 씨앗만 1씩 바꿔 보자. 한 칸만 달라도 전혀 다른 섬이 된다. 다시 돌아오면 <strong>똑같은 섬</strong>이다.</li>
+      <li>"칸마다 주사위"를 누르자. 우연은 넘치는데 산이 없다.</li>
+      <li>물결의 수를 1부터 하나씩 올려 보자. 큰 산에 언덕이, 언덕에 자갈이 얹힌다.</li>
+      <li>잔물결의 세기를 올리면 바위산, 내리면 둥근 언덕이다. 규칙은 같고 숫자만 다르다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 드문드문 정한 우연을 부드럽게 잇고, 한 층마다 두 배 촘촘하고 잔물결의 세기만큼 낮은 층을 얹었다. 양 끝은 바다로 가라앉게 눌렀다. 진짜 게임은 이것을 평면과 입체로 하고 비 · 강 · 마을의 규칙을 더 얹는다.</p>
+</div>
+<style is:global>
+  #gtse-sim svg { width: 100%; height: auto; display: block; }
+  #gtse-sim .gts-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #gtse-sim svg { min-width: 540px; } }
+  #gtse-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+  #gtse-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #gtse-sim .gts-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #gtse-sim .gts-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gtse-sim .gts-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gtse-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('gtse-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['s', 'o', 'r'];
+    const box = root.querySelector('.gtse-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+const ln = (x1: number, y1: number, x2: number, y2: number, s = 'stroke:var(--line)') => add('line', { x1, y1, x2, y2, style: s });
+    const tx = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const B = 'stroke:var(--accent);stroke-width:2.4;fill:none;stroke-linejoin:round', O = 'stroke:#d9730d;stroke-width:2.4;fill:none;stroke-linejoin:round', G = 'stroke:var(--ink-3);stroke-width:1.6;fill:none;stroke-dasharray:5 4';
+
+    presets([['섬', [248, 5, 0.5]], ['칸마다 주사위', [248, 0, 0.5]], ['물결 하나', [248, 1, 0.5]], ['바위산', [248, 7, 0.7]], ['둥근 언덕', [248, 4, 0.3]]]);
+    const rnd = (i: number, s: number) => { let h = Math.imul(i + 1, 374761393) + Math.imul(s, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+    const smooth = (x: number, s: number) => { const i = Math.floor(x), f = x - i, w = f * f * (3 - 2 * f); return rnd(i, s) * (1 - w) + rnd(i + 1, s) * w; };
+    function upd() {
+      const s = val('s'), o = val('o'), r = val('r'), N = 280, H: number[] = [];
+      $('s-out').textContent = num(s); $('o-out').textContent = o ? `${o}층` : '없음(주사위)'; $('r-out').textContent = num(r, 2);
+      for (let i = 0; i <= N; i++) {
+        let v = 0, a = 1, t = 0; const x = i / N;
+        if (!o) v = rnd(i, s); else { for (let k = 0; k < o; k++) { v += a * smooth(x * 4 * 2 ** k + 17 * k, s + k * 101); t += a; a *= r; } v /= t; }
+        H.push(v * (0.35 + 0.65 * Math.sin(Math.PI * x)) * 380 - 120);
+      }
+      const X = (i: number) => 10 + 600 * i / N, Y = (h: number) => 170 - h * 0.55;
+      g.innerHTML = '';
+      add('rect', { x: 10, y: 170, width: 600, height: 66, style: 'fill:var(--accent);opacity:.28' });
+      add('path', { d: `M10 236 L${H.map((h, i) => `${X(i).toFixed(1)} ${Math.min(236, Y(h)).toFixed(1)}`).join(' L')} L610 236 Z`, style: 'fill:var(--surface-2);stroke:var(--ink-2);stroke-width:1.6;stroke-linejoin:round' });
+      ln(10, 170, 610, 170, B); tx(606, 186, '바다', 'big', 'end');
+      const mx = Math.max(...H), at = H.indexOf(mx); if (mx > 0) { add('circle', { cx: X(at), cy: Y(mx), r: 5, style: 'fill:#d9730d' }); tx(Math.min(560, Math.max(50, X(at))), Y(mx) - 11, `${num(mx)}m`, 'big', 'middle'); }
+      $('h').textContent = `${num(Math.max(0, mx))}m`; $('w').textContent = `${num(100 * H.filter((h) => h < 0).length / H.length)}%`; $('m').textContent = '숫자 세 개';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement | null)?.click();
+  }
+</script>

@@ -1,0 +1,124 @@
+---
+// 게임 기술 책: 직접 뛰어 보는 작은 발판 놀이. 너그러운 규칙 넷을 켜고 끄며 마지막 뛰기가 왜 되거나 안 됐는지 알려 준다.
+---
+<div class="sim" id="gtju-sim">
+  <div class="sim-head">
+    <span class="tag">놀이</span>
+    <h4>절벽 끝의 고양이</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gts-btns" role="group" aria-label="규칙 묶음 고르기">
+      <button type="button" data-all="0">모두 끄기</button>
+      <button type="button" data-all="1">모두 켜기</button>
+    </div>
+    <div class="gtju-opts">
+      <label><input type="checkbox" id="gtju-co" /> 코요테 시간(5장면)</label>
+      <label><input type="checkbox" id="gtju-bu" /> 미리 누르기(6장면)</label>
+      <label><input type="checkbox" id="gtju-va" /> 짧게 누르면 낮게</label>
+      <label><input type="checkbox" id="gtju-pe" /> 꼭대기에서 천천히</label>
+    </div>
+    <div class="gtju-stage" id="gtju-stage" tabindex="0" role="application" aria-label="발판 놀이. 왼쪽 오른쪽 화살표로 달리고 스페이스로 뛴다">
+      <svg viewBox="0 0 620 250" aria-hidden="true"><g id="gtju-bg"></g><g id="gtju-tr"></g><g id="gtju-cat"></g><g id="gtju-ui"></g></svg>
+    </div>
+    <div class="gtju-pad" role="group" aria-label="조작 단추">
+      <button type="button" data-k="l" aria-label="왼쪽으로 달리기">왼쪽</button>
+      <button type="button" data-k="r" aria-label="오른쪽으로 달리기">오른쪽</button>
+      <button type="button" data-k="j" class="jump">뛰기</button>
+    </div>
+    <p class="gtju-msg" id="gtju-msg" aria-live="polite">그림을 누르거나 단추를 누르면 시작한다. 화살표로 달리고 스페이스로 뛴다.</p>
+    <div class="sim-out">
+      <div><span>깃발에 닿은 횟수</span><strong id="gtju-win">0</strong></div>
+      <div><span>떨어진 횟수</span><strong id="gtju-die">0</strong></div>
+      <div><span>너그러움이 살린 뛰기</span><strong id="gtju-sav">0</strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>모두 끈 채로 깃발까지 가 보자. 구멍은 제자리에서 뛰어서는 못 넘고 끝까지 달려야 한다.</li>
+      <li>떨어질 때마다 아래의 글을 읽자. <strong>몇 장면</strong> 늦었는지 알려 준다. 억울하지 않은가?</li>
+      <li>코요테 시간만 켜고 다시 해 보자. "살린 뛰기"가 몇 번이나 되는지 센다.</li>
+      <li>짧게 누르면 낮게 뛰는 규칙은 넘기 쉽게 해 주지 않는다. 대신 마음대로 다룬다는 느낌을 준다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 작은 놀이: 1초 60걸음으로 못 박아 움직인다. 다섯 장면은 83밀리초, 여섯 장면은 100밀리초다. 소리와 천장 모서리 비켜 주기는 넣지 않았다. 그림 밖을 누르면 멈춘다.</p>
+</div>
+<style is:global>
+  #gtju-sim svg { width: 100%; height: auto; display: block; }
+  #gtju-sim .gtju-stage { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); cursor: pointer; }
+  #gtju-sim .gtju-stage:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+  #gtju-sim svg text { font-family: var(--sans); font-size: 13px; fill: var(--ink-2); }
+  #gtju-sim .gts-btns, #gtju-sim .gtju-opts, #gtju-sim .gtju-pad { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; margin-bottom: 0.7rem; }
+  #gtju-sim .gtju-opts label { display: flex; align-items: center; gap: 0.35rem; font-size: 0.9rem; }
+  #gtju-sim .gtju-pad { margin: 0.7rem 0 0; gap: 0.5rem; }
+  #gtju-sim button { padding: 0.3rem 0.7rem; font: inherit; font-size: 0.88rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gtju-sim .gtju-pad button { flex: 1 1 5rem; min-height: 3rem; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  #gtju-sim .gtju-pad button.jump { flex-grow: 2; background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  #gtju-sim .gtju-msg { margin: 0.7rem 0; min-height: 3.2em; font-size: 0.92rem; }
+</style>
+<script>
+  const root = document.getElementById('gtju-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('gtju-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const put = (g: Element, tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); return e; };
+    const stage = $('stage'), chk = (id: string) => ($(id) as HTMLInputElement).checked;
+    const PL: [number, number, number][] = [[0, 150, 190], [262, 372, 190], [484, 620, 190]];
+    const W = 18, H = 20, DT = 1 / 60, VX = 170, G = 1500, V0 = 460;
+    PL.forEach(([a, b, y]) => { put($('bg'), 'rect', { x: a, y, width: b - a, height: 70, style: 'fill:var(--surface-2);stroke:var(--ink-3)' }); put($('bg'), 'rect', { x: a, y, width: b - a, height: 6, style: 'fill:var(--accent);opacity:.7' }); });
+    put($('bg'), 'path', { d: 'M588 190 V132 L556 146 L588 158', style: 'fill:#d9730d;stroke:var(--ink);stroke-width:2;stroke-linejoin:round' });
+    const cat = put($('cat'), 'g', {});
+    put(cat, 'path', { d: 'M0 20 V4 L3 -3 L7 3 H11 L15 -3 L18 4 V20 Z', style: 'fill:var(--ink)' }); put(cat, 'circle', { cx: 6, cy: 9, r: 1.8, style: 'fill:var(--bg)' }); put(cat, 'circle', { cx: 13, cy: 9, r: 1.8, style: 'fill:var(--bg)' });
+    const hint = put($('ui'), 'text', { x: 310, y: 40, 'text-anchor': 'middle', style: 'font-size:16px;font-weight:700;fill:var(--ink)' }, '눌러서 시작') as SVGTextElement;
+    const key = { l: false, r: false, j: false };
+    let x = 24, y = 170, vx = 0, vy = 0, ground = true, air = 0, since = 99, late = -1, cut = false, held = 0, win = 0, die = 0, sav = 0, run = false, last = 0, acc = 0, pend = false, tr: [number, number][] = [], rest = 0;
+    const say = (t: string) => { $('msg').textContent = t; };
+    const reset = () => { x = 24; y = 170; vx = vy = 0; ground = true; air = 0; since = 99; late = -1; tr = []; $('tr').innerHTML = ''; };
+    const jump = () => { vy = -V0; ground = false; air = 99; since = 99; cut = false; held = 0; late = -1; };
+    const step = () => {
+      if (rest > 0) { rest--; return; }
+      const press = pend; pend = false; since = press ? 0 : since + 1;
+      const tgt = (key.r ? VX : 0) - (key.l ? VX : 0); vx += Math.max(-26, Math.min(26, tgt - vx));
+      if (press) {
+        if (ground) { jump(); say('땅에서 제때 뛰었다.'); }
+        else if (air <= 5 && chk('co')) { const n = air; jump(); $('sav').textContent = String(++sav); say(`발판을 벗어난 지 ${n}장면(${Math.round(n * 16.7)}밀리초) 뒤에 눌렀다. 코요테 시간이 살렸다.`); }
+        else if (air <= 12) { late = air; }
+      }
+      if (key.j) held++; else if (vy < 0 && chk('va') && !cut) { vy *= 0.45; cut = true; }
+      vy += G * DT * (chk('pe') && key.j && Math.abs(vy) < 70 ? 0.5 : 1);
+      const oy = y; x += vx * DT; y += vy * DT; x = Math.max(0, Math.min(620 - W, x));
+      let on = false;
+      PL.forEach(([a, b, t]) => { if (x + W <= a || x >= b) return; if (oy + H <= t + 0.01 && y + H >= t && vy >= 0) { y = t - H; vy = 0; on = true; } else if (y + H > t + 0.01) { x = x + W / 2 < (a + b) / 2 ? a - W : b; vx = 0; } });
+      if (on) { if (!ground && since <= 6 && since > 0 && chk('bu')) { const n = since; jump(); $('sav').textContent = String(++sav); say(`땅에 닿기 ${n}장면 전에 눌렀다. 기억해 두었다가 닿는 순간 뛰었다.`); } else { if (!ground && since <= 6 && since > 0) say(`땅에 닿기 ${since}장면(${Math.round(since * 16.7)}밀리초) 전에 눌러서 뛰지 않았다.`); ground = true; air = 0; } }
+      else { if (ground) { ground = false; air = 0; } if (air < 99) air++; }
+      tr.push([x + W / 2, y + H / 2]); if (tr.length > 70) tr.shift();
+      if (y > 260) { $('die').textContent = String(++die); say(late >= 0 ? `발판을 벗어난 지 ${late}장면(${Math.round(late * 16.7)}밀리초) 뒤에 눌렀다. 게임이 옳다. 그런데 억울하다.` : '구멍을 다 넘지 못했다. 조금 더 끝에서 뛰어야 한다.'); reset(); rest = 24; }
+      else if (ground && x + W > 584) { $('win').textContent = String(++win); say('깃발에 닿았다. 규칙을 바꿔 한 번 더 해 보자.'); reset(); rest = 40; }
+    };
+    const draw = () => { cat.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); $('tr').innerHTML = ''; tr.forEach(([a, b], i) => { if (i % 4 === 0) put($('tr'), 'circle', { cx: a.toFixed(1), cy: b.toFixed(1), r: 2, style: `fill:var(--accent);opacity:${(i / 90).toFixed(2)}` }); }); };
+    const loop = (t: number) => { if (!run) return; acc += Math.min(0.1, (t - last) / 1000); last = t; while (acc >= DT) { step(); acc -= DT; } draw(); requestAnimationFrame(loop); };
+    const start = () => { if (run) return; run = true; hint.style.display = 'none'; last = performance.now(); acc = 0; requestAnimationFrame(loop); };
+    const stop = () => { run = false; key.l = key.r = key.j = false; pend = false; hint.style.display = ''; hint.textContent = '멈춤. 눌러서 계속'; };
+    const set = (k: 'l' | 'r' | 'j', v: boolean) => { if (k === 'j' && v && !key.j) pend = true; key[k] = v; };
+    const map: Record<string, 'l' | 'r' | 'j'> = { ArrowLeft: 'l', ArrowRight: 'r', ' ': 'j', ArrowUp: 'j', a: 'l', d: 'r', w: 'j' };
+    stage.addEventListener('focus', start);
+    stage.addEventListener('pointerdown', () => { stage.focus({ preventScroll: true }); start(); });
+    stage.addEventListener('keydown', (e) => { if (e.key === 'Escape') { stage.blur(); return; } const k = map[e.key]; if (!k || e.ctrlKey || e.metaKey) return; e.preventDefault(); start(); if (!e.repeat) set(k, true); });
+    stage.addEventListener('keyup', (e) => { const k = map[e.key]; if (k) { e.preventDefault(); set(k, false); } });
+    root.querySelectorAll<HTMLButtonElement>('.gtju-pad button').forEach((b) => {
+      const k = b.dataset.k as 'l' | 'r' | 'j';
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); start(); set(k, true); try { b.setPointerCapture(e.pointerId); } catch {} });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => b.addEventListener(n, () => set(k, false)));
+      b.addEventListener('contextmenu', (e) => e.preventDefault());
+      b.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); start(); if (!e.repeat) set(k, true); } });
+      b.addEventListener('keyup', () => set(k, false));
+    });
+    document.addEventListener('pointerdown', (e) => { if (run && !root.contains(e.target as Node)) stop(); });
+    stage.addEventListener('blur', (e) => { const to = (e as FocusEvent).relatedTarget as Node | null; if (!to || !root.contains(to)) { key.l = key.r = key.j = false; if (to) stop(); } });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && run) stop(); });
+    const mark = () => { const n = ['co', 'bu', 'va', 'pe'].filter(chk).length; root.querySelectorAll('[data-all]').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.all === '0' ? n === 0 : n === 4))); };
+    root.querySelectorAll<HTMLButtonElement>('[data-all]').forEach((b) => b.addEventListener('click', () => { ['co', 'bu', 'va', 'pe'].forEach((i) => { ($(i) as HTMLInputElement).checked = b.dataset.all === '1'; }); mark(); }));
+    ['co', 'bu', 'va', 'pe'].forEach((i) => $(i).addEventListener('change', mark));
+    mark(); draw();
+  }
+</script>
+<style is:global>
+  #gtju-sim .gts-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>

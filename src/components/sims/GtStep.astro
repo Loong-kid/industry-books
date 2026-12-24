@@ -1,0 +1,78 @@
+---
+// 게임 기술 책: 장면마다 움직일 때와 고정 걸음으로 움직일 때의 뛰는 높이를 견준다.
+---
+<div class="sim" id="gtst-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>같은 뛰기, 다른 높이</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gtst-btns gts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>1초의 장면 수<output id="gtst-f-out"></output><input id="gtst-f" type="range" min="10" max="240" step="1" value="30" /></label>
+      <label>발판의 높이(m)<output id="gtst-h-out"></output><input id="gtst-h" type="range" min="1.8" max="2.4" step="0.01" value="2.13" /></label>
+    </div>
+    <div class="gts-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="시간에 따른 고양이의 높이. 장면마다 셈한 길과 고정 걸음으로 셈한 길과 발판의 높이"><g id="gtst-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>장면마다 셈하면</span><strong id="gtst-a"></strong></div>
+      <div><span>고정 걸음(1초 50번)이면</span><strong id="gtst-b"></strong></div>
+      <div><span>발판에 닿나</span><strong id="gtst-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"30장 컴퓨터"에서 시작하자. 파란 고양이는 발판에 닿는다.</li>
+      <li>"144장 컴퓨터"를 누르자. 같은 게임인데 <strong>더 빠른 컴퓨터에서 못 닿는다.</strong></li>
+      <li>장면 수를 10까지 낮춰 보자. 고양이가 걸음 사이에 얼마나 비어 있는지 점의 간격으로 보인다.</li>
+      <li>장면 수를 아무리 바꿔도 회색 점선(고정 걸음)은 그대로다. 이것이 고정 걸음을 쓰는 까닭이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 처음 빠르기 1초 10m, 떨어지는 힘 25m/s²이고 옛 빠르기로 자리를 먼저 옮기는 방법을 썼다. 진짜 식의 답은 2.00m다. 빠르기를 먼저 고치면 거꾸로 2m보다 조금 낮게 나온다.</p>
+</div>
+<style is:global>
+  #gtst-sim svg { width: 100%; height: auto; display: block; }
+  #gtst-sim .gts-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #gtst-sim svg { min-width: 540px; } }
+  #gtst-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+  #gtst-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #gtst-sim .gts-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #gtst-sim .gts-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gtst-sim .gts-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gtst-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('gtst-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['f', 'h'];
+    const box = root.querySelector('.gtst-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+const ln = (x1: number, y1: number, x2: number, y2: number, s = 'stroke:var(--line)') => add('line', { x1, y1, x2, y2, style: s });
+    const tx = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const B = 'stroke:var(--accent);stroke-width:2.4;fill:none;stroke-linejoin:round', O = 'stroke:#d9730d;stroke-width:2.4;fill:none;stroke-linejoin:round', G = 'stroke:var(--ink-3);stroke-width:1.6;fill:none;stroke-dasharray:5 4';
+
+    presets([['30장 컴퓨터', [30, 2.13]], ['60장 컴퓨터', [60, 2.13]], ['144장 컴퓨터', [144, 2.13]], ['아주 느린 컴퓨터', [12, 2.13]]]);
+    const run = (n: number) => { const p: [number, number][] = [[0, 0]]; let y = 0, v = 10, t = 0; do { y += v / n; v -= 25 / n; t += 1 / n; p.push([t, y]); } while (y > 0 && t < 2); return p; };
+    function upd() {
+      const f = val('f'), h = val('h'), a = run(f), b = run(50), pa = Math.max(...a.map((q) => q[1])), pb = Math.max(...b.map((q) => q[1]));
+      $('f-out').textContent = `${num(f)}장`; $('h-out').textContent = `${num(h, 2)}m`;
+      const X = (t: number) => 60 + 530 * t, Y = (y: number) => 232 - 74 * Math.max(0, y);
+      g.innerHTML = '';
+      [0, 1, 2].forEach((y) => { ln(56, Y(y), 600, Y(y)); tx(48, Y(y) + 4, `${y}m`, '', 'end'); });
+      [0, 0.25, 0.5, 0.75, 1].forEach((t) => tx(X(t), 250, `${t}초`, '', 'middle'));
+      ln(56, Y(h), 600, Y(h), O); tx(600, Y(h) - 7, '발판', 'big', 'end');
+      const path = (p: [number, number][]) => 'M' + p.map(([t, y]) => `${X(t).toFixed(1)} ${Y(y).toFixed(1)}`).join(' L');
+      add('path', { d: path(b), style: G }); add('path', { d: path(a), style: B });
+      if (f <= 80) a.forEach(([t, y]) => add('circle', { cx: X(t), cy: Y(y), r: 3.4, style: 'fill:var(--accent)' }));
+      tx(66, 22, `실선: 장면마다 ${num(f)}번`, 'big'); tx(240, 22, '점선: 고정 걸음 50번', '');
+      $('a').textContent = `${num(pa, 2)}m`; $('b').textContent = `${num(pb, 2)}m`; $('c').textContent = pa >= h ? '닿는다' : `${num((h - pa) * 100, 1)}cm 모자라다`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement | null)?.click();
+  }
+</script>

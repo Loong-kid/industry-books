@@ -1,0 +1,80 @@
+---
+// 게임 기술 책: 고양이 섬의 한 장면 계산서. CPU 와 GPU 막대를 나란히 놓고 긴 쪽이 장면의 시간을 정한다.
+---
+<div class="sim" id="gtfr-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>16.7밀리초 계산서</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gtfr-btns gts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>갈매기의 수<output id="gtfr-g-out"></output><input id="gtfr-g" type="range" min="100" max="10000" step="100" value="1000" /></label>
+      <label>부딪힘 격자(0 끔, 1 켬)<output id="gtfr-d-out"></output><input id="gtfr-d" type="range" min="0" max="1" step="1" value="1" /></label>
+      <label>주문서의 수<output id="gtfr-o-out"></output><input id="gtfr-o" type="range" min="100" max="3000" step="50" value="300" /></label>
+      <label>화면의 가로 점<output id="gtfr-r-out"></output><input id="gtfr-r" type="range" min="1280" max="3840" step="320" value="1920" /></label>
+      <label>그림자를 만드는 빛<output id="gtfr-l-out"></output><input id="gtfr-l" type="range" min="1" max="6" step="1" value="1" /></label>
+      <label>연기의 넓이(평소의 몇 배)<output id="gtfr-s-out"></output><input id="gtfr-s" type="range" min="1" max="8" step="0.5" value="1" /></label>
+    </div>
+    <div class="gts-scroll"><svg viewBox="0 0 620 272" role="img" aria-label="CPU 막대와 GPU 막대, 14밀리초 목표선과 16.7밀리초 한계선"><g id="gtfr-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>CPU</span><strong id="gtfr-c"></strong></div>
+      <div><span>GPU</span><strong id="gtfr-u"></strong></div>
+      <div><span>보이는 장면</span><strong id="gtfr-t"></strong></div>
+      <div><span>막힌 곳</span><strong id="gtfr-b"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"고양이 섬"에서 시작하자. GPU가 길다. CPU의 어느 줄을 줄여도 장면은 빨라지지 않는다.</li>
+      <li>"격자를 끈 만 마리"를 누르자. 짧아서 안 보이던 줄이 화면을 다 덮는다.</li>
+      <li>"큰 화면"을 누르자. 물건은 하나도 늘지 않았는데 GPU만 세 배 넘게 는다. CPU는 꿈쩍하지 않는다.</li>
+      <li>"폭탄이 코앞"에서 14밀리초로 돌아오려면 무엇을 줄이겠나? 화면의 점을 낮추거나 다른 줄을 줄여 보자.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 부딪힘 거르기와 뼈와 창문 밖 거르기는 이 책이 잰 값에서, 나머지는 35장의 어림에서 왔다. 점을 칠하는 줄은 점의 수에, 그림자 표는 빛의 수에, 주문서는 장 수에 비례한다고 놓았다. 화면이 1초에 60번 바뀌고 때를 놓치면 다음 때를 기다린다고 셈했다.</p>
+</div>
+<style is:global>
+  #gtfr-sim svg { width: 100%; height: auto; display: block; }
+  #gtfr-sim .gts-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #gtfr-sim svg { min-width: 540px; } }
+  #gtfr-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+  #gtfr-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #gtfr-sim .gts-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #gtfr-sim .gts-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gtfr-sim .gts-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gtfr-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('gtfr-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['g', 'd', 'o', 'r', 'l', 's'];
+    const box = root.querySelector('.gtfr-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+const ln = (x1: number, y1: number, x2: number, y2: number, s = 'stroke:var(--line)') => add('line', { x1, y1, x2, y2, style: s });
+    const tx = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const B = 'stroke:var(--accent);stroke-width:2.4;fill:none;stroke-linejoin:round', O = 'stroke:#d9730d;stroke-width:2.4;fill:none;stroke-linejoin:round', G = 'stroke:var(--ink-3);stroke-width:1.6;fill:none;stroke-dasharray:5 4';
+
+    presets([['고양이 섬', [1000, 1, 300, 1920, 1, 1]], ['격자를 끈 만 마리', [10000, 0, 300, 1920, 1, 1]], ['안 묶은 주문서', [1000, 1, 2600, 1920, 1, 1]], ['큰 화면', [1000, 1, 300, 3840, 1, 1]], ['폭탄이 코앞', [1000, 1, 300, 1920, 1, 4]], ['등불 넷', [1000, 1, 300, 1920, 4, 1]]]);
+    function upd() {
+      const n = val('g') / 1000, d = val('d'), o = val('o'), r = val('r'), l = val('l'), s = val('s'), q = (r / 1920) ** 2;
+      $('g-out').textContent = `${num(n * 1000)}마리`; $('d-out').textContent = d ? '켬' : '끔'; $('o-out').textContent = `${num(o)}장`; $('r-out').textContent = `${num(r)}점`; $('l-out').textContent = `${num(l)}개`; $('s-out').textContent = `${num(s, 1)}배`;
+      const cpu: [string, number][] = [['주문서', 2 * o / 300], ['갈매기', 0.1 * n + (d ? 0.07 * n ** 0.8 : 0.586 * n * n)], ['물리', 1], ['스크립트', 1], ['나머지', 1.92]], gpu: [string, number][] = [['표면', 4.5 * q], ['그림자', 2.5 * l], ['빛', 2.5 * q], ['연기', 1.5 * s * q], ['후처리', q]];
+      const sum = (a: [string, number][]) => a.reduce((t, b) => t + b[1], 0), C = sum(cpu), U = sum(gpu), T = Math.max(C, U), mx = Math.max(20, T * 1.04), X = (v: number) => 56 + 550 * v / mx;
+      g.innerHTML = '';
+      const bar = (y: number, name: string, a: [string, number][], c: string) => { tx(48, y + 30, name, 'big', 'end'); let x = 0; a.forEach(([t, v], i) => { const w = X(x + v) - X(x); add('rect', { x: X(x), y, width: Math.max(0.5, w), height: 50, style: `fill:${c};fill-opacity:${[0.62, 0.42, 0.28, 0.5, 0.2][i]};stroke:${c};stroke-width:1` }); if (w > t.length * 12 + 2) { tx(X(x) + w / 2, y + 23, t, 'big', 'middle'); tx(X(x) + w / 2, y + 40, num(v, 1), '', 'middle'); } x += v; }); };
+      bar(44, 'CPU', cpu, 'var(--accent)'); tx(56, 111, `왼쪽부터 ${cpu.map((c) => c[0]).join(' · ')}`); bar(132, 'GPU', gpu, '#d9730d'); tx(56, 199, `왼쪽부터 ${gpu.map((c) => c[0]).join(' · ')}`);
+      ln(X(14), 32, X(14), 212, 'stroke:var(--ink-2);stroke-dasharray:4 3'); ln(X(16.7), 32, X(16.7), 212, 'stroke:var(--ink);stroke-width:2'); tx(X(14) - 4, 26, '목표 14', '', 'end'); tx(X(16.7) + 4, 26, '한계 16.7', 'big');
+      const st = mx > 60 ? 20 : mx > 30 ? 10 : 5; for (let v = 0; v <= mx; v += st) { ln(X(v), 212, X(v), 218, 'stroke:var(--ink-3)'); tx(X(v), 232, num(v), '', 'middle'); } ln(56, 212, 606, 212, 'stroke:var(--ink-3)'); tx(331, 254, '밀리초. 두 막대는 나란히 돌고 긴 쪽이 장면의 시간이다', '', 'middle');
+      $('c').textContent = `${num(C, 1)}ms`; $('u').textContent = `${num(U, 1)}ms`; const k = Math.max(1, Math.ceil(T / (1000 / 60) - 1e-9)); $('t').textContent = `1초에 ${num(60 / k, 60 % k ? 1 : 0)}장`; $('b').textContent = Math.abs(C - U) < 0.3 ? '둘 다' : C > U ? 'CPU' : 'GPU';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement | null)?.click();
+  }
+</script>

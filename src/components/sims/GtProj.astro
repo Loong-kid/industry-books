@@ -1,0 +1,84 @@
+---
+// 게임 기술 책: 위에서 본 카메라와 물건, 그리고 그때 화면에 맺히는 그림을 나란히 보인다.
+---
+<div class="sim" id="gtpr-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>창문에 상자를 그리기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gtpr-btns gts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>상자 앞면까지의 거리(m)<output id="gtpr-z-out"></output><input id="gtpr-z" type="range" min="2.5" max="20" step="0.1" value="6" /></label>
+      <label>옆으로 떨어진 거리(m)<output id="gtpr-x-out"></output><input id="gtpr-x" type="range" min="-6" max="6" step="0.1" value="1.5" /></label>
+      <label>시야각(도)<output id="gtpr-v-out"></output><input id="gtpr-v" type="range" min="30" max="110" step="1" value="60" /></label>
+    </div>
+    <div class="gts-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="왼쪽은 위에서 본 카메라와 상자, 오른쪽은 화면에 맺힌 상자와 기둥"><g id="gtpr-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>상자 앞면의 폭</span><strong id="gtpr-s"></strong></div>
+      <div><span>상자의 자리</span><strong id="gtpr-p"></strong></div>
+      <div><span>가장자리에서 늘어난 정도</span><strong id="gtpr-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"6미터"에서 거리를 12미터로 밀어 보자. 화면의 폭이 절반이 된다.</li>
+      <li>"망원경"을 누르자. 상자는 그대로 있고 <strong>시야각만</strong> 바뀌었다.</li>
+      <li>"어안처럼"에서 상자를 옆으로 밀어 보자. 가장자리로 갈수록 옆으로 늘어난다.</li>
+      <li>양쪽 기둥은 똑같은 간격으로 서 있다. 멀어질수록 가운데로 모이는 까닭은 나눗셈 하나다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 한 변 2m인 상자와 3m 간격의 기둥을 진짜 투영 식으로 그렸다. 카메라는 땅에서 1.5m 높이에서 똑바로 앞을 본다. 렌즈의 휘어짐은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #gtpr-sim svg { width: 100%; height: auto; display: block; }
+  #gtpr-sim .gts-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #gtpr-sim svg { min-width: 540px; } }
+  #gtpr-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #gtpr-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #gtpr-sim .gts-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #gtpr-sim .gts-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gtpr-sim .gts-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gtpr-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('gtpr-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['z', 'x', 'v'];
+    const box = root.querySelector('.gtpr-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+const ln = (x1: number, y1: number, x2: number, y2: number, s = 'stroke:var(--line)') => add('line', { x1, y1, x2, y2, style: s });
+    const tx = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const B = 'stroke:var(--accent);stroke-width:2.4;fill:none;stroke-linejoin:round', O = 'stroke:#d9730d;stroke-width:2.4;fill:none;stroke-linejoin:round', G = 'stroke:var(--ink-3);stroke-width:1.6;fill:none;stroke-dasharray:5 4';
+
+    presets([['6미터', [6, 1.5, 60]], ['12미터', [12, 1.5, 60]], ['망원경', [12, 1.5, 30]], ['어안처럼', [6, 4, 110]]]);
+    const def = root.querySelector('svg')!; def.insertAdjacentHTML('afterbegin', '<defs><clipPath id="gtpr-clip"><rect x="300" y="26" width="312" height="208"/></clipPath></defs>');
+    function upd() {
+      const z = val('z'), x = val('x'), v = val('v'), t = Math.tan(v * Math.PI / 360);
+      $('z-out').textContent = `${num(z, 1)}m`; $('x-out').textContent = `${num(x, 1)}m`; $('v-out').textContent = `${num(v)}도`;
+      g.innerHTML = '';
+      const TX = (a: number) => 140 + a * 10, TY = (b: number) => 242 - b * 9.6, far = 21.5;
+      add('path', { d: `M${TX(0)} ${TY(0)} L${Math.max(8, TX(-t * far))} ${t * far > 13.2 ? TY(13.2 / t) : TY(far)} L${Math.max(8, TX(-t * far))} ${TY(far)} L${Math.min(272, TX(t * far))} ${TY(far)} L${Math.min(272, TX(t * far))} ${t * far > 13.2 ? TY(13.2 / t) : TY(far)} Z`, style: 'fill:var(--accent-soft);stroke:var(--accent)' });
+      for (let q = 3; q <= 21; q += 3) [-3, 3].forEach((s) => add('circle', { cx: TX(s), cy: TY(q), r: 2.6, style: 'fill:var(--ink-2)' }));
+      add('rect', { x: TX(x - 1), y: TY(z + 2), width: 20, height: 19.2, style: 'fill:#d9730d;opacity:.8;stroke:#d9730d' }); add('circle', { cx: TX(0), cy: TY(0), r: 5, style: 'fill:var(--ink)' });
+      tx(8, 18, '위에서 본 모습', 'big'); tx(TX(0) + 10, 254, '카메라'); tx(300, 18, '화면', 'big');
+      add('rect', { x: 300, y: 26, width: 312, height: 208, style: 'fill:var(--bg);stroke:var(--ink-3)' });
+      const c = el('g', { 'clip-path': 'url(#gtpr-clip)' }); g.appendChild(c);
+      const f = 156 / t, PX = (a: number, d: number) => 456 + f * a / d, PY = (h: number, d: number) => 130 - f * (h - 1.5) / d, put = (tag: string, a: Record<string, string | number>) => c.appendChild(el(tag, a));
+      put('rect', { x: 300, y: 130, width: 312, height: 104, style: 'fill:var(--surface-2)' }); put('line', { x1: 300, x2: 612, y1: 130, y2: 130, style: 'stroke:var(--ink-3)' });
+      for (let q = 60; q >= 3; q -= 3) [-3, 3].forEach((s) => put('line', { x1: PX(s, q), x2: PX(s, q), y1: PY(0, q), y2: PY(2.5, q), style: `stroke:var(--ink-2);stroke-width:${Math.max(0.6, f * 0.1 / q).toFixed(1)}` }));
+      const face = (d: number, st: string) => put('rect', { x: PX(x - 1, d), y: PY(2, d), width: f * 2 / d, height: f * 2 / d, style: st }), n = z, b = z + 2;
+      face(b, 'fill:none;stroke:#d9730d;stroke-dasharray:4 3'); [[-1, 0], [1, 0], [-1, 2], [1, 2]].forEach(([s, h]) => put('line', { x1: PX(x + s, n), y1: PY(h, n), x2: PX(x + s, b), y2: PY(h, b), style: 'stroke:#d9730d' })); face(n, 'fill:#d9730d;fill-opacity:.35;stroke:#d9730d;stroke-width:2');
+      const wd = 100 * f * 2 / n / 312, ctr = f * x / z / 156, a = Math.atan2(x, z);
+      $('s').textContent = `화면의 ${num(wd, 1)}%`; $('p').textContent = Math.abs(ctr) > 1 ? '화면 밖' : Math.abs(ctr) < 0.005 ? '한가운데' : `가운데에서 ${ctr > 0 ? '오른쪽' : '왼쪽'} ${num(Math.abs(ctr) * 100)}%`; $('c').textContent = `${num(1 / Math.cos(a) ** 2, 2)}배`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement | null)?.click();
+  }
+</script>

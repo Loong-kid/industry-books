@@ -1,0 +1,77 @@
+---
+// 게임 기술 책: 서버까지의 왕복 시간에 따라 예측이 있을 때와 없을 때 내 화면의 고양이가 어디에 있는지 그린다.
+---
+<div class="sim" id="gtne-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>서버가 멀리 있을 때</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gtne-btns gts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>서버까지 왕복(ms)<output id="gtne-r-out"></output><input id="gtne-r" type="range" min="0" max="400" step="10" value="150" /></label>
+      <label>앞으로 글쇠를 누른 뒤(ms)<output id="gtne-t-out"></output><input id="gtne-t" type="range" min="0" max="1200" step="10" value="500" /></label>
+      <label>서버만 아는 문까지의 거리(m, 6은 문 없음)<output id="gtne-w-out"></output><input id="gtne-w" type="range" min="1" max="6" step="0.5" value="6" /></label>
+    </div>
+    <div class="gts-scroll"><svg viewBox="0 0 620 290" role="img" aria-label="위쪽은 세 고양이의 자리, 아래쪽은 시간에 따른 자리의 선"><g id="gtne-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>예측 없이 보이는 자리</span><strong id="gtne-a"></strong></div>
+      <div><span>예측으로 보이는 자리</span><strong id="gtne-b"></strong></div>
+      <div><span>뒤로 끌려간 거리</span><strong id="gtne-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"보통"에서 시간을 0부터 천천히 밀어 보자. 예측이 없으면 왕복 시간만큼 고양이가 꼼짝하지 않는다.</li>
+      <li>"먼 나라"를 누르자. 예측이 없는 쪽만 굼떠지고 예측이 있는 쪽은 그대로다.</li>
+      <li>"닫힌 문"을 누르고 시간을 밀어 보자. 문을 모르는 내 고양이는 문을 지나갔다가 <strong>끌려 돌아온다.</strong></li>
+      <li>왕복 시간을 0으로 하면 세 선이 겹친다. 이 장의 모든 꾀는 이 숫자가 0이 아니어서 생겼다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 글쇠를 누르면 곧바로 1초에 5m로 달리고, 서버의 소식은 끊김 없이 온다고 놓았다. 실제로는 소식이 1초에 몇십 번 띄엄띄엄 오고 흔들리며, 끌려갈 때도 한 번에 옮기지 않고 부드럽게 당긴다.</p>
+</div>
+<style is:global>
+  #gtne-sim svg { width: 100%; height: auto; display: block; }
+  #gtne-sim .gts-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #gtne-sim svg { min-width: 540px; } }
+  #gtne-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+  #gtne-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #gtne-sim .gts-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #gtne-sim .gts-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gtne-sim .gts-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gtne-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('gtne-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['r', 't', 'w'];
+    const box = root.querySelector('.gtne-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+const ln = (x1: number, y1: number, x2: number, y2: number, s = 'stroke:var(--line)') => add('line', { x1, y1, x2, y2, style: s });
+    const tx = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const B = 'stroke:var(--accent);stroke-width:2.4;fill:none;stroke-linejoin:round', O = 'stroke:#d9730d;stroke-width:2.4;fill:none;stroke-linejoin:round', G = 'stroke:var(--ink-3);stroke-width:1.6;fill:none;stroke-dasharray:5 4';
+
+    presets([['보통(150ms)', [150, 500, 6]], ['집 안(10ms)', [10, 500, 6]], ['먼 나라(350ms)', [350, 500, 6]], ['닫힌 문', [250, 600, 2.5]]]);
+    function upd() {
+      const r = val('r') / 1000, t = val('t') / 1000, w = val('w'), wall = w < 6 ? w : 99, cap = (v: number) => Math.min(wall, Math.max(0, v));
+      const sv = (q: number) => cap(5 * (q - r / 2)), no = (q: number) => cap(5 * (q - r)), pr = (q: number) => (wall < 90 && q >= wall / 5 + r ? wall : 5 * q);
+      $('r-out').textContent = `${num(r * 1000)}ms`; $('t-out').textContent = `${num(t * 1000)}ms`; $('w-out').textContent = w < 6 ? `${num(w, 1)}m` : '문 없음';
+      const X = (m: number) => 118 + m * 80; g.innerHTML = '';
+      const rows: [string, number, string][] = [['예측 있음', pr(t), 'fill:var(--accent)'], ['예측 없음', no(t), 'fill:#d9730d'], ['서버', sv(t), 'fill:var(--ink-2)']];
+      rows.forEach(([n, m, s], i) => { const y = 24 + i * 32; tx(8, y + 4, n, 'big'); ln(X(0), y + 10, 604, y + 10, 'stroke:var(--ink-3)'); if (wall < 90) ln(X(wall), y - 12, X(wall), y + 10, 'stroke:var(--ink);stroke-width:4'); add('rect', { x: X(m) - 16, y: y - 8, width: 16, height: 17, rx: 4, style: s }); });
+      const TX = (q: number) => 60 + 540 * q / 1.2, TY = (m: number) => 262 - m * 23.5; [0, 2, 4, 6].forEach((m) => { ln(56, TY(m), 604, TY(m)); tx(50, TY(m) + 4, `${m}m`, '', 'end'); }); [0, 0.3, 0.6, 0.9, 1.2].forEach((q) => tx(TX(q), 280, `${num(q * 1000)}ms`, '', q === 1.2 ? 'end' : 'middle'));
+      const line = (f: (q: number) => number, s: string) => { let d = ''; for (let i = 0; i <= 240; i++) d += `${i ? 'L' : 'M'}${TX(i / 200).toFixed(1)} ${TY(Math.min(6.2, f(i / 200))).toFixed(1)} `; add('path', { d, style: s }); };
+      line(sv, G); line(no, O); line(pr, B); if (wall < 90) { ln(60, TY(wall), 604, TY(wall), 'stroke:var(--ink);stroke-width:1.4'); tx(600, TY(wall) - 5, '문', 'big', 'end'); }
+      ln(TX(t), 116, TX(t), 262, 'stroke:var(--ink);stroke-dasharray:3 3');
+      $('a').textContent = `${num(no(t), 2)}m`; $('b').textContent = `${num(pr(t), 2)}m`; const back = wall < 90 ? 5 * r : 0; $('c').textContent = !back ? '없음' : t >= wall / 5 + r ? `${num(back, 2)}m` : t > wall / 5 ? '아직 모르고 지나가는 중' : '아직 문에 닿지 않았다';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement | null)?.click();
+  }
+</script>
