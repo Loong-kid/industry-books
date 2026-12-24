@@ -30,6 +30,7 @@
 | 바이오 | [심장과 혈관 치료제의 역사](https://loong-kid.github.io/industry-books/heart/) | 침대에 눕혀 두던 병에서 한 알씩 막는 병까지 |
 | 바이오 | [비만 치료제의 역사](https://loong-kid.github.io/industry-books/obesity/) | 의지의 문제라던 병이 호르몬의 병이 되기까지 |
 | 바이오 | [치매 치료제의 역사](https://loong-kid.github.io/industry-books/dementia/) | 노망이라 부르던 것이 약으로 늦추는 병이 되기까지 |
+| 바이오 | [의약품 특허](https://loong-kid.github.io/industry-books/pharmapatent/) | 스무 해의 울타리 |
 | 바이오 | [홀로토모그래피](https://loong-kid.github.io/industry-books/holotomo/) | 렌즈 한 알에서 살아 있는 세포의 3D 굴절률 지도까지 |
 | 반도체 | [화합물 반도체](https://loong-kid.github.io/industry-books/compound/) | 실리콘이 못 하는 일에서 실리콘 대 화합물 계산서까지 |
 | 반도체 | [반도체 미세화의 역사](https://loong-kid.github.io/industry-books/scaling/) | 10마이크로미터에서 2나노까지, 파운드리 노드 축소 55년 |

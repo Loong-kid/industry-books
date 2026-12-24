@@ -1,0 +1,53 @@
+---
+// 의약품 특허 23장: 네 번째 칸에 표시하기.
+---
+<div class="sim srx alx" id="ptp-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>복제약이 하나일 때와 여섯일 때</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>복제약 회사의 수<output data-k="no"></output><input type="range" min="1" max="8" step="1" value="1" data-k="n" /></label>
+      <label>원래 약의 하루 매출(억 원)<output data-k="vo"></output><input type="range" min="1" max="30" step="1" value="3" data-k="v" /></label>
+      <label>복제약이 가져가는 시장(%)<output data-k="so"></output><input type="range" min="20" max="95" step="5" value="80" data-k="s" /></label>
+      <label>위임 복제약(0 없음, 1 있음)<output data-k="wo"></output><input type="range" min="0" max="1" step="1" value="0" data-k="w" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 280" role="img" aria-label="복제약 회사가 하나에서 여덟까지 늘 때 값이 내려가는 계단. 고른 수의 막대만 주황이고 나머지는 회색"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>복제약의 값</span><strong data-k="q0"></strong></div>
+      <div><span>첫 회사의 180일 매출</span><strong data-k="q1"></strong></div>
+      <div><span>같은 때 환자와 보험이 아끼는 돈</span><strong data-k="q2"></strong></div>
+      <div><span>원래 회사가 잃는 매출</span><strong data-k="q3"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"혼자인 여섯 달"과 "여섯이 들어온 뒤"를 견주자. 값이 95% 내려가고 시장을 여섯이 나누면 한 회사의 몫은 예순 분의 일쯤으로 준다. 180일이 상인 까닭이다.</li>
+      <li>"위임 복제약이 끼어들면"을 보자. 회사가 둘이 되어 값이 내려가고 몫도 나뉜다. 첫 회사의 상이 반 아래로 깎인다.</li>
+      <li>원래 회사가 잃는 돈과 첫 회사가 버는 돈을 견주자. 언제나 잃는 쪽이 크다. 다음 장의 합의가 여기서 나온다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 값이 내려간 폭은 미국 식품의약국의 분석에서 하나 39%, 둘 54%, 넷 79%, 여섯 이상 95%이고 셋과 다섯은 그 사이를 이어 넣었다. 본문 상자의 302억 원은 값을 원래의 70%로 놓은 셈이라 여기와 다르다. 위임 복제약은 복제약이 하나 더 있는 것으로 셌고, 복제약끼리 시장을 똑같이 나눈다고 놓았다.</p>
+</div>
+<script>
+  const root = document.getElementById('ptp-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('혼자인 여섯 달', () => set({ n: 1, v: 3, s: 80, w: 0 })); btn('위임 복제약이 끼어들면', () => set({ n: 1, v: 3, s: 80, w: 1 })); btn('넷이 되면', () => set({ n: 4, v: 3, s: 80, w: 0 })); btn('여섯이 들어온 뒤', () => set({ n: 6, v: 3, s: 90, w: 0 }));
+    function upd() {
+      const n = +I('n').value, v = +I('v').value, s = +I('s').value / 100, w = +I('w').value, F = [1, 0.61, 0.46, 0.335, 0.21, 0.13, 0.05, 0.05, 0.05, 0.05], k = n + w, f = F[k], N = (q: number) => (q < 100 ? q.toFixed(1) : Math.round(q).toLocaleString()); g.innerHTML = '';
+      $('no').textContent = `${n}곳`; $('vo').textContent = `${v}억 원`; $('so').textContent = `${Math.round(s * 100)}%`; $('wo').textContent = w ? '있음' : '없음'; $('q0').textContent = `원래의 ${Math.round(f * 100)}%`; $('q1').textContent = `${N((180 * v * s * f) / k)}억 원`; $('q2').textContent = `${N(180 * v * s * (1 - f))}억 원`; $('q3').textContent = `${N(180 * v * s)}억 원`;
+      const Y = (q: number) => 226 - q * 180; [0, 0.5, 1].forEach((q) => { add('line', { x1: 60, x2: 606, y1: Y(q), y2: Y(q), stroke: 'var(--line)' }); txt(52, Y(q) + 5, `${q * 100}%`, '', 'end'); });
+      for (let i = 0; i <= 9; i++) { const x = 68 + i * 54, on = i === k; bar(x, Y(F[i]), 42, F[i] * 180, on ? 'var(--sr-o)' : i ? 'var(--surface-2)' : 'var(--accent)'); txt(x + 21, Y(F[i]) - 7, `${+(F[i] * 100).toFixed(0)}`, on ? 'b' : '', 'middle'); txt(x + 21, 244, i ? `${i}곳` : '원래 약', on ? 'b' : '', 'middle'); }
+      txt(60, 20, '한 알의 값, 원래 약을 100으로', 'b'); txt(606, 270, w ? '위임 복제약을 한 곳으로 함께 셈' : '주황이 지금 고른 수', '', 'end');
+    }
+    ['n', 'v', 's', 'w'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>

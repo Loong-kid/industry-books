@@ -1,0 +1,54 @@
+---
+// 의약품 특허 10장: 침해와 무효.
+---
+<div class="sim srx alx" id="ptr-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>재판이 끝나기 전에 팔 것인가</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>복제약 회사가 이길 확률(%)<output data-k="po"></output><input type="range" min="5" max="95" step="5" value="60" data-k="p" /></label>
+      <label>먼저 팔아서 버는 이익(억 원)<output data-k="mo"></output><input type="range" min="10" max="1000" step="10" value="300" data-k="m" /></label>
+      <label>원래 약 회사가 잃는 돈(억 원)<output data-k="lo"></output><input type="range" min="50" max="5000" step="10" value="2190" data-k="l" /></label>
+      <label>고의로 볼 때의 배수<output data-k="ko"></output><input type="range" min="1" max="5" step="0.5" value="1" data-k="k" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 240" role="img" aria-label="가운데 0에서 왼쪽은 잃는 돈, 오른쪽은 버는 돈. 이길 때와 질 때의 두 막대와 그 둘을 확률로 섞은 평균 막대"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>이기면</span><strong data-k="q0"></strong></div>
+      <div><span>지면</span><strong data-k="q1"></strong></div>
+      <div><span>평균으로 보면</span><strong data-k="q2"></strong></div>
+      <div><span>본전이 되는 확률</span><strong data-k="q3"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"두리제약의 셈"을 보자. 이길 확률이 60%나 되는데도 평균은 크게 잃는다. 버는 돈보다 물어낼 돈이 훨씬 크기 때문이다.</li>
+      <li>이길 확률을 올려 보자. 거의 확실할 때에야 평균이 0을 넘는다. 위험을 안은 출시가 드문 까닭이다.</li>
+      <li>고의의 배수를 5까지 올려 보자. 미국과 한국이 배수를 두는 까닭은 이 셈을 더 무겁게 하려는 것이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 지면 원래 회사가 잃은 돈에 배수를 곱한 만큼이 손해로 남는다고 놓았다. 이긴 뒤 남보다 먼저 자리를 잡은 값, 재판 비용, 합의는 넣지 않았다. 실제 배상은 합리적인 사용료로 정해져 훨씬 작은 때도 많다.</p>
+</div>
+<script>
+  const root = document.getElementById('ptr-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('두리제약의 셈', () => set({ p: 60, m: 300, l: 2190, k: 1 })); btn('거의 확실한 싸움', () => set({ p: 95, m: 300, l: 2190, k: 1 })); btn('배상이 작은 나라', () => set({ p: 60, m: 300, l: 200, k: 1 })); btn('고의의 벌', () => set({ p: 60, m: 300, l: 2190, k: 3 }));
+    function upd() {
+      const p = +I('p').value / 100, m = +I('m').value, l = +I('l').value, k = +I('k').value; g.innerHTML = ''; const lose = l * k, ev = p * m - (1 - p) * lose, be = lose / (m + lose), N = (q: number) => Math.round(Math.abs(q)).toLocaleString(), s = (q: number) => `${q < 0 ? '−' : '+'}${N(q)}억 원`;
+      $('po').textContent = `${Math.round(p * 100)}%`; $('mo').textContent = `${N(m)}억 원`; $('lo').textContent = `${N(l)}억 원`; $('ko').textContent = `${k}배`; $('q0').textContent = s(m); $('q1').textContent = s(-lose); $('q2').textContent = s(ev); $('q3').textContent = `${Math.round(be * 100)}%`;
+      const O = 60 + 440 * Math.min(0.94, Math.max(0.06, lose / (m + lose))), kx = Math.min((O - 60) / Math.max(lose, 1), (560 - O) / Math.max(m, 1));
+      const row = (y: number, v: number, t: string, f: string) => { bar(v < 0 ? O + v * kx : O, y, Math.abs(v) * kx, 34, f); txt(8, y - 7, t, 'b'); };
+      row(34, m, `이긴다, ${Math.round(p * 100)}%`, 'var(--accent)'); row(100, -lose, `진다, ${Math.round((1 - p) * 100)}%`, 'var(--sr-o)'); row(166, ev, '둘을 섞은 평균', 'var(--sr-y)');
+      add('line', { x1: O, x2: O, y1: 28, y2: 206, stroke: 'var(--ink)', 'stroke-width': 2 }); txt(O, 224, '0', 'b', 'middle'); if (O > 190) txt(O - 14, 224, '잃는 쪽', '', 'end'); if (O < 480) txt(O + 14, 224, '버는 쪽');
+    }
+    ['p', 'm', 'l', 'k'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>

@@ -1,0 +1,104 @@
+---
+// 의약품 특허 그림 모음. 색만으로 가르지 않고 모양, 무늬, 글자를 함께 쓴다.
+interface Props { mode: 'calendar' | 'layers' | 'hw' | 'ira' | 'korus' }
+const { mode } = Astro.props;
+const n = (v: number) => +v.toFixed(1);
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="${c}" x="${n(x)}" y="${n(y)}" text-anchor="${a}">${t}</text>`;
+const M = (x: number, y: number, t: string, c = '') => T(x, y, t, c, 'middle');
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 3) => `<rect class="${c}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${rx}"/>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'of-ln') => `<line class="${c}" x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}"/>`;
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+const C = (x: number, y: number, r: number, c: string) => `<circle class="${c}" cx="${n(x)}" cy="${n(y)}" r="${r}"/>`;
+const A = (x: number, y: number, dx: number, dy: number, c = 'of-ar') => {
+  const l = Math.hypot(dx, dy), u = dx / l, v = dy / l, X = x + dx, Y = y + dy;
+  return `<line class="${c}" x1="${n(x)}" y1="${n(y)}" x2="${n(X - u * 6)}" y2="${n(Y - v * 6)}"/><path class="${c}h" d="M${n(X)} ${n(Y)} L${n(X - u * 9 - v * 5)} ${n(Y - v * 9 + u * 5)} L${n(X - u * 9 + v * 5)} ${n(Y - v * 9 - u * 5)} Z"/>`;
+};
+// 막는 표시: 줄 끝에 가로 막대
+const B = (x: number, y: number, X: number, Y: number) => { const l = Math.hypot(X - x, Y - y), u = (X - x) / l, v = (Y - y) / l; return L(x, y, X, Y, 'of-ao') + L(X - v * 9, Y + u * 9, X + v * 9, Y - u * 9, 'of-stop'); };
+const box = (x: number, y: number, w: number, h: number, t: string, s = '', c = 'of-box') => R(x, y, w, h, c, 6) + M(x + w / 2, y + (s ? h / 2 - 3 : h / 2 + 5), t, 'b') + (s ? M(x + w / 2, y + h / 2 + 15, s, 'of-sm') : '');
+let svg = '', vb = '', aria = '', cap = '';
+const bx = (x: number, y: number, w: number, h: number, c: string) => R(x, y, w, h, c, 2);
+const H = (x: number, y: number, w: number, h: number) => { let s = bx(x, y, w, h, 'pt-e'); for (let q = 10; q < w + h; q += 11) { const lo = Math.max(0, q - w), hi = Math.min(h, q); if (hi > lo) s += L(x + q - lo, y + lo, x + q - hi, y + hi, 'pt-h'); } return s; };
+
+if (mode === 'calendar') {
+  vb = '0 0 640 372';
+  aria = '한 칸이 한 달인 특허 달력. 스무 줄 가운데 위 열두 줄은 허가 전에 먹혀 빗금, 다음 여덟 줄은 팔 수 있는 파란 칸, 아래 점선 다섯 줄은 연장으로 돌려받은 주황 칸';
+  const y = (i: number) => 24 + i * 13 + (i >= 20 ? 10 : 0);
+  for (let i = 0; i < 25; i++) for (let m = 0; m < 12; m++) { const X = 118 + m * 21; svg += bx(X, y(i), 18, 10, i < 12 ? 'pt-e' : i < 20 ? 'of-a' : 'pt-x'); if (i < 12) svg += L(X + 3, y(i) + 10, X + 13, y(i), 'pt-h'); if (i >= 20) svg += C(X + 9, y(i) + 5, 1.8, 'pt-dt'); }
+  ([[0, '2010년 출원'], [12, '2022년 허가'], [20, '2030년']] as [number, string][]).forEach(([i, t]) => { svg += T(108, y(i) + 10, t, 'b', 'end') + L(112, y(i) - 1.5, 376, y(i) - 1.5, 'of-now'); });
+  svg += T(108, y(24) + 10, '2034년 말', '', 'end');
+  const k = (a: number, b: number, h: string, s: string, z: string) => P(`M384 ${y(a)} h8 V${y(b) + 10} h-8`, 'of-mem') + T(402, (y(a) + y(b)) / 2 - 4, h, 'b') + T(402, (y(a) + y(b)) / 2 + 14, s) + (z ? T(402, (y(a) + y(b)) / 2 + 31, z) : '');
+  svg += k(0, 11, '먹힌 칸 4,383', '찾고, 시험하고, 심사받은 열두 해', '팔지 못하는데 달력은 간다') + k(12, 19, '팔 수 있는 칸 2,922', '하루 3억 원이면 8,766억 원', '') + k(20, 24, '돌려받은 칸 1,826', '연장 다섯 해, 5,478억 원', '');
+  svg += T(118, 14, '한 칸이 한 달, 한 줄이 한 해', 'of-sm');
+  cap = '지어낸 약 하람정의 달력. 7,305일을 그대로 그리면 너무 잘아 한 달을 한 칸으로 묶었다. 빗금은 허가 전에 지나간 칸, 민무늬 파란 칸은 스무 해 안에서 팔 수 있는 칸, 점이 찍힌 주황 칸은 연장으로 덧붙은 칸이다.';
+}
+
+if (mode === 'layers') {
+  vb = '0 0 640 330';
+  aria = '약 하나를 두른 여섯 겹의 특허를 시간 막대로 그린 그림. 물질특허가 가장 굵고 먼저 끝나며, 바깥 겹일수록 가늘고 늦게 끝난다';
+  const X = (v: number) => 150 + (v - 2010) * 14.2;
+  for (let v = 2010; v <= 2040; v += 5) svg += L(X(v), 34, X(v), 284, 'of-grid') + M(X(v), 302, String(v));
+  const D: [string, number, number, number, string, string][] = [['물질', 2010, 2030, 32, 'of-a', '가장 세다'], ['결정 · 염', 2013, 2033, 24, 'of-tc', '자주 무너진다'], ['제제', 2015, 2035, 20, 'of-tc', '비껴가기 쉽다'], ['쓰임새', 2017, 2037, 16, 'pt-w', '증명이 어렵다'], ['용법', 2019, 2039, 12, 'pt-w', '나라마다 다르다'], ['주사기 · 펜', 2020, 2040, 9, 'pt-w', '성분은 못 막는다']];
+  D.forEach(([t, a, b, h, c, r], i) => { const yy = 58 + i * 41; svg += bx(X(a), yy - h / 2, X(b) - X(a), h, c) + T(8, yy - 1, t, 'b') + T(8, yy + 14, r, 'of-sm'); });
+  svg += L(X(2022), 26, X(2022), 284, 'of-now') + M(X(2022), 20, '허가', 'b') + L(X(2030), 26, X(2030), 284, 'of-ao') + M(X(2030), 20, '물질특허의 끝', 'b') + T(8, 324, '막대의 굵기가 벽의 세기다. 연장은 그리지 않았다', 'of-sm');
+  cap = '지어낸 약의 특허들. 겹마다 제 달력 스무 해를 새로 받아 오른쪽으로 밀린다. 기사에 나오는 마지막 날짜는 맨 아래의 가는 막대인 때가 많다. 정말로 열리는 날은 굵은 막대의 끝과 가는 막대의 끝 사이에서 재판과 합의로 정해진다.';
+}
+
+if (mode === 'hw') {
+  vb = '0 0 640 270';
+  aria = '미국의 복제약 도전 시간표. 도전 편지, 45일 안에 소송, 30개월 동안 허가 멈춤, 첫 도전자의 180일이 차례로 이어진다';
+  const X = (m: number) => 40 + m * 14.6;
+  svg += L(X(0), 130, X(38.5), 130, 'of-ln');
+  svg += bx(X(0), 112, X(1.5) - X(0), 36, 'of-q') + bx(X(1.5), 112, X(31.5) - X(1.5), 36, 'pt-e') + bx(X(31.5), 112, X(37.5) - X(31.5), 36, 'of-o');
+  for (let q = X(1.5) + 12; q < X(31.5) + 26; q += 12) { const lo = Math.max(0, q - X(31.5)), hi = Math.min(36, q - X(1.5)); if (hi > lo) svg += L(q - lo, 112 + lo, q - hi, 112 + hi, 'pt-h'); }
+  svg += R(X(16.5) - 104, 118, 208, 24, 'pt-lab', 4) + M(X(16.5), 135, '30개월, 허가가 멈춘다', 'b') + M(X(34.5), 135, '180일', 'dm-dk');
+  svg += T(X(0) - 30, 34, '도전 편지', 'b') + T(X(0) - 30, 51, '넷째 칸에 표시했다고 알린다') + L(X(0), 58, X(0), 110, 'of-lead') + T(X(3), 84, '45일 안에 소송을 내면 시계가 돈다', 'b') + L(X(2.9), 88, X(1.6), 110, 'of-lead');
+  svg += M(X(16.5), 178, '그 전에 복제약이 이기면 바로 풀린다') + M(X(16.5), 196, '재판이 더 길어지면 허가는 나되 위험을 안고 판다');
+  svg += T(X(37.5) + 20, 34, '첫 도전자만 혼자', 'b', 'end') + T(X(37.5) + 20, 51, '다른 복제약은 기다린다', '', 'end') + L(X(34.5), 58, X(34.5), 110, 'of-lead') + T(X(37.5) + 20, 178, '그 뒤 모두', 'b', 'end') + T(X(37.5) + 20, 196, '값이 바닥으로', '', 'end') + L(X(37.5), 150, X(37.5), 164, 'of-lead');
+  svg += box(10, 216, 300, 44, '소송을 내지 않으면', '30개월은 없다. 심사가 끝나면 허가') + box(330, 216, 300, 44, '넷째 칸이 아니면', '특허가 끝나는 날까지 기다린다');
+  cap = '1984년 법이 정한 시계 셋. 노란 칸은 소송을 낼지 정하는 45일, 빗금은 허가가 멈추는 30개월, 주황은 첫 도전자가 혼자인 180일이다. 자료독점이 남은 동안의 도전은 멈춤이 더 길어질 수 있다.';
+}
+
+if (mode === 'ira') {
+  vb = '0 0 640 300';
+  aria = '허가 뒤 햇수로 본 미국의 두 약. 알약은 아홉 해째, 바이오는 열세 해째부터 흥정한 값이 시작되고 특허는 그 뒤까지 이어진다';
+  const X = (v: number) => 40 + v * 38;
+  for (let v = 0; v <= 15; v += 1) svg += L(X(v), 40, X(v), 250, 'of-grid') + (v % 3 === 0 || v === 13 ? (v === 12 ? '' : M(X(v), 270, v ? `${v}년` : '허가')) : '');
+  const row = (y: number, t: string, sel: number, eff: number, pat: number) => T(X(0), y - 10, t, 'b') + bx(X(0), y, X(eff) - X(0), 44, 'of-a') + bx(X(eff), y, X(pat) - X(eff), 44, 'of-o') + M(X(eff / 2), y + 28, '회사가 정한 값', 'of-big') + (pat - eff > 2 ? M(X((eff + pat) / 2), y + 20, '흥정한 값', 'dm-dk') + M(X((eff + pat) / 2), y + 36, '특허는 아직 있다', 'dm-dk') : '') + P(`M${X(sel)} ${y + 56} l7 12 h-14 Z`, 'pt-dt') + T(X(sel) + 12, y + 68, '대상으로 뽑힘', 'b');
+  svg += row(66, '알약', 7, 9, 13) + row(166, '바이오', 11, 13, 13.8) + T(X(13.8) + 6, 192, '거의', 'b') + T(X(13.8) + 6, 208, '그대로', 'b') + T(X(13) + 6, 92, '복제약', 'b') + L(X(13), 58, X(13), 116, 'of-now');
+  svg += T(X(0), 26, '많이 팔리고 복제약이 없는 약이 메디케어의 흥정을 만나면', 'b') + T(X(0), 292, '알약과 바이오 모두 열세 해쯤 혼자 판다고 놓았다', 'of-sm');
+  cap = '파란 칸은 회사가 값을 정하는 때, 주황 칸은 특허가 남아 있어도 메디케어의 값이 내려간 때다. 세모는 대상으로 뽑히는 때다. 알약은 네 해쯤을 잃고 바이오는 거의 잃지 않는다. 이 차이를 업계는 알약 벌점이라고 부른다.';
+}
+
+if (mode === 'korus') {
+  vb = '0 0 640 366';
+  aria = '같은 약의 복제약이 미국과 한국에서 겪는 여섯 단계를 나란히 놓은 그림';
+  svg += R(96, 8, 260, 34, 'of-a', 6) + M(226, 31, '미국', 'of-big') + R(370, 8, 260, 34, 'of-o', 6) + M(500, 31, '한국', 'dm-dk');
+  const D: [string, string, string, string, string][] = [['목록에 실림', '심사 없이 싣는다', '나중에 법원이 빼라고 한다', '식약처가 심사하고 싣는다', '맞지 않으면 처음부터 뺀다'], ['특허에 묻기', '허가를 신청하며 도전한다', '법원에서 함께 다툰다', '신청 전에 심판부터 건다', '특허 밖인지 먼저 물어본다'], ['멈추는 것', '허가가 30개월', '바이오에는 없다', '판매가 9개월', '바이오에도 있다'], ['첫 도전자의 상', '180일, 한두 곳', '하루의 값이 커서 큰돈', '9개월, 많으면 수십 품목', '함께 이기면 함께 받는다'], ['끝난 뒤의 값', '시장이 정한다', '여섯이 넘으면 5% 아래로', '나라가 정한다', '옛 값의 절반에 조금 못 미친다']];
+  D.forEach(([t, a, b, c, d], i) => { const y = 54 + i * 62; svg += T(4, y + 30, t, 'b') + R(96, y, 260, 50, 'of-tc', 5) + M(226, y + 21, a, 'b') + M(226, y + 39, b) + R(370, y, 260, 50, 'of-cell', 5) + M(500, y + 21, c, 'b') + M(500, y + 39, d); });
+  cap = '두 나라의 제도는 뿌리가 같다. 한국의 허가특허연계는 한미 자유무역협정으로 미국에서 건너왔다. 그런데 미국은 크게 멈추고 크게 싸우고, 한국은 짧게 멈추고 미리 묻는다. 줄마다 왼쪽이 미국, 오른쪽이 한국이다.';
+}
+---
+<figure class="alx of-fig srx">
+  <div class="al-scroll"><svg viewBox={vb} role="img" aria-label={aria}><Fragment set:html={svg} /></svg></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .alx svg text.dm-dk { font-size: 12.5px; font-weight: 700; fill: #1c1a16; } .alx svg text.of-big { font-size: 13.5px; font-weight: 700; fill: var(--surface); }
+  .pt-e { fill: var(--surface-2); stroke: var(--ink-3); } .pt-h { stroke: var(--ink-3); stroke-width: 1.4; } .pt-x { fill: var(--sr-o); stroke: var(--ink-2); stroke-width: .8; } .pt-dt { fill: var(--ink); }
+  .pt-w { fill: var(--surface); stroke: var(--accent); stroke-width: 1.8; stroke-dasharray: 6 3; } .pt-lab { fill: var(--surface); stroke: var(--ink-3); }
+
+  .of-fig { margin: 1.8rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .of-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .alx svg text.of-sm { font-size: 11px; } .alx svg text.of-inv { fill: var(--surface); } .alx svg text.of-dk { fill: #1c1a16; }
+  .of-ln { stroke: var(--ink-3); } .of-lead { stroke: var(--ink-3); stroke-dasharray: 3 3; } .of-grid { stroke: var(--line); } .of-now { stroke: var(--ink); stroke-dasharray: 4 3; }
+  .of-ar { stroke: var(--ink); stroke-width: 2.2; } .of-arh { fill: var(--ink); } .of-ao { stroke: var(--sr-o); stroke-width: 2.8; } .of-aoh { fill: var(--sr-o); } .of-stop { stroke: var(--sr-o); stroke-width: 5; }
+  .of-a { fill: var(--accent); } .of-o { fill: var(--sr-o); } .of-y { fill: var(--sr-y); stroke: var(--ink); stroke-width: 1; } .of-g { fill: var(--ink-3); fill-opacity: .55; stroke: var(--ink-2); }
+  .of-n { fill: var(--surface-2); stroke: var(--ink-2); } .of-q { fill: var(--sr-y); stroke: var(--ink); stroke-dasharray: 4 3; } .of-dot { fill: var(--ink); stroke: var(--surface); }
+  .of-box { fill: var(--surface-2); stroke: var(--ink-3); } .of-num { fill: var(--surface); stroke: var(--ink-2); }
+  .of-mem { fill: none; stroke: var(--ink-3); stroke-width: 2.4; } .of-dash { fill: none; stroke: var(--ink-3); stroke-dasharray: 5 4; stroke-width: 1.6; } .of-ant { fill: none; stroke: var(--ink-2); stroke-width: 4; stroke-linecap: round; }
+  .of-ab { fill: none; stroke: var(--ink-2); stroke-width: 6; stroke-linecap: round; } .of-abA { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; } .of-link { stroke: var(--ink-2); stroke-width: 2; }
+  .of-cell { fill: var(--sr-os); stroke: var(--sr-o); stroke-width: 2; } .of-cell2 { fill: var(--surface-2); stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 5 3; } .of-ves { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.6; } .of-tc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+  .of-go { fill: none; stroke: var(--accent); stroke-width: 4; } .of-brk { fill: none; stroke: var(--ink); stroke-width: 6; stroke-dasharray: 6 4; } .of-foot { fill: none; stroke: var(--sr-o); stroke-width: 9; }
+  .of-lk { fill: none; stroke: var(--accent); stroke-width: 3.2; } .of-lo { fill: none; stroke: var(--sr-o); stroke-width: 2.8; stroke-dasharray: 7 4; } .of-pk { fill: var(--accent); stroke: var(--surface); } .of-po { fill: var(--sr-o); stroke: var(--surface); }
+</style>

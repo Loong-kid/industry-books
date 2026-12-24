@@ -1,0 +1,56 @@
+---
+// 의약품 특허 8장: 돌려받는 다섯 해.
+---
+<div class="sim srx alx" id="pte-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>같은 약, 다섯 나라의 연장</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>동물 시험과 준비(년)<output data-k="ao"></output><input type="range" min="1" max="8" step="0.5" value="4" data-k="a" /></label>
+      <label>사람 시험(년)<output data-k="co"></output><input type="range" min="2" max="12" step="0.5" value="7" data-k="c" /></label>
+      <label>심사(년)<output data-k="ro"></output><input type="range" min="0.5" max="3" step="0.5" value="1" data-k="r" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 640 300" role="img" aria-label="미국, 유럽, 한국, 일본, 중국의 다섯 줄. 파란 막대는 허가 뒤 스무 해까지, 주황 막대는 연장, 끊긴 줄은 허가 뒤 열네 해의 선"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>허가까지 걸린 햇수</span><strong data-k="q0"></strong></div>
+      <div><span>가장 많이 돌려주는 곳</span><strong data-k="q1"></strong></div>
+      <div><span>가장 적게 돌려주는 곳</span><strong data-k="q2"></strong></div>
+      <div><span>한국에서 혼자 파는 햇수</span><strong data-k="q3"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"하람정"에서 미국만 네 해 반이다. 사람 시험을 절반만 세기 때문이다. 사람 시험을 한 해 늘리면 미국도 다섯 해에 닿는다.</li>
+      <li>"빨리 허가받은 약"을 보자. 허가까지 여덟 해면 남은 특허가 열두 해라, 열네 해의 줄이 있는 나라에서는 두 해만 는다. 일본에는 이 줄이 없다.</li>
+      <li>"준비가 길었던 약"을 보자. 시험에 들어가기 전에 쓴 햇수는 미국, 한국, 일본에서는 돌려받지 못한다. 유럽과 중국은 출원에서 허가까지 통째로 센다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 미국은 시험의 절반과 심사, 유럽과 중국은 출원에서 허가까지에서 다섯 해를 뺀 것, 한국과 일본은 시험과 심사를 센다. 상한은 모두 다섯 해다. 허가 뒤 상한은 유럽이 열다섯 해, 미국 · 한국 · 중국이 열네 해, 일본은 두지 않았다. 특허가 나온 때, 게으름을 뺀 날, 소아 여섯 달은 넣지 않았다. 다른 나라에서 한 시험을 세는지도 나라마다 다르다.</p>
+</div>
+<script>
+  const root = document.getElementById('pte-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('하람정', () => set({ a: 4, c: 7, r: 1 })); btn('빨리 허가받은 약', () => set({ a: 2, c: 5, r: 1 })); btn('준비가 길었던 약', () => set({ a: 8, c: 3, r: 1 })); btn('시험이 아주 긴 약', () => set({ a: 3, c: 11, r: 1.5 }));
+    function upd() {
+      const a = +I('a').value, c = +I('c').value, r = +I('r').value, t = a + c + r; g.innerHTML = ''; const left = Math.max(0, 20 - t), cl = (e: number, cap: number) => (left <= 0 ? 0 : Math.max(0, Math.min(5, e, cap - left)));
+      const C: [string, number][] = [['미국', cl(c / 2 + r, 14)], ['유럽', cl(t - 5, 15)], ['한국', cl(c + r, 14)], ['일본', cl(c + r, 99)], ['중국', cl(t - 5, 14)]];
+      const mx = Math.max(...C.map((q) => q[1])), mn = Math.min(...C.map((q) => q[1])), nm = (v: number) => { const l = C.filter((q) => q[1] === v); return l.length === 5 ? '모두 같다' : `${l.map((q) => q[0]).join(' · ')} ${v.toFixed(1)}년`; };
+      $('ao').textContent = `${a}년`; $('co').textContent = `${c}년`; $('ro').textContent = `${r}년`; $('q0').textContent = `${t}년`; $('q1').textContent = nm(mx); $('q2').textContent = nm(mn); $('q3').textContent = `${(left + C[2][1]).toFixed(1)}년`;
+      const X = (y: number) => 60 + y * 27;
+      for (let i = 0; i <= 20; i += 5) { add('line', { x1: X(i), x2: X(i), y1: 34, y2: 252, stroke: 'var(--line)' }); txt(X(i), 270, i ? `${i}년` : '허가', '', 'middle'); }
+      C.forEach(([k, e], i) => { const y = 40 + i * 43; txt(8, y + 20, k, 'b'); bar(X(0), y, left * 27, 28, 'var(--accent)'); if (e > 0) bar(X(left), y, e * 27, 28, 'var(--sr-o)'); txt(636, y + 19, e > 0 ? `+${e.toFixed(1)}년` : '없음', 'b', 'end'); });
+      add('line', { x1: X(14), x2: X(14), y1: 28, y2: 252, stroke: 'var(--ink)', 'stroke-width': 2, 'stroke-dasharray': '5 4' }); txt(X(14), 20, '허가 뒤 14년', 'b', 'middle');
+      bar(60, 282, 16, 12, 'var(--accent)'); txt(82, 293, '스무 해의 나머지'); bar(240, 282, 16, 12, 'var(--sr-o)'); txt(262, 293, '연장');
+    }
+    ['a', 'c', 'r'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>

@@ -1,0 +1,54 @@
+---
+// 의약품 특허 24장: 늦게 와 달라고 준 돈.
+---
+<div class="sim srx alx" id="ptd-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>둘 다 남는 합의</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>특허가 무너질 확률(%)<output data-k="po"></output><input type="range" min="5" max="95" step="5" value="40" data-k="p" /></label>
+      <label>늦추는 햇수<output data-k="yo"></output><input type="range" min="1" max="8" step="1" value="5" data-k="y" /></label>
+      <label>하루 매출(억 원)<output data-k="vo"></output><input type="range" min="1" max="30" step="1" value="3" data-k="v" /></label>
+      <label>주는 돈(억 원)<output data-k="mo"></output><input type="range" min="0" max="6000" step="50" value="500" data-k="m" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="세 막대. 재판을 끝까지 했을 때와 합의했을 때 새 약 회사, 복제약 회사, 환자와 보험이 얻거나 잃는 돈"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>새 약 회사가 재판에서 잃을 평균</span><strong data-k="q0"></strong></div>
+      <div><span>복제약 회사가 재판에서 얻을 평균</span><strong data-k="q1"></strong></div>
+      <div><span>합의가 되는 돈의 범위</span><strong data-k="q2"></strong></div>
+      <div><span>판정</span><strong data-k="q3"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>주는 돈을 120보다 조금 위와 2,100 사이에서 움직여 보자. 이 넓은 띠 안에서는 어디서 만나도 둘 다 남는다.</li>
+      <li>특허가 무너질 확률을 90%로 올려 보자. 약한 특허일수록 합의의 띠가 넓어진다. 큰돈이 오갔다면 스스로도 특허를 약하게 보았다는 뜻일 수 있다. 대법원이 본 것이 이것이다.</li>
+      <li>주는 돈을 0으로 두어 보자. 복제약 회사는 싸우는 편이 낫다. 그래서 돈이 없는 합의에서는 들어오는 날을 앞당겨 준다. 그때는 환자도 얻는 것이 있다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 특허가 무너지면 하루 매출이 그대로 사라지고, 첫 복제약의 이익은 하루 매출의 100일치로 놓았다. 하루 3억 원이면 300억 원이다. 환자 쪽의 돈은 새 약 회사가 잃을 것에서 복제약 회사가 얻을 것을 뺀 값이다. 재판 비용과 뒤에 올 다른 도전자는 넣지 않았다.</p>
+</div>
+<script>
+  const root = document.getElementById('ptd-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('하람제약의 셈', () => set({ p: 40, y: 5, v: 3, m: 500 })); btn('약한 특허', () => set({ p: 90, y: 5, v: 3, m: 1500 })); btn('튼튼한 특허', () => set({ p: 10, y: 5, v: 3, m: 200 })); btn('돈이 오가지 않는 합의', () => set({ p: 40, y: 5, v: 3, m: 0 }));
+    function upd() {
+      const p = +I('p').value / 100, y = +I('y').value, v = +I('v').value, m = +I('m').value; g.innerHTML = ''; const A = p * y * 365.25 * v, B2 = p * 100 * v, N = (q: number) => Math.round(q).toLocaleString();
+      const a = A - m, b = m - B2, c = A - B2, ok = a > 0 && b > 0;
+      $('po').textContent = `${Math.round(p * 100)}%`; $('yo').textContent = `${y}년`; $('vo').textContent = `${v}억 원`; $('mo').textContent = `${N(m)}억 원`; $('q0').textContent = `${N(A)}억 원`; $('q1').textContent = `${N(B2)}억 원`; $('q2').textContent = `${N(B2)}~${N(A)}억 원`; $('q3').textContent = ok ? '둘 다 남는다' : a <= 0 ? '주는 쪽이 손해' : '받는 쪽이 싸우는 편이 낫다';
+      const mx = Math.max(Math.abs(a), Math.abs(b), c, 1), O = 330, K = 185 / mx; txt(8, 18, '재판을 끝까지 하는 것과 견주면', 'b');
+      ([['새 약 회사', a, 'var(--accent)'], ['복제약 회사', b, 'var(--sr-y)'], ['환자와 보험', -c, 'var(--sr-o)']] as [string, number, string][]).forEach(([t, q, f], i) => { const yy = 38 + i * 60; txt(8, yy + 26, t, 'b'); const wd = Math.abs(q) * K; bar(q < 0 ? O - wd : O, yy, wd, 40, f); const s = `${q < 0 ? '−' : '+'}${N(Math.abs(q))}억`; txt(q < 0 ? O + 8 : O - 8, yy + 26, s, 'b', q < 0 ? 'start' : 'end'); });
+      add('line', { x1: O, x2: O, y1: 30, y2: 210, stroke: 'var(--ink)', 'stroke-width': 2 }); txt(O - 10, 230, '잃는다', '', 'end'); txt(O + 10, 230, '얻는다');
+    }
+    ['p', 'y', 'v', 'm'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>
