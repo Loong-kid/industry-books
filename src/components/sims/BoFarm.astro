@@ -1,0 +1,75 @@
+---
+// 붕소 책: 흙의 붕소와 준 붕사로 밭이 알맞은 범위에 드는지 본다.
+---
+<div class="sim" id="bofm-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>배추밭의 좁은 창</h4>
+  </div>
+  <div class="sim-body">
+    <div class="bofm-btns bos-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>지금 흙의 붕소(mg/kg)<output id="bofm-s-out"></output><input id="bofm-s" type="range" min="0.05" max="1.5" step="0.05" value="0.2" /></label>
+      <label>주는 붕사(kg/10a)<output id="bofm-b-out"></output><input id="bofm-b" type="range" min="0" max="5" step="0.1" value="1.2" /></label>
+      <label>비에 씻기거나 흙에 묶이는 몫(%)<output id="bofm-w-out"></output><input id="bofm-w" type="range" min="0" max="80" step="5" value="30" /></label>
+    </div>
+    <div class="bos-scroll"><svg viewBox="0 0 620 150" role="img" aria-label="모자람, 알맞음, 넘침 세 구간으로 나눈 자 위에 비료를 주기 전과 뒤의 붕소 농도"><g id="bofm-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>비료가 더한 붕소(흙 1kg)</span><strong id="bofm-p"></strong></div>
+      <div><span>준 뒤의 붕소(흙 1kg)</span><strong id="bofm-t"></strong></div>
+      <div><span>판정</span><strong id="bofm-j"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"모래밭 배추"에서 시작하자. 10a에 1.2kg이면 모자란 밭이 알맞은 범위에 들어온다.</li>
+      <li>붕사를 두 배로 올려 보자. 바로 넘침 쪽으로 넘어간다. 질소 비료처럼 넉넉히 주면 안 되는 까닭이다.</li>
+      <li>"이미 넉넉한 밭"을 누르자. 권장량을 그대로 줬는데 넘친다. <strong>흙을 먼저 재야 한다.</strong></li>
+      <li>"장마 뒤"에서 씻기는 몫을 움직여 보자. 같은 양을 줘도 비에 따라 결과가 달라진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 붕사 1kg을 10a의 겉흙 15cm(흙 180톤)에 고르게 섞으면 1kg에 0.63mg이 는다고 셈했다. 알맞은 범위 0.5~1.0mg/kg은 일반적인 값이고 작물과 흙에 따라 다르다. 실제 밭에서는 흙 검사 결과와 농업기술센터의 처방을 따라야 한다.</p>
+</div>
+<style is:global>
+  #bofm-sim svg { width: 100%; height: auto; display: block; }
+  #bofm-sim .bos-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #bofm-sim svg { min-width: 540px; } }
+  #bofm-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #bofm-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #bofm-sim .bos-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #bofm-sim .bos-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #bofm-sim .bos-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('bofm-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('bofm-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['s', 'b', 'w'];
+    const box = root.querySelector('.bofm-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['모래밭 배추', [0.2, 1.2, 30]], ['이미 넉넉한 밭', [0.8, 1.2, 30]], ['장마 뒤', [0.1, 1.5, 65]], ['욕심낸 밭', [0.2, 3, 30]]]);
+    function upd() {
+      const s = val('s'), b = val('b'), w = val('w') / 100;
+      $('s-out').textContent = `${num(s, 2)}mg`; $('b-out').textContent = `${num(b, 1)}kg`; $('w-out').textContent = `${num(w * 100)}%`;
+      const p = b * 0.63 * (1 - w), t = s + p, X = (v: number) => 20 + 580 * Math.min(v, 2.5) / 2.5;
+      g.innerHTML = '';
+      const Z: [number, number, string, string, string][] = [[0, 0.5, 'var(--qday-soft)', '모자람', '속이 터진다'], [0.5, 1, 'var(--accent-soft)', '알맞음', ''], [1, 2.5, 'var(--surface-2)', '넘침', '잎 끝이 탄다']];
+      Z.forEach(([a, z, col, n, d]) => { add('rect', { x: X(a), y: 52, width: X(z) - X(a), height: 44, style: `fill:${col};stroke:var(--line)` }); add('text', { x: (X(a) + X(z)) / 2, y: 72, 'text-anchor': 'middle', class: 'big' }, n); if (d) add('text', { x: (X(a) + X(z)) / 2, y: 88, 'text-anchor': 'middle' }, d); });
+      for (let v = 0; v <= 2.5; v += 0.5) add('text', { x: X(v), y: 112, 'text-anchor': v === 0 ? 'start' : v === 2.5 ? 'end' : 'middle' }, num(v, 1));
+      add('text', { x: 310, y: 136, 'text-anchor': 'middle' }, '흙 1kg에 든, 식물이 쓸 수 있는 붕소(mg)');
+      add('circle', { cx: X(s), cy: 42, r: 5, style: 'fill:var(--bg);stroke:var(--ink-2);stroke-width:2' });
+      add('line', { x1: X(s) + 6, x2: Math.max(X(s) + 6, X(t) - 8), y1: 42, y2: 42, style: 'stroke:var(--accent);stroke-width:2' });
+      add('path', { d: `M${X(t)} 50 L${X(t) - 7} 34 L${X(t) + 7} 34 Z`, style: 'fill:var(--accent)' });
+      add('text', { x: Math.min(560, Math.max(60, X(t))), y: 26, 'text-anchor': 'middle', class: 'big' }, `준 뒤 ${num(t, 2)}`);
+      $('p').textContent = `+${num(p, 2)}mg`; $('t').textContent = `${num(t, 2)}mg`; $('j').textContent = t < 0.5 ? '아직 모자라다' : t <= 1 ? '알맞다' : t <= 1.5 ? '예민한 작물은 탄다' : '많이 넘친다';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

@@ -1,0 +1,77 @@
+---
+// 붕소 책: 암의 붕소 농도와 피와의 비율로 암이 받는 선량을 셈한다.
+---
+<div class="sim" id="bobn-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>붕소는 어디로 갔는가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="bobn-btns bos-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>암 1g의 붕소-10(마이크로그램)<output id="bobn-t-out"></output><input id="bobn-t" type="range" min="2" max="100" step="1" value="30" /></label>
+      <label>암 ÷ 정상 조직의 비율<output id="bobn-r-out"></output><input id="bobn-r" type="range" min="1" max="6" step="0.1" value="3.5" /></label>
+      <label>정상 조직이 견디는 선량<output id="bobn-l-out"></output><input id="bobn-l" type="range" min="8" max="15" step="0.5" value="12.5" /></label>
+    </div>
+    <div class="bos-scroll"><svg viewBox="0 0 620 158" role="img" aria-label="정상 조직과 암이 받는 선량을 붕소의 몫과 나머지로 나눈 두 막대"><g id="bobn-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>쬘 수 있는 중성자</span><strong id="bobn-f"></strong></div>
+      <div><span>암이 받는 선량</span><strong id="bobn-d"></strong></div>
+      <div><span>정상 조직의 몇 배</span><strong id="bobn-x"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"지금의 약"에서 시작하자. 정상 조직이 견디는 끝까지 쬐었을 때 암은 그 다섯 배쯤을 받는다.</li>
+      <li>"1950년대"를 누르자. 암과 정상 조직의 붕소가 똑같으면 암이 받는 선량이 절반 아래로 떨어진다.</li>
+      <li>"지금의 약"에서 농도를 두 배로 올려 보자. 선량은 두 배에 크게 못 미친다. 정상 조직도 함께 늘어 중성자를 줄여야 하기 때문이다.</li>
+      <li>이번에는 농도를 두고 비율만 올려 보자. <strong>어디로 가느냐가 얼마나 가느냐 못지않게 중요하다.</strong></li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델이며 치료 계획에 쓸 수 없다. 붕소 1마이크로그램/g이 중성자 10¹²개/㎠를 받을 때 0.086Gy를 내고, 생물 효과의 가중치를 암 3.8, 정상 뇌 1.35로, 붕소와 상관없는 선량(질소와 감마선)을 10¹²개마다 1.3으로 놓았다. 선량의 단위는 가중한 Gy다. 중성자가 깊이 들어갈수록 줄어드는 것은 넣지 않았다.</p>
+</div>
+<style is:global>
+  #bobn-sim svg { width: 100%; height: auto; display: block; }
+  #bobn-sim .bos-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #bobn-sim svg { min-width: 540px; } }
+  #bobn-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #bobn-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #bobn-sim .bos-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #bobn-sim .bos-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #bobn-sim .bos-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('bobn-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('bobn-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['t', 'r', 'l'];
+    const box = root.querySelector('.bobn-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['지금의 약', [30, 3.5, 12.5]], ['1950년대', [15, 1, 12.5]], ['농도만 두 배', [60, 3.5, 12.5]], ['비율만 두 배 가까이', [30, 6, 12.5]]]);
+    function upd() {
+      const t = val('t'), r = val('r'), l = val('l');
+      $('t-out').textContent = `${num(t)}`; $('r-out').textContent = `${num(r, 1)}배`; $('l-out').textContent = `${num(l, 1)}`;
+      const nb = 1.35 * 0.086 * t / r, bg = 1.3, f = l / (nb + bg), tb = 3.8 * 0.086 * t * f, tg = bg * f, D = tb + tg;
+      const X = (v: number) => 440 * v / Math.max(80, D);
+      g.innerHTML = '';
+      const row = (y: number, n: string, a: number, b: number) => {
+        add('text', { x: 92, y: y + 22, 'text-anchor': 'end', class: 'big' }, n);
+        add('rect', { x: 100, y, width: X(b), height: 34, style: 'fill:var(--line)' }); add('rect', { x: 100 + X(b), y, width: X(a), height: 34, style: 'fill:var(--accent)' });
+        add('text', { x: 108 + X(a + b), y: y + 22 }, num(a + b, 1));
+      };
+      row(14, '정상 조직', nb * f, bg * f); row(62, '암', tb, tg);
+      add('rect', { x: 100, y: 118, width: 12, height: 12, style: 'fill:var(--accent)' }); add('text', { x: 118, y: 128 }, '붕소가 낸 선량');
+      add('rect', { x: 230, y: 118, width: 12, height: 12, style: 'fill:var(--line)' }); add('text', { x: 248, y: 128 }, '붕소와 상관없이 받는 선량');
+      add('text', { x: 100, y: 150 }, '정상 조직이 견디는 끝에서 멈춘다고 놓은 셈이다');
+      $('f').textContent = `${num(f, 1)}조 개/㎠`; $('d').textContent = num(D, 0); $('x').textContent = `${num(D / l, 1)}배`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

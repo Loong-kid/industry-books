@@ -1,0 +1,76 @@
+---
+// 붕소 책: 물의 양과 연료가 탄 정도로 원자로에 풀어야 할 붕산을 셈한다.
+---
+<div class="sim" id="bort-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>물에 녹인 브레이크</h4>
+  </div>
+  <div class="sim-body">
+    <div class="bort-btns bos-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>냉각수(톤)<output id="bort-m-out"></output><input id="bort-m" type="range" min="50" max="500" step="10" value="300" /></label>
+      <label>새 연료 때의 붕소(ppm)<output id="bort-p-out"></output><input id="bort-p" type="range" min="300" max="2500" step="50" value="1600" /></label>
+      <label>연료가 탄 정도(%)<output id="bort-b-out"></output><input id="bort-b" type="range" min="0" max="100" step="1" value="0" /></label>
+      <label>붕소-10의 몫(%)<output id="bort-e-out"></output><input id="bort-e" type="range" min="19.9" max="95" step="0.1" value="19.9" /></label>
+    </div>
+    <div class="bos-scroll"><svg viewBox="0 0 620 206" role="img" aria-label="연료가 탈수록 내려가는 붕소 농도의 선과 지금의 위치, 녹아 있는 붕산의 양"><g id="bort-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>지금의 붕소 농도</span><strong id="bort-c"></strong></div>
+      <div><span>물에 녹은 붕산</span><strong id="bort-a"></strong></div>
+      <div><span>원료값(1톤 1,100달러)</span><strong id="bort-w"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"새 연료"에서 시작하자. 커다란 원자로에 붕산이 3톤이 채 안 든다. 값은 몇천 달러다.</li>
+      <li>"연료가 탄 정도"를 천천히 올려 보자. 힘이 빠지는 만큼 물을 묽혀 간다.</li>
+      <li>"농축 붕산"을 누르자. 같은 일을 하는데 붕산이 4분의 1쯤이다. 물이 그만큼 덜 시어진다.</li>
+      <li>"소형 원자로"를 누르자. 물이 적어 붕산도 적다. 그래도 넣고 빼는 설비는 있어야 해서, <strong>작은 원자로일수록 붕산을 빼고 싶어진다.</strong></li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 필요한 농도가 연료가 타는 데 따라 곧게 내려간다고 놓았다. 실제로는 처음에 제논이 쌓이며 뚝 떨어지고, 가연성 독물 때문에 곡선이 휜다. 농축했을 때는 붕소-10의 수가 같도록 붕산을 줄였다. 원료값은 비료용과 같은 보통 붕산의 값이라 원자력용과 농축품은 훨씬 비싸다.</p>
+</div>
+<style is:global>
+  #bort-sim svg { width: 100%; height: auto; display: block; }
+  #bort-sim .bos-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #bort-sim svg { min-width: 540px; } }
+  #bort-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+  #bort-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #bort-sim .bos-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #bort-sim .bos-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #bort-sim .bos-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('bort-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('bort-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['m', 'p', 'b', 'e'];
+    const box = root.querySelector('.bort-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['새 연료', [300, 1600, 0, 19.9]], ['주기의 중간', [300, 1600, 50, 19.9]], ['농축 붕산', [300, 1600, 0, 90]], ['소형 원자로', [60, 1600, 0, 19.9]]]);
+    function upd() {
+      const m = val('m'), p = val('p'), b = val('b') / 100, e = val('e') / 100;
+      $('m-out').textContent = `${num(m)}톤`; $('p-out').textContent = `${num(p)}ppm`; $('b-out').textContent = `${num(b * 100)}%`; $('e-out').textContent = `${num(e * 100, 1)}%`;
+      const k = 0.199 / e, ppm = p * (1 - b) * k, acid = m * ppm * 1e-6 / 0.1748;
+      const X = (t: number) => 60 + 380 * t, Y = (v: number) => 168 - 144 * v / 2500;
+      g.innerHTML = '';
+      [0, 500, 1000, 1500, 2000, 2500].forEach((v) => { add('line', { x1: 60, x2: 440, y1: Y(v), y2: Y(v), style: 'stroke:var(--line)' }); add('text', { x: 52, y: Y(v) + 4, 'text-anchor': 'end' }, num(v)); });
+      add('path', { d: `M${X(0)} ${Y(p * k)} L${X(1)} ${Y(0)}`, style: 'fill:none;stroke:var(--accent);stroke-width:2.5' });
+      if (k < 0.99) { add('path', { d: `M${X(0)} ${Y(p)} L${X(1)} ${Y(0)}`, style: 'fill:none;stroke:var(--ink-3);stroke-width:1.5;stroke-dasharray:5 4' }); add('text', { x: X(0.3) + 8, y: Y(p * 0.7) - 4 }, '천연 붕산이라면'); }
+      add('circle', { cx: X(b), cy: Y(ppm), r: 6.5, style: 'fill:var(--qday);stroke:var(--bg);stroke-width:2' });
+      add('text', { x: 60, y: 186 }, '새 연료'); add('text', { x: 440, y: 186, 'text-anchor': 'end' }, '연료를 갈 때'); add('text', { x: 250, y: 202, 'text-anchor': 'middle' }, '붕소 농도(ppm)');
+      const hh = Math.min(140, 140 * acid / 8); add('rect', { x: 500, y: 26, width: 70, height: 142, rx: 6, style: 'fill:var(--bg);stroke:var(--ink-3)' }); add('rect', { x: 501, y: 167 - hh, width: 68, height: hh, style: 'fill:var(--accent)' });
+      add('text', { x: 535, y: 186, 'text-anchor': 'middle' }, '녹아 있는 붕산'); add('text', { x: 535, y: 203, 'text-anchor': 'middle', class: 'big' }, `${num(acid, 2)}톤`);
+      $('c').textContent = `${num(ppm)}ppm`; $('a').textContent = `${num(acid, 2)}톤`; $('w').textContent = `${num(acid * 1100)}달러`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

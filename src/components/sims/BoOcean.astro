@@ -1,0 +1,82 @@
+---
+// 붕소 책: 껍데기의 붕소 동위원소 비율로 바닷물의 산성도와 공기의 이산화탄소를 거꾸로 셈한다.
+---
+<div class="sim" id="booc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>껍데기로 재는 옛 바다</h4>
+  </div>
+  <div class="sim-body">
+    <div class="booc-btns bos-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>껍데기의 비율(‰)<output id="booc-b-out"></output><input id="booc-b" type="range" min="13" max="24" step="0.1" value="18.6" /></label>
+      <label>바닷물의 비율(‰)<output id="booc-w-out"></output><input id="booc-w" type="range" min="36" max="40.5" step="0.1" value="39.6" /></label>
+      <label>알칼리도(mmol/kg)<output id="booc-k-out"></output><input id="booc-k" type="range" min="1.8" max="2.6" step="0.05" value="2.3" /></label>
+    </div>
+    <div class="bos-scroll"><svg viewBox="0 0 620 262" role="img" aria-label="산성도에 따라 붕산과 붕산 이온의 동위원소 비율이 바뀌는 두 곡선과 껍데기 값이 만나는 점"><g id="booc-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>바닷물의 pH</span><strong id="booc-h"></strong></div>
+      <div><span>붕산 이온의 몫</span><strong id="booc-i"></strong></div>
+      <div><span>공기의 이산화탄소(어림)</span><strong id="booc-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"산업화 전"에서 시작하자. 두 곡선 가운데 아래쪽이 껍데기에 들어가는 붕산 이온이다.</li>
+      <li>껍데기 비율을 1‰만 낮춰 보자. pH는 0.1쯤 내려가지만 이산화탄소는 크게 뛴다.</li>
+      <li>"빙하기"를 누르자. 바다가 더 알칼리였고 공기의 이산화탄소는 적었다. 어림값은 210ppm이고, 얼음 속 공기로 잰 값은 190ppm 안팎이다.</li>
+      <li>껍데기는 두고 <strong>바닷물의 비율</strong>만 2‰ 낮춰 보자. 답이 크게 바뀐다. 수천만 년 전을 읽을 때 가장 큰 걱정거리가 이것이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 25°C · 염분 35의 평형 상수(붕산 pK 8.60)와 동위원소 차이 27.2‰를 썼다. 유공충마다 다른 생물 보정은 넣지 않아 껍데기의 비율이 붕산 이온의 비율과 같다고 놓았다. 이산화탄소는 알칼리도에서 붕산의 몫 0.1mmol을 빼고 탄산 평형으로 셈한 어림값이다.</p>
+</div>
+<style is:global>
+  #booc-sim svg { width: 100%; height: auto; display: block; }
+  #booc-sim .bos-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #booc-sim svg { min-width: 540px; } }
+  #booc-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+  #booc-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #booc-sim .bos-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #booc-sim .bos-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #booc-sim .bos-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('booc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('booc-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['b', 'w', 'k'];
+    const box = root.querySelector('.booc-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    const pK = 8.597, al = 1.0272, ep = 27.2;
+    presets([['산업화 전', [19.4, 39.6, 2.3]], ['오늘의 바다', [18, 39.6, 2.3]], ['빙하기', [20.9, 39.6, 2.4]], ['5,600만 년 전 더워진 때', [14.6, 38.9, 2.0]]]);
+    const ion = (pH: number, w: number) => { const f = 1 / (1 + Math.pow(10, pK - pH)); return (w - ep * (1 - f)) / (al * (1 - f) + f); };
+    function upd() {
+      const b = val('b'), w = val('w'), k = val('k');
+      $('b-out').textContent = `${num(b, 1)}‰`; $('w-out').textContent = `${num(w, 1)}‰`; $('k-out').textContent = num(k, 2);
+      const q = -(w - b) / (w - al * b - ep), ok = q > 0, pH = ok ? pK - Math.log10(q) : NaN;
+      const X = (p: number) => 56 + 180 * (p - 7), Y = (v: number) => 220 - 200 * (v - 5) / 65;
+      g.innerHTML = '';
+      [10, 20, 30, 40, 50, 60].forEach((v) => { add('line', { x1: 56, x2: 596, y1: Y(v), y2: Y(v), style: 'stroke:var(--line)' }); add('text', { x: 48, y: Y(v) + 4, 'text-anchor': 'end' }, num(v)); });
+      for (let p = 7; p <= 10; p += 0.5) add('text', { x: X(p), y: 238, 'text-anchor': 'middle' }, num(p, 1));
+      add('text', { x: 326, y: 256, 'text-anchor': 'middle' }, '바닷물의 pH(왼쪽이 산성)');
+      let a = '', c = '';
+      for (let i = 0; i <= 90; i++) { const p = 7 + i / 30, d = ion(p, w); a += `${i ? 'L' : 'M'}${X(p).toFixed(1)} ${Y(d).toFixed(1)}`; c += `${i ? 'L' : 'M'}${X(p).toFixed(1)} ${Y(al * d + ep).toFixed(1)}`; }
+      add('path', { d: c, style: 'fill:none;stroke:var(--ink-3);stroke-width:2;stroke-dasharray:6 4' }); add('path', { d: a, style: 'fill:none;stroke:var(--accent);stroke-width:2.5' });
+      add('text', { x: 70, y: Y(w + 3) - 6 }, '붕산(껍데기에 안 들어간다)'); add('text', { x: 70, y: Y(w - 24) + 22 }, '붕산 이온(껍데기에 들어간다)');
+      if (ok && pH > 7 && pH < 10) {
+        const H = Math.pow(10, -pH), A = (k - 0.1) * 1e-3, bi = A / (1 + 2 * Math.pow(10, -8.966) / H), co = H * bi / Math.pow(10, -5.847) / 0.02839 * 1e6;
+        add('line', { x1: 56, x2: X(pH), y1: Y(b), y2: Y(b), style: 'stroke:var(--qday);stroke-dasharray:4 3' }); add('line', { x1: X(pH), x2: X(pH), y1: Y(b), y2: 224, style: 'stroke:var(--qday);stroke-dasharray:4 3' });
+        add('circle', { cx: X(pH), cy: Y(b), r: 6, style: 'fill:var(--qday);stroke:var(--bg);stroke-width:2' });
+        $('h').textContent = num(pH, 2); $('i').textContent = `${num(100 / (1 + Math.pow(10, pK - pH)))}%`; $('c').textContent = `${sig(co)}ppm`;
+      } else { $('h').textContent = '이 바닷물에서는 나올 수 없는 값'; $('i').textContent = '-'; $('c').textContent = '-'; }
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

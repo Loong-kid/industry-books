@@ -1,0 +1,75 @@
+---
+// 붕소 책: 붕산 1톤의 붕소를 다섯 쓰임에 나눠 담는다.
+---
+<div class="sim" id="bole-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>자루 하나를 나눠 담기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="bole-btns bos-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>전기용 유리섬유<output id="bole-g-out"></output><input id="bole-g" type="range" min="0" max="100" step="5" value="60" /></label>
+      <label>배추밭 비료<output id="bole-f-out"></output><input id="bole-f" type="range" min="0" max="100" step="5" value="15" /></label>
+      <label>핫스탬핑 강판<output id="bole-s-out"></output><input id="bole-s" type="range" min="0" max="100" step="5" value="5" /></label>
+      <label>네오디뮴 자석<output id="bole-n-out"></output><input id="bole-n" type="range" min="0" max="100" step="5" value="10" /></label>
+      <label>탄화붕소<output id="bole-c-out"></output><input id="bole-c" type="range" min="0" max="100" step="5" value="10" /></label>
+    </div>
+    <div class="bos-scroll"><svg viewBox="0 0 620 226" role="img" aria-label="붕소 175kg을 다섯 쓰임에 나눈 막대와 쓰임마다 만들 수 있는 양"><g id="bole-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>나눈 붕소</span><strong id="bole-k"></strong></div>
+      <div><span>만든 물건의 무게</span><strong id="bole-w"></strong></div>
+      <div><span>붕소가 무게의 몇 %인가</span><strong id="bole-v"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"톤으로 쓰는 나라"에서 시작하자. 붕소의 대부분이 유리로 간다.</li>
+      <li>"강판만"을 누르자. 자루 하나가 5,800톤을 물들인다. 화물선 한 척에 가까운 무게다.</li>
+      <li>"단단한 나라"를 누르자. 물건은 겨우 몇백 kg이 되고 그 대부분이 붕소다.</li>
+      <li>손잡이를 하나씩 움직여 보자. <strong>같은 붕소를 두고 쓰임들이 다툰다.</strong> 몫은 합이 100%가 되도록 저절로 나눈다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 붕소 174.8kg을 잃지 않고 다 쓴다고 놓았다. 유리섬유는 산화붕소 8%, 비료는 1헥타르에 붕사 12.5kg, 강판은 30ppm, 자석은 1%, 탄화붕소는 78.3%로 셈했다. 비료의 무게는 붕사의 무게다.</p>
+</div>
+<style is:global>
+  #bole-sim svg { width: 100%; height: auto; display: block; }
+  #bole-sim .bos-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #bole-sim svg { min-width: 540px; } }
+  #bole-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #bole-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #bole-sim .bos-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #bole-sim .bos-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #bole-sim .bos-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('bole-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('bole-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['g', 'f', 's', 'n', 'c'];
+    const box = root.querySelector('.bole-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['톤으로 쓰는 나라', [60, 15, 5, 10, 10]], ['강판만', [0, 0, 100, 0, 0]], ['단단한 나라', [0, 0, 0, 0, 100]], ['자석의 나라', [20, 5, 5, 60, 10]]]);
+    const wt = (x: number) => x >= 1000 ? `${sig(x / 1000)}톤` : `${sig(x)}kg`;
+    function upd() {
+      const v = IDS.map(val), sum = v.reduce((a, x) => a + x, 0) || 1, B = 174.8;
+      IDS.forEach((id, i) => { $(id + '-out').textContent = `${num(100 * v[i] / sum)}%`; });
+      const N = ['유리섬유', '비료', '강판', '자석', '탄화붕소'], C = ['var(--accent)', 'var(--qday)', 'var(--ink-3)', '#f0cc3c', 'var(--ink)'];
+      const K = v.map((x) => B * x / sum), W = [K[0] / 0.02484, K[1] / 0.1134, K[2] / 3e-5, K[3] / 0.01, K[4] / 0.7826];
+      const M = [`${wt(W[0])}`, `배추밭 ${sig(W[1] / 12.5)}헥타르`, `${wt(W[2])}, 자동차 ${sig(W[2] / 100)}대`, `${wt(W[3])}, 전기차 ${sig(W[3] / 2)}대`, `${wt(W[4])}, 방탄판 ${sig(W[4] / 2.5)}장`];
+      g.innerHTML = ''; let x = 20;
+      K.forEach((k, i) => { const w = 580 * k / B; if (w > 0.5) { add('rect', { x, y: 12, width: Math.max(1, w - 1.5), height: 40, style: `fill:${C[i]}` }); } x += w; });
+      K.forEach((k, i) => { const y = 82 + i * 30; add('rect', { x: 20, y: y - 11, width: 13, height: 13, style: `fill:${C[i]}` }); add('text', { x: 42, y, class: 'big' }, N[i]); add('text', { x: 200, y, 'text-anchor': 'end' }, `${num(k, 1)}kg`); add('text', { x: 230, y }, k < 0.05 ? '-' : M[i]); });
+      const T = W.reduce((a, b) => a + b, 0), all = v.some((q) => q > 0);
+      $('k').textContent = all ? '174.8kg' : '0kg'; $('w').textContent = wt(all ? T : 0); $('v').textContent = all ? `${sig(100 * B / T)}%` : '-';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

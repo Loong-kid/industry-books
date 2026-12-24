@@ -1,0 +1,78 @@
+---
+// 붕소 책: 광석의 품위와 붙은 금속으로 붕산 1톤에 드는 광석 · 황산과 나오는 석고를 셈한다.
+---
+<div class="sim" id="boch-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>광석에서 붕산 1톤까지</h4>
+  </div>
+  <div class="sim-body">
+    <div class="boch-btns bos-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>광석의 품위(산화붕소 %)<output id="boch-q-out"></output><input id="boch-q" type="range" min="12" max="50" step="1" value="35" /></label>
+      <label>회수율(%)<output id="boch-r-out"></output><input id="boch-r" type="range" min="60" max="98" step="1" value="85" /></label>
+      <label>칼슘이 붙든 몫(%)<output id="boch-c-out"></output><input id="boch-c" type="range" min="0" max="100" step="10" value="100" /></label>
+      <label>황산값(달러/톤)<output id="boch-a-out"></output><input id="boch-a" type="range" min="50" max="500" step="10" value="250" /></label>
+    </div>
+    <div class="bos-scroll"><svg viewBox="0 0 620 208" role="img" aria-label="들어가는 광석과 황산, 나오는 붕산과 석고와 황산나트륨과 버리는 돌의 무게 막대"><g id="boch-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>드는 광석</span><strong id="boch-o"></strong></div>
+      <div><span>드는 황산</span><strong id="boch-s"></strong></div>
+      <div><span>황산값</span><strong id="boch-v"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"콜레마나이트"에서 시작하자. 붕산 1톤을 얻으며 석고가 거의 1톤 따라 나온다.</li>
+      <li>"틴칼"을 누르자. 석고가 사라지고 황산나트륨이 나온다. 황산은 4분의 3쯤으로 준다.</li>
+      <li>"콜레마나이트"에서 황산값을 160에서 400으로 옮겨 보자. 광산은 그대로인데 원가가 127달러 오른다.</li>
+      <li>품위를 15%까지 낮춰 보자. 황산은 그대로인데 <strong>버리는 돌</strong>만 몇 배로 는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 붕산 1톤의 산화붕소를 563kg으로 놓고, 광석 = 563 ÷ (품위 × 회수율). 황산은 칼슘 붕산염이면 0.529톤, 나트륨 붕산염이면 0.397톤을 섞은 몫대로 더했다. 석회석처럼 황산을 따로 먹는 돌과 공장에서 새는 황산은 넣지 않았으니 실제 공장은 더 쓴다. 울렉사이트는 칼슘 몫 60%에 해당한다.</p>
+</div>
+<style is:global>
+  #boch-sim svg { width: 100%; height: auto; display: block; }
+  #boch-sim .bos-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #boch-sim svg { min-width: 540px; } }
+  #boch-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #boch-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #boch-sim .bos-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #boch-sim .bos-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #boch-sim .bos-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('boch-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('boch-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['q', 'r', 'c', 'a'];
+    const box = root.querySelector('.boch-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['콜레마나이트', [35, 85, 100, 250]], ['틴칼', [26, 88, 0, 250]], ['울렉사이트', [25, 80, 60, 250]]]);
+    function upd() {
+      const q = val('q') / 100, r = val('r') / 100, c = val('c') / 100, a = val('a');
+      $('q-out').textContent = `${num(q * 100)}%`; $('r-out').textContent = `${num(r * 100)}%`; $('c-out').textContent = `${num(c * 100)}%`; $('a-out').textContent = `${num(a)}달러`;
+      const ore = 0.563 / (q * r), acid = 0.529 * c + 0.397 * (1 - c), gyp = 0.928 * c, na = 0.574 * (1 - c);
+      const pure = 0.563 / (0.508 * c + 0.365 * (1 - c)), waste = Math.max(0, ore - pure * 0.98);
+      const rows: [string, number, string, string][] = [['광석', ore, 'var(--ink-3)', '들어감'], ['황산', acid, 'var(--qday)', '들어감'], ['붕산', 1, 'var(--accent)', '나옴'], ['석고', gyp, 'var(--line)', '나옴'], ['황산나트륨', na, 'var(--line)', '나옴'], ['돌과 못 건진 광석', waste, 'var(--line)', '나옴']];
+      const mx = Math.max(2.2, ore, waste), X = (v: number) => 440 * v / mx;
+      g.innerHTML = '';
+      rows.forEach(([n, v, col, d], i) => {
+        const y = 10 + i * 32 + (i > 1 ? 8 : 0);
+        add('text', { x: 118, y: y + 15, 'text-anchor': 'end' }, n);
+        add('rect', { x: 126, y, width: Math.max(1, X(v)), height: 20, rx: 3, style: `fill:${col}` });
+        add('text', { x: 132 + X(v), y: y + 15, class: i === 2 ? 'big' : '' }, v < 0.005 ? '없음' : `${num(v, 2)}톤 ${i === 0 || i === 2 ? d : ''}`);
+      });
+      add('line', { x1: 10, x2: 610, y1: 74, y2: 74, style: 'stroke:var(--line);stroke-dasharray:4 4' });
+      $('o').textContent = `${num(ore, 2)}톤`; $('s').textContent = `${num(acid, 2)}톤`; $('v').textContent = `${num(acid * a)}달러`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

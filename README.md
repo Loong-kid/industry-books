@@ -43,7 +43,7 @@
 | 반도체 | [아날로그와 전력관리 칩](https://loong-kid.github.io/industry-books/analog/) | 밥 와이들러의 증폭기에서 GPU 심장의 1,000암페어까지, 작아지지 않는 칩 60년 |
 | 반도체 | [HDD와 낸드의 역사](https://loong-kid.github.io/industry-books/storage/) | 자기 원판에서 400층 낸드까지, 저장장치 70년 |
 | 게임 | [게임 산업의 역사](https://loong-kid.github.io/industry-books/game/) | 술집의 흰 점에서 하루 37억 달러까지, 플레이어가 낸 만 원의 행방 |
-| 광물과 금속 | [광산에서 금속까지](https://loong-kid.github.io/industry-books/mining/) | 광물 개요. 돌 1톤에서 금속 1톤까지, 그리고 원소 39개의 지도 |
+| 광물과 금속 | [광산에서 금속까지](https://loong-kid.github.io/industry-books/mining/) | 광물 개요. 돌 1톤에서 금속 1톤까지, 그리고 원소 40개의 지도 |
 | 광물과 금속 | [지질학](https://loong-kid.github.io/industry-books/geology/) | 바탕 지질학. 왜 거기에 묻혀 있나, 북한산 화강암이 들려주는 46억 년 |
 | 광물과 금속 | [유리와 모래](https://loong-kid.github.io/industry-books/glass/) | 1kg에 6센트인 모래가 수백 달러의 유리가 되기까지 |
 | 광물과 금속 | [점토와 세라믹](https://loong-kid.github.io/industry-books/ceramics/) | 1kg에 38센트인 흙이 접시와 변기와 콘덴서가 되기까지 |
@@ -88,6 +88,7 @@
 | 광물과 금속 | [안티모니](https://loong-kid.github.io/industry-books/antimony/) | 불을 끄고 탄약을 단단하게 하는 반금속 |
 | 광물과 금속 | [규소](https://loong-kid.github.io/industry-books/silicon/) | 모래에서 칩까지, 가장 흔하고 가장 순수한 원소 |
 | 광물과 금속 | [철](https://loong-kid.github.io/industry-books/iron/) | 광석 1.37톤과 석탄 0.78톤에서 강철 1톤까지, 고로 · 고철 · 수소의 계산서 |
+| 광물과 금속 | [붕소](https://loong-kid.github.io/industry-books/boron/) | 사막의 노새 마차에서 유리솜 · 자석 · 방탄판 · 원자로까지, 이름 없이 일하는 원소 |
 | 광물과 금속 | [베릴륨](https://loong-kid.github.io/industry-books/beryllium/) | 한 해 430톤, 가장 가볍고 가장 단단하고 가장 위험한 금속. 돌 11톤에서 1kg까지 |
 | 광물과 금속 | [탄소(C)](https://loong-kid.github.io/industry-books/carbon/) | 흑연과 다이아몬드, 광석 한 톤에서 두 산업까지 |
 | 드론 | [드론](https://loong-kid.github.io/industry-books/drone/) | 하늘을 나는 스마트폰에서 전쟁의 소모품까지 |
