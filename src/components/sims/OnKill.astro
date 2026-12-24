@@ -1,0 +1,61 @@
+---
+// 암 치료제의 역사 7장: 로그 살해와 다시 자라기.
+---
+<div class="sim srx alx" id="onk-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>몇 번을 때려야 이기나</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>시작할 때의 암세포(10의 거듭제곱)<output data-k="no"></output><input type="range" min="6" max="12" step="0.5" value="11" data-k="n" /></label>
+      <label>한 번에 죽는 비율(9의 개수)<output data-k="ko"></output><input type="range" min="0.5" max="4" step="0.1" value="1.7" data-k="k" /></label>
+      <label>암이 두 배가 되는 날수<output data-k="do"></output><input type="range" min="4" max="120" step="1" value="30" data-k="d" /></label>
+      <label>치료 횟수<output data-k="co"></output><input type="range" min="1" max="24" step="1" value="6" data-k="c" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 290" role="img" aria-label="치료를 거듭할 때 암세포의 수가 톱니처럼 줄고 다시 자라는 로그 그래프"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>치료가 끝난 뒤 남은 세포</span><strong data-k="a"></strong></div>
+      <div><span>검사에서 사라지는 때</span><strong data-k="b"></strong></div>
+      <div><span>하나도 남지 않을 확률</span><strong data-k="e"></strong></div>
+      <div><span>그 뒤</span><strong data-k="f"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"보이지 않자 멈춤"을 눌러 보자. 검사에서는 사라졌는데 세포는 아직 수십만 개다.</li>
+      <li>그대로 횟수를 올려 보자. 보이지 않는 동안에도 계속 쓴 치료가 끝을 낸다. 소아 백혈병의 2~3년이 이것이다.</li>
+      <li>두 배가 되는 날수를 5일로 내려 보자. 쉬는 3주 동안 다시 자라 톱니가 내려가지 않는다. 그래서 주기를 짧게 하거나 양을 올린다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 3주마다 한 번 때리고 그때마다 같은 비율이 죽으며, 사이에는 일정한 속도로 자란다. 9의 개수가 2면 99%, 3이면 99.9%가 죽는다. 견디는 세포와 쉬는 세포를 넣지 않아 실제보다 잘 듣는다. 보이는 문턱은 10억 개로 놓았다.</p>
+</div>
+<script>
+  const root = document.getElementById('onk-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('한 번만', () => set({ n: 11, k: 2, d: 30, c: 1 })); btn('보이지 않자 멈춤', () => set({ n: 11, k: 2, d: 30, c: 3 })); btn('끝까지', () => set({ n: 11, k: 2, d: 30, c: 9 })); btn('약한 약', () => set({ n: 11, k: 0.5, d: 40, c: 12 }));
+    const big = (l: number) => { if (l < 0) return '1개 아래'; const v = 10 ** l; return v >= 1e12 ? `${(v / 1e12).toFixed(v >= 1e13 ? 0 : 1)}조 개` : v >= 1e8 ? `${Math.round(v / 1e8).toLocaleString()}억 개` : v >= 1e4 ? `${Math.round(v / 1e4).toLocaleString()}만 개` : `${Math.round(v).toLocaleString()}개`; };
+    function upd() {
+      const n = +I('n').value, k = +I('k').value, d = +I('d').value, c = +I('c').value, gr = (21 / d) * Math.log10(2); g.innerHTML = '';
+      $('no').textContent = big(n); $('ko').textContent = `${(100 * (1 - 10 ** -k)).toFixed(k >= 2.95 ? 2 : k >= 1.95 ? 1 : 0)}%`; $('do').textContent = `${d}일`; $('co').textContent = `${c}번`;
+      const pt: [number, number][] = [[0, n]]; let l = n, seen = 0;
+      for (let i = 1; i <= c; i++) { l -= k; pt.push([i - 1 + 0.05, l]); if (!seen && l < 9) seen = i; if (i < c) { l += gr; pt.push([i, l]); } }
+      const cure = Math.exp(-(10 ** Math.min(l, 6)));
+      $('a').textContent = big(l); $('b').textContent = seen ? `${seen}번째 치료 뒤` : '사라지지 않는다'; $('e').textContent = cure > 0.995 ? '99% 넘음' : cure < 0.005 ? '거의 0%' : `${Math.round(cure * 100)}%`;
+      $('f').textContent = l > 9 ? '계속 보인다' : l <= -0.5 ? '나을 가망이 크다' : `다시 보이기까지 약 ${Math.max(1, Math.round(((9 - Math.max(0, l)) / Math.log10(2)) * d / 30))}개월`;
+      const X = (t: number) => 76 + (t / Math.max(c, 3)) * 450, Y = (v: number) => 24 + ((13 - Math.max(-1, Math.min(13, v))) / 14) * 226;
+      ([[12, '1조'], [9, '10억'], [6, '100만'], [3, '1천'], [0, '1개']] as [number, string][]).forEach(([v, t]) => { add('line', { x1: 76, x2: 530, y1: Y(v), y2: Y(v), stroke: v === 9 || v === 0 ? 'var(--ink-3)' : 'var(--line)', 'stroke-dasharray': v === 9 ? '4 3' : '' }); txt(68, Y(v) + 5, t, '', 'end'); });
+      bar(76, Y(9) + 1, 454, Y(0) - Y(9) - 1, 'var(--accent-soft)'); txt(524, Y(9) - 7, '이 위만 검사에 보인다', 'b', 'end'); txt(524, Y(0) + 18, '여기 아래로 가야 끝난다', 'b', 'end');
+      add('path', { d: pt.map(([x, y], i) => `${i ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join(' '), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 3 });
+      const e = pt[pt.length - 1]; add('circle', { cx: X(e[0]), cy: Y(e[1]), r: 7, fill: 'var(--sr-o)', stroke: 'var(--ink)' }); txt(300, 282, `치료 횟수(3주마다)`, '', 'middle');
+    }
+    ['n', 'k', 'd', 'c'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[1] as HTMLButtonElement).click();
+  }
+</script>

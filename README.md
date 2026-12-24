@@ -22,6 +22,7 @@
 | 수학 | [집합론](https://loong-kid.github.io/industry-books/sets/) | 무한을 세는 법에서 증명할 수 없는 질문까지 |
 | 물리 | [해석역학](https://loong-kid.github.io/industry-books/mechanics/) | 진자 하나로 배우는 라그랑주와 해밀턴의 역학 |
 | 물리 | [밀도범함수이론](https://loong-kid.github.io/industry-books/dft/) | 파동함수에서 전자밀도로, 규소 한 칸으로 따라가는 길 |
+| 바이오 | [암 치료제의 역사](https://loong-kid.github.io/industry-books/cancer/) | 독가스의 사촌에서 한 사람을 위한 백신까지, 네 세대와 그 왕들 |
 | 바이오 | [홀로토모그래피](https://loong-kid.github.io/industry-books/holotomo/) | 렌즈 한 알에서 살아 있는 세포의 3D 굴절률 지도까지 |
 | 반도체 | [화합물 반도체](https://loong-kid.github.io/industry-books/compound/) | 실리콘이 못 하는 일에서 실리콘 대 화합물 계산서까지 |
 | 반도체 | [반도체 미세화의 역사](https://loong-kid.github.io/industry-books/scaling/) | 10마이크로미터에서 2나노까지, 파운드리 노드 축소 55년 |

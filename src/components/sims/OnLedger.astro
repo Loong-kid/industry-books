@@ -1,0 +1,54 @@
+---
+// 암 치료제의 역사 43장: 해와 이름표로 보는 폐암 4기의 시간표.
+---
+<div class="sim srx alx" id="ong-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>언제, 어떤 이름표로 진단받았나</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>진단받은 해<output data-k="yo"></output><input type="range" min="0" max="5" step="1" value="5" data-k="y" /></label>
+      <label>종양의 이름표<select data-k="l"><option value="n">표적 이름표 없음, PD-L1 낮거나 모름</option><option value="p">표적 이름표 없음, PD-L1 50% 이상</option><option value="e">EGFR 돌연변이</option></select></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 190" role="img" aria-label="고른 해와 이름표의 생존 중앙값을 1975년과 견준 막대"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>그해에 이름표를 알 수 있었나</span><strong data-k="a"></strong></div>
+      <div><span>첫 치료</span><strong data-k="b"></strong></div>
+      <div><span>시험의 생존 중앙값</span><strong data-k="c"></strong></div>
+      <div><span>값의 출처</span><strong data-k="d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>이름표를 EGFR로 두고 해를 하나씩 올려 보자. 2005년까지는 이름표가 아무 힘이 없다. 2026년에는 가장 긴 막대가 된다.</li>
+      <li>2005년에서 이름표를 바꾸어 보자. 막대가 그대로다. 약이 갈라지지 않던 때다.</li>
+      <li>2026년에서 이름표를 바꾸어 보자. 같은 해, 같은 병명인데 막대가 두 배 넘게 달라진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 정리: 서로 다른 시험의 가운데 값을 옮긴 것이라 막대 사이의 차이에는 약의 힘과 뽑힌 환자의 차이가 섞여 있다. 1975년과 1995년은 1년 생존율에서 되짚은 값이다. 2005년은 편평상피암을 뺀 시험이다. 한 사람의 앞날을 셈하는 도구가 아니다.</p>
+</div>
+<script>
+  const root = document.getElementById('ong-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    const YR = [1975, 1995, 2002, 2005, 2019, 2026];
+    btn('1975년', () => set({ y: 0, l: 'n' })); btn('2002년', () => set({ y: 2, l: 'n' })); btn('2026년, 이름표 없음', () => set({ y: 5, l: 'n' })); btn('2026년, EGFR', () => set({ y: 5, l: 'e' }));
+    const row = (y: number, l: string): [string, number, string, string] => y === 0 ? ['돌봄', 4.4, '되짚은 값', 'var(--ink-3)'] : y === 1 ? ['시스플라틴 조합', 6, '되짚은 값', 'var(--ink-3)'] : y === 2 ? ['백금 + 새 화학 약', 7.9, '실러 등(2002)', 'var(--ink-3)'] : y === 3 ? ['화학 + 아바스틴', 12.3, 'ECOG 4599', 'var(--ink-3)'] : l === 'n' ? ['키트루다 + 화학', 22, 'KEYNOTE-189', 'var(--sr-o)'] : l === 'p' ? ['키트루다', 26.3, 'KEYNOTE-024', 'var(--sr-o)'] : y === 4 ? ['타그리소', 38.6, 'FLAURA', 'var(--accent)'] : ['타그리소 + 화학', 47.5, 'FLAURA2', 'var(--accent)'];
+    function upd() {
+      const y = +I('y').value, l = I('l').value, [t, v, s, c] = row(y, l); g.innerHTML = '';
+      $('yo').textContent = `${YR[y]}년`; $('a').textContent = y < 4 ? '몰랐거나 약을 바꾸지 못했다' : '검사하고 약을 고른다'; $('b').textContent = t; $('c').textContent = `${v}개월`; $('d').textContent = s;
+      const X = (w: number) => 130 + w * 9.4; [0, 12, 24, 36, 48].forEach((w) => { add('line', { x1: X(w), x2: X(w), y1: 20, y2: 140, stroke: 'var(--line)' }); txt(X(w), 158, w ? `${w / 12}년` : '0', '', 'middle'); });
+      txt(120, 52, '1975년', '', 'end'); bar(130, 32, X(4.4) - 130, 32, 'var(--surface-2)', '4 3'); txt(X(4.4) + 8, 53, '4.4', ''); txt(120, 108, `${YR[y]}년`, 'b', 'end'); bar(130, 86, X(v) - 130, 36, c); txt(v > 40 ? X(v) - 8 : X(v) + 8, 109, `${v}개월`, v > 40 ? 'on-in' : 'b', v > 40 ? 'end' : 'start');
+      txt(10, 182, y < 4 ? '이때는 이름표가 달라도 같은 약을 받았다.' : '이제는 이름표가 약을 고른다.', 'b');
+    }
+    ['y', 'l'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[2] as HTMLButtonElement).click();
+  }
+</script>
+<style is:global>.alx svg text.on-in { fill: var(--surface); font-weight: 700; }</style>

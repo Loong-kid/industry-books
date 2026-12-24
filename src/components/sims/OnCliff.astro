@@ -1,0 +1,54 @@
+---
+// 암 치료제의 역사 39장: 2028년 키트루다의 절벽.
+---
+<div class="sim srx alx" id="onl-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>절벽 앞에 다리를 놓으면</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>절벽 전에 살 밑 주사로 옮긴 몫(%)<output data-k="so"></output><input type="range" min="0" max="70" step="1" value="35" data-k="s" /></label>
+      <label>바이오시밀러가 해마다 빼앗는 몫(%)<output data-k="uo"></output><input type="range" min="5" max="80" step="1" value="35" data-k="u" /></label>
+      <label>바이오시밀러의 값 깎기(%)<output data-k="do"></output><input type="range" min="10" max="80" step="1" value="40" data-k="d" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 268" role="img" aria-label="2028년부터 2033년까지 키트루다 매출을 살 밑 주사와 정맥 주사로 쌓은 막대"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>2028년 매출</span><strong data-k="a"></strong></div>
+      <div><span>2030년</span><strong data-k="b"></strong></div>
+      <div><span>2033년</span><strong data-k="c"></strong></div>
+      <div><span>2033년에 잃은 몫</span><strong data-k="e"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>옮긴 몫을 0으로 해 보자. 로슈의 세 항체가 걸은 길에 가깝다.</li>
+      <li>그다음 40%로 올려 보자. 머크가 2027년 말까지 미국에서 이루겠다는 목표의 위쪽이다. 파란 부분이 다리다.</li>
+      <li>값 깎기를 70%로 올려 보자. 값의 차이가 크면 살 밑 주사도 값을 내려야 해서 다리가 얇아진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 2028년 매출을 350억 달러로 놓았다. 정맥 주사는 해마다 남은 몫의 일정 비율을 빼앗기고 남은 것의 값도 바이오시밀러 할인의 절반만큼 내린다. 살 밑 주사는 할인의 4분의 1만큼 값을 내리고 몫은 지킨다고 보았다. 정부의 값 흥정, 특허 판결, 새 경쟁 약은 넣지 않았다. 예측이 아니라 힘의 방향을 보는 장난감이다.</p>
+</div>
+<script>
+  const root = document.getElementById('onl-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('다리가 없다', () => set({ s: 0, u: 40, d: 40 })); btn('지금 속도', () => set({ s: 20, u: 35, d: 40 })); btn('머크의 목표', () => set({ s: 40, u: 35, d: 40 })); btn('값싼 도전자', () => set({ s: 40, u: 60, d: 75 }));
+    function upd() {
+      const s = +I('s').value / 100, u = +I('u').value / 100, d = +I('d').value / 100, B = 350; g.innerHTML = '';
+      const sc = (k: number) => B * s * (k ? 1 - 0.25 * d : 1), iv = (k: number) => B * (1 - s) * (1 - u) ** k * (k ? 1 - 0.5 * d : 1), all = (k: number) => sc(k) + iv(k);
+      $('so').textContent = `${Math.round(s * 100)}%`; $('uo').textContent = `${Math.round(u * 100)}%`; $('do').textContent = `${Math.round(d * 100)}%`;
+      $('a').textContent = `${B}억 달러`; $('b').textContent = `${Math.round(all(2))}억 달러`; $('c').textContent = `${Math.round(all(5))}억 달러`; $('e').textContent = `${Math.round((1 - all(5) / B) * 100)}%`;
+      const Y = (v: number) => 226 - (v / 350) * 190; [0, 100, 200, 300].forEach((v) => { add('line', { x1: 60, x2: 600, y1: Y(v), y2: Y(v), stroke: 'var(--line)' }); txt(52, Y(v) + 5, `${v}`, '', 'end'); }); txt(6, 16, '억 달러');
+      for (let k = 0; k < 6; k++) { const x = 76 + k * 88; if (sc(k) > 0.5) bar(x, Y(sc(k)), 58, 226 - Y(sc(k)), 'var(--accent)'); bar(x, Y(all(k)), 58, Y(sc(k)) - Y(all(k)), 'var(--sr-y)', '5 3'); txt(x + 29, Y(all(k)) - 7, `${Math.round(all(k))}`, 'b', 'middle'); txt(x + 29, 244, `${2028 + k}`, '', 'middle'); }
+      bar(330, 6, 16, 16, 'var(--accent)'); txt(352, 19, '살 밑 주사', 'b'); bar(450, 6, 16, 16, 'var(--sr-y)', '5 3'); txt(472, 19, '정맥 주사', 'b');
+    }
+    ['s', 'u', 'd'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[2] as HTMLButtonElement).click();
+  }
+</script>
