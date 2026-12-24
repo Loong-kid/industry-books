@@ -1,0 +1,58 @@
+---
+// 당뇨 치료제의 역사 14장: 같은 당화혈색소, 다른 하루.
+---
+<div class="sim srx alx" id="dma-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>같은 7%, 다른 하루</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>당화혈색소(%)<output data-k="ao"></output><input type="range" min="5" max="12" step="0.1" value="7" data-k="a" /></label>
+      <label>출렁임(평균에 대한 흩어짐, %)<output data-k="vo"></output><input type="range" min="8" max="60" step="1" value="20" data-k="v" /></label>
+      <label>피톨이 사는 날수<output data-k="lo"></output><input type="range" min="60" max="120" step="5" value="120" data-k="l" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="하루 동안의 혈당 곡선. 70 아래, 70에서 180 사이, 180 위를 띠로 갈랐다"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>평균 혈당</span><strong data-k="e"></strong></div>
+      <div><span>목표(70~180) 안 시간</span><strong data-k="t"></strong></div>
+      <div><span>70 아래</span><strong data-k="b"></strong></div>
+      <div><span>180 위</span><strong data-k="h"></strong></div>
+      <div><span>검사지에 찍히는 숫자</span><strong data-k="r"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"잔잔한 7%"와 "출렁이는 7%"를 번갈아 눌러 보자. 검사지의 숫자는 같은데 새벽이 다르다.</li>
+      <li>출렁임을 그대로 두고 당화혈색소만 6%로 내려 보자. 높은 시간이 주는 만큼 낮은 시간이 는다. 센 목표의 값이다.</li>
+      <li>피톨이 사는 날수를 80일로 줄여 보자. 하루의 곡선은 그대로인데 검사지의 숫자만 좋아 보인다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 평균 혈당은 ADAG 연구의 식(28.7 × 당화혈색소 − 46.7)으로 셈했다. 하루의 모양은 세 끼와 새벽을 넣어 지어낸 곡선 하나를 늘이고 줄인 것이다. 피톨의 수명과 숫자의 관계는 비례한다고 놓은 거친 어림이다.</p>
+</div>
+<script>
+  const root = document.getElementById('dma-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('잔잔한 7%', () => set({ a: 7, v: 15, l: 120 })); btn('출렁이는 7%', () => set({ a: 7, v: 48, l: 120 })); btn('높은 9%', () => set({ a: 9, v: 30, l: 120 })); btn('당뇨가 없는 사람', () => set({ a: 5.3, v: 14, l: 120 }));
+    const B: number[] = []; for (let i = 0; i < 288; i++) { const h = i / 12; let v = -0.55 - 0.9 * Math.exp(-(((h - 3.6) / 1.5) ** 2)); [[8.6, 1.9], [13.4, 1.7], [20, 2.3]].forEach(([c, a]) => { const d = h - c; v += a * Math.exp(-((d / (d < 0 ? 0.6 : 1.5)) ** 2)); }); B.push(v); }
+    const mu = B.reduce((x, y) => x + y, 0) / 288, sd = Math.sqrt(B.reduce((x, y) => x + (y - mu) ** 2, 0) / 288), Z = B.map((v) => (v - mu) / sd);
+    function upd() {
+      const a = +I('a').value, v = +I('v').value / 100, l = +I('l').value, e = 28.7 * a - 46.7, D = Z.map((z) => Math.max(35, e * (1 + v * z))), pc = (f: (x: number) => boolean) => D.filter(f).length / 288, hm = (p: number) => (p === 0 ? '없음' : `${Math.round(p * 100)}% · ${(p * 24).toFixed(1)}시간`); g.innerHTML = '';
+      $('ao').textContent = `${a.toFixed(1)}%`; $('vo').textContent = `${Math.round(v * 100)}%`; $('lo').textContent = `${l}일`;
+      $('e').textContent = `${Math.round(e)}mg/dL`; $('t').textContent = hm(pc((x) => x >= 70 && x <= 180)); $('b').textContent = hm(pc((x) => x < 70)); $('h').textContent = hm(pc((x) => x > 180)); $('r').textContent = `${((a * l) / 120).toFixed(1)}%`;
+      const X = (h: number) => 60 + (h / 24) * 500, Y = (x: number) => 250 - ((Math.min(400, x) - 20) / 380) * 220;
+      bar(60, Y(180), 500, Y(70) - Y(180), 'var(--accent-soft)'); bar(60, Y(70), 500, Y(20) - Y(70), 'var(--sr-y)'); [70, 180, 300].forEach((x) => { add('line', { x1: 60, x2: 560, y1: Y(x), y2: Y(x), stroke: 'var(--line)' }); txt(52, Y(x) + 5, `${x}`, '', 'end'); });
+      txt(66, Y(70) + 18, '낮다', 'dm-dk'); txt(66, Y(70) - 7, '목표 안', 'b'); txt(66, Y(180) - 8, '높다', 'b');
+      add('path', { d: D.map((x, i) => `${i ? 'L' : 'M'}${X(i / 12).toFixed(1)} ${Y(x).toFixed(1)}`).join(' '), fill: 'none', stroke: 'var(--sr-o)', 'stroke-width': 3.4 }); add('line', { x1: 60, x2: 560, y1: Y(e), y2: Y(e), stroke: 'var(--ink)', 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }); txt(566, Y(e) + 5, '평균', 'b');
+      [0, 6, 12, 18, 24].forEach((h) => txt(X(h), 270, `${h}시`, '', 'middle')); txt(310, 292, '주황 줄이 하루의 혈당, 끊긴 줄이 평균이다', '', 'middle');
+    }
+    ['a', 'v', 'l'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>

@@ -1,0 +1,66 @@
+---
+// 당뇨 치료제의 역사 44장: 네 해, 두 사람의 하루.
+---
+<div class="sim srx alx" id="dml-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>하루에 손이 몇 번 가나</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="해 고르기"></div>
+    <div class="sim-controls">
+      <label>누구의 하루<select data-k="w"><option value="0">열네 살, 1형</option><option value="1">쉰세 살, 2형</option></select></label>
+      <label>어느 해<select data-k="y"><option value="0">1921년</option><option value="1">1957년</option><option value="2">1993년</option><option value="3">2026년</option></select></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 640 286" role="img" aria-label="네 해의 하루를 아침 6시부터 다음 날 6시까지 가로줄로 놓고 바늘, 재기, 알약, 밥의 자리를 그린 표"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>하루에 손이 가는 일</span><strong data-k="a"></strong></div>
+      <div><span>한 해의 바늘</span><strong data-k="b"></strong></div>
+      <div><span>밤에는</span><strong data-k="c"></strong></div>
+      <div><span>저절로 되는 일</span><strong data-k="d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>1형 아이의 1921년에서 1957년으로 옮겨 보자. 손이 가는 일은 비슷한데 뜻이 전혀 다르다. 앞은 굶주림을 재는 일, 뒤는 사는 일이다.</li>
+      <li>1993년의 아이를 보자. 네 해 가운데 손이 가장 많이 간다. 합병증을 막은 값이 이 바늘들이었다.</li>
+      <li>쉰세 살로 바꾸어 2026년을 보자. 세모 하나가 비어 있다. 한 주에 한 번이라 오늘은 없는 날일 수 있다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 그해의 표준 치료를 잘 받은 사람의 하루를 본문의 표에 맞추어 지어냈다. 재는 횟수와 때는 사람마다 크게 다르다. 2026년의 아이는 붙이는 측정기와 자동 펌프를 함께 쓴다고 놓았고, 세 번의 셈은 밥의 탄수화물을 넣는 일이다.</p>
+</div>
+<script>
+  const root = document.getElementById('dml-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    ['1921년', '1957년', '1993년', '2026년'].forEach((t, i) => btn(t, () => set({ y: i })));
+    type Day = { n: number[]; t: number[]; p: number[]; m: number[]; wk: string; yr: string; ni: string; au: string; c?: number[] };
+    const D: Day[][] = [[
+      { n: [], t: [7, 12, 18, 22], p: [], m: [8, 13, 18.5], wk: '4번', yr: '0번', ni: '배가 고파 깬다', au: '없다' },
+      { n: [7.8], t: [7, 12, 18, 22], p: [], m: [8.4, 13, 18.5], wk: '5번', yr: '365번', ni: '새벽 저혈당을 겁낸다', au: '없다' },
+      { n: [7.6, 12.6, 18.1, 22.3], t: [7.1, 12.1, 17.6, 21.8], p: [], m: [8.1, 13.1, 18.7], wk: '8번 넘게', yr: '1,460번', ni: '부모가 일어나 잰다', au: '없다' },
+      { n: [], t: [], p: [], m: [8, 13, 18.5], c: [7.6, 12.6, 18.1], wk: '3번과 사흘에 한 번 관 갈기', yr: '약 122번', ni: '기계가 재고 멈춘다', au: '재기 288번, 바탕 인슐린' },
+    ], [
+      { n: [], t: [], p: [], m: [8, 13, 18.5], wk: '없다', yr: '0번', ni: '물을 마시고 오줌을 누러 깬다', au: '없다' },
+      { n: [], t: [7], p: [7.7, 18.2], m: [8.1, 13, 18.7], wk: '3번', yr: '0번', ni: '밥을 거르면 위험하다', au: '없다' },
+      { n: [22], t: [7, 21.5], p: [7.7, 18.2], m: [8.1, 13, 18.7], wk: '5번', yr: '365번', ni: '새벽 저혈당을 겁낸다', au: '없다' },
+      { n: [9.6], t: [], p: [7.6], m: [8.1, 13, 18.7], wk: '1번과 한 주에 한 번 주사', yr: '52번', ni: '대개 그냥 잔다', au: '식욕과 심장까지 약이 맡는다' },
+    ]];
+    function upd() {
+      const w = +I('w').value, y = +I('y').value, S = D[w][y]; g.innerHTML = ''; $('a').textContent = S.wk; $('b').textContent = S.yr; $('c').textContent = S.ni; $('d').textContent = S.au;
+      const X = (h: number) => 66 + ((h - 6) / 24) * 556; bar(X(23), 24, X(30) - X(23), 214, 'var(--surface-2)'); txt(X(26.5), 18, '밤', 'b', 'middle'); [6, 12, 18, 24].forEach((h) => txt(X(h), 18, `${h % 24}시`, '', h === 6 ? 'start' : 'middle'));
+      D[w].forEach((R, i) => { const c = 50 + i * 52, on = i === y; if (on) add('rect', { x: 4, y: c - 25, width: 630, height: 50, rx: 6, fill: 'var(--accent-soft)', stroke: 'var(--accent)', 'stroke-width': 1.6 }); txt(12, c + 5, ['1921', '1957', '1993', '2026'][i], 'b'); add('line', { x1: X(6), x2: X(30), y1: c + 8, y2: c + 8, stroke: 'var(--ink-3)' });
+        R.m.forEach((h) => add('rect', { x: X(h), y: c + 3, width: w === 0 && i === 0 ? 5 : 14, height: 10, fill: 'var(--ink-3)' }));
+        if (i === 3 && w === 0) add('line', { x1: X(6), x2: X(30), y1: c - 14, y2: c - 14, stroke: 'var(--sr-o)', 'stroke-width': 5, 'stroke-dasharray': '2 2' });
+        R.t.forEach((h) => add('rect', { x: X(h) - 5, y: c - 14, width: 10, height: 10, fill: 'var(--sr-o)', stroke: 'var(--ink)' })); R.p.forEach((h) => add('circle', { cx: X(h), cy: c - 8, r: 6, fill: 'var(--sr-y)', stroke: 'var(--ink)' }));
+        R.n.forEach((h) => add('path', { d: `M${X(h) - 6} ${c - 16} h12 l-6 14 Z`, fill: i === 3 ? 'var(--surface)' : 'var(--accent)', stroke: i === 3 ? 'var(--accent)' : 'var(--ink)', 'stroke-width': i === 3 ? 2 : 0.8 })); (R.c || []).forEach((h) => { add('line', { x1: X(h) - 5, x2: X(h) + 5, y1: c - 4, y2: c - 4, stroke: 'var(--ink)', 'stroke-width': 2.6 }); add('line', { x1: X(h), x2: X(h), y1: c - 9, y2: c + 1, stroke: 'var(--ink)', 'stroke-width': 2.6 }); }); });
+      const L = 268; add('path', { d: `M14 ${L - 12} h12 l-6 14 Z`, fill: 'var(--accent)', stroke: 'var(--ink)' }); txt(32, L, '바늘(빈 세모는 한 주에 한 번)'); add('rect', { x: 236, y: L - 10, width: 10, height: 10, fill: 'var(--sr-o)', stroke: 'var(--ink)' }); txt(252, L, '재기(이어진 줄은 저절로)'); add('circle', { cx: 432, cy: L - 5, r: 6, fill: 'var(--sr-y)', stroke: 'var(--ink)' }); txt(444, L, '알약'); txt(492, L, '+ 셈하기'); add('rect', { x: 566, y: L - 10, width: 14, height: 10, fill: 'var(--ink-3)' }); txt(586, L, '밥');
+    }
+    ['w', 'y'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[3] as HTMLButtonElement).click();
+  }
+</script>

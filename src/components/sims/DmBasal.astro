@@ -1,0 +1,61 @@
+---
+// 당뇨 치료제의 역사 10장: 하루 동안의 인슐린 작용.
+---
+<div class="sim srx alx" id="dmb-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>스물네 시간을 덮어 보자</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>밥 앞에 맞는 인슐린<select data-k="r"><option value="reg">보통 인슐린</option><option value="lis">휴마로그 같은 빠른 것</option><option value="no">안 맞음</option></select></label>
+      <label>바탕 인슐린<select data-k="l"><option value="nph">NPH, 아침저녁</option><option value="gla">란투스 같은 긴 것, 자기 전</option><option value="no">안 맞음</option></select></label>
+      <label>밥 앞 몇 분에 맞나<output data-k="wo"></output><input type="range" min="0" max="45" step="5" value="0" data-k="w" /></label>
+      <label>밥 인슐린의 양(알맞은 양 = 100%)<output data-k="mo"></output><input type="range" min="40" max="160" step="5" value="100" data-k="m" /></label>
+      <label>바탕 인슐린의 양(%)<output data-k="ko"></output><input type="range" min="40" max="160" step="5" value="100" data-k="k" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 640 300" role="img" aria-label="아침 7시부터 다음 날 7시까지 몸이 필요로 하는 인슐린과 주사가 내는 작용을 겹쳐 그린 곡선"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>하루 주사</span><strong data-k="n"></strong></div>
+      <div><span>넘쳐서 저혈당이 걱정되는 때</span><strong data-k="o"></strong></div>
+      <div><span>모자라서 혈당이 오르는 때</span><strong data-k="u"></strong></div>
+      <div><span>한밤(0~6시)에 가장 넘칠 때</span><strong data-k="z"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"1980년대"에서 한밤을 보자. 저녁에 맞은 NPH의 봉우리가 아무것도 먹지 않는 새벽에 온다.</li>
+      <li>밥 인슐린만 빠른 것으로 바꾸어 보자. 밥 뒤의 모자란 자리와 다음 끼 전의 넘치는 자리가 함께 줄어든다.</li>
+      <li>보통 인슐린에서 맞는 때를 30분 앞으로 당겨 보자. 밥에는 조금 더 맞는다. 식당에서 음식이 늦게 나오면 어떻게 될지도 생각해 보자.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 하루 세 끼(8시, 12시 반, 19시)와 바탕의 필요(한밤에 조금 낮다)를 정해 놓고, 약마다 흔히 알려진 봉우리의 때와 길이로 모양을 그렸다. 실제 흡수는 맞은 자리, 양, 운동에 따라 날마다 크게 다르다. 용량을 정하는 데 쓸 수 없다.</p>
+</div>
+<script>
+  const root = document.getElementById('dmb-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('1980년대', () => set({ r: 'reg', l: 'nph', w: 0, m: 100, k: 100 })); btn('30분 먼저 맞기', () => set({ r: 'reg', l: 'nph', w: 30, m: 100, k: 100 })); btn('빠른 것과 긴 것', () => set({ r: 'lis', l: 'gla', w: 0, m: 100, k: 100 })); btn('바탕만', () => set({ r: 'no', l: 'gla', w: 0, m: 100, k: 100 }));
+    const gam = (t: number, th: number) => (t <= 0 ? 0 : (t * t * Math.exp(-t / th)) / (2 * th ** 3)), per = (t: number, th: number) => gam(t, th) + gam(t + 24, th);
+    const M = [8, 12.5, 19];
+    function upd() {
+      const r = I('r').value, l = I('l').value, w = +I('w').value, m = +I('m').value / 100, k = +I('k').value / 100; g.innerHTML = ''; $('wo').textContent = `${w}분`; $('mo').textContent = `${Math.round(m * 100)}%`; $('ko').textContent = `${Math.round(k * 100)}%`;
+      const need = (h: number) => 1 - 0.3 * Math.exp(-(((h - 26.5) / 2.2) ** 2)) + M.reduce((a, x) => a + 7 * per((((h - x) % 24) + 24) % 24, 0.5), 0);
+      const act = (h: number) => { const d = (x: number) => (((h - x) % 24) + 24) % 24; let v = 0; if (r !== 'no') M.forEach((x) => { v += 7 * m * per(d(x - w / 60), r === 'reg' ? 1.25 : 0.55); }); if (l === 'nph') v += k * (11 * per(d(7.5), 2.8) + 13 * per(d(21), 2.8)); if (l === 'gla') v += k * (1 + 0.1 * Math.sin(((d(22) - 6) / 24) * 2 * Math.PI)); return v; };
+      let ov = 0, un = 0, nm = 0; const N: string[] = [], A: string[] = [], X = (h: number) => 44 + ((h - 7) / 24) * 580, Y = (v: number) => 236 - (Math.min(6, v) / 6) * 196;
+      for (let i = 0; i <= 288; i++) { const h = 7 + i / 12, a = act(h), n = need(h), x = X(h).toFixed(1); if (i < 288) { if (a - n > 0.75) ov += 1 / 12; if (n - a > 0.7) un += 1 / 12; if (h >= 24 && h <= 30) nm = Math.max(nm, a / n); } N.push(`${i ? 'L' : 'M'}${x} ${Y(n).toFixed(1)}`); A.push(`${i ? 'L' : 'M'}${x} ${Y(a).toFixed(1)}`);
+        if (i < 288 && a - n > 0.75) add('rect', { x: X(h), y: Y(a), width: 2.3, height: Math.max(0, Y(n) - Y(a)), fill: 'var(--sr-y)' }); if (i < 288 && n - a > 0.7) add('rect', { x: X(h), y: Y(n), width: 2.3, height: Math.max(0, Y(a) - Y(n)), fill: 'var(--sr-os)' }); }
+      $('n').textContent = `${(r === 'no' ? 0 : 3) + (l === 'nph' ? 2 : l === 'gla' ? 1 : 0)}번`; $('o').textContent = `하루 ${ov.toFixed(1)}시간`; $('u').textContent = `하루 ${un.toFixed(1)}시간`; $('z').textContent = nm > 1.05 ? `필요의 ${nm.toFixed(1)}배` : '넘치지 않는다';
+      add('path', { d: `${N.join(' ')} L${X(31)} ${Y(0)} L${X(7)} ${Y(0)} Z`, fill: 'var(--ink-3)', 'fill-opacity': 0.16, stroke: 'var(--ink-3)', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }); add('path', { d: A.join(' '), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 3.4 });
+      add('line', { x1: 44, x2: 624, y1: Y(0), y2: Y(0), stroke: 'var(--ink-3)' }); [7, 12, 18, 24, 31].forEach((h) => txt(X(h), 254, h === 24 ? '자정' : `${h % 24}시`, '', h === 7 ? 'start' : h === 31 ? 'end' : 'middle')); M.forEach((x, i) => txt(X(x), 26, ['아침', '점심', '저녁'][i], 'b', 'middle')); txt(X(27), 26, '잠', 'b', 'middle');
+      bar(44, 272, 18, 8, 'var(--accent)'); txt(68, 281, '주사의 작용'); add('rect', { x: 168, y: 270, width: 18, height: 12, fill: 'var(--ink-3)', 'fill-opacity': 0.3 }); txt(192, 281, '몸의 필요'); add('rect', { x: 282, y: 270, width: 18, height: 12, fill: 'var(--sr-y)' }); txt(306, 281, '노랑: 넘침'); add('rect', { x: 412, y: 270, width: 18, height: 12, fill: 'var(--sr-os)', stroke: 'var(--sr-o)' }); txt(436, 281, '옅은 주황: 모자람');
+    }
+    ['r', 'l', 'w', 'm', 'k'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>

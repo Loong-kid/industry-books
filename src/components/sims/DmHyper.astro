@@ -1,0 +1,58 @@
+---
+// 당뇨 치료제의 역사 3장: 저항성과 분비의 곱.
+---
+<div class="sim srx alx" id="dmh-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>곱이 무너지는 날</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>인슐린이 잘 듣는 정도(보통 사람 = 1)<output data-k="so"></output><input type="range" min="0.2" max="2" step="0.05" value="1" data-k="s" /></label>
+      <label>베타세포가 내는 힘(보통 사람 = 1)<output data-k="bo"></output><input type="range" min="0" max="4" step="0.05" value="1" data-k="b" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 320" role="img" aria-label="가로는 인슐린이 잘 듣는 정도, 세로는 베타세포가 내는 힘. 곱이 1인 곡선과 지금 자리의 점"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>두 값의 곱</span><strong data-k="q"></strong></div>
+      <div><span>이 저항성에 필요한 힘</span><strong data-k="n"></strong></div>
+      <div><span>빈속 혈당 어림</span><strong data-k="f"></strong></div>
+      <div><span>어느 칸인가</span><strong data-k="k"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"보통 사람"에서 잘 듣는 정도를 0.5로 내려 보자. 점이 곡선 아래로 떨어진다. 이제 분비를 2까지 올리면 제자리다. 살찐 사람의 이자가 하는 일이다.</li>
+      <li>"2형"에서 두 손잡이를 따로 움직여 보자. 살을 빼는 것(오른쪽)과 재촉하는 약(위쪽)이 서로 다른 방향에서 곡선으로 데려간다.</li>
+      <li>"1형"에서는 오른쪽으로 끝까지 가도 곡선에 닿지 못한다. 내는 힘이 거의 없으면 넣어 주는 수밖에 없다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 두 값의 곱이 일정하다는 1993년 연구의 규칙을 그대로 그렸다. 곱에서 빈속 혈당을 어림하는 식은 이 책이 흔한 값에 맞추어 고른 것이라 개인의 값을 짐작하는 데 쓸 수 없다.</p>
+</div>
+<script>
+  const root = document.getElementById('dmh-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('보통 사람', () => set({ s: 1, b: 1 })); btn('마르고 잘 듣는 사람', () => set({ s: 1.6, b: 0.65 })); btn('살쪘지만 건강', () => set({ s: 0.5, b: 2 })); btn('2형', () => set({ s: 0.45, b: 0.8 })); btn('마른 2형', () => set({ s: 0.9, b: 0.4 })); btn('1형', () => set({ s: 1, b: 0.05 }));
+    function upd() {
+      const s = +I('s').value, b = +I('b').value, q = s * b, f = Math.min(400, 90 * Math.pow(Math.max(q, 0.01), q > 1 ? -0.12 : -0.45)); g.innerHTML = '';
+      $('so').textContent = s.toFixed(2); $('bo').textContent = b.toFixed(2);
+      $('q').textContent = `${Math.round(q * 100)}%`; $('n').textContent = `보통의 ${(1 / s).toFixed(1)}배`; $('f').textContent = f >= 400 ? '400mg/dL 넘음' : `약 ${Math.round(f)}mg/dL`; $('k').textContent = f >= 126 ? '당뇨' : f >= 100 ? '전단계' : '정상';
+      const X = (v: number) => 70 + (v / 2) * 480, Y = (v: number) => 268 - (v / 4) * 236;
+      const cv = (k: number) => { let d = ''; for (let v = Math.max(0.05, k / 4); v <= 2.001; v += 0.02) d += `${d ? 'L' : 'M'}${X(v).toFixed(1)} ${Y(k / v).toFixed(1)} `; return d; };
+      const lo = Math.pow(126 / 90, -1 / 0.45); add('path', { d: `${cv(lo)} L${X(2)} ${Y(0)} L${X(0)} ${Y(0)} L${X(0)} ${Y(4)} Z`, fill: 'var(--sr-os)', stroke: 'none' });
+      [0, 1, 2, 3, 4].forEach((v) => { add('line', { x1: 70, x2: 550, y1: Y(v), y2: Y(v), stroke: 'var(--line)' }); txt(62, Y(v) + 5, `${v}`, '', 'end'); }); [0, 0.5, 1, 1.5, 2].forEach((v) => txt(X(v), 286, `${v}`, '', 'middle'));
+      add('path', { d: cv(lo), fill: 'none', stroke: 'var(--sr-o)', 'stroke-width': 2.4, 'stroke-dasharray': '7 4' }); add('path', { d: cv(1), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 3.6 });
+      txt(340, 60, '파란 줄: 곱이 1. 이 위에 있으면 혈당이 그대로다', 'b', 'middle'); txt(80, 258, '주황 칠: 당뇨의 칸', 'b');
+      if (q < 1 && 1 / s <= 4) add('line', { x1: X(s), x2: X(s), y1: Y(b), y2: Y(1 / s), stroke: 'var(--ink)', 'stroke-width': 1.6, 'stroke-dasharray': '3 3' });
+      add('circle', { cx: X(s), cy: Y(b), r: 9, fill: 'var(--ink)', stroke: 'var(--surface)', 'stroke-width': 2 }); txt(X(s) + (s > 1.6 ? -14 : 14), Y(b) - 8, '이 사람', 'b', s > 1.6 ? 'end' : 'start');
+      txt(310, 308, '왼쪽일수록 안 듣는다 · 인슐린이 잘 듣는 정도 · 오른쪽일수록 잘 듣는다', '', 'middle'); txt(70, 22, '베타세포가 내는 힘');
+    }
+    ['s', 'b'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>

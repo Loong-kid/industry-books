@@ -1,0 +1,55 @@
+---
+// 당뇨 치료제의 역사 37장: 정가, 되돌린 돈, 환자의 몫.
+---
+<div class="sim srx alx" id="dmr-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>한 대의 값을 쪼개 보자</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>정가(달러)<output data-k="lo"></output><input type="range" min="20" max="300" step="1" value="57" data-k="l" /></label>
+      <label>정가에서 되돌리거나 떼 주는 몫(%)<output data-k="ro"></output><input type="range" min="0" max="85" step="1" value="56" data-k="r" /></label>
+      <label>환자가 정가의 몇 %를 내나<output data-k="co"></output><input type="range" min="0" max="100" step="1" value="25" data-k="c" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 232" role="img" aria-label="정가를 회사가 받는 돈과 되돌린 돈으로 나눈 막대와 환자가 낸 돈의 막대"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>회사가 실제로 받는 돈</span><strong data-k="n"></strong></div>
+      <div><span>되돌리거나 떼 준 돈</span><strong data-k="b"></strong></div>
+      <div><span>환자가 낸 돈</span><strong data-k="p"></strong></div>
+      <div><span>회사가 받는 돈에 대면</span><strong data-k="s"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"정가를 올린 뒤"를 "올리기 전"과 견주어 보자. 회사가 받는 돈은 그대로인데 환자가 낸 돈은 거의 두 배다.</li>
+      <li>"보험이 없는 사람"을 보자. 회사가 받는 돈의 네 배를 낸다.</li>
+      <li>"정가를 내리면"을 보자. 회사가 받는 돈은 그대로이고 환자의 부담만 줄었다. 그런데 되돌려 줄 돈도 사라졌다. 목록을 짜는 쪽에서는 달갑지 않다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 정가 57달러와 106달러, 회사가 받은 25달러쯤은 본문의 릴리 펜 자료에서 가져와 둥글렸다. 되돌린 돈에는 중개 회사로 간 리베이트 말고도 정부 보험의 할인, 도매와 약국의 몫이 섞여 있다. "환자가 내는 몫"은 보험마다 달라 지어낸 값이다.</p>
+</div>
+<script>
+  const root = document.getElementById('dmr-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('올리기 전', () => set({ l: 57, r: 56, c: 25 })); btn('정가를 올린 뒤', () => set({ l: 106, r: 76, c: 25 })); btn('보험이 없는 사람', () => set({ l: 106, r: 76, c: 100 })); btn('정가를 내리면', () => set({ l: 30, r: 17, c: 25 }));
+    function upd() {
+      const l = +I('l').value, r = +I('r').value / 100, c = +I('c').value / 100, n = l * (1 - r), b = l * r, p = l * c, d = (v: number) => `${v < 10 ? v.toFixed(1) : Math.round(v)}달러`; g.innerHTML = '';
+      $('lo').textContent = `${l}달러`; $('ro').textContent = `${Math.round(r * 100)}%`; $('co').textContent = c === 1 ? '전부(보험 없음)' : `${Math.round(c * 100)}%`;
+      $('n').textContent = d(n); $('b').textContent = d(b); $('p').textContent = d(p); $('s').textContent = `${(p / Math.max(0.1, n)).toFixed(1)}배`;
+      const mx = Math.max(120, l), X = (v: number) => 110 + (v / mx) * 440; const st = mx > 200 ? 100 : mx > 120 ? 50 : 20;
+      for (let v = 0; v <= mx; v += st) { add('line', { x1: X(v), x2: X(v), y1: 34, y2: 178, stroke: 'var(--line)' }); txt(X(v), 196, `${v}`, '', 'middle'); }
+      txt(100, 74, '정가', 'b', 'end'); bar(110, 46, X(n) - 110, 46, 'var(--accent)'); bar(X(n), 46, X(l) - X(n), 46, 'var(--sr-y)', '5 3');
+      txt(100, 146, '환자가 낸 돈', 'b', 'end'); bar(110, 118, X(p) - 110, 46, 'var(--sr-o)'); add('line', { x1: X(n), x2: X(n), y1: 40, y2: 172, stroke: 'var(--ink)', 'stroke-width': 2, 'stroke-dasharray': '4 3' });
+      bar(110, 12, 16, 10, 'var(--accent)'); txt(132, 22, '회사가 받는 돈', 'b'); bar(270, 12, 16, 10, 'var(--sr-y)', '3 2'); txt(292, 22, '되돌리거나 떼 준 돈', 'b'); txt(330, 220, '달러 · 세로 끊긴 줄은 회사가 받는 돈의 자리', '', 'middle');
+    }
+    ['l', 'r', 'c'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>

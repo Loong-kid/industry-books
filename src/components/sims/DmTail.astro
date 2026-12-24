@@ -1,0 +1,55 @@
+---
+// 당뇨 치료제의 역사 24장: 반감기와 주사 간격.
+---
+<div class="sim srx alx" id="dmt-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>꼬리가 길면 무엇이 달라지나</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="약 고르기"></div>
+    <div class="sim-controls">
+      <label>반감기<output data-k="ho"></output><input type="range" min="-1.5" max="2.45" step="0.01" value="2.22" data-k="h" /></label>
+      <label>맞거나 먹는 간격<select data-k="t"><option value="12">하루 두 번</option><option value="24">하루 한 번</option><option value="168">한 주에 한 번</option><option value="720">한 달에 한 번</option></select></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 290" role="img" aria-label="같은 양을 되풀이해 맞을 때 몸속 약의 양이 톱니처럼 쌓이다 평평해지는 곡선"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>다음 주사 직전에 남은 몫</span><strong data-k="a"></strong></div>
+      <div><span>평평해지기까지</span><strong data-k="b"></strong></div>
+      <div><span>첫 주사 때보다 쌓이는 배수</span><strong data-k="c"></strong></div>
+      <div><span>한 번 거르면 남는 몫</span><strong data-k="d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"사람의 GLP-1"을 보자. 하루 두 번 맞아도 맞은 직후 말고는 몸속에 없다. 1990년대의 연구자들이 멈춘 자리다.</li>
+      <li>"세마글루타이드"에서 간격을 한 달로 바꾸어 보자. 다음 달을 노리는 약에 더 긴 꼬리가 필요한 까닭이 보인다.</li>
+      <li>"리벨서스"를 보자. 같은 분자라 거의 평평하다. 알약은 날마다 흡수가 크게 흔들리는데, 긴 반감기가 그 흔들림을 덮어 준다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 약이 맞는 순간 모두 들어오고 일정한 반감기로 준다고 놓았다. 실제 주사는 며칠에 걸쳐 스며들어 봉우리가 더 둥글다. 처음에는 양을 적게 시작해 달마다 올리므로 평평해지는 데 더 오래 걸린다.</p>
+</div>
+<script>
+  const root = document.getElementById('dmt-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('사람의 GLP-1', () => set({ h: -1.48, t: 12 })); btn('바이에타', () => set({ h: 0.38, t: 12 })); btn('빅토자', () => set({ h: 1.11, t: 24 })); btn('세마글루타이드', () => set({ h: 2.22, t: 168 })); btn('리벨서스', () => set({ h: 2.22, t: 24 }));
+    const hr = (x: number) => (x < 1 ? `${Math.round(x * 60)}분` : x < 48 ? `${x.toFixed(x < 10 ? 1 : 0)}시간` : `${(x / 24).toFixed(1)}일`), pc = (x: number) => (x < 0.005 ? '거의 없음' : `봉우리의 ${Math.round(x * 100)}%`);
+    function upd() {
+      const h = 10 ** +I('h').value, t = +I('t').value, q = Math.pow(0.5, t / h), pk = 1 / (1 - q), W = Math.max(5.5 * h, 5 * t); g.innerHTML = '';
+      $('ho').textContent = hr(h); $('a').textContent = pc(q); $('b').textContent = `약 ${hr(5 * h)}`; $('c').textContent = `${pk.toFixed(1)}배`; $('d').textContent = pc(q * q);
+      const X = (x: number) => 60 + (x / W) * 500, top = pk * 1.06, Y = (v: number) => 244 - (v / top) * 208; let d = `M${X(0)} ${Y(0)}`, lv = 0, k = 0;
+      for (let s = 0; s < W - 1e-6 && k < 900; s += t, k++) { lv += 1; const N = 24; for (let i = 0; i <= N; i++) { const u = (i / N) ** 2 * t; if (s + u > W) break; d += ` L${X(s + u).toFixed(1)} ${Y(lv * Math.pow(0.5, u / h)).toFixed(1)}`; } lv *= q; }
+      bar(60, Y(pk), 500, Math.max(1, Y(pk * q) - Y(pk)), 'var(--accent-soft)'); add('line', { x1: 60, x2: 560, y1: Y(0), y2: Y(0), stroke: 'var(--ink-3)' }); add('path', { d, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.8 });
+      const day = W / 24, stp = day > 200 ? 60 : day > 60 ? 28 : day > 20 ? 7 : day > 4 ? 1 : 0.5; for (let x = 0; x <= day + 1e-6; x += stp) { add('line', { x1: X(x * 24), x2: X(x * 24), y1: Y(0), y2: Y(0) + 5, stroke: 'var(--ink-3)' }); if (day / stp < 9 || Math.round(x / stp) % 2 === 0) txt(X(x * 24), 264, stp === 7 ? `${x / 7}주` : `${x}일`, '', 'middle'); }
+      txt(60, 22, '몸속 약의 양 · 옅은 띠는 평평해진 뒤 출렁이는 폭', 'b'); if (5 * h < W) { add('line', { x1: X(5 * h), x2: X(5 * h), y1: 34, y2: 244, stroke: 'var(--sr-o)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }); txt(X(5 * h) + (X(5 * h) > 440 ? -6 : 6), 236, '평평해지는 때', 'b', X(5 * h) > 440 ? 'end' : 'start'); }
+      txt(310, 284, '첫 주사부터 지난 시간', '', 'middle');
+    }
+    ['h', 't'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[3] as HTMLButtonElement).click();
+  }
+</script>

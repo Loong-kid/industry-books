@@ -1,0 +1,66 @@
+---
+// 당뇨 치료제의 역사 2장: 식사 한 끼의 혈당 곡선.
+---
+<div class="sim srx alx" id="dmc-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>밥 한 끼를 먹여 보자</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>남은 베타세포의 힘(%)<output data-k="bo"></output><input type="range" min="0" max="120" step="5" value="100" data-k="b" /></label>
+      <label>인슐린이 잘 듣는 정도(%)<output data-k="so"></output><input type="range" min="20" max="160" step="5" value="100" data-k="s" /></label>
+      <label>먹은 탄수화물(g)<output data-k="co"></output><input type="range" min="20" max="120" step="5" value="75" data-k="c" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="밥을 먹은 뒤 다섯 시간 동안의 혈당 곡선. 70과 180 사이를 띠로 칠했다"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>아침 빈속</span><strong data-k="a"></strong></div>
+      <div><span>가장 높을 때</span><strong data-k="p"></strong></div>
+      <div><span>두 시간 뒤</span><strong data-k="h"></strong></div>
+      <div><span>기준에 대 보면</span><strong data-k="k"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"건강한 사람"에서 잘 듣는 정도만 50%로 내려 보자. 공장이 더 돌아 메워 주므로 곡선이 조금만 올라간다. 선에 가까워졌지만 아직 당뇨의 칸은 아니다.</li>
+      <li>거기서 베타세포까지 35%로 내려 보자. 두 가지가 겹치는 날 선을 넘는다.</li>
+      <li>베타세포를 0으로 해 보자. 먹지 않아도 높다. 간이 멈추라는 말을 듣지 못해서다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 몸무게 70kg의 사람이 빈속에 한 끼를 먹는다고 놓고, 간이 내는 당과 몸이 쓰는 당과 인슐린의 세 식을 1분마다 풀었다. 숫자는 흔한 값에 모양이 맞도록 고른 것이고 진단에 쓸 수 없다. 글루카곤과 GLP-1은 따로 넣지 않았다.</p>
+</div>
+<script>
+  const root = document.getElementById('dmc-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('건강한 사람', () => set({ b: 100, s: 100, c: 75 })); btn('살이 쪘지만 버팀', () => set({ b: 120, s: 70, c: 75 })); btn('당뇨병 전단계', () => set({ b: 70, s: 55, c: 75 })); btn('2형 당뇨', () => set({ b: 35, s: 45, c: 75 })); btn('1형 당뇨, 주사 없이', () => set({ b: 0, s: 100, c: 75 }));
+    const run = (b: number, s: number, c: number) => {
+      const sec = (v: number) => Math.min(12, (Math.max(v, 0) / 90) ** 3), T = (c / 70 / 1.6) * 750; let G = 90, J = b, x = b, d = 0; const o: number[] = [];
+      const st = (Ra: number) => { const P = 3 / (1 + 1.4 * x * s), u = ((0.7 + 0.55 * x * s) * G) / 90 + 0.005 * Math.max(0, G - 180), n = G + Ra + P - u; J += (b * (sec(G) + 3 * Math.max(0, d)) - J) / 12; x += (J - x) / 25; d = n - G; G = n; };
+      for (let i = 0; i < 5000; i++) st(0);
+      for (let t = 0; t <= 300; t++) { o.push(G); st(((T * t) / 1600) * Math.exp(-t / 40)); } return o;
+    };
+    const ref = run(1, 1, 75);
+    function upd() {
+      const b = +I('b').value, s = +I('s').value, c = +I('c').value, D = run(b / 100, s / 100, c), f = D[0], h = D[120], p = Math.max(...D); g.innerHTML = '';
+      $('bo').textContent = `${b}%`; $('so').textContent = `${s}%`; $('co').textContent = `${c}g`;
+      $('a').textContent = `${Math.round(f)}mg/dL`; $('p').textContent = `${Math.round(p)}mg/dL`; $('h').textContent = `${Math.round(h)}mg/dL`; $('k').textContent = f >= 126 || h >= 200 ? '당뇨의 칸' : f >= 100 || h >= 140 ? '전단계의 칸' : '정상의 칸';
+      const X = (t: number) => 60 + (t / 300) * 490, Y = (v: number) => 252 - (Math.min(420, v) / 420) * 222;
+      bar(60, Y(180), 490, Y(70) - Y(180), 'var(--accent-soft)'); [70, 126, 180, 300, 400].forEach((v) => { add('line', { x1: 60, x2: 550, y1: Y(v), y2: Y(v), stroke: v === 126 ? 'var(--ink-3)' : 'var(--line)', 'stroke-dasharray': v === 126 ? '4 3' : '' }); txt(52, Y(v) + 5, `${v}`, '', 'end'); });
+      [0, 60, 120, 180, 240, 300].forEach((t) => txt(X(t), 272, t ? `${t / 60}시간` : '식사', '', 'middle'));
+      const path = (E: number[]) => { let q = ''; for (let t = 0; t <= 300; t += 3) q += `${q ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(E[t]).toFixed(1)} `; return q; };
+      add('path', { d: path(ref), fill: 'none', stroke: 'var(--ink-3)', 'stroke-width': 2.4, 'stroke-dasharray': '3 4' }); add('path', { d: path(D), fill: 'none', stroke: 'var(--sr-o)', 'stroke-width': 3.6 });
+      add('circle', { cx: X(120), cy: Y(h), r: 6, fill: 'var(--sr-o)', stroke: 'var(--surface)' });
+      bar(330, 14, 22, 6, 'var(--sr-o)'); txt(358, 22, '이 사람(점은 두 시간 뒤)', 'b'); add('line', { x1: 60, x2: 84, y1: 17, y2: 17, stroke: 'var(--ink-3)', 'stroke-width': 2.4, 'stroke-dasharray': '3 4' }); txt(92, 22, '건강한 사람이 75g을 먹었을 때', 'b');
+      if (p > 420) txt(548, Y(420) + 16, '그림 밖까지 오른다', 'b', 'end');
+      txt(300, 292, '파란 띠는 70~180mg/dL, 끊긴 줄은 빈속 기준 126', '', 'middle');
+    }
+    ['b', 's', 'c'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>
