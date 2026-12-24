@@ -1,0 +1,54 @@
+---
+// 비만 치료제의 역사 20장: 용수철이 당기는 셈.
+---
+<div class="sim srx alx" id="obf-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>미는 힘과 당기는 힘</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>미는 힘(하루 kcal)<output data-k="uo"></output><input type="range" min="0" max="3500" step="100" value="800" data-k="u" /></label>
+      <label>미는 힘이 한 달에 닳는 비율(%)<output data-k="fo"></output><input type="range" min="0" max="30" step="1" value="5" data-k="f" /></label>
+      <label>배고픔의 용수철(1kg에 하루 kcal)<output data-k="ko"></output><input type="range" min="0" max="150" step="5" value="100" data-k="k" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 달, 세로는 몸무게. 굵은 줄이 저울, 옅은 띠가 그날의 배고픔이 당기는 힘"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>가장 낮은 저울</span><strong data-k="m"></strong></div>
+      <div><span>가장 낮은 때</span><strong data-k="t"></strong></div>
+      <div><span>두 해 뒤 저울</span><strong data-k="e"></strong></div>
+      <div><span>그때 견디는 배고픔</span><strong data-k="h"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"결심"을 보자. 반년쯤에 바닥을 치고 돌아선다. 게을러진 날이 하루도 없어도 미는 힘이 조금씩 닳으면 이렇게 된다.</li>
+      <li>같은 결심에서 배고픔의 용수철을 0으로 놓아 보자. 덜 쓰는 용수철만 남으면 훨씬 깊이 내려간다. 큰 적은 배고픔 쪽이다.</li>
+      <li>"주사"는 닳지 않는 힘이다. 그래도 저울은 어느 자리에서 멈춘다. 멈춘 것은 약이 안 들어서가 아니라 두 힘이 비긴 것이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 1kg을 뺄 때마다 배고픔이 하루 100kcal, 덜 쓰는 몫이 25kcal 커진다고 놓았다(폴리도리 외 2016의 크기). 미는 힘과 닳는 비율은 이 책이 고른 값이고 실제 약은 용량을 천천히 올려 더 늦게 멈춘다.</p>
+</div>
+<script>
+  const root = document.getElementById('obf-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('결심', () => set({ u: 1000, f: 5, k: 100 })); btn('느슨한 결심', () => set({ u: 500, f: 10, k: 100 })); btn('주사', () => set({ u: 2000, f: 0, k: 100 })); btn('센 주사', () => set({ u: 2700, f: 0, k: 100 }));
+    function upd() {
+      const u = +I('u').value, f = +I('f').value / 100, k = +I('k').value, W: number[] = [100]; let L = 0, mi = 100, mt = 0; g.innerHTML = '';
+      for (let d = 1; d <= 730; d++) { L += (u * (1 - f) ** (d / 30.4) - (k + 25) * L) / 7700; L = Math.min(55, L); W.push(100 - L); if (100 - L < mi - 0.005) { mi = 100 - L; mt = d; } }
+      $('uo').textContent = `${u}`; $('fo').textContent = `${Math.round(f * 100)}%`; $('ko').textContent = `${k}`; $('m').textContent = `${mi.toFixed(0)}kg`; $('t').textContent = u ? (mt > 700 ? '아직 내려가는 중' : f ? `${Math.max(1, Math.round(mt / 30.4))}달째` : `${Math.round(W.findIndex((w) => w < mi + 0.5) / 30.4)}달쯤 멈춤`) : '없음'; $('e').textContent = `${W[730].toFixed(0)}kg`; $('h').textContent = `하루 ${Math.round((k * (100 - mi)) / 50) * 50}kcal`;
+      const X = (d: number) => 60 + (d / 730) * 540, Y = (w: number) => 30 + ((100 - w) / 40) * 214, H = (w: number) => 244 - Math.min(214, ((k * (100 - w)) / 4000) * 214); let q = `M${X(0)} 244 `; for (let d = 0; d <= 730; d += 5) q += `L${X(d).toFixed(1)} ${H(W[d]).toFixed(1)} `; add('path', { d: `${q}L${X(730)} 244 Z`, fill: 'var(--sr-y)', stroke: 'var(--ink-3)', 'fill-opacity': 0.75 });
+      [100, 90, 80, 70, 60].forEach((w) => { add('line', { x1: 60, x2: 600, y1: Y(w), y2: Y(w), stroke: 'var(--line)' }); txt(54, Y(w) + 5, `${w}`, '', 'end'); }); [0, 6, 12, 18, 24].forEach((m) => txt(X(m * 30.4), 262, m ? `${m}달` : '시작', '', 'middle'));
+      let p = ''; W.forEach((w, d) => { if (d % 5 === 0 && w >= 60) p += `${p ? 'L' : 'M'}${X(d).toFixed(1)} ${Y(w).toFixed(1)} `; }); add('path', { d: p, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 4 }); if (u && mi >= 60) { add('circle', { cx: X(mt), cy: Y(mi), r: 7, fill: 'var(--sr-o)', stroke: 'var(--ink)' }); }
+      add('line', { x1: 70, x2: 100, y1: 286, y2: 286, stroke: 'var(--accent)', 'stroke-width': 4 }); txt(108, 291, '저울(kg)', 'b'); bar(210, 280, 20, 12, 'var(--sr-y)'); txt(238, 291, '날마다 견디는 배고픔', 'b'); add('circle', { cx: 440, cy: 286, r: 6, fill: 'var(--sr-o)', stroke: 'var(--ink)' }); txt(454, 291, '바닥', 'b');
+    }
+    ['u', 'f', 'k'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>

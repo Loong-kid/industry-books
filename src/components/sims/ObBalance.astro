@@ -1,0 +1,54 @@
+---
+// 비만 치료제의 역사 2장: 옛 규칙과 새 산수.
+---
+<div class="sim srx alx" id="obb-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>덜 먹은 500은 어디로 갔나</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>하루에 덜 먹기로 한 양(kcal)<output data-k="do"></output><input type="range" min="0" max="1000" step="50" value="500" data-k="d" /></label>
+      <label>정말 지킨 몫(%)<output data-k="ko"></output><input type="range" min="10" max="100" step="10" value="100" data-k="k" /></label>
+      <label>몇 해 뒤를 볼까<output data-k="to"></output><input type="range" min="0.5" max="5" step="0.5" value="1" data-k="t" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 해, 세로는 몸무게. 끊긴 줄은 1파운드 3,500킬로칼로리의 옛 규칙, 굵은 줄은 몸이 함께 줄어드는 새 셈"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>옛 규칙의 저울</span><strong data-k="o"></strong></div>
+      <div><span>새 셈의 저울</span><strong data-k="n"></strong></div>
+      <div><span>결국 멈추는 자리</span><strong data-k="f"></strong></div>
+      <div><span>무슨 뜻인가</span><strong data-k="m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"하루 500"에서 해를 1에서 5로 옮겨 보자. 옛 규칙은 사람을 없앨 때까지 빠지고 새 셈은 멈춘다.</li>
+      <li>정말 지킨 몫을 50%로 내려 보자. 한 해에 5kg. 19장의 식단 시험들이 얻은 바로 그 숫자다.</li>
+      <li>"빵 한 조각"을 보자. 하루 100이 끝까지 만드는 차이는 4kg이다. 공짜는 아니지만 광고만큼도 아니다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">홀 외(2011)의 어림셈: 길게 보아 하루 24kcal가 1kg이고, 변화의 절반에 한 해가 걸린다고 놓았다. 사람마다 다르고, 이 셈에는 빠질수록 커지는 배고픔(20장)이 들어 있지 않다. 옛 규칙은 1kg을 7,700kcal로 놓았다.</p>
+</div>
+<script>
+  const root = document.getElementById('obb-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('빵 한 조각', () => set({ d: 100, k: 100, t: 3 })); btn('하루 500', () => set({ d: 500, k: 100, t: 1 })); btn('하루 500, 반만 지킴', () => set({ d: 500, k: 50, t: 1 })); btn('굶다시피', () => set({ d: 1000, k: 100, t: 1 }));
+    function upd() {
+      const d = +I('d').value, k = +I('k').value / 100, t = +I('t').value, u = d * k, N = (y: number) => 100 - (u / 24) * (1 - 2 ** -y), O = (y: number) => 100 - (u * 365 * y) / 7700; g.innerHTML = '';
+      $('do').textContent = `${d}`; $('ko').textContent = `${Math.round(k * 100)}%`; $('to').textContent = `${t}해`; const o = O(t); $('o').textContent = o < 30 ? '말이 안 되는 값' : `${o.toFixed(0)}kg`; $('n').textContent = `${N(t).toFixed(1)}kg`; $('f').textContent = `${(100 - u / 24).toFixed(0)}kg쯤`; $('m').textContent = u < 1 ? '그대로' : t < 1 ? '아직 두 셈이 비슷하다' : '빠질수록 간격이 좁아져 멈춘다';
+      const X = (y: number) => 60 + (y / 5) * 540, Y = (w: number) => 30 + ((100 - w) / 60) * 214; [100, 90, 80, 70, 60, 50, 40].forEach((w) => { add('line', { x1: 60, x2: 600, y1: Y(w), y2: Y(w), stroke: 'var(--line)' }); txt(54, Y(w) + 5, `${w}`, '', 'end'); }); [0, 1, 2, 3, 4, 5].forEach((y) => txt(X(y), 264, y ? `${y}해` : '시작', '', 'middle'));
+      const path = (f: (y: number) => number) => { let q = ''; for (let y = 0; y <= 5.001; y += 0.05) { const w = f(y); if (w < 40) break; q += `${q ? 'L' : 'M'}${X(y).toFixed(1)} ${Y(w).toFixed(1)} `; } return q; };
+      add('path', { d: path(O), fill: 'none', stroke: 'var(--sr-o)', 'stroke-width': 3, 'stroke-dasharray': '8 5' }); add('path', { d: path(N), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 4 }); add('line', { x1: X(t), x2: X(t), y1: 26, y2: 246, stroke: 'var(--ink-2)', 'stroke-dasharray': '3 3' });
+      if (o >= 40) add('rect', { x: X(t) - 7, y: Y(o) - 7, width: 14, height: 14, fill: 'var(--sr-o)', stroke: 'var(--ink)' }); add('circle', { cx: X(t), cy: Y(N(t)), r: 8, fill: 'var(--accent)', stroke: 'var(--ink)' });
+      add('line', { x1: 70, x2: 100, y1: 288, y2: 288, stroke: 'var(--sr-o)', 'stroke-width': 3, 'stroke-dasharray': '8 5' }); txt(108, 293, '옛 규칙(네모)', 'b'); add('line', { x1: 260, x2: 290, y1: 288, y2: 288, stroke: 'var(--accent)', 'stroke-width': 4 }); txt(298, 293, '새 셈(동그라미)', 'b'); txt(600, 293, '몸무게(kg)', '', 'end');
+    }
+    ['d', 'k', 't'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[1] as HTMLButtonElement).click();
+  }
+</script>

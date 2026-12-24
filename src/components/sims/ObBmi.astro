@@ -1,0 +1,51 @@
+---
+// 비만 치료제의 역사 7장: 두 나라의 자.
+---
+<div class="sim srx alx" id="obm-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>같은 몸, 다른 이름</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>키(cm)<output data-k="ho"></output><input type="range" min="145" max="200" step="1" value="170" data-k="h" /></label>
+      <label>몸무게(kg)<output data-k="wo"></output><input type="range" min="40" max="160" step="1" value="100" data-k="w" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 210" role="img" aria-label="체질량지수를 재는 자 둘. 위는 세계보건기구, 아래는 한국. 세모가 지금 자리"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>체질량지수</span><strong data-k="b"></strong></div>
+      <div><span>세계보건기구의 이름</span><strong data-k="o"></strong></div>
+      <div><span>한국의 이름</span><strong data-k="k"></strong></div>
+      <div><span>이름을 벗는 몸무게(30 · 25)</span><strong data-k="n"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"서울의 회사원"을 보자. 서울에서는 비만, 비행기로 뉴욕에 내리면 비만이 아니다. 몸은 그대로다.</li>
+      <li>"럭비 선수"를 보자. 지수로는 비만이다. 이 식은 근육과 기름을 가르지 못한다. 한 사람을 볼 때는 허리도 재야 한다.</li>
+      <li>키를 그대로 두고 몸무게를 1kg씩 옮겨 보자. 이름이 바뀌는 자리에서 몸에 무슨 일이 생기는지 생각해 보자. 아무 일도 없다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">체질량지수 = 몸무게(kg) ÷ 키(m)의 제곱. 어른에게만 쓴다. 진단은 허리둘레와 피검사와 불편을 함께 본다.</p>
+</div>
+<script>
+  const root = document.getElementById('obm-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('책의 사람', () => set({ h: 170, w: 100 })); btn('서울의 회사원', () => set({ h: 174, w: 79 })); btn('럭비 선수', () => set({ h: 185, w: 108 })); btn('가벼운 사람', () => set({ h: 160, w: 52 }));
+    function upd() {
+      const h = +I('h').value / 100, w = +I('w').value, b = w / (h * h); g.innerHTML = ''; $('ho').textContent = `${I('h').value}cm`; $('wo').textContent = `${w}kg`; $('b').textContent = b.toFixed(1);
+      const W: [number, string, string][] = [[18.5, '저체중', 'var(--surface-2)'], [25, '정상', 'var(--accent-soft)'], [30, '비만 전', 'var(--sr-y)'], [35, '비만 1', 'var(--sr-o)'], [40, '비만 2', 'var(--sr-o)'], [48, '비만 3', 'var(--sr-o)']], K: [number, string, string][] = [[18.5, '저체중', 'var(--surface-2)'], [23, '정상', 'var(--accent-soft)'], [25, '전', 'var(--sr-y)'], [30, '비만 1', 'var(--sr-o)'], [35, '비만 2', 'var(--sr-o)'], [48, '비만 3', 'var(--sr-o)']];
+      const nm = (L: [number, string, string][]) => { const t = (L.find(([v]) => b < v) || L[5])[1]; return t === '전' ? '비만 전 단계' : t === '비만 전' ? '비만 전 단계' : t.startsWith('비만') ? `${t}단계` : t; }; $('o').textContent = nm(W); $('k').textContent = nm(K); $('n').textContent = `${Math.floor(30 * h * h)}kg · ${Math.floor(25 * h * h)}kg`;
+      const X = (v: number) => 90 + ((Math.max(15, Math.min(48, v)) - 15) / 33) * 516; ([['세계', W, 40], ['한국', K, 116]] as [string, [number, string, string][], number][]).forEach(([t, L, y]) => { txt(8, y + 27, t, 'b'); let p = 15; L.forEach(([v, s, f]) => { bar(X(p), y, X(v) - X(p), 42, f); if (v - p >= 1.9) add('text', { x: (X(p) + X(v)) / 2, y: y + 27, class: f.includes('soft') || f.includes('surface') ? 'b' : 'dm-dk', 'text-anchor': 'middle' }, s); if (v < 48) txt(X(v), y + 58, `${v}`, '', 'middle'); p = v; }); });
+      add('path', { d: `M${X(b)} 38 l-9 -16 h18 Z`, fill: 'var(--ink)' }); add('line', { x1: X(b), x2: X(b), y1: 38, y2: 160, stroke: 'var(--ink)', 'stroke-width': 2.4 }); txt(Math.max(140, Math.min(545, X(b))), 196, `이 사람 ${b.toFixed(1)}`, 'b', 'middle');
+    }
+    ['h', 'w'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[1] as HTMLButtonElement).click();
+  }
+</script>

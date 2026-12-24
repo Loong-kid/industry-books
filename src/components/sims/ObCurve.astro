@@ -1,0 +1,54 @@
+---
+// 비만 치료제의 역사 48장: 비만율은 어떻게 내려가나.
+---
+<div class="sim srx alx" id="obc-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>한 나라의 저울</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>비만한 사람 가운데 시작한 비율(%)<output data-k="so"></output><input type="range" min="0" max="100" step="5" value="10" data-k="s" /></label>
+      <label>그 가운데 계속 쓰는 비율(%)<output data-k="ko"></output><input type="range" min="10" max="100" step="10" value="100" data-k="k" /></label>
+      <label>빠지는 몫(%)<output data-k="lo"></output><input type="range" min="0" max="30" step="1" value="15" data-k="l" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 체질량지수, 세로는 사람 수. 끊긴 줄은 약이 없을 때, 칠한 산은 약을 쓴 뒤. 30의 오른쪽이 비만"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>비만율</span><strong data-k="a"></strong></div>
+      <div><span>내려간 폭</span><strong data-k="b"></strong></div>
+      <div><span>덕을 봤지만 여전히 비만</span><strong data-k="c"></strong></div>
+      <div><span>언제의 비만율인가</span><strong data-k="kx"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"열에 하나"에서 계속 쓰는 비율을 30으로 내려 보자. 39장의 현실이다. 비만율이 거의 움직이지 않는다.</li>
+      <li>"모두 맞고 모두 지킴"을 눌러 보자. 그래도 1980년대다. 1970년대로 가려면 모두가 20%를 빼고 지켜야 한다. 산 전체가 오른쪽으로 옮겨 왔기 때문이다.</li>
+      <li>셋째 칸을 보자. 몸은 좋아졌는데 통계에 나타나지 않는 사람이다. 비만율만 보면 이들이 보이지 않는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 미국 어른의 체질량지수를 한쪽으로 긴 산 모양으로 놓고 30을 넘는 사람이 40%가 되게 맞추었다. 약은 비만한 사람만 고르게 쓰고, 끊은 사람은 다 돌아간다고 놓았다. 새로 찌는 사람은 넣지 않았다.</p>
+</div>
+<script>
+  const root = document.getElementById('obc-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('열에 하나', () => set({ s: 10, k: 100, l: 15 })); btn('절반', () => set({ s: 50, k: 100, l: 15 })); btn('절반이 시작, 셋에 하나만 지킴', () => set({ s: 50, k: 30, l: 15 })); btn('모두 맞고 모두 지킴', () => set({ s: 100, k: 100, l: 15 }));
+    const sg = 0.25, mu = Math.log(30) - 0.0633, D = (x: number) => (x < 10 ? 0 : Math.exp(-(((Math.log(x) - mu) / sg) ** 2) / 2) / (x * sg * 2.5066));
+    function upd() {
+      const s = (+I('s').value / 100) * (+I('k').value / 100), l = +I('l').value / 100; g.innerHTML = ''; $('so').textContent = `${I('s').value}%`; $('ko').textContent = `${I('k').value}%`; $('lo').textContent = `${I('l').value}%`;
+      const N = (x: number) => (x >= 30 ? D(x) * (1 - s) : D(x)) + (x / (1 - l) >= 30 ? (s * D(x / (1 - l))) / (1 - l) : 0); let a = 0, st = 0; for (let x = 30; x < 90; x += 0.05) { a += N(x) * 0.05; if (x * (1 - l) >= 30) st += s * D(x) * 0.05; }
+      $('a').textContent = `${(a * 100).toFixed(1)}%`; $('b').textContent = `${Math.max(0, 40 - a * 100).toFixed(1)}%포인트`; $('c').textContent = `어른의 ${(st * 100).toFixed(1)}%`; $('kx').textContent = a > 0.385 ? '지금과 비슷' : a > 0.33 ? '2010년 무렵' : a > 0.265 ? '2000년 무렵' : a > 0.19 ? '1990년대 초' : a > 0.145 ? '1980년대' : '1970년대';
+      const X = (x: number) => 40 + ((x - 15) / 40) * 560, Y = (v: number) => 240 - v * 3300; const P = (f: (x: number) => number, z: boolean) => { let q = z ? `M${X(15)} 240 ` : ''; for (let x = 15; x <= 55; x += 0.1) q += `${q ? 'L' : 'M'}${X(x).toFixed(1)} ${Math.max(8, Y(f(x))).toFixed(1)} `; return z ? `${q}L${X(55)} 240 Z` : q; };
+      add('path', { d: P(N, true), fill: 'var(--accent-soft)', stroke: 'none' }); let q = `M${X(30)} 240 `; for (let x = 30; x <= 55; x += 0.1) q += `L${X(x).toFixed(1)} ${Y(N(x)).toFixed(1)} `; add('path', { d: `${q}L${X(55)} 240 Z`, fill: 'var(--sr-o)' }); add('path', { d: P(N, false), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2 }); add('path', { d: P(D, false), fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 2.2, 'stroke-dasharray': '6 4' });
+      add('line', { x1: X(30), x2: X(30), y1: 14, y2: 240, stroke: 'var(--ink)', 'stroke-width': 2 }); txt(X(30) + 8, 26, '30부터 비만', 'b'); [20, 25, 30, 35, 40, 45, 50].forEach((x) => txt(X(x), 258, `${x}`, '', 'middle')); bar(50, 276, 18, 12, 'var(--accent-soft)'); txt(74, 287, '비만이 아닌 사람', 'b'); bar(230, 276, 18, 12, 'var(--sr-o)'); txt(254, 287, '비만한 사람', 'b'); add('line', { x1: 380, x2: 410, y1: 282, y2: 282, stroke: 'var(--ink-2)', 'stroke-width': 2.2, 'stroke-dasharray': '6 4' }); txt(418, 287, '약이 없을 때', 'b');
+    }
+    ['s', 'k', 'l'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>

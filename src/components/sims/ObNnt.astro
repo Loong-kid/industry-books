@@ -1,0 +1,52 @@
+---
+// 비만 치료제의 역사 30장: 이백 명을 마흔 달 치료하면.
+---
+<div class="sim srx alx" id="obn-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>예순일곱에 하나</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>약이 없을 때 사고(백 명 가운데)<output data-k="bo"></output><input type="range" min="0.5" max="30" step="0.5" value="8" data-k="b" /></label>
+      <label>약이 줄이는 비율(%)<output data-k="ro"></output><input type="range" min="5" max="50" step="0.25" value="18.75" data-k="r" /></label>
+      <label>속이 불편해 더 그만두는 사람(백 명 가운데)<output data-k="qo"></output><input type="range" min="0" max="20" step="1" value="8" data-k="q" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="사람 이백 명. 주황 가위표는 그래도 사고를 겪는 사람, 파랑은 약 덕에 무사한 사람, 노랑 빗금은 약 때문에 그만두는 사람"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>한 사람을 구하려면</span><strong data-k="n"></strong></div>
+      <div><span>이백 명 가운데 구한 사람</span><strong data-k="a"></strong></div>
+      <div><span>약 때문에 더 그만둔 사람</span><strong data-k="c"></strong></div>
+      <div><span>무엇을 말하나</span><strong data-k="k"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"SELECT"에서 바탕 위험을 1까지 내려 보자. 심장병을 앓은 적 없는 젊은 사람이다. 비율은 그대로인데 구하는 사람이 사라진다.</li>
+      <li>파랑과 노랑의 수를 견주어 보자. 약을 견디지 못하고 그만둔 사람이 사고를 면한 사람보다 많다. 둘의 무게는 다르다.</li>
+      <li>줄이는 비율을 40까지 올려 보자. 더 많이 빼는 약이 정말 여기까지 갈지는 2027년의 시험이 말해 준다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">SELECT(2023)의 8.0%와 6.5%, 부작용으로 그만둔 사람 16.6%와 8.2%에 맞추었다. 8.0에서 6.5로 준 것은 사람 수로 18.75%이고, 때까지 셈한 위험비로는 20%다. 마흔 달쯤의 이야기다. 다른 보기의 바탕 위험은 이 책이 고른 값이고 줄이는 비율이 위험에 상관없이 같다고 놓았다.</p>
+</div>
+<script>
+  const root = document.getElementById('obn-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('SELECT', () => set({ b: 8, r: 18.75, q: 8 })); btn('심장병이 없는 쉰 살', () => set({ b: 2, r: 18.75, q: 8 })); btn('여러 번 겪은 사람', () => set({ b: 20, r: 18.75, q: 8 })); btn('순한 새 약이라면', () => set({ b: 8, r: 18.75, q: 1 }));
+    function upd() {
+      const b = +I('b').value, r = +I('r').value, q = +I('q').value, a = (b * r) / 100; g.innerHTML = ''; $('bo').textContent = `${b}명`; $('ro').textContent = `${r}%`; $('qo').textContent = `${q}명`;
+      $('n').textContent = `${Math.round(100 / a)}명을 치료`; $('a').textContent = `${(a * 2).toFixed(1)}명`; $('c').textContent = `${q * 2}명`; $('k').textContent = a >= 1 ? '크게 앓은 사람에게 또렷하다' : a >= 0.4 ? '이득이 작아진다' : '사고만 보면 약을 권하기 어렵다';
+      const T0 = Math.round(b * 2), sv = Math.min(T0, Math.round(a * 2)), bad = T0 - sv;
+      for (let i = 0; i < 200; i++) { const x = 27 + (i % 25) * 23.6, y = 26 + Math.floor(i / 25) * 28, B0 = i < bad, S = !B0 && i < T0, Q = i >= 200 - q * 2 && i >= T0, f = B0 ? 'var(--sr-o)' : S ? 'var(--accent)' : Q ? 'var(--sr-y)' : 'var(--surface-2)'; add('circle', { cx: x, cy: y, r: 9, fill: f, stroke: 'var(--ink-2)', 'stroke-width': S ? 2.4 : 1 }); if (B0) add('path', { d: `M${x - 6} ${y - 6} l12 12 M${x + 6} ${y - 6} l-12 12`, stroke: 'var(--ink)', 'stroke-width': 1.8 }); if (Q) add('path', { d: `M${x - 6} ${y + 6} l12 -12`, stroke: 'var(--ink)', 'stroke-width': 1.4 }); if (S) add('circle', { cx: x, cy: y, r: 3.4, fill: 'var(--surface)' }); }
+      const K: [number, number, string, string][] = [[20, 262, 'var(--sr-o)', '그래도 사고(가위표)'], [230, 262, 'var(--accent)', '약 덕에 무사(가운데 점)'], [20, 286, 'var(--sr-y)', '속이 불편해 더 그만둠(빗금)'], [310, 286, 'var(--surface-2)', '사고와 상관없던 사람']]; K.forEach(([x, y, f, t]) => { bar(x, y - 11, 18, 12, f); txt(x + 24, y, t, 'b'); });
+    }
+    ['b', 'r', 'q'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[0] as HTMLButtonElement).click();
+  }
+</script>

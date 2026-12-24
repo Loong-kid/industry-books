@@ -1,0 +1,53 @@
+---
+// 비만 치료제의 역사 43장: 1kg을 한 해 지키는 값.
+---
+<div class="sim srx alx" id="obp-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>빌린 무게의 값</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>한 달 값(달러)<output data-k="mo"></output><input type="range" min="10" max="1400" step="10" value="300" data-k="m" /></label>
+      <label>약의 진짜 몫(kg)<output data-k="no"></output><input type="range" min="2" max="25" step="1" value="17" data-k="n" /></label>
+      <label>몇 해를 맞나<output data-k="yo"></output><input type="range" min="1" max="20" step="1" value="1" data-k="y" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 290" role="img" aria-label="가로 막대. 1킬로그램을 한 해 동안 지키는 데 드는 돈을 때와 나라마다 견주었다"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>한 해 값</span><strong data-k="a"></strong></div>
+      <div><span>1kg을 한 해 지키는 값</span><strong data-k="b"></strong></div>
+      <div><span>그 햇수 동안 낸 돈</span><strong data-k="c"></strong></div>
+      <div><span>한 달 값은 어디쯤인가</span><strong data-k="k"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"2021년 위고비"와 "2026년 글렘웨이"를 번갈아 눌러 보자. 값이 내리고 던 무게가 늘어 1kg의 값은 6분의 1이 되었다.</li>
+      <li>햇수를 20으로 올려 보자. 빌린 무게의 값은 끝없이 쌓인다. 한 번에 내고 마는 수술과 셈이 갈리는 자리다.</li>
+      <li>한 달 값을 10달러까지 내려 보자. 복제약이 넘치는 나라의 자리다. 이 값이면 스타틴처럼 다룰 수 있다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">이 책의 어림셈이다. 약값만 넣고 진료비와 검사비와 줄어든 병의 값은 넣지 않았다. 약의 몫은 가짜약이 던 무게를 뺀 것이다. 중국 값 450위안은 62달러로 놓았다. 값은 모두 2026년 12월에 확인한 것이고 자주 바뀐다.</p>
+</div>
+<script>
+  const root = document.getElementById('obp-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    const Q: [string, number, number][] = [['2021년 위고비 정가', 1349, 13], ['2026년 젭바운드', 449, 18], ['2026년 글렘웨이', 299, 17], ['중국 마운자로', 62, 15]];
+    Q.forEach(([t, m, n]) => btn(t, () => { I('m').value = String(Math.round(m / 10) * 10); set({ n, y: 1 }); }));
+    function upd() {
+      const m = +I('m').value, n = +I('n').value, y = +I('y').value, c = (m * 12) / n; g.innerHTML = ''; $('mo').textContent = `${m}달러`; $('no').textContent = `${n}kg`; $('yo').textContent = `${y}해`; const f = (v: number) => `${Math.round(v).toLocaleString()}달러`;
+      $('a').textContent = f(m * 12); $('b').textContent = f(c); $('c').textContent = f(m * 12 * y); $('k').textContent = m > 900 ? '부자와 좋은 보험의 약' : m > 200 ? '큰마음을 먹어야 하는 값' : m > 60 ? '휴대 전화 요금쯤' : '누구나 쓸 수 있는 값에 가깝다';
+      const X = (v: number) => 170 + (Math.min(1400, v) / 1400) * 380; [0, 400, 800, 1200].forEach((v) => { add('line', { x1: X(v), x2: X(v), y1: 20, y2: 246, stroke: 'var(--line)' }); txt(X(v), 264, v ? `${v}달러` : '0', '', 'middle'); });
+      [...Q.map(([t, a, b]) => [t, (a * 12) / b, 0] as [string, number, number]), ['지금 손잡이', c, 1] as [string, number, number]].forEach(([t, v, k], i) => { const Y = 26 + i * 45; txt(8, Y + 21, t, 'b'); bar(170, Y, X(v) - 170, 30, k ? 'var(--sr-o)' : 'var(--accent)'); txt(X(v) + 8, Y + 21, `${Math.round(v).toLocaleString()}${v > 1400 ? ' →' : ''}`, 'b'); });
+      txt(360, 284, '1kg을 한 해 동안 지키는 값', '', 'middle');
+    }
+    ['m', 'n', 'y'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[2] as HTMLButtonElement).click();
+  }
+</script>

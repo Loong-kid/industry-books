@@ -1,0 +1,133 @@
+---
+// 비만 치료제의 역사 책의 그림. mode: map(네 갈래의 방법) · hunger(배고픔의 회로) · scale(저울의 유전) · graves(거두어진 약) · bypass(위를 줄이는 수술) · keys(약과 자물쇠 표) · throne(왕좌) · ledger(백 킬로그램의 장부)
+// 색은 파랑 · 주황 · 노랑 · 회색만 쓰고 글자와 무늬로도 구별한다. 바탕 모양(of-*)은 OncoFigure 와 같다.
+interface Props { mode: 'map' | 'hunger' | 'scale' | 'graves' | 'bypass' | 'keys' | 'throne' | 'ledger' }
+const { mode } = Astro.props;
+const n = (v: number) => +v.toFixed(1);
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="${c}" x="${n(x)}" y="${n(y)}" text-anchor="${a}">${t}</text>`;
+const M = (x: number, y: number, t: string, c = '') => T(x, y, t, c, 'middle');
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 3) => `<rect class="${c}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${rx}"/>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'of-ln') => `<line class="${c}" x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}"/>`;
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+const C = (x: number, y: number, r: number, c: string) => `<circle class="${c}" cx="${n(x)}" cy="${n(y)}" r="${r}"/>`;
+const A = (x: number, y: number, dx: number, dy: number, c = 'of-ar') => {
+  const l = Math.hypot(dx, dy), u = dx / l, v = dy / l, X = x + dx, Y = y + dy;
+  return `<line class="${c}" x1="${n(x)}" y1="${n(y)}" x2="${n(X - u * 6)}" y2="${n(Y - v * 6)}"/><path class="${c}h" d="M${n(X)} ${n(Y)} L${n(X - u * 9 - v * 5)} ${n(Y - v * 9 + u * 5)} L${n(X - u * 9 + v * 5)} ${n(Y - v * 9 - u * 5)} Z"/>`;
+};
+// 막는 표시: 줄 끝에 가로 막대
+const B = (x: number, y: number, X: number, Y: number) => { const l = Math.hypot(X - x, Y - y), u = (X - x) / l, v = (Y - y) / l; return L(x, y, X, Y, 'of-ao') + L(X - v * 9, Y + u * 9, X + v * 9, Y - u * 9, 'of-stop'); };
+const box = (x: number, y: number, w: number, h: number, t: string, s = '', c = 'of-box') => R(x, y, w, h, c, 6) + M(x + w / 2, y + (s ? h / 2 - 3 : h / 2 + 5), t, 'b') + (s ? M(x + w / 2, y + h / 2 + 15, s, 'of-sm') : '');
+const pill = (x: number, y: number, w: number, t: string) => R(x, y, w, 24, 'of-y', 12) + M(x + w / 2, y + 16.5, t, 'dm-dk');
+let svg = '', vb = '0 0 640 300', aria = '', cap = '';
+
+if (mode === 'map') {
+  vb = '0 0 640 322';
+  aria = '몸무게를 줄이는 네 갈래. 불을 키우기, 흘려보내기, 길을 바꾸기, 배고픔을 줄이기. 갈래마다 대표 약과 결과가 적혀 있다';
+  const S: [string, string, string[], string, string][] = [['불을 키운다', '더 태운다', ['디니트로페놀', '갑상선 호르몬'], '사람을 태웠다', '10장'], ['흘려보낸다', '받아들이지 않는다', ['오르리스타트'], '안전하고 약했다', '14장'], ['길을 바꾼다', '칼로 줄이고 잇는다', ['위 우회술', '위소매절제술'], '세고 오래간다', '22~25장'], ['배고픔을 줄인다', '덜 먹고 싶게 한다', ['암페타민 · 펜펜', '위고비', '젭바운드'], '백 년 만에 답이 됐다', '11~17, 26~35장']];
+  S.forEach(([t, s, d, r, p], i) => { const x = 6 + i * 159; svg += R(x, 48, 150, 66, i === 3 ? 'of-cell' : 'of-tc', 8) + M(x + 75, 76, t, 'b') + M(x + 75, 98, s, 'of-sm'); d.forEach((q, j) => { svg += pill(x + 8, 126 + j * 30, 134, q); }); svg += A(x + 75, 218, 0, 18) + R(x, 242, 150, 34, i === 3 ? 'of-a' : 'of-n', 6) + (i === 3 ? M(x + 75, 264, r, 'of-big') : M(x + 75, 264, r, 'b')) + M(x + 75, 294, p); });
+  svg += T(6, 26, '몸무게 = 들어온 것 − 나간 것. 손댈 자리는 네 곳뿐이다', 'b') + T(6, 316, '갈래 이름 아래의 노란 이름표는 대표 약과 수술이다.', 'of-sm');
+  cap = '새 주사들은 넷째 갈래에 있다. 약이 기름을 태우는 것이 아니라 덜 먹고 싶게 만든다. 셋째 갈래의 수술도 24장에서 보듯 사실은 넷째 갈래의 힘을 빌린다.';
+}
+
+if (mode === 'hunger') {
+  vb = '0 0 640 372';
+  aria = '뇌의 시상하부에 배고픔을 켜는 AgRP 세포와 배부름을 켜는 POMC 세포가 있고 둘이 MC4R에서 만난다. 아래에서 지방의 렙틴, 창자의 GLP-1과 PYY, 위의 그렐린, 췌장의 아밀린이 편지를 보낸다';
+  svg += R(120, 14, 400, 168, 'of-tc', 14) + T(134, 36, '뇌의 시상하부', 'b') + box(134, 126, 140, 48, 'AgRP 세포', '켜지면 배고프다', 'of-n') + box(366, 126, 140, 48, 'POMC 세포', '켜지면 배부르다', 'of-cell') + box(250, 30, 140, 46, 'MC4R 자물쇠', '열리면 그만 먹는다', 'of-cell');
+  svg += B(214, 124, 272, 80) + A(426, 124, -50, -46) + T(188, 104, '막는다', 'b') + T(418, 104, '연다', 'b') + box(548, 126, 86, 48, '뒤뇌', '배와 이어짐', 'of-tc') + A(546, 150, -38, 0);
+  const D: [string, string, string, number][] = [['위', '그렐린', '배고프게', 1], ['지방', '렙틴', '긴 편지', 0], ['창자', 'GLP-1 · PYY', '짧은 편지', 0], ['췌장', '아밀린', '짧은 편지', 0]];
+  D.forEach(([o, h, k, z], i) => { const x = 14 + i * 158; svg += R(x, 292, 138, 54, 'of-n', 8) + M(x + 69, 314, o, 'b') + M(x + 69, 334, k, 'of-sm') + pill(x + 6, 252, 126, h); });
+  svg += A(83, 250, 104, -72, 'of-ao') + A(241, 250, 150, -72, 'of-ar') + A(399, 250, 34, -72, 'of-ar') + A(566, 250, 32, -72, 'of-ar') + A(430, 250, 136, -72, 'of-ar');
+  svg += T(14, 208, '그렐린만', 'b') + T(14, 225, '배고픔을 켠다', 'b') + T(14, 366, '긴 편지는 몇 주의 창고 사정, 짧은 편지는 이번 끼니의 사정이다.', 'b');
+  cap = '주황 화살표가 배고픔, 나머지 화살표가 배부름이다. 큰 줄기만 남겼다. 실제로는 GLP-1을 뒤뇌도 만들고, 길이 훨씬 많고, 보상과 습관을 맡은 다른 자리들이 함께 끼어든다.';
+}
+
+if (mode === 'scale') {
+  vb = '0 0 640 300';
+  aria = '왼쪽은 입양아의 몸이 낳은 부모를 닮고 기른 부모와는 상관없다는 그림. 오른쪽은 몸무게의 차이를 얼마나 설명하는지. 쌍둥이 연구의 유전율 약 70퍼센트, 유전자 점수는 유럽계에서 17.6퍼센트, 우간다 시골에서 2.2퍼센트';
+  svg += T(8, 22, '입양아의 몸이 무거울수록 부모도 무거운가', 'b');
+  ([['낳은 부모', [30, 48, 68, 92]], ['기른 부모', [58, 58, 58, 58]]] as [string, number[]][]).forEach(([t, h], k) => { const x = 10 + k * 158; svg += R(x, 38, 146, 178, 'of-n', 6) + M(x + 73, 58, t, 'b'); h.forEach((v, i) => { svg += R(x + 12 + i * 32, 206 - v * 1.4, 26, v * 1.4, k ? 'of-g' : 'of-a', 2); }); svg += M(x + 73, 234, k ? '아무 상관 없음' : '함께 무거워진다', 'b') + T(x + 10, 254, '마른 아이') + T(x + 136, 254, '비만', '', 'end'); });
+  svg += T(338, 22, '사람들의 차이를 얼마나 설명하나', 'b'); const X = (v: number) => 340 + v * 3.4;
+  ([['쌍둥이 연구의 유전율', 70, 'of-a', '70% 안팎'], ['유전자 점수, 유럽계', 17.6, 'of-y', '17.6%'], ['유전자 점수, 우간다 시골', 2.2, 'of-o', '2.2%']] as [string, number, string, string][]).forEach(([t, v, c, s], i) => { const y = 44 + i * 62; svg += T(340, y + 10, t, 'b') + R(340, y + 18, 290, 24, 'of-n', 3) + R(340, y + 18, v * 3.4, 24, c, 3) + (v > 60 ? T(350, y + 35, s, 'of-big') : T(X(v) + 8, y + 35, s, 'b')); });
+  svg += T(340, 248, '유전이 크다는 것은 알지만', 'b') + T(340, 266, '글자로는 아직 다 못 읽는다', 'b') + T(8, 290, '왼쪽 막대는 방향만 보인 그림이다. 높이는 잰 값이 아니다.', 'of-sm');
+  cap = '왼쪽은 1986년 덴마크 입양아 540명의 연구를 그림으로 옮긴 것이다. 오른쪽의 두 점수는 2025년 510만 명 연구의 것이다. 유전율 70%는 쌍둥이 연구들의 어림이고 한 사람의 살 가운데 70%가 유전이라는 뜻이 아니다.';
+}
+
+if (mode === 'graves') {
+  vb = '0 0 640 420';
+  aria = '1930년부터 2026년까지 비만약이 나온 때와 거두어진 때. 디니트로페놀, 암페타민, 아미노렉스, 펜플루라민, 메디아토르, 시부트라민, 리모나반트, 로카세린은 끝났고 펜터민, 오르리스타트, 콘트라브, GLP-1 약은 이어진다';
+  const X = (y: number) => 126 + ((y - 1930) / 98) * 506; for (let y = 1930; y <= 2020; y += 10) svg += L(X(y), 22, X(y), 392, 'of-grid') + M(X(y), 410, `${y}`);
+  const D: [string, number, number, string][] = [['디니트로페놀', 1933, 1938, '열과 백내장'], ['암페타민', 1937, 1971, '중독'], ['아미노렉스', 1965, 1972, '폐동맥 고혈압'], ['펜플루라민', 1973, 1997, '심장 판막'], ['메디아토르', 1976, 2009, '심장 판막'], ['시부트라민', 1997.9, 2010.8, '심장 사고'], ['리모나반트', 2006.5, 2008.8, '우울'], ['로카세린', 2012.5, 2020.1, '암의 의심'], ['펜터민', 1959, 2027, '짧게만 쓴다'], ['오르리스타트', 1998, 2027, '기름'], ['콘트라브', 2014.7, 2027, '약하다'], ['GLP-1 약', 2014.95, 2027, '삭센다부터']];
+  D.forEach(([a, s, e, w], i) => { const y = 28 + i * 30 + (i > 7 ? 8 : 0), z = i < 8; svg += T(4, y + 15, a, 'b') + R(X(s), y, Math.max(4, X(e) - X(s)), 20, z ? 'of-o' : i === 11 ? 'of-a' : 'of-y', 2) + (z ? P(`M${X(e) - 5} ${y + 3} l10 14 m0 -14 l-10 14`, 'ob-x') + (s > 2000 ? T(X(s) - 8, y + 15, w, 'b', 'end') : T(X(e) + 12, y + 15, w, 'b')) : T(X(s) - 8, y + 15, w, 'b', 'end')); });
+  svg += L(4, 270, 634, 270, 'of-lo');
+  cap = '주황은 거두어진 약이고 가위표가 끝난 때다. 끊긴 줄 아래의 노랑과 파랑은 지금도 있는 약이다. 나라마다 때가 다르다. 펜플루라민은 미국, 메디아토르는 프랑스, 리모나반트는 유럽, 나머지는 미국의 해를 적었다. 암페타민은 1971년 뒤에도 다른 병에 쓰인다.';
+}
+
+if (mode === 'bypass') {
+  vb = '0 0 640 330';
+  aria = '위와 샘창자와 작은창자를 단순하게 그린 네 그림. 보통의 위, 위 밴드, 위소매절제술, 위 우회술. 한 해에 빠지는 몸무게는 14, 25, 31퍼센트';
+  const G: [string, string, string][] = [['보통의 위', '', ''], ['위 밴드', '띠로 조인다', '14%'], ['위소매절제술', '8할을 잘라 낸다', '25%'], ['위 우회술', '길을 새로 잇는다', '31%']];
+  const st0 = 'C120 74 122 132 96 156 C84 168 66 166 60 156 C52 144 62 140 68 126 C74 108 62 96 60 72 Z';
+  G.forEach(([t, s, v], i) => { const x = 4 + i * 160; let q = R(0, 34, 150, 214, 'of-n', 8) + M(75, 26, t, 'b') + R(58, 40, 14, 30, 'of-tc', 2);
+    if (i === 2) q += P(`M66 72 ${st0}`, 'of-dash') + P('M58 70 H76 C84 96 82 128 72 152 C68 162 58 162 58 152 C58 140 66 128 66 112 C66 96 58 90 58 70 Z', 'of-y') + M(99, 116, '잘라', 'of-sm') + M(99, 131, '냄', 'of-sm');
+    else if (i === 3) q += P(`M60 100 ${st0.replace('C120 74', 'C122 92').replace('62 96 60 72', '64 116 60 100')}`, 'of-tc') + P('M54 66 H78 C90 72 88 88 72 88 C58 88 50 78 54 66 Z', 'of-y') + T(92, 72, '주머니', 'of-sm');
+    else q += P(`M60 72 C72 56 104 58 108 88 ${st0}`, 'of-y');
+    if (i === 1) q += R(50, 80, 62, 11, 'of-a', 5) + T(116, 90, '띠', 'b');
+    q += P('M60 158 C40 160 30 176 34 196', 'ob-gut') + P('M34 196 C40 226 70 200 84 214 C98 228 112 204 122 226', 'ob-gut');
+    if (i === 3) q += P('M80 86 C130 96 126 160 92 190 L86 212', 'ob-gut2');
+    q += M(75, 270, s, '') + (v ? M(75, 294, v, 'b') : M(75, 294, '빠진 몸무게', '')); svg += `<g transform="translate(${x} 0)">${q}</g>`; });
+  svg += T(4, 322, '숫자는 한 해에 빠진 몸무게의 평균이다.', 'of-sm') + T(636, 322, '굵은 파랑이 음식이 새로 가는 길', 'b', 'end');
+  cap = '노랑이 음식이 처음 머무는 자리다. 위 우회술에서 위의 큰 부분과 샘창자는 몸 안에 남아 소화액만 흘려보낸다. 위소매절제술은 잘라 낸 것을 꺼내므로 되돌릴 수 없다. 모양은 아주 단순하게 그렸다.';
+}
+
+if (mode === 'keys') {
+  vb = '0 0 640 404';
+  aria = '약과 자물쇠의 표. 세로는 약, 가로는 GLP-1, GIP, 글루카곤, 아밀린. 동그라미는 켠다, 가위표는 막는다. 오른쪽 막대는 빠진 몸무게의 비율';
+  const H = ['GLP-1', 'GIP', '글루카곤', '아밀린']; H.forEach((h, i) => { svg += M(184 + i * 72, 26, h, 'b'); }); svg += T(462, 26, '빠진 몸무게', 'b');
+  const D: [string, number[], number, string][] = [['삭센다', [1, 0, 0, 0], 8, ''], ['위고비', [1, 0, 0, 0], 14.9, ''], ['젭바운드', [1, 1, 0, 0], 20.9, ''], ['글렘웨이', [1, 0, 0, 1], 20.4, ''], ['마즈두타이드', [1, 0, 1, 0], 16.7, ''], ['서보두타이드', [1, 0, 1, 0], 13, '시험 중'], ['레타트루타이드', [1, 1, 1, 0], 25, '시험 중'], ['마리타이드', [1, 2, 0, 0], 16, '시험 중'], ['페트렐린타이드', [0, 0, 0, 1], 9.8, '시험 중']];
+  D.forEach(([a, k, v, s], j) => { const y = 38 + j * 36; svg += R(4, y, 632, 32, j % 2 ? 'of-n' : 'of-tc', 4) + T(12, y + (s ? 14 : 21), a, 'b') + (s ? T(12, y + 28, s, 'of-sm') : ''); k.forEach((z, i) => { const x = 184 + i * 72; svg += z === 1 ? C(x, y + 16, 10, 'of-a') : z === 2 ? P(`M${x - 9} ${y + 7} l18 18 m0 -18 l-18 18`, 'ob-x2') : L(x - 5, y + 16, x + 5, y + 16, 'of-ln'); }); svg += R(462, y + 7, v * 4.6, 18, s ? 'of-y' : 'of-a', 2) + T(468 + v * 4.6, y + 21, `${v}%`, 'b'); });
+  svg += C(14, 384, 8, 'of-a') + T(28, 389, '켠다', 'b') + P('M86 377 l14 14 m0 -14 l-14 14', 'ob-x2') + T(108, 389, '막는다', 'b') + R(196, 376, 16, 14, 'of-a') + T(218, 388, '허가된 약', 'b') + R(310, 376, 16, 14, 'of-y') + T(332, 388, '시험 중', 'b');
+  cap = '비율은 저마다의 큰 시험이나 둘째 단계 시험에서 가장 많은 양의 평균이고 가짜약의 몫을 빼지 않았다. 기간이 스물여덟 주에서 여든 주까지 다르다. 열쇠의 수보다 어떤 비율로 섞고 얼마나 견딜 수 있느냐가 갈랐다. 마즈두타이드는 중국에서 허가되었고 숫자는 9mg의 것이다.';
+}
+
+if (mode === 'throne') {
+  vb = '0 0 640 330';
+  aria = '1930년부터 2026년까지 비만약의 왕좌에 앉은 약. 디니트로페놀, 암페타민과 무지개 알약, 펜펜, 메리디아와 제니칼, 삭센다, 위고비, 젭바운드와 마운자로가 차례로 이어지고 그 사이에 빈 왕좌가 있다';
+  const X = (y: number) => 120 + ((y - 1930) / 98) * 510; for (let y = 1930; y <= 2020; y += 10) svg += L(X(y), 20, X(y), 300, 'of-grid') + M(X(y), 318, `${y}`);
+  const D: [string, number, number, string, string][] = [['디니트로페놀', 1933, 1938, '사람이 죽어 금지', 'of-g'], ['무지개 알약', 1948, 1971, '중독과 죽음', 'of-o'], ['펜펜', 1992, 1997, '심장 판막. 211억 달러', 'of-y'], ['메리디아 · 제니칼', 1998, 2010, '심장 사고와 기름', 'of-g'], ['삭센다', 2015, 2021, '형제에게 물려줌', 'of-o'], ['위고비', 2021.5, 2025, '세상을 바꾸고 자리를 내줌', 'of-y'], ['젭바운드 · 마운자로', 2025, 2027, '지금의 왕', 'of-a']];
+  D.forEach(([a, p, q, t, c], i) => { const y = 28 + i * 38; svg += T(4, y + 18, a, 'b') + R(X(p), y, X(q) - X(p), 26, c, 2) + (p < 1980 ? T(X(q) + 8, y + 18, t, 'b') : T(X(p) - 8, y + 18, t, 'b', 'end')); });
+  svg += L(X(1971), 50, X(1992), 50, 'of-lo') + M(X(1981.5), 42, '빈 왕좌 스무 해', 'b');
+  cap = '토막은 그 약이 시장을 이끌던 때의 어림이다. 폭은 매출이 아니다. 앞의 네 왕은 해를 끼쳤거나 힘이 모자라 물러났고 뒤의 왕들은 더 센 후배에게 밀려났다.';
+}
+
+if (mode === 'ledger') {
+  vb = '0 0 640 452';
+  aria = '백 킬로그램인 사람이 방법마다 던 무게. 식단 5, 디니트로페놀 9, 펜펜 16, 오르리스타트 10, 리모나반트 7, 삭센다 8, 위고비 15, 티르제파타이드 21, 레타트루타이드 25, 위 우회술 31. 가짜약의 몫과 그만둔 뒤 남은 몫을 함께 그렸다';
+  const X = (v: number) => 138 + v * 9.4; [0, 10, 20, 30].forEach((v) => { svg += L(X(v), 22, X(v), 402, 'of-grid') + M(X(v), 418, v ? `−${v}kg` : '100kg'); });
+  const D: [string, number, number, number, string][] = [['식단과 상담', 5, 0, 3, '실망'], ['디니트로페놀', 9, 0, -1, '목숨, 눈'], ['펜펜', 16, 5, -1, '심장 판막'], ['오르리스타트', 10, 6, -1, '기름'], ['리모나반트', 7, 2, -1, '우울'], ['삭센다', 8, 3, 5, '메스꺼움'], ['위고비', 15, 2, 6, '메스꺼움, 값'], ['티르제파타이드', 21, 3, 10, '메스꺼움, 값'], ['레타트루타이드', 25, 4, -1, '아직 모름'], ['위 우회술', 31, 0, 25, '칼, 비타민']];
+  svg += T(520, 14, '대가', 'b'); D.forEach(([a, v, p, r, k], i) => { const y = 28 + i * 37; svg += T(4, y + 18, a, 'b') + R(X(0), y, v * 9.4, 26, i === 0 ? 'of-g' : i === 9 ? 'of-n' : 'of-a', 2) + (p ? R(X(0), y, p * 9.4, 26, 'of-g', 2) : '') + (r >= 0 ? P(`M${X(r)} ${y - 3} l9 16 l-9 16 l-9 -16 Z`, 'of-o') : '') + T(X(v) + (r === v ? 14 : 6), y + 18, `${v}`, 'b') + T(520, y + 18, k, 'b'); });
+  svg += R(8, 432, 16, 14, 'of-a') + T(30, 444, '약이 던 무게', 'b') + R(136, 432, 16, 14, 'of-g') + T(158, 444, '가짜약도 던 몫', 'b') + P('M284 430 l7 9 l-7 9 l-7 -9 Z', 'of-o') + T(298, 444, '그만둔 뒤 남은 몫(수술은 열 해 뒤)', 'b');
+  cap = '마름모가 없는 줄은 그만둔 뒤를 잰 믿을 만한 숫자가 없는 것이다. 돌아오지 않았다는 뜻이 아니다. 시험마다 사람과 기간이 달라 순서만 믿을 수 있다. 식단의 막대는 회색, 수술의 막대는 빈 네모로 그렸다.';
+}
+---
+<figure class="alx of-fig srx">
+  <div class="al-scroll"><svg viewBox={vb} role="img" aria-label={aria}><Fragment set:html={svg} /></svg></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .alx svg text.dm-dk { font-size: 12.5px; font-weight: 700; fill: #1c1a16; } .alx svg text.of-big { font-size: 13.5px; font-weight: 700; fill: var(--surface); }
+  .ob-x { fill: none; stroke: var(--ink); stroke-width: 3; } .ob-x2 { fill: none; stroke: var(--sr-o); stroke-width: 4.4; } .ob-gut { fill: none; stroke: var(--ink-3); stroke-width: 9; stroke-linecap: round; } .ob-gut2 { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linecap: round; }
+
+  .of-fig { margin: 1.8rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .of-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .alx svg text.of-sm { font-size: 11px; } .alx svg text.of-inv { fill: var(--surface); } .alx svg text.of-dk { fill: #1c1a16; }
+  .of-ln { stroke: var(--ink-3); } .of-lead { stroke: var(--ink-3); stroke-dasharray: 3 3; } .of-grid { stroke: var(--line); } .of-now { stroke: var(--ink); stroke-dasharray: 4 3; }
+  .of-ar { stroke: var(--ink); stroke-width: 2.2; } .of-arh { fill: var(--ink); } .of-ao { stroke: var(--sr-o); stroke-width: 2.8; } .of-aoh { fill: var(--sr-o); } .of-stop { stroke: var(--sr-o); stroke-width: 5; }
+  .of-a { fill: var(--accent); } .of-o { fill: var(--sr-o); } .of-y { fill: var(--sr-y); stroke: var(--ink); stroke-width: 1; } .of-g { fill: var(--ink-3); fill-opacity: .55; stroke: var(--ink-2); }
+  .of-n { fill: var(--surface-2); stroke: var(--ink-2); } .of-q { fill: var(--sr-y); stroke: var(--ink); stroke-dasharray: 4 3; } .of-dot { fill: var(--ink); stroke: var(--surface); }
+  .of-box { fill: var(--surface-2); stroke: var(--ink-3); } .of-num { fill: var(--surface); stroke: var(--ink-2); }
+  .of-mem { fill: none; stroke: var(--ink-3); stroke-width: 2.4; } .of-dash { fill: none; stroke: var(--ink-3); stroke-dasharray: 5 4; stroke-width: 1.6; } .of-ant { fill: none; stroke: var(--ink-2); stroke-width: 4; stroke-linecap: round; }
+  .of-ab { fill: none; stroke: var(--ink-2); stroke-width: 6; stroke-linecap: round; } .of-abA { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; } .of-link { stroke: var(--ink-2); stroke-width: 2; }
+  .of-cell { fill: var(--sr-os); stroke: var(--sr-o); stroke-width: 2; } .of-cell2 { fill: var(--surface-2); stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 5 3; } .of-ves { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.6; } .of-tc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+  .of-go { fill: none; stroke: var(--accent); stroke-width: 4; } .of-brk { fill: none; stroke: var(--ink); stroke-width: 6; stroke-dasharray: 6 4; } .of-foot { fill: none; stroke: var(--sr-o); stroke-width: 9; }
+  .of-lk { fill: none; stroke: var(--accent); stroke-width: 3.2; } .of-lo { fill: none; stroke: var(--sr-o); stroke-width: 2.8; stroke-dasharray: 7 4; } .of-pk { fill: var(--accent); stroke: var(--surface); } .of-po { fill: var(--sr-o); stroke: var(--surface); }
+</style>

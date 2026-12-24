@@ -1,0 +1,52 @@
+---
+// 비만 치료제의 역사 36장: 빠진 것과 돌아온 것.
+---
+<div class="sim srx alx" id="obu-sim">
+  <div class="sim-head"><span class="tag">계산기</span><h4>무엇이 빠졌나</h4></div>
+  <div class="sim-body">
+    <div class="al-btns" role="group" aria-label="보기 고르기"></div>
+    <div class="sim-controls">
+      <label>던 무게(kg)<output data-k="lo"></output><input type="range" min="0" max="35" step="1" value="21" data-k="l" /></label>
+      <label>던 무게 가운데 제지방의 몫(%)<output data-k="so"></output><input type="range" min="5" max="45" step="1" value="25" data-k="s" /></label>
+      <label>도로 찐 몫(%)<output data-k="ro"></output><input type="range" min="0" max="100" step="5" value="0" data-k="r" /></label>
+    </div>
+    <div class="al-scroll"><svg viewBox="0 0 620 290" role="img" aria-label="세 막대. 시작할 때, 뺀 뒤, 도로 찐 뒤의 기름과 제지방"><g data-k="draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>뺀 뒤 기름의 비율</span><strong data-k="a"></strong></div>
+      <div><span>잃은 제지방</span><strong data-k="b"></strong></div>
+      <div><span>도로 찐 뒤 기름의 비율</span><strong data-k="c"></strong></div>
+      <div><span>어떻게 읽나</span><strong data-k="k"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"티르제파타이드"에서 던 무게를 늘려 보자. 제지방을 잃는데도 기름의 비율은 내려간다. 뺀 몸은 대개 더 나은 몸이다.</li>
+      <li>도로 찐 몫을 100%로 올려 보자. 몸무게는 똑같이 100kg인데 기름이 처음보다 많다. 오르내림이 남기는 자국이다.</li>
+      <li>"운동을 붙이면"과 견주어 보자. 저울의 숫자는 같고 안쪽만 다르다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">시작을 기름 40kg, 나머지 60kg으로 놓았다. 도로 찌는 것의 85%가 기름이라고 놓은 것은 이 책의 어림이다. 제지방에는 근육 말고도 물과 장기가 들어 있어 잃은 제지방이 모두 근육은 아니다.</p>
+</div>
+<script>
+  const root = document.getElementById('obu-sim');
+  if (root) {
+    const $ = (id: string) => root.querySelector('[data-k="' + id + '"]') as HTMLElement;
+    const NS = 'http://www.w3.org/2000/svg', g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; g.appendChild(e); };
+    const I = (k: string) => $(k) as HTMLInputElement;
+    const box = root.querySelector('.al-btns')!;
+    const press = (b: Element | null) => box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const btn = (n: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { f(); press(b); upd(); }); box.appendChild(b); };
+    const set = (o: Record<string, number | string>) => { for (const k in o) I(k).value = String(o[k]); };
+    const txt = (x: number, y: number, t: string, c = '', a = 'start') => add('text', { x, y, class: c, 'text-anchor': a }, t);
+    const bar = (x: number, y: number, w: number, h: number, f: string, dash = '') => add('rect', { x, y, width: Math.max(0.5, w), height: h, fill: f, stroke: 'var(--ink-2)', 'stroke-width': dash ? 1.4 : 0.8, 'stroke-dasharray': dash });
+    btn('식단으로 5kg', () => set({ l: 5, s: 25, r: 0 })); btn('티르제파타이드', () => set({ l: 21, s: 25, r: 0 })); btn('운동을 붙이면', () => set({ l: 21, s: 12, r: 0 })); btn('다 돌아오면', () => set({ l: 21, s: 25, r: 100 }));
+    function upd() {
+      const l = +I('l').value, s = +I('s').value / 100, r = +I('r').value / 100, f1 = 40 - l * (1 - s), m1 = 60 - l * s, back = l * r, f2 = f1 + back * 0.85, m2 = m1 + back * 0.15; g.innerHTML = ''; $('lo').textContent = `${l}kg`; $('so').textContent = `${Math.round(s * 100)}%`; $('ro').textContent = `${Math.round(r * 100)}%`;
+      const pc = (f: number, m: number) => `${Math.round((100 * f) / (f + m))}%`; $('a').textContent = pc(f1, m1); $('b').textContent = `${(l * s).toFixed(1)}kg`; $('c').textContent = r ? pc(f2, m2) : '아직'; $('k').textContent = r > 0.9 && l > 3 ? '몸무게는 같고 속은 더 무르다' : l * s > 6 ? '노인이라면 힘을 재 보아야 한다' : '기름이 먼저 빠졌다';
+      const X = (v: number) => 120 + v * 4.5; [0, 20, 40, 60, 80, 100].forEach((v) => { add('line', { x1: X(v), x2: X(v), y1: 22, y2: 226, stroke: 'var(--line)' }); txt(X(v), 244, `${v}kg`, '', 'middle'); });
+      ([['시작', 40, 60], ['뺀 뒤', f1, m1], ['도로 찐 뒤', f2, m2]] as [string, number, number][]).forEach(([t, f, m], i) => { const y = 32 + i * 64; if (i === 2 && !r) return; txt(8, y + 28, t, 'b'); bar(120, y, m * 4.5, 44, 'var(--accent)'); bar(X(m), y, f * 4.5, 44, 'var(--sr-y)'); add('text', { x: X(m / 2), y: y + 28, class: 'of-big', 'text-anchor': 'middle' }, `제지방 ${m.toFixed(1)}`); add('text', { x: X(m + f / 2), y: y + 28, class: 'dm-dk', 'text-anchor': 'middle' }, `기름 ${f.toFixed(1)}`); });
+      bar(120, 266, 18, 12, 'var(--accent)'); txt(144, 277, '제지방(근육, 물, 장기, 뼈)', 'b'); bar(370, 266, 18, 12, 'var(--sr-y)'); txt(394, 277, '기름', 'b');
+    }
+    ['l', 's', 'r'].forEach((k) => $(k).addEventListener('input', () => { press(null); upd(); }));
+    (box.children[1] as HTMLButtonElement).click();
+  }
+</script>
