@@ -1,0 +1,75 @@
+---
+// 밀도범함수이론 책: 수소 분자 이온. 두 원자 궤도를 더하고 빼서 에너지와 밀도를 그린다.
+---
+<div class="sim" id="dfb-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>원자 둘 사이에 전자 하나: 결합은 어디서 오나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="dfb-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>핵 사이의 거리(Å)<output id="dfb-r-out"></output><input id="dfb-r" type="range" min="0.4" max="4" step="0.02" value="1.32" /></label>
+      <label>섞는 법(0 더하기, 1 빼기)<output id="dfb-m-out"></output><input id="dfb-m" type="range" min="0" max="1" step="1" value="0" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 290" role="img" aria-label="위는 두 핵을 잇는 선 위의 전자 밀도, 아래는 핵 사이 거리에 따른 에너지"><g id="dfb-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>떨어진 때와 견준 에너지</span><strong id="dfb-e"></strong></div>
+      <div><span>두 핵 한가운데의 밀도</span><strong id="dfb-q"></strong></div>
+      <div><span>판정</span><strong id="dfb-w"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"더하기"에서 시작하자. 한가운데 밀도가 겹치기 전 두 원자의 합보다 높다. 그 자리의 전자는 두 핵이 함께 당긴다.</li>
+      <li>"빼기"를 누르자. 한가운데 밀도가 정확히 0이 되고 에너지는 어느 거리에서도 내려가지 않는다. <strong>더하느냐 빼느냐가 붙느냐 떨어지느냐를 가른다.</strong></li>
+      <li>"더하기"에서 거리를 0.6Å까지 줄여 보자. 이번에는 핵끼리의 밀어냄이 이긴다. 바닥은 1.32Å이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 1s 궤도 두 개를 그대로 더하고 뺀 LCAO다. 결합 에너지가 1.76eV로 나오는데 정확한 값은 1.06Å에서 2.79eV다. 궤도가 결합할 때 조여지는 것을 허락하지 않아서 생긴 차이다.</p>
+</div>
+<style is:global>
+  #dfb-sim svg { width: 100%; height: auto; display: block; }
+  #dfb-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #dfb-sim svg { min-width: 540px; } }
+  #dfb-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #dfb-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #dfb-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #dfb-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #dfb-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('dfb-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('dfb-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['r', 'm'];
+    const box = root.querySelector('.dfb-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['더하기: 결합', [1.32, 0]], ['빼기: 반결합', [1.32, 1]], ['너무 가깝다', [0.6, 0]], ['멀리 떨어짐', [3.6, 0]]]);
+    const E = (R: number, m: number) => { const S = Math.exp(-R) * (1 + R + R * R / 3), J = 1 / R - Math.exp(-2 * R) * (1 + 1 / R), K = Math.exp(-R) * (1 + R), s = m ? -1 : 1; return (1 / R - (J + s * K) / (1 + s * S)) * 27.2114; };
+    function upd() {
+      const r = val('r'), m = val('m'), R = r / 0.529177, s = m ? -1 : 1, S = Math.exp(-R) * (1 + R + R * R / 3);
+      $('r-out').textContent = `${num(r, 2)}Å`; $('m-out').textContent = m ? '빼기' : '더하기'; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const X = (x: number) => 310 + x * 48, n = (z: number) => { const a = Math.exp(-Math.abs(z + R / 2)), b = Math.exp(-Math.abs(z - R / 2)); return (a + s * b) ** 2 / (2 * Math.PI * (1 + s * S)); }, n0 = (z: number) => (Math.exp(-2 * Math.abs(z + R / 2)) + Math.exp(-2 * Math.abs(z - R / 2))) / (2 * Math.PI);
+      const A: number[][] = [], B: number[][] = []; for (let z = -6.2; z <= 6.2; z += 0.04) { A.push([X(z), 120 - Math.min(n(z), 0.33) * 290]); B.push([X(z), 120 - n0(z) * 290]); }
+      add('path', { d: `M${A[0][0]} 120 ` + A.map(([x, y]) => `L${x.toFixed(1)} ${y.toFixed(1)}`).join(' ') + ` L${A[A.length - 1][0]} 120 Z`, style: 'fill:var(--accent);opacity:.25' }); poly(A, 'var(--accent)'); poly(B, '#d9730d', 1.5, '4 3'); ax(12, 608, 120);
+      for (const z of [-R / 2, R / 2]) add('circle', { cx: X(z), cy: 120, r: 4.5, style: 'fill:var(--ink)' });
+      add('text', { x: 14, y: 18 }, '실선: 전자 밀도'); add('text', { x: 14, y: 34 }, '점선: 겹치지 않은 두 원자(반씩)');
+      const XX = (x: number) => 60 + (x - 0.4) / 3.6 * 520, Y = (e: number) => 205 - Math.min(e, 6) * 9 - 0; ax(60, 580, Y(0));
+      for (const k of [0, 1]) { const P: number[][] = []; for (let x = 0.42; x <= 4; x += 0.02) { const e = E(x / 0.529177, k); if (e < 6) P.push([XX(x), Y(e)]); } poly(P, k ? 'var(--ink-3)' : 'var(--accent)', k === m ? 2.6 : 1.2); }
+      add('text', { x: XX(2.1), y: Y(E(2.1 / 0.529177, 1)) - 8 }, '빼기'); add('text', { x: XX(2.1), y: Y(E(2.1 / 0.529177, 0)) + 18 }, '더하기');
+      const e = E(R, m); add('circle', { cx: XX(r), cy: Y(e), r: 6, style: 'fill:#d9730d' }); add('text', { x: 56, y: Y(0) + 4, 'text-anchor': 'end' }, '0'); for (let x = 1; x <= 4; x++) add('text', { x: XX(x), y: 262, 'text-anchor': 'middle' }, `${x}Å`); add('text', { x: 320, y: 282, 'text-anchor': 'middle' }, '핵 사이의 거리');
+      $('e').textContent = `${e < 0 ? '−' : '+'}${num(Math.abs(e), 2)}eV`; $('q').textContent = `떨어진 두 원자의 ${num(n(0) / n0(0), 2)}배`; $('w').textContent = e < -0.05 ? '붙는다' : e < 0.05 ? '남남' : '밀어낸다';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

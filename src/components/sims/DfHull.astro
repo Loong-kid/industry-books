@@ -1,0 +1,72 @@
+---
+// 밀도범함수이론 책: 볼록 껍질에서 새 화합물이 얼마나 위에 있는지, 오차를 넣으면 얼마나 믿을 수 있는지 본다.
+---
+<div class="sim" id="dfk-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>새 화합물은 안정한가: 볼록 껍질</h4>
+  </div>
+  <div class="sim-body">
+    <div class="dfk-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>새 화합물의 생성 에너지(eV/원자)<output id="dfk-e-out"></output><input id="dfk-e" type="range" min="-0.6" max="0" step="0.01" value="-0.45" /></label>
+      <label>경쟁 화합물의 생성 에너지(eV/원자)<output id="dfk-o-out"></output><input id="dfk-o" type="range" min="-0.8" max="-0.1" step="0.01" value="-0.5" /></label>
+      <label>계산의 오차(eV/원자)<output id="dfk-s-out"></output><input id="dfk-s" type="range" min="0.005" max="0.1" step="0.005" value="0.03" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 260" role="img" aria-label="두 원소를 섞는 비율에 따른 생성 에너지와 볼록 껍질"><g id="dfk-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>껍질에서 떨어진 높이</span><strong id="dfk-h"></strong></div>
+      <div><span>안정할 확률</span><strong id="dfk-p"></strong></div>
+      <div><span>읽는 법</span><strong id="dfk-w"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"안정한 새 화합물"에서 경쟁 화합물의 에너지를 −0.8까지 내려 보자. 새 화합물은 그대로인데 껍질이 내려가 버린다. <strong>안정은 혼자 정해지지 않는다.</strong></li>
+      <li>"아슬아슬한 후보"의 오차를 바꿔 보자. 껍질에서 0.02eV 떨어진 물질은 계산만으로 가르기 어렵다.</li>
+      <li>생성 에너지가 음수인데도 불안정한 경우를 만들어 보자. 원소로는 안 쪼개져도 이웃 화합물로는 쪼개질 수 있다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 상상의 두 원소 A와 B, 비율 1/3의 경쟁 화합물 하나, 비율 1/2의 새 화합물 하나. 확률은 두 에너지의 차이에 정규분포 오차를 준 값이다. 온도와 무질서의 효과는 넣지 않았다.</p>
+</div>
+<style is:global>
+  #dfk-sim svg { width: 100%; height: auto; display: block; }
+  #dfk-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #dfk-sim svg { min-width: 540px; } }
+  #dfk-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #dfk-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #dfk-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #dfk-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #dfk-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('dfk-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('dfk-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['e', 'o', 's'];
+    const box = root.querySelector('.dfk-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['안정한 새 화합물', [-0.45, -0.5, 0.03]], ['아슬아슬한 후보', [-0.39, -0.55, 0.03]], ['음수인데 불안정', [-0.25, -0.7, 0.03]]]);
+    const erf = (x: number) => { const t = 1 / (1 + 0.3275911 * Math.abs(x)), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x < 0 ? -y : y; };
+    function upd() {
+      const e = val('e'), o = val('o'), s = val('s'), neg = (v: number, d: number) => `${v < 0 ? '−' : ''}${num(Math.abs(v), d)}`; $('e-out').textContent = `${neg(e, 2)}eV`; $('o-out').textContent = `${neg(o, 2)}eV`; $('s-out').textContent = `±${num(s, 3)}eV`; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const X = (x: number) => 50 + x * 520, Y = (v: number) => 40 - v * 220, line = o * 0.75, h = e - line, ox = 1 / 3, up = o - e * 2 / 3;
+      const pts = h < 0 ? (up > 0 ? [[0, 0], [0.5, e], [1, 0]] : [[0, 0], [ox, o], [0.5, e], [1, 0]]) : [[0, 0], [ox, o], [1, 0]];
+      ax(50, 570, Y(0)); add('path', { d: pts.map(([x, v], i) => `${i ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(v).toFixed(1)}`).join(' '), style: 'fill:none;stroke:var(--accent);stroke-width:2.6' });
+      add('line', { x1: X(0.5), x2: X(0.5), y1: Y(e - s), y2: Y(e + s), style: 'stroke:#d9730d;stroke-width:12;opacity:.3' }); if (h > 0) add('line', { x1: X(0.5), x2: X(0.5), y1: Y(e), y2: Y(line), style: 'stroke:#d9730d;stroke-width:1.5;stroke-dasharray:3 3' });
+      add('circle', { cx: X(ox), cy: Y(o), r: 6, style: 'fill:var(--accent)' }); add('rect', { x: X(0.5) - 6, y: Y(e) - 6, width: 12, height: 12, style: 'fill:#d9730d' }); add('text', { x: X(ox) - 12, y: Y(o) + 5, 'text-anchor': 'end' }, '경쟁 화합물 A₂B'); add('text', { x: X(0.5) + 10, y: Y(e) + 20 }, '새 화합물 AB');
+      add('text', { x: 50, y: 28, 'text-anchor': 'middle' }, '원소 A'); add('text', { x: 570, y: 28, 'text-anchor': 'middle' }, '원소 B'); add('text', { x: 570, y: 246, 'text-anchor': 'end' }, '아래로 갈수록 안정하다');
+      const p = 0.5 * (1 - erf(h / s / Math.SQRT2)); $('h').textContent = h <= 0 ? '껍질 위(0)' : `${num(h * 1000)}meV`; $('p').textContent = `${num(p * 100)}%`; $('w').textContent = p > 0.9 ? '만들어 볼 만하다' : p > 0.1 ? '계산만으로 못 가른다' : '쪼개지기 쉽다';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

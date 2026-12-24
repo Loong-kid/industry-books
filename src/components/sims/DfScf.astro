@@ -1,0 +1,105 @@
+---
+// 밀도범함수이론 책: 전자 둘짜리 원자의 콘-샴 방정식을 브라우저에서 실제로 푼다.
+---
+<div class="sim" id="dfd-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>콘-샴 방정식을 직접 돌려 보기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="dfd-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>핵의 전하(2 헬륨, 3 리튬 이온, 4 베릴륨 이온)<output id="dfd-z-out"></output><input id="dfd-z" type="range" min="2" max="4" step="1" value="2" /></label>
+      <label>교환-상관(0 없음, 1 교환만, 2 교환과 상관)<output id="dfd-x-out"></output><input id="dfd-x" type="range" min="0" max="2" step="1" value="2" /></label>
+      <label>새 밀도를 섞는 비율<output id="dfd-m-out"></output><input id="dfd-m" type="range" min="0.1" max="1" step="0.05" value="0.5" /></label>
+      <label>되풀이한 횟수<output id="dfd-k-out"></output><input id="dfd-k" type="range" min="1" max="25" step="1" value="1" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="왼쪽은 되풀이마다의 전자 밀도, 오른쪽은 되풀이마다의 총에너지"><g id="dfd-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>이번 총에너지</span><strong id="dfd-e"></strong></div>
+      <div><span>들어간 밀도와 나온 밀도의 차이</span><strong id="dfd-r"></strong></div>
+      <div><span>정확한 값과의 차이</span><strong id="dfd-t"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"헬륨"에서 횟수를 1부터 하나씩 올려 보자. 점선(첫 짐작)에서 출발한 밀도가 몇 번 만에 자리를 잡는다.</li>
+      <li>"상호작용만"을 누르자. 전자가 <strong>자기 자신까지</strong> 밀어내서 에너지가 26eV나 높다. "교환만"을 켜면 5eV로 줄고, 상관까지 켜면 2eV가 남는다.</li>
+      <li>"헬륨"에서 섞는 비율을 0.1로 낮춰 보자. 느리지만 같은 답에 닿는다. 답은 섞는 법과 관계없다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">실제로 푸는 계산이다: 구면 대칭인 전자 둘, 간격 0.011보어의 격자, 국소 밀도 근사(퍼듀-준거 1981). 헬륨의 수렴값 −2.834하트리는 문헌값과 같다. 정확한 비상대론 에너지는 −2.9037, −7.2799, −13.6556하트리다.</p>
+</div>
+<style is:global>
+  #dfd-sim svg { width: 100%; height: auto; display: block; }
+  #dfd-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #dfd-sim svg { min-width: 540px; } }
+  #dfd-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #dfd-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #dfd-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #dfd-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #dfd-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('dfd-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('dfd-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['z', 'x', 'm', 'k'];
+    const box = root.querySelector('.dfd-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    function make(Z: number, xcOn: boolean, cOn: boolean, mix: number, R = 10, N = 900) {
+      const h = R / N, r = Array.from({ length: N }, (_, i) => (i + 1) * h);
+      const xc = (n: number) => { // PZ81
+        if (n < 1e-14) return [0, 0];
+        const rs = (3 / (4 * Math.PI * n)) ** (1 / 3); let e = 0, v = 0;
+        if (xcOn) { const ex = -0.4581652932831429 / rs; e += ex; v += 4 / 3 * ex; }
+        if (cOn) { if (rs >= 1) { const s = Math.sqrt(rs), d = 1 + 1.0529 * s + 0.3334 * rs, ec = -0.1423 / d; e += ec; v += ec * (1 + 7 / 6 * 1.0529 * s + 4 / 3 * 0.3334 * rs) / d; } else { const l = Math.log(rs); e += 0.0311 * l - 0.048 + 0.002 * rs * l - 0.0116 * rs; v += 0.0311 * l - (0.048 + 0.0311 / 3) + 2 / 3 * 0.002 * rs * l + (2 * -0.0116 - 0.002) / 3 * rs; } }
+        return [e, v];
+      };
+      let q = r.map((x) => 4 * Z ** 3 * x * x * Math.exp(-2 * Z * x) * 2); // 전자 두 개의 방사 밀도 4πr²n
+      let e = -Z * Z / 2, u = r.map((x) => x * Math.exp(-Z * x));
+      const step = () => {
+        // 하트리 퍼텐셜
+        const vh: number[] = new Array(N); let a = 0, b = 0; for (let i = N - 1; i >= 0; i--) b += q[i] / r[i] * h;
+        let tail = b; for (let i = 0; i < N; i++) { a += q[i] * h / 2; tail -= q[i] / r[i] * h / 2; vh[i] = a / r[i] + tail; a += q[i] * h / 2; tail -= q[i] / r[i] * h / 2; }
+        const X = q.map((x, i) => xc(x / (4 * Math.PI * r[i] ** 2)));
+        const V = r.map((x, i) => -Z / x + vh[i] + X[i][1]);
+        // 가장 낮은 준위: 이분법(스텀 수열) + 역반복
+        const d = V.map((v) => 1 / h / h + v), o = -0.5 / h / h; let lo = -Z * Z, hi = 1;
+        for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; let c = 0, p = d[0] - m; if (p < 0) c++; for (let i = 1; i < N && !c; i++) { p = d[i] - m - o * o / p; if (p < 0) c++; } if (c) hi = m; else lo = m; }
+        e = (lo + hi) / 2; const s = lo - 1e-7;
+        for (let k = 0; k < 3; k++) { const cp: number[] = new Array(N), dp: number[] = new Array(N); cp[0] = o / (d[0] - s); dp[0] = u[0] / (d[0] - s); for (let i = 1; i < N; i++) { const m = d[i] - s - o * cp[i - 1]; cp[i] = o / m; dp[i] = (u[i] - o * dp[i - 1]) / m; } u[N - 1] = dp[N - 1]; for (let i = N - 2; i >= 0; i--) u[i] = dp[i] - cp[i] * u[i + 1]; const n = Math.sqrt(u.reduce((t, x) => t + x * x, 0) * h); u = u.map((x) => Math.abs(x / n)); }
+        const nq = u.map((x) => 2 * x * x);
+        let eh = 0, ex = 0, vx = 0, res = 0; for (let i = 0; i < N; i++) { eh += 0.5 * vh[i] * q[i] * h; ex += X[i][0] * q[i] * h; vx += X[i][1] * q[i] * h; res += Math.abs(nq[i] - q[i]) * h; }
+        const E = 2 * e - eh + ex - vx; q = q.map((x, i) => (1 - mix) * x + mix * nq[i]);
+        return { E, e, res, q, nq, r };
+      };
+      return { step, get q() { return q; }, r };
+    }
+    presets([['헬륨', [2, 2, 0.5, 1]], ['상호작용만', [2, 0, 0.5, 25]], ['교환만', [2, 1, 0.5, 25]], ['수렴한 헬륨', [2, 2, 0.5, 25]], ['베릴륨 이온', [4, 2, 0.5, 25]]]);
+    let key = '', runs: any[] = [], first: number[] = [], rr: number[] = [];
+    function upd() {
+      const Z = val('z'), x = val('x'), m = val('m'), k = val('k'), kk = `${Z}|${x}|${m}`;
+      if (kk !== key) { key = kk; const a = make(Z, x > 0, x > 1, m); first = a.q.slice(); rr = a.r; runs = Array.from({ length: 25 }, () => a.step()); }
+      $('z-out').textContent = ['', '', '헬륨', '리튬 이온', '베릴륨 이온'][Z]; $('x-out').textContent = ['없음', '교환만', '교환 + 상관'][x]; $('m-out').textContent = num(m, 2); $('k-out').textContent = `${k}번`; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const s = runs[k - 1], H = 27.2114, ex = [0, 0, -2.9037, -7.2799, -13.6556][Z] * H, top = 1.35 * Z, W = 260 / (8 / Z), X = (r: number) => 30 + r * W, Y = (n: number) => 205 - n / top * 165;
+      const pl = (q: number[]) => rr.map((r, i) => [X(r), Y(Math.min(q[i], top))]).filter((p, i) => p[0] <= 290 && i % 4 === 0);
+      const A = pl(s.nq); add('path', { d: 'M30 205 ' + A.map(([a, b]) => `L${a.toFixed(1)} ${b.toFixed(1)}`).join(' ') + ` L${A[A.length - 1][0].toFixed(1)} 205 Z`, style: 'fill:var(--accent);opacity:.22' }); poly(A, 'var(--accent)'); poly(pl(first), '#d9730d', 1.5, '4 3'); ax(30, 290, 205);
+      add('text', { x: 30, y: 20 }, '핵에서의 거리에 따른 전자의 분포'); add('text', { x: 290, y: 60, 'text-anchor': 'end' }, '점선: 첫 짐작'); add('text', { x: 290, y: 76, 'text-anchor': 'end' }, '실선: 이번에 나온 밀도'); for (let i = 0; i <= 4; i++) add('text', { x: X(i * 2 / Z), y: 222, 'text-anchor': 'middle' }, `${num(i * 2 / Z * 0.529, 1)}Å`);
+      const es = runs.map((q) => q.E * H), fin = es[24], lo = Math.min(ex, fin) - 3, hi = Math.max(ex, fin) + 9, XX = (i: number) => 350 + i * 10, YY = (e: number) => 205 - (Math.max(lo, Math.min(hi, e)) - lo) / (hi - lo) * 165;
+      add('text', { x: 350, y: 20 }, '되풀이마다의 총에너지'); ax(345, 604, 205); add('line', { x1: 345, x2: 604, y1: YY(ex), y2: YY(ex), style: 'stroke:#d9730d;stroke-dasharray:4 3;stroke-width:1.5' }); add('text', { x: 604, y: YY(ex) + 15, 'text-anchor': 'end' }, `정확한 값 −${num(-ex, 1)}eV`);
+      es.forEach((e, i) => add('circle', { cx: XX(i + 1), cy: YY(e), r: i === k - 1 ? 6 : 3, style: i === k - 1 ? 'fill:var(--accent)' : 'fill:var(--ink-3)' })); add('text', { x: 475, y: 222, 'text-anchor': 'middle' }, '횟수');
+      $('e').textContent = `−${num(-s.E * H, 2)}eV`; $('r').textContent = s.res < 5e-5 ? '0.0001개 아래' : `전자 ${num(s.res, 4)}개`; const d = s.E * H - ex; $('t').textContent = `${d < 0 ? '−' : '+'}${num(Math.abs(d), 1)}eV`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

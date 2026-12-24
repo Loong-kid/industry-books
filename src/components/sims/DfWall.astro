@@ -1,0 +1,68 @@
+---
+// 밀도범함수이론 책: 파동함수와 밀도를 저장하는 데 드는 숫자의 개수를 견준다.
+---
+<div class="sim" id="dfc-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>파동함수를 적어 둘 수 있을까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="dfc-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>전자의 수<output id="dfc-n-out"></output><input id="dfc-n" type="range" min="1" max="100" step="1" value="2" /></label>
+      <label>축 하나에 찍는 점<output id="dfc-p-out"></output><input id="dfc-p" type="range" min="3" max="20" step="1" value="10" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 190" role="img" aria-label="저장할 숫자의 개수를 10의 거듭제곱 눈금에 그린 막대"><g id="dfc-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>파동함수에 드는 숫자</span><strong id="dfc-w"></strong></div>
+      <div><span>밀도에 드는 숫자</span><strong id="dfc-d"></strong></div>
+      <div><span>판정</span><strong id="dfc-j"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"수소 분자"에서 "규소 원자"로 넘어가 보자. 전자가 2개에서 14개가 되는 동안 숫자는 백만 개에서 10⁴²개가 된다.</li>
+      <li>"콘의 어림"을 누르자. 점을 축마다 3개만 찍어도 10¹⁴³이다. 우주의 양성자와 중성자를 모두 모은 10⁸⁰개로는 어림도 없다.</li>
+      <li>전자 수를 마음껏 바꾸며 밀도 막대를 보자. <strong>꿈쩍도 하지 않는다.</strong></li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 파동함수의 숫자 = 점의 수^(3 × 전자 수), 밀도의 숫자 = 점의 수³. 스핀과 대칭은 뺐다. 똑똑하게 고른 함수를 쓰면 훨씬 줄지만 지수로 자라는 성질은 남는다.</p>
+</div>
+<style is:global>
+  #dfc-sim svg { width: 100%; height: auto; display: block; }
+  #dfc-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #dfc-sim svg { min-width: 540px; } }
+  #dfc-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #dfc-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #dfc-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #dfc-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #dfc-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('dfc-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('dfc-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['n', 'p'];
+    const box = root.querySelector('.dfc-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['수소 분자', [2, 10]], ['규소 원자', [14, 10]], ['소금 한 쌍', [28, 10]], ['콘의 어림', [100, 3]]]);
+    const sup = (k: number) => String(k).replace(/\d/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]);
+    function upd() {
+      const n = val('n'), p = val('p'), w = 3 * n * Math.log10(p), d = 3 * Math.log10(p); $('n-out').textContent = `${n}개`; $('p-out').textContent = `${p}개`; g.innerHTML = '';
+      const X = (k: number) => 20 + Math.min(k, 400) * 1.42;
+      add('text', { x: 20, y: 22 }, '파동함수'); add('rect', { x: 20, y: 30, width: Math.max(2, X(w) - 20), height: 30, rx: 3, style: 'fill:#d9730d' });
+      add('text', { x: 42, y: 111 }, '전자밀도'); add('rect', { x: 20, y: 92, width: Math.max(2, X(d) - 20), height: 30, rx: 3, style: 'fill:var(--accent)' });
+      for (const [k, t, y] of [[12, '1조 개', 146], [50, '지구의 원자', 162], [80, '우주의 양성자 · 중성자', 146]] as [number, string, number][]) { add('line', { x1: X(k), x2: X(k), y1: 26, y2: y - 11, style: 'stroke:var(--ink);stroke-dasharray:3 3' }); add('text', { x: X(k) + (k === 80 ? 2 : 0), y, 'text-anchor': k === 12 ? 'middle' : 'start' }, `${t} 10${sup(k)}`); }
+      add('text', { x: 604, y: 184, 'text-anchor': 'end' }, '가로 눈금은 자릿수다. 한 칸마다 10배');
+      $('w').textContent = w < 6.5 ? num(Math.round(p ** (3 * n))) + '개' : `10${sup(Math.round(w))}개`; $('d').textContent = `${num(p ** 3)}개`; $('j').textContent = w < 12 ? '노트북에 들어간다' : w < 18 ? '슈퍼컴퓨터라면' : w < 50 ? '지구의 어떤 기계로도 안 된다' : '원자가 모자란다';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

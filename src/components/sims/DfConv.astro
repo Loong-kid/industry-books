@@ -1,0 +1,68 @@
+---
+// 밀도범함수이론 책: 규소에서 실제로 잰 평면파 한계와 k점의 수렴 오차(이 책의 계산).
+---
+<div class="sim" id="dff-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>수렴 시험: 어디까지 촘촘해야 하나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="dff-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>평면파 한계(하트리)<output id="dff-e-out"></output><input id="dff-e" type="range" min="0" max="8" step="1" value="2" /></label>
+      <label>k점 그물(한 방향)<output id="dff-k-out"></output><input id="dff-k" type="range" min="0" max="5" step="1" value="0" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 236" role="img" aria-label="평면파 한계와 k점 그물에서 온 오차를 로그 눈금에 그린 막대"><g id="dff-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>평면파가 모자란 오차</span><strong id="dff-a"></strong></div>
+      <div><span>k점이 모자란 오차</span><strong id="dff-b"></strong></div>
+      <div><span>가장 거친 설정과 견준 계산량</span><strong id="dff-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"처음 설정"에서 평면파 한계만 끝까지 올려 보자. 한쪽을 아무리 조여도 k점의 오차가 그대로 남는다.</li>
+      <li>k점 그물도 올려 보자. <strong>둘 다</strong> 1meV 언저리로 내려와야 계산을 믿을 수 있다.</li>
+      <li>"과한 설정"과 "알맞은 설정"의 계산량을 견줘 보자. 오차는 비슷한데 값이 열 배가 넘는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">오차는 이 책이 부록 E의 코드로 규소 결정을 계산해 가장 촘촘한 설정(20하트리, 8×8×8)과 견준 값이다. 계산량은 평면파 수의 세제곱 × k점 수로 어림했다. 16하트리의 오차는 기준이 20하트리라서 실제보다 조금 작게 보인다.</p>
+</div>
+<style is:global>
+  #dff-sim svg { width: 100%; height: auto; display: block; }
+  #dff-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #dff-sim svg { min-width: 540px; } }
+  #dff-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #dff-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #dff-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #dff-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #dff-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('dff-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('dff-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['e', 'k'];
+    const box = root.querySelector('.dff-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    const EC = [2, 3, 4, 6, 8, 10, 12, 16, 20], ER = [2826.5, 1863.2, 1249.5, 509.7, 192.1, 84.1, 31.9, 5.3, 0.5], PW = [36, 67, 104, 191, 295, 412, 541, 833, 1165], K = [1, 2, 3, 4, 6, 8], KN = [1, 2, 6, 10, 28, 60], KR = [1312.3, 78.0, 10.9, 1.5, 0.6, 0.1];
+    presets([['처음 설정', [2, 0]], ['평면파만 촘촘', [8, 0]], ['알맞은 설정', [7, 3]], ['과한 설정', [8, 5]]]);
+    function upd() {
+      const i = val('e'), j = val('k'); $('e-out').textContent = `${EC[i]}하트리 · 평면파 ${num(PW[i])}개`; $('k-out').textContent = `${K[j]}×${K[j]}×${K[j]}`; g.innerHTML = '';
+      const X = (e: number) => 20 + (Math.log10(e) + 1) / 5 * 570;
+      [['평면파가 모자란 오차', ER[i], 'var(--accent)'], ['k점이 모자란 오차', KR[j], '#d9730d']].forEach(([t, v, c], q) => { const y = 34 + q * 66; add('text', { x: 20, y: y - 8 }, t as string); add('rect', { x: 20, y, width: Math.max(2, X(v as number) - 20), height: 30, rx: 3, style: `fill:${c}` }); });
+      for (const [v, t] of [[0.1, '0.1meV'], [1, '1meV'], [10, '10meV'], [100, '100meV'], [1000, '1eV']] as [number, string][]) { add('line', { x1: X(v), x2: X(v), y1: 26, y2: 146, style: 'stroke:var(--line)' }); add('text', { x: X(v), y: 162, 'text-anchor': v === 0.1 ? 'start' : 'middle' }, t); }
+      add('line', { x1: X(1), x2: X(1), y1: 26, y2: 146, style: 'stroke:var(--ink);stroke-dasharray:4 3;stroke-width:1.5' }); add('text', { x: 20, y: 186 }, '점선은 흔히 목표로 삼는 원자 하나에 1meV다');
+      const w = Math.max(ER[i], KR[j]); add('text', { x: 20, y: 218, class: 'big' }, w > 200 ? '숫자를 믿을 수 없다' : w > 10 ? '모양은 보이지만 구조끼리 견주기에는 거칠다' : '구조의 에너지를 견줄 수 있다');
+      const f = (v: number) => v >= 100 ? `${num(v / 1000, 2)}eV` : `${num(v, 1)}meV`; $('a').textContent = i === 8 ? '1meV 아래' : f(ER[i]); $('b').textContent = j === 5 ? '0.1meV 아래' : f(KR[j]); const c = (PW[i] / PW[0]) ** 3 * KN[j]; $('c').textContent = `${num(+c.toPrecision(2))}배`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

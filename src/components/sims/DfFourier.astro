@@ -1,0 +1,71 @@
+---
+// 밀도범함수이론 책: X선 반사를 하나씩 더해 규소 결합선 위의 겉전자 밀도를 되살린다.
+---
+<div class="sim" id="dfg-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>X선 반사를 더해 전자밀도 되살리기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="dfg-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>더한 반사의 종류<output id="dfg-n-out"></output><input id="dfg-n" type="range" min="0" max="41" step="1" value="1" /></label>
+      <label>222 반사의 세기<output id="dfg-b-out"></output><input id="dfg-b" type="range" min="0" max="2" step="0.05" value="1" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="두 규소 원자를 잇는 선 위의 겉전자 밀도"><g id="dfg-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>마지막으로 더한 반사</span><strong id="dfg-l"></strong></div>
+      <div><span>결합 한가운데의 밀도</span><strong id="dfg-c"></strong></div>
+      <div><span>완성된 밀도와의 차이</span><strong id="dfg-e"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>반사를 0에서 하나씩 더해 보자. 처음에는 고르게 퍼진 전자뿐이다. 첫 반사(111)를 더하면 두 원자 둘레가 솟는다.</li>
+      <li>세 번째 반사(311)를 더하면 언덕이 두 원자의 <strong>사이</strong>로 옮겨 간다. 반사를 더할수록 원자 자리가 파이고 결합이 또렷해진다.</li>
+      <li>"222를 지우면"을 누르자. 원자가 동그랗다면 이 반사는 0이어야 한다. 지우면 가운데 밀도가 0.57에서 0.50으로 내려간다. <strong>결합에 몰린 전자가 222를 켠다.</strong></li>
+    </ol>
+  </div>
+  <p class="sim-assume">구조 인자는 이 책이 부록 E의 코드로 계산한 규소의 겉전자 값이다. 실제 실험은 속전자까지 함께 보고, 세기만 재므로 부호(위상)를 따로 알아내야 한다. 여기서는 부호를 안다고 놓았다.</p>
+</div>
+<style is:global>
+  #dfg-sim svg { width: 100%; height: auto; display: block; }
+  #dfg-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #dfg-sim svg { min-width: 540px; } }
+  #dfg-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #dfg-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #dfg-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #dfg-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #dfg-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('dfg-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('dfg-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['n', 'b'];
+    const box = root.querySelector('.dfg-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    const SH: { h: string; F: number; p: number[][] }[] = [{"h": "111", "F": 7.069, "p": [[1, 42.413], [3, -14.138]]}, {"h": "220", "F": 0.29, "p": [[0, -1.737], [4, 1.737]]}, {"h": "311", "F": 1.419, "p": [[3, 17.031], [1, -8.515], [5, 8.515]]}, {"h": "222", "F": 1.388, "p": [[2, 8.325], [6, 2.775]]}, {"h": "400", "F": 1.606, "p": [[4, 9.635]]}, {"h": "331", "F": 0.432, "p": [[1, -5.188], [5, 2.594], [7, -2.594]]}, {"h": "422", "F": 0.719, "p": [[4, 8.623], [0, -4.312], [8, -4.312]]}, {"h": "333", "F": 0.586, "p": [[3, 3.518], [9, -1.173]]}, {"h": "511", "F": 0.428, "p": [[5, 5.14], [7, -2.57], [3, 2.57]]}, {"h": "440", "F": 0.318, "p": [[0, -1.91], [8, -1.91]]}, {"h": "531", "F": 0.212, "p": [[7, -2.542], [1, -2.542], [3, 2.542], [9, -2.542]]}, {"h": "442", "F": 0.098, "p": [[2, 1.182], [6, -0.591], [10, -0.591]]}, {"h": "620", "F": 0.161, "p": [[8, -1.938], [4, 1.938]]}, {"h": "533", "F": 0.02, "p": [[5, 0.242], [1, -0.121], [11, 0.121]]}, {"h": "622", "F": 0.024, "p": [[6, -0.288], [2, -0.144], [10, -0.144]]}, {"h": "444", "F": 0.031, "p": [[4, 0.189], [12, 0.063]]}, {"h": "711", "F": 0.018, "p": [[7, -0.221], [9, -0.11], [5, 0.11]]}, {"h": "642", "F": 0.018, "p": [[8, 0.215], [0, 0.215], [4, -0.215], [12, -0.215]]}, {"h": "731", "F": 0.021, "p": [[9, 0.249], [5, -0.249], [3, -0.249], [11, -0.249]]}, {"h": "733", "F": 0.021, "p": [[7, 0.254], [1, 0.127], [13, -0.127]]}, {"h": "644", "F": 0.016, "p": [[6, -0.193], [2, 0.096], [14, 0.096]]}, {"h": "660", "F": 0.044, "p": [[0, 0.267], [12, -0.267]]}, {"h": "822", "F": 0.041, "p": [[8, 0.487], [12, -0.243], [4, -0.243]]}, {"h": "555", "F": 0.041, "p": [[5, -0.248], [15, 0.083]]}, {"h": "751", "F": 0.028, "p": [[1, 0.342], [3, -0.342], [11, -0.342], [13, -0.342]]}, {"h": "840", "F": 0.041, "p": [[12, -0.494], [4, -0.494]]}, {"h": "753", "F": 0.034, "p": [[9, 0.403], [1, 0.403], [5, -0.403], [15, 0.403]]}, {"h": "911", "F": 0.027, "p": [[9, 0.319], [11, -0.159], [7, 0.159]]}, {"h": "664", "F": 0.038, "p": [[4, -0.462], [8, 0.231], [16, 0.231]]}, {"h": "931", "F": 0.023, "p": [[11, -0.276], [7, 0.276], [13, -0.276], [5, -0.276]]}, {"h": "844", "F": 0.031, "p": [[8, 0.366], [0, 0.183], [16, 0.183]]}, {"h": "755", "F": 0.02, "p": [[7, 0.235], [3, -0.118], [17, 0.118]]}, {"h": "771", "F": 0.02, "p": [[1, 0.239], [13, -0.12], [15, 0.12]]}, {"h": "933", "F": 0.019, "p": [[9, 0.227], [3, -0.114], [15, 0.114]]}, {"h": "862", "F": 0.023, "p": [[0, 0.275], [4, -0.275], [12, -0.275], [16, 0.275]]}, {"h": "1020", "F": 0.021, "p": [[12, -0.256], [8, 0.256]]}, {"h": "773", "F": 0.015, "p": [[3, -0.179], [11, -0.09], [17, 0.09]]}, {"h": "951", "F": 0.014, "p": [[13, -0.165], [3, -0.165], [5, -0.165], [15, 0.165]]}, {"h": "953", "F": 0.01, "p": [[11, -0.125], [7, 0.125], [1, 0.125], [17, 0.125]]}, {"h": "1042", "F": 0.011, "p": [[12, -0.132], [8, 0.132], [4, -0.132], [16, 0.132]]}, {"h": "971", "F": 0.005, "p": [[1, 0.063], [3, -0.063], [15, 0.063], [17, 0.063]]}];
+    presets([['아직 아무것도 없음', [0, 1]], ['반사 하나', [1, 1]], ['반사 넷', [4, 1]], ['모두', [41, 1]], ['222를 지우면', [41, 0]]]);
+    const a = 5.431, V = a ** 3; const rho = (s: number, n: number, b: number) => { let t = 32; SH.slice(0, n).forEach((q) => q.p.forEach(([m, v]) => { t += (q.h === '222' ? b : 1) * v * Math.cos(2 * Math.PI * m * s / (Math.sqrt(3) * a)); })); return t / V; };
+    function upd() {
+      const n = val('n'), b = val('b'); $('n-out').textContent = `${n}종류`; $('b-out').textContent = `${num(b, 2)}배`; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const X = (s: number) => 310 + s * 92, Y = (r: number) => 195 - r * 250, P: number[][] = [], Q: number[][] = []; let d = 0, c = 0;
+      for (let s = -3; s <= 3.001; s += 0.03) { const u = rho(s, n, b), w = rho(s, 41, 1); P.push([X(s), Y(u)]); Q.push([X(s), Y(w)]); d += Math.abs(u - w); c += w; }
+      poly(Q, '#d9730d', 1.5, '4 3'); poly(P, 'var(--accent)', 2.6); ax(30, 590, Y(0));
+      for (const s of [-1.176, 1.176]) { add('line', { x1: X(s), x2: X(s), y1: 30, y2: Y(0), style: 'stroke:var(--ink-3);stroke-dasharray:2 4' }); add('circle', { cx: X(s), cy: Y(0), r: 6, style: 'fill:var(--ink)' }); add('text', { x: X(s), y: Y(0) + 22, 'text-anchor': 'middle' }, '규소 원자'); }
+      add('text', { x: 310, y: Y(0) + 22, 'text-anchor': 'middle' }, '결합 가운데'); add('text', { x: 30, y: 18 }, '실선: 지금까지 더한 밀도'); add('text', { x: 590, y: 18, 'text-anchor': 'end' }, '점선: 완성된 밀도'); add('text', { x: 310, y: 244, 'text-anchor': 'middle' }, '두 원자를 잇는 선');
+      $('l').textContent = n ? SH[n - 1].h : '없음'; $('c').textContent = `1Å³에 ${num(rho(0, n, b), 2)}개`; $('e').textContent = `${num(100 * d / c)}%`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

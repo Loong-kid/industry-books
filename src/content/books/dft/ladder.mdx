@@ -1,0 +1,104 @@
+---
+title: "야곱의 사다리"
+part: p3
+order: 13
+question: "더 나은 근사는 무엇을 더 보나?"
+goals:
+  - "다섯 단이 저마다 어떤 재료를 쓰는지 안다"
+  - "범함수의 이름을 보고 성격을 짐작한다"
+  - "비싼 것이 늘 나은 것은 아님을 안다"
+status: draft
+updated: 2026-12-24
+asOf: 2026-12-24
+---
+
+논문의 방법 절을 펴면 약자가 쏟아진다. LDA, PBE, SCAN, B3LYP, HSE06. 모두 12장의 모르는 칸을 채우는 서로 다른 근사다. 2001년에 퍼듀와 슈미트는 이들을 <Term en="Jacob's ladder" tip="교환-상관 근사를 쓰는 재료에 따라 다섯 단으로 줄 세운 그림">야곱의 사다리</Term>로 줄 세웠다.[^ladder] 땅에는 하트리의 세계가 있고, 하늘에는 화학이 바라는 정확도가 있다. 한 단 오를 때마다 근사가 보는 재료가 하나씩 는다.
+
+<DftFigure mode="ladder" />
+
+## 한 단씩
+
+**1단, 국소 밀도 근사.** 그 자리의 밀도만 본다.
+
+**2단, <Term en="Generalized gradient approximation, GGA" tip="밀도와 함께 밀도의 기울기까지 보는 근사. PBE가 대표다">일반화된 기울기 근사</Term>.** 밀도가 얼마나 가파르게 변하는지도 본다. 산비탈인지 들판인지 아는 셈이다. 1996년의 PBE가 대표다.[^pbe] 실험값에 맞춘 숫자 없이 조건들만으로 세 쪽 안에 만들었다. 재료 계산의 기본값이 되었고, 과학 논문 전체에서 넷째로 많이 인용된다.[^cite]
+
+**3단, 메타 근사.** 운동 에너지의 밀도까지 본다. 그러면 여기가 결합 하나가 있는 자리인지, 금속처럼 겹친 자리인지, 층 사이의 빈틈인지 가릴 수 있다. 2015년의 SCAN은 이 단의 근사가 지킬 수 있는 조건 열일곱 가지를 모두 지키게 만들었다.[^scan] <Claim level="peer" /> 숫자가 흔들리는 약점을 고친 것이 r²SCAN이다.
+
+**4단, <Term en="Hybrid functional" tip="하트리-폭의 정확한 교환을 일부 섞은 범함수. B3LYP와 HSE06이 있다">혼성 범함수</Term>.** 하트리-폭의 정확한 교환을 4분의 1쯤 섞는다. 자기 상호작용 오차가 그만큼 준다. 화학에서는 1993년 베케의 생각[^becke]에서 나온 B3LYP가, 고체에서는 가까운 거리에만 섞는 HSE가[^hse] 많이 쓰인다. 결정에서는 값이 수십 배로 뛴다.
+
+**5단.** 빈 궤도까지 본다. 멀리서 서로 끄는 힘도 저절로 나온다. 아주 비싸서 작은 계에만 쓴다.
+
+## 규소의 성적표
+
+같은 규소를 범함수만 바꿔 계산하면 이렇다. 1단은 이 책의 계산이고, 나머지는 2026년 로잔 연구진의 계산이다.[^own][^epfl]
+
+| 범함수 | 격자상수(Å) | 떨림(THz) | 금속이 되는 압력(GPa) |
+|---|---|---|---|
+| LDA(1단) | 5.385 | 15.2 | 7.4 |
+| PBE(2단) | 5.472 | 15.1 | 9.7 |
+| r²SCAN(3단) | 5.447 | 15.5 | 14.9 |
+| SCAN(3단) | 5.438 | 15.6 | 13.7 |
+| HSE(4단) | 5.442 | 15.8 | 13.2 |
+| 실험 | 5.430 | 15.5 | 11.7 |
+
+읽을 것이 셋 있다. 첫째, LDA는 격자를 작게, PBE는 크게 낸다. 실험은 그 사이에 있다. 둘째, 오르면 대체로 나아지지만 줄마다 1등이 다르다. 셋째, 압력처럼 두 구조의 작은 차이를 묻는 줄에서 근사들이 크게 갈린다.
+
+<Box kind="note" title="숫자를 맞출까, 조건을 지킬까">
+
+범함수를 만드는 길은 둘로 갈린다. 퍼듀 쪽은 정확한 범함수가 지킬 조건을 하나씩 채운다. 다른 쪽은 분자 수백 개의 실험값에 숫자를 맞춘다. 2017년에는 범함수 128가지로 원자의 밀도를 계산해, 2000년대부터 에너지는 좋아지는데 밀도는 나빠지는 것이 있다는 지적이 나왔다.[^medv] 답은 맞는데 까닭이 틀린 근사가 생겼다는 것이다. 작은 이온만 보고 내린 결론이라는 반론도 곧 나왔다. <Claim level="disputed" />
+
+</Box>
+
+## 무엇을 고르나
+
+- 결정의 구조와 단단함: PBE나 PBEsol, 요즘은 r²SCAN
+- 띠틈: HSE, 더 정확히는 20장의 방법
+- 분자의 반응: B3LYP나 그 뒤의 혼성 범함수
+- 층으로 된 물질과 분자 결정: 분산력 보정을 더한다(21장)
+
+논문을 읽을 때는 범함수의 이름보다 **그 물질과 그 성질에서 그 범함수가 믿을 만했는지**를 물어야 한다. 31장에서 점검표로 만든다.
+
+<Box kind="dft" title="규소 한 칸 계산서: 범함수를 바꾸면">
+
+| 줄 | 가장 작은 값과 가장 큰 값 |
+|---|---|
+| 격자상수 | 5.385~5.472Å, 1.6% 폭 |
+| 떨림 | 15.1~15.8THz, 5% 폭 |
+| 금속이 되는 압력 | 7.4~14.9GPa, 두 배 폭 |
+
+같은 이론이라도 성질마다 믿을 수 있는 자릿수가 다르다.
+
+</Box>
+
+<Box kind="summary">
+
+1. 사다리의 단은 근사가 보는 재료로 나뉜다. 밀도, 기울기, 운동 에너지 밀도, 찬 궤도, 빈 궤도.
+2. PBE는 2단, SCAN은 3단, B3LYP와 HSE는 4단이다.
+3. 오를수록 대체로 정확하고 비싸지만 모든 성질에서 그렇지는 않다.
+4. 두 상태의 작은 차이를 물을수록 범함수의 차이가 크게 드러난다.
+
+</Box>
+
+<Quiz
+  q="어떤 새 범함수가 자리마다 밀도와 밀도의 기울기, 찬 궤도로 셈한 정확한 교환을 쓴다. 사다리의 몇 단인가?"
+  choices={['1단', '2단', '4단', '3단']}
+  answer={2}
+  why="가장 높은 재료가 단을 정한다. 찬 궤도의 정확한 교환을 섞으면 4단의 혼성 범함수다."
+/>
+
+<Quiz
+  q="두 연구팀이 같은 물질에서 격자상수는 1% 안에서 맞았는데 어느 결정 구조가 안정한지는 반대로 답했다. 가장 그럴듯한 설명은?"
+  choices={['구조 사이의 에너지 차이가 범함수의 차이보다 작을 수 있다', '격자상수가 맞았으니 둘 중 하나는 코드가 고장 났다', '격자상수는 실험값을 넣은 것이라 견줄 수 없다', '안정한 구조가 어느 쪽인지는 밀도범함수이론으로 원리상 구할 수 없다']}
+  answer={0}
+  why="격자상수는 큰 에너지 골짜기의 자리라 잘 맞는다. 구조의 순위는 원자 하나에 수십 meV의 차이를 묻기도 해서 근사에 따라 뒤바뀐다. 원리상으로는 정확한 범함수가 답을 준다."
+/>
+
+[^ladder]: J. P. Perdew, K. Schmidt, "Jacob's ladder of density functional approximations for the exchange-correlation energy", AIP Conference Proceedings 577, 1 (2001). https://doi.org/10.1063/1.1390175
+[^pbe]: J. P. Perdew, K. Burke, M. Ernzerhof, "Generalized Gradient Approximation Made Simple", Physical Review Letters 77, 3865 (1996). https://doi.org/10.1103/PhysRevLett.77.3865
+[^cite]: 캘리포니아대 어바인 화학과(2025-04-15), 네이처의 최다 인용 논문 집계(디멘션스 자료)를 전하는 글: PBE 논문은 전 시대를 통틀어 넷째로 많이 인용됨. https://www.chem.uci.edu/node/25319
+[^scan]: J. Sun, A. Ruzsinszky, J. P. Perdew, Physical Review Letters 115, 036402 (2015), 후속 연구는 arXiv:1511.01089. https://doi.org/10.1103/PhysRevLett.115.036402
+[^becke]: A. D. Becke, "Density-functional thermochemistry. III. The role of exact exchange", Journal of Chemical Physics 98, 5648 (1993). https://doi.org/10.1063/1.464913
+[^hse]: J. Heyd, G. E. Scuseria, M. Ernzerhof, Journal of Chemical Physics 118, 8207 (2003). 2026년의 정리는 arXiv:2609.23225(PBE의 규소 틈 약 0.6eV, 실험 1.17eV). https://doi.org/10.1063/1.1564060
+[^own]: 이 책의 계산: 평면파 · 유사퍼텐셜 · 국소 밀도 근사로 규소를 직접 계산한 값(2026-12-24). 방법과 코드는 부록 E, 근사의 한계는 본문.
+[^epfl]: A. Haxhijaj, S. Riemelmoser, A. Pasquarello, "Lattice dynamics and structural phase stability of group-IV elemental solids with the r²SCAN functional", arXiv:2601.11177 (2026-03 판): 규소의 격자상수 · 진동수 · 전이 압력을 PBE · SCAN · r²SCAN · HSE로 계산한 표와 실험값. https://arxiv.org/abs/2601.11177
+[^medv]: M. G. Medvedev 외, "Density functional theory is straying from the path toward the exact functional", Science 355, 49 (2017). 반론은 K. P. Kepp, Science 356, 496 (2017). https://doi.org/10.1126/science.aah5975

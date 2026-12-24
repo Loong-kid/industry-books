@@ -1,0 +1,76 @@
+---
+// 밀도범함수이론 책: 수소 원자의 시험 파동함수. 조임을 바꿔 에너지의 바닥을 찾는다.
+---
+<div class="sim" id="dfa-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>수소 원자: 에너지를 낮추는 게임</h4>
+  </div>
+  <div class="sim-body">
+    <div class="dfa-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>조임<output id="dfa-s-out"></output><input id="dfa-s" type="range" min="0.3" max="2" step="0.02" value="0.6" /></label>
+      <label>모양(0 뾰족한 지수꼴, 1 둥근 가우스꼴)<output id="dfa-g-out"></output><input id="dfa-g" type="range" min="0" max="1" step="1" value="0" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="왼쪽은 전자가 핵에서 떨어진 거리의 분포, 오른쪽은 조임에 따른 에너지 곡선"><g id="dfa-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>운동 에너지</span><strong id="dfa-t"></strong></div>
+      <div><span>핵이 당기는 에너지</span><strong id="dfa-v"></strong></div>
+      <div><span>합</span><strong id="dfa-e"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"헐거운 구름"에서 조임을 오른쪽으로 밀어 보자. 핵이 당기는 에너지는 내려가는데 운동 에너지가 더 빨리 올라온다.</li>
+      <li>합이 가장 낮은 곳을 찾아보자. 지수꼴은 조임 1.00에서 <strong>−13.6eV</strong>, 실제 수소 원자의 값이다.</li>
+      <li>모양을 가우스꼴로 바꾸고 바닥을 찾아보자. 아무리 맞춰도 −11.5eV쯤에서 멈춘다. 시험 함수가 틀리면 답은 늘 <strong>위쪽으로</strong> 틀린다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 지수꼴은 E = s²/2 − s, 가우스꼴은 E = 0.424s² − 0.849s(하트리). 가우스꼴의 조임은 s = 1에서 바닥이 되도록 눈금을 맞췄다. 핵은 움직이지 않는다고 놓았다.</p>
+</div>
+<style is:global>
+  #dfa-sim svg { width: 100%; height: auto; display: block; }
+  #dfa-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #dfa-sim svg { min-width: 540px; } }
+  #dfa-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #dfa-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #dfa-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #dfa-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #dfa-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('dfa-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('dfa-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['s', 'g'];
+    const box = root.querySelector('.dfa-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['헐거운 구름', [0.5, 0]], ['지나치게 조인 구름', [1.7, 0]], ['정답', [1, 0]], ['가우스꼴의 최선', [1, 1]]]);
+    function upd() {
+      const s = val('s'), G = val('g') === 1, H = 27.2114;
+      const T = (x: number) => (G ? 0.4244 : 0.5) * x * x * H, U = (x: number) => (G ? -0.8488 : -1) * x * H, e = T(s) + U(s);
+      $('s-out').textContent = num(s, 2); $('g-out').textContent = G ? '가우스꼴' : '지수꼴'; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const n = (r: number) => G ? 4 * Math.PI * r * r * (2 * 0.2829 * s * s / Math.PI) ** 1.5 * Math.exp(-2 * 0.2829 * s * s * r * r) : 4 * s ** 3 * r * r * Math.exp(-2 * s * r);
+      const P: number[][] = []; for (let r = 0; r <= 6; r += 0.05) P.push([30 + r * 42, 200 - Math.min(n(r), 1.15) * 145]);
+      add('path', { d: 'M30 200 ' + P.map(([x, y]) => `L${x.toFixed(1)} ${y.toFixed(1)}`).join(' ') + ' L282 200 Z', style: 'fill:var(--accent);opacity:.25' }); poly(P, 'var(--accent)');
+      ax(30, 282, 200); for (let r = 0; r <= 6; r += 2) add('text', { x: 30 + r * 42, y: 217, 'text-anchor': 'middle' }, `${num(r * 0.529, 1)}Å`);
+      add('text', { x: 30, y: 20 }, '핵에서 r만큼 떨어져 있을 확률'); add('text', { x: 156, y: 238, 'text-anchor': 'middle' }, '핵까지의 거리');
+      const X = (x: number) => 350 + (x - 0.3) / 1.7 * 240, Y = (E: number) => 60 - E * 8.5; const Q: number[][] = [];
+      for (let x = 0.3; x <= 2.001; x += 0.02) { const E = T(x) + U(x); if (E < 4) Q.push([X(x), Y(E)]); }
+      poly(Q, 'var(--ink-2)'); ax(350, 590, Y(0)); add('text', { x: 350, y: 20 }, '조임에 따른 에너지');
+      add('line', { x1: 350, x2: 590, y1: Y(-13.6057), y2: Y(-13.6057), style: 'stroke:#d9730d;stroke-dasharray:4 3;stroke-width:1.5' }); add('text', { x: 590, y: Y(-13.6057) + 16, 'text-anchor': 'end' }, '진짜 바닥 −13.6eV');
+      add('circle', { cx: X(s), cy: Y(Math.min(e, 4)), r: 6, style: 'fill:#d9730d' }); add('text', { x: 590, y: Y(0) - 6, 'text-anchor': 'end' }, '0eV');
+      $('t').textContent = `+${num(T(s), 1)}eV`; $('v').textContent = `−${num(-U(s), 1)}eV`; $('e').textContent = `${e < 0 ? '−' : '+'}${num(Math.abs(e), 1)}eV`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

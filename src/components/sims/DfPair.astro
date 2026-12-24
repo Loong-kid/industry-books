@@ -1,0 +1,75 @@
+---
+// 밀도범함수이론 책: 규소 결정의 쌍분포함수를 만든다. 측정 범위, 떨림, 알갱이 크기, 흐트러짐을 바꾼다.
+---
+<div class="sim" id="dfh-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>원자쌍의 거리 지도 만들기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="dfh-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>잰 범위 Qmax(1/Å)<output id="dfh-q-out"></output><input id="dfh-q" type="range" min="6" max="30" step="1" value="25" /></label>
+      <label>원자의 떨림(Å)<output id="dfh-u-out"></output><input id="dfh-u" type="range" min="0.03" max="0.2" step="0.01" value="0.08" /></label>
+      <label>알갱이의 지름(Å)<output id="dfh-d-out"></output><input id="dfh-d" type="range" min="8" max="100" step="2" value="100" /></label>
+      <label>멀수록 쌓이는 흐트러짐<output id="dfh-g-out"></output><input id="dfh-g" type="range" min="0" max="0.6" step="0.05" value="0" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="원자 사이 거리에 따른 쌍분포함수 G(r)"><g id="dfh-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>첫 봉우리의 자리</span><strong id="dfh-a"></strong></div>
+      <div><span>그 거리의 이웃</span><strong id="dfh-n"></strong></div>
+      <div><span>질서가 보이는 거리</span><strong id="dfh-w"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"결정"에서 봉우리를 세어 보자. 첫 봉우리는 2.35Å(이웃 4개), 둘째는 3.84Å(이웃 12개)다.</li>
+      <li>"유리처럼"을 누르자. 첫 봉우리는 그대로인데 먼 봉우리가 사라진다. <strong>이웃은 알지만 먼 자리는 모르는 물질</strong>이다.</li>
+      <li>"나노 알갱이"는 봉우리가 뾰족한 채로 지름에서 끊긴다. 흐트러진 것과 작은 것이 이렇게 갈린다.</li>
+      <li>"결정"에서 잰 범위를 8로 줄여 보자. 봉우리가 뭉개지고 없던 물결이 생긴다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 규소 결정의 이웃 거리에 퍼짐을 주고, 유한한 측정 범위의 효과(사인 함수 겹침)를 넣었다. 알갱이는 공이라고 놓았다. 진짜 비정질 규소의 구조는 이보다 복잡하다.</p>
+</div>
+<style is:global>
+  #dfh-sim svg { width: 100%; height: auto; display: block; }
+  #dfh-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #dfh-sim svg { min-width: 540px; } }
+  #dfh-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #dfh-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #dfh-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #dfh-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #dfh-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('dfh-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('dfh-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['q', 'u', 'd', 'g'];
+    const box = root.querySelector('.dfh-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    const a = 5.431, SHL = new Map<number, number>(); for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) for (let k = -3; k <= 3; k++) for (const f of [[0, 0, 0], [0, .5, .5], [.5, 0, .5], [.5, .5, 0]]) for (const b of [0, .25]) { const r = a * Math.hypot(i + f[0] + b, j + f[1] + b, k + f[2] + b); if (r > 0.1 && r < 13) { const key = Math.round(r * 1000); SHL.set(key, (SHL.get(key) || 0) + 1); } }
+    const S = [...SHL].map(([r, n]) => [r / 1000, n]).sort((x, y) => x[0] - y[0]), rho0 = 8 / a ** 3, dr = 0.04, NR = 325;
+    presets([['결정', [25, 0.08, 100, 0]], ['뜨거운 결정', [25, 0.16, 100, 0]], ['나노 알갱이', [25, 0.08, 14, 0]], ['유리처럼', [25, 0.08, 100, 0.5]], ['짧게 잰 결정', [8, 0.08, 100, 0]]]);
+    function upd() {
+      const q = val('q'), u = val('u'), d = val('d'), gg = val('g'); $('q-out').textContent = num(q); $('u-out').textContent = `${num(u, 2)}Å`; $('d-out').textContent = d === 100 ? '100Å' : `${num(d)}Å`; $('g-out').textContent = num(gg, 2); g.innerHTML = '';
+      const raw = new Array(NR).fill(0); for (let i = 0; i < NR; i++) { const r = i * dr, x = r / d, sh = x < 1 ? 1 - 1.5 * x + 0.5 * x ** 3 : 0; let t = -4 * Math.PI * r * rho0; for (const [c, n] of S) { const s = Math.sqrt(u * u + (gg * Math.max(0, c - 2.36) * 0.55) ** 2); if (Math.abs(r - c) < 5 * s) t += n / c * Math.exp(-0.5 * ((r - c) / s) ** 2) / (s * Math.sqrt(2 * Math.PI)); } const fade = r > 11 ? Math.max(0, (13 - r) / 2) : 1; raw[i] = t * sh * fade; }
+      const G = raw.map((_, i) => { let t = 0; for (let j = 0; j < NR; j++) { const x = (i - j) * dr, y = (i + j) * dr; const s1 = x ? Math.sin(q * x) / x : q, s2 = y ? Math.sin(q * y) / y : q; t += raw[j] * (s1 - s2) * dr / Math.PI; } return t; });
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const X = (r: number) => 30 + (r - 1) * 62, mx = Math.max(...G.slice(30, 260)), Y = (v: number) => 150 - v / Math.max(mx, 4) * 115; const P: number[][] = []; for (let i = 25; i <= 250; i++) P.push([X(i * dr), Math.min(225, Y(G[i]))]);
+      ax(30, 590, Y(0)); for (const [r, n] of S) if (r < 10) add('line', { x1: X(r), x2: X(r), y1: 212, y2: 212 - n * 0.9, style: 'stroke:#d9730d;stroke-width:3' }); poly(P, 'var(--accent)', 2.2);
+      for (let r = 2; r <= 10; r += 2) add('text', { x: X(r), y: 229, 'text-anchor': 'middle' }, `${r}Å`); add('text', { x: 30, y: 18 }, '실선: G(r). 0보다 높으면 평균보다 원자가 많은 거리'); add('text', { x: 30, y: 246 }, '아래 짧은 막대: 완벽한 결정의 이웃 거리와 수');
+      let top = 0, at = 0; for (let i = 50; i < 72; i++) if (G[i] > top) { top = G[i]; at = i * dr; } let last = 0; for (let i = 50; i < 250; i++) if (G[i] > 0.12 * Math.max(mx, 4)) last = i * dr;
+      $('a').textContent = `${num(at, 2)}Å`; $('n').textContent = '4개'; $('w').textContent = last > 9.5 ? '10Å 너머까지' : `${num(last, 1)}Å까지`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>
