@@ -3149,6 +3149,41 @@ export const books: Book[] = [
     ],
   },
   {
+    id: 'biodrug',
+    shelf: '바이오',
+    title: '바이오 의약품 개요',
+    subtitle: '관절염 주사 한 대를 따라가며 배우는 단백질과 유전자 약',
+    lede:
+      '열 방울도 안 되는 맑은 물약에 단백질 40mg이 녹아 있다. 만든 일꾼은 햄스터의 난소에서 온 세포다. 왜 삼키지 못하고 찔러야 하고, 왜 2주에 한 번일까? 말의 피에서 뽑던 해독제가 어떻게 항체 약이 되었고, 단백질 대신 그 주문서를 넣거나 유전자를 고치는 일은 어디까지 왔을까? 지금은 3부 열아홉 장까지 올려 두었고, 만드는 공장과 약값을 다룰 뒷부분은 아직 쓰지 않았다.',
+    status: '3부까지 초고 · 뒷부분 미집필',
+    started: '2026-12-24',
+    parts: [
+      { id: 'p1', label: 'I', title: '살아 있는 공장', blurb: '주사기 한 대, 접힌 사슬, 동물과 사람의 피, 세균, 햄스터 세포' },
+      { id: 'p2', label: 'II', title: '항체', blurb: 'Y자 분자, 쥐에서 사람으로, 휴미라, 2주에 한 번, 개조한 항체, 면역의 신호, 뇌' },
+      { id: 'p3', label: 'III', title: '정보를 약으로', blurb: '백신, mRNA, RNA 간섭, 유전자 치료, 편집, 세포, 혈액제제' },
+      { id: 'ap', label: '부록', title: '연구 장부', blurb: '연표, 확인할 것들' },
+    ],
+    stackTitle: '정보에서 몸까지',
+    stack: [
+      { layer: '세포', who: '살아 있는 세포 자체가 약이 되어 늘어난다', to: 'cellther' },
+      { layer: '유전자', who: '새 사본을 넣거나 글자를 고쳐 쓴다', to: 'genetherapy' },
+      { layer: 'RNA', who: '단백질의 주문서를 보내거나 찢는다', to: 'mrna' },
+      { layer: '항체', who: '과녁 하나를 골라 붙들고 면역을 부른다', to: 'antibody' },
+      { layer: '단백질', who: '다른 세포에게 사람의 단백질을 만들게 한다', to: 'recombinant' },
+    ],
+    thread: {
+      title: '주사기 한 대의 계산서',
+      text:
+        '"아달리무맙 40mg 한 대에서 무엇까지 셈할 수 있는가?" 이 질문을 장마다 들고 다닌다. 분자의 수, 세포가 하루에 만드는 양, 핏속 농도, 한 해에 맞는 무게를 한 줄씩 채운다.',
+    },
+    keyNumbers: [
+      { value: '45', unit: '%', label: '미국 약값 지출에서 바이오 의약품이 차지한 몫(1장).', source: '바이오시밀러 공백 분석', asOf: '2023', level: 'reference' },
+      { value: '67.2', unit: '%', label: '아달리무맙 40mg으로 증상이 20% 넘게 나아진 류마티스 환자. 가짜약은 14.5%다(8장).', source: 'ARMADA(2003)', asOf: '2003', level: 'peer' },
+      { value: '2', unit: '주', label: '아달리무맙의 반감기. 항체를 되살리는 수용체 덕분이다(9장).', source: '휴미라 설명서', asOf: '2026-12', level: 'official' },
+      { value: '1.54', unit: '억 명', label: '50년 동안 어린이 예방접종이 구한 것으로 추산되는 목숨(13장).', source: 'Lancet 2024', asOf: '1974~2024', level: 'peer' },
+    ],
+  },
+  {
     id: 'cancer',
     shelf: '바이오',
     title: '암 치료제의 역사',
