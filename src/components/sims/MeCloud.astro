@@ -1,0 +1,83 @@
+---
+// 해석역학 책: 위상공간의 얼룩이 흐르는 모습과 넓이.
+---
+<div class="sim" id="mej-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>얼룩은 늘어나도 넓이는 그대로</h4>
+  </div>
+  <div class="sim-body">
+    <div class="mej-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>시간(초)<output id="mej-t-out"></output><input id="mej-t" type="range" min="0" max="25" step="0.05" value="0" /></label>
+      <label>공기 저항 γ (1/초)<output id="mej-c-out"></output><input id="mej-c" type="range" min="0" max="0.5" step="0.01" value="0" /></label>
+    </div>
+    <button type="button" class="me-play" id="mej-play" aria-pressed="false">움직이기</button>
+    <div class="srs-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="각도와 운동량의 평면에서 늘어나는 얼룩"><g id="mej-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>얼룩의 넓이</span><strong id="mej-a"></strong></div>
+      <div><span>처음의 몇 %</span><strong id="mej-r"></strong></div>
+      <div><span>얼룩의 둘레</span><strong id="mej-l"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>움직이기를 누르자. 바깥쪽이 안쪽보다 늦게 돌아(큰 진폭의 주기가 길다) 얼룩이 소용돌이로 감긴다. 넓이 칸을 보자.</li>
+      <li>25초의 얼룩을 멀리서 흐릿하게 보면 고리 전체가 고르게 찬 것처럼 보인다. <strong>섞임</strong>이다.</li>
+      <li>"공기 있음"에서는 넓이가 줄어 가운데로 빨려 든다. 25초면 처음이 어디였는지 알 수 없다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 얼룩의 가장자리에 점 1,600개를 놓고 하나씩 진자의 방정식으로 옮겨 넓이를 잰다. 아주 가늘게 늘어나면 점이 모자라 넓이가 조금 어긋난다.</p>
+</div>
+<style is:global>
+  #mej-sim svg { width: 100%; height: auto; display: block; }
+  #mej-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #mej-sim svg { min-width: 540px; } }
+  #mej-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #mej-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #mej-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #mej-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #mej-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #mej-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('mej-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('mej-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['t', 'c'];
+    const box = root.querySelector('.mej-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['처음', [0, 0]], ['4초', [4, 0]], ['25초', [25, 0]], ['공기 있음', [12, 0.2]]]);
+    let kc = -1, S: number[][] = [], ct = 0;
+    function upd() {
+      const t = val('t'), c = val('c'), h = 0.01, N = 1600;
+      if (c !== kc || t < ct - 1e-9 || !S.length) { kc = c; ct = 0; S = []; for (let i = 0; i <= N; i++) { const u = i / N * 2 * Math.PI; S.push([1.25 + 0.32 * Math.cos(u), 1 * Math.sin(u)]); } }
+      const n = Math.round((t - ct) / h), f = Math.exp(-c * h / 2); if (n > 0) { for (const s of S) { let x = s[0], p = s[1]; for (let i = 0; i < n; i++) { p = (p - h / 2 * 9.8 * Math.sin(x)) * f; x += h * p; p = p * f - h / 2 * 9.8 * Math.sin(x); } s[0] = x; s[1] = p; } ct += n * h; }
+      $('t-out').textContent = `${num(t, 1)}초`; $('c-out').textContent = num(c, 2); g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const rod = (x: number, y: number, x2: number, y2: number, c: string, r = 9, w = 2.2) => { add('line', { x1: x, y1: y, x2, y2, style: `stroke:${c};stroke-width:${w}` }); add('circle', { cx: x2, cy: y2, r, style: `fill:${c}` }); };
+      const X = (x: number) => 310 + x / Math.PI * 280, Y = (y: number) => 140 - y * 20.5; const sep = (s: number) => { const P: number[][] = []; for (let x = -Math.PI; x <= 3.1416; x += 0.05) P.push([X(x), Y(s * 2 * Math.sqrt(9.8) * Math.cos(x / 2))]); poly(P, 'var(--ink-3)', 1.4, '6 3'); }; sep(1); sep(-1);
+      add('line', { x1: 30, x2: 590, y1: 140, y2: 140, style: 'stroke:var(--line)' }); add('line', { x1: 310, x2: 310, y1: 8, y2: 272, style: 'stroke:var(--line)' });
+      const e: number[][] = []; for (let i = 0; i <= 60; i++) { const u = i / 60 * 2 * Math.PI; e.push([X(1.25 + 0.32 * Math.cos(u)), Y(Math.sin(u))]); } poly(e, '#d9730d', 1.6, '4 3');
+      add('path', { d: 'M' + S.map(([x, p]) => `${X(x).toFixed(1)} ${Y(p).toFixed(1)}`).join(' L') + ' Z', style: 'fill:var(--accent);fill-opacity:.45;stroke:var(--accent);stroke-width:1' });
+      let A = 0, l = 0; for (let i = 0; i < N; i++) { const [a, b] = S[i], [d, q] = S[i + 1]; A += a * q - d * b; l += Math.hypot(d - a, q - b); } A = Math.abs(A) / 2;
+      for (const d of [-180, -90, 0, 90, 180]) tx(X(d * Math.PI / 180), 290, `${d < 0 ? '−' : ''}${Math.abs(d)}°`, 'middle'); tx(318, 48, '운동량'); tx(16, 18, '주황 점선: 처음의 얼룩'); tx(604, 18, '회색 점선: 분리선', 'end'); 
+      $('a').textContent = `${num(A, 3)}J·s`; $('r').textContent = `${num(A / (Math.PI * 0.32) * 100, 0)}%`; $('l').textContent = `처음의 ${num(l / 4.4, 1)}배`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+    const pb = $('play'), ts = $('t') as HTMLInputElement; let run = 0, last = 0;
+    const stop = () => { cancelAnimationFrame(run); run = 0; pb.textContent = '움직이기'; pb.setAttribute('aria-pressed', 'false'); };
+    const tick = (now: number) => { let v = +ts.value + (now - last) / 1000 * 2; last = now; if (v >= +ts.max) { ts.value = ts.max; upd(); stop(); return; } ts.value = String(v); upd(); run = requestAnimationFrame(tick); };
+    pb.addEventListener('click', () => { if (run) { stop(); return; } if (+ts.value >= +ts.max) ts.value = ts.min; last = performance.now(); pb.textContent = '멈추기'; pb.setAttribute('aria-pressed', 'true'); run = requestAnimationFrame(tick); });
+    ts.addEventListener('pointerdown', () => { if (run) stop(); });
+  }
+</script>

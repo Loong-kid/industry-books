@@ -1,0 +1,83 @@
+---
+// 해석역학 책: 아주 조금 다르게 놓은 이중 진자 둘.
+---
+<div class="sim" id="mel-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>쌍둥이 이중 진자</h4>
+  </div>
+  <div class="sim-body">
+    <div class="mel-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>놓는 각도(°)<output id="mel-a-out"></output><input id="mel-a" type="range" min="5" max="170" step="1" value="120" /></label>
+      <label>처음 차이(10의 거듭제곱, 라디안)<output id="mel-d-out"></output><input id="mel-d" type="range" min="-9" max="-2" step="1" value="-6" /></label>
+      <label>시간(초)<output id="mel-t-out"></output><input id="mel-t" type="range" min="0" max="25" step="0.02" value="0" /></label>
+    </div>
+    <button type="button" class="me-play" id="mel-play" aria-pressed="false">움직이기</button>
+    <div class="srs-scroll"><svg viewBox="0 0 620 290" role="img" aria-label="왼쪽은 겹쳐 그린 두 이중 진자, 오른쪽은 차이가 자라는 곡선"><g id="mel-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>지금의 차이</span><strong id="mel-g"></strong></div>
+      <div><span>0.1rad을 넘는 때</span><strong id="mel-w"></strong></div>
+      <div><span>판정</span><strong id="mel-j"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"120°"를 움직여 보자. 10초쯤까지 하나로 보이다가 갑자기 둘이 된다. 갑자기가 아니다. 오른쪽에서는 처음부터 고르게 오르고 있었다.</li>
+      <li>처음 차이를 10분의 1로 줄여 보자. 갈라지는 때가 얼마 늦어지지 않는다. 1,000분의 1로 줄인 "훨씬 비슷하게"에서도 4초를 벌 뿐이다.</li>
+      <li>"작게"에서는 차이가 자라지 않는다. <strong>같은 진자인데 얼마나 크게 흔드느냐가 카오스를 가른다.</strong></li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 막대 둘은 1m, 추 둘은 1kg이고 마찰이 없다. 0.004초 걸음의 4차 룽게-쿠타 방법으로 풀었다. 갈라진 뒤의 낱낱의 모습은 계산법에 따라서도 달라지니 믿지 말자.</p>
+</div>
+<style is:global>
+  #mel-sim svg { width: 100%; height: auto; display: block; }
+  #mel-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #mel-sim svg { min-width: 540px; } }
+  #mel-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #mel-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #mel-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #mel-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #mel-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #mel-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('mel-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('mel-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['a', 'd', 't'];
+    const box = root.querySelector('.mel-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['120°', [120, -6, 0]], ['훨씬 비슷하게', [120, -9, 0]], ['작게', [15, -6, 0]], ['60°', [60, -6, 0]]]);
+    const F = ([a, b, u, v]: number[]) => { const d = a - b, s = Math.sin(d), c = Math.cos(d), D = 2 - c * c; return [u, v, (-19.6 * Math.sin(a) + 9.8 * Math.sin(b) * c - s * (v * v + u * u * c)) / D, (2 * s * (u * u + 9.8 * Math.cos(a)) + s * v * v * c) / D]; };
+    const st = (y: number[], h: number) => { const m = (z: number[], k: number) => y.map((q, i) => q + k * z[i]), a = F(y), b = F(m(a, h / 2)), c = F(m(b, h / 2)), d = F(m(c, h)); return y.map((q, i) => q + h / 6 * (a[i] + 2 * b[i] + 2 * c[i] + d[i])); };
+    let key = '', A: number[][] = [], B: number[][] = [], G: number[] = [];
+    function upd() {
+      const a = val('a') * Math.PI / 180, d = val('d'), t = val('t'), k = `${a},${d}`;
+      if (k !== key) { key = k; let y = [a, a, 0, 0], z = [a + 10 ** d, a, 0, 0]; A = [y]; B = [z]; G = [10 ** d]; for (let i = 1; i <= 6250; i++) { y = st(y, 0.004); z = st(z, 0.004); A.push(y); B.push(z); G.push(Math.hypot(y[0] - z[0], y[1] - z[1])); } }
+      $('a-out').textContent = `${num(val('a'))}°`; $('d-out').textContent = `10의 ${num(d).replace('-', '−')}제곱`; $('t-out').textContent = `${num(t, 2)}초`; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const rod = (x: number, y: number, x2: number, y2: number, c: string, r = 9, w = 2.2) => { add('line', { x1: x, y1: y, x2, y2, style: `stroke:${c};stroke-width:${w}` }); add('circle', { cx: x2, cy: y2, r, style: `fill:${c}` }); };
+      const i = Math.min(6250, Math.round(t / 0.004)), cx = 140, cy = 145, l = 60, dr = (y: number[], c: string, w: number, r: number) => { const x1 = cx + l * Math.sin(y[0]), y1 = cy + l * Math.cos(y[0]); rod(cx, cy, x1, y1, c, r, w); rod(x1, y1, x1 + l * Math.sin(y[1]), y1 + l * Math.cos(y[1]), c, r, w); };
+      const tr: number[][] = []; for (let j = Math.max(0, i - 400); j <= i; j += 4) tr.push([cx + l * (Math.sin(A[j][0]) + Math.sin(A[j][1])), cy + l * (Math.cos(A[j][0]) + Math.cos(A[j][1]))]); if (tr.length > 1) poly(tr, 'var(--ink-3)', 1); dr(B[i], '#d9730d', 5, 10); dr(A[i], 'var(--accent)', 2.2, 6.5); tx(cx, 284, '파랑과 주황, 처음은 거의 같다', 'middle');
+      const X = (s: number) => 330 + s * 10.4, Y = (v: number) => 40 + (1.5 - Math.log10(Math.max(v, 1e-10))) * 18.5; ax(330, 590, 250); const P: number[][] = []; for (let j = 0; j <= 6250; j += 15) P.push([X(j * 0.004), Math.min(250, Y(G[j]))]); poly(P, 'var(--accent)', 1.8);
+      add('line', { x1: 330, x2: 590, y1: Y(0.1), y2: Y(0.1), style: 'stroke:#d9730d;stroke-dasharray:5 3;stroke-width:1.5' }); tx(334, Y(0.1) - 5, '눈에 보이는 차이'); add('circle', { cx: X(t), cy: Math.min(250, Y(G[i])), r: 6, style: 'fill:var(--ink)' }); tx(330, 20, '두 진자의 각의 차이', 'start', 'big'); for (const e of [0, -3, -6, -9]) tx(319, Y(10 ** e) + 4, e ? `10⁻${'⁰¹²³⁴⁵⁶⁷⁸⁹'[-e]}` : '1', 'end'); for (let s = 0; s <= 25; s += 5) tx(X(s), 267, `${s}초`, 'middle');
+      const c = G.findIndex((v) => v > 0.1), q = G[i]; $('g').textContent = q >= 0.01 ? `${num(q, 2)}rad` : `10의 ${num(Math.log10(q), 1).replace('-', '−')}제곱`; $('w').textContent = c < 0 ? '25초 안에는 없다' : `${num(c * 0.004, 1)}초`; $('j').textContent = c < 0 ? '예측할 수 있다' : '카오스';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+    const pb = $('play'), ts = $('t') as HTMLInputElement; let run = 0, last = 0;
+    const stop = () => { cancelAnimationFrame(run); run = 0; pb.textContent = '움직이기'; pb.setAttribute('aria-pressed', 'false'); };
+    const tick = (now: number) => { let v = +ts.value + (now - last) / 1000 * 1; last = now; if (v >= +ts.max) { ts.value = ts.max; upd(); stop(); return; } ts.value = String(v); upd(); run = requestAnimationFrame(tick); };
+    pb.addEventListener('click', () => { if (run) { stop(); return; } if (+ts.value >= +ts.max) ts.value = ts.min; last = performance.now(); pb.textContent = '멈추기'; pb.setAttribute('aria-pressed', 'true'); run = requestAnimationFrame(tick); });
+    ts.addEventListener('pointerdown', () => { if (run) stop(); });
+  }
+</script>

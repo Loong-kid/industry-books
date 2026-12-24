@@ -1,0 +1,126 @@
+---
+title: "푸아송 괄호"
+part: p5
+order: 23
+question: "디랙은 일요일 산책길에 무엇을 떠올렸나?"
+goals:
+  - "푸아송 괄호를 셈한다"
+  - "시간 변화와 보존량을 괄호로 적는다"
+  - "양자역학의 교환자와 견준다"
+status: draft
+updated: 2026-12-24
+---
+
+위상공간의 어떤 양 $f(q,p)$든 시간에 따라 어떻게 변하는지 물어보자. 연쇄법칙에 해밀턴의 방정식을 넣으면
+
+$$
+\frac{df}{dt}=\frac{\partial f}{\partial q}\frac{\partial H}{\partial p}-\frac{\partial f}{\partial p}\frac{\partial H}{\partial q}
+$$
+
+이다. 오른쪽의 꼴에 이름을 붙인다.
+
+$$
+\{f,g\}=\sum_i\Big(\frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i}-\frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}\Big)
+$$
+
+이것이 <Term en="Poisson bracket" tip="위상공간의 두 양에서 새 양을 만드는 셈. 한 양이 다른 양의 흐름을 따라 얼마나 변하는지를 말한다">푸아송 괄호</Term>다. 역학 전체가 한 줄이 된다.
+
+$$
+\boxed{\ \frac{df}{dt}=\{f,H\}\ }
+$$
+
+## 괄호로 읽는 물리
+
+**보존된다**는 말은 $\{f,H\}=0$이다. 미분방정식을 풀 필요 없이 미분 몇 번으로 확인된다.
+
+**가장 기본이 되는 괄호**는 $\{q,p\}=1$이다. 자리와 운동량이 짝이라는 말의 정확한 뜻이다. 좌표를 어떻게 바꾸든 이 관계만 지키면 해밀턴의 방정식은 꼴이 그대로다(24장).
+
+**괄호는 흐름이다.** $\{f,H\}$가 $f$를 시간의 흐름으로 옮겼을 때의 변화라면, $\{f,p\}=\partial f/\partial q$는 $f$를 자리의 방향으로 옮겼을 때의 변화다. 운동량은 옮김을 만들고, 각운동량은 돌림을 만들고, 해밀토니안은 시간을 흐르게 한다. 뇌터의 정리가 한눈에 보인다. $\{Q,H\}=0$은 "$H$의 흐름에서 $Q$가 안 변한다"와 "$Q$의 흐름에서 $H$가 안 변한다"를 **동시에** 말한다. 앞은 보존이고 뒤는 대칭이다.
+
+## 1925년의 산책
+
+1925년 하이젠베르크가 원자를 다루는 이상한 셈을 내놓았다. 곱하는 순서를 바꾸면 답이 달랐다. 스물세 살의 디랙은 그 차이 $AB-BA$에 골몰했다. 어느 일요일 산책길에 푸아송 괄호가 떠올랐다. 자세한 꼴이 기억나지 않았는데 도서관은 닫혀 있었다. 다음 날 아침 문이 열리자마자 확인했다.[^walk] 그해 11월에 낸 논문의 핵심이 이것이다.[^dirac25] <Claim level="peer" />
+
+$$
+\{f,g\}\quad\longrightarrow\quad\frac{1}{i\hbar}\big(\hat f\hat g-\hat g\hat f\big)
+$$
+
+$\{q,p\}=1$은 $\hat q\hat p-\hat p\hat q=i\hbar$가 된다. $df/dt=\{f,H\}$는 하이젠베르크의 운동 방정식이 된다. 고전역학의 뼈대가 그대로 남고, 곱하는 순서만 새로 문제가 되었다.
+
+<Box kind="check" title="만능 사전은 아니다">
+
+이 바꿔치기가 모든 양에 어긋남 없이 통하지는 않는다. $q^2p^2$처럼 곱이 길어지면 어떤 순서로 놓을지에 따라 $\hbar^2$만큼 다른 답이 나온다. 고전역학에서 양자역학이 **증명되는** 것이 아니라 짐작의 길잡이가 되는 것이다.
+
+</Box>
+
+<Solve title="괄호 셈하기">
+
+용수철 $H=\dfrac{p^2}{2m}+\tfrac12m\omega^2x^2$에서 $\{x,H\}$, $\{p,H\}$, $\{xp,H\}$를 구하라.
+
+<Fold t="힌트">
+
+곱의 규칙 $\{fg,h\}=f\{g,h\}+\{f,h\}g$를 쓰면 빠르다.
+
+</Fold>
+
+<Fold t="풀이">
+
+$\{x,H\}=\partial H/\partial p=p/m$, $\{p,H\}=-m\omega^2x$. 따라서 $\{xp,H\}=x(-m\omega^2x)+\frac pm p$.
+
+</Fold>
+
+<Fold t="답">
+
+$\{xp,H\}=\dfrac{p^2}m-m\omega^2x^2=2T-2V$. 한 주기를 평균하면 $xp$는 제자리로 돌아오니 왼쪽 평균은 0이다. 그래서 용수철에서는 $T$와 $V$의 평균이 같다. 7장에서 작은 진자의 한 주기 작용이 0이라던 까닭이다. 이것이 비리얼 정리의 가장 쉬운 꼴이다.
+
+</Fold>
+
+</Solve>
+
+<Solve title="각운동량끼리의 괄호">
+
+$L_x=yp_z-zp_y$, $L_y=zp_x-xp_z$일 때 $\{L_x,L_y\}$를 구하라.
+
+<Fold t="풀이">
+
+짝이 맞는 것은 $z$와 $p_z$뿐이다. $\frac{\partial L_x}{\partial z}\frac{\partial L_y}{\partial p_z}-\frac{\partial L_x}{\partial p_z}\frac{\partial L_y}{\partial z}=(-p_y)(-x)-(y)(p_x)$
+
+</Fold>
+
+<Fold t="답">
+
+$xp_y-yp_x=L_z$. 양자역학에서는 $[\hat L_x,\hat L_y]=i\hbar\hat L_z$가 된다. 스핀까지 이어지는 식이 고전역학에 이미 있다. $L_x$와 $L_y$가 보존되면 $L_z$도 보존된다는 것도 바로 나온다.
+
+</Fold>
+
+</Solve>
+
+<Box kind="pend" title="진자 하나 계산서: 진자의 괄호">
+
+| 줄 | 값 |
+|---|---|
+| 각도와 각운동량 | 1 |
+| 각도와 H | 각속도 |
+| 각운동량과 H | −mgL sinθ, 돌림힘 |
+| H와 H | 0. 에너지는 보존된다 |
+
+</Box>
+
+<Box kind="summary">
+
+1. 어떤 양의 시간 변화든 H와의 괄호로 셈한다.
+2. H와의 괄호가 0이면 보존된다.
+3. 대칭과 보존은 같은 괄호를 앞뒤로 읽은 것이다.
+4. 괄호를 교환자로 바꾸면 양자역학의 뼈대가 된다. 다만 증명이 아니라 길잡이다.
+
+</Box>
+
+<Quiz
+  q="어떤 양 A와 B가 모두 보존된다. 괄호의 성질에서 바로 나오는 것은?"
+  choices={['H가 A와 B의 합이다', 'A와 B의 괄호는 언제나 0이다', 'A와 B는 같은 양이다', 'A와 B의 괄호도 보존된다']}
+  answer={3}
+  why="보존량 둘의 괄호는 또 보존량이다. 야코비 항등식에서 나온다. 각운동량의 두 성분에서 셋째가 나온 것이 그 예다. 언제나 0인 것은 아니다."
+/>
+
+[^walk]: M. Fowler(버지니아대), "Interlude: a Bit of History of Quantum Mechanics": 디랙이 뒤에 떠올린 일요일 산책. 날짜는 9월과 10월로 갈린다. https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Graduate_Classical_Mechanics_(Fowler)/07%3A_Time_Evolution_in_Phase_Space-__Poisson_Brackets_and_Constants_of_the_Motion/7.02%3A_Interlude_-_a_Bit_of_History_of_Quantum_Mechanics
+[^dirac25]: P. A. M. Dirac, "The Fundamental Equations of Quantum Mechanics", Proceedings of the Royal Society A 109, 642 (1925). https://doi.org/10.1098/rspa.1925.0150

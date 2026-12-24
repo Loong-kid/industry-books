@@ -20,6 +20,7 @@
 | 수학 | [선형대수학](https://loong-kid.github.io/industry-books/linalg/) | 화살표 하나에서 AI의 행렬 곱까지 |
 | 수학 | [군과 체](https://loong-kid.github.io/industry-books/galois/) | 대칭의 대수에서 5차 방정식의 불가능성까지 |
 | 수학 | [집합론](https://loong-kid.github.io/industry-books/sets/) | 무한을 세는 법에서 증명할 수 없는 질문까지 |
+| 물리 | [해석역학](https://loong-kid.github.io/industry-books/mechanics/) | 진자 하나로 배우는 라그랑주와 해밀턴의 역학 |
 | 물리 | [밀도범함수이론](https://loong-kid.github.io/industry-books/dft/) | 파동함수에서 전자밀도로, 규소 한 칸으로 따라가는 길 |
 | 바이오 | [홀로토모그래피](https://loong-kid.github.io/industry-books/holotomo/) | 렌즈 한 알에서 살아 있는 세포의 3D 굴절률 지도까지 |
 | 반도체 | [화합물 반도체](https://loong-kid.github.io/industry-books/compound/) | 실리콘이 못 하는 일에서 실리콘 대 화합물 계산서까지 |

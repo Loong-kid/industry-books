@@ -1,0 +1,125 @@
+---
+title: "물결로 본 역학"
+part: p5
+order: 25
+question: "입자의 길에 수직인 물결이 있다면?"
+goals:
+  - "해밀턴-야코비 방정식을 얻는다"
+  - "빛과 입자의 비유를 말한다"
+  - "슈뢰딩거 방정식이 어디서 왔는지 안다"
+status: draft
+updated: 2026-12-24
+---
+
+빛에는 두 얼굴이 있다. 광선으로 그릴 수도 있고 물결의 마루로 그릴 수도 있다. 광선은 마루에 수직이다. 해밀턴은 빛을 연구하던 사람이었다. 그는 입자의 길을 광선으로 보면 거기에도 마루가 있어야 한다고 생각했다.
+
+## 도착점의 함수
+
+한 점에서 출발해 $(q,t)$에 닿는 실제 운동의 작용을 $S(q,t)$라 하자. 7장에서는 길을 바꿔 가며 견주었지만, 이제는 실제 길만 놓고 **도착점**을 옮긴다. 그러면
+
+$$
+p=\frac{\partial S}{\partial q},\qquad H\Big(q,\frac{\partial S}{\partial q}\Big)+\frac{\partial S}{\partial t}=0
+$$
+
+이다. 둘째가 <Term en="Hamilton-Jacobi equation" tip="작용을 도착점과 시각의 함수로 보았을 때 만족하는 편미분방정식. 역학 전체를 함수 하나에 담는다">해밀턴-야코비 방정식</Term>이다. 역학 전체가 함수 하나에 담겼다.
+
+<Fold t="중간 단계: 두 식이 나오는 까닭">
+
+6장에서 끝점을 못 박아 버렸던 항을 살린다. 도착 자리를 $\delta q$ 옮기면 적분 부분은 실제 길이라 0이고 끝점의 항 $\frac{\partial L}{\partial\dot q}\delta q=p\,\delta q$만 남는다. 그래서 $\partial S/\partial q=p$. 길을 따라가면 $\frac{dS}{dt}=L$인데 $\frac{dS}{dt}=\frac{\partial S}{\partial t}+p\dot q$이기도 하다. 빼면 $\frac{\partial S}{\partial t}=L-p\dot q=-H$다.
+
+</Fold>
+
+
+$\mathbf p=\nabla S$를 그림으로 보자. $S$가 같은 값인 면을 그으면 입자의 길은 언제나 그 면에 수직이다. **마루와 광선이다.**
+
+<MechFigure mode="wave" />
+
+## 비유의 끝까지
+
+| 빛 | 역학 |
+|---|---|
+| 광선 | 입자의 길 |
+| 물결의 마루 | 작용이 같은 면 |
+| 가장 빠른 길(페르마) | 작용이 멈추는 길 |
+| 굴절률 | 운동량의 크기 √(2m(E−V)) |
+| 파장이 짧을 때만 광선이 맞다 | ? |
+
+마지막 줄의 물음표를 해밀턴은 채우지 않았다. 채울 까닭이 없었다. 역학이 틀렸다는 실험이 없었으니까. 90여 년 뒤 드브로이가 입자에 파장 $\lambda=h/p$를 붙였고, 1926년 슈뢰딩거가 물었다. 광선의 광학이 파동 광학의 어림이라면, **역학은 어떤 파동 이론의 어림인가?**[^schro] <Claim level="peer" />
+
+답을 짐작해 보자. 물결의 위상이 $S/\hbar$라고 놓는다. $\psi=e^{iS/\hbar}$. 그러면 $-i\hbar\frac{\partial\psi}{\partial x}=\frac{\partial S}{\partial x}\psi=p\,\psi$이고 $i\hbar\frac{\partial\psi}{\partial t}=-\frac{\partial S}{\partial t}\psi=H\psi$다. $H=p^2/2m+V$에서 $p$ 자리에 미분을 넣으면
+
+$$
+i\hbar\frac{\partial\psi}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2}+V\psi
+$$
+
+이다. 슈뢰딩거의 방정식이다. 이것은 증명이 아니라 잘 고른 짐작이다. 옳은지는 수소 원자의 스펙트럼이 판정했다.
+
+<Solve title="거꾸로 가 보기">
+
+$\psi=e^{iS/\hbar}$를 슈뢰딩거 방정식에 넣어 $S$의 방정식을 구하라. 해밀턴-야코비 방정식과 무엇이 다른가?
+
+<Fold t="풀이">
+
+$\psi''=\Big(\frac{iS''}\hbar-\frac{S'^2}{\hbar^2}\Big)\psi$를 넣고 $\psi$로 나눈다.
+
+</Fold>
+
+<Fold t="답">
+
+$$
+\frac{\partial S}{\partial t}+\frac{S'^2}{2m}+V=\frac{i\hbar}{2m}S''
+$$
+
+왼쪽은 해밀턴-야코비이고 오른쪽이 새로 붙었다. $\hbar$가 0이거나 운동량이 파장 하나 안에서 거의 안 바뀌면 오른쪽을 버릴 수 있다. **고전역학은 짧은 파장의 광선 광학이다.**
+
+</Fold>
+
+</Solve>
+
+<Solve title="자유로운 입자의 작용">
+
+원점에서 $t=0$에 떠나 시각 $t$에 $x$에 닿는 자유 입자의 $S$를 구하고 두 식을 확인하라.
+
+<Fold t="답">
+
+빠르기가 $x/t$이니 $S=\dfrac{mx^2}{2t}$. $\partial S/\partial x=mx/t=p$, $-\partial S/\partial t=mx^2/2t^2=E$. 맞다.
+
+</Fold>
+
+</Solve>
+
+<Box kind="pend" title="진자 하나 계산서: 진자의 물결">
+
+| 줄 | 값 |
+|---|---|
+| 맨 아래에서의 운동량 | 3.13kg·m/s |
+| 드브로이 파장 | 2.1 × 10⁻³⁴m |
+| 원자의 지름과 견주면 | 약 5 × 10²³분의 1 |
+| 물결이 보이나 | 광선으로 충분하다 |
+
+</Box>
+
+<Box kind="summary">
+
+1. 작용을 도착점의 함수로 보면 미분이 운동량과 에너지다.
+2. 입자의 길은 작용이 같은 면에 수직이다. 광선과 마루처럼.
+3. 위상을 S/ħ로 놓으면 슈뢰딩거 방정식이 짐작된다.
+4. 고전역학은 파장이 아주 짧을 때의 어림이다.
+
+</Box>
+
+<Quiz
+  q="광학에서 광선만으로 충분한 때와 역학에서 고전역학으로 충분한 때의 공통된 조건은?"
+  choices={['파장이 다루는 크기보다 훨씬 짧다', '빠르기가 빛보다 훨씬 느리다', '에너지가 보존된다', '힘이 거리의 제곱에 반비례한다']}
+  answer={0}
+  why="파장이 짧으면 마루 하나하나를 볼 필요가 없고 수직인 선만 따라가면 된다. 빛보다 느린지는 상대성이론이 필요한지를 가르는 다른 물음이다."
+/>
+
+<Quiz
+  q="이 장에서 슈뢰딩거 방정식을 얻은 과정의 성격은?"
+  choices={['고전역학에서 논리만으로 이끌어 낸 증명', '실험 자료에 곡선을 맞춘 결과', '어림하면 고전역학이 되도록 고른 짐작', '푸아송 괄호의 정의를 다시 적은 것']}
+  answer={2}
+  why="짧은 파장에서 해밀턴-야코비로 돌아가는 파동 방정식은 하나만이 아니다. 가장 간단한 것을 골랐고, 옳은지는 원자의 스펙트럼이 말해 주었다."
+/>
+
+[^schro]: E. Schrödinger, "Quantisierung als Eigenwertproblem (Zweite Mitteilung)", Annalen der Physik 79, 489 (1926): 해밀턴의 광학-역학 비유에서 파동역학으로. https://doi.org/10.1002/andp.19263840602

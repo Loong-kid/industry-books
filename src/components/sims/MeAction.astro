@@ -1,0 +1,75 @@
+---
+// 해석역학 책: 던진 공의 길을 바꿔 가며 작용을 셈한다.
+---
+<div class="sim" id="mec-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>공의 길에 점수 매기기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="mec-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>손을 떠나는 빠르기(m/s)<output id="mec-a-out"></output><input id="mec-a" type="range" min="0" max="10" step="0.1" value="4.9" /></label>
+      <label>길의 흔들림(m)<output id="mec-b-out"></output><input id="mec-b" type="range" min="-0.6" max="0.6" step="0.01" value="0" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 280" role="img" aria-label="왼쪽은 시간에 따른 공의 높이, 오른쪽은 떠나는 빠르기에 따른 작용"><g id="mec-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>운동 에너지의 몫</span><strong id="mec-k"></strong></div>
+      <div><span>위치 에너지의 몫(뺀다)</span><strong id="mec-v"></strong></div>
+      <div><span>작용 S</span><strong id="mec-s"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"실제의 공"에서 떠나는 빠르기를 조금 바꿔 보자. 4.9에서 0.1을 바꿔도 작용은 거의 그대로다. 이것이 <strong>멈춤</strong>이다.</li>
+      <li>"손에 그대로"에서는 두 몫이 모두 0이다. 조금 던지면 작용이 내려간다. 높은 곳에 머무는 덕이다.</li>
+      <li>흔들림을 넣어 보자. 왼쪽으로 흔들든 오른쪽으로 흔들든 작용은 는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 1kg 공, 1초 뒤 같은 자리. 길은 포물선에 사인 한 굽이를 더한 것으로만 바꾼다. 실제로는 모든 모양의 길을 견줘야 한다.</p>
+</div>
+<style is:global>
+  #mec-sim svg { width: 100%; height: auto; display: block; }
+  #mec-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #mec-sim svg { min-width: 540px; } }
+  #mec-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #mec-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #mec-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #mec-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #mec-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #mec-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('mec-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('mec-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['a', 'b'];
+    const box = root.querySelector('.mec-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['실제의 공', [4.9, 0]], ['손에 그대로', [0, 0]], ['너무 높이', [9, 0]], ['비틀거린 길', [4.9, 0.3]]]);
+    function upd() {
+      const a = val('a'), b = val('b'), K = a * a / 6 + Math.PI ** 2 * b * b, V = 9.8 * a / 6, S = K - V, S0 = -9.8 * 9.8 / 24;
+      $('a-out').textContent = `${num(a, 1)}m/s`; $('b-out').textContent = `${num(b, 2)}m`; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const rod = (x: number, y: number, x2: number, y2: number, c: string, r = 9, w = 2.2) => { add('line', { x1: x, y1: y, x2, y2, style: `stroke:${c};stroke-width:${w}` }); add('circle', { cx: x2, cy: y2, r, style: `fill:${c}` }); };
+      const X = (t: number) => 45 + t * 240, Y = (x: number) => 205 - x * 62, f = (t: number) => a * t * (1 - t) + b * Math.sin(2 * Math.PI * t);
+      const P: number[][] = [], Q: number[][] = []; for (let i = 0; i <= 80; i++) { const t = i / 80; P.push([X(t), Y(f(t))]); Q.push([X(t), Y(4.9 * t * (1 - t))]); }
+      ax(45, 285, Y(0)); poly(Q, '#d9730d', 1.8, '5 3'); poly(P, 'var(--accent)', 2.8); add('circle', { cx: X(0), cy: Y(0), r: 5, style: 'fill:var(--ink)' }); add('circle', { cx: X(1), cy: Y(0), r: 5, style: 'fill:var(--ink)' });
+      tx(45, 20, '높이', 'start', 'big'); tx(X(0), 262, '0초', 'middle'); tx(X(1), 262, '1초', 'middle'); tx(X(0.5), 262, '주황 점선: 실제의 공', 'middle'); tx(40, Y(1) + 4, '1m', 'end'); tx(40, Y(2) + 4, '2m', 'end');
+      const U = (x: number) => 355 + x * 23, W = (s: number) => 100 - s * 19; ax(355, 585, W(0)); const R: number[][] = []; for (let x = 0; x <= 10; x += 0.1) R.push([U(x), W((x * x - 9.8 * x) / 6)]); poly(R, 'var(--ink-3)', 1.8);
+      tx(355, 20, '작용 S', 'start', 'big'); tx(350, W(0) + 4, '0', 'end'); tx(350, W(-4) + 4, '−4', 'end'); for (const x of [0, 5, 10]) tx(U(x), 215, `${x}`, 'middle'); tx(470, 238, '떠나는 빠르기(m/s)', 'middle');
+      add('line', { x1: U(4.9), x2: U(4.9), y1: W(S0), y2: 200, style: 'stroke:#d9730d;stroke-dasharray:4 3' }); add('circle', { cx: U(a), cy: Math.max(28, W(S)), r: 7, style: 'fill:var(--accent)' });
+      const n = (x: number) => `${x < -0.005 ? '−' : ''}${num(Math.abs(x), 2)}J·s`; $('k').textContent = n(K); $('v').textContent = n(V); $('s').textContent = n(S) + (S - S0 < 0.004 ? ' (바닥)' : '');
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

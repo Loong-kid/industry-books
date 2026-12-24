@@ -1,0 +1,62 @@
+---
+title: "수학 도구"
+part: ap
+order: 101
+question: "가물가물한 수학을 어디서 다시 보나?"
+goals:
+  - "편미분과 연쇄법칙을 되살린다"
+  - "자주 쓰는 미분방정식의 답을 안다"
+status: draft
+updated: 2026-12-24
+---
+
+본문에서 쓴 수학만 모았다. 막힐 때 펴는 자리다.
+
+## 편미분과 연쇄법칙
+
+$f(x,y)$에서 $\partial f/\partial x$는 $y$를 붙잡고 $x$만 움직인 기울기다. 전체의 작은 변화는 $df=\frac{\partial f}{\partial x}dx+\frac{\partial f}{\partial y}dy$다. $x$와 $y$가 모두 시간에 따라 변하면
+
+$$
+\frac{df}{dt}=\frac{\partial f}{\partial x}\dot x+\frac{\partial f}{\partial y}\dot y+\frac{\partial f}{\partial t}
+$$
+
+이다. $\partial f/\partial t$는 식에 $t$가 직접 적힌 몫, $df/dt$는 모두 합친 변화다. 이 둘을 가르는 것이 18장에서 중요하다.
+
+## 부분적분
+
+$$
+\int_a^bu\,v'\,dx=\big[uv\big]_a^b-\int_a^bu'v\,dx
+$$
+
+미분을 한쪽에서 다른 쪽으로 옮기고 부호를 바꾸는 요령이다. 6장에서 한 번, 27장에서 두 번 쓴다.
+
+## 테일러 전개
+
+$$
+f(x_0+\varepsilon)=f(x_0)+f'(x_0)\varepsilon+\tfrac12f''(x_0)\varepsilon^2+\cdots
+$$
+
+자주 쓰는 것: $\sin\varepsilon\approx\varepsilon-\varepsilon^3/6$, $\cos\varepsilon\approx1-\varepsilon^2/2+\varepsilon^4/24$, $(1+\varepsilon)^n\approx1+n\varepsilon$. $\varepsilon$는 라디안이다.
+
+## 네 가지 미분방정식
+
+| 방정식 | 답 | 만나는 곳 |
+|---|---|---|
+| $\ddot x=-\omega^2x$ | $\cos\omega t$, $\sin\omega t$ | 골짜기 바닥 |
+| $\ddot x=+\kappa^2x$ | $e^{\kappa t}$, $e^{-\kappa t}$ | 언덕 꼭대기 |
+| $\dot x=-\gamma x$ | $e^{-\gamma t}$ | 사그라짐 |
+| $\ddot x+\gamma\dot x+\omega^2x=0$ | $e^{-\gamma t/2}\cos\omega't$ | 마찰이 있는 진동 |
+
+앞의 둘은 부호 하나 차이다. $e^{i\omega t}=\cos\omega t+i\sin\omega t$를 쓰면 둘이 하나로 묶인다. 상수를 곱한 답들의 합도 답이다.
+
+## 벡터의 곱
+
+$\mathbf a\cdot\mathbf b=ab\cos\theta$는 나란한 만큼, $\lvert\mathbf a\times\mathbf b\rvert=ab\sin\theta$는 직각인 만큼이다. $\boldsymbol\Omega\times\mathbf r$은 축 둘레로 도는 점의 속도다. $\mathbf v\cdot(\boldsymbol\Omega\times\mathbf v)=0$이라 코리올리 힘은 일을 하지 않는다.
+
+## 행렬과 고유값
+
+$\mathbf A\mathbf v=\lambda\mathbf v$인 방향이 고유벡터, 배율이 고유값이다. $\det(\mathbf A-\lambda\mathbf I)=0$으로 찾는다. 대칭 행렬의 고유벡터는 서로 직각이다. 자세한 것은 [「선형대수학」](../../linalg/eigen/)에 있다.
+
+## 곡선의 넓이
+
+다각형의 꼭짓점을 차례로 $(x_i,y_i)$라 하면 넓이는 $\tfrac12\big\lvert\sum(x_iy_{i+1}-x_{i+1}y_i)\big\rvert$이다. 22장의 얼룩의 넓이를 이 식으로 쟀다.

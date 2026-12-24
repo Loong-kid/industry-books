@@ -1,0 +1,78 @@
+---
+// 해석역학 책: 원자 사슬의 분산 관계와 원자의 움직임.
+---
+<div class="sim" id="meg-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>원자의 줄을 흔들기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="meg-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>파수 k (π/a의 배)<output id="meg-k-out"></output><input id="meg-k" type="range" min="0.02" max="2" step="0.01" value="0.2" /></label>
+      <label>무거운 원자와 가벼운 원자의 질량비<output id="meg-m-out"></output><input id="meg-m" type="range" min="1" max="5" step="0.1" value="1" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 290" role="img" aria-label="위는 벗어난 원자의 줄, 아래는 분산 관계"><g id="meg-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>진동수(가벼운 원자만일 때의 최고의 배)</span><strong id="meg-w"></strong></div>
+      <div><span>파장(원자 간격의 배)</span><strong id="meg-l"></strong></div>
+      <div><span>이름</span><strong id="meg-j"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"소리"에서 k를 0.02까지 줄여 보자. 이웃한 원자가 거의 함께 움직이고 진동수는 k에 비례한다.</li>
+      <li>"가장 짧은 파동"은 k = 1이다. 이웃끼리 정반대다. k를 1.8로 올려 보자. 회색 물결은 촘촘해지는데 원자의 자리는 <strong>k = 0.2일 때와 같다</strong>.</li>
+      <li>"두 종류"에서 k를 0.5 둘레로 옮겨 보자. 곡선이 끊긴 곳이 틈이다. 질량비를 1로 되돌리면 틈이 닫힌다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 한 줄로 선 원자가 이웃하고만 용수철로 이어져 있다. 알아보기 쉽게 세로로 벗어난 것처럼 그렸다. 실제 결정은 방향이 셋이고 먼 이웃의 힘도 있다.</p>
+</div>
+<style is:global>
+  #meg-sim svg { width: 100%; height: auto; display: block; }
+  #meg-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #meg-sim svg { min-width: 540px; } }
+  #meg-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #meg-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #meg-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #meg-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #meg-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #meg-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('meg-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('meg-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['k', 'm'];
+    const box = root.querySelector('.meg-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['소리', [0.2, 1]], ['가장 짧은 파동', [1, 1]], ['더 짧은 파동?', [1.8, 1]], ['두 종류: 음향', [0.4, 3]], ['두 종류: 광학', [0.6, 3]]]);
+    function upd() {
+      const k = val('k'), M = val('m'), two = M > 1.001, ka = k * Math.PI;
+      const W = (q: number, up: boolean) => { const s = 1 + 1 / M, d = Math.sqrt(Math.max(0, s * s - 4 * Math.sin(q) ** 2 / M)); return Math.sqrt(Math.max(0, up ? s + d : s - d)) / 2; };
+      const red = k > 1 ? 2 - k : k, up = red > 0.5, w = two ? W(ka, up) : Math.abs(Math.sin(ka / 2));
+      $('k-out').textContent = `${num(k, 2)}`; $('m-out').textContent = two ? `${num(M, 1)} : 1` : '한 종류'; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const rod = (x: number, y: number, x2: number, y2: number, c: string, r = 9, w = 2.2) => { add('line', { x1: x, y1: y, x2, y2, style: `stroke:${c};stroke-width:${w}` }); add('circle', { cx: x2, cy: y2, r, style: `fill:${c}` }); };
+      let A = 1, B = 1; if (two) { const c = Math.cos(ka), d = 2 - M * 4 * w * w; if (Math.abs(d) > 1e-6) { A = 2 * c / d; const z = Math.max(1, Math.abs(A)); B = 1 / z; A = A / z; } else { A = 1; B = Math.abs(c) < 1e-6 ? 0 : 0; } if (red === 0.5) { A = up ? 0 : 1; B = up ? 1 : 0; } }
+      if (!two) { const P: number[][] = []; for (let x = -0.4; x <= 14.4; x += 0.02) P.push([30 + x * 40, 62 - 24 * Math.cos(ka * x)]); poly(P, 'var(--ink-3)', 1.1); }
+      ax(14, 606, 62); let pr: number[] | null = null; for (let i = 0; i <= 14; i++) { const h = two && i % 2 === 0, y = 62 - 24 * (h ? A : B) * Math.cos(ka * i), x = 30 + i * 40; if (pr) add('line', { x1: pr[0], y1: pr[1], x2: x, y2: y, style: 'stroke:var(--accent);stroke-width:1.4' }); pr = [x, y]; }
+      for (let i = 0; i <= 14; i++) { const h = two && i % 2 === 0, y = 62 - 24 * (h ? A : B) * Math.cos(ka * i); add('circle', { cx: 30 + i * 40, cy: y, r: h ? 10 : 6.5, style: h ? 'fill:#d9730d' : 'fill:var(--accent)' }); }
+      const X = (q: number) => 90 + q * 230, Y = (v: number) => 252 - v * 112; ax(90, 550, 252); add('line', { x1: 90, x2: 90, y1: 126, y2: 252, style: 'stroke:var(--ink-3)' });
+      if (!two) { const P: number[][] = []; for (let q = 0; q <= 2.001; q += 0.01) P.push([X(q), Y(Math.abs(Math.sin(q * Math.PI / 2)))]); poly(P, 'var(--accent)', 2.4); }
+      else for (const u of [false, true]) { const P: number[][] = []; for (let q = 0; q <= 2.001; q += 0.01) P.push([X(q), Y(W(q * Math.PI, u))]); poly(P, u ? '#d9730d' : 'var(--accent)', 2.4); tx(556, Y(W(0, u)) + 4, u ? '광학' : '음향'); }
+      add('line', { x1: X(1), x2: X(1), y1: 126, y2: 252, style: 'stroke:var(--ink-3);stroke-dasharray:3 3' }); add('circle', { cx: X(k), cy: Y(w), r: 7, style: 'fill:var(--ink)' }); for (const q of [0, 0.5, 1, 1.5, 2]) tx(X(q), 269, q ? `${num(q, 1)}` : '0', 'middle'); tx(320, 286, '파수 k (π/a의 배). 세로 점선 너머는 같은 움직임의 되풀이', 'middle'); tx(84, 132, 'ω', 'end', 'big');
+      $('w').textContent = num(w, 3); $('l').textContent = num(2 / k, 1); $('j').textContent = two ? (up ? '광학 가지' : '음향 가지') : k > 1 ? `k = ${num(2 - k, 2)}와 같은 움직임` : k < 0.3 ? '소리' : k > 0.95 ? '서 있는 파동' : '짧은 파동';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

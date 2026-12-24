@@ -1,0 +1,75 @@
+---
+// 해석역학 책: 흔들리는 진자의 길이를 줄이며 에너지와 진동수의 비를 본다.
+---
+<div class="sim" id="mek-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>실을 당겨 올리기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="mek-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>줄이는 데 걸리는 시간<output id="mek-s-out"></output><input id="mek-s" type="range" min="-1.7" max="1.5" step="0.02" value="1.3" /></label>
+      <label>당기기 시작하는 때(한 주기의 몫)<output id="mek-h-out"></output><input id="mek-h" type="range" min="0" max="1" step="0.01" value="0" /></label>
+      <label>마지막 길이(m)<output id="mek-l-out"></output><input id="mek-l" type="range" min="0.3" max="1" step="0.01" value="0.5" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="위는 실의 길이, 아래는 시간에 따른 각도"><g id="mek-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>에너지</span><strong id="mek-e"></strong></div>
+      <div><span>진동수</span><strong id="mek-w"></strong></div>
+      <div><span>에너지 ÷ 진동수</span><strong id="mek-j"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"천천히"에서 시작하는 때를 이리저리 바꿔 보자. 셋째 칸은 거의 꿈쩍하지 않는다.</li>
+      <li>"확 당김"에서 시작하는 때를 바꿔 보자. 이번에는 0.36배에서 2.8배까지 널뛴다. <strong>언제 당겼는지를 기억한다.</strong></li>
+      <li>"천천히"에서 마지막 길이를 0.3m로 줄이자. 에너지와 진동수가 함께 1.8배가 된다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 10°에서 놓은 1m 진자의 길이를 고른 빠르기로 줄인다. 에너지는 흔들리는 몫만 셌고 추를 들어 올린 일은 뺐다.</p>
+</div>
+<style is:global>
+  #mek-sim svg { width: 100%; height: auto; display: block; }
+  #mek-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #mek-sim svg { min-width: 540px; } }
+  #mek-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #mek-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #mek-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #mek-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #mek-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #mek-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('mek-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('mek-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['s', 'h', 'l'];
+    const box = root.querySelector('.mek-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['천천히', [1.3, 0, 0.5]], ['조금 서두름', [0.3, 0, 0.5]], ['확 당김: 맨 끝에서', [-1.7, 0, 0.5]], ['확 당김: 맨 아래에서', [-1.7, 0.25, 0.5]]]);
+    function upd() {
+      const T = 10 ** val('s'), L1 = val('l'), P0 = 2 * Math.PI / Math.sqrt(9.8), st = val('h') * P0 * 1.0019, end = Math.max(st + T + 3, 6), h = Math.min(0.002, T / 40);
+      $('s-out').textContent = `${num(T, T < 1 ? 2 : 1)}초`; $('h-out').textContent = num(val('h'), 2); $('l-out').textContent = `${num(L1, 2)}m`; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const rod = (x: number, y: number, x2: number, y2: number, c: string, r = 9, w = 2.2) => { add('line', { x1: x, y1: y, x2, y2, style: `stroke:${c};stroke-width:${w}` }); add('circle', { cx: x2, cy: y2, r, style: `fill:${c}` }); };
+      const len = (t: number) => 1 + (L1 - 1) * Math.min(1, Math.max(0, (t - st) / T)), a0 = 10 * Math.PI / 180, X = (t: number) => 60 + t / end * 530, Y = (a: number) => 175 - a * 180 / Math.PI * 2.1, Z = (l: number) => 74 - l * 46;
+      let th = a0, p = 0, t = 0, e = 0; const A: number[][] = [], B: number[][] = [], n = Math.ceil(end / h), st1 = Math.max(1, Math.floor(n / 1500));
+      for (let i = 0; i <= n; i++) { if (i % st1 === 0) { A.push([X(t), Y(th)]); B.push([X(t), Z(len(t))]); } const l = len(t); p -= h / 2 * 9.8 * l * Math.sin(th); const m = len(t + h / 2); th += h * p / (m * m); t += h; const q = len(t); p -= h / 2 * 9.8 * q * Math.sin(th); }
+      const l = len(t); e = p * p / 2 / (l * l) + 9.8 * l * (1 - Math.cos(th)); const E0 = 9.8 * (1 - Math.cos(a0)), re = e / E0, rw = Math.sqrt(1 / L1);
+      add('rect', { x: X(st), y: 22, width: Math.max(1.5, X(Math.min(end, st + T)) - X(st)), height: 218, style: 'fill:#d9730d;opacity:.12' }); ax(60, 590, 74); ax(60, 590, 175); poly(B, '#d9730d', 2.4); poly(A, 'var(--accent)', 1.6);
+      tx(54, Z(1) + 4, '1m', 'end'); tx(54, 78, '0', 'end'); tx(54, Y(10 * Math.PI / 180) + 4, '10°', 'end'); tx(54, 179, '0°', 'end'); tx(60, 16, '주황: 실의 길이, 파랑: 각도, 칠한 곳: 당기는 동안'); tx(60, 258, '0초', 'middle'); tx(590, 258, `${num(end, 0)}초`, 'middle');
+      $('e').textContent = `${num(re, 2)}배`; $('w').textContent = `${num(rw, 2)}배`; $('j').textContent = `${num(re / rw, 3)}배`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

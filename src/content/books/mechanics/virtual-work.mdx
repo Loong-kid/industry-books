@@ -1,0 +1,131 @@
+---
+title: "힘이 사라지는 까닭"
+part: p2
+order: 8
+question: "장력을 한 번도 쓰지 않았는데 왜 답이 맞나?"
+goals:
+  - "가상 변위와 실제 이동을 가른다"
+  - "구속력이 셈에서 빠지는 까닭을 말한다"
+  - "라그랑주가 걸어간 길을 따라간다"
+status: draft
+updated: 2026-12-24
+---
+
+7장의 방법에는 장력이 없다. $V$에 넣은 것은 중력뿐이다. 빠뜨려도 되는 까닭을 확인하지 않으면 찜찜하다. 작용의 원리가 자리 잡기 전에 라그랑주는 이 길로 왔다.
+
+## 상상 속의 한 걸음
+
+지금 이 순간 시간을 멈추고, 묶는 조건을 어기지 않는 방향으로 아주 조금 옮겨 본다. 이것이 <Term en="Virtual displacement" tip="시간을 멈춘 채 묶는 조건을 지키며 상상으로 옮긴 아주 작은 이동. δr로 적는다">가상 변위</Term> $\delta\mathbf r$이다. 진짜로 움직인 것이 아니라 "갈 수 있는 방향"을 묻는 것이다.
+
+진자의 추가 갈 수 있는 방향은 접선뿐이다. 장력은 실의 방향이라 직각이다. 그래서 장력이 하는 가상의 일은 0이다.
+
+<MechFigure mode="virtual" />
+
+이것은 우연이 아니다. 매끈한 면, 단단한 막대, 못 박힌 축. **길을 막기만 하는 힘은 갈 수 있는 방향으로는 일을 하지 않는다.** 마찰은 다르다. 갈 수 있는 방향을 거슬러 일을 한다. 그래서 17장에서 따로 다룬다.
+
+## 정지에서 운동으로
+
+지레의 원리를 이렇게 말할 수 있다. 평형이면 어떤 가상 변위에서도 힘들이 하는 일의 합이 0이다. 달랑베르는 이것을 운동으로 넓혔다. 가속하는 물체에 $-m\mathbf a$를 힘처럼 더하면 평형과 똑같이 다룰 수 있다.
+
+$$
+\sum_i(\mathbf F_i-m_i\mathbf a_i)\cdot\delta\mathbf r_i=0
+$$
+
+구속력은 이미 빠졌으니 $\mathbf F$에는 중력 같은 힘만 남는다. 1788년 라그랑주는 이 한 줄에서 출발해 모든 역학을 이끌어 냈다.[^lag] 여기서 자리를 일반화 좌표로 바꾸면 7장의 방정식이 그대로 나온다.
+
+<Fold t="중간 단계: 달랑베르에서 라그랑주로">
+
+입자 하나, 좌표 하나로 해 보자. $\delta\mathbf r=\frac{\partial\mathbf r}{\partial q}\delta q$다. 힘 쪽은 $\mathbf F\cdot\frac{\partial\mathbf r}{\partial q}=-\frac{\partial V}{\partial q}$다. 가속도 쪽은
+
+$$
+m\ddot{\mathbf r}\cdot\frac{\partial\mathbf r}{\partial q}=\frac{d}{dt}\Big(m\dot{\mathbf r}\cdot\frac{\partial\mathbf r}{\partial q}\Big)-m\dot{\mathbf r}\cdot\frac{d}{dt}\frac{\partial\mathbf r}{\partial q}
+$$
+
+이다. 두 가지 사실을 쓴다. $\frac{\partial\mathbf r}{\partial q}=\frac{\partial\dot{\mathbf r}}{\partial\dot q}$, 그리고 $\frac{d}{dt}\frac{\partial\mathbf r}{\partial q}=\frac{\partial\dot{\mathbf r}}{\partial q}$. 그러면 오른쪽은 $\frac{d}{dt}\frac{\partial T}{\partial\dot q}-\frac{\partial T}{\partial q}$가 된다. 힘 쪽과 같다고 놓고 $V$가 $\dot q$와 관계없음을 쓰면 $\frac{d}{dt}\frac{\partial L}{\partial\dot q}=\frac{\partial L}{\partial q}$이다.
+
+</Fold>
+
+
+## 두 길이 만난다
+
+하나는 "길 전체의 작용이 멈춘다"고 말하고, 하나는 "순간마다 가상의 일이 0이다"라고 말한다. 앞은 짧고 아름답고 장으로 넓히기 쉽다. 뒤는 왜 구속력을 잊어도 되는지, 마찰은 왜 안 되는지를 알려 준다.
+
+이 방법의 다른 쪽 얼굴도 있다. 일반화 좌표에 대응하는 "힘"을 이렇게 정한다.
+
+$$
+Q=\mathbf F\cdot\frac{\partial\mathbf r}{\partial q}
+$$
+
+좌표가 길이면 $Q$는 힘이고, 각도면 돌림힘이다. 좌표와 $Q$를 곱하면 언제나 에너지가 된다. 부피와 압력, 변형과 응력의 짝도 같은 구조다.
+
+<Solve title="지레를 힘 없이">
+
+받침에서 $a$만큼 떨어진 곳에 $M$, 반대쪽 $b$만큼 떨어진 곳에 $m$이 있다. 받침이 떠받치는 힘을 쓰지 않고 평형 조건을 구하라.
+
+<Fold t="힌트">
+
+지레를 아주 작은 각 $\delta\varphi$만큼 돌려 본다.
+
+</Fold>
+
+<Fold t="답">
+
+$M$은 $a\,\delta\varphi$ 내려가고 $m$은 $b\,\delta\varphi$ 올라간다. 일의 합 $Mga\,\delta\varphi-mgb\,\delta\varphi=0$에서 $Ma=mb$. 받침의 힘은 움직이지 않는 점에 걸려 있어 처음부터 나오지 않는다.
+
+</Fold>
+
+</Solve>
+
+<Solve title="사다리">
+
+길이 $\ell$, 무게 $W$인 사다리가 매끈한 벽에 기대 있고, 매끈한 바닥에서 아래 끝을 가로 힘 $F$로 밀어 버틴다. 사다리가 바닥과 이루는 각이 $\varphi$일 때 $F$는?
+
+<Fold t="풀이">
+
+무게 중심의 높이는 $\frac\ell2\sin\varphi$, 아래 끝과 벽의 거리는 $\ell\cos\varphi$다. 각을 $\delta\varphi$ 바꾸면 무게가 하는 일은 $-W\frac\ell2\cos\varphi\,\delta\varphi$, 벽 쪽으로 미는 $F$가 하는 일은 $F\ell\sin\varphi\,\delta\varphi$다.
+
+</Fold>
+
+<Fold t="답">
+
+합이 0이니 $F=\frac{W}{2\tan\varphi}$다. 벽과 바닥이 떠받치는 힘 둘은 쓰지 않았다.
+
+</Fold>
+
+</Solve>
+
+<Box kind="pend" title="진자 하나 계산서: 쓰지 않은 힘">
+
+| 줄 | 값 |
+|---|---|
+| 장력이 갈 수 있는 방향으로 하는 일 | 0 |
+| 라그랑지언에 넣은 힘 | 중력 하나(위치 에너지로) |
+| 각도에 대응하는 일반화 힘 | −mgL sinθ, 돌림힘 |
+| 60°에서의 크기 | 8.49N·m |
+
+</Box>
+
+<Box kind="summary">
+
+1. 가상 변위는 시간을 멈추고 갈 수 있는 방향으로 옮겨 보는 상상이다.
+2. 길을 막기만 하는 힘은 갈 수 있는 방향으로 일을 하지 않아 셈에서 빠진다.
+3. 달랑베르의 원리를 일반화 좌표로 적으면 라그랑주의 방정식이 된다.
+4. 마찰은 갈 수 있는 방향으로 일을 하므로 이 덕을 보지 못한다.
+
+</Box>
+
+<Quiz
+  q="다음 가운데 라그랑지언을 세울 때 저절로 빠지지 않는 힘은?"
+  choices={['매끈한 철사가 구슬을 붙드는 힘', '단단한 막대가 두 추를 붙드는 힘', '못 박힌 축이 바퀴를 떠받치는 힘', '거친 바닥이 상자를 막는 힘']}
+  answer={3}
+  why="미끄럼 마찰은 상자가 갈 수 있는 방향의 반대로 일을 한다. 나머지는 갈 수 없는 방향으로만 민다."
+/>
+
+<Quiz
+  q="어떤 계에서 부피를 일반화 좌표로 골랐다. 이에 대응하는 일반화 힘의 정체는?"
+  choices={['부피가 늘어나는 빠르기', '압력', '온도', '질량']}
+  answer={1}
+  why="좌표와 일반화 힘을 곱하면 에너지가 되어야 한다. 부피에 압력을 곱하면 에너지다."
+/>
+
+[^lag]: J.-L. Lagrange, "Méchanique analitique" (1788). 그림이 없다는 머리말의 소개와 번역은 MacTutor. https://mathshistory.st-andrews.ac.uk/Extras/Lagrange_Analytical_Mechanics/

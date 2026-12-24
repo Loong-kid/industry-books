@@ -1,0 +1,78 @@
+---
+// 해석역학 책: 도는 고리에 꿴 구슬의 유효 퍼텐셜과 평형각.
+---
+<div class="sim" id="med-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>고리를 돌리면 골짜기가 갈라진다</h4>
+  </div>
+  <div class="sim-body">
+    <div class="med-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>1초에 도는 바퀴 수<output id="med-f-out"></output><input id="med-f" type="range" min="0" max="1.5" step="0.01" value="0.3" /></label>
+      <label>고리의 반지름(m)<output id="med-r-out"></output><input id="med-r" type="range" min="0.2" max="2" step="0.1" value="1" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="고리와 구슬, 유효 퍼텐셜, 도는 빠르기에 따른 평형각"><g id="med-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>문턱</span><strong id="med-c"></strong></div>
+      <div><span>구슬이 머무는 각</span><strong id="med-a"></strong></div>
+      <div><span>살짝 건드렸을 때의 주기</span><strong id="med-p"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"천천히"에서 바퀴 수를 0.49까지 올려 보자. 구슬은 꿈쩍도 하지 않는데 떨리는 주기만 자꾸 길어진다.</li>
+      <li>0.50이면 문턱(0.498)을 막 넘어 골짜기가 둘로 갈라진다. 0.51에서 벌써 17°다. <strong>제곱근으로 자라기 때문</strong>이다.</li>
+      <li>"빠르게"에서 반지름을 줄여 보자. 작은 고리는 더 빨리 돌려야 갈라진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 마찰이 없고 고리를 일정한 빠르기로 돌린다고 놓았다. 실제 구슬은 마찰 때문에 문턱을 조금 넘어서야 움직인다.</p>
+</div>
+<style is:global>
+  #med-sim svg { width: 100%; height: auto; display: block; }
+  #med-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #med-sim svg { min-width: 540px; } }
+  #med-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #med-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #med-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #med-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #med-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #med-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('med-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('med-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['f', 'r'];
+    const box = root.querySelector('.med-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['천천히', [0.3, 1]], ['문턱 바로 위', [0.52, 1]], ['1초에 한 바퀴', [1, 1]], ['빠르게', [1.5, 1]]]);
+    function upd() {
+      const f = val('f'), R = val('r'), w = 2 * Math.PI * f, wc = Math.sqrt(9.8 / R), s = (w / wc) ** 2, th = s > 1 ? Math.acos(1 / s) : 0;
+      $('f-out').textContent = `${num(f, 2)}바퀴`; $('r-out').textContent = `${num(R, 1)}m`; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const rod = (x: number, y: number, x2: number, y2: number, c: string, r = 9, w = 2.2) => { add('line', { x1: x, y1: y, x2, y2, style: `stroke:${c};stroke-width:${w}` }); add('circle', { cx: x2, cy: y2, r, style: `fill:${c}` }); };
+      const cx = 95, cy = 130, l = 72; add('line', { x1: cx, x2: cx, y1: 34, y2: 226, style: 'stroke:var(--ink-3);stroke-dasharray:5 4' }); add('circle', { cx, cy, r: l, style: 'fill:none;stroke:var(--ink-2);stroke-width:2.5' });
+      if (th) add('circle', { cx: cx - l * Math.sin(th), cy: cy + l * Math.cos(th), r: 8, style: 'fill:var(--bg);stroke:#d9730d;stroke-width:2' }); add('circle', { cx: cx + l * Math.sin(th), cy: cy + l * Math.cos(th), r: 9, style: 'fill:#d9730d' });
+      tx(cx, 22, '고리', 'middle', 'big'); tx(cx, 250, th ? '빈 동그라미: 다른 쪽 골짜기' : '맨 아래가 골짜기', 'middle');
+      const V = (x: number) => -Math.cos(x) - s / 2 * Math.sin(x) ** 2, X = (x: number) => 300 + x / Math.PI * 105; let lo = 9, hi = -9; for (let x = -2.2; x <= 2.2; x += 0.02) { lo = Math.min(lo, V(x)); hi = Math.max(hi, V(x)); }
+      const Y = (v: number) => 210 - (v - lo) / (hi - lo) * 160; const P: number[][] = []; for (let x = -2.2; x <= 2.201; x += 0.02) P.push([X(x), Y(V(x))]); poly(P, 'var(--accent)', 2.6);
+      tx(300, 22, '유효 퍼텐셜', 'middle', 'big'); ax(226, 374, 222); for (const d of [-90, 0, 90]) tx(X(d * Math.PI / 180), 240, `${d < 0 ? '−' : ''}${Math.abs(d)}°`, 'middle'); add('circle', { cx: X(th), cy: Y(V(th)) - 7, r: 7, style: 'fill:#d9730d' }); if (th) add('circle', { cx: X(-th), cy: Y(V(th)) - 7, r: 6, style: 'fill:var(--bg);stroke:#d9730d;stroke-width:2' });
+      const U = (x: number) => 440 + x * 105, Z = (d: number) => 125 - d * 0.95, A: number[][] = [], B: number[][] = [], fc = wc / 2 / Math.PI; for (let x = fc; x <= 1.5; x += 0.004) { const d = Math.acos(Math.min(1, (fc / x) ** 2)) * 180 / Math.PI; A.push([U(x), Z(d)]); B.push([U(x), Z(-d)]); }
+      poly([[U(0), Z(0)], [U(Math.min(fc, 1.5)), Z(0)]], 'var(--accent)', 2.6); if (fc < 1.5) { poly([[U(fc), Z(0)], [U(1.5), Z(0)]], 'var(--ink-3)', 1.6, '4 3'); poly(A, 'var(--accent)', 2.6); poly(B, 'var(--accent)', 2.6); }
+      add('circle', { cx: U(f), cy: Z(th * 180 / Math.PI), r: 6, style: 'fill:#d9730d' }); tx(518, 22, '머무는 각', 'middle', 'big'); for (const x of [0, 0.5, 1, 1.5]) tx(U(x), 240, num(x, 1), 'middle'); tx(518, 258, '1초에 도는 바퀴 수', 'middle'); tx(434, Z(80) + 4, '80°', 'end'); tx(434, Z(0) + 4, '0°', 'end');
+      $('c').textContent = `1초에 ${num(fc, 2)}바퀴`; $('a').textContent = th ? `±${num(th * 180 / Math.PI, 1)}°` : '0° (맨 아래)';
+      const o = s > 1 ? w * Math.sin(th) : Math.sqrt(Math.max(0, wc * wc - w * w)); $('p').textContent = o < 0.05 ? '거의 끝없이' : `${num(2 * Math.PI / o, 2)}초`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

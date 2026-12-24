@@ -1,0 +1,239 @@
+---
+title: "졸업 문제"
+part: p6
+order: 30
+question: "다음 책으로 넘어가도 될까?"
+goals:
+  - "책 전체를 손으로 써 본다"
+  - "약한 곳을 찾아 돌아간다"
+status: draft
+updated: 2026-12-24
+---
+
+열 문제다. 책을 덮고 종이에 푼다. 하루에 다 풀 필요는 없다. 풀이는 다 쓴 다음에 펼친다.
+
+**넘어가는 기준**: 1~6번을 힌트 없이 풀고, 7~10번 가운데 둘을 힌트만 보고 풀었으면 다음 책으로 가도 좋다. 막힌 문제에는 돌아갈 장을 적어 두었다. 셈의 실수는 괜찮다. **무엇부터 할지 몰랐다면** 그 장으로 돌아가자.
+
+## 기본
+
+<Solve title="1. 움직이는 매단 점">
+
+길이 $L$인 진자를 매단 점이 가로로 일정한 가속도 $a$로 움직인다. 운동 방정식과 평형각을 구하라. (4 · 9장)
+
+<Fold t="힌트">
+
+추의 자리는 $x=\tfrac12at^2+L\sin\theta$, $y=-L\cos\theta$다.
+
+</Fold>
+
+<Fold t="풀이">
+
+$T=\tfrac12m(a^2t^2+2atL\dot\theta\cos\theta+L^2\dot\theta^2)$. $\frac{d}{dt}\frac{\partial L}{\partial\dot\theta}=mL^2\ddot\theta+maL\cos\theta-matL\dot\theta\sin\theta$이고, 오른쪽의 $\partial L/\partial\theta$에도 $-matL\dot\theta\sin\theta$가 있어 지워진다.
+
+</Fold>
+
+<Fold t="답">
+
+$L\ddot\theta=-g\sin\theta-a\cos\theta$. 평형각은 $\tan\theta=-a/g$, 뒤로 기운다. 가속하는 버스의 손잡이다. 중력이 비스듬해진 것과 구별되지 않는다.
+
+</Fold>
+
+</Solve>
+
+<Solve title="2. 포물선 철사의 구슬">
+
+$z=\tfrac12cx^2$ 모양의 매끈한 철사에 구슬이 꿰어 있다. $L$을 적고 작은 떨림의 진동수를 구하라. (3 · 9장)
+
+<Fold t="답">
+
+$L=\tfrac12m(1+c^2x^2)\dot x^2-\tfrac12mgcx^2$. 작은 떨림에서는 $c^2x^2$을 버려 $\omega=\sqrt{gc}$. 관성이 자리에 따라 달라지는 예다.
+
+</Fold>
+
+</Solve>
+
+<Solve title="3. 원기둥이 비탈을 구른다">
+
+반지름 $r$, 질량 $m$인 꽉 찬 원기둥이 기울기 $\alpha$의 비탈을 미끄러지지 않고 구른다. 가속도와, 비탈이 거는 마찰력을 구하라. (4 · 10장)
+
+<Fold t="힌트">
+
+구르는 조건 $\dot s=r\dot\varphi$는 여기서 자리의 조건 $s=r\varphi$로 바뀐다. 마찰력은 승수로 되찾는다.
+
+</Fold>
+
+<Fold t="풀이">
+
+$$
+\mathcal L=\tfrac12m\dot s^2+\tfrac14mr^2\dot\varphi^2+mgs\sin\alpha+\lambda(s-r\varphi)
+$$
+
+$s$에 대해서는 $m\ddot s=mg\sin\alpha+\lambda$, $\varphi$에 대해서는 $\tfrac12mr^2\ddot\varphi=-\lambda r$이다. $\ddot s=r\ddot\varphi$를 넣어 푼다.
+
+</Fold>
+
+<Fold t="답">
+
+$\ddot s=\tfrac23g\sin\alpha$, $\lambda=-\tfrac13mg\sin\alpha$. 마찰력은 위쪽으로 $\tfrac13mg\sin\alpha$다. 미끄러지지 않는 마찰은 일을 하지 않아 조리법에 넣을 필요가 없었다.
+
+</Fold>
+
+</Solve>
+
+<Solve title="4. 보존량 찾기">
+
+$L=\tfrac12m(\dot x^2+\dot y^2)-\tfrac12k(x-y)^2$에서 보존되는 양 둘을 구하라. (18 · 19장)
+
+<Fold t="답">
+
+$x$와 $y$를 함께 $\varepsilon$ 옮겨도 같다. $K_x=K_y=1$이니 $m(\dot x+\dot y)$가 보존된다. $L$에 $t$가 없으니 에너지 $\tfrac12m(\dot x^2+\dot y^2)+\tfrac12k(x-y)^2$도 보존된다.
+
+</Fold>
+
+</Solve>
+
+<Solve title="5. 해밀턴으로 바꾸기">
+
+2번의 $L$에서 $H(x,p)$를 구하고 해밀턴의 방정식을 적어라. (20장)
+
+<Fold t="답">
+
+운동량은 $p=m(1+c^2x^2)\dot x$이고
+
+$$
+H=\frac{p^2}{2m(1+c^2x^2)}+\tfrac12mgcx^2
+$$
+
+이다. 방정식은 둘이다.
+
+$$
+\begin{aligned}
+\dot x&=\frac{p}{m(1+c^2x^2)}\\
+\dot p&=\frac{p^2c^2x}{m(1+c^2x^2)^2}-mgcx
+\end{aligned}
+$$
+
+둘째 식의 첫 항은 자리에 따라 달라지는 관성에서 왔다. 힘의 그림으로는 놓치기 쉬운 항이다.
+
+</Fold>
+
+</Solve>
+
+<Solve title="6. 지도를 그려라">
+
+$V(x)=-\tfrac12ax^2+\tfrac14bx^4$($a,b>0$)의 위상공간을 그리고, 평형점과 분리선의 에너지를 말하라. (11 · 21장)
+
+<Fold t="답">
+
+$x=0$은 안장점, $x=\pm\sqrt{a/b}$는 중심이다. 분리선은 $E=0$이고 8자를 옆으로 뉜 모양이다. $E<0$이면 한쪽 골짜기에서만, $E>0$이면 양쪽을 오가며 흔들린다. 골짜기의 깊이는 $a^2/4b$다. 이중 우물은 암모니아 분자와 강유전체의 그림이기도 하다.
+
+</Fold>
+
+</Solve>
+
+## 응용
+
+<Solve title="7. 세 원자의 고리">
+
+질량 $m$인 원자 셋이 원둘레 위에 용수철 $K$ 셋으로 이어져 둘레를 따라서만 움직인다. 정규모드의 진동수를 구하라. (15 · 16장)
+
+<Fold t="힌트">
+
+16장의 답에서 $u_{n+3}=u_n$이라는 조건을 준다.
+
+</Fold>
+
+<Fold t="풀이">
+
+$e^{3ika}=1$에서 $ka=0,\pm2\pi/3$. $\omega=2\sqrt{K/m}\,|\sin(ka/2)|$에 넣는다.
+
+</Fold>
+
+<Fold t="답">
+
+$\omega=0$(함께 돈다)과 $\sqrt{3K/m}$ 둘이다. 뒤의 둘이 같은 것은 왼쪽으로 도는 파동과 오른쪽으로 도는 파동이 대칭이기 때문이다. 대칭이 겹친 고유값을 만든다.
+
+</Fold>
+
+</Solve>
+
+<Solve title="8. 자기장 속 전하의 단열 불변량">
+
+일정한 자기장 $B$에 수직인 평면에서 전하가 원을 그린다. 자기장을 천천히 키우면 $\tfrac12mv^2/B$가 일정함을 보여라. (20 · 24장)
+
+<Fold t="힌트">
+
+$\mathbf p=m\mathbf v+q\mathbf A$이고 $\oint\mathbf A\cdot d\mathbf r$은 원을 지나는 자기선속 $\pi r^2B$다. 두 항의 부호는 반대다. $r=mv/qB$.
+
+</Fold>
+
+<Fold t="풀이">
+
+$\oint\mathbf p\cdot d\mathbf r=2\pi rmv-q\pi r^2B=\dfrac{2\pi m^2v^2}{qB}-\dfrac{\pi m^2v^2}{qB}$
+
+</Fold>
+
+<Fold t="답">
+
+$J=\dfrac{\pi m^2v^2}{qB}\propto\dfrac{v^2}{B}$가 일정하다. 센 자기장으로 들어가면 도는 에너지가 늘고 앞으로 가는 에너지가 줄어 되튄다. 핵융합 장치와 지구의 방사선 띠가 이 자기 거울을 쓴다.
+
+</Fold>
+
+</Solve>
+
+<Solve title="9. 괄호로 푸는 회전">
+
+$H=\dfrac{L^2}{2I}-\gamma BL_z$일 때 $L_x,L_y$의 시간 변화를 구하라. (23장)
+
+<Fold t="힌트">
+
+$\{L_x,L_y\}=L_z$를 돌려 쓰고, $\{L_i,L^2\}=0$을 쓴다.
+
+</Fold>
+
+<Fold t="풀이">
+
+$\dot L_x=\{L_x,H\}=-\gamma B\{L_x,L_z\}=\gamma BL_y$, $\dot L_y=-\gamma B\{L_y,L_z\}=-\gamma BL_x$.
+
+</Fold>
+
+<Fold t="답">
+
+$L_z$는 그대로이고 $(L_x,L_y)$가 각속도 $\gamma B$로 돈다. 세차 운동이다. 좌표도 각도도 쓰지 않았다. MRI가 재는 진동수가 이것이고, 양자역학에서도 셈이 글자 그대로 같다.
+
+</Fold>
+
+</Solve>
+
+<Solve title="10. 파동으로 넘어가기">
+
+퍼텐셜이 $V_1$에서 $V_2$로 바뀌는 경계를 입자가 비스듬히 지난다. $\mathbf p=\nabla S$를 써서 굴절 법칙을 구하고, 빛의 굴절과 비교하라. (5 · 25장)
+
+<Fold t="힌트">
+
+경계를 따라 옮겨도 똑같으니 경계 방향의 운동량이 보존된다.
+
+</Fold>
+
+<Fold t="풀이">
+
+$p_1\sin\alpha_1=p_2\sin\alpha_2$, $p_i=\sqrt{2m(E-V_i)}$.
+
+</Fold>
+
+<Fold t="답">
+
+$p$가 굴절률의 자리에 있다. 입자는 **빨라지는** 쪽에서 경계에 수직인 쪽으로 꺾인다. 빛은 느려지는 쪽에서 그렇다. 뉴턴이 빛을 입자로 보고 물속에서 빛이 빠르다고 여긴 까닭이고, 1850년 푸코가 물속의 빛이 느림을 재서 판정했다. 드브로이의 $\lambda=h/p$로 보면 모순이 풀린다. 둘 다 **파장이 짧아지는** 쪽에서 수직 쪽으로 꺾인다.
+
+</Fold>
+
+</Solve>
+
+<Box kind="summary">
+
+1. 1~6번을 힌트 없이 풀면 라그랑주와 해밀턴의 말을 익힌 것이다.
+2. 7~10번은 고체, 플라스마, 자기 공명, 파동으로 나가는 문이다.
+3. 막히면 괄호 속의 장으로 돌아간다.
+4. 답을 얻으면 언제나 끝의 경우를 넣어 확인한다.
+
+</Box>

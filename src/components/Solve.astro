@@ -1,0 +1,9 @@
+---
+// 손으로 풀기: 문제를 먼저 보이고, 힌트 · 풀이 · 답은 <Fold> 로 접어 둔다.
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<section class="solve">
+  <p class="solve-title"><span>손으로 풀기</span>{title}</p>
+  <slot />
+</section>

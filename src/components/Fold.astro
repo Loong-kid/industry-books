@@ -1,0 +1,10 @@
+---
+// 눌러서 펼치는 칸. 물리 책에서 유도의 중간 단계와 풀이의 단계를 접어 두는 데 쓴다.
+// <Fold t="중간 단계: 부분적분"> … </Fold>   풀이 안에서는 <Solve> 가 감싼다.
+interface Props { t: string }
+const { t } = Astro.props;
+---
+<details class="fold">
+  <summary>{t}</summary>
+  <div class="fold-body"><slot /></div>
+</details>

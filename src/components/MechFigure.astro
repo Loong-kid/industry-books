@@ -1,0 +1,125 @@
+---
+// 해석역학 책의 그림. 모두 개념도이고 variation · legendre · wave 의 곡선은 식으로 그렸다.
+interface Props { mode: 'map' | 'coords' | 'variation' | 'virtual' | 'racket' | 'noether' | 'legendre' | 'wave' }
+const { mode } = Astro.props;
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="mef-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const C = (x: number, y: number, r: number, c: string) => `<circle class="${c}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'mef-ln') => `<line class="${c}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+const head = (x1: number, y1: number, x2: number, y2: number, c = 'mef-ah') => {
+  const a = Math.atan2(y2 - y1, x2 - x1), p = (s: number) => `${(x2 - 8 * Math.cos(a + 0.45 * s)).toFixed(1)} ${(y2 - 8 * Math.sin(a + 0.45 * s)).toFixed(1)}`;
+  return `<path class="${c}" d="M${x2.toFixed(1)} ${y2.toFixed(1)} L${p(1)} L${p(-1)} Z"/>`;
+};
+const arrow = (x1: number, y1: number, x2: number, y2: number, c = 'mef-ln', h = 'mef-ah') => L(x1, y1, x2, y2, c) + head(x1, y1, x2, y2, h);
+const path = (P: number[][], c: string) => `<path class="${c}" d="${P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ')}"/>`;
+let svg = '', vb = '0 0 640 240', aria = '', cap = '';
+
+if (mode === 'map') {
+  vb = '0 0 640 268'; aria = '뉴턴의 힘, 라그랑주의 작용, 해밀턴의 흐름이 같은 답을 주고 각각 다음 이론으로 이어진다';
+  const b = (x: number, t: string, u: string, w: string, c: string) => R(x, 14, 190, 92, c) + T(x + 95, 38, t, 'b', 'middle') + T(x + 95, 62, u, 'b', 'middle') + T(x + 95, 86, w, 'sm', 'middle');
+  svg += b(12, '뉴턴', 'F = ma', '순간의 힘', 'mef-box') + b(225, '라그랑주', 'δS = 0', '길 전체의 작용', 'mef-key') + b(438, '해밀턴', 'df/dt = {f, H}', '상태의 흐름', 'mef-hotbox');
+  svg += T(213, 64, '=', 'b', 'middle') + T(426, 64, '=', 'b', 'middle');
+  svg += arrow(107, 108, 107, 160) + arrow(320, 108, 320, 160, 'mef-acc', 'mef-ha') + arrow(533, 108, 533, 160, 'mef-hot', 'mef-hh');
+  const o = (x: number, a: string, d: string) => R(x, 164, 190, 58, 'mef-o') + T(x + 95, 188, a, 'b', 'middle') + T(x + 95, 209, d, 'xs', 'middle');
+  svg += o(12, '다리, 기계, 마찰', '만질 수 있는 물체') + o(225, '전자기학, 상대성이론', '화살표를 그릴 수 없는 장') + o(438, '통계역학, 양자역학', '확률의 구름과 교환자');
+  svg += T(320, 254, '진자의 답은 셋이 똑같다. 갈라지는 것은 그다음에 갈 수 있는 곳이다', 'sm', 'middle');
+  cap = '세 말은 서로 번역된다. 어느 하나가 더 옳은 것이 아니라 멀리까지 통하는 방향이 다르다.';
+} else if (mode === 'coords') {
+  vb = '0 0 640 262'; aria = '진자는 좌표 둘에 조건 하나라 자유도가 1이고, 이중 진자는 좌표 넷에 조건 둘이라 자유도가 2다';
+  const x = 150 + 130 * Math.sin(0.75), y = 28 + 130 * Math.cos(0.75);
+  svg += L(100, 28, 200, 28, 'mef-lv') + L(150, 28, 150, 196, 'mef-gh') + L(150, 28, x, y, 'mef-acc') + C(x, y, 10, 'mef-ir') + L(150, y, x, y, 'mef-gh') + T(192, y + 18, 'x', 'b', 'middle') + T(140, 80, 'y', 'b', 'end');
+  svg += path(Array.from({ length: 20 }, (_, i) => [150 + 44 * Math.sin(i / 19 * 0.75), 28 + 44 * Math.cos(i / 19 * 0.75)]), 'mef-well') + T(174, 92, 'θ', 'b', 'middle') + T(214, 70, 'L', 'b');
+  svg += T(150, 224, '숫자 둘(x, y) − 조건 하나(L)', 'sm', 'middle') + T(150, 246, '자유도 1: 각도 θ 하나', 'b', 'middle');
+  const a = 0.55, q = -0.35, x1 = 470 + 80 * Math.sin(a), y1 = 28 + 80 * Math.cos(a), x2 = x1 + 80 * Math.sin(q), y2 = y1 + 80 * Math.cos(q);
+  svg += L(420, 28, 520, 28, 'mef-lv') + L(470, 28, 470, 120, 'mef-gh') + L(470, 28, x1, y1, 'mef-acc') + L(x1, y1, x1, y1 + 88, 'mef-gh') + L(x1, y1, x2, y2, 'mef-hot') + C(x1, y1, 9, 'mef-ir') + C(x2, y2, 9, 'mef-pt') + T(486, 82, 'θ₁', 'b', 'middle') + T(x1 + 10, y1 + 62, 'θ₂', 'b');
+  svg += T(470, 224, '숫자 넷 − 조건 둘(막대 두 개)', 'sm', 'middle') + T(470, 246, '자유도 2: θ₁과 θ₂', 'b', 'middle');
+  cap = '묶는 조건을 처음부터 담은 좌표를 고르면 조건을 지키게 하는 힘을 따로 적을 필요가 없다.';
+} else if (mode === 'variation') {
+  vb = '0 0 640 250'; aria = '양 끝이 고정된 곡선에 작은 흔들림을 더한 그림. 끝점에서 흔들림은 0이다';
+  const f = (u: number) => 190 - 130 * Math.sin(u * 1.9) - 10 * u, n = (u: number, k: number) => 34 * k * Math.sin(Math.PI * u) * Math.sin(Math.PI * (u * 1.4 + 0.25));
+  const cu = (k: number) => Array.from({ length: 81 }, (_, i) => [70 + i / 80 * 330, f(i / 80) - n(i / 80, k)]);
+  svg += path(cu(0.5), 'mef-well') .replace('mef-well', 'mef-gh" style="fill:none') + path(cu(1), 'mef-gh" style="fill:none;stroke:#d9730d;stroke-width:1.8') + path(cu(0), 'mef-pr') + C(70, f(0), 6, 'mef-fe') + C(400, f(1), 6, 'mef-fe');
+  const m = 0.27, X = 70 + m * 330; svg += arrow(X, f(m), X, f(m) - n(m, 1) + 1, 'mef-hot', 'mef-hh') + T(X + 10, f(m) + 26, 'η(x)', 'b');
+  svg += T(70, f(0) + 24, '끝점: η = 0', 'sm', 'middle') + T(400, f(1) + 24, '끝점: η = 0', 'sm', 'middle');
+  svg += R(448, 28, 180, 176, 'mef-o') + L(462, 54, 492, 54, 'mef-acc') + T(500, 58, '답이 되는 곡선 y', 'sm') + L(462, 82, 492, 82, 'mef-hot" stroke-dasharray="4 3') + T(500, 86, '흔든 곡선 y + η', 'sm') + T(538, 122, 'η를 어떻게 골라도', 'sm', 'middle') + T(538, 144, '값이 그대로라면', 'sm', 'middle') + T(538, 170, 'y는 답이다', 'b', 'middle');
+  cap = '골짜기 바닥에서 옆으로 조금 가도 높이가 그대로인 것처럼, 답이 되는 곡선은 조금 흔들어도 범함수의 값이 1차로는 바뀌지 않는다.';
+} else if (mode === 'virtual') {
+  vb = '0 0 640 236'; aria = '실의 장력과 매끈한 비탈의 떠받치는 힘은 갈 수 있는 방향과 직각이고 마찰은 나란하다';
+  const x = 105 + 120 * Math.sin(0.6), y = 24 + 120 * Math.cos(0.6), c = Math.cos(0.6), s = Math.sin(0.6);
+  svg += L(60, 24, 150, 24, 'mef-lv') + L(105, 24, x, y) + arrow(x, y, x - 58 * s, y - 58 * c, 'mef-hot', 'mef-hh') + arrow(x, y, x + 46 * c, y - 46 * s, 'mef-acc', 'mef-ha') + arrow(x, y, x - 46 * c, y + 46 * s, 'mef-acc', 'mef-ha') + C(x, y, 9, 'mef-fe') + T(120, 96, '장력', 'b', 'end') + T(x + 34, y - 40, 'δr', 'b');
+  const sl = (o: number) => L(o, 176, o + 170, 176) + L(o, 176, o + 170, 92), k = Math.atan2(84, 170);
+  const bl = (o: number) => `<rect class="mef-o" x="-17" y="-24" width="34" height="24" transform="translate(${o + 92} ${176 - 92 * 84 / 170}) rotate(${-k * 180 / Math.PI})"/>`;
+  const px = 238 + 92, py = 176 - 92 * 84 / 170; svg += sl(238) + bl(238) + arrow(px, py, px - 56 * Math.sin(k), py - 56 * Math.cos(k), 'mef-hot', 'mef-hh') + arrow(px + 24, py - 8, px + 66, py - 8 - 42 * 84 / 170, 'mef-acc', 'mef-ha') + T(px - 34, py - 54, '떠받치는 힘', 'b', 'middle') + T(px + 58, py - 42, 'δr', 'b', 'end');
+  const qx = 456 + 92, qy = 176 - 92 * 84 / 170; svg += sl(456) + bl(456) + arrow(qx + 24, qy - 7, qx + 68, qy - 7 - 44 * 84 / 170, 'mef-hot', 'mef-hh') + arrow(qx - 20, qy + 5, qx - 62, qy + 5 + 42 * 84 / 170, 'mef-acc', 'mef-ha') + T(qx + 20, qy - 46, '마찰', 'b', 'middle') + T(qx - 58, qy + 4, 'δr', 'b', 'end');
+  svg += T(105, 202, '직각이라 일이 0', 'sm', 'middle') + T(325, 202, '직각이라 일이 0', 'sm', 'middle') + T(543, 202, '나란해서 일을 한다', 'b', 'middle') + T(215, 226, '셈에서 저절로 빠진다', 'b', 'middle') + T(543, 226, '빠지지 않는다', 'sm', 'middle');
+  cap = '파란 화살표는 갈 수 있는 방향(가상 변위), 주황 화살표는 힘이다. 길을 막기만 하는 힘은 갈 수 있는 방향으로 일을 하지 않는다.';
+} else if (mode === 'racket') {
+  vb = '0 0 640 262'; aria = '전화기의 세 회전축. 긴 축과 두께 축은 안정하고 폭 축은 불안정하다';
+  const ph = (x: number) => R(x - 32, 54, 64, 132, 'mef-o', 9) + R(x - 26, 64, 52, 110, 'mef-box', 3);
+  svg += ph(107) + ph(320) + ph(533);
+  svg += L(107, 30, 107, 210, 'mef-acc') + T(107, 22, '긴 축', 'b', 'middle') + L(240, 120, 400, 120, 'mef-hot') + T(320, 22, '폭 축', 'b', 'middle') + C(533, 120, 9, 'mef-key') + C(533, 120, 3, 'mef-ir') + T(533, 22, '두께 축(화면에서 튀어나옴)', 'b', 'middle');
+  const arc = (cx: number, cy: number, rx: number, ry: number, a: number, b: number, c: string, h: string) => { const P = Array.from({ length: 25 }, (_, i) => { const u = a + (b - a) * i / 24; return [cx + rx * Math.cos(u), cy + ry * Math.sin(u)]; }); const [p, q] = [P[22], P[24]]; return path(P, c + '" style="fill:none') + head(p[0], p[1], q[0], q[1], h); };
+  svg += arc(107, 202, 26, 7, 2.8, 6.0, 'mef-acc', 'mef-ha') + arc(394, 120, 7, 24, -2.2, 1.3, 'mef-hot', 'mef-hh') + arc(533, 120, 50, 50, -0.9, 0.9, 'mef-acc', 'mef-ha');
+  svg += T(107, 232, '관성모멘트가 가장 작다', 'sm', 'middle') + T(320, 232, '가운데', 'sm', 'middle') + T(533, 232, '관성모멘트가 가장 크다', 'sm', 'middle') + T(107, 252, '얌전하다', 'b', 'middle') + T(320, 252, '뒤집힌다', 'b', 'middle') + T(533, 252, '얌전하다', 'b', 'middle');
+  cap = '에너지를 조금씩 잃는 물체라면 왼쪽도 오래 버티지 못한다. 끝내 오른쪽으로 간다.';
+} else if (mode === 'noether') {
+  vb = '0 0 640 250'; aria = '시간을 옮기는 대칭은 에너지, 자리를 옮기는 대칭은 운동량, 돌리는 대칭은 각운동량의 보존과 짝이다';
+  const b = (x: number, a: string, u: string, p: string, k: string) => R(x, 34, 190, 72, 'mef-key') + T(x + 95, 62, a, 'b', 'middle') + T(x + 95, 86, u, 'sm', 'middle') + arrow(x + 95, 108, x + 95, 146, 'mef-acc', 'mef-ha') + R(x, 150, 190, 62, 'mef-hotbox') + T(x + 95, 176, p, 'b', 'middle') + T(x + 95, 198, k, 'sm', 'middle');
+  svg += T(12, 22, '이렇게 옮겨도 똑같으면', 'b') + b(12, '시각을 늦춘다', '어제나 오늘이나', '에너지', 'h = Σ p q̇ − L') + b(225, '자리를 옮긴다', '여기나 저기나', '운동량', 'K = 1') + b(438, '방향을 돌린다', '동쪽이나 북쪽이나', '각운동량', 'K = (−y, x)');
+  svg += T(320, 238, '이것이 보존된다. 조금씩 이어서 옮길 수 있는 대칭이라야 한다', 'sm', 'middle');
+  cap = '위와 아래는 한 사실의 두 얼굴이다. 하나가 깨지면 다른 하나도 깨진다.';
+} else if (mode === 'legendre') {
+  vb = '0 0 640 270'; aria = '라그랑지언을 속도에 대해 그린 곡선의 접선. 기울기가 운동량이고 절편의 부호를 바꾸면 해밀토니안이다';
+  const X = (v: number) => 150 + v * 62, Y = (l: number) => 150 - l * 26, f = (v: number) => v * v / 2 - 1, v0 = 2, p = 2, I = f(v0) - p * v0;
+  svg += L(30, Y(0), 420, Y(0), 'mef-gr') + L(X(0), 20, X(0), 262, 'mef-gr') + path(Array.from({ length: 81 }, (_, i) => { const v = -1.7 + i / 80 * 4.9; return [X(v), Y(f(v))]; }), 'mef-pr') + L(X(-0.35), Y(f(v0) + p * (-0.35 - v0)), X(3.2), Y(f(v0) + p * (3.2 - v0)), 'mef-hot') + C(X(v0), Y(f(v0)), 6, 'mef-fe');
+  svg += L(X(0) - 12, Y(0), X(0) - 12, Y(I)) + head(X(0) - 12, Y(I) - 10, X(0) - 12, Y(I)) + T(X(0) - 20, Y(-1.5) + 4, 'H', 'b', 'end') + T(424, Y(0) + 4, '속도 q̇', 'sm') + T(X(0) + 8, 28, 'L', 'b') + T(X(3.05), Y(f(3)) - 14, '곡선 L(q̇)', 'b', 'end') + T(X(1.05), Y(-1.95) + 14, '접선: 기울기가 p', 'b');
+  svg += R(486, 40, 142, 178, 'mef-o') + T(557, 68, '점으로 적기', 'b', 'middle') + T(557, 90, '(q̇, L)의 모임', 'sm', 'middle') + T(557, 120, '=', 'b', 'middle') + T(557, 150, '접선으로 적기', 'b', 'middle') + T(557, 172, '(기울기 p, 절편 −H)', 'sm', 'middle') + T(557, 200, '잃은 것이 없다', 'sm', 'middle');
+  cap = '곡선은 접선들이 감싸는 모양으로 되살릴 수 있다. 기울기만 적고 절편을 버리면 되살릴 수 없다. 곡선이 한쪽으로만 휘어야 기울기마다 접선이 하나다.';
+} else if (mode === 'wave') {
+  vb = '0 0 640 268'; aria = '작용이 같은 면에 수직으로 입자의 길이 지나고, 운동량이 커지는 쪽에서 면의 간격이 좁아지며 길이 꺾인다';
+  const ph = (a: number) => a * Math.PI / 180, a1 = ph(50), a2 = Math.asin(Math.sin(a1) / 1.6), B = 134;
+  svg += R(12, B, 440, 122, 'mef-band', 0) + L(12, B, 452, B, 'mef-lv');
+  for (let i = -2; i < 15; i++) { const x = 40 + i * 28 / Math.sin(a1); if (x > 12 && x < 700) { const t = Math.min(114 / Math.sin(a1), 460), ex = x + t * Math.cos(a1), ey = B - t * Math.sin(a1); const cl = Math.min(1, (452 - x) / (ex - x)); if (x < 452) svg += L(x, B, x + (ex - x) * cl, B + (ey - B) * cl, 'mef-well'); const u = 116 / Math.sin(a2), fx = x - u * Math.cos(a2), fy = B + u * Math.sin(a2), sx = x > 452 ? (x - 452) / (x - fx) : 0, k = fx < 12 ? (x - 12) / (x - fx) : 1; if (sx < k) svg += L(x + (fx - x) * sx, B + (fy - B) * sx, x + (fx - x) * k, B + (fy - B) * k, 'mef-well'); } }
+  for (const c of [150, 270]) { const d = 104 / Math.cos(a1), e = 104 / Math.cos(a2); svg += L(c - d * Math.sin(a1), 30, c, B, 'mef-hot') + arrow(c, B, c + e * Math.sin(a2), B + 104, 'mef-hot', 'mef-hh'); }
+  svg += T(548, 50, '느린 쪽', 'b', 'middle') + T(548, 72, '운동량이 작다', 'sm', 'middle') + T(548, 92, '면의 간격이 넓다', 'sm', 'middle') + T(548, 178, '빠른 쪽', 'b', 'middle') + T(548, 200, '운동량이 크다', 'sm', 'middle') + T(548, 220, '면의 간격이 좁다', 'sm', 'middle');
+  cap = '회색 줄은 작용이 같은 면, 주황은 입자의 길이다. 길은 언제나 면에 수직이다. 면을 물결의 마루로, 길을 광선으로 읽으면 그대로 빛의 그림이다.';
+}
+---
+<figure class="me-fig">
+  <div class="mef-wrap"><svg viewBox={vb} role="img" aria-label={aria}><Fragment set:html={svg} /></svg></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .me-fig { margin: 1.8rem 0; padding: 1rem 1.1rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .me-fig svg { display: block; width: 100%; height: auto; }
+  .mef-wrap { overflow-x: auto; }
+  @media (max-width: 640px) { .me-fig svg { min-width: 560px; } }
+  .me-fig figcaption { margin-top: .7rem; font-size: .82rem; color: var(--ink-3); line-height: 1.6; }
+  .mef-t { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+  .mef-t.b { font-weight: 700; }
+  .mef-t.sm { font-size: 11.5px; fill: var(--ink-2); }
+  .mef-t.xs { font-size: 10.5px; fill: var(--ink-2); }
+  .mef-box { fill: var(--bg); stroke: var(--ink-3); }
+  .mef-key { fill: var(--accent-soft); stroke: var(--accent); }
+  .mef-hotbox { fill: color-mix(in srgb, #d9730d 14%, var(--bg)); stroke: #d9730d; }
+  .mef-band { fill: var(--accent-soft); }
+  .mef-o { fill: var(--surface-2); stroke: var(--ink-3); }
+  .mef-ir { fill: var(--accent); }
+  .mef-fe { fill: var(--ink-2); }
+  .mef-pt { fill: #d9730d; }
+  .mef-bar { fill: var(--accent); opacity: .55; }
+  .mef-well { fill: none; stroke: var(--ink-2); stroke-width: 2; }
+  .mef-well.a { stroke: var(--accent); }
+  .mef-pr { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linejoin: round; }
+  .mef-pr.dash { stroke-dasharray: 5 4; stroke-width: 1.8; }
+  .mef-ev { stroke: #d9730d; stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .mef-gr { stroke: var(--line); }
+  .mef-gh { stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .mef-lv { stroke: var(--ink); stroke-width: 2.4; }
+  .mef-ln { stroke: var(--ink-3); stroke-width: 1.4; }
+  .mef-ah { fill: var(--ink-3); }
+  .mef-hot { stroke: #d9730d; stroke-width: 2; }
+  .mef-hh { fill: #d9730d; }
+  .mef-acc { stroke: var(--accent); stroke-width: 2; }
+  .mef-ha { fill: var(--accent); }
+</style>

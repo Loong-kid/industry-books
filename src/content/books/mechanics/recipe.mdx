@@ -1,0 +1,141 @@
+---
+title: "라그랑주의 조리법"
+part: p3
+order: 9
+question: "문제를 받으면 무엇부터 하나?"
+goals:
+  - "네 단계로 운동 방정식을 얻는다"
+  - "도르래와 이중 진자를 푼다"
+  - "힘으로 푸는 것과 품을 견준다"
+status: draft
+updated: 2026-12-24
+---
+
+이 장은 연습이다. 라그랑주의 방법이 좋은 까닭 하나는 **머리를 덜 써도 된다**는 것이다. 순서가 늘 같다.
+
+## 네 단계
+
+1. **좌표를 고른다.** 자유도만큼, 묶는 조건을 처음부터 담아서.
+2. **$T$와 $V$를 적는다.** 직교 좌표로 자리를 쓰고 미분해서 제곱한다.
+3. **$L=T-V$를 만든다.**
+4. **좌표마다 한 번씩** $\dfrac{d}{dt}\dfrac{\partial L}{\partial\dot q}=\dfrac{\partial L}{\partial q}$를 쓴다.
+
+진자로 해 보자. $L=\tfrac12mL^2\dot\theta^2-mgL(1-\cos\theta)$이다(앞의 $L$은 라그랑지언, 뒤의 $L$은 길이다). $\partial L/\partial\dot\theta=mL^2\dot\theta$, $\partial L/\partial\theta=-mgL\sin\theta$. 두 줄로 $\ddot\theta=-\frac gL\sin\theta$다. 장력은 나오지 않았다.
+
+## 부호와 화살표의 걱정
+
+힘으로 풀 때 실수가 나는 곳은 부호와 방향이다. 라그랑주의 방법에는 방향이 없다. $T$와 $V$는 그냥 숫자다. 틀릴 곳은 2단계뿐이고, 거기는 미분과 제곱이라 기계처럼 할 수 있다. 라그랑주가 머리말에서 그림이 필요 없고 "대수적인 조작만" 있으면 된다고 쓴 것이 이 뜻이다.[^lag]
+
+대신 잃는 것도 있다. 힘이 안 보이니 실이 끊어질지 모른다. 다음 장에서 되찾는다.
+
+<Solve title="도르래">
+
+가벼운 도르래에 실을 걸고 양쪽에 $m_1>m_2$를 매달았다. 가속도를 구하라.
+
+<Fold t="힌트">
+
+실의 길이가 정해져 있으니 좌표는 하나다. $m_1$이 내려온 거리 $x$로 놓으면 $m_2$는 $x$만큼 올라간다.
+
+</Fold>
+
+<Fold t="풀이">
+
+$T=\tfrac12(m_1+m_2)\dot x^2$, $V=-(m_1-m_2)gx$. 방정식은 $(m_1+m_2)\ddot x=(m_1-m_2)g$.
+
+</Fold>
+
+<Fold t="답">
+
+$\ddot x=\dfrac{m_1-m_2}{m_1+m_2}g$. 두 추의 힘 그림을 따로 그려 장력을 지우는 과정이 통째로 없다.
+
+</Fold>
+
+</Solve>
+
+<Solve title="움직이는 쐐기">
+
+매끈한 바닥에 놓인 질량 $M$, 기울기 $\alpha$의 쐐기 위로 질량 $m$인 토막이 마찰 없이 미끄러진다. 쐐기의 가속도를 구하라.
+
+<Fold t="힌트">
+
+좌표는 둘이다. 쐐기의 자리 $X$, 토막이 비탈을 따라 내려간 거리 $s$.
+
+</Fold>
+
+<Fold t="풀이 1: 자리와 속도">
+
+토막의 가로 자리는 $X+s\cos\alpha$, 높이는 $-s\sin\alpha$다.
+
+$$
+T=\tfrac12M\dot X^2+\tfrac12m(\dot X^2+2\dot X\dot s\cos\alpha+\dot s^2),\quad V=-mgs\sin\alpha
+$$
+
+</Fold>
+
+<Fold t="풀이 2: 방정식 둘">
+
+$X$에 대해 $(M+m)\ddot X+m\ddot s\cos\alpha=0$. $s$에 대해 $\ddot X\cos\alpha+\ddot s=g\sin\alpha$. 둘째에서 $\ddot s$를 구해 첫째에 넣는다.
+
+</Fold>
+
+<Fold t="답">
+
+$$
+\ddot X=-\frac{mg\sin\alpha\cos\alpha}{M+m\sin^2\alpha}
+$$
+
+부호가 음수이니 토막이 내려가는 반대쪽으로 밀린다. $M$이 아주 크면 0이 된다. 답을 얻으면 늘 이렇게 **끝의 경우를 넣어 확인**하자.
+
+</Fold>
+
+</Solve>
+
+## 이중 진자
+
+4장에서 구한 운동 에너지에 $V=-(m_1+m_2)gL_1\cos\theta_1-m_2gL_2\cos\theta_2$를 붙이면 끝이다. 추와 막대가 모두 같을 때 방정식은 둘이다.
+
+$$
+\begin{aligned}
+2\ddot\theta_1+\ddot\theta_2\cos\Delta+\dot\theta_2^2\sin\Delta&=-2\tfrac gL\sin\theta_1\\
+\ddot\theta_2+\ddot\theta_1\cos\Delta-\dot\theta_1^2\sin\Delta&=-\tfrac gL\sin\theta_2
+\end{aligned}
+\qquad(\Delta=\theta_1-\theta_2)
+$$
+
+식은 짧은데 손으로 풀 수 없다. 작게 흔들 때는 15장에서, 크게 흔들 때는 26장에서 다룬다. **방정식을 세우는 것과 푸는 것은 다른 일이다.** 조리법은 앞의 일만 해 준다.
+
+<Fold t="중간 단계: 첫째 식">
+
+$\partial L/\partial\dot\theta_1=mL^2(2\dot\theta_1+\dot\theta_2\cos\Delta)$다. 시간으로 미분하면 $mL^2(2\ddot\theta_1+\ddot\theta_2\cos\Delta-\dot\theta_2(\dot\theta_1-\dot\theta_2)\sin\Delta)$다. 오른쪽은 $\partial L/\partial\theta_1=-mL^2\dot\theta_1\dot\theta_2\sin\Delta-2mgL\sin\theta_1$이다. $\dot\theta_1\dot\theta_2\sin\Delta$가 양쪽에서 지워지고 $\dot\theta_2^2\sin\Delta$만 남는다.
+
+</Fold>
+
+
+<Box kind="pend" title="진자 하나 계산서: 품을 견주면">
+
+| 줄 | 힘으로 | 라그랑주로 |
+|---|---|---|
+| 진자의 모르는 양 | 각도, 장력 | 각도 |
+| 이중 진자의 모르는 양 | 각도 둘, 장력 둘 | 각도 둘 |
+| 화살표의 방향 | 정해야 한다 | 없다 |
+| 얻는 방정식 | 같다 | 같다 |
+
+</Box>
+
+<Box kind="summary">
+
+1. 좌표, T와 V, L, 방정식의 네 단계다.
+2. T와 V는 방향이 없는 숫자라 부호를 틀릴 곳이 적다.
+3. 얻은 답은 끝의 경우를 넣어 확인한다.
+4. 방정식을 세웠다고 푼 것은 아니다. 이중 진자는 세우기는 쉽고 풀 수는 없다.
+
+</Box>
+
+<Quiz
+  q="쐐기 문제에서 토막의 운동 에너지를 비탈을 따라 잰 속도만으로 적으면 틀리는 까닭은?"
+  choices={['비탈의 마찰을 빠뜨렸기 때문이다', '비탈을 따라 잰 거리는 일반화 좌표가 될 수 없기 때문이다', '토막의 위치 에너지가 달라지기 때문이다', '쐐기도 움직이므로 바닥에서 본 속도가 아니기 때문이다']}
+  answer={3}
+  why="운동 에너지는 가속하지 않는 기준에서 본 속도로 적어야 한다. 그래서 먼저 바닥에 못 박은 직교 좌표로 자리를 쓰고 미분한다. 좌표 자체는 비탈을 따라 잰 거리여도 좋다."
+/>
+
+[^lag]: J.-L. Lagrange, "Méchanique analitique" (1788). 그림이 없다는 머리말의 소개와 번역은 MacTutor. https://mathshistory.st-andrews.ac.uk/Extras/Lagrange_Analytical_Mechanics/

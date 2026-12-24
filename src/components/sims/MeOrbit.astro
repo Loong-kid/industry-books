@@ -1,0 +1,77 @@
+---
+// 해석역학 책: 힘의 법칙을 바꿔 가며 궤도가 닫히는지 본다.
+---
+<div class="sim" id="mee-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>힘을 바꾸면 궤도가 닫힐까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="mee-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>퍼텐셜의 지수 n<output id="mee-n-out"></output><input id="mee-n" type="range" min="-1.5" max="3" step="0.1" value="-1" /></label>
+      <label>옆으로 미는 빠르기(원 궤도의 배)<output id="mee-v-out"></output><input id="mee-v" type="range" min="0.5" max="1.25" step="0.01" value="0.8" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 290" role="img" aria-label="왼쪽은 궤도, 오른쪽은 유효 퍼텐셜과 에너지"><g id="mee-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>한 바퀴에 떠는 횟수(어림)</span><strong id="mee-r"></strong></div>
+      <div><span>먼 점에서 다음 먼 점까지</span><strong id="mee-d"></strong></div>
+      <div><span>판정</span><strong id="mee-j"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"중력"과 "용수철"에서는 궤도가 한 줄로 겹친다. 하나는 한쪽 초점, 하나는 가운데가 중심이다.</li>
+      <li>"중력에서 조금 벗어남"을 누르자. 지수를 0.1만 바꿔도 타원이 천천히 돌아 꽃잎이 된다.</li>
+      <li>미는 빠르기를 1.00에 맞추면 어떤 힘에서든 원이다. 원 궤도 하나만 봐서는 힘의 법칙을 모른다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 힘의 크기가 거리의 (n − 1) 거듭제곱에 비례하고 시작 거리에서 1이라고 놓은 한 평면의 운동이다. 떠는 횟수 √(n + 2)는 원에 가까울 때의 값이다.</p>
+</div>
+<style is:global>
+  #mee-sim svg { width: 100%; height: auto; display: block; }
+  #mee-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #mee-sim svg { min-width: 540px; } }
+  #mee-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #mee-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #mee-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #mee-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #mee-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #mee-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('mee-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('mee-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['n', 'v'];
+    const box = root.querySelector('.mee-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['중력 (n = −1)', [-1, 0.8]], ['용수철 (n = 2)', [2, 0.6]], ['중력에서 조금 벗어남', [-0.9, 0.8]], ['세기가 일정한 힘 (n = 1)', [1, 0.6]]]);
+    let kn = 9, kv = 9, O: number[][] = [], turn = 0;
+    function upd() {
+      const n = val('n'), v = val('v');
+      if (n !== kn || v !== kv) { kn = n; kv = v; O = [[1, 0]]; let x = 1, y = 0, p = 0, q = v, r = 1, a = 0, pd = 0; const h = 0.002, tops: number[] = [0]; const lim = 2 * Math.PI * 7;
+        for (let i = 0; i < 40000 && a < lim; i++) { let c = r ** (n - 2); p -= h / 2 * c * x; q -= h / 2 * c * y; x += h * p; y += h * q; r = Math.hypot(x, y); if (r > 6) break; c = r ** (n - 2); p -= h / 2 * c * x; q -= h / 2 * c * y; a += h * v / (r * r); const d = x * p + y * q; if (pd * d < 0) tops.push(a); pd = d; if (i % 8 === 0) O.push([x, y]); }
+        turn = tops.length > 2 ? tops[2] * 180 / Math.PI : 360 / Math.sqrt(n + 2); }
+      $('n-out').textContent = num(n, 1).replace('-', '−'); $('v-out').textContent = `${num(v, 2)}배`; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const rod = (x: number, y: number, x2: number, y2: number, c: string, r = 9, w = 2.2) => { add('line', { x1: x, y1: y, x2, y2, style: `stroke:${c};stroke-width:${w}` }); add('circle', { cx: x2, cy: y2, r, style: `fill:${c}` }); };
+      let m = 1; O.forEach(([x, y]) => { m = Math.max(m, Math.hypot(x, y)); }); const k = 122 / m, cx = 150, cy = 145;
+      poly(O.map(([x, y]) => [cx + x * k, cy - y * k]), 'var(--accent)', 1.6); add('circle', { cx, cy, r: 6, style: 'fill:#d9730d' }); add('circle', { cx: cx + k, cy, r: 5, style: 'fill:var(--ink)' }); tx(14, 20, '일곱 바퀴의 궤도', 'start', 'big');
+      const V = (r: number) => (Math.abs(n) < 0.01 ? Math.log(r) : r ** n / n) + v * v / (2 * r * r), E = V(1), X = (r: number) => 350 + r / 2.2 * 240; let lo = 1e9; for (let r = 0.15; r <= 2.2; r += 0.01) lo = Math.min(lo, V(r)); const sp = Math.max(0.35, (E - lo) * 3), Y = (e: number) => 225 - (e - lo) / sp * 150;
+      const P: number[][] = []; for (let r = 0.1; r <= 2.2; r += 0.01) { const y = Y(V(r)); if (y > 32) P.push([X(r), y]); else if (P.length && r > 1) break; else P.length = 0; } poly(P, 'var(--ink-2)', 2.2);
+      add('line', { x1: 350, x2: 590, y1: Y(E), y2: Y(E), style: 'stroke:#d9730d;stroke-width:1.6;stroke-dasharray:5 3' }); add('circle', { cx: X(1), cy: Y(E), r: 6, style: 'fill:var(--ink)' }); tx(350, 20, '유효 퍼텐셜', 'start', 'big'); tx(590, Y(E) - 7, '에너지', 'end'); ax(350, 590, 240); for (const r of [0.5, 1, 1.5, 2]) tx(X(r), 257, num(r, 1), 'middle'); tx(470, 276, '중심까지의 거리(시작 = 1)', 'middle');
+      $('r').textContent = `${num(Math.sqrt(n + 2), 2)}번`; const c = Math.abs(v - 1) < 0.005; $('d').textContent = c ? '원이라 먼 점이 없다' : `${num(turn, 1)}°`; const z = Math.abs(n + 1) < 0.01 || Math.abs(n - 2) < 0.01; $('j').textContent = c ? '원 궤도' : z ? '언제나 닫힌다' : '꽃잎처럼 돈다';
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>

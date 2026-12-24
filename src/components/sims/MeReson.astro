@@ -1,0 +1,72 @@
+---
+// 해석역학 책: 감쇠하는 진자를 밀 때의 진폭과 늦는 박자.
+---
+<div class="sim" id="meh-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>그네 밀기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="meh-btns srs-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>Q 값<output id="meh-q-out"></output><input id="meh-q" type="range" min="0.5" max="50" step="0.5" value="10" /></label>
+      <label>미는 박자(제 박자의 배)<output id="meh-w-out"></output><input id="meh-w" type="range" min="0.2" max="2" step="0.01" value="0.5" /></label>
+    </div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 260" role="img" aria-label="왼쪽은 박자에 따른 진폭, 오른쪽은 늦는 정도"><g id="meh-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>가만히 민 것의 몇 배</span><strong id="meh-a"></strong></div>
+      <div><span>늦는 박자</span><strong id="meh-p"></strong></div>
+      <div><span>봉우리의 너비</span><strong id="meh-b"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"박자를 맞춤"에서 Q를 바꿔 보자. 진폭의 배율이 곧 Q다.</li>
+      <li>Q를 50으로 올리고 박자를 1.05로만 어긋나게 해 보자. 배율이 50에서 10 아래로 떨어진다. <strong>오래 떠는 것은 까다롭다.</strong></li>
+      <li>"너무 빨리"에서는 반 박자 늦는다. 미는 쪽과 반대로 움직인다는 뜻이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 저항이 속도에 비례하고 진폭이 작다고 놓았다. 밀기 시작한 직후의 어수선한 구간이 지나고 자리를 잡은 뒤의 값이다.</p>
+</div>
+<style is:global>
+  #meh-sim svg { width: 100%; height: auto; display: block; }
+  #meh-sim .srs-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #meh-sim svg { min-width: 540px; } }
+  #meh-sim svg text { font-size: 11.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #meh-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #meh-sim .srs-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #meh-sim .srs-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #meh-sim .me-play { margin: 0 0 0.7rem; padding: 0.35rem 0.9rem; font: inherit; font-size: 0.88rem; font-weight: 600; background: var(--bg); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  #meh-sim .srs-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('meh-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('meh-' + id)!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return e; };
+    const val = (id: string) => +($(id) as HTMLInputElement).value;
+    const num = (x: number, d = 0) => x.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sig = (x: number) => x.toLocaleString('ko-KR', { maximumSignificantDigits: 2 });
+    const IDS = ['q', 'w'];
+    const box = root.querySelector('.meh-btns')!;
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
+    const g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
+    presets([['늦게 밀기', [10, 0.5]], ['박자를 맞춤', [10, 1]], ['너무 빨리', [10, 1.8]], ['문 닫개', [0.5, 1]]]);
+    function upd() {
+      const Q = val('q'), w = val('w'), A = (x: number) => 1 / Math.sqrt((1 - x * x) ** 2 + (x / Q) ** 2), F = (x: number) => Math.atan2(x / Q, 1 - x * x) / (2 * Math.PI);
+      $('q-out').textContent = num(Q, 1); $('w-out').textContent = `${num(w, 2)}배`; g.innerHTML = '';
+      const ax = (x0: number, x1: number, y: number) => add('line', { x1: x0, x2: x1, y1: y, y2: y, style: 'stroke:var(--ink-3)' });
+      const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
+      const tx = (x: number, y: number, t: string, a = 'start', c = '') => add('text', { x, y, 'text-anchor': a, class: c }, t);
+      const rod = (x: number, y: number, x2: number, y2: number, c: string, r = 9, w = 2.2) => { add('line', { x1: x, y1: y, x2, y2, style: `stroke:${c};stroke-width:${w}` }); add('circle', { cx: x2, cy: y2, r, style: `fill:${c}` }); };
+      const X = (x: number) => 50 + (x - 0.2) / 1.8 * 300, top = Math.max(2, Q * 1.05), Y = (a: number) => 210 - a / top * 170; ax(50, 350, 210); const P: number[][] = [], R: number[][] = []; const U = (x: number) => 410 + (x - 0.2) / 1.8 * 180, V = (f: number) => 40 + f * 340;
+      for (let x = 0.2; x <= 2.0001; x += 0.0025) { P.push([X(x), Y(A(x))]); R.push([U(x), V(F(x))]); } poly(P, 'var(--accent)', 2.4); poly(R, '#d9730d', 2.4); ax(410, 590, 210);
+      add('circle', { cx: X(w), cy: Y(A(w)), r: 7, style: 'fill:var(--ink)' }); add('circle', { cx: U(w), cy: V(F(w)), r: 7, style: 'fill:var(--ink)' }); add('line', { x1: X(1), x2: X(1), y1: 36, y2: 210, style: 'stroke:var(--ink-3);stroke-dasharray:3 3' }); add('line', { x1: U(1), x2: U(1), y1: 36, y2: 210, style: 'stroke:var(--ink-3);stroke-dasharray:3 3' });
+      tx(50, 20, '흔들리는 폭', 'start', 'big'); tx(410, 20, '늦는 박자', 'start', 'big'); for (const x of [0.5, 1, 1.5, 2]) { tx(X(x), 228, num(x, 1), 'middle'); tx(U(x), 228, num(x, 1), 'middle'); } tx(200, 248, '미는 박자 ÷ 제 박자', 'middle'); tx(500, 248, '미는 박자 ÷ 제 박자', 'middle'); tx(46, Y(top * 0.95) + 4, num(top * 0.95, top < 10 ? 1 : 0), 'end'); tx(46, 214, '0', 'end'); tx(404, 44, '0', 'end'); tx(404, V(0.25) + 4, '1/4', 'end'); tx(404, V(0.5) + 2, '1/2', 'end');
+      $('a').textContent = `${num(A(w), 1)}배`; $('p').textContent = `${num(F(w), 2)}박자`; $('b').textContent = `제 박자의 ${num(100 / Q, 1)}%`;
+    }
+    IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>
