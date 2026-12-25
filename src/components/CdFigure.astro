@@ -1,7 +1,7 @@
 ---
 import { diketone, amine, drug } from '../data/cd-molecules';
 // 화학 의약품 개요의 그림. 모두 개념도다. make 는 순서를 보이는 그림이고, formula 는 PubChem 의 2차원 좌표, real 은 단백질 구조 은행의 원자 좌표(1HZH, 1HWK)로 그렸다. size 의 동그라미는 분자량의 세제곱근에 비례하게 그렸고 funnel 은 BIO(2021)의 통과율이다. 파랑 = 약과 몸의 정상 흐름, 주황 = 눈여겨볼 곳.
-interface Props { mode: 'enzyme' | 'prontosil' | 'aspirin' | 'make' | 'formula' | 'real' | 'size' | 'targets' | 'hands' | 'journey' | 'funnel' | 'fake' | 'money' }
+interface Props { mode: 'pocket' | 'enzyme' | 'prontosil' | 'aspirin' | 'make' | 'formula' | 'real' | 'size' | 'targets' | 'hands' | 'journey' | 'funnel' | 'fake' | 'money' }
 const { mode } = Astro.props;
 const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
 const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="cdf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
@@ -17,7 +17,16 @@ const hot = (a: number, b: number, c: number, d: number) => arrow(a, b, c, d, 'c
 const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
 let svg = '', vb = '0 0 640 240', aria = '', cap = '';
 
-if (mode === 'enzyme') {
+if (mode === 'pocket') {
+  vb = '0 0 640 236'; aria = '주머니가 있는 단백질에는 약이 쏙 들어앉아 여러 쪽이 맞닿고, 겉이 평평한 단백질에는 약의 한쪽만 닿아 금세 떨어진다';
+  const drug = (x: number, y: number) => P(`M${x - 24} ${y - 20} L${x + 24} ${y - 20} L${x + 24} ${y + 6} L${x + 10} ${y + 22} L${x - 10} ${y + 22} L${x - 24} ${y + 6} Z`, 'cdf-pt') + `<text x="${x}" y="${y + 4}" text-anchor="middle" style="font-family:var(--sans);font-size:13px;font-weight:700;fill:var(--bg)">약</text>`;
+  svg += T(160, 24, '주머니가 있는 단백질', 'b', 'middle') + T(480, 24, '겉이 평평한 단백질', 'b', 'middle') + L(320, 12, 320, 224, 'cdf-gh');
+  svg += P('M40 74 Q44 60 60 60 L132 60 L132 90 L148 109 L172 109 L188 90 L188 60 L260 60 Q276 60 280 74 L280 150 Q276 164 260 164 L60 164 Q44 164 40 150 Z', 'cdf-key') + drug(160, 82) + T(160, 142, '단백질', 'sm', 'middle') + T(222, 88, '주머니', 'b', 'middle') + arrow(202, 84, 192, 84);
+  svg += P('M132 61 L132 90 L148 109 L172 109 L188 90 L188 61', 'cdf-touch');
+  svg += P('M360 110 Q364 96 380 96 L580 96 Q596 96 600 110 L600 150 Q596 164 580 164 L380 164 Q364 164 360 150 Z', 'cdf-key') + drug(480, 73) + T(480, 142, '단백질', 'sm', 'middle') + P('M468 96.5 L492 96.5', 'cdf-touch') + hot(512, 66, 548, 46);
+  svg += T(160, 192, '여러 쪽이 맞닿는다', 'b', 'middle') + T(160, 212, '꼭 끼어 잘 떨어지지 않는다', 'sm', 'middle') + T(480, 192, '한쪽만 닿는다', 'b', 'middle') + T(480, 212, '붙어도 금세 떨어진다', 'sm', 'middle');
+  cap = '굵은 선이 약과 단백질이 맞닿은 자리다. 잘라 본 모습을 줄여 그렸다.';
+} else if (mode === 'enzyme') {
   vb = '0 0 640 396'; aria = '효소의 홈에 재료가 끼어 둘로 바뀌고 떠나면 효소는 그대로 남아 다음 재료를 받는다. 약이 홈을 막으면 재료가 들어가지 못해 물건이 나오지 않는다';
   const enz = (x: number, y: number) => P(`M${x - 44} ${y} L${x - 19} ${y} L${x - 19} ${y + 20} L${x + 19} ${y + 20} L${x + 19} ${y} L${x + 44} ${y} L${x + 44} ${y + 40} Q${x + 44} ${y + 52} ${x + 32} ${y + 52} L${x - 32} ${y + 52} Q${x - 44} ${y + 52} ${x - 44} ${y + 40} Z`, 'cdf-key') + T(x, y + 42, '효소', 'sm', 'middle');
   const mat = (x: number, y: number, gap = 0) => R(x - 17 - gap, y, 17, 18, 'cdf-fe', 2) + R(x + gap, y, 17, 18, 'cdf-fe', 2);
@@ -236,6 +245,7 @@ if (mode === 'enzyme') {
   .cdf-cut { stroke: #d9730d; stroke-width: 2.4; stroke-dasharray: 5 3; }
   .cdf-back { fill: none; stroke: var(--accent); stroke-width: 1.6; }
   .cdf-bgf { fill: var(--surface); }
+  .cdf-touch { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
   .cdf-tk { fill: var(--ink); }
   .cdf-tb { fill: #d9730d; }
   .cdf-hot { stroke: #d9730d; stroke-width: 2; }
