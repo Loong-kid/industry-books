@@ -1,6 +1,7 @@
 ---
-// 화학 의약품 개요의 그림. 모두 개념도다. size 의 동그라미만 분자량의 세제곱근에 비례하게 그렸고 funnel 은 BIO(2021)의 통과율이다. 파랑 = 약과 몸의 정상 흐름, 주황 = 눈여겨볼 곳.
-interface Props { mode: 'size' | 'targets' | 'hands' | 'journey' | 'funnel' | 'fake' | 'money' }
+import { diketone, amine, drug } from '../data/cd-molecules';
+// 화학 의약품 개요의 그림. 모두 개념도다. make 는 순서를 보이는 그림이고, formula 는 PubChem 의 2차원 좌표, real 은 단백질 구조 은행의 원자 좌표(1HZH, 1HWK)로 그렸다. size 의 동그라미는 분자량의 세제곱근에 비례하게 그렸고 funnel 은 BIO(2021)의 통과율이다. 파랑 = 약과 몸의 정상 흐름, 주황 = 눈여겨볼 곳.
+interface Props { mode: 'aspirin' | 'make' | 'formula' | 'real' | 'size' | 'targets' | 'hands' | 'journey' | 'funnel' | 'fake' | 'money' }
 const { mode } = Astro.props;
 const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
 const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="cdf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
@@ -16,11 +17,76 @@ const hot = (a: number, b: number, c: number, d: number) => arrow(a, b, c, d, 'c
 const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
 let svg = '', vb = '0 0 640 240', aria = '', cap = '';
 
-if (mode === 'size') {
+if (mode === 'aspirin') {
+  vb = '0 0 640 410'; aria = '살리실산에 아세틸기를 붙이면 아스피린이 되고, 아스피린은 그 아세틸기를 COX 효소의 세린 자리에 넘겨 원료가 들어올 길을 막은 뒤 살리실산으로 돌아간다';
+  const A = (x: number, y: number, t: string, c: string, a = 'middle') => `<text class="cdf-at ${c}" x="${x.toFixed(1)}" y="${(y + 4.4).toFixed(1)}" text-anchor="${a}">${t}</text>`;
+  // PubChem CID 2244(아스피린), 338(살리실산)의 2차원 좌표. (x, y)는 아세틸기의 가운데 탄소 자리
+  const mol = (x: number, y: number, ac: boolean, S = 21) => {
+    const p = (u: number, v: number): [number, number] => [x + (u - 2.866) * S, y - (v + 0.56) * S];
+    const ln = (a: [number, number], b: [number, number], c = 'cdf-ma', f = 0, g = 0) => { const [x1, y1] = p(...a), [x2, y2] = p(...b); return P(`M${(x1 + (x2 - x1) * f).toFixed(1)} ${(y1 + (y2 - y1) * f).toFixed(1)}L${(x2 - (x2 - x1) * g).toFixed(1)} ${(y2 - (y2 - y1) * g).toFixed(1)}`, c); };
+    const r: [number, number][] = [[4.598, -0.56], [5.464, -0.06], [6.33, -0.56], [6.33, -1.56], [5.464, -2.06], [4.598, -1.56]];
+    let o = r.map((a, i) => ln(a, r[(i + 1) % 6])).join('');
+    const q = (a: [number, number]): [number, number] => [5.464 + (a[0] - 5.464) * 0.8, -1.06 + (a[1] + 1.06) * 0.8];
+    for (const i of [0, 2, 4]) o += ln(q(r[i]), q(r[i + 1]), 'cdf-ma', 0.08, 0.08);
+    o += ln([5.464, -0.06], [5.464, 0.94]) + ln([5.42, 0.87], [4.598, 1.34], 'cdf-ma', 0, 0.36) + ln([5.48, 0.99], [4.65, 1.47], 'cdf-ma', 0, 0.36) + ln([5.464, 0.94], [6.33, 1.44], 'cdf-ma', 0, 0.36);
+    o += A(...p(4.55, 1.47), 'O', 'cdf-ta') + A(p(6.14, 1.44)[0], p(6.14, 1.44)[1], 'OH', 'cdf-ta', 'start') + ln([3.732, -0.06], [4.598, -0.56], 'cdf-ma', 0.36, 0);
+    if (!ac) return o + A(p(3.95, 0)[0], p(0, -0.06)[1], 'HO', 'cdf-ta', 'end');
+    return o + A(...p(3.732, -0.06), 'O', 'cdf-ta') + ln([3.732, -0.06], [2.866, -0.56], 'cdf-mj', 0.36, 0) + acyl(...p(2.866, -0.56), S);
+  };
+  const acyl = (x: number, y: number, S = 21, d = -1) => P(`M${x} ${y}L${x + d * S * 0.52} ${y - S * 0.3}M${x - 1.9} ${y}L${x - 1.9} ${y + S * 0.64}M${x + 1.9} ${y}L${x + 1.9} ${y + S * 0.64}`, 'cdf-mb') + A(x, y + S * 1.02, 'O', 'cdf-tb') + A(x + d * S * 0.62, y - S * 0.5, d < 0 ? 'H₃C' : 'CH₃', 'cdf-tb', d < 0 ? 'end' : 'start');
+  svg += R(4, 4, 632, 166, 'cdf-row', 10) + T(18, 28, '1. 공장에서: 아세틸기를 붙인다', 'b');
+  svg += mol(62, 94, false) + T(118, 154, '살리실산', 'b', 'middle') + T(208, 100, '+', 'big', 'middle') + acyl(268, 94) + T(262, 154, '아세틸기', 'b', 'middle') + arrow(312, 94, 352, 94) + mol(428, 94, true) + T(462, 154, '아스피린', 'b', 'middle') + T(536, 84, '굵은 선이', 'sm') + T(536, 101, '새로 이은 자리', 'sm');
+  svg += R(4, 188, 632, 218, 'cdf-row', 10) + T(18, 212, '2. 몸속에서: 그 아세틸기를 효소에 넘긴다', 'b');
+  const cox = (x: number, w: number) => P(`M${x} 262 q0 -12 12 -12 L${x + 40} 250 L${x + 40} 350 L${x + w - 14} 350 L${x + w - 14} 250 q14 0 14 12 L${x + w} 372 q0 12 -12 12 L${x + 12} 384 q-12 0 -12 -12 Z`, 'cdf-key') + T(x + 20, 303, '세린', 'b', 'middle') + L(x + 40, 299, x + 47, 299, 'cdf-lv');
+  svg += cox(18, 212) + A(66, 299, 'OH', 'cdf-tk', 'start') + mol(126, 305, true) + T(124, 372, 'COX 효소', 'b', 'middle');
+  svg += P('M124 297 Q100 258 80 284', 'cdf-og') + head(100, 260, 77, 289, 'cdf-hh') + arrow(246, 305, 282, 305);
+  svg += cox(298, 170) + A(353, 299, 'O', 'cdf-tk') + P('M360 300 L374 305', 'cdf-mj') + acyl(375, 305, 21, 1) + T(383, 372, '멈춘 COX 효소', 'b', 'middle');
+  svg += C(396, 238, 7, 'cdf-fe') + T(410, 242, '원료가 못 들어온다', 'sm') + arrow(396, 248, 396, 268) + L(384, 274, 408, 274, 'cdf-lv');
+  svg += T(490, 312, '+', 'big', 'middle') + mol(522, 305, false) + T(570, 366, '남은 살리실산', 'b', 'middle') + T(570, 384, '열과 통증을 던다', 'sm', 'middle');
+  cap = '주황이 바이엘에서 붙인 조각이다. 1과 2의 주황은 같은 아세틸기다. 효소는 자리만 보이게 줄여 그렸고 실제로는 분자보다 훨씬 크다. 꺾인 곳마다 탄소가 있다. 구조식 좌표: PubChem.';
+} else if (mode === 'make') {
+  vb = '0 0 640 392'; aria = '화학 의약품은 작은 원료에서 토막을 만들어 잇고 결정으로 걸러 알약으로 찍는다. 바이오 의약품은 유전자를 세포에 넣어 탱크에서 키우고 항체만 골라 주사기에 담는다';
+  const X = [64, 192, 320, 448, 576];
+  const lab = (y: number, t: [string, string][]) => t.forEach(([a, b], i) => { svg += T(X[i], y, a, 'b', 'middle') + T(X[i], y + 17, b, 'sm', 'middle'); });
+  const step = (y: number) => { for (let i = 0; i < 4; i++) svg += arrow(X[i] + 50, y, X[i + 1] - 50, y); };
+  const ringA = (x: number, y: number, r = 5) => { let o = ''; for (let k = 0; k < 6; k++) o += C(x + 11 * Math.cos(k * Math.PI / 3), y + 11 * Math.sin(k * Math.PI / 3), r, 'cdf-ir'); return o; };
+  const tail = (x: number, y: number, r = 5) => [0, 1, 2, 3].map((k) => C(x + k * 9, y + (k % 2 ? -5 : 5), r, 'cdf-pt')).join('');
+  const Y = (x: number, y: number, k = 1, c = 'cdf-ab') => P(`M${x} ${y + 12 * k} L${x} ${y} L${x - 9 * k} ${y - 11 * k} M${x} ${y} L${x + 9 * k} ${y - 11 * k}`, c);
+  svg += R(4, 4, 632, 178, 'cdf-row', 10) + T(18, 28, '화학 의약품: 사람이 이어 붙인다', 'b');
+  svg += [[42, 72], [60, 94], [84, 70], [50, 112]].map(([x, y]) => C(x, y, 6, 'cdf-ir')).join('') + [[84, 104], [66, 66], [38, 94]].map(([x, y]) => C(x, y, 6, 'cdf-pt')).join('');
+  svg += ringA(174, 88) + tail(200, 88);
+  svg += P('M288 58 L288 106 Q288 120 302 120 L338 120 Q352 120 352 106 L352 58', 'cdf-well') + P('M289 74 L351 74 L351 106 Q351 119 338 119 L302 119 Q289 119 289 106 Z', 'cdf-liq') + ringA(306, 98, 4) + tail(321, 98, 4) + L(320, 48, 320, 80, 'cdf-lv') + L(310, 80, 330, 80, 'cdf-lv');
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { const x = 418 + c * 24, y = 66 + r * 22; svg += C(x, y, 5, 'cdf-ir') + C(x + 9, y, 5, 'cdf-pt'); }
+  svg += `<ellipse class="cdf-box" cx="576" cy="90" rx="30" ry="19"/>` + L(576, 74, 576, 106, 'cdf-ln');
+  lab(146, [['작은 원료', '석유에서 온 화합물'], ['토막 두 개', '따로 만든다'], ['반응기', '두 토막을 잇는다'], ['결정', '굳혀서 거른다'], ['알약', '가루를 눌러 찍는다']]); step(90);
+  svg += R(4, 204, 632, 184, 'cdf-row', 10) + T(18, 228, '바이오 의약품: 세포에게 시킨다', 'b');
+  let a = '', b = ''; for (let i = 0; i <= 24; i++) { const x = 34 + i * 2.5, v = 13 * Math.sin(i * Math.PI / 6); a += `${i ? 'L' : 'M'}${x} ${(292 + v).toFixed(1)} `; b += `${i ? 'L' : 'M'}${x} ${(292 - v).toFixed(1)} `; if (i % 6 === 3 || i % 6 === 1 || i % 6 === 5) svg += L(x, 292 - v, x, 292 + v); }
+  svg += P(a, 'cdf-pr') + P(b, 'cdf-og');
+  svg += `<ellipse class="cdf-key" cx="192" cy="292" rx="36" ry="28"/>` + `<circle class="cdf-box" cx="192" cy="292" r="15"/>` + P('M182 292 q5 -9 10 0 q5 9 10 0', 'cdf-og');
+  svg += R(284, 256, 72, 74, 'cdf-key', 12) + [[302, 276], [330, 284], [306, 312], [338, 314]].map(([x, y]) => `<circle class="cdf-box" cx="${x}" cy="${y}" r="8"/>` + C(x, y, 3, 'cdf-ir')).join('') + Y(318, 272, 0.6) + Y(318, 300, 0.6) + Y(346, 298, 0.6) + Y(294, 296, 0.6);
+  svg += R(432, 252, 32, 58, 'cdf-box', 5) + [[440, 262], [452, 268], [441, 278], [455, 284], [443, 295], [456, 300]].map(([x, y]) => C(x, y, 4, 'cdf-fe')).join('') + L(448, 310, 448, 318) + Y(436, 326, 0.6) + Y(460, 326, 0.6);
+  svg += R(560, 266, 32, 46, 'cdf-box', 3) + R(561, 284, 30, 27, 'cdf-liq', 2) + L(576, 312, 576, 332, 'cdf-lv') + L(576, 266, 576, 250, 'cdf-lv') + L(564, 250, 588, 250, 'cdf-lv') + Y(576, 296, 0.6);
+  lab(352, [['항체의 유전자', '만들 단백질의 설계도'], ['햄스터 세포', '유전자를 넣는다'], ['배양 탱크', '세포가 항체를 뱉는다'], ['거르기', '항체만 골라낸다'], ['주사기', '물약으로 담는다']]); step(292);
+  cap = '순서만 보이게 줄인 그림이다. 실제 공장에는 단계가 훨씬 많다. 파란 동그라미와 주황 동그라미는 원자 하나가 아니라 원료 덩어리를, Y자는 항체를 뜻한다.';
+} else if (mode === 'formula') {
+  vb = '0 0 668 318'; aria = '고리들이 달린 파란 토막과 산이 달린 주황 토막이 만나 아토르바스타틴의 구조식이 된다';
+  const put = (m: { svg: string }, x: number, y: number) => `<g transform="translate(${x} ${y})">${m.svg}</g>`;
+  svg += put(diketone, 22, 62) + T(150, 168, '+', 'big', 'middle') + put(amine, 172, 140) + arrow(340, 164, 370, 164) + put(drug, 392, 46);
+  svg += T(20, 24, '토막 1: 기름진 고리들', 'b') + T(172, 104, '토막 2: 산이 달린 사슬', 'b') + T(392, 24, '완성: 아토르바스타틴', 'b') + T(20, 306, '두 토막이 만나는 자리에서 질소(N)가 든 오각형 고리가 새로 닫히고 물이 빠진다. 굵은 선이 새로 생긴 결합이다.', 'sm');
+  cap = '꺾인 곳과 줄의 끝마다 탄소 원자가 있고, 탄소에 붙은 수소는 그리지 않는다. F는 플루오린, N은 질소, O는 산소, H는 수소다. 실제 공정에서는 토막 2의 산과 알코올을 잠시 가려 두었다가 이은 뒤에 벗긴다. 좌우 손잡이를 나타내는 표시는 뺐다. 좌표: PubChem.';
+} else if (mode === 'real') {
+  vb = '0 0 640 372'; aria = '같은 배율로 그린 항체와 아토르바스타틴. 항체는 Y자로 약 15나노미터, 아토르바스타틴은 그 옆에 점처럼 작다';
+  const dir = `${import.meta.env.BASE_URL}photos/drugs/`;
+  svg += `<image href="${dir}antibody.webp" x="8" y="14" width="433" height="345"/><image href="${dir}atorvastatin.webp" x="516" y="172" width="54" height="37"/>`;
+  svg += T(543, 146, '아토르바스타틴', 'b', 'middle') + T(543, 232, '원자 76개', 'sm', 'middle') + T(20, 26, '항체 한 개', 'b') + T(20, 44, '원자 약 2만 개', 'sm');
+  svg += L(480, 330, 605, 330, 'cdf-lv') + L(480, 324, 480, 336, 'cdf-lv') + L(605, 324, 605, 336, 'cdf-lv') + T(542, 352, '5나노미터', 'sm', 'middle');
+  svg += T(270, 292, '파랑: 무거운 사슬', 'sm') + T(270, 310, '주황: 가벼운 사슬', 'sm') + T(270, 328, '노랑: 세포가 붙인 당', 'sm');
+  cap = '둘 다 X선으로 잰 원자의 자리를 그대로 옮겼고 배율이 같다. 알갱이 하나가 원자 하나이며 수소는 빼고 그렸다. 항체는 사람의 항체(IgG1) 전체를 잰 구조(1HZH)로, 관절염 약 휴미라 같은 항체 약과 같은 종류다. 아토르바스타틴은 효소에 붙어 있을 때의 모양(1HWK)이다.';
+} else if (mode === 'size') {
   vb = '0 0 640 232'; aria = '물, 아스피린, 아토르바스타틴, 인슐린, 항체의 크기 비교';
   const D: [string, string, number, number, string][] = [['물', '18', 18, 50, 'cdf-fe'], ['아스피린', '180', 180, 140, 'cdf-ir'], ['아토르바스타틴', '559', 559, 250, 'cdf-ir'], ['인슐린', '5,808', 5808, 370, 'cdf-pt'], ['항체', '약 148,000', 148000, 535, 'cdf-pt']];
   for (const [n, m, w, x, c] of D) { const r = 1.25 * Math.cbrt(w); svg += C(x, 160 - r, +r.toFixed(1), c) + T(x, 186, n, 'b', 'middle') + T(x, 206, m, 'sm', 'middle'); }
-  svg += L(20, 160.5, 620, 160.5) + T(20, 24, '화학 의약품', 'b') + T(20, 42, '원자 수십 개. 막을 지난다', 'sm') + T(330, 24, '바이오 의약품', 'b') + T(330, 42, '원자 수백에서 수만 개', 'sm');
+  svg += L(20, 160.5, 620, 160.5) + T(20, 24, '화학 의약품', 'b') + T(20, 42, '원자 수십 개', 'sm') + T(330, 24, '바이오 의약품', 'b') + T(330, 42, '원자 수백에서 수만 개', 'sm');
   cap = '아래 숫자는 분자량이다. 동그라미의 부피가 분자량에 비례하게 그렸다. 실제 분자는 공 모양이 아니고, 항체는 Y자에 가깝다.';
 } else if (mode === 'targets') {
   vb = '0 0 640 300'; aria = '세포의 겉과 속에 있는 네 가지 과녁. 수용체, 이온 통로, 효소, 운반체';
@@ -103,6 +169,19 @@ if (mode === 'size') {
   .cdf-lv { stroke: var(--ink); stroke-width: 2.4; }
   .cdf-ln { stroke: var(--ink-3); stroke-width: 1.4; }
   .cdf-ah { fill: var(--ink-3); }
+  .cdf-row { fill: none; stroke: var(--line); }
+  .cdf-liq { fill: var(--accent-soft); }
+  .cdf-og { fill: none; stroke: #d9730d; stroke-width: 2.6; stroke-linejoin: round; }
+  .cdf-ab { fill: none; stroke: #d9730d; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cdf-t.big { font-size: 24px; font-weight: 700; }
+  .cdf-ma, .cdf-mb, .cdf-mj { fill: none; stroke-width: 1.7; stroke-linecap: round; }
+  .cdf-ma { stroke: var(--accent); }
+  .cdf-mb { stroke: #d9730d; }
+  .cdf-mj { stroke: var(--ink); stroke-width: 2.6; }
+  .cdf-at { font-family: var(--sans); font-size: 12.5px; font-weight: 700; }
+  .cdf-ta { fill: var(--accent); }
+  .cdf-tk { fill: var(--ink); }
+  .cdf-tb { fill: #d9730d; }
   .cdf-hot { stroke: #d9730d; stroke-width: 2; }
   .cdf-hh { fill: #d9730d; }
   .cdf-acc { stroke: var(--accent); stroke-width: 2; }
