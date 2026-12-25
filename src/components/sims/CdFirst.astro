@@ -1,5 +1,5 @@
 ---
-// 화학 의약품 개요: 장벽과 간의 효소를 지나 온몸에 닿는 몫.
+// 화학 의약품 개요: 장벽과 간의 효소를 지나 온몸에 닿는 비율.
 ---
 <div class="sim" id="cfi-sim">
   <div class="sim-head">
@@ -9,23 +9,23 @@
   <div class="sim-body">
     <div class="cfi-btns srs-btns" role="group" aria-label="예시 고르기"></div>
     <div class="sim-controls">
-      <label>장벽에 스며든 몫(%)<output id="cfi-a-out"></output><input id="cfi-a" type="range" min="5" max="100" step="1" value="100" /></label>
-      <label>장벽의 효소가 바꾸는 몫(%)<output id="cfi-u-out"></output><input id="cfi-u" type="range" min="0" max="95" step="1" value="65" /></label>
-      <label>간이 바꾸는 몫(%)<output id="cfi-l-out"></output><input id="cfi-l" type="range" min="0" max="99" step="1" value="64" /></label>
+      <label>장벽에 스며든 비율(%)<output id="cfi-a-out"></output><input id="cfi-a" type="range" min="5" max="100" step="1" value="100" /></label>
+      <label>장벽의 효소가 바꾸는 비율(%)<output id="cfi-u-out"></output><input id="cfi-u" type="range" min="0" max="95" step="1" value="65" /></label>
+      <label>간이 바꾸는 비율(%)<output id="cfi-l-out"></output><input id="cfi-l" type="range" min="0" max="99" step="1" value="64" /></label>
     </div>
     <div class="srs-scroll"><svg viewBox="0 0 620 230" role="img" aria-label="먹은 약이 장벽과 간을 지나며 줄어드는 막대"><g id="cfi-draw"></g></svg></div>
     <div class="sim-out">
-      <div><span>온몸에 닿는 몫</span><strong id="cfi-f"></strong></div>
+      <div><span>온몸에 닿는 비율</span><strong id="cfi-f"></strong></div>
       <div><span>같은 농도를 내려면 주사의 몇 배를 먹나</span><strong id="cfi-r"></strong></div>
       <div><span>장벽의 효소가 멈추면</span><strong id="cfi-d"></strong></div>
     </div>
     <ol class="sim-try">
       <li>"펠로디핀 같은 약"과 "자몽 주스"를 견주자. 바뀐 것은 장벽 하나인데 온몸의 농도가 <strong>세 배 가까이</strong> 된다.</li>
-      <li>"거의 다 바뀌는 약"에서 간이 바꾸는 몫을 95%에서 90%로만 내려 보자. 온몸에 닿는 약이 두 배가 된다.</li>
+      <li>"거의 다 바뀌는 약"에서 간이 바꾸는 비율을 95%에서 90%로만 내려 보자. 온몸에 닿는 약이 두 배가 된다.</li>
       <li>"잘 견디는 약"에서 같은 5%를 움직여 보자. 거의 달라지지 않는다. 많이 바뀌는 약일수록 예민하다.</li>
     </ol>
   </div>
-  <p class="sim-assume">교육용 근사 모델: 세 몫을 곱했다(스며든 몫 × 장벽을 견딘 몫 × 간을 견딘 몫). 보기의 숫자는 성질을 보이려고 고른 값이고, 약을 먹는 기준으로 쓰면 안 된다.</p>
+  <p class="sim-assume">교육용 근사 모델: 세 비율을 곱했다(스며든 비율 × 장벽을 견딘 비율 × 간을 견딘 비율). 보기의 숫자는 성질을 보이려고 고른 값이고, 약을 먹는 기준으로 쓰면 안 된다.</p>
 </div>
 <style is:global>
   #cfi-sim svg { width: 100%; height: auto; display: block; }

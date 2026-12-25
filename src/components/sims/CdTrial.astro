@@ -9,8 +9,8 @@
   <div class="sim-body">
     <div class="ctr-btns srs-btns" role="group" aria-label="예시 고르기"></div>
     <div class="sim-controls">
-      <label>가짜약 쪽에서 병을 겪는 몫(%)<output id="ctr-p-out"></output><input id="ctr-p" type="range" min="0.5" max="40" step="0.5" value="3" /></label>
-      <label>새 약이 줄이는 몫(%)<output id="ctr-r-out"></output><input id="ctr-r" type="range" min="0" max="70" step="1" value="36" /></label>
+      <label>가짜약 쪽에서 병을 겪는 비율(%)<output id="ctr-p-out"></output><input id="ctr-p" type="range" min="0.5" max="40" step="0.5" value="3" /></label>
+      <label>새 약이 줄이는 비율(%)<output id="ctr-r-out"></output><input id="ctr-r" type="range" min="0" max="70" step="1" value="36" /></label>
       <label>한 무리의 사람 수(눈금은 로그)<output id="ctr-n-out"></output><input id="ctr-n" type="range" min="1.7" max="4.7" step="0.01" value="3.71" /></label>
     </div>
     <div class="srs-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="효과가 없을 때와 있을 때 시험이 보여 줄 차이의 분포"><g id="ctr-draw"></g></svg></div>
@@ -22,7 +22,7 @@
     <ol class="sim-try">
       <li>"ASCOT 크기"에서 사람을 500명으로 줄여 보자. 약은 그대로인데 시험이 <strong>다섯 번에 네 번</strong> 놓친다.</li>
       <li>"흔한 병"은 병을 겪는 사람이 많아 몇백 명으로 충분하다. 드문 일일수록 많은 사람이 필요하다.</li>
-      <li>"듣지 않는 약"에서도 5%는 0이 아니다. 우연히 통과하는 몫이다.</li>
+      <li>"듣지 않는 약"에서도 5%는 0이 아니다. 우연히 통과하는 비율이다.</li>
     </ol>
   </div>
   <p class="sim-assume">교육용 근사 모델: 두 비율의 차이를 정규분포로 어림하고 양쪽 5% 기준을 썼다. 중간에 빠지는 사람과 시간에 따른 분석은 넣지 않았다.</p>
@@ -67,7 +67,7 @@
       const A: number[][] = [], B: number[][] = [], F: number[][] = []; for (let i = 0; i <= 240; i++) { const v = L + (H - L) * i / 240; A.push([X(v), Y(n1(v, 0, s0))]); B.push([X(v), Y(n1(v, D, s1))]); if (v >= c) F.push([X(v), Y(n1(v, D, s1))]); }
       if (F.length && r > 0) add('path', { d: `M${X(c)} 205 ${F.map(([a, b]) => `L${a.toFixed(1)} ${b.toFixed(1)}`).join(' ')} L${F[F.length - 1][0].toFixed(1)} 205 Z`, style: 'fill:var(--accent);opacity:.22' });
       ln(30, 205, 590, 205, 'var(--ink-3)', 1.4); poly(A, 'var(--ink-3)', 2.2, '6 4'); if (r > 0) poly(B, 'var(--accent)', 3); ln(X(c), 30, X(c), 205, '#d9730d', 2); tx(X(c) + (X(c) > 440 ? -6 : 6), 28, '이 선을 넘으면 효과를 인정한다', X(c) > 440 ? 'end' : 'start', 'big');
-      tx(X(0), 223, '차이 0', 'middle'); if (r > 0 && X(D) - X(0) > 60) tx(X(D), 223, `진짜 차이 ${num(D * 100, 2)}%p`, 'middle'); tx(30, 246, '점선: 약이 듣지 않을 때 시험이 보여 줄 차이'); tx(30, 263, '실선: 약이 정말 들을 때. 칠한 곳이 알아보는 몫이다');
+      tx(X(0), 223, '차이 0', 'middle'); if (r > 0 && X(D) - X(0) > 60) tx(X(D), 223, `진짜 차이 ${num(D * 100, 2)}%p`, 'middle'); tx(30, 246, '점선: 약이 듣지 않을 때 시험이 보여 줄 차이'); tx(30, 263, '실선: 약이 정말 들을 때. 칠한 곳이 알아보는 비율이다');
       $('w').textContent = `${num(w * 100)}%`; $('e').textContent = `${num(D * N, D * N < 10 ? 1 : 0)}명`; let z = 0; if (r > 0) { let a = 10, b = 1e7; while (b - a > 1) { const m = Math.floor((a + b) / 2); if (pw(m)[0] >= 0.8) b = m; else a = m; } z = b; } $('z').textContent = z ? (z > 5e6 ? '500만 명 넘게' : `${num(+z.toPrecision(2))}명`) : '늘려도 소용없다';
     }
     IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));

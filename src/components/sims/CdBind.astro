@@ -1,5 +1,5 @@
 ---
-// 화학 의약품 개요: 결합 에너지와 해리 상수, 찬 몫.
+// 화학 의약품 개요: 결합 에너지와 해리 상수, 점유율.
 ---
 <div class="sim" id="cbi-sim">
   <div class="sim-head">
@@ -12,10 +12,10 @@
       <label>결합 에너지의 크기(kcal/mol)<output id="cbi-g-out"></output><input id="cbi-g" type="range" min="3" max="16" step="0.05" value="11.5" /></label>
       <label>떠다니는 약의 농도(눈금은 열 배씩)<output id="cbi-c-out"></output><input id="cbi-c" type="range" min="-2" max="6" step="0.05" value="1" /></label>
     </div>
-    <div class="srs-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="결합 에너지를 해리 상수로 옮긴 사다리와, 과녁이 찬 몫"><g id="cbi-draw"></g></svg></div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="결합 에너지를 해리 상수로 옮긴 사다리와, 약이 붙은 과녁의 비율"><g id="cbi-draw"></g></svg></div>
     <div class="sim-out">
       <div><span>해리 상수</span><strong id="cbi-k"></strong></div>
-      <div><span>찬 과녁</span><strong id="cbi-o"></strong></div>
+      <div><span>점유율</span><strong id="cbi-o"></strong></div>
       <div><span>1.42kcal/mol을 더 얻으면</span><strong id="cbi-m"></strong></div>
     </div>
     <ol class="sim-try">

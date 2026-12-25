@@ -10,22 +10,22 @@
     <div class="cdo-btns srs-btns" role="group" aria-label="예시 고르기"></div>
     <div class="sim-controls">
       <label>농도(해리 상수의 몇 배, 눈금은 열 배씩)<output id="cdo-c-out"></output><input id="cdo-c" type="range" min="-2" max="4" step="0.01" value="0" /></label>
-      <label>약이 낼 수 있는 끝 효과(%)<output id="cdo-e-out"></output><input id="cdo-e" type="range" min="0" max="100" step="5" value="100" /></label>
+      <label>약이 낼 수 있는 최대 효과(%)<output id="cdo-e-out"></output><input id="cdo-e" type="range" min="0" max="100" step="5" value="100" /></label>
       <label>함께 있는 길항제(그 해리 상수의 몇 배)<output id="cdo-b-out"></output><input id="cdo-b" type="range" min="0" max="100" step="1" value="0" /></label>
     </div>
     <div class="srs-scroll"><svg viewBox="0 0 620 290" role="img" aria-label="농도를 열 배씩 늘릴 때 효과가 S자로 오르는 곡선"><g id="cdo-draw"></g></svg></div>
     <div class="sim-out">
-      <div><span>약이 차지한 과녁</span><strong id="cdo-o"></strong></div>
+      <div><span>점유율(약이 붙은 과녁)</span><strong id="cdo-o"></strong></div>
       <div><span>효과</span><strong id="cdo-f"></strong></div>
       <div><span>곡선이 옮겨 간 정도</span><strong id="cdo-h"></strong></div>
     </div>
     <ol class="sim-try">
-      <li>"보통 약"에서 농도를 1배, 10배, 100배로 올려 보자. 찬 몫이 50%, 91%, 99%다. 뒤로 갈수록 적게 얻는다.</li>
-      <li>"부분 작용제"는 과녁을 다 차지해도 효과가 천장의 40%에서 멈춘다. <strong>붙는 것과 켜는 것은 다르다.</strong></li>
-      <li>"길항제와 함께"에서 농도를 끝까지 올려 보자. 곡선이 오른쪽으로 밀렸을 뿐 천장은 그대로다. 많이 넣으면 이긴다.</li>
+      <li>"보통 약"에서 농도를 1배, 10배, 100배로 올려 보자. 점유율이 50%, 91%, 99%다. 뒤로 갈수록 적게 오른다.</li>
+      <li>"부분 작용제"는 거의 모든 과녁에 붙어도 효과가 40%에서 멈춘다. <strong>붙는 것과 켜는 것은 다르다.</strong></li>
+      <li>"길항제와 함께"에서 농도를 끝까지 올려 보자. 곡선이 오른쪽으로 밀렸을 뿐 최대 효과는 그대로다. 많이 넣으면 이긴다.</li>
     </ol>
   </div>
-  <p class="sim-assume">교육용 근사 모델: 약 하나가 자리 하나에 붙고, 효과가 찬 몫에 비례한다고 보았다. 실제 조직에서는 과녁의 일부만 차도 최대 효과가 나기도 한다.</p>
+  <p class="sim-assume">교육용 근사 모델: 약 하나가 자리 하나에 붙고, 효과가 점유율에 비례한다고 보았다. 실제 조직에서는 과녁의 일부에만 붙어도 최대 효과가 나기도 한다.</p>
 </div>
 <style is:global>
   #cdo-sim svg { width: 100%; height: auto; display: block; }

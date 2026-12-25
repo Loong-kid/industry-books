@@ -13,14 +13,14 @@
       <label>더 녹을 수 없는 농도(눈금은 열 배씩)<output id="cds-s-out"></output><input id="cds-s" type="range" min="-3" max="1" step="0.02" value="-2" /></label>
       <label>약의 양(mg)<output id="cds-m-out"></output><input id="cds-m" type="range" min="1" max="500" step="1" value="10" /></label>
     </div>
-    <div class="srs-scroll"><svg viewBox="0 0 620 280" role="img" aria-label="시간에 따라 녹은 몫과 스며든 몫"><g id="cds-draw"></g></svg></div>
+    <div class="srs-scroll"><svg viewBox="0 0 620 280" role="img" aria-label="시간에 따라 녹은 비율과 스며든 비율"><g id="cds-draw"></g></svg></div>
     <div class="sim-out">
-      <div><span>장을 지날 때까지 녹은 몫</span><strong id="cds-q"></strong></div>
-      <div><span>장을 지날 때까지 스민 몫</span><strong id="cds-b"></strong></div>
+      <div><span>장을 지날 때까지 녹은 비율</span><strong id="cds-q"></strong></div>
+      <div><span>장을 지날 때까지 스민 비율</span><strong id="cds-b"></strong></div>
       <div><span>무엇이 발목을 잡나</span><strong id="cds-w"></strong></div>
     </div>
     <ol class="sim-try">
-      <li>"거친 가루"에서 "곱게 갈기"로 옮겨 보자. 분자도 양도 같은데 녹은 몫이 몇 배로 뛴다.</li>
+      <li>"거친 가루"에서 "곱게 갈기"로 옮겨 보자. 분자도 양도 같은데 녹은 비율이 몇 배로 뛴다.</li>
       <li>"양이 많은 약"은 곱게 갈아도 모자란다. 물이 이미 가득 찼기 때문이다. 이제 <strong>더 녹을 수 없는 농도</strong>를 올려 보자.</li>
       <li>물에 잘 녹는 약에서는 알갱이를 어떻게 바꾸어도 차이가 거의 없다.</li>
     </ol>
@@ -64,7 +64,7 @@
       const r0 = d / 2 * 1e-4, rho = 1300, D = 7e-6, V = 250, ka = 1.5 / 3600, dt = 2; let r = r0, B = 0; const A: number[][] = [[0, 0]], S: number[][] = [[0, 0]];
       for (let i = 1; i <= 6000; i++) { const solid = M * (r / r0) ** 3, dis = M - solid - B, C = Math.max(0, dis) / V, h = Math.min(r, 30e-4); if (r > 0) { r -= Math.min(r, D * Math.max(0, Cs - C) / (rho * Math.max(h, 1e-6)) * dt); } B += ka * Math.max(0, dis) * dt; if (i % 60 === 0) { A.push([i * dt / 60, 1 - (r / r0) ** 3]); S.push([i * dt / 60, B / M]); } }
       const X = (t: number) => 60 + t / 200 * 480, Y = (v: number) => 230 - v * 200; [0, 0.25, 0.5, 0.75, 1].forEach((v) => { ln(60, Y(v), 540, Y(v)); tx(52, Y(v) + 4, `${v * 100}%`, 'end'); }); [0, 50, 100, 150, 200].forEach((t) => tx(X(t), 248, `${t}분`, 'middle'));
-      poly(A.map(([t, v]) => [X(t), Y(v)]), 'var(--accent)', 3); poly(S.map(([t, v]) => [X(t), Y(v)]), '#d9730d', 3, '7 4'); const q = A[A.length - 1][1], b = S[S.length - 1][1]; let y1 = Y(q) + 4, y2 = Y(b) + 4; if (y2 - y1 < 15) { y1 -= 7; y2 = y1 + 15; } tx(546, y1, '녹은 몫', 'start', 'big'); tx(546, y2, '스민 몫', 'start', 'big'); tx(60, 271, '실선: 녹은 몫, 점선: 장벽에 스민 몫');
+      poly(A.map(([t, v]) => [X(t), Y(v)]), 'var(--accent)', 3); poly(S.map(([t, v]) => [X(t), Y(v)]), '#d9730d', 3, '7 4'); const q = A[A.length - 1][1], b = S[S.length - 1][1]; let y1 = Y(q) + 4, y2 = Y(b) + 4; if (y2 - y1 < 15) { y1 -= 7; y2 = y1 + 15; } tx(546, y1, '녹은 비율', 'start', 'big'); tx(546, y2, '스민 비율', 'start', 'big'); tx(60, 271, '실선: 녹은 비율, 점선: 장벽에 스민 비율');
       $('q').textContent = `${num(q * 100)}%`; $('b').textContent = `${num(b * 100)}%`; $('w').textContent = q > 0.95 ? '없다. 다 녹았다' : M / V > 10 * Cs ? '더 녹을 수 없는 농도' : '알갱이의 겉넓이';
     }
     IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
