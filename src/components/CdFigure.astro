@@ -1,7 +1,7 @@
 ---
 import { diketone, amine, drug } from '../data/cd-molecules';
 // 화학 의약품 개요의 그림. 모두 개념도다. make 는 순서를 보이는 그림이고, formula 는 PubChem 의 2차원 좌표, real 은 단백질 구조 은행의 원자 좌표(1HZH, 1HWK)로 그렸다. size 의 동그라미는 분자량의 세제곱근에 비례하게 그렸고 funnel 은 BIO(2021)의 통과율이다. 파랑 = 약과 몸의 정상 흐름, 주황 = 눈여겨볼 곳.
-interface Props { mode: 'window' | 'pocket' | 'enzyme' | 'prontosil' | 'aspirin' | 'make' | 'formula' | 'real' | 'size' | 'targets' | 'hands' | 'journey' | 'funnel' | 'fake' | 'money' }
+interface Props { mode: 'forces' | 'vdw' | 'flip' | 'window' | 'pocket' | 'enzyme' | 'prontosil' | 'aspirin' | 'make' | 'formula' | 'real' | 'size' | 'targets' | 'hands' | 'journey' | 'funnel' | 'fake' | 'money' }
 const { mode } = Astro.props;
 const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
 const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="cdf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
@@ -15,9 +15,61 @@ const arrow = (x1: number, y1: number, x2: number, y2: number, c = 'cdf-ln', h =
 const acc = (a: number, b: number, c: number, d: number) => arrow(a, b, c, d, 'cdf-acc', 'cdf-ha');
 const hot = (a: number, b: number, c: number, d: number) => arrow(a, b, c, d, 'cdf-hot', 'cdf-hh');
 const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+// 3차원 점을 화면에 옮긴다. y 가 위, z 가 읽는 사람 쪽, 카메라는 조금 위에서 내려다본다
+type V3 = [number, number, number];
+const cam = (cx: number, cy: number, k: number, tilt: number) => (v: V3): [number, number, number] => { const c = Math.cos(tilt), n = Math.sin(tilt), d = v[2] * c + v[1] * n, m = 1 + 0.16 * d; return [cx + v[0] * k * m, cy - (v[1] * c - v[2] * n) * k * m, d]; };
+const polar = (r: number, deg: number, y: number): V3 => [r * Math.cos(deg * Math.PI / 180), y, r * Math.sin(deg * Math.PI / 180)];
+const HI = '<defs><radialGradient id="cdfhi" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#fff" stop-opacity="0.6"/><stop offset="0.45" stop-color="#fff" stop-opacity="0.08"/><stop offset="1" stop-color="#000" stop-opacity="0.3"/></radialGradient></defs>';
+const ball = (x: number, y: number, r: number, c: string, t: string, fs = 13) => C(x, y, +r.toFixed(1), c) + `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#cdfhi)"/>` + `<text x="${x.toFixed(1)}" y="${(y + fs * 0.36).toFixed(1)}" text-anchor="middle" style="font-family:var(--sans);font-size:${fs}px;font-weight:700;fill:${c === 'cdf-ye' ? '#1d1b18' : '#fff'}">${t}</text>`;
+const stick = (a: number[], b: number[]) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, n = [-dy / l, dx / l], w = b[2] > 0.25 ? 5 : b[2] < -0.25 ? 1.6 : 3; const q = (o: number[], h: number) => `${(o[0] + n[0] * h).toFixed(1)} ${(o[1] + n[1] * h).toFixed(1)}`; return `<path class="cdf-stk" d="M${q(a, 1.8)}L${q(b, w)}L${q(b, -w)}L${q(a, -1.8)}Z"/>`; };
+const tetra = (pr: (v: V3) => [number, number, number], parts: [V3, string, string][], r = 17, core = '', fs = 13) => { const o = pr([0, 0, 0]); const it = parts.map(([v, c, t]) => ({ q: pr(v), c, t })); const all = [...it.map((i) => ({ d: i.q[2], s: stick(o, i.q) + ball(i.q[0], i.q[1], r * (1 + 0.16 * i.q[2]), i.c, i.t, fs) })), { d: 0, s: ball(o[0], o[1], 10, 'cdf-core', core, 11) }]; return all.sort((a, b) => a.d - b.d).map((i) => i.s).join(''); };
 let svg = '', vb = '0 0 640 240', aria = '', cap = '';
 
-if (mode === 'window') {
+if (mode === 'forces') {
+  vb = '0 0 640 344'; aria = '화학 결합과 분자간 힘의 세기. 공유 결합과 이온 결정은 수십에서 200kcal/mol, 수소 결합은 1에서 12, 쌍극자끼리는 0.5에서 2, 물속 이온 한 쌍은 1.3쯤';
+  const X = (v: number) => 210 + Math.log10(v / 0.3) / Math.log10(1000) * 410;
+  const row = (y: number, n: string, sub: string, a: number, b: number, c: string, t: string) => { svg += T(196, y + 11, n, 'b', 'end') + T(196, y + 27, sub, 'xs', 'end') + R(X(a), y + 3, Math.max(8, X(b) - X(a)), 20, c, 4) + T(X(b) + 8, y + 18, t, 'sm'); };
+  for (const [v, t] of [[1, '1'], [10, '10'], [100, '100']] as [number, string][]) svg += L(X(v), 26, X(v), 304, 'cdf-gr') + T(X(v), 320, t, 'sm', 'middle');
+  svg += T(8, 20, '화학 결합: 원자를 묶어 분자나 결정을 만든다', 'b'); row(30, '공유 결합', '원자끼리 전자를 나눈다', 14, 200, 'cdf-ir', ''); row(68, '이온 결합', '결정 속의 (+)와 (−)', 30, 145, 'cdf-ir', '');
+  svg += L(8, 112, 632, 112) + T(8, 132, '분자간 힘: 분자와 분자 사이', 'b');
+  row(142, '수소 결합', 'O나 N에 붙은 H', 1, 12, 'cdf-pt', '1~12'); row(180, '물속의 이온 한 쌍', '약과 단백질의 (+)와 (−)', 1.2, 1.45, 'cdf-pt', '1.3쯤'); row(218, '쌍극자끼리', '케이솜 힘', 0.5, 2, 'cdf-pt', '0.5~2'); row(256, '런던 힘', '분자 전체를 더한 값', 0.5, 15, 'cdf-pt', '1 이하~15');
+  svg += T(X(14) - 6, 48, '14~203', 'sm', 'end') + T(X(30) - 6, 86, '30~145', 'sm', 'end') + L(X(0.616), 134, X(0.616), 304, 'cdf-cut') + T(X(0.616), 338, '체온의 흔들림 0.6', 'sm', 'middle') + T(620, 338, 'kcal/mol (눈금마다 열 배)', 'sm', 'end');
+  cap = '대략의 범위다. 어떤 원자와 분자인지에 따라 크게 달라진다. 이온의 끌림은 물속에서 수십 분의 1 아래로 줄어든다. 자료: 위키백과 「Intermolecular force」.';
+} else if (mode === 'vdw') {
+  vb = '0 0 640 262'; aria = '반데르발스 힘의 세 갈래. 케이솜 힘은 늘 치우친 분자끼리, 디바이 힘은 치우친 분자와 덩달아 치우친 분자, 런던 힘은 순간적으로 치우친 분자끼리';
+  const pole = (x: number, y: number) => `<path class="cdf-pt" d="M${x} ${y - 19} L${x - 14} ${y - 19} a19 19 0 0 0 0 38 L${x} ${y + 19} Z"/><path class="cdf-ir" d="M${x} ${y - 19} L${x + 14} ${y - 19} a19 19 0 0 1 0 38 L${x} ${y + 19} Z"/>` + W(x - 16, y, '−') + W(x + 16, y, '+');
+  const W = (x: number, y: number, t: string) => `<text x="${x}" y="${y + 6}" text-anchor="middle" style="font-family:var(--sans);font-size:17px;font-weight:700;fill:var(--bg)">${t}</text>`;
+  const cloud = (x: number, y: number) => `<circle class="cdf-cl" cx="${x}" cy="${y}" r="24"/><circle class="cdf-clh" cx="${x - 9}" cy="${y}" r="15"/>` + C(x, y, 3.5, 'cdf-ir') + T(x - 13, y + 5, '−', 'b', 'middle') + T(x + 16, y + 5, '+', 'b', 'middle');
+  const Q = [110, 320, 530], y = 82;
+  [212, 424].forEach((x) => { svg += L(x + 3, 14, x + 3, 224, 'cdf-gr'); });
+  ['케이솜 힘 (Keesom)', '디바이 힘 (Debye)', '런던 힘 (London)'].forEach((t, i) => { svg += T(Q[i], 24, t, 'b', 'middle') + L(Q[i] - 9, y, Q[i] + 9, y, 'cdf-cut'); });
+  svg += pole(Q[0] - 46, y) + pole(Q[0] + 46, y) + pole(Q[1] - 46, y) + cloud(Q[1] + 38, y) + cloud(Q[2] - 38, y) + cloud(Q[2] + 38, y);
+  const tx: string[][] = [['늘 치우친 분자끼리', '전자가 한쪽에 몰려 있어', '(−)와 (+)가 마주 보고 끈다', '보기: 염화수소와 염화수소'], ['늘 치우친 분자가 옆을 민다', '옆 분자의 전자가 밀리거나', '끌려서 덩달아 치우친다', '보기: 물과 메테인'], ['순간순간 치우친 분자끼리', '전자는 늘 출렁여 잠깐씩', '치우치고, 이웃도 따라 치우친다', '보기: 모든 분자 사이']];
+  tx.forEach((l, i) => l.forEach((t, k) => { svg += T(Q[i], [142, 166, 184, 212][k], t, k ? 'sm' : 'b', 'middle'); }));
+  svg += T(320, 246, '셋을 묶어 반데르발스 힘이라고 부른다. 대개 런던 힘의 비중이 가장 크다.', 'sm', 'middle');
+  cap = '주황은 전자가 몰려 (−)를 띤 쪽, 파랑은 전자가 모자라 (+)를 띤 쪽이다. 회색 구름은 전자이고 가운데 점이 원자핵이다.';
+} else if (mode === 'flip') {
+  vb = '0 0 640 476'; aria = '탈리도마이드의 손잡이 탄소에서 수소가 떨어지면 나머지 셋이 한 평면에 놓이고, 수소가 반대쪽에서 다시 붙으면 거울상이 된다';
+  const XY: [number, number, string][] = [[6.2619, -1.7321, 'O'], [4.9889, 1.7553, 'O'], [4.9889, -1.7553, 'O'], [9.2619, 0, 'O'], [5.2619, 0, 'N'], [7.7619, -0.866, 'NH'], [6.2619, 0, ''], [6.7619, 0.866, ''], [7.7619, 0.866, ''], [6.7619, -0.866, ''], [4.6783, 0.8047, ''], [4.6783, -0.8047, ''], [3.7321, 0.5, ''], [3.7321, -0.5, ''], [8.2619, 0, ''], [2.866, 1, ''], [2.866, -1, ''], [2, 0.5, ''], [2, -0.5, '']];
+  const BD: [number, number, number][] = [[1, 10, 2], [2, 11, 2], [3, 12, 2], [4, 15, 2], [5, 7, 1], [5, 11, 1], [5, 12, 1], [6, 10, 1], [6, 15, 1], [7, 8, 1], [7, 10, 1], [8, 9, 1], [9, 15, 1], [11, 13, 1], [12, 14, 1], [13, 14, 1], [13, 16, 2], [14, 17, 2], [16, 18, 1], [17, 19, 1], [18, 19, 2]];
+  const S = 25, px = (i: number): [number, number] => [34 + (XY[i][0] - 2) * S, 92 - XY[i][1] * S];
+  svg += HI + R(4, 4, 632, 164, 'cdf-row', 10) + T(18, 28, '탈리도마이드', 'b');
+  for (const [a, b, o] of BD) { const p = px(a - 1), q = px(b - 1), d = Math.hypot(q[0] - p[0], q[1] - p[1]), u = [(q[0] - p[0]) / d, (q[1] - p[1]) / d], n = [-u[1], u[0]], f = XY[a - 1][2] ? 8 : 0, g = XY[b - 1][2] ? 8 : 0; for (const k of o === 2 ? [-1.9, 1.9] : [0]) svg += P(`M${(p[0] + u[0] * f + n[0] * k).toFixed(1)} ${(p[1] + u[1] * f + n[1] * k).toFixed(1)}L${(q[0] - u[0] * g + n[0] * k).toFixed(1)} ${(q[1] - u[1] * g + n[1] * k).toFixed(1)}`, 'cdf-mk'); }
+  XY.forEach(([, , t], i) => { if (t) { const q = px(i); svg += `<text class="cdf-at cdf-tk" x="${(t === 'NH' ? q[0] - 5 : q[0]).toFixed(1)}" y="${(q[1] + 4.4).toFixed(1)}" text-anchor="${t === 'NH' ? 'start' : 'middle'}">${t}</text>`; } });
+  const c7 = px(6); svg += `<circle class="cdf-ring" cx="${c7[0]}" cy="${c7[1]}" r="11"/>` + P(`M${c7[0] + 8} ${c7[1] - 8} Q220 34 272 44`, 'cdf-og');
+  svg += T(280, 48, '손 모양을 정하는 탄소', 'b') + T(280, 72, '이 탄소에는 네 가지가 붙어 있다: 수소(H), 질소(N),', 'sm') + T(280, 90, 'C=O, CH₂. 바로 옆의 C=O가 전자를 끌어당기므로', 'sm') + T(280, 108, '여기 붙은 수소는 떨어져 나가기 쉽다.', 'sm') + T(280, 136, '아래는 이 탄소만 크게 그린 것이다.', 'sm');
+  svg += R(4, 180, 632, 292, 'cdf-row', 10);
+  const Q = [112, 320, 528], cy = 318, k = 54, tl = 0.42;
+  const G = (y: number): [V3, string, string][] => [[polar(1, 175, y), 'cdf-bl', 'N'], [polar(1, 295, y), 'cdf-gy', 'CH₂'], [polar(1, 50, y), 'cdf-ye', 'C=O']];
+  const plane = (x: number) => { const c = cam(x, cy, k, tl)([0, 0, 0]); return `<ellipse class="cdf-pl" cx="${c[0]}" cy="${c[1]}" rx="84" ry="37"/>`; };
+  ['1 수소가 위에 있다', '2 수소가 떨어진다', '3 수소가 아래에 붙는다'].forEach((t, i) => { svg += T(Q[i], 206, t, 'b', 'middle') + plane(Q[i]); });
+  svg += tetra(cam(Q[0], cy, k, tl), [...G(-0.33), [[0, 1.15, 0], 'cdf-pt', 'H']], 17, '', 11) + tetra(cam(Q[1], cy, k, tl), G(0), 17, '', 11) + tetra(cam(Q[2], cy, k, tl), [...G(0.33), [[0, -1.35, 0], 'cdf-pt', 'H']], 17, '', 11);
+  svg += hot(Q[1], 236, Q[1], 292) + T(Q[1] + 10, 244, '위로 붙으면 1', 'sm') + hot(Q[1], 398, Q[1], 350) + T(Q[1] + 10, 398, '아래로 붙으면 3', 'sm');
+  svg += arrow(200, 262, 228, 262) + arrow(228, 274, 200, 274) + arrow(412, 262, 440, 262) + arrow(440, 274, 412, 274);
+  const bt: string[][] = [['한쪽 손', '셋은 아래로 처져 있다'], ['납작한 중간 모양', '셋이 한 평면에 놓인다'], ['반대쪽 손', '셋이 위로 젖혀졌다']];
+  bt.forEach((l, i) => { svg += T(Q[i], 436, l[0], 'b', 'middle') + T(Q[i], 455, l[1], 'sm', 'middle'); });
+  cap = '파란 원반은 가운데 탄소를 지나는 평면이다. 1과 3은 서로 거울상이다. 결합이 끊어졌다 이어지는 것은 수소뿐이고 나머지는 그대로 붙어 있다. 구조식 좌표: PubChem CID 5426.';
+} else if (mode === 'window') {
   vb = '0 0 640 344'; aria = '농도에 따른 효과 곡선과 독성 곡선. 두 곡선이 멀면 치료 창이 넓어 농도가 흔들려도 안에 머물고, 가까우면 창이 좁아 같은 흔들림에도 밖으로 나간다';
   const K = 2, W = 262, Y0 = 232, H = 160;
   const panel = (x0: number, title: string, me: number, mt: number, note: string, sub: string) => {
@@ -177,11 +229,16 @@ if (mode === 'window') {
   svg += L(8, 398, 632, 398, 'cdf-gr') + C(14, 411, 5, 'cdf-pt') + T(26, 415, '주황 동그라미가 약, 진한 회색이 원래 드나들던 알갱이와 재료다.', 'sm');
   cap = '저분자 약이 가장 많이 붙는 네 가지 단백질이다. 자리만 보이게 줄여 그렸고, 약이 실제로 붙는 자리는 약마다 다르다. 효소 가운데는 막에 박혀 있거나 세포 밖에서 일하는 것도 있다.';
 } else if (mode === 'hands') {
-  vb = '0 0 640 258'; aria = '거울에 비친 두 분자 가운데 한쪽만 단백질의 홈에 세 자리가 맞는다';
-  const mol = (x: number, s: number) => { const y = 92; const p: [number, number, string, string][] = [[0, -46, '가', 'cdf-box'], [-40 * s, 32, '나', 'cdf-ir'], [40 * s, 32, '다', 'cdf-pt'], [0, 16, '라', 'cdf-fe']]; let o = ''; for (const [u, v] of p) o += L(x, y, x + u, y + v, 'cdf-lv'); o += C(x, y, 5, 'cdf-fe'); for (const [u, v, t, c] of p) o += C(x + u, y + v, 13, c) + `<text x="${x + u}" y="${y + v + 5}" text-anchor="middle" style="font-family:var(--sans);font-size:13px;font-weight:700;fill:${c === 'cdf-box' ? 'var(--ink)' : 'var(--bg)'}">${t}</text>`; return o; };
-  const poc = (x: number) => P(`M${x - 74} 160 L${x - 60} 160 L${x - 60} 178 L${x - 20} 178 L${x - 20} 160 L${x + 18} 160 L${x + 18} 178 L${x + 62} 178 L${x + 62} 160 L${x + 74} 160 L${x + 74} 204 L${x - 74} 204 Z`, 'cdf-o') + T(x - 40, 174, '나', 'b', 'middle') + T(x + 40, 174, '다', 'b', 'middle') + T(x, 197, '단백질의 홈', 'sm', 'middle');
-  svg += mol(170, 1) + poc(170) + mol(470, -1) + poc(470) + L(320, 14, 320, 206, 'cdf-gh') + T(320, 226, '거울', 'sm', 'middle') + T(170, 228, '자리가 맞는다', 'b', 'middle') + T(470, 228, '나와 다가 뒤바뀐다', 'b', 'middle') + T(470, 247, '돌려도 넷이 한꺼번에 맞지 않는다', 'sm', 'middle');
-  cap = '탄소 하나에 서로 다른 네 조각이 붙으면 거울상끼리 겹쳐지지 않는다. 입체를 평면에 옮긴 그림이다. "라"는 읽는 사람 쪽으로 나와 있다고 보면 된다.';
+  vb = '0 0 640 540'; aria = '탄소에 네 조각이 입체로 붙은 분자와 그 거울상. 거울상을 돌려 가와 나를 맞추면 다와 라의 자리가 뒤바뀌어 단백질의 자리에 맞지 않는다';
+  const B = { 가: 'cdf-gy', 나: 'cdf-bl', 다: 'cdf-pt', 라: 'cdf-ye' } as Record<string, string>;
+  const mol = (pr: (v: V3) => [number, number, number], a: Record<string, number>) => tetra(pr, [[[0, 1, 0] as V3, B['가'], '가'], ...Object.entries(a).map(([k, d]) => [polar(0.943, d, -0.333), B[k], k] as [V3, string, string])]);
+  svg += HI + R(4, 4, 632, 208, 'cdf-row', 10) + T(18, 28, '1. 거울에 비추면', 'b') + L(320, 40, 320, 200, 'cdf-gh') + T(320, 30, '거울', 'sm', 'middle');
+  svg += mol(cam(170, 124, 66, 0.36), { 나: 200, 다: 320, 라: 80 }) + mol(cam(470, 124, 66, 0.36), { 나: 340, 다: 220, 라: 100 }) + T(170, 202, '원래 분자', 'b', 'middle') + T(470, 202, '거울상', 'b', 'middle');
+  svg += R(4, 224, 632, 312, 'cdf-row', 10) + T(18, 248, '2. 거울상을 돌려 "가"와 "나"를 맞추고 단백질에 올려 보면', 'b');
+  const seat = (cx: number, a: Record<string, number>) => { const pr = cam(cx, 348, 62, 0.36), F = -1.95, c = pr([0, F, 0]); let o = `<ellipse class="cdf-key" cx="${c[0]}" cy="${c[1].toFixed(1)}" rx="92" ry="35"/>`; for (const [k, d] of [['나', 200], ['다', 320], ['라', 80]] as [string, number][]) { const q = pr(polar(0.943, d, F)); o += `<ellipse class="cdf-seat ${B[k]}s" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" rx="18" ry="10"/>` + T(q[0], q[1] + 4, k, 'b', 'middle'); } for (const d of Object.values(a)) { const u = pr(polar(0.943, d, -0.333)), v = pr(polar(0.943, d, F)); o += L(u[0], u[1] + 18, v[0], v[1] - 11, 'cdf-dot'); } return o + mol(pr, a); };
+  svg += seat(170, { 나: 200, 다: 320, 라: 80 }) + seat(470, { 나: 200, 다: 80, 라: 320 });
+  svg += T(170, 526, '세 조각이 모두 제자리에 앉는다', 'b', 'middle') + T(470, 526, '"다"와 "라"가 남의 자리에 앉는다', 'b', 'middle');
+  cap = '가운데 탄소에서 네 조각이 피라미드 꼭짓점 쪽으로 뻗는다. 크고 굵게 그린 것이 읽는 사람 쪽, 가는 것이 뒤쪽이다. 아래 접시는 단백질의 주머니이고, 접시의 글자는 거기 앉아야 할 조각이다. 점선을 따라 내려가며 글자를 견주어 보자. 뒤집거나 다른 축으로 돌려도 네 조각을 한꺼번에 맞출 수는 없다.';
 } else if (mode === 'journey') {
   vb = '0 0 640 250'; aria = '삼킨 알약이 부서지고 녹고 장벽을 넘고 간을 지나 온몸의 피에 이르는 다섯 문';
   const D: [string, string, string][] = [['1 부서진다', '알약이', '덩어리로 남는다'], ['2 녹는다', '알갱이가', '그대로 나간다'], ['3 장벽', '못 넘거나', '바뀌거나 퍼내진다'], ['4 간', '효소가', '먼저 바꾼다'], ['5 온몸의 피', '', '']];
@@ -265,6 +322,22 @@ if (mode === 'window') {
   .cdf-touch { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
   .cdf-win { fill: #f0cc3c; opacity: .38; }
   .cdf-ogd { fill: none; stroke: #d9730d; stroke-width: 2.6; stroke-dasharray: 6 4; }
+  .cdf-gy { fill: #6b7280; }
+  .cdf-bl { fill: #2f6fb0; }
+  .cdf-bls { stroke: #2f6fb0; }
+  .cdf-dot { stroke: var(--ink-2); stroke-width: 1.6; stroke-dasharray: 2 4; }
+  .cdf-ye { fill: #f0cc3c; }
+  .cdf-core { fill: #3f3f46; }
+  .cdf-stk { fill: var(--ink-2); }
+  .cdf-seat { fill: var(--bg); stroke-width: 2.6; }
+  .cdf-irs { stroke: var(--accent); }
+  .cdf-pts { stroke: #d9730d; }
+  .cdf-yes { stroke: #f0cc3c; }
+  .cdf-cl { fill: var(--ink-3); opacity: .22; }
+  .cdf-clh { fill: #d9730d; opacity: .4; }
+  .cdf-pl { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; }
+  .cdf-mk { fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; }
+  .cdf-ring { fill: none; stroke: #d9730d; stroke-width: 2.6; }
   .cdf-tk { fill: var(--ink); }
   .cdf-tb { fill: #d9730d; }
   .cdf-hot { stroke: #d9730d; stroke-width: 2; }
