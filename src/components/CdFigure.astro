@@ -1,7 +1,7 @@
 ---
 import { diketone, amine, drug } from '../data/cd-molecules';
 // 화학 의약품 개요의 그림. 모두 개념도다. make 는 순서를 보이는 그림이고, formula 는 PubChem 의 2차원 좌표, real 은 단백질 구조 은행의 원자 좌표(1HZH, 1HWK)로 그렸다. size 의 동그라미는 분자량의 세제곱근에 비례하게 그렸고 funnel 은 BIO(2021)의 통과율이다. 파랑 = 약과 몸의 정상 흐름, 주황 = 눈여겨볼 곳.
-interface Props { mode: 'forces' | 'vdw' | 'flip' | 'window' | 'pocket' | 'enzyme' | 'prontosil' | 'aspirin' | 'make' | 'formula' | 'real' | 'size' | 'targets' | 'hands' | 'journey' | 'funnel' | 'fake' | 'money' }
+interface Props { mode: 'kidney' | 'forces' | 'vdw' | 'flip' | 'window' | 'pocket' | 'enzyme' | 'prontosil' | 'aspirin' | 'make' | 'formula' | 'real' | 'size' | 'targets' | 'hands' | 'journey' | 'funnel' | 'fake' | 'money' }
 const { mode } = Astro.props;
 const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
 const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="cdf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
@@ -267,6 +267,21 @@ if (mode === 'forces') {
   say(534, '1 장 속', ['삼킨 약 10mg. 부서지고 녹는다'], '녹지 않고 대변으로 나가는 약');
   svg += T(336, 22, '주황 화살표: 그 단계에서 잃는 약', 'sm') + T(16, 22, '아래에서 위로 읽는다', 'sm');
   cap = '주황 점이 약이다. 장 속의 14개 가운데 2개가 온몸에 도착하게 그려 아토르바스타틴의 약 14%에 맞췄다. 간문맥의 점은 줄어드는 모습만 보이려고 넣은 수다. 심장으로 돌아간 피는 폐를 거친 뒤 온몸으로 나간다. 기관의 크기와 자리는 줄여 그렸다.';
+} else if (mode === 'kidney') {
+  vb = '0 0 640 404'; aria = '콩팥에서 걸러진 기름진 약은 세뇨관 벽을 지나 피로 되돌아가고, 간에서 물에 잘 녹게 바뀐 약은 세뇨관에 남아 오줌으로 나간다';
+  const mole = (x: number, y: number, on: boolean) => C(x, y, 5.5, 'cdf-pt') + (on ? R(x + 4, y - 5, 10, 10, 'cdf-bl', 2) : '');
+  const lane = (y: number, h: string, on: boolean, blood: number[], tub: number[], out: string) => {
+    svg += T(16, y, h, 'b') + R(16, y + 14, 490, 34, 'cdf-key', 17) + T(28, y + 36, '피', 'b') + R(108, y + 104, 398, 34, 'cdf-box', 17) + T(116, y + 156, '세뇨관: 콩팥 속의 가는 관', 'sm');
+    svg += L(80, y + 50, 80, y + 121, 'cdf-acc') + acc(80, y + 121, 104, y + 121) + T(70, y + 84, '거른다', 'sm', 'end') + acc(510, y + 121, 540, y + 121) + R(544, y + 100, 84, 42, 'cdf-box') + T(586, y + 126, '오줌', 'b', 'middle') + T(586, y + 160, out, 'sm', 'middle');
+    svg += blood.map((x) => mole(x, y + 31, on)).join('') + tub.map((x) => mole(x, y + 121, on)).join('');
+  };
+  lane(24, '기름진 약 그대로', false, [58, 86, 128, 176, 252, 332, 412, 470], [124, 146, 168, 192, 216, 262, 342], '거의 안 나간다');
+  [236, 316, 396].forEach((x) => { svg += hot(x, 126, x, 76); });
+  svg += T(408, 106, '벽을 지나 피로 돌아간다', 'sm') + L(16, 200, 628, 200, 'cdf-gr');
+  lane(228, '간에서 물에 잘 녹게 바꾼 뒤', true, [56, 82, 140, 220, 320], [122, 166, 212, 260, 310, 362, 414, 466], '빠져나간다');
+  svg += T(306, 310, '벽을 지나지 못하고 그대로 흘러간다', 'sm', 'middle');
+  svg += T(544, 42, '약', 'sm') + mole(532, 38, false) + T(560, 66, '물에 잘 녹는', 'sm') + T(560, 82, '분자를 붙인 약', 'sm') + mole(532, 66, true);
+  cap = '콩팥이 하는 일 가운데 약의 움직임만 줄여 그렸다. 주황 동그라미가 약, 파란 네모가 간에서 붙인 분자다. 물도 대부분 세뇨관에서 피로 돌아간다. 단백질에 붙은 약은 걸러지지 않는다(8장).';
 } else if (mode === 'funnel') {
   vb = '0 0 640 232'; aria = '임상시험에 들어온 약 100개가 단계마다 52, 15, 8.7개로 줄어 7.9개가 허가된다';
   const D: [string, number, string][] = [['1상에 들어감', 100, '100'], ['2상에 들어감', 52, '52'], ['3상에 들어감', 15, '15'], ['허가 신청', 8.7, '8.7'], ['허가', 7.9, '7.9']];
