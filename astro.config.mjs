@@ -72,6 +72,8 @@ export default defineConfig({
   markdown: {
     // 기본 GFM 대신 직접 넣는다: 한국어 범위 표기 "10~20"의 물결표가 취소선으로 바뀌지 않게
     gfm: false,
+    // 자동 색칠은 검은 상자를 만든다. 끄고 global.css 의 pre 모양(밝은 카드, 다크 모드 대응)을 쓴다
+    syntaxHighlight: false,
     remarkPlugins: [[remarkGfm, { singleTilde: false }], remarkMath],
     rehypePlugins: [rehypeKatex],
     remarkRehype: {

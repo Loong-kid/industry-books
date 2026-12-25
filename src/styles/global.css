@@ -18,7 +18,7 @@
   --note-soft: #ebe8f5;
   --serif: 'Noto Serif KR', 'Nanum Myeongjo', serif;
   --sans: 'Pretendard Variable', Pretendard, -apple-system, 'Segoe UI', 'Malgun Gothic', sans-serif;
-  --mono: 'JetBrains Mono', Consolas, monospace;
+  --mono: 'JetBrains Mono', Consolas, 'Pretendard Variable', Pretendard, 'Malgun Gothic', monospace;
   --measure: 46rem;
   --radius: 10px;
   color-scheme: light;
@@ -83,6 +83,12 @@ a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 h1, h2, h3, h4 { font-family: var(--serif); line-height: 1.35; color: var(--ink); }
 code { font-family: var(--mono); font-size: 0.9em; background: var(--surface-2); padding: 0.1em 0.35em; border-radius: 4px; }
+pre:has(> code) {
+  margin: 1.25rem 0; padding: 0.9rem 1.1rem; overflow-x: auto;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  color: var(--ink); font-size: 0.95rem; line-height: 1.7;
+}
+pre > code { background: none; padding: 0; border-radius: 0; overflow-wrap: normal; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 3rem 0; }
 img, svg { max-width: 100%; }
 

@@ -1,5 +1,5 @@
 ---
-// 게임 기술 책: 장면마다 움직일 때와 고정 걸음으로 움직일 때의 뛰는 높이를 견준다.
+// 게임 기술 책: 장면마다 움직일 때와 고정 시간 간격으로 움직일 때의 뛰는 높이를 견준다.
 ---
 <div class="sim" id="gtst-sim">
   <div class="sim-head">
@@ -12,17 +12,17 @@
       <label>1초의 장면 수<output id="gtst-f-out"></output><input id="gtst-f" type="range" min="10" max="240" step="1" value="30" /></label>
       <label>발판의 높이(m)<output id="gtst-h-out"></output><input id="gtst-h" type="range" min="1.8" max="2.4" step="0.01" value="2.13" /></label>
     </div>
-    <div class="gts-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="시간에 따른 고양이의 높이. 장면마다 셈한 길과 고정 걸음으로 셈한 길과 발판의 높이"><g id="gtst-draw"></g></svg></div>
+    <div class="gts-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="시간에 따른 고양이의 높이. 장면마다 셈한 길과 고정 시간 간격으로 셈한 길과 발판의 높이"><g id="gtst-draw"></g></svg></div>
     <div class="sim-out">
       <div><span>장면마다 셈하면</span><strong id="gtst-a"></strong></div>
-      <div><span>고정 걸음(1초 50번)이면</span><strong id="gtst-b"></strong></div>
+      <div><span>고정 시간 간격(1초 50번)이면</span><strong id="gtst-b"></strong></div>
       <div><span>발판에 닿나</span><strong id="gtst-c"></strong></div>
     </div>
     <ol class="sim-try">
       <li>"30장 컴퓨터"에서 시작하자. 파란 고양이는 발판에 닿는다.</li>
       <li>"144장 컴퓨터"를 누르자. 같은 게임인데 <strong>더 빠른 컴퓨터에서 못 닿는다.</strong></li>
       <li>장면 수를 10까지 낮춰 보자. 고양이가 걸음 사이에 얼마나 비어 있는지 점의 간격으로 보인다.</li>
-      <li>장면 수를 아무리 바꿔도 회색 점선(고정 걸음)은 그대로다. 이것이 고정 걸음을 쓰는 까닭이다.</li>
+      <li>장면 수를 아무리 바꿔도 회색 점선(고정 시간 간격)은 그대로다. 이것이 고정 시간 간격을 쓰는 까닭이다.</li>
     </ol>
   </div>
   <p class="sim-assume">교육용 단순 모델: 처음 빠르기 1초 10m, 떨어지는 힘 25m/s²이고 옛 빠르기로 자리를 먼저 옮기는 방법을 썼다. 진짜 식의 답은 2.00m다. 빠르기를 먼저 고치면 거꾸로 2m보다 조금 낮게 나온다.</p>
@@ -69,7 +69,7 @@ const ln = (x1: number, y1: number, x2: number, y2: number, s = 'stroke:var(--li
       const path = (p: [number, number][]) => 'M' + p.map(([t, y]) => `${X(t).toFixed(1)} ${Y(y).toFixed(1)}`).join(' L');
       add('path', { d: path(b), style: G }); add('path', { d: path(a), style: B });
       if (f <= 80) a.forEach(([t, y]) => add('circle', { cx: X(t), cy: Y(y), r: 3.4, style: 'fill:var(--accent)' }));
-      tx(66, 22, `실선: 장면마다 ${num(f)}번`, 'big'); tx(240, 22, '점선: 고정 걸음 50번', '');
+      tx(66, 22, `실선: 장면마다 ${num(f)}번`, 'big'); tx(240, 22, '점선: 고정 시간 간격 50번', '');
       $('a').textContent = `${num(pa, 2)}m`; $('b').textContent = `${num(pb, 2)}m`; $('c').textContent = pa >= h ? '닿는다' : `${num((h - pa) * 100, 1)}cm 모자라다`;
     }
     IDS.forEach((id) => $(id).addEventListener('input', () => { clear(); upd(); }));
