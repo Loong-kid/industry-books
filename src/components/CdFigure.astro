@@ -1,7 +1,7 @@
 ---
 import { diketone, amine, drug } from '../data/cd-molecules';
 // 화학 의약품 개요의 그림. 모두 개념도다. make 는 순서를 보이는 그림이고, formula 는 PubChem 의 2차원 좌표, real 은 단백질 구조 은행의 원자 좌표(1HZH, 1HWK)로 그렸다. size 의 동그라미는 분자량의 세제곱근에 비례하게 그렸고 funnel 은 BIO(2021)의 통과율이다. 파랑 = 약과 몸의 정상 흐름, 주황 = 눈여겨볼 곳.
-interface Props { mode: 'aspirin' | 'make' | 'formula' | 'real' | 'size' | 'targets' | 'hands' | 'journey' | 'funnel' | 'fake' | 'money' }
+interface Props { mode: 'prontosil' | 'aspirin' | 'make' | 'formula' | 'real' | 'size' | 'targets' | 'hands' | 'journey' | 'funnel' | 'fake' | 'money' }
 const { mode } = Astro.props;
 const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
 const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="cdf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
@@ -17,7 +17,37 @@ const hot = (a: number, b: number, c: number, d: number) => arrow(a, b, c, d, 'c
 const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
 let svg = '', vb = '0 0 640 240', aria = '', cap = '';
 
-if (mode === 'aspirin') {
+if (mode === 'prontosil') {
+  vb = '0 0 640 392'; aria = '붉은 염료 프론토질의 가운데 질소 다리를 몸속 효소가 자르면 색 없는 설파닐아미드와 나머지 조각이 된다. 설파닐아미드는 세균이 엽산을 만드는 재료 PABA와 닮았다';
+  // PubChem CID 66895(프론토질)의 2차원 좌표. 설파닐아미드와 PABA는 같은 자리에 맞추어 그렸다
+  const S = 23, A = (x: number, y: number, t: string, c: string, a = 'middle') => `<text class="cdf-at ${c}" x="${x.toFixed(1)}" y="${(y + 4.4).toFixed(1)}" text-anchor="${a}">${t}</text>`;
+  type Q = [number, number];
+  const pen = (x: number, y: number) => {
+    const p = (q: Q): Q => [x + (q[0] - 2.537) * S, y - q[1] * S];
+    const ln = (a: Q, b: Q, c: string, f = 0, g = 0) => { const [x1, y1] = p(a), [x2, y2] = p(b); return P(`M${(x1 + (x2 - x1) * f).toFixed(1)} ${(y1 + (y2 - y1) * f).toFixed(1)}L${(x2 - (x2 - x1) * g).toFixed(1)} ${(y2 - (y2 - y1) * g).toFixed(1)}`, c); };
+    const dbl = (a: Q, b: Q, c: string, f = 0, g = 0) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]), n: Q = [-(b[1] - a[1]) / d * 0.085, (b[0] - a[0]) / d * 0.085]; return ln([a[0] + n[0], a[1] + n[1]], [b[0] + n[0], b[1] + n[1]], c, f, g) + ln([a[0] - n[0], a[1] - n[1]], [b[0] - n[0], b[1] - n[1]], c, f, g); };
+    const ring = (r: Q[], c: string) => { const m: Q = [r.reduce((s, a) => s + a[0], 0) / 6, r.reduce((s, a) => s + a[1], 0) / 6], q = (a: Q): Q => [m[0] + (a[0] - m[0]) * 0.8, m[1] + (a[1] - m[1]) * 0.8]; return r.map((a, i) => ln(a, r[(i + 1) % 6], c)).join('') + [0, 2, 4].map((i) => ln(q(r[i]), q(r[i + 1]), c, 0.08, 0.08)).join(''); };
+    const t = (q: Q, s: string, c: string, a = 'middle', dx = 0) => { const [u, v] = p(q); return A(u + dx, v, s, c, a); };
+    return { p, ln, dbl, ring, t };
+  };
+  const RA: Q[] = [[4.269, 1], [4.269, 0], [5.135, -0.5], [6.001, 0], [6.001, 1], [5.135, 1.5]], RB: Q[] = [[8.599, -0.5], [9.465, 0], [10.331, -0.5], [10.331, -1.5], [9.465, -2], [8.599, -1.5]];
+  const SS: Q = [3.403, 1.5];
+  const left = (x: number, y: number, amine: boolean, acid = false) => { const k = pen(x, y); let o = k.ring(RA, 'cdf-ma') + k.ln([6.001, 0], [6.867, -0.5], 'cdf-ma', 0, 0.34);
+    if (acid) o += k.ln([4.269, 1], SS, 'cdf-ma') + k.dbl(SS, [3.403, 2.5], 'cdf-ma', 0, 0.34) + k.t([3.403, 2.5], 'O', 'cdf-ta') + k.ln(SS, [2.537, 1], 'cdf-ma', 0, 0.36) + k.t([2.537, 1], 'HO', 'cdf-ta', 'end', 5);
+    else o += k.ln([4.269, 1], SS, 'cdf-ma', 0, 0.32) + k.t(SS, 'S', 'cdf-ta') + k.dbl(SS, [2.903, 0.634], 'cdf-ma', 0.34, 0.34) + k.t([2.903, 0.634], 'O', 'cdf-ta') + k.dbl(SS, [3.903, 2.366], 'cdf-ma', 0.34, 0.34) + k.t([3.903, 2.366], 'O', 'cdf-ta') + k.ln(SS, [2.537, 2], 'cdf-ma', 0.34, 0.36) + k.t([2.537, 2], 'H₂N', 'cdf-ta', 'end', 5);
+    return o + (amine ? k.t([6.867, -0.5], 'NH₂', 'cdf-ta', 'start', -5) : k.t([6.867, -0.5], 'N', 'cdf-ta')); };
+  const right = (x: number, y: number, amine: boolean) => { const k = pen(x, y); return k.ring(RB, 'cdf-mb') + k.ln([7.733, 0], [8.599, -0.5], 'cdf-mb', 0.34, 0) + k.t([7.733, 0], amine ? 'H₂N' : 'N', 'cdf-tb', amine ? 'end' : 'middle', amine ? 5 : 0) + k.ln([9.465, 0], [9.465, 1], 'cdf-mb', 0, 0.34) + k.t([9.465, 1], 'NH₂', 'cdf-tb', 'start', -5) + k.ln([10.331, -1.5], [11.197, -2], 'cdf-mb', 0, 0.34) + k.t([11.197, -2], 'NH₂', 'cdf-tb', 'start', -5); };
+  svg += R(4, 4, 632, 196, 'cdf-row', 10) + T(18, 28, '1. 몸속에서 염료가 잘린다', 'b');
+  const k0 = pen(48, 108), [mx, my] = k0.p([7.3, -0.25]);
+  svg += left(48, 108, false) + right(48, 108, false) + k0.dbl([6.867, -0.5], [7.733, 0], 'cdf-mj', 0.32, 0.32) + `<path class="cdf-cut" d="M${(mx - 9).toFixed(1)} ${(my - 20).toFixed(1)}L${(mx + 9).toFixed(1)} ${(my + 20).toFixed(1)}"/>` + T(mx + 4, my + 36, '자르는 곳', 'sm', 'end');
+  svg += T(140, 188, '프론토질: 붉은 염료', 'b', 'middle') + T(300, 90, '효소', 'sm', 'middle') + arrow(280, 100, 322, 100);
+  svg += left(362, 108, true) + T(414, 170, '설파닐아미드', 'b', 'middle') + T(414, 188, '색이 없다. 이것이 듣는다', 'sm', 'middle') + T(492, 106, '+', 'big', 'middle') + right(412, 90, true) + T(574, 170, '나머지 조각', 'b', 'middle') + T(574, 188, '세균에 듣지 않는다', 'sm', 'middle');
+  svg += R(4, 212, 632, 176, 'cdf-row', 10) + T(18, 236, '2. 조각이 세균의 재료 행세를 한다', 'b');
+  svg += left(44, 312, true, true) + T(98, 360, 'PABA', 'b', 'middle') + T(98, 377, '세균이 엽산을 만드는 재료', 'sm', 'middle');
+  svg += left(216, 312, true) + T(270, 360, '설파닐아미드', 'b', 'middle') + T(270, 377, '닮은 가짜 재료', 'sm', 'middle');
+  svg += arrow(344, 300, 366, 300) + R(372, 270, 116, 60, 'cdf-key') + T(430, 295, '세균의 효소', 'b', 'middle') + T(430, 314, '가짜를 붙잡는다', 'sm', 'middle') + arrow(492, 300, 512, 300) + R(516, 270, 112, 60, 'cdf-hotbox') + T(572, 295, '엽산이 끊긴다', 'b', 'middle') + T(572, 314, '불어나지 못한다', 'sm', 'middle');
+  cap = '파랑이 약이 되는 조각이다. 1과 2의 설파닐아미드는 같은 분자다. 꺾인 곳마다 탄소가 있고 S는 황, N은 질소, O는 산소, H는 수소다. 구조식 좌표: PubChem.';
+} else if (mode === 'aspirin') {
   vb = '0 0 640 410'; aria = '살리실산에 아세틸기를 붙이면 아스피린이 되고, 아스피린은 그 아세틸기를 COX 효소의 세린 자리에 넘겨 원료가 들어올 길을 막은 뒤 살리실산으로 돌아간다';
   const A = (x: number, y: number, t: string, c: string, a = 'middle') => `<text class="cdf-at ${c}" x="${x.toFixed(1)}" y="${(y + 4.4).toFixed(1)}" text-anchor="${a}">${t}</text>`;
   // PubChem CID 2244(아스피린), 338(살리실산)의 2차원 좌표. (x, y)는 아세틸기의 가운데 탄소 자리
@@ -180,6 +210,7 @@ if (mode === 'aspirin') {
   .cdf-mj { stroke: var(--ink); stroke-width: 2.6; }
   .cdf-at { font-family: var(--sans); font-size: 12.5px; font-weight: 700; }
   .cdf-ta { fill: var(--accent); }
+  .cdf-cut { stroke: #d9730d; stroke-width: 2.4; stroke-dasharray: 5 3; }
   .cdf-tk { fill: var(--ink); }
   .cdf-tb { fill: #d9730d; }
   .cdf-hot { stroke: #d9730d; stroke-width: 2; }
