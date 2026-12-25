@@ -54,7 +54,7 @@
     const presets = (P: [string, number[]][]) => P.forEach(([n, v]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); IDS.forEach((id, k) => { ($(id) as HTMLInputElement).value = String(v[k]); }); upd(); }); box.appendChild(b); });
     const g = $('draw');
     const add = (tag: string, a: Record<string, string | number>, t?: string) => g.appendChild(el(tag, a, t));
-    presets([['1997년 카트리지', [25, 31.7, 20, 5]], ['1997년 CD', [25, 18.8, 3.8, 7.5]], ['2010년 상자 게임', [25, 11.7, 6.6, 11.7]], ['스팀', [0, 30, 0, 0]], ['모바일, 광고로 모음', [0, 30, 0, 35]]]);
+    presets([['1997년 카트리지', [25, 31.7, 20, 5]], ['1997년 CD', [25, 18.8, 3.8, 7.5]], ['2010년 패키지 게임', [25, 11.7, 6.6, 11.7]], ['스팀', [0, 30, 0, 0]], ['모바일, 광고로 모음', [0, 30, 0, 35]]]);
     function upd() {
       const v = IDS.map(val), r = Math.max(0, 100 - v.reduce((a, b) => a + b, 0)); IDS.forEach((k, i) => ($(k + '-out').textContent = `${num(v[i], 1)}%`)); g.innerHTML = '';
       const poly = (P: number[][], c: string, w = 2.2, dash = '') => add('path', { d: P.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '), style: `fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;${dash ? 'stroke-dasharray:' + dash : ''}` });
