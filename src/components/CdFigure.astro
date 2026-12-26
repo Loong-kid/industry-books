@@ -1,7 +1,7 @@
 ---
 import { diketone, amine, drug } from '../data/cd-molecules';
 // 화학 의약품 개요의 그림. 모두 개념도다. make 는 순서를 보이는 그림이고, formula 는 PubChem 의 2차원 좌표, real 은 단백질 구조 은행의 원자 좌표(1HZH, 1HWK)로 그렸다. size 의 동그라미는 분자량의 세제곱근에 비례하게 그렸고 funnel 은 BIO(2021)의 통과율이다. 파랑 = 약과 몸의 정상 흐름, 주황 = 눈여겨볼 곳.
-interface Props { mode: 'kidney' | 'forces' | 'vdw' | 'flip' | 'window' | 'pocket' | 'enzyme' | 'prontosil' | 'aspirin' | 'make' | 'formula' | 'real' | 'size' | 'targets' | 'hands' | 'journey' | 'funnel' | 'fake' | 'money' }
+interface Props { mode: 'kidney' | 'forces' | 'vdw' | 'flip' | 'window' | 'pocket' | 'enzyme' | 'prontosil' | 'aspirin' | 'make' | 'formula' | 'real' | 'size' | 'targets' | 'hands' | 'journey' | 'funnel' | 'gene' | 'fake' | 'money' }
 const { mode } = Astro.props;
 const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
 const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="cdf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
@@ -288,6 +288,17 @@ if (mode === 'forces') {
   D.forEach(([n, v, t], i) => { const y = 22 + i * 40; svg += T(118, y + 18, n, 'b', 'end') + R(130, y, v * 4.3, 26, i === 2 ? 'cdf-pt' : 'cdf-bar', 3) + T(138 + v * 4.3, y + 18, t, 'b'); });
   svg += T(262, 120, '가장 많이 떨어지는 곳은 2상이다', 'sm');
   cap = '2011~2020년 개발 과제의 단계별 통과율을 이어 곱했다. 병마다 크게 다르다. 자료: BIO · QLS Advisors · Informa(2021).';
+} else if (mode === 'gene') {
+  vb = '0 0 640 330'; aria = '환자에게 단백질 X가 많은 세 가지 경우. X가 원인이면 X가 적게 태어난 사람은 병이 적다. X가 병의 결과이거나 다른 원인이 둘 다 일으키면 병은 그대로다';
+  const bx = (x: number, y: number, t: string, c = 'cdf-box', w = 72) => R(x - w / 2, y, w, 34, c) + T(x, y + 22, t, 'b', 'middle');
+  [108, 320, 532].forEach((x, i) => {
+    svg += R(x - 100, 6, 200, 316, 'cdf-row', 10) + T(x, 30, ['① X가 원인', '② X가 결과', '③ 다른 원인이 있다'][i], 'b', 'middle');
+    if (i < 2) svg += bx(x - 50, 84, i ? '병' : 'X', i ? 'cdf-hotbox' : 'cdf-key') + bx(x + 50, 84, i ? 'X' : '병', i ? 'cdf-key' : 'cdf-hotbox') + arrow(x - 12, 101, x + 12, 101);
+    else svg += bx(x, 46, '담배', 'cdf-box') + bx(x - 50, 122, 'X', 'cdf-key') + bx(x + 50, 122, '병', 'cdf-hotbox') + arrow(x - 12, 82, x - 42, 119) + arrow(x + 12, 82, x + 42, 119);
+    svg += T(x, 180, '환자에게 X가 많다', 'sm', 'middle') + L(x - 88, 194, x + 88, 194, 'cdf-gr') + T(x, 216, 'X가 적게 태어난 사람은?', 'sm', 'middle');
+    svg += R(x - 80, 228, 160, 36, i ? 'cdf-box' : 'cdf-key') + T(x, 251, i ? '병이 그대로다' : '병이 적다', 'b', 'middle') + T(x, 290, i ? 'X를 막아도' : 'X를 막는 약을', 'sm', 'middle') + T(x, 308, i ? '낫지 않는다' : '만들어 볼 만하다', 'sm', 'middle');
+  });
+  cap = '환자의 피만 재면 셋이 똑같아 보인다. X가 적게 태어난 사람들을 세어 보면 ①만 다르게 나온다. 담배는 보기로 든 것이다.';
 } else if (mode === 'fake') {
   vb = '0 0 640 300'; aria = 'HMG-CoA의 한쪽 끝과 스타틴의 한쪽 끝이 산, 알코올이 달린 같은 모양의 사슬이다';
   svg += R(28, 34, 249, 226, 'cdf-hotbox', 12) + T(152, 24, '효소의 홈에 들어가는 끝', 'b', 'middle');
