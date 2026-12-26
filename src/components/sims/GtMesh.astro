@@ -1,0 +1,67 @@
+---
+// 게임 기술 책 17장: 꼭짓점 목록과 삼각형 목록으로 된 고양이 얼굴. 점을 끌면 그 번호를 쓰는 삼각형이 모두 따라온다.
+---
+<div class="sim" id="gtme-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>점을 끌어 고양이 얼굴 고치기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gtme-btns gts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="gts-scroll"><svg viewBox="0 0 640 312" role="img" aria-label="왼쪽은 픽셀로 채운 고양이 얼굴, 오른쪽은 꼭짓점 목록과 삼각형 목록"><g id="gtme-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>고른 꼭짓점을 쓰는 삼각형</span><strong id="gtme-t"></strong></div>
+      <div><span>그 삼각형들이 덮은 픽셀</span><strong id="gtme-p"></strong></div>
+      <div><span>적어 둔 좌표</span><strong id="gtme-n"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>동그란 점을 끌어 보자. 꼭짓점 목록에서 <strong>좌표 한 줄만</strong> 바뀌고, 삼각형 목록의 번호는 그대로다.</li>
+      <li>코(7번)를 누르자. 삼각형 다섯 개가 이 점을 함께 쓴다. 코를 끌면 다섯 개가 모두 따라 움직인다.</li>
+      <li>점을 옮길 때마다 덮은 픽셀의 수가 달라진다. 픽셀은 어디에도 적혀 있지 않고 그릴 때마다 새로 찾는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">납작한 화면 위의 점만 다룬다. 가로 28칸, 세로 20칸의 성긴 화면이고, 칸의 가운데가 삼각형 안에 있으면 칠한다.</p>
+</div>
+<style is:global>
+  #gtme-sim svg { width: 100%; height: auto; display: block; }
+  #gtme-sim .gts-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { #gtme-sim svg { min-width: 560px; } }
+  #gtme-sim svg text { font-size: 12.5px; fill: var(--ink-2); font-family: var(--sans); }
+  #gtme-sim svg text.big { font-size: 13px; font-weight: 700; fill: var(--ink); }
+  #gtme-sim svg .dot { cursor: grab; touch-action: none; }
+  #gtme-sim .gts-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  #gtme-sim .gts-btns button { padding: 0.3rem 0.6rem; font: inherit; font-size: 0.85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gtme-sim .gts-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  const root = document.getElementById('gtme-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById('gtme-' + id)!, NS = 'http://www.w3.org/2000/svg', svg = root.querySelector('svg')!, g = $('draw');
+    const add = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; return g.appendChild(e); };
+    const W = 28, H = 20, S = 14, X0 = 6, Y0 = 26;
+    const HOME = [[5, 2], [4, 9], [10, 6], [18, 6], [23, 2], [24, 9], [14, 18], [14, 12]], TRI = [[0, 1, 2], [4, 3, 5], [1, 7, 2], [2, 7, 3], [3, 7, 5], [1, 6, 7], [7, 6, 5]], NAME = ['왼쪽 귀 끝', '', '', '', '오른쪽 귀 끝', '', '턱', '코'];
+    let v = HOME.map((p) => [...p]), sel = 0;
+    const side = (a: number[], b: number[], x: number, y: number) => (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]);
+    const inside = (t: number[], x: number, y: number) => { const s = [0, 1, 2].map((k) => side(v[t[k]], v[t[(k + 1) % 3]], x, y)); return s.every((q) => q >= 0) || s.every((q) => q <= 0); };
+    const box = root.querySelector('.gtme-btns')!, P: [string, number, number[]][] = [['처음 모양', 0, HOME[0]], ['귀를 길게', 0, [3, 0.5]], ['코를 아래로', 7, [14, 15]]];
+    const clear = () => box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    P.forEach(([n, i, to]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { clear(); b.setAttribute('aria-pressed', 'true'); v = HOME.map((p) => [...p]); v[i] = [...to]; sel = i; draw(); }); box.appendChild(b); });
+    function draw() {
+      g.innerHTML = ''; let px = 0;
+      add('text', { x: X0, y: 16, class: 'big' }, '화면'); add('text', { x: 418, y: 16, class: 'big' }, '꼭짓점 목록'); add('text', { x: 540, y: 16, class: 'big' }, '삼각형 목록');
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const t = TRI.filter((q) => inside(q, x + 0.5, y + 0.5)), hot = t.some((q) => q.includes(sel)); if (hot) px++; add('rect', { x: X0 + x * S, y: Y0 + y * S, width: S, height: S, style: `stroke:var(--line);stroke-width:.6;${hot ? 'fill:#d9730d;fill-opacity:.42' : t.length ? 'fill:var(--accent);fill-opacity:.3' : 'fill:var(--bg)'}` }); }
+      TRI.forEach((t) => add('path', { d: 'M' + t.map((i) => `${X0 + v[i][0] * S} ${Y0 + v[i][1] * S}`).join(' L') + ' Z', style: `fill:none;stroke-linejoin:round;pointer-events:none;stroke:${t.includes(sel) ? '#d9730d;stroke-width:2.4' : 'var(--accent);stroke-width:1.3'}` }));
+      v.forEach(([x, y], i) => { const c = X0 + x * S, d = Y0 + y * S, on = i === sel; add('circle', { cx: c, cy: d, r: 10, class: 'dot', 'data-i': i, style: `fill:${on ? '#d9730d' : 'var(--bg)'};stroke:${on ? '#d9730d' : 'var(--ink)'};stroke-width:1.6` }); add('text', { x: c, y: d + 4.5, 'text-anchor': 'middle', style: `pointer-events:none;font-weight:700;fill:${on ? '#fff' : 'var(--ink)'}` }, String(i)); });
+      const row = (x: number, k: number, w: number, on: boolean, t: string) => { if (on) add('rect', { x: x - 6, y: Y0 + k * 24, width: w, height: 21, rx: 4, style: 'fill:#d9730d;fill-opacity:.2;stroke:#d9730d' }); add('text', { x, y: Y0 + k * 24 + 15, style: on ? 'font-weight:700;fill:var(--ink)' : '' }, t); };
+      v.forEach(([x, y], i) => row(418, i, 108, i === sel, `${i}번 (${x.toFixed(1)}, ${y.toFixed(1)})`)); TRI.forEach((t, i) => row(540, i, 94, t.includes(sel), t.map((q) => q + '번').join(' ')));
+      add('text', { x: 412, y: 252 }, `고른 점: ${sel}번${NAME[sel] ? ' · ' + NAME[sel] : ''}`); add('text', { x: 412, y: 272 }, '주황 테두리: 고른 점의 좌표와'); add('text', { x: 412, y: 290 }, '그 번호를 쓰는 삼각형');
+      const n = TRI.filter((t) => t.includes(sel)).length; $('t').textContent = `${n}개`; $('p').textContent = `${px}개`; $('n').textContent = `${v.length}줄`;
+    }
+    let drag = -1;
+    const at = (e: PointerEvent) => { const m = svg.getScreenCTM()!.inverse(), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m); return [Math.max(0, Math.min(W, (p.x - X0) / S)), Math.max(0, Math.min(H, (p.y - Y0) / S))]; };
+    svg.addEventListener('pointerdown', (e) => { const i = (e.target as Element).getAttribute('data-i'); if (i == null) return; drag = sel = +i; e.preventDefault(); svg.setPointerCapture(e.pointerId); draw(); });
+    window.addEventListener('pointermove', (e) => { if (drag < 0) return; clear(); v[drag] = at(e).map((q) => Math.round(q * 10) / 10); draw(); });
+    ['pointerup', 'pointercancel'].forEach((k) => window.addEventListener(k, () => { drag = -1; }));
+    (box.firstElementChild as HTMLButtonElement).click();
+  }
+</script>
