@@ -19,7 +19,7 @@
       <div><span>가장 짧은 길</span><strong id="gtpa-s"></strong></div>
     </div>
     <ol class="sim-try">
-      <li>"물 붓기"는 게의 뒤쪽까지 고르게 뒤진다. "A*"로 바꾸면 고양이 쪽으로 쏠린다. 길의 길이는 같다.</li>
+      <li>"다익스트라"는 게의 뒤쪽까지 고르게 뒤진다. "A*"로 바꾸면 고양이 쪽으로 쏠린다. 길의 길이는 같다.</li>
       <li>땅을 "오목한 함정"으로 바꾸자. A*도 함정 안을 채운 다음에야 나온다. 어림은 벽을 모르기 때문이다.</li>
       <li>땅을 "바위밭"으로 바꾸고 "가중치 5"를 눌러 보자. 뒤지는 칸은 줄지만 <strong>길이 24칸에서 26칸으로 길어진다.</strong></li>
       <li>칸을 누르면 벽이 생기고 다시 누르면 사라진다. 고양이를 벽으로 다 둘러싸면 어떻게 되나?</li>
@@ -67,7 +67,7 @@ const ln = (x1: number, y1: number, x2: number, y2: number, s = 'stroke:var(--li
     const setMap = (i: number) => { kind = i; wall = new Uint8Array(W * H); maps[i][1](); wall[ST] = wall[EN] = 0; [...mb.children].forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); };
     maps.forEach(([n], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.addEventListener('click', () => { setMap(i); upd(); }); mb.appendChild(b); });
     setMap(1);
-    presets([['A*', [1]], ['물 붓기', [0]], ['가중치 5', [5]]]);
+    presets([['A*', [1]], ['다익스트라', [0]], ['가중치 5', [5]]]);
     const find = (w: number) => {
       const h = (i: number) => Math.abs(i % W - EN % W) + Math.abs(Math.floor(i / W) - Math.floor(EN / W)), G = new Float64Array(W * H).fill(1e9), from = new Int32Array(W * H).fill(-1), shut = new Uint8Array(W * H), open = [ST], order: number[] = []; G[ST] = 0;
       while (open.length) { let b = 0; for (let k = 1; k < open.length; k++) { const d = G[open[k]] + w * h(open[k]) - G[open[b]] - w * h(open[b]); if (d < 0 || (d === 0 && w > 0 && h(open[k]) < h(open[b]))) b = k; } const i = open.splice(b, 1)[0]; if (shut[i]) continue; shut[i] = 1; order.push(i); if (i === EN) break;
@@ -76,7 +76,7 @@ const ln = (x1: number, y1: number, x2: number, y2: number, s = 'stroke:var(--li
     };
     function upd() {
       const w = val('w'), r = find(w), best = find(0), X = (i: number) => 10 + (i % W) * S, Y = (i: number) => 8 + Math.floor(i / W) * S;
-      $('w-out').textContent = w === 0 ? '0(물 붓기)' : w === 1 ? '1(A*)' : num(w, 1);
+      $('w-out').textContent = w === 0 ? '0(다익스트라)' : w === 1 ? '1(A*)' : num(w, 1);
       g.innerHTML = '';
       const seen = new Map(r.order.map((i, k) => [i, k]));
       for (let i = 0; i < W * H; i++) { const k = seen.get(i); add('rect', { x: X(i), y: Y(i), width: S, height: S, 'data-i': i, style: `cursor:pointer;stroke:var(--line);${wall[i] ? 'fill:var(--ink-2)' : k != null ? `fill:var(--accent);fill-opacity:${(0.5 - 0.34 * k / r.order.length).toFixed(2)}` : 'fill:var(--bg)'}` }); }
