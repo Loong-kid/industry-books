@@ -1,0 +1,224 @@
+---
+// 게임 기술 책 19장: 브라우저에서 진짜 3D(WebGL)로 그린 장면. 텍스처, 밉맵, 노멀 맵, 물리 기반 렌더링을 켜고 끄며 본다.
+// 그림(텍스처)은 모두 이 파일의 식으로 만든다. 외부 자료를 쓰지 않는다.
+interface Props { mode: 'tex' | 'mip' | 'normal' | 'pbr' }
+const { mode } = Astro.props;
+const M = {
+  tex: { h: '삼각형 28개로 만든 방', b: ['삼각형 선', '색만', '텍스처'], on: 2, aria: '벽돌벽과 돌바닥, 나무 상자 두 개가 있는 3D 장면',
+    t: ['"삼각형 선"을 누르자. 벽은 삼각형 두 개, 상자는 하나에 열두 개뿐이다.', '"색만"에서 "텍스처"로 바꾸어 보자. <strong>삼각형 수는 그대로인데</strong> 벽돌과 나뭇결이 생긴다.', '화면을 옆으로 끌면 카메라가 돈다. 텍스처는 표면에 붙어 있어서 돌려 보아도 미끄러지지 않는다.'],
+    a: '벽돌, 돌, 나무 그림은 가로세로 512픽셀이고 이 책이 식으로 만들었다. 해 하나와 하늘빛만 비춘다.' },
+  mip: { h: '벽돌 길을 걸으며 먼 곳 보기', b: ['걷기', '멈추기'], on: 0, aria: '벽돌을 깐 길이 지평선까지 이어진 3D 장면. 왼쪽은 밉맵을 끈 것, 오른쪽은 켠 것',
+    t: ['걷는 동안 <strong>왼쪽의 먼 곳</strong>을 보자. 점들이 자글자글 끓는다. 오른쪽은 잔잔하다.', '"멈추기"를 누르자. 왼쪽 먼 곳에는 벽돌이 아닌 엉뚱한 무늬가 떠 있다. 픽셀마다 벽돌 하나를 아무렇게나 집은 결과다.', '발밑의 가까운 벽돌을 견주어 보자. 가까운 곳은 원래 큰 그림을 읽으므로 양쪽이 비슷하다.'],
+    a: '픽셀이 잘 보이도록 화면을 성기게 그려 키웠다. 양쪽은 같은 길, 같은 그림, 같은 카메라이고 밉맵만 다르다.' },
+  normal: { h: '벽에 손전등 비추기', b: ['텍스처만', '노멀 맵', '진짜 벽돌'], on: 1, aria: '벽돌벽에 손전등을 비추는 3D 장면',
+    t: ['"텍스처만"에서 손전등을 움직여 보자. 벽돌이 종이에 인쇄한 것처럼 납작하다.', '"노멀 맵"으로 바꾸자. 벽돌 모서리의 밝은 쪽과 어두운 쪽이 손전등을 따라 바뀐다. <strong>벽은 여전히 삼각형 두 개다.</strong>', '"진짜 벽돌"은 벽돌을 하나하나 튀어나오게 만든 것이다. 앞에서 보면 노멀 맵과 거의 같다.', '보는 각도를 75도로 올리고 "노멀 맵"과 "진짜 벽돌"을 번갈아 눌러 보자. 진짜 벽돌은 튀어나온 벽돌이 사이의 줄눈을 가리고 벽의 끝도 울퉁불퉁하다. 노멀 맵은 줄눈이 다 보이고 끝이 곧다.'],
+    a: '"진짜 벽돌"은 벽돌마다 앞면과 비스듬한 옆면 넷을 만든 것이다. 벽돌이 던지는 그림자는 어느 쪽에도 넣지 않았다.' },
+  pbr: { h: '같은 공을 여러 빛에 놓기', b: ['고무', '플라스틱', '거친 쇠', '매끈한 쇠'], on: 1, aria: '돌바닥 위에 나무 상자와 공이 놓인 3D 장면',
+    t: ['빛을 "한낮", "해 질 녘", "동굴"로 바꾸어 보자. 상자와 공의 숫자는 <strong>하나도 바꾸지 않았는데</strong> 저마다 그 빛에 어울린다.', '"플라스틱"에서 거칠기를 끝까지 올려 보자. 작고 또렷하던 반짝임이 넓고 흐리게 퍼지다가 사라진다.', '"매끈한 쇠"를 누르자. 쇠는 제 색을 따로 내지 않고 둘레의 빛을 비춘다. 그래서 동굴에 놓으면 어두워진다.'],
+    a: '반짝임은 게임에서 널리 쓰는 GGX 식으로 셈했다. 둘레의 모습은 하늘, 지평선, 땅의 세 색으로 단순하게 만들었으므로 공에 상자가 비치지는 않는다.' },
+}[mode];
+---
+<div class="sim gtsc" data-mode={mode}>
+  <div class="sim-head"><span class="tag">3D 장면</span><h4>{M.h}</h4></div>
+  <div class="sim-body">
+    <div class="gts-btns" role="group" aria-label="보기 고르기" data-k="v">{M.b.map((t, i) => <button type="button" aria-pressed={String(i === M.on)}>{t}</button>)}</div>
+    {mode === 'pbr' && <div class="gts-btns" role="group" aria-label="빛 고르기" data-k="l">{['한낮', '해 질 녘', '동굴'].map((t, i) => <button type="button" aria-pressed={String(i === 0)}>{t}</button>)}</div>}
+    <div class="gtsc-view"><canvas role="img" aria-label={M.aria}></canvas>
+      {mode === 'mip' && <><span class="gtsc-lab l">밉맵 끔</span><span class="gtsc-lab r">밉맵 켬</span><i class="gtsc-mid"></i></>}
+      <p class="gtsc-no" hidden>이 기기의 브라우저에서는 3D 장면을 그릴 수 없다.</p></div>
+    {mode === 'normal' && <div class="sim-controls">
+      <label>보는 각도(0도는 정면)<output data-o="a"></output><input data-s="a" type="range" min="0" max="80" step="1" value="25" /></label>
+      <label>손전등의 좌우 위치<output data-o="x"></output><input data-s="x" type="range" min="-1.4" max="1.4" step="0.05" value="-0.6" /></label>
+    </div>}
+    {mode === 'normal' && <div class="gts-btns"><button type="button" data-auto aria-pressed="true">손전등 저절로 움직이기</button></div>}
+    {mode === 'pbr' && <div class="sim-controls">
+      <label>거칠기(0은 매끈함, 1은 거침)<output data-o="r"></output><input data-s="r" type="range" min="0.05" max="1" step="0.05" value="0.25" /></label>
+      <label>쇠붙이인가(0은 아님, 1은 쇠)<output data-o="m"></output><input data-s="m" type="range" min="0" max="1" step="1" value="0" /></label>
+    </div>}
+    {(mode === 'tex' || mode === 'normal') && <div class="sim-out"><div><span>{mode === 'tex' ? '이 장면의 삼각형' : '이 벽의 삼각형'}</span><strong data-o="n"></strong></div>
+      {mode === 'normal' && <><div><span>색을 적은 그림(텍스처)</span><canvas class="gtsc-th" data-th="c" width="128" height="128"></canvas></div><div><span>방향을 적은 그림(노멀 맵)</span><canvas class="gtsc-th" data-th="n" width="128" height="128"></canvas></div></>}</div>}
+    <ol class="sim-try">{M.t.map((t) => <li set:html={t} />)}</ol>
+  </div>
+  <p class="sim-assume">{M.a}</p>
+</div>
+<style is:global>
+  .gtsc-view { position: relative; margin: .2rem 0 .8rem; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface-2); }
+  .gtsc-view canvas { display: block; width: 100%; aspect-ratio: 16 / 9; touch-action: pan-y; cursor: grab; }
+  .gtsc[data-mode='mip'] .gtsc-view canvas { image-rendering: pixelated; cursor: default; }
+  .gtsc[data-mode='normal'] .gtsc-view canvas { cursor: crosshair; }
+  @media (max-width: 640px) { .gtsc-view canvas { aspect-ratio: 4 / 3; } }
+  .gtsc-lab { position: absolute; top: .5rem; padding: .15rem .5rem; border-radius: 5px; background: var(--bg); color: var(--ink); font-size: .82rem; font-weight: 700; }
+  .gtsc-lab.l { left: .5rem; } .gtsc-lab.r { right: .5rem; }
+  .gtsc-mid { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--bg); }
+  .gtsc-no { padding: 1rem; margin: 0; }
+  .gtsc-th { display: block; width: 96px; height: 96px; margin-top: .3rem; border-radius: 4px; }
+  .gtsc .gts-btns { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .6rem; }
+  .gtsc .gts-btns button { padding: .3rem .6rem; font: inherit; font-size: .85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  .gtsc .gts-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  type V = number[];
+  const N = 512;
+  // ── 그림 만들기 ──
+  const hash = (x: number, y: number, s: number) => { let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 1274126177); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const noise = (u: number, v: number, a: number, b: number, s: number) => { const x = u * a, y = v * b, i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, p = f * f * (3 - 2 * f), q = g * g * (3 - 2 * g), m = (k: number, n: number) => ((k % n) + n) % n, h = (c: number, d: number) => hash(m(i + c, a), m(j + d, b), s); return (h(0, 0) * (1 - p) + h(1, 0) * p) * (1 - q) + (h(0, 1) * (1 - p) + h(1, 1) * p) * q; };
+  const step = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const mix = (a: V, b: V, t: number) => a.map((q, i) => q + (b[i] - q) * t);
+  type Tex = { c: Uint8Array; n: Uint8Array };
+  const bake = (f: (u: number, v: number) => { c: V; h: number; ao: number }, depth: number): Tex => {
+    const c = new Uint8Array(N * N * 4), n = new Uint8Array(N * N * 4), H = new Float32Array(N * N);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const r = f((x + 0.5) / N, (y + 0.5) / N), k = y * N + x; H[k] = r.h; for (let i = 0; i < 3; i++) c[k * 4 + i] = Math.max(0, Math.min(255, r.c[i] * 255)); c[k * 4 + 3] = r.ao * 255; }
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const g = (a: number, b: number) => H[((b + N) % N) * N + ((a + N) % N)], dx = (g(x + 1, y) - g(x - 1, y)) * depth * N / 2, dy = (g(x, y + 1) - g(x, y - 1)) * depth * N / 2, l = Math.hypot(dx, dy, 1), k = (y * N + x) * 4; n[k] = (-dx / l * 0.5 + 0.5) * 255; n[k + 1] = (-dy / l * 0.5 + 0.5) * 255; n[k + 2] = (1 / l * 0.5 + 0.5) * 255; n[k + 3] = 255; }
+    return { c, n };
+  };
+  const DEP = 0.03, GAP = 0.009, BEV = 0.013;
+  const makers: Record<string, () => Tex> = {
+    brick: () => bake((u, v) => { const r = Math.floor(v * 8), a = u * 4 + (r % 2 ? 0.5 : 0), k = Math.floor(a) % 4, x = (a - Math.floor(a)) / 4, y = (v * 8 - r) / 8, d = Math.min(x, 0.25 - x, y, 0.125 - y), t = step(GAP, GAP + BEV, d), g = noise(u, v, 90, 90, 3), b = noise(u, v, 24, 24, 5), z = hash(k, r, 9);
+      return { c: mix([0.7, 0.67, 0.61].map((q) => q * (0.86 + 0.2 * g)), mix([0.66, 0.34, 0.25], [0.5, 0.25, 0.2], z).map((q) => q * (0.8 + 0.22 * g + 0.16 * b)), t), h: t * (0.9 + 0.1 * b) + 0.05 * g, ao: 0.6 + 0.4 * t }; }, DEP),
+    stone: () => bake((u, v) => { const i = Math.floor(u * 2), j = Math.floor(v * 2), x = (u * 2 - i) / 2, y = (v * 2 - j) / 2, d = Math.min(x, 0.5 - x, y, 0.5 - y), t = step(0.006, 0.018, d), g = noise(u, v, 120, 120, 2), b = noise(u, v, 12, 12, 7), z = hash(i, j, 4), q = (0.5 + 0.1 * z + 0.12 * b + 0.1 * g) * (0.55 + 0.45 * t);
+      return { c: [q, q * 0.98, q * 0.93], h: t + 0.12 * b + 0.05 * g, ao: 0.65 + 0.35 * t }; }, 0.016),
+    wood: () => bake((u, v) => { const e = Math.min(u, 1 - u, v, 1 - v), F = 0.14, side = Math.min(u, 1 - u) < F && Math.min(u, 1 - u) <= Math.min(v, 1 - v) , fr = e < F, p = (u - F) / (1 - 2 * F) * 4, pi = Math.floor(p), gp = Math.min(p - pi, 1 - p + pi) * 0.18, along = fr && !side;
+      const g = along ? noise(u, v, 7, 110, 1) : noise(u, v, 110, 7, 1), g2 = along ? noise(u, v, 3, 34, 6) : noise(u, v, 34, 3, 6), t = fr ? step(0.0, 0.008, F - e) * step(0, 0.012, e) : step(0.002, 0.01, gp), z = fr ? 0.95 : 0.78 + 0.16 * hash(pi, 1, 8), q = z * (0.68 + 0.22 * g + 0.24 * g2) * (0.4 + 0.6 * t), seam = fr && Math.abs(Math.min(u, 1 - u) - Math.min(v, 1 - v)) < 0.004 ? 0.55 : 1;
+      return { c: [0.78 * q * seam, 0.55 * q * seam, 0.34 * q * seam], h: (fr ? 0.55 + 0.45 * t : 0.5 * t) + 0.05 * g, ao: (fr ? 1 : 0.7 + 0.3 * step(F, F + 0.05, e)) * (0.6 + 0.4 * t) }; }, 0.03),
+  };
+  const cache: Record<string, Tex> = {};
+  const tex = (k: string) => (cache[k] ??= makers[k]());
+
+  // ── 행렬 ──
+  const sub = (a: V, b: V) => a.map((q, i) => q - b[i]), dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a: V, b: V) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a: V) => { const l = Math.hypot(...a) || 1; return a.map((q) => q / l); };
+  const view = (e: V, at: V, fov: number, asp: number) => {
+    const z = unit(sub(e, at)), x = unit(cross([0, 1, 0], z)), y = cross(z, x), f = 1 / Math.tan(fov * Math.PI / 360), n = 0.05, r = 120, W = [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1], Q = [f / asp, 0, 0, 0, 0, f, 0, 0, 0, 0, (r + n) / (n - r), -1, 0, 0, 2 * r * n / (n - r), 0], O = new Float32Array(16);
+    for (let c = 0; c < 4; c++) for (let k = 0; k < 4; k++) { let s = 0; for (let i = 0; i < 4; i++) s += Q[i * 4 + k] * W[c * 4 + i]; O[c * 4 + k] = s; }
+    return O;
+  };
+  // ── 모양: 꼭짓점 하나는 자리 3, 법선 3, 접선 3, 그림 자리 2 ──
+  const quad = (o: V[], a: V, b: V, c: V, d: V, U: V, n?: V) => { const nn = n ?? unit(cross(sub(b, a), sub(d, a))), t = unit(sub(b, a)), p = (q: V, u: number, v: number) => [...q, ...nn, ...t, u, v]; o.push(p(a, U[0], U[1]), p(b, U[2], U[1]), p(c, U[2], U[3]), p(a, U[0], U[1]), p(c, U[2], U[3]), p(d, U[0], U[3])); };
+  const cube = (o: V[], lo: V, hi: V) => { const [x, y, z] = lo, [X, Y, Z] = hi, U = [0, 0, 1, 1]; quad(o, [x, y, Z], [X, y, Z], [X, Y, Z], [x, Y, Z], U); quad(o, [X, y, z], [x, y, z], [x, Y, z], [X, Y, z], U); quad(o, [X, y, Z], [X, y, z], [X, Y, z], [X, Y, Z], U); quad(o, [x, y, z], [x, y, Z], [x, Y, Z], [x, Y, z], U); quad(o, [x, Y, Z], [X, Y, Z], [X, Y, z], [x, Y, z], U); quad(o, [x, y, z], [X, y, z], [X, y, Z], [x, y, Z], U); };
+  const ball = (o: V[], c: V, r: number) => { const A = 64, B = 40, p = (i: number, j: number) => { const a = i / A * Math.PI * 2, b = j / B * Math.PI, n = [Math.sin(b) * Math.cos(a), -Math.cos(b), -Math.sin(b) * Math.sin(a)]; return [...n.map((q, k) => c[k] + q * r), ...n, -Math.sin(a), 0, -Math.cos(a), i / A, j / B]; }; for (let j = 0; j < B; j++) for (let i = 0; i < A; i++) o.push(p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j), p(i + 1, j + 1), p(i, j + 1)); };
+
+  const VS = `attribute vec3 p,n,t;attribute vec2 u;uniform mat4 vp;varying vec3 P,Nn,T;varying vec2 U;void main(){P=p;Nn=n;T=t;U=u;gl_Position=vp*vec4(p,1.);}`;
+  const FS = `precision highp float;varying vec3 P,Nn,T;varying vec2 U;
+uniform sampler2D tc,tn;uniform float useT,useN,ro,me,dir,obj,fog,flat1;uniform vec3 base,eye,Lp,Lc,sky,hor,gnd;uniform vec3 b0,b1,b2,b3;uniform vec4 sp;
+float hitB(vec3 o,vec3 d,vec3 a,vec3 b){if(a.x>50.)return 1.;vec3 x=(a-o)/d,y=(b-o)/d,m=min(x,y),M=max(x,y);float n=max(m.x,max(m.y,m.z)),f=min(M.x,min(M.y,M.z));return n<f&&n>0.?0.:1.;}
+float hitS(vec3 o,vec3 d){vec3 q=o-sp.xyz;float b=dot(q,d),h=b*b-dot(q,q)+sp.w*sp.w;return h>0.&&-b-sqrt(h)>0.?0.:1.;}
+float near(vec3 a,vec3 b){return mix(.4,1.,smoothstep(0.,.5,length(max(max(a-P,P-b),0.))));}
+vec3 env(vec3 d,float r){float w=mix(.03,.9,r);vec3 up=mix(hor,sky,smoothstep(0.,mix(.6,1.,r),d.y));return mix(gnd,up,smoothstep(-w,w,d.y));}
+void main(){vec3 n=normalize(Nn),V=normalize(eye-P);
+if(flat1>.5){gl_FragColor=vec4(base,1.);return;}
+vec4 tx=texture2D(tc,U);vec3 al=base;float ao=1.;if(useT>.5){al*=pow(tx.rgb,vec3(2.2));if(useN>.5)ao=tx.a;}
+if(useN>.5){vec3 m=texture2D(tn,U).xyz*2.-1.,t=normalize(T-n*dot(T,n)),b=cross(n,t);n=normalize(t*m.x+b*m.y+n*m.z);}
+vec3 L=dir>.5?normalize(Lp):Lp-P;float at=1.;if(dir<.5){float d=length(L);L/=d;at=1./(.35+d*d);}
+vec3 H=normalize(L+V);float nl=max(dot(n,L),0.),nv=clamp(dot(n,V),.02,1.),nh=max(dot(n,H),0.),a=max(ro*ro,.004),a2=a*a,dd=nh*nh*(a2-1.)+1.,D=a2/(3.14159*dd*dd),k=(ro+1.)*(ro+1.)/8.,G=1./(4.*(nl*(1.-k)+k)*(nv*(1.-k)+k));
+vec3 F0=mix(vec3(.04),al,me),F=F0+(1.-F0)*pow(1.-clamp(dot(H,V),0.,1.),5.);
+vec3 so=P+normalize(Nn)*.004;float sh=hitB(so,L,b0,b1)*hitB(so,L,b2,b3)*(sp.w>0.?hitS(so,L):1.);
+if(obj<.5){ao*=near(b0,b1)*near(b2,b3);if(sp.w>0.)ao*=mix(.4,1.,smoothstep(sp.w*.1,sp.w*1.5,length(P-vec3(sp.x,0.,sp.z))));}
+vec3 c=(al*(1.-me)*(1.-F)+3.14159*D*G*F)*nl*at*sh*Lc;
+vec3 Fe=F0+(max(vec3(1.-ro),F0)-F0)*pow(1.-nv,5.);
+c+=ao*(al*(1.-me)*env(n,1.)+env(reflect(-V,n),ro)*Fe);
+c=mix(c,hor,1.-exp(-fog*max(length(eye-P)-6.,0.)));
+c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);gl_FragColor=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);}`;
+
+  type Part = { at: number; n: number; tex: string; base: V; flat: V; ro: number; me: number; obj: number };
+  const start = (root: HTMLElement) => {
+    const mode = root.dataset.mode!, cv = root.querySelector<HTMLCanvasElement>('.gtsc-view canvas')!;
+    const gl = cv.getContext('webgl', { antialias: mode !== 'mip', preserveDrawingBuffer: false });
+    if (!gl) { cv.hidden = true; cv.style.display = 'none'; root.querySelector<HTMLElement>('.gtsc-no')!.hidden = false; return null; }
+    const sh = (t: number, s: string) => { const o = gl.createShader(t)!; gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o) ?? 'shader'); return o; };
+    const pr = gl.createProgram()!; gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+    const loc: Record<string, WebGLUniformLocation | null> = {}, U = (k: string) => (loc[k] ??= gl.getUniformLocation(pr, k)), f1 = (k: string, v: number) => gl.uniform1f(U(k), v), f3 = (k: string, v: V) => gl.uniform3f(U(k), v[0], v[1], v[2]);
+    const mk = (d: Uint8Array, mip: boolean) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, d); if (mip) gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); const e = mip && mode !== 'mip' ? gl.getExtension('EXT_texture_filter_anisotropic') : null; if (e) gl.texParameteri(gl.TEXTURE_2D, e.TEXTURE_MAX_ANISOTROPY_EXT, 8); return t; };
+    const store: Record<string, [WebGLTexture | null, WebGLTexture | null]> = {}, raw = mode === 'mip' ? mk(tex('brick').c, false) : null;
+    const T = (k: string) => (store[k] ??= [mk(tex(k).c, true), mk(tex(k).n, true)]);
+    const vs: V[] = [], parts: Part[] = [];
+    const part = (t: string, flat: V, ro: number, obj: number, make: (o: V[]) => void, base: V = [1, 1, 1], me = 0) => { const at = vs.length; make(vs); parts.push({ at, n: vs.length - at, tex: t, base, flat, ro, me, obj }); };
+    // 장면
+    const C1 = [[-0.95, 0, -0.75], [0.05, 1, 0.25]], C2 = [[0.35, 0, -0.35], [0.95, 0.6, 0.25]], OUT = [[90, -9, 90], [91, -8, 91]];
+    let boxes = [OUT[0], OUT[1], OUT[0], OUT[1]], sp = [0, 0, 0, 0];
+    if (mode === 'tex') {
+      part('brick', [0.42, 0.17, 0.12], 0.9, 0, (o) => quad(o, [-3, 0, -1.3], [3, 0, -1.3], [3, 2.4, -1.3], [-3, 2.4, -1.3], [0, 0, 6, 2.4]));
+      part('stone', [0.32, 0.31, 0.28], 0.85, 0, (o) => quad(o, [-3, 0, 2.2], [3, 0, 2.2], [3, 0, -1.3], [-3, 0, -1.3], [0, 0, 6, 3.5]));
+      part('wood', [0.4, 0.23, 0.1], 0.75, 1, (o) => { cube(o, C1[0], C1[1]); cube(o, C2[0], C2[1]); });
+      boxes = [C1[0], C1[1], C2[0], C2[1]];
+    } else if (mode === 'mip') part('brick', [0.4, 0.2, 0.15], 0.95, 0, (o) => quad(o, [-40, 0, 2], [40, 0, 2], [40, 0, -78], [-40, 0, -78], [0, 0, 80, 80]));
+    else if (mode === 'normal') {
+      part('brick', [0.4, 0.2, 0.15], 0.85, 1, (o) => quad(o, [-1.5, 0, 0], [1.5, 0, 0], [1.5, 2, 0], [-1.5, 2, 0], [0, 0, 3, 2]));
+      part('brick', [0.4, 0.2, 0.15], 0.85, 1, (o) => {
+        quad(o, [-1.5, 0, 0], [1.5, 0, 0], [1.5, 2, 0], [-1.5, 2, 0], [0, 0, 3, 2]);
+        for (let r = 0; r < 16; r++) for (let k = 0; k < 13; k++) {
+          const x0 = Math.max(0, (k - (r % 2 ? 0.5 : 0)) / 4), x1 = Math.min(3, (k + 1 - (r % 2 ? 0.5 : 0)) / 4), y0 = r / 8, y1 = y0 + 1 / 8; if (x1 - x0 < 0.05) continue;
+          const a = GAP, b = GAP + BEV, X = [x0 + a, x1 - a, x0 + b, x1 - b], Y = [y0 + a, y1 - a, y0 + b, y1 - b], q = (i: number, j: number, z: number) => [X[i] - 1.5, Y[j], z], uv = (i: number, j: number, m: number, n: number) => [X[i], Y[j], X[m], Y[n]];
+          quad(o, q(2, 2, DEP), q(3, 2, DEP), q(3, 3, DEP), q(2, 3, DEP), uv(2, 2, 3, 3)); const s = [X[2] + 0.004, Y[2] + 0.004, X[3] - 0.004, Y[2] + 0.012];
+          quad(o, q(0, 0, 0), q(1, 0, 0), q(3, 2, DEP), q(2, 2, DEP), s); quad(o, q(1, 0, 0), q(1, 1, 0), q(3, 3, DEP), q(3, 2, DEP), s); quad(o, q(1, 1, 0), q(0, 1, 0), q(2, 3, DEP), q(3, 3, DEP), s); quad(o, q(0, 1, 0), q(0, 0, 0), q(2, 2, DEP), q(2, 3, DEP), s);
+        }
+      });
+    } else {
+      part('stone', [0.3, 0.3, 0.27], 0.85, 0, (o) => quad(o, [-7, 0, 5], [7, 0, 5], [7, 0, -9], [-7, 0, -9], [0, 0, 14, 14]));
+      const c = [[-1.15, 0, -0.45], [-0.25, 0.9, 0.45]]; part('wood', [0.4, 0.23, 0.1], 0.75, 1, (o) => cube(o, c[0], c[1]));
+      part('', [0.8, 0.8, 0.8], 0.3, 2, (o) => ball(o, [0.65, 0.5, 0.1], 0.5)); boxes = [c[0], c[1], OUT[0], OUT[1]]; sp = [0.65, 0.5, 0.1, 0.5];
+    }
+    const data = new Float32Array(vs.length * 11); vs.forEach((q, i) => data.set(q, i * 11));
+    const lines: number[] = []; if (mode === 'tex') for (let i = 0; i < vs.length; i += 3) [[0, 1], [1, 2], [2, 0]].forEach((e) => e.forEach((k) => { const q = vs[i + k]; lines.push(q[0] + q[3] * 0.003, q[1] + q[4] * 0.003, q[2] + q[5] * 0.003, 0, 1, 0, 1, 0, 0, 0, 0); }));
+    const buf = (d: Float32Array) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; }, vb = buf(data), lb = lines.length ? buf(new Float32Array(lines)) : null;
+    const bind = (b: WebGLBuffer | null) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); [['p', 3, 0], ['n', 3, 12], ['t', 3, 24], ['u', 2, 36]].forEach(([k, n, o]) => { const l = gl.getAttribLocation(pr, String(k)); if (l < 0) return; gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, +n, gl.FLOAT, false, 44, +o); }); };
+    gl.uniform1i(U('tc'), 0); gl.uniform1i(U('tn'), 1); gl.enable(gl.DEPTH_TEST);
+    const LIGHT = [ // 해나 횃불의 방향(또는 자리), 색, 하늘, 지평선, 땅
+      { d: 1, p: [0.55, 0.9, 0.6], c: [1.25, 1.16, 1.02], s: [0.13, 0.22, 0.4], h: [0.42, 0.5, 0.6], g: [0.13, 0.12, 0.1] },
+      { d: 1, p: [0.9, 0.32, 0.35], c: [2.6, 1.25, 0.5], s: [0.16, 0.18, 0.34], h: [0.85, 0.42, 0.2], g: [0.12, 0.1, 0.09] },
+      { d: 0, p: [-0.1, 1.7, 1.3], c: [2.6, 1.25, 0.45], s: [0.012, 0.012, 0.016], h: [0.03, 0.024, 0.02], g: [0.03, 0.022, 0.016] },
+    ];
+    const S = { v: +[...root.querySelectorAll('[data-k="v"] button')].findIndex((b) => b.getAttribute('aria-pressed') === 'true'), l: 0, yaw: mode === 'pbr' ? 0.12 : 0.42, pit: mode === 'pbr' ? 0.22 : 0.3, a: 25, x: -0.6, y: 1.25, r: 0.25, m: 0, z: 0, auto: true, t: 0 };
+    const out = (k: string, t: string) => { const e = root.querySelector(`[data-o="${k}"]`); if (e) e.textContent = t; };
+    const draw = () => {
+      const lo = mode === 'mip', dpr = lo ? 0.5 : Math.min(2, devicePixelRatio || 1), w = Math.max(2, Math.round(cv.clientWidth * dpr)), h = Math.max(2, Math.round(cv.clientHeight * dpr)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      const E = mode === 'normal' ? { d: 0, p: [S.x, S.y, 0.55], c: [1.7, 1.6, 1.4], s: [0.12, 0.13, 0.16], h: [0.12, 0.13, 0.15], g: [0.09, 0.09, 0.1] } : LIGHT[mode === 'pbr' ? S.l : 0];
+      let eye: V, at: V, fov = 40; const asp = w / h, far = asp < 1.5 ? 1.22 : 1;
+      if (mode === 'mip') { eye = [0, 1.1, 1 - S.z]; at = [0, 0.55, -3 - S.z]; fov = 55; }
+      else if (mode === 'normal') { const q = S.a * Math.PI / 180, R = 2.75 * far; eye = [Math.sin(q) * R, 1, Math.cos(q) * R]; at = [0, 1, 0]; }
+      else { const R = (mode === 'tex' ? 4.3 : 3.9) * far; at = mode === 'tex' ? [0, 0.72, -0.3] : [-0.12, 0.5, 0]; eye = [at[0] + Math.sin(S.yaw) * Math.cos(S.pit) * R, at[1] + Math.sin(S.pit) * R, at[2] + Math.cos(S.yaw) * Math.cos(S.pit) * R]; }
+      const bg = mode === 'normal' ? [0.56, 0.58, 0.61] : E.h.map((c) => Math.pow(Math.min(1, c * (2.51 * c + 0.03) / (c * (2.43 * c + 0.59) + 0.14)), 1 / 2.2));
+      gl.disable(gl.SCISSOR_TEST); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); bind(vb);
+      f3('eye', eye); f3('Lp', mode === 'tex' ? [-0.75, 0.95, 0.6] : E.p); f3('Lc', E.c); f3('sky', E.s); f3('hor', E.h); f3('gnd', E.g); f1('dir', E.d); f1('fog', mode === 'pbr' ? 0.35 : lo ? 0.012 : 0); boxes.forEach((b, i) => f3('b' + i, b)); gl.uniform4f(U('sp'), sp[0], sp[1], sp[2], sp[3]);
+      const wire = mode === 'tex' && S.v === 0, useT = mode === 'tex' ? S.v === 2 : true, useN = mode === 'normal' ? S.v === 1 : mode === 'pbr';
+      const pass = (i: number, half: number) => {
+        if (lo) { const m = Math.floor(w / 2); gl.viewport(half * m, 0, m, h); } else gl.viewport(0, 0, w, h);
+        gl.uniformMatrix4fv(U('vp'), false, view(eye, at, fov, lo ? asp / 2 : asp));
+        parts.forEach((q, k) => { if (mode === 'normal' && k !== (S.v === 2 ? 1 : 0)) return; const b = q.obj === 2;
+          if (q.tex) { const t = T(q.tex); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t[1]); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, lo && i === 0 ? raw : t[0]); }
+          f1('useT', useT && q.tex ? 1 : 0); f1('useN', useN && q.tex ? 1 : 0); f1('ro', b ? S.r : q.ro); f1('me', b ? S.m : q.me); f1('obj', q.obj ? 1 : 0); f1('flat1', wire ? 1 : 0);
+          f3('base', wire ? [0.93, 0.92, 0.89] : b ? (S.m ? [0.78, 0.76, 0.73] : [0.1, 0.27, 0.55]) : useT ? q.base : q.flat); gl.drawArrays(gl.TRIANGLES, q.at, q.n); });
+        if (wire) { bind(lb); f3('base', [0.13, 0.34, 0.55]); gl.drawArrays(gl.LINES, 0, lines.length / 11); }
+      };
+      pass(0, 0); if (lo) pass(1, 1);
+      if (mode === 'tex') out('n', `${(vs.length / 3).toLocaleString('ko-KR')}개`);
+      if (mode === 'normal') { out('n', `${(parts[S.v === 2 ? 1 : 0].n / 3).toLocaleString('ko-KR')}개`); out('a', `${S.a}도`); out('x', Math.abs(S.x) < 0.03 ? '가운데' : `${S.x < 0 ? '왼쪽' : '오른쪽'} ${Math.abs(S.x).toFixed(1)}`); }
+      if (mode === 'pbr') { out('r', S.r.toFixed(2)); out('m', S.m ? '1(쇠)' : '0(아님)'); }
+    };
+    // 조작
+    const press = (g: Element, b: Element | null) => g.querySelectorAll('button').forEach((q) => q.setAttribute('aria-pressed', String(q === b)));
+    const inp = (k: string) => root.querySelector<HTMLInputElement>(`[data-s="${k}"]`);
+    const auto = root.querySelector('[data-auto]'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const setAuto = (on: boolean) => { S.auto = on; auto?.setAttribute('aria-pressed', String(on)); };
+    let live = false, raf = 0, last = 0;
+    const moving = () => (mode === 'mip' && S.v === 0) || (mode === 'normal' && S.auto);
+    const tick = (now: number) => { raf = 0; const dt = Math.min(0.05, (now - last) / 1000); last = now; if (mode === 'mip') S.z = (S.z + dt * 0.9) % 1; if (mode === 'normal') { S.t += dt; S.x = Math.sin(S.t * 0.8) * 1.15; S.y = 1 + Math.cos(S.t * 0.55) * 0.45; inp('x')!.value = String(S.x); } draw(); go(); };
+    const go = () => { if (live && moving() && !raf) { raf = requestAnimationFrame(tick); } };
+    const kick = () => { last = performance.now(); draw(); go(); };
+    root.querySelectorAll('[data-k]').forEach((g) => g.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { press(g, b); if ((g as HTMLElement).dataset.k === 'l') S.l = i; else { S.v = i; if (mode === 'pbr') { [S.r, S.m] = [[0.95, 0], [0.25, 0], [0.55, 1], [0.1, 1]][i]; inp('r')!.value = String(S.r); inp('m')!.value = String(S.m); } } kick(); })));
+    root.querySelectorAll<HTMLInputElement>('[data-s]').forEach((e) => e.addEventListener('input', () => { const k = e.dataset.s as 'a' | 'x' | 'r' | 'm'; S[k] = +e.value; if (k === 'x') setAuto(false); if (mode === 'pbr') press(root.querySelector('[data-k="v"]')!, null); kick(); }));
+    auto?.addEventListener('click', () => { setAuto(!S.auto); kick(); });
+    let grab = false;
+    cv.addEventListener('pointerdown', (e) => { grab = true; if (mode === 'tex' || mode === 'pbr') cv.setPointerCapture(e.pointerId); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((k) => cv.addEventListener(k, () => { grab = false; }));
+    cv.addEventListener('pointermove', (e) => {
+      if (mode === 'normal' && (grab || e.pointerType === 'mouse')) { const r = cv.getBoundingClientRect(); setAuto(false); S.x = Math.max(-1.4, Math.min(1.4, ((e.clientX - r.left) / r.width - 0.5) * 3.4)); S.y = 1 - ((e.clientY - r.top) / r.height - 0.5) * 1.9; inp('x')!.value = String(S.x); kick(); }
+      else if (grab && (mode === 'tex' || mode === 'pbr')) { S.yaw = Math.max(-1.1, Math.min(1.1, S.yaw - e.movementX * 0.007)); S.pit = Math.max(0.06, Math.min(0.9, S.pit + e.movementY * 0.005)); kick(); }
+    });
+    if (still) { setAuto(false); if (mode === 'mip') { S.v = 1; const g = root.querySelector('[data-k="v"]')!; press(g, g.querySelectorAll('button')[1]); } }
+    if (mode === 'normal') root.querySelectorAll<HTMLCanvasElement>('[data-th]').forEach((c) => { const d = tex('brick')[c.dataset.th as 'c' | 'n'], g = c.getContext('2d')!, im = g.createImageData(128, 128); for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) { const k = ((511 - y * 2) * N + x * 2) * 4, o = (y * 128 + x) * 4; im.data[o] = d[k]; im.data[o + 1] = d[k + 1]; im.data[o + 2] = d[k + 2]; im.data[o + 3] = 255; } g.putImageData(im, 0, 0); });
+    new ResizeObserver(() => draw()).observe(cv);
+    return { show: (on: boolean) => { live = on; if (on) kick(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } } };
+  };
+  const run = new Map<Element, ReturnType<typeof start>>();
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !run.has(e.target)) run.set(e.target, start(e.target as HTMLElement)); run.get(e.target)?.show(e.isIntersecting); }), { rootMargin: '120px' });
+  document.querySelectorAll('.gtsc').forEach((r) => io.observe(r));
+</script>
