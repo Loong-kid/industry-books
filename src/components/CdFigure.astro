@@ -1,7 +1,7 @@
 ---
 import { diketone, amine, drug } from '../data/cd-molecules';
 // 화학 의약품 개요의 그림. 모두 개념도다. make 는 순서를 보이는 그림이고, formula 는 PubChem 의 2차원 좌표, real 은 단백질 구조 은행의 원자 좌표(1HZH, 1HWK)로 그렸다. size 의 동그라미는 분자량의 세제곱근에 비례하게 그렸고 funnel 은 BIO(2021)의 통과율이다. 파랑 = 약과 몸의 정상 흐름, 주황 = 눈여겨볼 곳.
-interface Props { mode: 'kidney' | 'forces' | 'vdw' | 'flip' | 'window' | 'pocket' | 'enzyme' | 'prontosil' | 'aspirin' | 'make' | 'formula' | 'real' | 'size' | 'targets' | 'hands' | 'journey' | 'funnel' | 'gene' | 'lipo' | 'wall' | 'neck' | 'fake' | 'money' }
+interface Props { mode: 'kidney' | 'forces' | 'vdw' | 'flip' | 'window' | 'pocket' | 'enzyme' | 'prontosil' | 'aspirin' | 'make' | 'formula' | 'real' | 'size' | 'targets' | 'hands' | 'journey' | 'funnel' | 'gene' | 'lipo' | 'wall' | 'neck' | 'layer' | 'fake' | 'money' }
 const { mode } = Astro.props;
 const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
 const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="cdf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
@@ -333,6 +333,17 @@ if (mode === 'forces') {
     svg += R(4, y, 632, 62, 'cdf-row', 8) + T(16, y + 36, t, 'b') + R(160, y + 22, a, 18, 'cdf-bar', 3) + T(166 + a, y + 36, `${a}`, 'sm') + R(300, y + 22, b, 18, 'cdf-pt', 3) + T(306 + b, y + 36, `${b}`, 'b') + R(410, y + 22, c, 18, 'cdf-bar', 3) + T(416 + c, y + 36, `${c}`, i === 1 ? 'b' : 'sm') + T(552, y + 40, o, 'big', 'middle') + T(576, y + 38, w, 'b');
   });
   cap = '주황이 처리량이 가장 작은 단계다. 앞뒤 단계에 여유가 있어도 나오는 양은 이 단계가 정한다.';
+} else if (mode === 'layer') {
+  vb = '0 0 640 372'; aria = '알갱이 겉의 농도가 100이고 층 바깥이 0일 때, 층이 30마이크로미터면 10마이크로미터마다 33씩 줄고 60마이크로미터면 17씩 준다. 층이 두 배 두꺼우면 빠져나가는 빠르기는 절반이다';
+  ([[30, 33, '1'], [60, 17, '절반']] as [number, number, string][]).forEach(([h, d, v], i) => {
+    const y = 8 + i * 184, b = y + 132, n = h / 10, x0 = 84;
+    svg += R(4, y, 632, 172, 'cdf-row', 10) + R(16, y + 34, 60, 98, 'cdf-gy', 6) + `<text x="46" y="${y + 88}" text-anchor="middle" style="font-family:var(--sans);font-size:13px;font-weight:700;fill:#fff">알갱이</text>`;
+    svg += R(x0 - 4, y + 34, n * 50 + 30, 98, 'cdf-liq', 0) + L(x0 - 4, b, 452, b, 'cdf-ln');
+    for (let k = 0; k <= n; k++) { const c = 100 * (1 - k / n), X = x0 + k * 50; svg += R(X, b - c * 0.72, 22, Math.max(1.5, c * 0.72), 'cdf-pt', 2) + T(X + 11, b - c * 0.72 - 5, `${Math.round(c)}`, 'sm', 'middle'); }
+    svg += acc(x0 - 4, b + 14, x0 + n * 50 + 26, b + 14) + T(x0 + n * 25 + 11, b + 31, `섞이지 않는 층 ${h}µm`, 'b', 'middle') + (i ? '' : T(x0 + n * 50 + 42, b - 40, '바깥의 섞이는 물', 'sm'));
+    svg += T(476, y + 66, `10µm마다 ${d}씩 준다`, 'b') + T(476, y + 92, '빠져나가는 빠르기', 'sm') + T(476, y + 120, v, 'big');
+  });
+  cap = '주황 기둥은 그 자리에 녹아 있는 약의 농도다. 겉은 100, 바깥은 0으로 똑같이 놓았다. 층이 두꺼우면 농도가 완만하게 줄어 분자가 천천히 빠져나간다.';
 } else if (mode === 'fake') {
   vb = '0 0 640 300'; aria = 'HMG-CoA의 한쪽 끝과 스타틴의 한쪽 끝이 산, 알코올이 달린 같은 모양의 사슬이다';
   svg += R(28, 34, 249, 226, 'cdf-hotbox', 12) + T(152, 24, '효소의 홈에 들어가는 끝', 'b', 'middle');
