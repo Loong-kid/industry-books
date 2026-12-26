@@ -1,7 +1,7 @@
 ---
 import { diketone, amine, drug } from '../data/cd-molecules';
 // 화학 의약품 개요의 그림. 모두 개념도다. make 는 순서를 보이는 그림이고, formula 는 PubChem 의 2차원 좌표, real 은 단백질 구조 은행의 원자 좌표(1HZH, 1HWK)로 그렸다. size 의 동그라미는 분자량의 세제곱근에 비례하게 그렸고 funnel 은 BIO(2021)의 통과율이다. 파랑 = 약과 몸의 정상 흐름, 주황 = 눈여겨볼 곳.
-interface Props { mode: 'kidney' | 'forces' | 'vdw' | 'flip' | 'window' | 'pocket' | 'enzyme' | 'prontosil' | 'aspirin' | 'make' | 'formula' | 'real' | 'size' | 'targets' | 'hands' | 'journey' | 'funnel' | 'gene' | 'fake' | 'money' }
+interface Props { mode: 'kidney' | 'forces' | 'vdw' | 'flip' | 'window' | 'pocket' | 'enzyme' | 'prontosil' | 'aspirin' | 'make' | 'formula' | 'real' | 'size' | 'targets' | 'hands' | 'journey' | 'funnel' | 'gene' | 'lipo' | 'wall' | 'neck' | 'fake' | 'money' }
 const { mode } = Astro.props;
 const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
 const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="cdf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
@@ -299,6 +299,40 @@ if (mode === 'forces') {
     svg += R(x - 80, 228, 160, 36, i ? 'cdf-box' : 'cdf-key') + T(x, 251, i ? '병이 그대로다' : '병이 적다', 'b', 'middle') + T(x, 290, i ? 'X를 막아도' : 'X를 막는 약을', 'sm', 'middle') + T(x, 308, i ? '낫지 않는다' : '만들어 볼 만하다', 'sm', 'middle');
   });
   cap = '환자의 피만 재면 셋이 똑같아 보인다. X가 적게 태어난 사람들을 세어 보면 ①만 다르게 나온다. 담배는 보기로 든 것이다.';
+} else if (mode === 'lipo') {
+  vb = '0 0 640 292'; aria = 'LDL은 간에서 온몸의 세포로 콜레스테롤을 나르고, HDL은 세포에서 남은 콜레스테롤을 거두어 간으로 돌려보낸다. 핏속에 LDL이 많으면 동맥 벽 속에 쌓인다';
+  svg += R(12, 44, 116, 204, 'cdf-key', 12) + T(70, 122, '간', 'b', 'middle') + T(70, 144, '콜레스테롤을', 'sm', 'middle') + T(70, 160, '만들고 거둔다', 'sm', 'middle');
+  svg += R(512, 44, 116, 204, 'cdf-box', 12) + T(570, 122, '온몸의 세포', 'b', 'middle') + T(570, 144, '세포막과 호르몬의', 'sm', 'middle') + T(570, 160, '재료로 쓴다', 'sm', 'middle');
+  svg += T(320, 36, 'LDL: 간에서 온몸으로 나른다', 'b', 'middle') + hot(136, 72, 504, 72);
+  for (const x of [200, 320, 440]) svg += ball(x, 72, 18, 'cdf-pt', 'LDL', 11);
+  svg += hot(320, 94, 320, 124) + R(176, 128, 288, 40, 'cdf-hotbox', 6) + T(320, 153, '핏속에 많으면 동맥 벽 속에 쌓인다', 'b', 'middle');
+  svg += acc(504, 218, 136, 218);
+  for (const x of [200, 320, 440]) svg += ball(x, 218, 14, 'cdf-bl', 'HDL', 9.5);
+  svg += T(320, 262, 'HDL: 남은 것을 거두어 간으로 돌려보낸다', 'b', 'middle');
+  cap = '주황이 LDL, 파랑이 HDL이다. 둘이 싣고 있는 콜레스테롤은 똑같은 분자다. 다른 것은 그것을 싼 알갱이와 가는 방향이다.';
+} else if (mode === 'wall') {
+  vb = '0 0 640 236'; aria = '동맥을 길이로 자른 그림 셋. LDL이 벽 속으로 들어가고, 쌓여서 벽이 부풀고, 부푼 자리가 터져 피가 굳으며 길을 막는다';
+  [['1 LDL이 벽 속에 들어간다', '핏속에 많을수록 많이'], ['2 쌓여서 벽이 부푼다', '수십 년에 걸쳐, 느낌 없이'], ['3 터진 자리에서 피가 굳는다', '갑자기 길이 막힌다']].forEach(([t, u], i) => {
+    const x = 6 + i * 214, m = x + 100;
+    svg += R(x, 14, 200, 160, 'cdf-box', 6) + R(x, 38, 200, 92, 'cdf-liq', 0) + T(x + 8, 30, '동맥 벽', 'xs') + T(m, 198, t, 'b', 'middle') + T(m, 217, u, 'sm', 'middle');
+    if (i === 0) { for (const [a, b] of [[34, 62], [70, 84], [104, 58], [146, 78], [176, 60], [60, 148], [96, 156], [132, 146]]) svg += C(x + a, b, 6, 'cdf-pt'); svg += hot(x + 70, 96, x + 64, 136) + hot(x + 140, 90, x + 134, 134) + T(x + 24, 114, '피', 'sm'); return; }
+    svg += P(`M${x + 22} 132 C${x + 50} 66 ${x + 150} 66 ${x + 178} 132 C${x + 150} 164 ${x + 50} 164 ${x + 22} 132 Z`, 'cdf-ye');
+    for (const [a, b] of [[62, 128], [86, 142], [114, 142], [138, 128], [100, 120]]) svg += C(x + a, b, 8, 'cdf-gy');
+    if (i === 1) svg += acc(x + 14, 60, x + 186, 60);
+    else svg += P(`M${x + 66} 38 H${x + 134} C${x + 146} 56 ${x + 136} 78 ${x + 122} 98 L${x + 110} 88 L${x + 100} 102 L${x + 88} 88 L${x + 78} 98 C${x + 62} 78 ${x + 56} 56 ${x + 66} 38 Z`, 'cdf-pt') + `<text x="${m}" y="68" text-anchor="middle" style="font-family:var(--sans);font-size:13px;font-weight:700;fill:#fff">굳은 피</text>`;
+  });
+  cap = '파란 바탕이 피가 흐르는 길이다. 작은 주황 점은 LDL, 노랑은 벽 속에 쌓인 콜레스테롤과 죽은 세포, 회색은 LDL을 먹어 부푼 백혈구다.';
+} else if (mode === 'neck') {
+  vb = '0 0 640 368'; aria = '콜레스테롤을 만드는 길에서 HMG-CoA 환원효소의 처리량이 가장 작다. 뒤 단계를 절반 막아도 나오는 콜레스테롤은 그대로이고, 환원효소를 절반 막으면 콜레스테롤도 절반이 된다';
+  const bx = (x: number, w: number, t: string, c = 'cdf-box') => R(x, 34, w, 36, c) + T(x + w / 2, 57, t, 'b', 'middle');
+  svg += bx(6, 92, '아세틸-CoA') + arrow(100, 52, 134, 52) + bx(138, 84, 'HMG-CoA') + hot(226, 52, 350, 52) + T(288, 22, 'HMG-CoA 환원효소', 'b', 'middle') + bx(354, 84, '메발론산') + arrow(442, 52, 532, 52) + T(486, 42, '여러 단계', 'sm', 'middle') + bx(536, 98, '콜레스테롤', 'cdf-key');
+  svg += T(6, 108, '단계마다 한 시간에 처리할 수 있는 양', 'b') + T(236, 108, '(이해를 돕는 가상의 숫자)', 'sm');
+  svg += T(160, 136, '앞 단계', 'sm') + T(300, 136, '환원효소', 'sm') + T(410, 136, '뒤 단계', 'sm') + T(536, 136, '나오는 콜레스테롤', 'sm');
+  ([['약이 없을 때', 100, 10, 80, '10', ''], ['뒤 단계를 절반 막음', 100, 10, 40, '10', '그대로'], ['환원효소를 절반 막음', 100, 5, 80, '5', '절반']] as [string, number, number, number, string, string][]).forEach(([t, a, b, c, o, w], i) => {
+    const y = 146 + i * 72;
+    svg += R(4, y, 632, 62, 'cdf-row', 8) + T(16, y + 36, t, 'b') + R(160, y + 22, a, 18, 'cdf-bar', 3) + T(166 + a, y + 36, `${a}`, 'sm') + R(300, y + 22, b, 18, 'cdf-pt', 3) + T(306 + b, y + 36, `${b}`, 'b') + R(410, y + 22, c, 18, 'cdf-bar', 3) + T(416 + c, y + 36, `${c}`, i === 1 ? 'b' : 'sm') + T(552, y + 40, o, 'big', 'middle') + T(576, y + 38, w, 'b');
+  });
+  cap = '주황이 처리량이 가장 작은 단계다. 앞뒤 단계에 여유가 있어도 나오는 양은 이 단계가 정한다.';
 } else if (mode === 'fake') {
   vb = '0 0 640 300'; aria = 'HMG-CoA의 한쪽 끝과 스타틴의 한쪽 끝이 산, 알코올이 달린 같은 모양의 사슬이다';
   svg += R(28, 34, 249, 226, 'cdf-hotbox', 12) + T(152, 24, '효소의 홈에 들어가는 끝', 'b', 'middle');
