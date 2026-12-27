@@ -1,0 +1,103 @@
+# 자동 분류가 틀린 것: 성분 키|종류|형태|쓰는 길(빈칸은 자동 그대로)
+allogeneic processed thymus tissue|바이오|세포 치료제|
+allogeneic regulatory t cell immunotherapy with hspc and t cells|바이오|세포 치료제|
+alpha-1-proteinase inhibitor|바이오|혈장 · 응고 단백질|
+aminophylline|화학|저분자|
+anti-inhibitor coagulant complex|바이오|혈장 · 응고 단백질|
+anti-melanoma mab fragments|바이오|방사성 의약품|주사
+antithrombin|바이오|혈장 · 응고 단백질|
+arcitumomab|바이오|방사성 의약품|주사
+arginine + lysine|||주사
+ataluren|||먹는 약
+atosiban|사이|펩타이드|
+aumolertinib|||먹는 약
+autologous cd34+ enriched cell fraction that contains cd34+ cells transduced with retroviral vector that encodes for the human ada cdna sequence|바이오|세포 치료제|주사
+bcg live|바이오|기타 생물의약품|
+benzylpenicilloyl polylysine|화학|저분자|
+beractant|바이오|기타 생물의약품|
+besilesomab|바이오|방사성 의약품|주사
+birch bark extract|화학|천연물|바르는 · 붙이는 약
+botulism antitoxin heptavalent|바이오|항체|
+c1 esterase inhibitor|바이오|혈장 · 응고 단백질|
+calfactant|바이오|기타 생물의약품|
+capreomycin|화학|저분자|
+capromab pendetide|바이오|방사성 의약품|주사
+carfilzomib|화학|저분자|
+cenegermin|바이오|호르몬 · 사이토카인|
+centruroides immune f|바이오|항체|
+colestilan|||먹는 약
+crofelemer|화학|천연물|
+crotalidae immune f|바이오|항체|
+cyclosporine|화학|저분자|
+cytogam|바이오|혈장 · 응고 단백질|
+dactinomycin|화학|저분자|
+dalbavancin|화학|저분자|
+danaparoid|화학|다당류|
+delamanid|||먹는 약
+denecimig|바이오|이중항체|주사
+dibotermin|바이오|호르몬 · 사이토카인|
+dodecafluoropentane|||주사
+drotrecogin|바이오|효소|주사
+dulaglutide|바이오|융합 단백질|
+ecallantide|바이오|단백질|
+efgartigimod|바이오|항체|
+eptotermin|바이오|호르몬 · 사이토카인|심는 약
+ex vivo expanded autologous human corneal epithelial cells containing stem cells|바이오|세포 치료제|
+filgotinib|||먹는 약
+gallium + germanium|화학|방사성 의약품|주사
+gefapixant|||먹는 약
+gimeracil + oteracil + tegafur|||먹는 약
+hemin|화학|저분자|
+ibritumomab tiuxetan|바이오|방사성 의약품|주사
+icotrokinra|사이|펩타이드|
+idebenone|||먹는 약
+igovomab|바이오|방사성 의약품|주사
+immune globulin infusion , 10% with recombinant human hyaluronidase|바이오|혈장 · 응고 단백질|
+leriglitazone|||먹는 약
+lerodalcibep-liga|바이오|융합 단백질|
+linzagolix choline|||먹는 약
+lorcaserin|화학|저분자|
+lucinactant|사이|펩타이드|
+lutetium|화학|방사성 의약품|주사
+methylthioninium|||주사
+mifamurtide|||주사
+mycobacterium tuberculosis derived antigens|바이오|기타 생물의약품|주사
+obicetrapib|||먹는 약
+padeliporfin|||주사
+pancreas|바이오|효소|먹는 약
+parecoxib|||주사
+pivekimab sunirine-pvzy|바이오|항체-약물 접합체(ADC)|
+pixantrone|||주사
+polymyxin b + trimethoprim|화학|저분자|
+poractant|바이오|기타 생물의약품|
+potassium + potassium hydrogen carbonate|||먹는 약
+povorcitinib|||먹는 약
+propiolactone|||바르는 · 붙이는 약
+protamine|바이오|단백질|
+prothrombin complex concentrate|바이오|혈장 · 응고 단백질|
+romidepsin|화학|저분자|
+roxadustat|||먹는 약
+senaparib|||먹는 약
+sinecatechins|화학|천연물|
+sipavibart|바이오|항체|
+somapacitan-beco|바이오|호르몬 · 사이토카인|
+strontium ranelate|||먹는 약
+sulesomab|바이오|방사성 의약품|주사
+sutilains|바이오|효소|
+tagraxofusp|바이오|융합 단백질|
+tasonermin|바이오|호르몬 · 사이토카인|
+telavancin|화학|저분자|
+temoporfin|||주사
+theophylline|화학|저분자|
+tividenofusp|바이오|효소|
+tocofersolan|||먹는 약
+tolebrutinib|||먹는 약
+trolamine polypeptide oleate condensate|화학|저분자|
+tuberculin, purified protein derivative|바이오|기타 생물의약품|
+veligrotug|바이오|항체|
+vernakalant|||주사
+vinflunine|||주사
+voclosporin|화학|저분자|
+votumumab|바이오|방사성 의약품|주사
+yttrium|화학|방사성 의약품|주사
+zalmoxis|바이오|세포 치료제|주사

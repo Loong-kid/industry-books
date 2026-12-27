@@ -1,0 +1,2748 @@
+# 성분 키	ChEMBL 분자 종류	쓰는 길(O 먹는 약 P 주사 T 바르는 약)	ATC	ChEMBL 번호. 자료: ChEMBL(EMBL-EBI), CC BY-SA 3.0
+20-valent pneumococcal conjugate vaccine			J07AL02	
+a/c/y/w-135, meningococcal polysaccharide vaccine				
+abacavir	Small molecule	O	J05AF06	CHEMBL1380
+abacavir + dolutegravir + lamivudine	Small molecule	O	J05AR13	CHEMBL1229211|CHEMBL1380|CHEMBL141
+abacavir + lamivudine	Small molecule	O	J05AR02	CHEMBL1380|CHEMBL141
+abacavir + lamivudine + zidovudine	Small molecule	OP	J05AR04	CHEMBL129|CHEMBL1380|CHEMBL141
+abaloparatide	Protein	P	H05AA04	CHEMBL3301581
+abametapir	Small molecule	T	P03AX07	CHEMBL2205807
+abarelix	Protein	P	L02BX01	CHEMBL1252
+abatacept	Protein	P	L04AA24	CHEMBL1201823
+abciximab	Antibody	P	B01AC13	CHEMBL1201584
+abemaciclib	Small molecule	O	L01EF03	CHEMBL3301610
+abiraterone	Small molecule		L02BX03	CHEMBL254328
+abiraterone + niraparib	Small molecule	O	L01	CHEMBL1094636|CHEMBL254328
+abobotulinumtoxina	Unknown	P		CHEMBL2108570
+abrocitinib	Small molecule	O	D11AH08	CHEMBL3655081
+abrysvo	Vaccine component		J07BX05	CHEMBL6068489
+acalabrutinib	Small molecule	O	L01EL02	CHEMBL3707348
+acam2000				
+acamprosate	Small molecule	O	N07BB03	CHEMBL1201293
+acarbose	Oligosaccharide	O	A10BF01	CHEMBL404271
+acebutolol	Small molecule	O	C07AB04	CHEMBL642
+aceclidine			S01EB08	
+acellular nerve allograft				
+acellular tissue engineered vessel				
+acetaminophen	Small molecule	OPT	N02BE01|N02BE51|N02BE71	CHEMBL112
+acetaminophen + benzhydrocodone	Small molecule	OPT		CHEMBL112|CHEMBL3137321
+acetaminophen + clemastine + pseudoephedrine	Small molecule	OPT		CHEMBL112|CHEMBL1590|CHEMBL1626
+acetaminophen + dexbrompheniramine + pseudoephedrine	Small molecule	OPT		CHEMBL112|CHEMBL1201287|CHEMBL1590
+acetaminophen + ibuprofen	Small molecule	OPT		CHEMBL112|CHEMBL521
+acetaminophen + naproxen	Small molecule	OPT		CHEMBL112|CHEMBL154
+acetaminophen + pentazocine	Small molecule	OPT		CHEMBL100116|CHEMBL112
+acetaminophen + propoxyphene	Small molecule	OPT		CHEMBL112|CHEMBL1213351|CHEMBL1738990
+acetaminophen + tramadol	Small molecule	OPT		CHEMBL112|CHEMBL1237044
+acetazolamide	Small molecule	OP	S01EC01	CHEMBL20
+acetic acid + glacial	Small molecule	T		CHEMBL539
+acetic acid + glacial + hydrocortisone	Small molecule	OPT		CHEMBL389621|CHEMBL539
+acetohexamide	Small molecule	O	A10BB31	CHEMBL1589
+acetohydroxamic acid	Small molecule	O	G04BX03	CHEMBL734
+acetophenazine	Small molecule	O	N05AB07	CHEMBL1085
+acetrizoate	Small molecule	T	V08AA07	CHEMBL1201327
+acetylcholine	Small molecule	T	S01EB09	CHEMBL667
+acetylcysteine	Small molecule	OPT	R05CB01|S01XA08|V03AB23	CHEMBL600
+acetylsalicylic acid + clopidogrel	Small molecule	O	B01AC30	CHEMBL1771|CHEMBL25
+acitretin	Small molecule	O	D05BB02	CHEMBL1131
+aclidinium	Small molecule	T	R03BB	CHEMBL1194325
+aclidinium + formoterol	Small molecule	T	R03AL|R03AL05	CHEMBL1194325|CHEMBL1256786|CHEMBL1363
+acoltremon				
+acoramidis	Small molecule	O	C01EB25	CHEMBL3940890
+acrivastine + pseudoephedrine	Small molecule	O		CHEMBL1224|CHEMBL1590
+acthib,omnihib				
+acyclovir	Small molecule	OPT	D06BB03|D06BB53|J05AB01|S01AD03	CHEMBL184
+acyclovir + hydrocortisone	Small molecule	OPT		CHEMBL184|CHEMBL389621
+adagrasib	Small molecule	O	L01XX77	CHEMBL4594350
+adalimumab	Antibody	P	L04AA17|L04AB04	CHEMBL1201580
+adamts13			B01AD13	
+adapalene	Small molecule	T	D10AD03|D10AD53	CHEMBL1265
+adapalene + benzoyl peroxide	Small molecule	T		CHEMBL1200370|CHEMBL1265
+adapalene + benzoyl peroxide + clindamycin	Small molecule	OT		CHEMBL1200370|CHEMBL1265|CHEMBL1753
+adefovir dipivoxil	Small molecule	O	J05AF08	CHEMBL922
+adenosine	Small molecule	P	C01EB10	CHEMBL477
+adjupanrix			J07BB02	
+adrabetadex				
+aducanumab	Antibody	P	N06DX03	CHEMBL3039540
+afamelanotide	Protein	P	D02BB02	CHEMBL441738
+afamitresgene autoleucel	Gene			CHEMBL4802254
+afatinib	Small molecule	O	L01EB03|L01XE13	CHEMBL1173655
+aficamten				
+aflibercept	Protein	P	L01XX44|S01LA05	CHEMBL1742982
+aflunov			J07BB02	
+afluria, afluria				
+agalsidase			A16AB03|A16AB04	
+agomelatine	Small molecule	O	N06AX22	CHEMBL10878
+agriflu				
+air polymer-type				
+alatrofloxacin	Small molecule	P		CHEMBL1201197
+albendazole	Small molecule	O	P02CA03	CHEMBL1483
+albiglutide	Protein	P	A10BJ04	CHEMBL2107841
+albumin	Protein	P	B05AA01|V08DA01	CHEMBL1201451
+albumin chromated cr-51 serum	Protein	P		CHEMBL1201450
+albumin iodinated i-125 serum	Protein	P	V09GB02	CHEMBL1201452
+albuterol	Small molecule	OT	R03AC02|R03CC02	CHEMBL714
+albuterol + budesonide	Small molecule	OT		CHEMBL1370|CHEMBL714
+albuterol + ipratropium	Small molecule	OT		CHEMBL1621597|CHEMBL714
+alcaftadine	Small molecule	T	S01GX11	CHEMBL1201747
+alclometasone dipropionate	Small molecule	T	D07AB10|S01BA10	CHEMBL1200989
+aldesleukin	Protein	P	L03AC01	CHEMBL1201438
+alectinib	Small molecule	O	L01ED03	CHEMBL1738797
+alemtuzumab	Antibody	P	L01XC04|L04AA34|L04AG06	CHEMBL1201587
+alendronate	Small molecule	O	M05BA04	CHEMBL870
+alendronate + cholecalciferol	Small molecule	OP	M05BB03	CHEMBL1042|CHEMBL870
+alfentanil	Small molecule	P	N01AH02	CHEMBL634
+alfuzosin	Small molecule	O	G04CA01	CHEMBL709
+alglucosidase	Enzyme	P	A16AB07	CHEMBL1201824
+alipogene tiparvovec	Gene		C10AX10	CHEMBL2108304
+alirocumab	Antibody	P	C10AX14	CHEMBL2109540
+aliskiren	Small molecule	O	C09XA02	CHEMBL1639
+aliskiren + amlodipine	Small molecule	O	C09XA53	CHEMBL1491|CHEMBL1639
+aliskiren + amlodipine + hydrochlorothiazide	Small molecule	O	C09XA54	CHEMBL1491|CHEMBL1639|CHEMBL435
+aliskiren + hydrochlorothiazide	Small molecule	O	C09XA52	CHEMBL1639|CHEMBL435
+aliskiren + valsartan	Small molecule	O		CHEMBL1069|CHEMBL1639
+alitretinoin	Small molecule	T	D11AH04|L01XF02|L01XX22	CHEMBL705
+allogeneic cultured keratinocytes and dermal fibroblasts in murine collagen				
+allogeneic cultured keratinocytes and fibroblasts in bovine collagen				
+allogeneic processed thymus tissue				
+allogeneic regulatory t cell immunotherapy with hspc and t cells				
+allogeneic umbilical cord-derived cd34- cells + dorocubicel + non-expanded			B05AX04	
+allopurinol	Small molecule	OP	M04AA01|M04AA51	CHEMBL1467
+allopurinol + lesinurad	Small molecule	OP	M04AA51	CHEMBL1467|CHEMBL2105720
+almotriptan	Small molecule	O	N02CC05	CHEMBL1505
+alogliptin	Small molecule	O	A10BH04	CHEMBL376359
+alogliptin + metformin	Small molecule	O	A10BD13	CHEMBL1431|CHEMBL376359
+alogliptin + pioglitazone	Small molecule	O	A10BD09	CHEMBL376359|CHEMBL595
+alosetron	Small molecule	O	A03AE01	CHEMBL1110
+alpelisib	Small molecule	O	L01EM03|L01XE	CHEMBL2396661
+alpha-1-proteinase inhibitor			B02AB02	
+alprazolam	Small molecule	O	N05BA12	CHEMBL661
+alprostadil	Small molecule	PT	C01EA01|G04BE01	CHEMBL495
+alteplase	Enzyme	P	B01AD02|S01XA13	CHEMBL1201593
+altretamine	Small molecule	O	L01XX03	CHEMBL1455
+aluminum hydroxide + magnesium trisilicate	Small molecule	O		CHEMBL1200706|CHEMBL2096633
+alvimopan	Small molecule	O	A06AH02	CHEMBL270190
+amantadine	Small molecule	O	N04BB01	CHEMBL660
+ambenonium	Small molecule	O	N07AA30	CHEMBL1652
+ambirix	Vaccine component		J07BC20	CHEMBL4297973
+ambrisentan	Small molecule	O	C02KX02	CHEMBL1111
+amcinonide	Small molecule	T	D07AC11	CHEMBL1200732
+amifampridine	Small molecule	O	N07XX05	CHEMBL354077
+amifostine	Small molecule	P	V03AF05	CHEMBL1006
+amikacin	Small molecule	PT	D06AX12|J01GB06|S01AA21	CHEMBL177
+amiloride	Small molecule	O	C03DB01	CHEMBL945
+amiloride + hydrochlorothiazide	Small molecule	O		CHEMBL435|CHEMBL945
+amino acids	Unknown	P	B05BA01	CHEMBL1201498
+amino acids + calcium + dextrose + dibasic + magnesium + potassium + sodium	Small molecule|Unknown	P		CHEMBL1200496|CHEMBL1201498|CHEMBL1222250
+amino acids + dextrose	Small molecule|Unknown	P		CHEMBL1201498|CHEMBL1222250
+amino acids + magnesium + phosphoric acid + potassium + sodium	Small molecule|Unknown	P		CHEMBL1187|CHEMBL1201498
+aminocaproic acid	Small molecule	OP	B02AA01	CHEMBL1046
+aminoglutethimide	Small molecule	O	L02BG01	CHEMBL488
+aminolevulinic acid	Small molecule	OT	L01XD04	CHEMBL601
+aminophylline	Protein	OPT	R03DA05|R03DA55	CHEMBL1370561
+amiodarone	Small molecule	OP	C01BD01	CHEMBL633
+amisulpride	Small molecule	P	N05AL05	CHEMBL243712
+amitriptyline	Small molecule	OP	N06AA09	CHEMBL629
+amitriptyline + chlordiazepoxide	Small molecule	OP		CHEMBL451|CHEMBL629
+amitriptyline + perphenazine	Small molecule	OP		CHEMBL567|CHEMBL629
+amivantamab	Antibody	P	L01FX18	CHEMBL4297774
+amlexanox	Small molecule	T	A01AD07|R03DX01	CHEMBL1096
+amlodipine	Small molecule	O	C08CA01	CHEMBL1491
+amlodipine + atorvastatin	Small molecule	O		CHEMBL1487|CHEMBL1491
+amlodipine + benazepril	Small molecule	O		CHEMBL1491|CHEMBL838
+amlodipine + celecoxib	Small molecule	O		CHEMBL118|CHEMBL1491
+amlodipine + hydrochlorothiazide + olmesartan medoxomil	Small molecule	O		CHEMBL1200692|CHEMBL1491|CHEMBL435
+amlodipine + hydrochlorothiazide + valsartan	Small molecule	O	C09DX01	CHEMBL1069|CHEMBL1491|CHEMBL435
+amlodipine + indapamide + telmisartan	Small molecule	O		CHEMBL1017|CHEMBL1491|CHEMBL406
+amlodipine + olmesartan medoxomil	Small molecule	O		CHEMBL1200692|CHEMBL1491
+amlodipine + perindopril	Small molecule	O		CHEMBL1491|CHEMBL1581
+amlodipine + telmisartan	Small molecule	O	C09DB04	CHEMBL1017|CHEMBL1491
+amlodipine + valsartan	Small molecule	O	C09DB01	CHEMBL1069|CHEMBL1491
+ammonia n-13	Small molecule	P	V09GX05	CHEMBL1201189
+amoxapine	Small molecule	O	N06AA17	CHEMBL1113
+amoxicillin	Small molecule	O	J01CA04	CHEMBL1082
+amoxicillin + clarithromycin + lansoprazole	Small molecule	OP		CHEMBL1082|CHEMBL1741|CHEMBL480
+amoxicillin + clarithromycin + vonoprazan	Small molecule	O		CHEMBL1082|CHEMBL1741|CHEMBL2079130
+amoxicillin + clavulanate	Small molecule	OP		CHEMBL1082|CHEMBL777
+amoxicillin + omeprazole + rifabutin	Small molecule	O		CHEMBL1082|CHEMBL1503|CHEMBL444633
+amphetamine + dextroamphetamine	Small molecule	OT		CHEMBL405|CHEMBL612
+amphotericin	Small molecule	OPT	A01AB04|A07AA07|G01AA03|J02AA01	CHEMBL267345
+ampicillin	Small molecule	OP	J01CA01|J01CA51|S01AA19	CHEMBL174
+ampicillin + sulbactam	Small molecule	OP		CHEMBL174|CHEMBL403
+amprenavir	Small molecule	O	J05AE05	CHEMBL116
+anacaulase	Enzyme	T	D03BA03	CHEMBL4298054
+anagrelide	Small molecule	O	L01XX35	CHEMBL760
+anakinra	Protein	P	L04AC03	CHEMBL1201570
+anastrozole	Small molecule	O	L02BG03	CHEMBL1399
+angiotensin ii	Protein	P	C01CX09|C09	CHEMBL408403
+anidulafungin	Small molecule	P	J02AX06	CHEMBL264241
+anifrolumab	Antibody	P	L04AG11	CHEMBL2364653
+anileridine	Small molecule	OP	N01AH05	CHEMBL1201347
+animal allergens, standardized cat hair				
+animal allergens, standardized cat pelt				
+anisindione	Small molecule	O		CHEMBL712
+ansuvimab	Antibody	P	J06BD04	CHEMBL4594388
+anthrax immune globulin				
+anti-inhibitor coagulant complex				
+anti-melanoma mab fragments	Antibody		V09IA02	CHEMBL5315106
+anti-thymocyte globulin				
+antihemophilic factor	Unknown		B02BD02	CHEMBL2108175
+antihemophilic factor , fc fusion protein			B02BD02	
+antihemophilic factor , fc-vwf-xten fusion protein			B02BD02	
+antihemophilic factor , full length			B02BD02	
+antihemophilic factor , glycopegylated			B02BD02	
+antihemophilic factor , pegylated			B02BD02	
+antihemophilic factor , plasma/albumin free				
+antihemophilic factor , plasma/albumin free method			B02BD02	
+antihemophilic factor , porcine sequence			B02	
+antihemophilic factor , single chain			B02BD02	
+antihemophilic factor/von willebrand factor complex				
+antithrombin			B01AB02	
+antivenin polyvalent				
+apalutamide	Small molecule	O	L02BB05	CHEMBL3183409
+apitegromab				
+apixaban	Small molecule	O	B01AF02	CHEMBL231779
+apomorphine	Small molecule	PT	G04BE|G04BE07|N04BC07	CHEMBL53
+apraclonidine	Small molecule	T	S01EA03	CHEMBL647
+apremilast	Small molecule	O	L04AA32	CHEMBL514800
+aprepitant	Small molecule	OP	A04AD12	CHEMBL1471
+aprocitentan	Small molecule	O	C02KN01	CHEMBL2165326
+aprotinin	Unknown	P	B02AB01	CHEMBL1201619
+arbutamine	Small molecule	P	C01CA22	CHEMBL1201251
+arcitumomab	Antibody		V09IA01	CHEMBL2108253
+arepanrix	Vaccine component		J07BB02	CHEMBL6068363
+arexvy	Vaccine component		J07BX05	CHEMBL6068489
+argatroban	Small molecule	P	B01AE03	CHEMBL1166
+arginine + lysine			V03AF11	
+arimoclomol	Small molecule	O	N07XX17	CHEMBL2107726
+aripiprazole	Small molecule	OP	N05AX12	CHEMBL1112
+aripiprazole lauroxil	Small molecule	P		CHEMBL2219425
+armodafinil	Small molecule	O	N06BA13	CHEMBL1201192
+arsenic trioxide	Small molecule	P	L01XX27	CHEMBL5483015
+artemether + lumefantrine	Small molecule	O		CHEMBL38827|CHEMBL566534
+artenimol + piperaquine tetraphosphate	Small molecule	O	P01BF05	CHEMBL307261
+artesunate	Small molecule	P	P01BE03	CHEMBL361497
+articaine + epinephrine	Small molecule	PT		CHEMBL1093|CHEMBL679
+asciminib	Small molecule	O	L01EA06	CHEMBL4208229
+ascorbic acid + biotin + cyanocobalamin + dexpanthenol + ergocalciferol + folic acid + niacinamide + phytonadione + pyridoxine + riboflavin 5'-phosphate + thiamine + vitamin + vitamin e	Small molecule|Unknown	OPT		CHEMBL1140|CHEMBL1200979|CHEMBL1201794|CHEMBL1364
+ascorbic acid + biotin + cyanocobalamin + dexpanthenol + ergocalciferol + folic acid + niacinamide + pyridoxine + riboflavin + thiamine + vitamin + vitamin e	Small molecule|Unknown	OPT		CHEMBL1140|CHEMBL1200979|CHEMBL1364|CHEMBL1534
+asenapine	Small molecule	T	N05AH05	CHEMBL3187365
+asfotase			A16AB	
+asparaginase	Enzyme	P	L01XX02|X02	CHEMBL2108989
+asparaginase erwinia chrysanthemi	Enzyme	P		CHEMBL1863514
+aspirin	Small molecule	O	A01AD05|B01AC06|N02BA01|N02BA51|N02BA71	CHEMBL25
+aspirin + butalbital + caffeine + codeine	Small molecule	OPT		CHEMBL113|CHEMBL25|CHEMBL454|CHEMBL485
+aspirin + caffeine + dihydrocodeine	Small molecule	OPT		CHEMBL113|CHEMBL1595|CHEMBL25
+aspirin + caffeine + orphenadrine	Small molecule	OPT		CHEMBL113|CHEMBL25|CHEMBL900
+aspirin + caffeine + propoxyphene	Small molecule	OPT		CHEMBL113|CHEMBL1213351|CHEMBL1738990|CHEMBL25
+aspirin + carisoprodol	Small molecule	O		CHEMBL1233|CHEMBL25
+aspirin + carisoprodol + codeine	Small molecule	O		CHEMBL1233|CHEMBL25|CHEMBL485
+aspirin + dipyridamole	Small molecule	OP		CHEMBL25|CHEMBL932
+aspirin + meprobamate	Small molecule	O		CHEMBL25|CHEMBL979
+aspirin + methocarbamol	Small molecule	OP		CHEMBL1201117|CHEMBL25
+aspirin + omeprazole	Small molecule	O		CHEMBL1503|CHEMBL25
+aspirin + oxycodone	Small molecule	O		CHEMBL25|CHEMBL656
+aspirin + pentazocine	Small molecule	OP		CHEMBL100116|CHEMBL25
+aspirin + pravastatin	Small molecule	O		CHEMBL1144|CHEMBL25
+aspirin + propoxyphene	Small molecule	O		CHEMBL1213351|CHEMBL1738990|CHEMBL25
+asundexian				
+atacicept				
+ataluren	Small molecule		M09AX03	CHEMBL256997
+atazanavir	Small molecule	O	J05AE08	CHEMBL1163
+atazanavir + cobicistat	Small molecule	O	J05AR15	CHEMBL1163|CHEMBL2095208
+atenolol	Small molecule	OP	C07AB03	CHEMBL24
+atenolol + chlorthalidone	Small molecule	OP		CHEMBL1055|CHEMBL24
+atezolizumab	Antibody	P	L01FF05|L01XC32	CHEMBL3707227
+atezolizumab and hyaluronidase				
+atogepant	Small molecule	O	N02CD07	CHEMBL3991065
+atoltivimab + maftivimab + odesivimab	Antibody	P		CHEMBL4298183|CHEMBL4298184|CHEMBL4298188
+atomoxetine	Small molecule	O	N06BA09	CHEMBL641
+atorvastatin	Small molecule	O	C10AA05	CHEMBL1487
+atosiban	Protein	P	G02CX01	CHEMBL382301
+atovaquone	Small molecule	O	P01AX06	CHEMBL1450
+atovaquone + proguanil	Small molecule	O		CHEMBL1377|CHEMBL1450
+atracurium	Small molecule	P	M03AC04	CHEMBL1360
+atrasentan				
+atropine	Small molecule	OPT	A03BA01|S01FA01	CHEMBL517712
+atropine + difenoxin	Small molecule	OPT		CHEMBL1201321|CHEMBL517712
+atropine + diphenoxylate	Small molecule	OPT		CHEMBL1201294|CHEMBL517712
+atropine + edrophonium	Small molecule	OPT		CHEMBL1104|CHEMBL517712
+attenuvax				
+audenz				
+aujemflu			J07BB02	
+aumolertinib			L01EB11	
+auranofin	Small molecule	O	M01CB03	CHEMBL1366
+autologous cd34+ cells encoding arsa gene			N07	
+autologous cd34+ enriched cell fraction that contains cd34+ cells transduced with retroviral vector that encodes for the human ada cdna sequence	Unknown		L03	CHEMBL5315093
+autologous cultured chondrocytes	Unknown			CHEMBL5315092
+autologous cultured chondrocytes on porcine collagen membrane			M09AX02	
+avacincaptad pegol			S01XA32	
+avacopan	Small molecule	O	L04|L04AJ05	CHEMBL3989871
+avalglucosidase			A16	
+avanafil	Small molecule	O	G04BE10	CHEMBL1963681
+avapritinib	Small molecule	O	L01EX18	CHEMBL4204794
+avatrombopag	Small molecule	O	B02BX|B02BX08	CHEMBL2103883
+avelumab	Antibody	P	L01FF04	CHEMBL3833373
+avibactam + aztreonam	Small molecule	PT	J01DF51	CHEMBL158|CHEMBL1689063
+avibactam + ceftazidime	Small molecule	P	J01DD52	CHEMBL1689063|CHEMBL44354
+avobenzone + ecamsule + octocrylene	Small molecule	T		CHEMBL1200522|CHEMBL1201147|CHEMBL3989850
+avobenzone + ecamsule + octocrylene + titanium dioxide	Small molecule	T		CHEMBL1200522|CHEMBL1201136|CHEMBL1201147|CHEMBL3989850
+avobenzone + octinoxate + oxybenzone	Small molecule	T		CHEMBL1200522|CHEMBL1625|CHEMBL3183184
+avutometinib + defactinib				
+axatilimab	Antibody	P		CHEMBL4594608
+axicabtagene ciloleucel	Gene		L01XL03|L01XX70	CHEMBL3989989
+axitinib	Small molecule	O	L01EK01	CHEMBL1289926
+azacitidine	Small molecule	OP	L01BC07	CHEMBL1489
+azatadine	Small molecule	O	R06AX09	CHEMBL946
+azatadine + pseudoephedrine	Small molecule	O		CHEMBL1590|CHEMBL946
+azathioprine	Small molecule	OP	L04AX01	CHEMBL1542
+azelaic acid	Small molecule	T	D10AX03	CHEMBL1238
+azelastine	Small molecule	T	R01AC03|R06AX19|S01GX07	CHEMBL639
+azelastine + fluticasone propionate	Small molecule	T		CHEMBL1473|CHEMBL639
+azficel-t				
+azilsartan kamedoxomil	Small molecule	O	C09CA09	CHEMBL2103795
+azilsartan kamedoxomil + chlorthalidone	Small molecule	O		CHEMBL1055|CHEMBL2103795
+azithromycin	Small molecule	OPT	J01FA10|S01AA26	CHEMBL529
+azithromycin + trovafloxacin	Small molecule	OPT		CHEMBL428|CHEMBL529
+aztreonam	Small molecule	PT	J01DF01	CHEMBL158
+bacampicillin	Small molecule	O	J01CA06	CHEMBL1583
+baclofen	Small molecule	OP	M03BX01	CHEMBL701
+baloxavir marboxil	Small molecule	O	J05AX25	CHEMBL4297503
+balsalazide	Small molecule	O	A07EC04	CHEMBL1201346
+baricitinib	Small molecule	O	L04AA37|L04AF02	CHEMBL2105759
+basiliximab	Antibody	P	L04AC02	CHEMBL1201439
+baxdrostat				
+bazedoxifene	Small molecule	O	G03XC02	CHEMBL46740
+bazedoxifene + conjugated + estrogens	Small molecule	O	G03CC07	CHEMBL46740
+bcg live				
+becaplermin	Protein	PT	A01AD08|D03AX06	CHEMBL1201556
+beclomethasone dipropionate	Small molecule	T	A07EA07|D07AC15|R01AD01|R03BA01	CHEMBL1200500
+beclomethasone dipropionate + formoterol + glycopyrrolate	Small molecule	OPT	R03AL09	CHEMBL1200500|CHEMBL1201027|CHEMBL1256786|CHEMBL1363
+bedaquiline	Small molecule	O	J04AK05	CHEMBL376488
+belantamab mafodotin	Antibody drug conjugate	P	L01FX15	CHEMBL4298209
+belatacept	Protein	P	L04AA28	CHEMBL1742990
+belimumab	Antibody	P	L04AG04	CHEMBL1789843
+belinostat	Small molecule	P	L01XH04	CHEMBL408513
+belumosudil	Small molecule	O	L04AA48	CHEMBL2005186
+belzutifan	Small molecule	O	L01XX74	CHEMBL4585668
+bempedoic acid	Small molecule	O	C10AX|C10AX15	CHEMBL3545313
+bempedoic acid + ezetimibe	Small molecule	O	C10B	CHEMBL1138|CHEMBL3545313
+benazepril	Small molecule	O	C09AA07	CHEMBL838
+benazepril + hydrochlorothiazide	Small molecule	O		CHEMBL435|CHEMBL838
+bendamustine	Small molecule	P	L01AA09	CHEMBL487253
+bendroflumethiazide + nadolol	Small molecule	O		CHEMBL1684|CHEMBL521606
+benoxinate + fluorescein	Small molecule	PT		CHEMBL1057|CHEMBL1200
+benralizumab	Antibody	P	R03DX10	CHEMBL1742991
+bentiromide	Small molecule	O	V04CK03	CHEMBL1200368
+bentoquatam	Unknown	T		CHEMBL1201446
+benznidazole	Small molecule	O	P01CA02	CHEMBL110
+benzonatate	Small molecule	O	R05DB01	CHEMBL1374379
+benzoyl peroxide + clindamycin	Small molecule	OT		CHEMBL1200370|CHEMBL1753
+benzoyl peroxide + erythromycin	Small molecule	OPT		CHEMBL1200370|CHEMBL532
+benzoyl peroxide + tretinoin	Small molecule	OT		CHEMBL1200370|CHEMBL38
+benzphetamine	Small molecule	O		CHEMBL3545985
+benzquinamide	Small molecule	PT		CHEMBL1201250
+benztropine	Small molecule	OP	N04AC01	CHEMBL1201203
+benzyl alcohol	Small molecule	T	P03AX06	CHEMBL720
+benzylpenicilloyl polylysine				
+bepirovirsen				
+bepotastine	Small molecule	T		CHEMBL1201758
+bepridil	Small molecule	O	C08EA02	CHEMBL1008
+beractant	Unknown	P		CHEMBL1201624
+berahyaluronidase + pembrolizumab	Antibody	P		CHEMBL3137343
+berdazimer				
+beremagene geperpavec	Gene		D03AX16	CHEMBL4594328
+berotralstat	Small molecule	O	B06AC06	CHEMBL5189739
+besifloxacin	Small molecule	T	S01AE08	CHEMBL1201760
+besilesomab	Antibody	P	V09HA03	CHEMBL2108021
+betaine	Small molecule	O	A16AA06	CHEMBL95889
+betamethasone	Small molecule	OT	A07EA04|C05AA05|D07AC01|D07XC01|H02AB01|R01AD06|R03BA04|S01BA06|S01CB04|S02BA07|S03BA03	CHEMBL632
+betamethasone dipropionate	Small molecule	T		CHEMBL1200384
+betamethasone dipropionate + calcipotriene	Small molecule	T		CHEMBL1200384|CHEMBL1200666
+betamethasone dipropionate + clotrimazole	Small molecule	OT		CHEMBL104|CHEMBL1200384
+betaxolol	Small molecule	OT	C07AB05|S01ED02|S01ED52	CHEMBL423
+betaxolol + chlorthalidone	Small molecule	OT		CHEMBL1055|CHEMBL423
+betaxolol + pilocarpine	Small molecule	OT		CHEMBL423|CHEMBL550
+bethanechol	Small molecule	OP	N07AB02	CHEMBL1482
+bethanidine	Small molecule	O	C02CC01	CHEMBL1201260
+betibeglogene autotemcel	Gene		B06A|B06AX02	CHEMBL4594311
+betrixaban	Small molecule	O	B01AF04	CHEMBL512351
+bevacizumab	Antibody	P	L01FG01|S01LA08	CHEMBL1201583
+bexagliflozin	Small molecule	O	A10BK08	CHEMBL1808388
+bexarotene	Small molecule	OT	L01XF03	CHEMBL1023
+bexsero			J07AH09	
+bezlotoxumab	Antibody		J06BB21|J06BC03	CHEMBL2108670
+bezuclastinib				
+bicalutamide	Small molecule	O	L01XK04|L02BB03	CHEMBL3137320|CHEMBL409
+bictegravir + emtricitabine + tenofovir alafenamide	Small molecule	O	J05AR20	CHEMBL2107825|CHEMBL3989866|CHEMBL885
+bictegravir + lenacapavir	Small molecule	OP		CHEMBL3989866|CHEMBL4594438
+bimatoprost	Small molecule	T	S01EE03	CHEMBL1200963
+bimatoprost + timolol	Small molecule	OT	S01ED51	CHEMBL1200963|CHEMBL499
+bimekizumab	Antibody	P	L04AC|L04AC21	CHEMBL4297700
+bimervax	Protein		J07BN	CHEMBL5314796
+binimetinib	Small molecule	O	L01EE03	CHEMBL3187723
+biorab				
+biothrax				
+biperiden	Small molecule	OP	N04AA02	CHEMBL1101
+birch bark extract			D03AX13	
+birch triterpenes	Small molecule	T	D03AX13	CHEMBL4650246
+bismuth subcitrate + metronidazole + tetracycline	Small molecule	OPT		CHEMBL1201186|CHEMBL137|CHEMBL1440
+bismuth subsalicylate + metronidazole + tetracycline	Small molecule	OPT		CHEMBL1120|CHEMBL137|CHEMBL1440
+bisoprolol	Small molecule	O	C07AB07	CHEMBL645
+bisoprolol + hydrochlorothiazide	Small molecule	O		CHEMBL435|CHEMBL645
+bitolterol	Small molecule	T	R03AC17	CHEMBL1201295
+bivalirudin	Protein	P	B01AE06	CHEMBL5314348
+bleomycin	Unknown	P	L01DC01	CHEMBL6067492
+blinatumomab	Antibody	P	L01FX07	CHEMBL1742992
+boceprevir	Small molecule	O	J05AE|J05AP03	CHEMBL218394
+boostrix				
+bortezomib	Small molecule		L01XG01	CHEMBL325041
+bosentan	Small molecule	O	C02KX01	CHEMBL957
+bosutinib	Small molecule	O	L01EA04	CHEMBL288441
+botulinum toxin type	Unknown	P	M03AX01	CHEMBL1201574
+botulism antitoxin bivalent types a and				
+botulism antitoxin heptavalent				
+botulism immune globulin				
+bremelanotide	Protein	P	G02CX05	CHEMBL2070241
+brensocatib			R03	
+brentuximab vedotin	Antibody drug conjugate	P	L01FX05	CHEMBL1742994
+brepocitinib				
+brexanolone	Small molecule	P	N06AX29	CHEMBL207538
+brexpiprazole	Small molecule	O	N05AX16	CHEMBL2105760
+brexucabtagene autoleucel	Gene		L01X|L01XL06	CHEMBL4594618
+brigatinib	Small molecule	O	L01ED04|L01XE43	CHEMBL3545311
+brilliant blue g	Small molecule	T		CHEMBL4173394
+brimonidine	Small molecule	T	D11AX21|S01EA05|S01GA07	CHEMBL844
+brimonidine + brinzolamide	Small molecule	T	S01EC54	CHEMBL220491|CHEMBL844
+brimonidine + timolol	Small molecule	OT		CHEMBL499|CHEMBL844
+brincidofovir	Small molecule	O	J05AB17	CHEMBL203321
+brinzolamide	Small molecule	T	S01EC04|S01EC54	CHEMBL220491
+brinzolamide + timolol	Small molecule	OT	S01ED51	CHEMBL220491|CHEMBL499
+brivaracetam	Small molecule	OP	N03AX23	CHEMBL607400
+brodalumab	Antibody	P	L04AC12	CHEMBL1742996
+brolucizumab	Antibody	P	S01|S01LA06	CHEMBL3707357
+bromfenac	Small molecule	T	S01BC11	CHEMBL1077
+bromocriptine	Small molecule	O	G02CB01|N04BC01	CHEMBL493
+bromodiphenhydramine + codeine	Small molecule	O		CHEMBL1201245|CHEMBL485
+buclizine	Small molecule	O	R06AE01|R06AE51	CHEMBL1201271
+budesonide	Small molecule	OT	A07EA06|D07AC09|R01AD05|R03BA02	CHEMBL1370
+budesonide + formoterol	Small molecule	OT	R03AK07	CHEMBL1256786|CHEMBL1363|CHEMBL1370
+budesonide + formoterol + glycopyrrolate	Small molecule	OPT	R03AL11	CHEMBL1201027|CHEMBL1256786|CHEMBL1363|CHEMBL1370
+bulevirtide	Protein		J05A|J05AX28	CHEMBL4297711
+bumetanide	Small molecule	OP	C03CA02	CHEMBL1072
+bupivacaine	Small molecule	P	N01BB01|N01BB10|N01BB51	CHEMBL1098|CHEMBL1201193
+bupivacaine + epinephrine	Small molecule	PT		CHEMBL1098|CHEMBL1201193|CHEMBL679
+bupivacaine + lidocaine	Small molecule	OPT		CHEMBL1098|CHEMBL1201193|CHEMBL79
+bupivacaine + meloxicam	Small molecule	OP	N01B	CHEMBL1098|CHEMBL1201193|CHEMBL599
+buprenorphine	Small molecule	PT	N02AE01|N07BC01|N07BC51	CHEMBL511142
+buprenorphine + naloxone	Small molecule	OPT	N07BC51	CHEMBL511142|CHEMBL80
+bupropion	Small molecule	O	N06AX12	CHEMBL894
+bupropion + naltrexone	Small molecule	OP	A08AA	CHEMBL19019|CHEMBL894
+burosumab	Antibody	P	M05BX05	CHEMBL3707326
+buspirone	Small molecule	O	N05BE01	CHEMBL49
+busulfan	Small molecule	OP	L01AB01	CHEMBL820
+butenafine	Small molecule	T	D01AE23	CHEMBL990
+butorphanol	Small molecule	PT	N02AF01	CHEMBL33986
+c-14 + urea	Small molecule	OPT		CHEMBL985
+c1 esterase inhibitor	Protein		B06AC01|B06AC04	CHEMBL2108350
+cabazitaxel	Small molecule	P	L01CD|L01CD04	CHEMBL1201748
+cabergoline	Small molecule	O	G02CB03|N04BC06	CHEMBL1201087
+cabotegravir	Small molecule	OP	J05AJ04|J05AX	CHEMBL2403238
+cabotegravir + rilpivirine	Small molecule	OP		CHEMBL175691|CHEMBL2403238
+cabozantinib s-malate	Small molecule	O	L01EX07|L01XE	CHEMBL2103868|CHEMBL2105717
+caffeine	Small molecule	OPT	D11AX26|N06BC01	CHEMBL113
+caffeine + ergotamine	Small molecule	OPT		CHEMBL113|CHEMBL442
+cagrilintide + semaglutide	Protein	OP		CHEMBL2108724
+calaspargase pegol-mknl	Enzyme	P	L01XX86	CHEMBL2108728
+calcifediol	Small molecule	O	A11CC06|H05BX05	CHEMBL3544909
+calcipotriene	Small molecule	T	D05AX02|D05AX52	CHEMBL1200666
+calcitonin	Protein			CHEMBL4594242
+calcitonin salmon	Protein	PT	H05BA01	CHEMBL3989767
+calcitriol	Small molecule	OPT	A11CC04|D05AX03	CHEMBL846
+calcium + magnesium + potassium + sodium	Small molecule	P		CHEMBL1200496
+calcium + meglumine + metrizoic acid	Small molecule	P		CHEMBL1200496|CHEMBL1200570|CHEMBL1736
+calcium carbonate + famotidine + magnesium hydroxide	Small molecule	OP		CHEMBL1200539|CHEMBL1200718|CHEMBL902
+calcium carbonate + risedronate	Small molecule	O		CHEMBL1200539|CHEMBL923
+calcium oxybate + magnesium oxybate + potassium oxybate + sodium oxybate	Small molecule	O		CHEMBL1200682|CHEMBL4594393|CHEMBL4594394|CHEMBL4594395
+calfactant	Unknown	P		CHEMBL1201447
+camizestrant			L02BA05	
+canagliflozin	Small molecule	O	A10BK02	CHEMBL4594217
+canagliflozin + metformin	Small molecule	O	A10BD16	CHEMBL1431|CHEMBL4594217
+canakinumab	Antibody	P	L04AC08	CHEMBL1201834
+candesartan cilexetil	Small molecule	O		CHEMBL1014
+candesartan cilexetil + hydrochlorothiazide	Small molecule	O		CHEMBL1014|CHEMBL435
+candida albicans skin test antigen for cellular hypersensitivity				
+cangrelor	Small molecule	P	B01|B01AC25	CHEMBL334966
+cannabidiol	Small molecule	O	N03AX|N03AX24	CHEMBL190461
+cantharidin	Small molecule	T		CHEMBL48449
+capecitabine	Small molecule	O	L01BC06	CHEMBL1773
+capivasertib	Small molecule	O	L01EX27	CHEMBL2325741
+caplacizumab	Antibody	P	B01A|B01AX07	CHEMBL2109624
+capmatinib	Small molecule	O	L01EX17	CHEMBL3188267
+capreomycin	Protein	P	J04AB30	CHEMBL2221250
+capromab pendetide	Antibody	P	V09IB04	CHEMBL1201579|CHEMBL2108800
+capsaicin	Small molecule	T	M02AB01|N01BX04	CHEMBL294199
+captopril	Small molecule	O	C09AA01	CHEMBL1560
+captopril + hydrochlorothiazide	Small molecule	O		CHEMBL1560|CHEMBL435
+capvaxive			J07AL02	
+carbachol	Small molecule	P	N07AB01|S01EB02	CHEMBL14
+carbamazepine	Small molecule	OP	N03AF01	CHEMBL108
+carbidopa	Small molecule	O		CHEMBL1200748
+carbidopa + entacapone + levodopa	Small molecule	OT	N04BA03	CHEMBL1009|CHEMBL1200748|CHEMBL953
+carbidopa + levodopa	Small molecule	OT	N04BA02	CHEMBL1009|CHEMBL1200748
+carboplatin	Small molecule	P	L01XA02	CHEMBL1351
+carboprost	Small molecule	P	G02AD04	CHEMBL1237122
+carfilzomib	Protein	P	L01XG02|L01XX45	CHEMBL451887
+carglumic acid	Small molecule	O	A16AA05	CHEMBL1201780
+cariprazine	Small molecule	O	N05AX15	CHEMBL2028019
+carisoprodol	Small molecule	O	M03BA02|M03BA52|M03BA72	CHEMBL1233
+carmustine	Small molecule	P	L01AD01	CHEMBL513
+carprofen	Small molecule	O		CHEMBL1316
+carteolol	Small molecule	OT	C07AA15|S01ED05|S01ED55	CHEMBL839
+carvedilol	Small molecule	O	C07AG02	CHEMBL723
+casimersen	Oligonucleotide	P	M09AX13	CHEMBL4297566
+casirivimab + imdevimab			J06BD07	
+caspofungin	Small molecule	P	J02AX04	CHEMBL1630575
+catumaxomab	Antibody	P	L01FX03|L01XC09	CHEMBL2108581
+cedazuridine + decitabine	Small molecule	OP	L01BC58	CHEMBL1201129|CHEMBL3237547
+cefaclor	Small molecule	O	J01DC04	CHEMBL1201018
+cefadroxil/cefadroxil				
+cefamandole nafate	Small molecule	P		CHEMBL1618
+cefazolin	Small molecule	P	J01DB04	CHEMBL1435
+cefdinir	Small molecule	O	J01DD15	CHEMBL927
+cefditoren pivoxil	Small molecule	O		CHEMBL454446
+cefepime	Small molecule	P	J01DE01	CHEMBL186
+cefepime + enmetazobactam	Small molecule	P	J01DE51	CHEMBL186|CHEMBL4458276
+cefepime + zidebactam	Small molecule	P		CHEMBL186
+cefiderocol	Small molecule	P	J01D|J01DI04	CHEMBL3989974
+cefixime	Small molecule	O	J01DD08	CHEMBL1541
+cefmenoxime	Small molecule	P	J01DD05|S01AA31|S02AA18	CHEMBL1201224
+cefmetazole	Small molecule	P	J01DC09	CHEMBL1201195
+cefoperazone	Small molecule	P	J01DD12	CHEMBL507674
+ceforanide	Small molecule	P	J01DC11	CHEMBL1201046
+cefotaxime	Small molecule	P	J01DD01	CHEMBL1730
+cefotetan	Small molecule	P	J01DC05	CHEMBL474579
+cefotiam	Small molecule	P	J01DC07	CHEMBL1296
+cefoxitin	Small molecule	P	J01DC01	CHEMBL996
+cefpiramide	Small molecule	P	J01DD11	CHEMBL1201204
+cefpodoxime proxetil	Small molecule	O		CHEMBL1201016
+cefprozil	Small molecule	O	J01DC10	CHEMBL5314373
+ceftaroline fosamil	Small molecule	P	J01DI02	CHEMBL501122
+ceftazidime	Small molecule	P	J01DD02	CHEMBL44354
+ceftibuten	Small molecule	O	J01DD14	CHEMBL1605
+ceftizoxime	Small molecule	P	J01DD07	CHEMBL528
+ceftobiprole				
+ceftolozane + tazobactam	Small molecule	P	J01DI54	CHEMBL2103872|CHEMBL404
+ceftriaxone	Small molecule	P	J01DD04|J01DD54	CHEMBL161
+ceftriaxone + lidocaine	Small molecule	OPT		CHEMBL161|CHEMBL79
+cefuroxime	Small molecule	P	J01DC02|S01AA27	CHEMBL1436|CHEMBL2146124
+cefuroxime axetil	Small molecule	O		CHEMBL1095930
+celecoxib	Small molecule	O	L01XX33|M01AH01	CHEMBL118
+celecoxib + tramadol	Small molecule	O		CHEMBL118|CHEMBL1237044
+celldemic			J07BB02	
+cellulose				
+celvapan	Vaccine component		J07BB01	CHEMBL6068360
+cemdisiran				
+cemiplimab	Antibody	P	L01FF06|L01XC33	CHEMBL4297723
+cenegermin	Protein	T	S01|S01XA24	CHEMBL4297852
+cenobamate	Small molecule	O	N03AX|N03AX25	CHEMBL3989949
+centanafadine				
+centruroides immune f				
+cephalexin	Small molecule	O	J01DB01	CHEMBL1200544
+ceritinib	Small molecule	O	L01ED02|L01XE	CHEMBL2403108
+cerivastatin	Small molecule	O	C10AA06	CHEMBL1477
+cerliponase			A16AB	
+certolizumab pegol	Antibody	P	L04AB05	CHEMBL1201831
+cervarix	Vaccine component		J07BM02	CHEMBL6068359
+cetirizine	Small molecule	OPT	R06AE07|R06AE09|S01GX12	CHEMBL1000|CHEMBL1201191
+cetirizine + pseudoephedrine	Small molecule	OPT		CHEMBL1000|CHEMBL1201191|CHEMBL1590
+cetrorelix	Protein	P	H01CC02	CHEMBL1200490|CHEMBL2103735
+cetuximab	Antibody	P	L01FE01	CHEMBL1201577
+cetyl alcohol + colfosceril + tyloxapol	Small molecule|Unknown	P		CHEMBL1200737|CHEMBL1201548|CHEMBL706
+cevimeline	Small molecule	O	N07AX03	CHEMBL168815
+characterised viable autologous cartilage cells expanded ex vivo expressing specific marker proteins	Cell		M09AX02	CHEMBL6068345
+chenodiol	Small molecule	O	A05AA01	CHEMBL240597
+chlorambucil	Small molecule	O	L01AA02	CHEMBL515
+chloramphenicol	Small molecule	OPT	D06AX02|D10AF03|G01AA05|J01BA01|S01AA01|S02AA01|S03AA08	CHEMBL130
+chlordiazepoxide	Small molecule	OP	N05BA02	CHEMBL451
+chlordiazepoxide + clidinium	Small molecule	OP		CHEMBL451|CHEMBL620
+chlordiazepoxide + esterified + estrogens	Small molecule	OP		CHEMBL451
+chlorhexidine	Small molecule	T	A01AB03|B05CA02|D08AC02|D08AC52|D09AA12|R02AA05|S01AX09|S02AA09|S03AA04	CHEMBL790
+chlorhexidine + isopropyl alcohol	Small molecule	T		CHEMBL582|CHEMBL790
+chlormezanone	Small molecule	O	M03BB02|M03BB52|M03BB72	CHEMBL1200714
+chloroprocaine	Small molecule	PT	N01BA04|S01HA08	CHEMBL1179047
+chloroquine	Small molecule	OP	P01BA01	CHEMBL76
+chloroquine + primaquine	Small molecule	OP		CHEMBL506|CHEMBL76
+chlorothiazide	Small molecule	OP	C03AA04|C03AH01	CHEMBL842
+chlorothiazide + methyldopa	Small molecule	OP		CHEMBL459|CHEMBL842
+chlorothiazide + reserpine	Small molecule	OP		CHEMBL772|CHEMBL842
+chloroxine	Small molecule	T		CHEMBL1200596
+chlorpheniramine	Small molecule	OP	R06AB04|R06AB54	CHEMBL505
+chlorpheniramine + codeine	Small molecule	OP		CHEMBL485|CHEMBL505
+chlorpheniramine + hydrocodone + pseudoephedrine	Small molecule	OP		CHEMBL1457|CHEMBL1590|CHEMBL505
+chlorpheniramine + ibuprofen + phenylephrine	Small molecule	OPT		CHEMBL1215|CHEMBL505|CHEMBL521
+chlorpheniramine + ibuprofen + pseudoephedrine	Small molecule	OP		CHEMBL1590|CHEMBL505|CHEMBL521
+chlorpheniramine polistirex + hydrocodone polistirex	Small molecule	O		CHEMBL1201470|CHEMBL1201659
+chlorpromazine	Small molecule	OPT	N05AA01	CHEMBL71
+chlorpropamide	Small molecule	O	A10BB02	CHEMBL498
+chlorprothixene	Small molecule	OP	N05AF03	CHEMBL908
+chlortetracycline	Small molecule	T	A01AB21|D06AA02|J01AA03|S01AA02	CHEMBL404520
+chlorthalidone	Small molecule	O	C03BA04	CHEMBL1055
+chlorthalidone + clonidine	Small molecule	OPT		CHEMBL1055|CHEMBL134
+chlorthalidone + reserpine	Small molecule	OP		CHEMBL1055|CHEMBL772
+chlorzoxazone	Small molecule	O	M03BB03|M03BB53|M03BB73	CHEMBL1371
+cholestyramine	Unknown	O	C10AC01	CHEMBL1201625
+cholic acid	Small molecule	O	A05AA03	CHEMBL205596
+choline c-11	Small molecule	P		CHEMBL2095207
+choriogonadotropin			G03GA08	
+chymopapain	Unknown	P	M09AB01	CHEMBL1201626
+ciclesonide	Small molecule	T	R01AD13|R03BA08	CHEMBL2040682
+ciclopirox	Small molecule	T	D01AE14|G01AX12	CHEMBL1413
+cidofovir	Small molecule	P	J05AB12	CHEMBL5314375
+cilastatin + imipenem	Small molecule	P		CHEMBL43708|CHEMBL766
+cilastatin + imipenem + relebactam	Small molecule	P	J01DH56	CHEMBL3301605|CHEMBL43708|CHEMBL766
+cilgavimab + tixagevimab				
+cilostazol	Small molecule	O	B01AC23	CHEMBL799
+ciltacabtagene autoleucel	Gene		L01XL05	CHEMBL4802263
+cimetidine	Small molecule	OP	A02BA01|A02BA51	CHEMBL30
+cinacalcet	Small molecule	O	H05BX01	CHEMBL1201284
+cinoxacin	Small molecule	O	J01MB06	CHEMBL1208
+cipaglucosidase			A16AB	
+cipepofol				
+ciprofloxacin	Small molecule	OPT	J01MA02|S01AE03|S02AA15|S03AA07	CHEMBL8
+cisapride	Small molecule	O	A03FA02	CHEMBL1729
+cisatracurium	Small molecule	P	M03AC11	CHEMBL1201248
+cisplatin	Small molecule	P	L01XA01	CHEMBL11359
+citalopram	Small molecule	O	N06AB04	CHEMBL549
+citric acid + magnesium oxide + sodium picosulfate	Small molecule	OT		CHEMBL1200572|CHEMBL1261|CHEMBL1697768
+cladribine	Small molecule	OP	L01BB04|L04AA40	CHEMBL1619
+clarithromycin	Small molecule	O	J01FA09	CHEMBL1741
+clascoterone	Small molecule	T	D10AX06	CHEMBL3590187
+clavulanate + ticarcillin	Small molecule	OP		CHEMBL1449|CHEMBL777
+clemastine	Small molecule	O	D04AA14|R06AA04|R06AA54	CHEMBL1626
+clesrovimab			J06BD10	
+clevidipine	Small molecule	P	C08CA16	CHEMBL1237132
+clindamycin	Small molecule	O	D10AF01|G01AA10|J01FF01	CHEMBL1753
+clindamycin + tretinoin	Small molecule	OT		CHEMBL1753|CHEMBL38
+clobazam	Small molecule	O	N05BA09	CHEMBL70418
+clobetasol propionate	Small molecule	T	D07AD01	CHEMBL1159650
+clocortolone pivalate	Small molecule	T		CHEMBL1200975
+clofarabine	Small molecule	P	L01BB06	CHEMBL1750
+clofazimine	Small molecule	O	J04BA01	CHEMBL1292
+clofibrate	Small molecule	O	C10AB01	CHEMBL565
+clomiphene	Small molecule	O	G03GB02	CHEMBL2355051
+clomipramine	Small molecule	O	N06AA04	CHEMBL415
+clonazepam	Small molecule	O	N03AE01	CHEMBL452
+clonidine	Small molecule	OPT	C02AC01|N02CX02|S01EA04	CHEMBL134
+clopidogrel bisulfate	Small molecule	O	B01AC04	CHEMBL1083385
+clorazepate	Small molecule	O		CHEMBL1213252
+clotrimazole	Small molecule	OT	A01AB18|D01AC01|G01AF02	CHEMBL104
+clozapine	Small molecule	O	N05AH02	CHEMBL42
+coagulation factor			B02BD04|B02BD13	
+coagulation factor ix , albumin fusion protein			B02BD04	
+coagulation factor ix , fc fusion protein			B02BD04	
+coagulation factor ix , glycopegylated			B02BD04	
+coagulation factor xa , inactivated			V03AB	
+coagulation factor xiii a-subunit			B02BD11	
+cobicistat	Small molecule	O	V03AX03	CHEMBL2095208
+cobicistat + darunavir	Small molecule	O	J05AR14	CHEMBL1323|CHEMBL2095208
+cobicistat + darunavir + emtricitabine + tenofovir alafenamide	Small molecule	O	J05AR22	CHEMBL1323|CHEMBL2095208|CHEMBL2107825|CHEMBL885
+cobicistat + elvitegravir + emtricitabine + tenofovir alafenamide	Small molecule	O	J05AR	CHEMBL204656|CHEMBL2095208|CHEMBL2107825|CHEMBL885
+cobicistat + elvitegravir + emtricitabine + tenofovir disoproxil	Small molecule	O	J05AR09	CHEMBL1538|CHEMBL204656|CHEMBL2095208|CHEMBL885
+cobimetinib	Small molecule	O	L01EE02|L01XE38	CHEMBL2146883
+coccidioides immitis spherule-derived skin test antigen				
+codeine	Small molecule	O	N02AA59|N02AA79|R05DA04	CHEMBL485
+codeine + phenylephrine + promethazine	Small molecule	OPT		CHEMBL1215|CHEMBL485|CHEMBL643
+codeine + promethazine	Small molecule	OPT		CHEMBL485|CHEMBL643
+colchicine	Small molecule	O	M04AC01	CHEMBL107
+colchicine + probenecid	Small molecule	O		CHEMBL107|CHEMBL897
+colesevelam	Unknown	O	C10AC04	CHEMBL6068331
+colestilan	Small molecule		V03AE|V03AE06	CHEMBL2103800
+colestipol	Unknown	O	C10AC02	CHEMBL1201474
+colistimethate	Unknown	P	J01XB01	CHEMBL6067483
+collagenase	Enzyme	P	D03BA02|D03BA52|M09AB02	CHEMBL2108709
+collagenase clostridium histolyticum	Enzyme	P	D03BA02|D03BA52|M09AB02	CHEMBL2108709
+comirnaty	Vaccine component		J07BN01	CHEMBL4650429
+comvax			J07CA	
+concizumab	Antibody	P	B02BX10	CHEMBL4297730
+conivaptan	Small molecule	P	C03XA02	CHEMBL1755
+conjugated + estrogens			G03CA57	
+conjugated + estrogens + medroxyprogesterone	Small molecule	OP		CHEMBL717
+conjugated + estrogens + meprobamate	Small molecule	O		CHEMBL979
+conjugated estrogens/medroxyprogesterone				
+copanlisib	Small molecule	P	L01EM02	CHEMBL3218576
+copper	Small molecule	T		CHEMBL55643
+copper cu-64 dotatate	Protein	P	V09IX15	CHEMBL4297339
+copper histidinate				
+corifollitropin			G03GA09	
+corticorelin ovine triflutate	Protein	P		CHEMBL1201591
+corticotropin	Unknown	P	H01AA01	CHEMBL1201610
+cortisone	Small molecule	OP	H02AB10|S01BA03	CHEMBL1650
+cosibelimab	Antibody	P		CHEMBL4297729
+cosyntropin	Protein	P	H01AA02	CHEMBL2103784
+covid-19 vaccine (inactivated, adjuvanted) valneva	Vaccine component			CHEMBL6068383
+crinecerfont	Small molecule	O		CHEMBL291657
+crisaborole	Small molecule	T	D11AH06	CHEMBL484785
+crisantaspase	Enzyme		L01XX02	CHEMBL2108931
+crizanlizumab	Antibody	P	B06AX01	CHEMBL4297734
+crizotinib	Small molecule	O	L01ED01	CHEMBL601719
+crofelemer	Small molecule	O	A07XA06	CHEMBL2108184
+cromolyn	Small molecule	OT	A07EB01|D11AH03|R01AC01|R01AC51|R03BC01|S01GX01|S01GX51	CHEMBL428880
+crotalidae immune f				
+crotalidae polyvalent immune fab				
+crovalimab	Antibody	P	L04AJ07	CHEMBL4594316
+cupric + manganese + selenious acid + zinc	Small molecule	P		CHEMBL2009089
+cyanocobalamin	Small molecule	OPT	B03BA01|B03BA51	CHEMBL2110563
+cyclacillin	Small molecule	O		CHEMBL1200356
+cyclobenzaprine	Small molecule	O	M03BX08	CHEMBL669
+cyclophosphamide	Small molecule	OP	L01AA01	CHEMBL1200796
+cyclosporine	Protein	OPT	L04AD01|S01XA18	CHEMBL160
+cyclothiazide	Small molecule	O	C03AA09	CHEMBL61593
+cycrimine	Small molecule	O		CHEMBL1201227
+cyd dengue vaccine			J07BX	
+cyfendus	Unknown			CHEMBL6068494
+cyproheptadine	Small molecule	O	R06AX02	CHEMBL516
+cysteamine	Small molecule	OT	A16AA04|S01XA21	CHEMBL602
+cytarabine	Small molecule	P	L01BC01	CHEMBL803
+cytarabine + daunorubicin	Small molecule	P	L01XY01	CHEMBL178|CHEMBL803
+cytogam				
+dabigatran			B01AE07	
+dabrafenib	Small molecule	O	L01EC02	CHEMBL2028663
+dacarbazine	Small molecule	P	L01AX04	CHEMBL476
+daclatasvir	Small molecule	O	J05AP07	CHEMBL2023898
+daclizumab	Antibody	P	L04AA08|L04AC01	CHEMBL1201605
+dacomitinib	Small molecule	O	L01EB07	CHEMBL2105719
+dactinomycin	Protein	P	L01DA01	CHEMBL1554
+dalbavancin	Protein	P	J01XA04	CHEMBL3301669
+dalfampridine	Small molecule	O	N07XX07	CHEMBL284348
+dalfopristin + quinupristin	Small molecule	P		CHEMBL1200649|CHEMBL1200937
+dalteparin	Oligosaccharide	P	B01AB04	CHEMBL1201460
+danaparoid	Unknown	P	B01AB09	CHEMBL1201534
+danazol	Small molecule	O	G03XA01	CHEMBL1479
+danicopan	Small molecule	O	L04AJ09	CHEMBL4250860
+dantrolene	Small molecule	OP	M03CA01	CHEMBL1201288
+dapagliflozin	Small molecule	O	A10BK01	CHEMBL429910
+dapagliflozin + metformin	Small molecule	O	A10BD15	CHEMBL1431|CHEMBL429910
+dapagliflozin + metformin + saxagliptin	Small molecule	O	A10BD	CHEMBL1431|CHEMBL429910
+dapagliflozin + saxagliptin	Small molecule	O	A10BD21	CHEMBL429910
+dapiprazole	Small molecule	T	S01EX02	CHEMBL1201216
+daprodustat	Small molecule	O	B03XA07	CHEMBL3544988
+dapsone	Small molecule	OT	D10AX05|J04BA02	CHEMBL1043
+daptacel				
+daptomycin	Small molecule	P	J01XX09	CHEMBL387675
+daratumumab	Antibody	P	L01FC01	CHEMBL1743007
+daratumumab and hyaluronidase				
+daraxonrasib			L01XX	
+darbepoetin	Protein	P	B03XA02	CHEMBL1201566
+daridorexant	Small molecule	O	N05CJ03	CHEMBL4297590
+darifenacin	Small molecule	O	G04BD10	CHEMBL1346
+darolutamide	Small molecule	O	L02BB|L02BB06	CHEMBL4297185
+daronrix	Vaccine component		J07BB01	CHEMBL6068360
+darunavir	Small molecule	O	J05AE10	CHEMBL1323
+darvadstrocel	Cell		L04|L04AX08	CHEMBL4298180
+dasabuvir	Small molecule	O	J05AP09	CHEMBL3137312
+dasabuvir + ombitasvir + paritaprevir + ritonavir	Small molecule	O		CHEMBL163|CHEMBL3127326|CHEMBL3137312|CHEMBL3391662
+dasatinib	Small molecule		L01EA02	CHEMBL5416410
+dasiglucagon			H04AA02	
+datopotamab deruxtecan			L01FX35	
+daunorubicin	Small molecule	P	L01DB02	CHEMBL178
+daxibotulinumtoxina	Unknown	P		CHEMBL3707359
+decitabine	Small molecule	OP	L01BC08	CHEMBL1201129
+deferasirox	Small molecule	O	V03AC03	CHEMBL550348
+deferiprone	Small molecule	O	V03AC02	CHEMBL70927
+deferoxamine	Small molecule	P	V03AC01	CHEMBL556
+defibrotide			B01AX01	
+deflazacort	Small molecule	O	H02AB13	CHEMBL1201891
+degarelix	Protein	P	L02BX02	CHEMBL415606
+delafloxacin	Small molecule	OP	J01MA23	CHEMBL2105637
+delamanid	Small molecule		J04AK06	CHEMBL218650
+delandistrogene moxeparvovec	Gene		M09AX15	CHEMBL4650241
+delavirdine	Small molecule	O	J05AG02	CHEMBL593
+delgocitinib			D11AH11	
+demecarium	Small molecule	T	S01EB04	CHEMBL1201229
+denecimig			B02BX13	
+denileukin diftitox	Protein	P	L01XX29	CHEMBL1201550
+denileukin diftitox-cxdl	Protein	P	L01XX29	CHEMBL1201550
+denosumab	Antibody	P	M05BX04	CHEMBL1237023
+deoxycholic acid	Small molecule	P	D11AX24	CHEMBL406393
+depemokimab			R03DX12	
+deserpidine	Small molecule	O	C02AA05	CHEMBL1200515
+deserpidine + hydrochlorothiazide	Small molecule	O		CHEMBL1200515|CHEMBL435
+deserpidine + methyclothiazide	Small molecule	O		CHEMBL1200515|CHEMBL1577
+desflurane	Small molecule	T	N01AB07	CHEMBL1200733
+desipramine	Small molecule	O	N06AA01	CHEMBL72
+desirudin	Protein	P	B01AE01	CHEMBL1201662
+desloratadine	Small molecule	O	R06AX27	CHEMBL1172
+desloratadine + pseudoephedrine	Small molecule	O	R01BA52	CHEMBL1172|CHEMBL1590
+desmopressin	Protein	OPT	H01BA02	CHEMBL1429
+desogestrel + ethinyl estradiol	Small molecule	OT		CHEMBL1533|CHEMBL691
+desonide	Small molecule	T	D07AB08|S01BA11	CHEMBL1201109
+desoximetasone	Small molecule	T	D07AC03|D07XC02	CHEMBL1766
+desvenlafaxine	Small molecule	O	N06AX23	CHEMBL1118
+deucravacitinib	Small molecule	O	L04AF07	CHEMBL4435170
+deuruxolitinib				
+deutetrabenazine	Small molecule	O	N07XX16	CHEMBL3137326
+deutivacaftor + tezacaftor + vanzacaftor	Small molecule	O	R07AX33	CHEMBL3544914|CHEMBL4297603|CHEMBL5314934
+dexamethasone	Small molecule	OPT	A01AC02|C05AA09|D07AB19|D07XB05|D10AA03|H02AB02|R01AD03|S01BA01|S01CB01|S02BA06|S03BA01	CHEMBL384467
+dexamethasone + lidocaine	Small molecule	OPT		CHEMBL384467|CHEMBL79
+dexamethasone + tobramycin	Small molecule	OPT		CHEMBL1747|CHEMBL384467
+dexlansoprazole	Small molecule	O	A02BC06	CHEMBL1201863
+dexmedetomidine	Small molecule	PT	N05CM18	CHEMBL778
+dexmethylphenidate	Small molecule	O	N06BA11	CHEMBL827
+dexmethylphenidate + serdexmethylphenidate	Small molecule	O		CHEMBL4301162|CHEMBL827
+dexrazoxane	Small molecule	P	V03AF02	CHEMBL1738
+dextroamphetamine	Small molecule	OT	N06BA02	CHEMBL612
+dextromethorphan + guaifenesin + naproxen	Small molecule	O		CHEMBL154|CHEMBL52440|CHEMBL980
+dextromethorphan + promethazine	Small molecule	OPT		CHEMBL52440|CHEMBL643
+dextromethorphan + quinidine	Small molecule	OP	N07XX59	CHEMBL1294|CHEMBL52440
+diatrizoate	Small molecule	OPT	V08AA01	CHEMBL1201220
+diazepam	Small molecule	OPT	N05BA01	CHEMBL12
+diazoxide	Small molecule	OP	C02DA01|V03AH01	CHEMBL181
+diazoxide choline				
+dibotermin	Protein		M05BC01	CHEMBL2109171
+dichlorphenamide	Small molecule	O	S01EC02	CHEMBL17
+diclofenac	Small molecule	OPT	D11AX18|M01AB05|M01AB55|M02AA15|S01BC03	CHEMBL139
+diclofenac + misoprostol	Small molecule	OPT		CHEMBL139|CHEMBL606
+dicumarol	Small molecule	O	B01AA01	CHEMBL1466
+dicyclomine	Small molecule	OP	A03AA07	CHEMBL1123
+didanosine	Small molecule	O	J05AF02	CHEMBL1460
+dienogest + estradiol valerate	Small molecule	OP		CHEMBL1201864|CHEMBL1511
+diethylcarbamazine	Small molecule	O	P02CB02	CHEMBL684
+diethylpropion	Small molecule	O	A08AA03	CHEMBL1194666
+difamilast				
+difelikefalin	Protein	P	V03AX|V03AX04	CHEMBL3989915
+diflorasone	Small molecule	T	D07AC10	CHEMBL1200545
+diflunisal	Small molecule	O	N02BA11	CHEMBL898
+difluprednate	Small molecule	T	D07AC19|S01BA16	CHEMBL1201749
+digoxin	Small molecule	OP	C01AA05	CHEMBL1751
+digoxin immune fab				
+dihydroergotamine	Small molecule	PT	N02CA01|N02CA51	CHEMBL1732
+diltiazem	Small molecule	OP	C05AE03|C08DB01	CHEMBL23
+dimercaprol	Small molecule	P	V03AB09	CHEMBL1597
+dimethyl			L04AX07	
+dimethyl sulfoxide	Small molecule	P	G04BX13|M02AX03	CHEMBL504
+dimyristoyl lecithin + perflexane	Small molecule|Unknown	P		CHEMBL1200607|CHEMBL1201501
+dinoprostone	Small molecule	PT	G02AD02	CHEMBL548
+dinutuximab	Antibody	P	L01FX06	CHEMBL3137342
+diphenhydramine	Small molecule	OP	D04AA32|R06AA02|R06AA52	CHEMBL657
+diphenhydramine + ibuprofen	Small molecule	OP		CHEMBL521|CHEMBL657
+diphenhydramine + naproxen	Small molecule	OP		CHEMBL154|CHEMBL657
+diphenidol	Small molecule	O		CHEMBL936
+diphtheria & tetanus toxoids adsorbed				
+dipyridamole	Small molecule	OP	B01AC07	CHEMBL932
+dirithromycin	Small molecule	O	J01FA13	CHEMBL1237072
+diroximel			L04AX07	
+disopyramide	Small molecule	O	C01BA03	CHEMBL517
+disulfiram	Small molecule	O	N07BB01|P03AA04|P03AA54	CHEMBL964
+divalproex	Small molecule	O		CHEMBL2105613
+dobutamine	Small molecule	P	C01CA07	CHEMBL926
+docetaxel	Small molecule	P	L01CD02	CHEMBL3545252
+docosanol	Small molecule	T	D06BB11	CHEMBL1200453
+dodecafluoropentane	Small molecule		V08DA|V08DA03	CHEMBL1899801
+dofetilide	Small molecule	O	C01BD04	CHEMBL473
+dolasetron	Small molecule	OP	A04AA04	CHEMBL2368925
+dolutegravir	Small molecule	O	J05AJ03|J05AX12	CHEMBL1229211
+dolutegravir + lamivudine	Small molecule	O	J05AR	CHEMBL1229211|CHEMBL141
+dolutegravir + rilpivirine	Small molecule	OP	J05AR	CHEMBL1229211|CHEMBL175691
+donanemab	Antibody	P	N06DX05	CHEMBL4297245
+donepezil	Small molecule	OT	N06DA02	CHEMBL502
+donepezil + memantine	Small molecule	OT		CHEMBL502|CHEMBL807
+donidalorsen			B06AC	
+donislecel	Cell		A10XX02	CHEMBL4594332
+dopamine	Small molecule	P	C01CA04	CHEMBL59
+doravirine	Small molecule	O	J05AG06	CHEMBL2364608
+doravirine + islatravir	Small molecule	O		CHEMBL2364608
+doravirine + lamivudine + tenofovir disoproxil	Small molecule	O	J05AR	CHEMBL141|CHEMBL1538|CHEMBL2364608
+dordaviprone				
+doripenem	Small molecule	P	J01DH04	CHEMBL491571
+dornase				
+doruxapapogene ralaplasmid and lalikinogene sifuplasmid				
+dorzolamide	Small molecule	T	S01EC03	CHEMBL218490
+dorzolamide + timolol	Small molecule	OT		CHEMBL218490|CHEMBL499
+dostarlimab	Antibody	P	L01FF07	CHEMBL4298124
+doxacurium	Small molecule	P		CHEMBL1237123
+doxapram	Small molecule	P	R07AB01	CHEMBL1754
+doxazosin	Small molecule	O	C02CA04	CHEMBL707
+doxecitine + doxribtimine			A16AX29	
+doxepin	Small molecule	OT	D04AX01|N06AA12	CHEMBL1628227
+doxercalciferol	Small molecule	OP	H05BX03	CHEMBL1200810
+doxorubicin	Small molecule	P	L01DB|L01DB01	CHEMBL53463
+doxycycline	Small molecule	O	A01AB22|J01AA02	CHEMBL1200699
+doxylamine	Small molecule	O	R06AA09|R06AA59	CHEMBL1004
+doxylamine + pyridoxine	Small molecule	OP		CHEMBL1004|CHEMBL1364
+dronabinol	Small molecule	O	A04AD10	CHEMBL465
+dronedarone	Small molecule	O	C01BD07	CHEMBL184412
+droperidol	Small molecule	P	N05AD08	CHEMBL1108
+drospirenone + estetrol	Small molecule	O	G03	CHEMBL1509|CHEMBL6068423
+drospirenone + estradiol	Small molecule	OT		CHEMBL135|CHEMBL1509
+drospirenone + ethinyl estradiol	Small molecule	OT		CHEMBL1509|CHEMBL691
+drospirenone + ethinyl estradiol + levomefolate	Small molecule	OT		CHEMBL1231574|CHEMBL1509|CHEMBL691
+drotrecogin			B01AD10	
+droxidopa	Small molecule	O	C01CA27	CHEMBL2103827
+dukoral			J07AE01	
+dulaglutide	Protein	P	A10BJ05	CHEMBL2108027
+duloxetine	Small molecule	O	N06AX21	CHEMBL1175
+dupilumab	Antibody	P	D11AH05	CHEMBL2108675
+durlobactam + sulbactam	Small molecule	P		CHEMBL403|CHEMBL4298137
+durvalumab	Antibody	P	L01FF03|L01XC28	CHEMBL3301587
+dutasteride	Small molecule	O	G04CB02	CHEMBL1200969
+dutasteride + tamsulosin	Small molecule	O		CHEMBL1200969|CHEMBL836
+duvelisib	Small molecule	O	L01EM04	CHEMBL3039502
+dyphylline	Small molecule	OP	R03DA01|R03DA51	CHEMBL1752
+ecallantide	Protein	P	B06AC03	CHEMBL1201837
+echothiophate	Small molecule	T	S01EB03	CHEMBL1201341
+econazole	Small molecule	T	D01AC03|G01AF05	CHEMBL808
+eculizumab	Antibody	P	L04AA25|L04AJ01	CHEMBL1201828
+edaravone	Small molecule	OP	N07XX14	CHEMBL290916
+edetate				
+edotreotide			V09IX	
+edoxaban	Small molecule	O	B01|B01AF03	CHEMBL1269025
+edrophonium	Small molecule	P	V04CX07	CHEMBL1104
+efalizumab	Antibody	P	L04AA21|L04AG02	CHEMBL1201575
+efavirenz	Small molecule	O	J05AG03	CHEMBL223228
+efavirenz + emtricitabine + tenofovir disoproxil	Small molecule	O	J05AR06	CHEMBL1538|CHEMBL223228|CHEMBL885
+efavirenz + lamivudine + tenofovir disoproxil	Small molecule	O		CHEMBL141|CHEMBL1538|CHEMBL223228
+efbemalenograstim			L03AA18	
+efgartigimod	Protein	P	L04AA58	CHEMBL4297551
+efgartigimod alfa and hyaluronidase				
+efinaconazole	Small molecule	T	D01AC19	CHEMBL2103877
+eflapegrastim	Protein	P	L03AA19	CHEMBL3833384
+eflornithine	Small molecule	OPT	D11AX|D11AX16|L01XX79|P01CX03	CHEMBL830
+elacestrant	Small molecule	O	L02BA|L02BA04	CHEMBL4297509
+eladocagene exuparvovec	Gene		A16AB26	CHEMBL4298189
+elafibranor	Small molecule	O	A05AX06	CHEMBL3707395
+elagolix	Small molecule	O	H01CC03	CHEMBL1208155
+elagolix + elagolix sodium,estradiol,norethindrone	Small molecule	O		CHEMBL1208155
+elamipretide				
+elapegademase	Enzyme	P	L03AX21	CHEMBL3990026
+elbasvir + grazoprevir	Small molecule	O	J05AP54	CHEMBL3039514
+eletriptan	Small molecule	O	N02CC06	CHEMBL1510
+elexacaftor + ivacaftor + tezacaftor	Small molecule	O	R07AX32	CHEMBL2010601|CHEMBL3544914|CHEMBL4298128
+eliglustat	Small molecule	O	A16AX10	CHEMBL2110588
+elinzanetant			G02CX07	
+elivaldogene autotemcel	Gene		A16AX21|N07	CHEMBL4594333
+elosulfase			A16AB12	
+elotuzumab	Antibody	P	L01FX08	CHEMBL1743010
+elranatamab	Antibody	P	L01FX32	CHEMBL4297809
+eltrombopag	Small molecule	O	B02BX05	CHEMBL461101
+eluxadoline	Small molecule	O	A07|A07DA06	CHEMBL2159122
+elvitegravir	Small molecule	O	J05AJ02|J05AX11	CHEMBL204656
+emapalumab	Antibody	P	L04AG09	CHEMBL3989977
+emedastine	Small molecule	T	S01GX06	CHEMBL594
+emicizumab	Antibody	P	B02BX06	CHEMBL3833393
+empagliflozin	Small molecule	O	A10BK03	CHEMBL2107830
+empagliflozin + linagliptin	Small molecule	O	A10BD19	CHEMBL2107830|CHEMBL237500
+empagliflozin + linagliptin + metformin	Small molecule	O		CHEMBL1431|CHEMBL2107830|CHEMBL237500
+empagliflozin + metformin	Small molecule	O	A10BD20	CHEMBL1431|CHEMBL2107830
+emtricitabine	Small molecule	O	J05AF09	CHEMBL885
+emtricitabine + rilpivirine + tenofovir alafenamide	Small molecule	OP	J05AR19	CHEMBL175691|CHEMBL2107825|CHEMBL885
+emtricitabine + rilpivirine + tenofovir disoproxil	Small molecule	OP	J05AR08	CHEMBL1538|CHEMBL175691|CHEMBL885
+emtricitabine + tenofovir alafenamide	Small molecule	O	J05AR17	CHEMBL2107825|CHEMBL885
+emtricitabine + tenofovir disoproxil	Small molecule	O	J05AR03	CHEMBL1538|CHEMBL885
+enalapril	Small molecule	O	C09AA02	CHEMBL578
+enalapril + felodipine	Small molecule	O		CHEMBL1480|CHEMBL578
+enalapril + hydrochlorothiazide	Small molecule	O		CHEMBL435|CHEMBL578
+enasidenib	Small molecule	O	L01XM01	CHEMBL3989908
+encorafenib	Small molecule	O	L01EC03	CHEMBL3301612
+enflurane	Small molecule	T	N01AB04	CHEMBL1257
+enfortumab vedotin	Antibody drug conjugate	P	L01FX13	CHEMBL3301589
+enfuvirtide	Protein	P	J05AX07	CHEMBL525076
+engerix-b				
+enlicitide				
+enoxacin	Small molecule	O	J01MA04	CHEMBL826
+enoxaparin	Oligosaccharide	P	B01AB05	CHEMBL1201476
+ensartinib	Small molecule	O	L01ED06	CHEMBL4113131
+ensifentrine	Small molecule	T		CHEMBL4594287
+ensitrelvir			J05AE16	
+entacapone	Small molecule	O	N04BX02	CHEMBL953
+entecavir	Small molecule	O	J05AF10	CHEMBL5314362
+entrectinib	Small molecule	O	L01EX14	CHEMBL1983268
+enzalutamide	Small molecule	O	L02BB04	CHEMBL1082407
+epcoritamab	Antibody	P	L01FX27	CHEMBL4650393
+epinastine	Small molecule	T	R06AX24|S01GX10	CHEMBL1106
+epinephrine	Small molecule	PT	A01AD01|B02BC09|C01CA24|R01AA14|R03AA01|R03AK01|S01EA01|S01EA51	CHEMBL679
+epinephrine + etidocaine	Small molecule	PT		CHEMBL492|CHEMBL679
+epinephrine + lidocaine	Small molecule	OPT		CHEMBL679|CHEMBL79
+epinephrine + prilocaine	Small molecule	PT		CHEMBL1194|CHEMBL679
+epirubicin	Small molecule	P	L01DB03	CHEMBL417
+eplerenone	Small molecule	O	C03DA04	CHEMBL1095097
+eplontersen			N07XX21	
+epoetin			B03XA01	
+epoetin delta	Protein		B03XA	CHEMBL2109093
+epoetin theta	Protein		B03XA01	CHEMBL2108290
+epoprostenol	Small molecule	P	B01AC09	CHEMBL1139
+eprosartan	Small molecule	O	C09CA02	CHEMBL813
+eprosartan + hydrochlorothiazide	Small molecule	O		CHEMBL435|CHEMBL813
+eptacog			B02BD08	
+eptifibatide	Protein	P	B01AC16	CHEMBL1174
+eptinezumab	Antibody	P	N02CD|N02CD05	CHEMBL3833320
+eptotermin			M05BC02	
+eravacycline	Small molecule	P	J01AA13	CHEMBL1951095
+erdafitinib	Small molecule	O	L01EN01	CHEMBL3545376
+erenumab	Antibody	P	N02CD01	CHEMBL3833329
+ergoloid mesylates	Unknown	OT	C04AE01|C04AE51	CHEMBL2311030
+eribulin	Small molecule	P	L01XX41	CHEMBL1683590
+erlotinib	Small molecule	O	L01EB02	CHEMBL553
+ertapenem	Small molecule	P	J01DH03	CHEMBL1359
+ertugliflozin	Small molecule	O	A10BK04	CHEMBL1770248|CHEMBL5315054
+ertugliflozin + metformin	Small molecule	O	A10BD23	CHEMBL1431|CHEMBL1770248|CHEMBL5315054
+ertugliflozin + sitagliptin	Small molecule	O	A10BD24	CHEMBL1422|CHEMBL1770248|CHEMBL5315054
+ervebo	Vaccine component			CHEMBL6068375
+erythromycin	Small molecule	OPT	D10AF02|D10AF52|J01FA01|S01AA17	CHEMBL532
+escitalopram	Small molecule	O	N06AB10	CHEMBL1508
+esketamine	Small molecule	T	N01AX14|N06AX27	CHEMBL395091
+eslicarbazepine	Small molecule		N03AF04	CHEMBL315985
+esmolol	Small molecule	P	C07AB09	CHEMBL768
+esomeprazole	Small molecule	OP	A02BC05	CHEMBL1201320
+esomeprazole + naproxen	Small molecule	OP		CHEMBL1201320|CHEMBL154
+estazolam	Small molecule	O	N05CD04	CHEMBL285674
+estetrol	Small molecule	O	G03CA10	CHEMBL6068423
+estradiol	Small molecule	OT	G03CA03	CHEMBL135
+estradiol + levonorgestrel	Small molecule	OPT		CHEMBL135|CHEMBL1389
+estradiol + nomegestrol	Small molecule	OT	G03AA14	CHEMBL135|CHEMBL2105722
+estradiol + norethindrone	Small molecule	OT		CHEMBL1162|CHEMBL135
+estradiol + norethindrone + relugolix	Small molecule	OT	H01CC54	CHEMBL1162|CHEMBL135|CHEMBL1800159
+estradiol + norgestimate	Small molecule	OT		CHEMBL1200934|CHEMBL135
+estradiol + progesterone	Small molecule	OPT		CHEMBL103|CHEMBL135
+estradiol cypionate + medroxyprogesterone	Small molecule	OP		CHEMBL1200973|CHEMBL717
+estramustine			L01XX11	
+eszopiclone	Small molecule	O	N05CF04	CHEMBL1522
+etanercept	Protein	P	L04AB01	CHEMBL1201572
+etelcalcetide	Protein	P	H05BX04	CHEMBL3545184
+eteplirsen	Oligonucleotide	P	M09AX06	CHEMBL2108278
+ethacrynic acid	Small molecule	OP	C03CC01	CHEMBL456
+ethambutol	Small molecule	O	J04AK02	CHEMBL44884
+ethanolamine oleate	Small molecule	P		CHEMBL3989529
+ethinamate	Small molecule	O		CHEMBL1576
+ethinyl estradiol + ethynodiol	Small molecule	OT		CHEMBL691
+ethinyl estradiol + etonogestrel	Small molecule	OPT		CHEMBL1531|CHEMBL691
+ethinyl estradiol + norelgestromin	Small molecule	OT	G03AA13	CHEMBL1200807|CHEMBL691
+ethinyl estradiol + norethindrone	Small molecule	OT		CHEMBL1162|CHEMBL691
+ethinyl estradiol + norgestimate	Small molecule	OT		CHEMBL1200934|CHEMBL691
+ethinyl estradiol + norgestrel	Small molecule	OPT		CHEMBL1389|CHEMBL2107797|CHEMBL691
+ethinyl estradiol + segesterone	Small molecule	OT		CHEMBL691
+ethiodized oil	Unknown	T		CHEMBL1201458
+ethionamide	Small molecule	O	J04AD03	CHEMBL1441
+ethosuximide	Small molecule	O	N03AD01|N03AD51	CHEMBL696
+ethotoin	Small molecule	O	N03AB01	CHEMBL1095
+ethylestrenol	Small molecule	O	A14AB02	CHEMBL1200623
+ethynodiol + mestranol	Small molecule	O		CHEMBL1201151
+etidronate	Small molecule	OP	M05BA01	CHEMBL871
+etodolac	Small molecule	O	M01AB08	CHEMBL622
+etomidate	Small molecule	P	N01AX07	CHEMBL681
+etonogestrel	Small molecule	PT	G03AC08	CHEMBL1531
+etoposide	Small molecule	OP	L01CB01	CHEMBL44657
+etranacogene dezaparvovec	Gene		B02BD|B02BD16	CHEMBL5095451
+etrasimod	Small molecule	O	L04AE05	CHEMBL3358920
+etravirine	Small molecule	O	J05AG04	CHEMBL308954
+etretinate	Small molecule	O	D05BB01	CHEMBL464
+etripamil			C08DA03	
+etuvetidigene autotemcel			B06	
+everolimus	Small molecule	O	L01EG02|L01XE10|L04AH02	CHEMBL1908360
+evinacumab	Antibody	P	C10AX|C10AX17	CHEMBL3545191
+evolocumab	Antibody	P	C10AX13	CHEMBL2364655
+ex vivo expanded autologous human corneal epithelial cells containing stem cells	Unknown		S01XA19	CHEMBL5315099
+exagamglogene autotemcel	Gene		B06AX05	CHEMBL5095474
+exemestane	Small molecule	O	L02BG06	CHEMBL1200374
+exenatide	Protein	P	A10BJ01	CHEMBL414357
+ezetimibe	Small molecule	O	C10AX09	CHEMBL1138
+ezetimibe + obicetrapib	Small molecule	O	C10BA17	CHEMBL1138
+ezetimibe + rosuvastatin	Small molecule	O		CHEMBL1138|CHEMBL1496
+ezetimibe + simvastatin	Small molecule	O		CHEMBL1064|CHEMBL1138
+ezogabine	Small molecule	O	N03AX21	CHEMBL41355
+factor ix complex				
+factor xiii concentrate				
+famciclovir	Small molecule	O	J05AB09|S01AD07	CHEMBL880
+famotidine	Small molecule	OP	A02BA03|A02BA53	CHEMBL902
+famotidine + ibuprofen	Small molecule	OP		CHEMBL521|CHEMBL902
+faricimab	Antibody	P	S01L|S01LA09	CHEMBL4297750
+fe-59 + ferrous				
+febuxostat	Small molecule	O	M04AA03	CHEMBL1164729
+fecal microbiota spores, live	Unknown			CHEMBL6068500
+fecal microbiota, live				
+fedratinib	Small molecule	O	L01EJ02	CHEMBL1287853
+felbamate	Small molecule	O	N03AX10	CHEMBL1094
+felodipine	Small molecule	O	C08CA02	CHEMBL1480
+fendrix	Vaccine component		J07BC01	CHEMBL4297973
+fenfluramine	Small molecule	O	A08AA02|N03|N03AX26	CHEMBL87493
+fenofibrate	Small molecule	O	C10AB05	CHEMBL672
+fenofibrate + pravastatin	Small molecule	O	C10BA03	CHEMBL1144|CHEMBL672
+fenofibrate + simvastatin	Small molecule	O	C10BA04	CHEMBL1064|CHEMBL672
+fenofibric acid	Small molecule	O		CHEMBL981
+fenoldopam	Small molecule	P	C01CA19	CHEMBL588
+fenoprofen	Small molecule	O	M01AE04	CHEMBL1297
+fentanyl	Small molecule	OPT	N01AH01|N01AH51|N02AB03	CHEMBL596
+ferric carboxymaltose	Unknown	P		CHEMBL2108597
+ferric citrate coordination complex	Small molecule	O	V03AE|V03AE08	CHEMBL3301597
+ferric hexacyanoferrate	Small molecule	O	V03AB31	CHEMBL2096629
+ferric maltol	Small molecule	O	B03AB|B03AB10	CHEMBL4298110
+ferric oxyhydroxide	Small molecule	OP	V03AE05	CHEMBL4802224
+ferumoxides	Unknown	P		CHEMBL1201502
+ferumoxsil	Unknown	O	V08CB01	CHEMBL1201503
+ferumoxytol	Unknown	P	B03	CHEMBL1201867
+fesoterodine	Small molecule	O	G04BD11	CHEMBL1201764
+fexinidazole	Small molecule	O	P01CA03	CHEMBL1631694
+fexofenadine	Small molecule	O	R06AX26	CHEMBL914
+fexofenadine + pseudoephedrine	Small molecule	O		CHEMBL1590|CHEMBL914
+fezolinetant	Small molecule	O	G02CX06	CHEMBL3608680
+fibrin sealant			B02BC30	
+fibrin sealant patch			B02BC30	
+fibrinogen				
+fibrinogen concentrate				
+fidanacogene elaparvovec	Gene		B02BD17	CHEMBL3990034
+fidaxomicin	Small molecule	O	A07AA12	CHEMBL1255800
+filgotinib	Small molecule		L04AF04	CHEMBL3301607
+filgrastim	Protein	P	L03AA02	CHEMBL1201567
+finafloxacin	Small molecule	T		CHEMBL1908370
+finasteride	Small molecule	O	D11AX10|G04CB01	CHEMBL710
+finasteride + tadalafil	Small molecule	O		CHEMBL710|CHEMBL779
+finerenone	Small molecule	O	C03DA05|C09	CHEMBL2181927
+fingolimod	Small molecule	O	L04AE01	CHEMBL314854|CHEMBL544665
+fish oil + medium chain triglycerides + olive oil + soybean oil	Unknown	P		CHEMBL1201485|CHEMBL2107910|CHEMBL2108659|CHEMBL3833369
+fish oil triglycerides	Unknown	P		CHEMBL4297535
+fitusiran				
+flavoxate	Small molecule	O	G04BD02	CHEMBL1493
+flecainide	Small molecule	O	C01BC04	CHEMBL652
+flibanserin	Small molecule	O	G02CX02	CHEMBL231068
+florbetaben f-18	Small molecule	P	V09AX06	CHEMBL566752
+florbetapir f-18	Small molecule	P	V09AX05	CHEMBL1774461
+floretyrosine f-18				
+florquinitau f-18				
+flortaucipir f-18	Small molecule	P	V09AX07	CHEMBL3545253
+flotufolastat f-18 gallium	Small molecule	P		CHEMBL5314559
+floxuridine	Small molecule	P	L01BC09	CHEMBL917
+fluad			J07BB02	
+fluarix, fluarix				
+flublok			J07BB02	
+flucelvax, flucelvax			J07BB02	
+fluciclovine f-18	Small molecule	P	V09IX12	CHEMBL254468
+fluconazole	Small molecule	OP	D01AC15|J02AC01	CHEMBL106
+flucytosine	Small molecule	O	D01AE21|J02AX01	CHEMBL1463
+fludarabine			L01BB05	
+fludeoxyglucose f-18	Small molecule	P	V09IX04	CHEMBL2030434
+fludrocortisone			H02AA02	
+flulaval, flulaval				
+flumazenil	Small molecule	P	V03AB25	CHEMBL407
+flumist, flumist quad			J07BB03	
+flunisolide	Small molecule	T	R01AD04|R03BA03	CHEMBL1512
+fluocinolone acetonide	Small molecule	PT	C05AA10|D07AC04|S01BA15|S02BA08	CHEMBL989
+fluocinolone acetonide + hydroquinone + tretinoin	Small molecule	OPT		CHEMBL38|CHEMBL537|CHEMBL989
+fluocinonide	Small molecule	T	C05AA11|D07AC08	CHEMBL1501
+fluorescein	Small molecule	PT	S01JA01|S01JA51	CHEMBL1057
+fluorodopa f-18	Small molecule	P	V09IX05	CHEMBL3400972
+fluoroestradiol f-18	Small molecule	P	V09IX11	CHEMBL4594261
+fluorometholone + sulfacetamide	Small molecule	T		CHEMBL1200600|CHEMBL455
+fluorometholone + tobramycin	Small molecule	PT		CHEMBL1200600|CHEMBL1747
+fluorouracil	Small molecule	PT	L01BC02|L01BC52	CHEMBL185
+fluoxetine	Small molecule	O	N06AB03	CHEMBL41
+fluoxetine + olanzapine	Small molecule	OP		CHEMBL41|CHEMBL715
+fluoxymesterone	Small molecule	O	G03BA01	CHEMBL1445
+fluphenazine	Small molecule	OP	N05AB02	CHEMBL726
+flurandrenolide	Small molecule	T	D07AC07	CHEMBL1201012
+flurazepam	Small molecule	O	N05CD01	CHEMBL3989724|CHEMBL968
+flurbiprofen	Small molecule	OT	M01AE09|M02AA19|R02AX01|S01BC04	CHEMBL563
+flurpiridaz f-18	Small molecule	P		CHEMBL2107799
+flusiva,mflusiva				
+flutamide	Small molecule	O	L02BB01	CHEMBL806
+flutemetamol f-18	Small molecule	P	V09AX04	CHEMBL2042122
+fluticasone furoate	Small molecule	T	R01AD12|R03BA09	CHEMBL1676
+fluticasone furoate + umeclidinium + vilanterol	Small molecule	T	R03AL08	CHEMBL1187833|CHEMBL1198857|CHEMBL1676
+fluticasone furoate + vilanterol	Small molecule	T	R03AK10	CHEMBL1198857|CHEMBL1676
+fluticasone propionate	Small molecule	T	D07AC17|R01AD08|R01AD58|R03BA05	CHEMBL1473
+fluticasone propionate + salmeterol	Small molecule	T	R03AK06	CHEMBL1263|CHEMBL1473
+fluvastatin	Small molecule	O	C10AA04	CHEMBL2220442
+fluvirin				
+fluvoxamine	Small molecule	O	N06AB08	CHEMBL814
+fluzone, fluzone hd quadrivalent, fluzone high dose, fluzone intradermal, fluzone				
+focetria			J07BB02	
+foclivia			J07BB02	
+folic acid	Small molecule	OP	B03BB01|B03BB51|V04CX02	CHEMBL1622
+follitropin + lutropin	Unknown	P	G03GA30	CHEMBL4297955
+follitropin alfa/beta	Unknown	P	G03GA05|G03GA06|G03GA10	CHEMBL4297955
+follitropin delta	Protein		G03GA10	CHEMBL5315064
+fomepizole	Small molecule	P	V03AB34	CHEMBL1308
+fomivirsen	Oligonucleotide		S01AD08	CHEMBL1201688
+fondaparinux	Oligosaccharide	P	B01AX05	CHEMBL1201202
+formoterol	Small molecule	T	R03AC13|R03CC15	CHEMBL1256786|CHEMBL1363
+formoterol + glycopyrrolate	Small molecule	OPT	R03AL07	CHEMBL1201027|CHEMBL1256786|CHEMBL1363
+formoterol + mometasone furoate	Small molecule	PT		CHEMBL1161|CHEMBL1256786|CHEMBL1363
+fosamprenavir	Small molecule	O	J05AE07	CHEMBL1664
+fosaprepitant dimeglumine	Small molecule	P		CHEMBL1201782
+foscarbidopa + foslevodopa	Small molecule	P		CHEMBL4594379|CHEMBL4802240
+foscarnet	Small molecule	P	J05AD01	CHEMBL666
+fosdenopterin	Small molecule	P	A16AX19	CHEMBL2338675
+fosfomycin	Small molecule	O	J01XX01|S02AA17	CHEMBL1757
+fosinopril	Small molecule	O	C09AA09	CHEMBL3039598
+fosinopril + hydrochlorothiazide	Small molecule	O		CHEMBL3039598|CHEMBL435
+fosnetupitant + palonosetron	Small molecule	OP		CHEMBL1189679|CHEMBL3989917
+fosphenytoin	Small molecule	P	N03AB05	CHEMBL1201336
+fospropofol	Small molecule	P		CHEMBL1201766
+fostamatinib	Small molecule	O	B02BX|B02BX09	CHEMBL2103830
+fostemsavir	Small molecule	O	J05AX|J05AX29	CHEMBL3301594
+fremanezumab	Antibody	P	N02CD03	CHEMBL4297756
+frovatriptan	Small molecule	O	N02CC07	CHEMBL1279
+fruquintinib	Small molecule	O	L01EK|L01EK04	CHEMBL4303214
+fulvestrant	Small molecule	P	L02BA03	CHEMBL1358
+furazolidone	Small molecule	O	G01AX06	CHEMBL1103
+furosemide	Small molecule	OP	C03CA01	CHEMBL35
+futibatinib	Small molecule	O	L01EN04	CHEMBL3701238
+gabapentin	Small molecule	O	N02BF01	CHEMBL940
+gabapentin enacarbil	Small molecule	O		CHEMBL1628502
+gadobenate dimeglumine	Small molecule	P	V08CA08	CHEMBL1200571
+gadobutrol	Small molecule	P	V08CA09	CHEMBL2218860
+gadodiamide	Small molecule	P	V08CA03	CHEMBL1200346
+gadofosveset	Small molecule	P	V08CA|V08CA11	CHEMBL1908843
+gadopentetate dimeglumine	Small molecule	P	V08CA01	CHEMBL1200431
+gadopiclenol	Small molecule	P	V08CA12	CHEMBL4297634
+gadoquatrane				
+gadoterate				
+gadoteridol	Small molecule	P	V08CA04	CHEMBL1200593
+gadoversetamide	Small molecule	P	V08CA06	CHEMBL1200457
+gadoxetate	Small molecule	P	V08CA10	CHEMBL2221312
+galantamine	Small molecule	O	N06DA04	CHEMBL659
+galcanezumab	Antibody	P	N02|N02CD02	CHEMBL3707328
+gallium				
+gallium + germanium			V09X	
+gallium citrate ga-67	Small molecule	P	V09HX01	CHEMBL1200994
+gallium dotatate ga-68	Protein	P	V09IX09	CHEMBL4297340
+gallium ga-68 edotreotide	Protein	P	V09IX09	CHEMBL4297340
+gallium ga-68 gozetotide	Small molecule	P	V09I|V09IX14	CHEMBL5095039
+galsulfase	Enzyme	P	A16AB|A16AB08	CHEMBL1201822
+ganaxolone	Small molecule	O	N03AX|N03AX27	CHEMBL1568698
+ganciclovir	Small molecule	OPT	J05AB06|S01AD09	CHEMBL182
+ganirelix	Protein	P	H01CC01	CHEMBL1251
+garadacimab			B06AC07	
+gardasil	Vaccine component		J07BM01	CHEMBL6068359
+gardasil 9	Vaccine component		J07BM03	CHEMBL6068359
+garetosmab				
+gatifloxacin	Small molecule	OPT	J01MA16|S01AE06	CHEMBL31
+gedatolisib				
+gefapixant	Small molecule		R05DB29	CHEMBL3716057
+gefitinib	Small molecule	O	L01EB01|L01XE02	CHEMBL939
+gefurulimab			L04AJ12	
+gemcitabine	Small molecule	P	L01BC05	CHEMBL888
+gemfibrozil	Small molecule	O	C10AB04	CHEMBL457
+gemifloxacin	Small molecule	O	J01MA15	CHEMBL430
+gemtuzumab ozogamicin	Antibody drug conjugate	P	L01FX02	CHEMBL1201506
+gentamicin	Small molecule	PT	D06AX07|J01GB03|S01AA11|S02AA14|S03AA06	CHEMBL6067485
+gentamicin + prednisolone	Small molecule	OPT		CHEMBL131|CHEMBL6067485
+gepirone	Small molecule	O	N06AX19	CHEMBL284092
+gepotidacin			J01XX13	
+gilteritinib	Small molecule	O	L01EX13	CHEMBL3301622
+gimeracil + oteracil + tegafur	Small molecule		L01BC53	CHEMBL20883
+giredestrant				
+givinostat	Small molecule	O	M09AX14	CHEMBL1213492
+givosiran			A16AX16	
+glasdegib	Small molecule	O	L01XJ03|L01XX63	CHEMBL2043437
+glatiramer				
+glecaprevir + pibrentasvir	Small molecule	O	J05AP57	CHEMBL3545123|CHEMBL3545363
+glepaglutide			A16AX	
+glimepiride	Small molecule	O	A10BB12	CHEMBL1481
+glimepiride + pioglitazone	Small molecule	O	A10BD06	CHEMBL1481|CHEMBL595
+glimepiride + rosiglitazone	Small molecule	O	A10BD04	CHEMBL121|CHEMBL1481
+glipizide	Small molecule	O	A10BB07	CHEMBL1073
+glipizide + metformin	Small molecule	O		CHEMBL1073|CHEMBL1431
+glofitamab	Antibody	P	L01FX28	CHEMBL4298092
+glucagon	Protein	PT	H04AA01	CHEMBL5314341
+glucarpidase	Enzyme	P	V03AF09	CHEMBL1863515
+glutethimide	Small molecule	O	N05CE01	CHEMBL1102
+glyburide	Small molecule	O	A10BB01	CHEMBL472
+glycerol phenylbutyrate	Small molecule	O	A16AX09	CHEMBL2105745
+glycopyrrolate	Small molecule	OPT	A03AB02|R03BB06	CHEMBL1201027
+glycopyrronium	Small molecule	OPT	A03AB02|D11AA01|R03BB06	CHEMBL1201335
+glycopyrronium + indacaterol	Small molecule	OPT	R03AL04	CHEMBL1095777|CHEMBL1201335
+glycopyrronium + indacaterol + mometasone	Small molecule	OPT	R03AL	CHEMBL1095777|CHEMBL1201335
+golimumab	Antibody	P	L04AB06	CHEMBL1201833
+golodirsen	Oligonucleotide	P	M09AX08	CHEMBL4297762
+gonadorelin	Protein	P	H01CA01|V04CM01	CHEMBL1007
+goserelin	Protein	P	L02AE03	CHEMBL1201247
+granisetron	Small molecule	OPT	A04AA02	CHEMBL289469
+grepafloxacin	Small molecule	O	J01MA11	CHEMBL583
+guaifenesin	Small molecule	O	R05CA03	CHEMBL980
+guaifenesin + hydrocodone	Small molecule	O		CHEMBL1457|CHEMBL980
+guaifenesin + hydrocodone + pseudoephedrine	Small molecule	O		CHEMBL1457|CHEMBL1590|CHEMBL980
+guanabenz	Small molecule	O		CHEMBL420
+guanadrel	Small molecule	O		CHEMBL1037
+guanethidine monosulfate	Small molecule	O		CHEMBL1345
+guanfacine	Small molecule	O	C02AC02	CHEMBL862
+guselkumab	Antibody	P	L04AC|L04AC16	CHEMBL2364648
+halazepam	Small molecule	O	N05BA13	CHEMBL970
+halcinonide	Small molecule	T	D07AD02	CHEMBL1200845
+halobetasol propionate	Small molecule	T	D07AC21	CHEMBL1200908
+halobetasol propionate + tazarotene	Small molecule	T		CHEMBL1200908|CHEMBL1657
+halofantrine	Small molecule	O	P01BX01	CHEMBL1107
+haloperidol	Small molecule	OP	N05AD01	CHEMBL54
+haloprogin	Small molecule	T	D01AE11	CHEMBL1289
+halothane	Small molecule	T	N01AB01	CHEMBL931
+havrix				
+hematopoietic progenitor cells, cord				
+hemin			B06AB01	
+heparin	Oligosaccharide	P	B01AB01|C05BA03|S01XA14	CHEMBL4650299
+heparin + taurolidine	Oligosaccharide|Small molecule	P		CHEMBL2105420|CHEMBL4650299
+hepatitis b immune globulin	Unknown		J06BB04	CHEMBL2108512
+hepatitis b surface antigens recombinant adsorbed on aluminium hydroxide			J07BC	
+heplisav-b	Vaccine component		J07BC01	CHEMBL4297973
+hexacima			J07CA09	
+hexaminolevulinate	Small molecule	P	V04CX06	CHEMBL1201784
+hexavac			J07CA	
+hexocyclium methylsulfate	Small molecule	O		CHEMBL1626570
+hiberix				
+histamine	Small molecule	P	L03AX14	CHEMBL90
+histrelin	Protein	P	L02AE05	CHEMBL1201255
+homatropine methylbromide + hydrocodone	Small molecule	O		CHEMBL1200851|CHEMBL1457
+house dust mites allergen extract				
+hpc, cord blood				
+human coagulation factor viii + human von willebrand factor	Unknown		B02BD06	CHEMBL2108175|CHEMBL4298126
+human fibrinogen + human thrombin	Unknown		B02BC	CHEMBL2108110
+human normal immunoglobulin	Unknown		J06BA02	CHEMBL1201599
+humenza	Vaccine component		J07BB02	CHEMBL6068363
+hyaluronidase	Enzyme	P	B06AA03	CHEMBL1201636
+hyaluronidase + pertuzumab + trastuzumab	Antibody|Enzyme	P	L01XY	CHEMBL1201585|CHEMBL1201636|CHEMBL2007641
+hydralazine	Small molecule	OP	C02DB02	CHEMBL276832
+hydralazine + hydrochlorothiazide + reserpine	Small molecule	OP		CHEMBL276832|CHEMBL435|CHEMBL772
+hydralazine + isosorbide dinitrate	Small molecule	OPT		CHEMBL276832|CHEMBL6622
+hydralazine + reserpine	Small molecule	OP		CHEMBL276832|CHEMBL772
+hydrochlorothiazide	Small molecule	O	C03AA03|C03AX01	CHEMBL435
+hydrochlorothiazide + irbesartan	Small molecule	O	C09DA04	CHEMBL1513|CHEMBL435
+hydrochlorothiazide + labetalol	Small molecule	OP		CHEMBL429|CHEMBL435
+hydrochlorothiazide + lisinopril	Small molecule	O		CHEMBL419213|CHEMBL435
+hydrochlorothiazide + losartan	Small molecule	O		CHEMBL191|CHEMBL435
+hydrochlorothiazide + methyldopa	Small molecule	O		CHEMBL435|CHEMBL459
+hydrochlorothiazide + metoprolol	Small molecule	OP		CHEMBL13|CHEMBL435
+hydrochlorothiazide + moexipril	Small molecule	O		CHEMBL1165|CHEMBL435
+hydrochlorothiazide + olmesartan medoxomil	Small molecule	O		CHEMBL1200692|CHEMBL435
+hydrochlorothiazide + propranolol	Small molecule	OP		CHEMBL27|CHEMBL435
+hydrochlorothiazide + quinapril	Small molecule	O		CHEMBL1592|CHEMBL435
+hydrochlorothiazide + reserpine	Small molecule	OP		CHEMBL435|CHEMBL772
+hydrochlorothiazide + spironolactone	Small molecule	O		CHEMBL1393|CHEMBL435
+hydrochlorothiazide + telmisartan	Small molecule	O	C09DA07	CHEMBL1017|CHEMBL435
+hydrochlorothiazide + timolol	Small molecule	OT		CHEMBL435|CHEMBL499
+hydrochlorothiazide + triamterene	Small molecule	O		CHEMBL435|CHEMBL585
+hydrochlorothiazide + valsartan	Small molecule	O		CHEMBL1069|CHEMBL435
+hydrocodone + ibuprofen	Small molecule	OP		CHEMBL1457|CHEMBL521
+hydrocodone + pseudoephedrine	Small molecule	O		CHEMBL1457|CHEMBL1590
+hydrocortamate	Small molecule	T		CHEMBL1201263
+hydrocortisone	Small molecule	OPT	A01AC03|A07EA02|C05AA01|D07AA02|D07XA01|H02AB09|R01AD60|S01BA02|S01CB03|S02BA01	CHEMBL389621
+hydroflumethiazide	Small molecule	O	C03AA02|C03AH02	CHEMBL1763
+hydroflumethiazide + reserpine	Small molecule	OP		CHEMBL1763|CHEMBL772
+hydromorphone	Small molecule	OP	N02AA03	CHEMBL398707
+hydroxocobalamin	Small molecule	P	B03BA03|B03BA53|V03AB33	CHEMBL2103737
+hydroxyamphetamine + tropicamide	Small molecule	T		CHEMBL1200604|CHEMBL1546
+hydroxychloroquine	Small molecule	O	P01BA02	CHEMBL1535
+hydroxyprogesterone caproate	Small molecule	P	G03DA03	CHEMBL1200848
+hydroxyurea	Small molecule	O	L01XX05	CHEMBL467
+hydroxyzine	Small molecule	OP	N05BB01|N05BB51	CHEMBL896
+ianalumab				
+ibalizumab	Antibody	P	J05AX|J05AX23	CHEMBL1743029
+ibandronate	Small molecule	OP	M05BA06	CHEMBL997
+iberdomide				
+ibrexafungerp	Small molecule	O	J02AX07	CHEMBL4297513
+ibritumomab tiuxetan			V10XX02	
+ibrutinib	Small molecule	O	L01EL01	CHEMBL1873475
+ibuprofen	Small molecule	OP	C01EB16|G02CC01|M01AE01|M01AE51|M02AA13|R02AX02	CHEMBL521
+ibuprofen + oxycodone	Small molecule	OP		CHEMBL521|CHEMBL656
+ibuprofen + phenylephrine	Small molecule	OPT		CHEMBL1215|CHEMBL521
+ibuprofen + pseudoephedrine	Small molecule	OP		CHEMBL1590|CHEMBL521
+ibutilide	Small molecule	P	C01BD05	CHEMBL533
+icatibant	Protein	P	B06AC02	CHEMBL2028850
+icodextrin	Unknown	P		CHEMBL1201472
+icosapent ethyl	Small molecule	O	C10AX	CHEMBL2095209
+icotrokinra			L04AC28	
+idarubicin	Small molecule	P	L01DB06	CHEMBL1117
+idarucizumab	Antibody	P	V03AB|V03AB37	CHEMBL3544996
+idebenone	Small molecule		N06BX13	CHEMBL252556
+idecabtagene vicleucel	Gene		L01|L01XL07	CHEMBL4298199
+idelalisib	Small molecule	O	L01EM01|L01XX47	CHEMBL2216870
+idflu			J07BB02	
+idoxuridine	Small molecule	T	D06BB01|J05AB02|S01AD01	CHEMBL788
+idursulfase	Enzyme	P	A16AB09	CHEMBL1201826
+ifosfamide	Small molecule	P	L01AA06	CHEMBL1024
+ifosfamide + mesna	Small molecule	OP		CHEMBL1024|CHEMBL975
+igovomab	Antibody	P	V09IB03	CHEMBL2109036
+iloperidone	Small molecule	O	N05AX14	CHEMBL14376
+iloprost	Small molecule	PT	B01AC11	CHEMBL494
+imatinib	Small molecule	O	L01EA01	CHEMBL941
+imetelstat			L01XX80	
+imiglucerase	Enzyme	P	A16AB02	CHEMBL1201632
+imipramine	Small molecule	OP	N06AA02	CHEMBL11
+imiquimod	Small molecule	T	D06BB10|L03AX	CHEMBL1282
+imlifidase	Enzyme		L04AA|L04AA41	CHEMBL4297981
+imlunestrant			L02BA	
+immune globulin			J06BA02	
+immune globulin infusion , 10% with recombinant human hyaluronidase			J06BA01	
+immune globulin injection 10% caprylate/chromatography purified				
+immune globulin intravenous				
+immune globulin intravenous , 10% liquid			J06BA02	
+immune globulin intravenous, human-kthm, 10%				
+immune globulin subcutaneous				
+immune globulin subcutaneous , 20%				
+immune globulin subcutaneous , 20% liquid			J06BA01	
+imovax rabies				
+inamrinone	Small molecule	P	C01CE01	CHEMBL12856
+inavolisib	Small molecule	O		CHEMBL4650215
+incellipan			J07BB02	
+inclisiran			C10AX|C10AX16	
+incobotulinumtoxina	Unknown	P		CHEMBL2108035
+indacaterol	Small molecule	T	R03AC18	CHEMBL1095777
+indacaterol + mometasone	Small molecule	T	R03AK	CHEMBL1095777
+indapamide	Small molecule	O	C03BA11	CHEMBL406
+indecainide	Small molecule	O		CHEMBL1201242
+indinavir			J05AE02	
+indium in-111				
+indium in-111 oxyquinoline	Small molecule	P		CHEMBL1200452
+indium in-111 pentetate				
+indium in-111 pentetreotide kit	Protein	P	V09IB01	CHEMBL1200642
+indocyanine green	Small molecule	P	V04CX01	CHEMBL1646
+indomethacin	Small molecule	OPT	C01EB03|M01AB01|M01AB51|M02AA23|S01BC01	CHEMBL6
+inebilizumab	Antibody	P	L04AA|L04AG10	CHEMBL2109334
+infanrix				
+infanrix hepb			J07CA	
+infanrix hexa			J07CA09	
+infanrix penta			J07CA12	
+infigratinib	Small molecule	O	L01EN03	CHEMBL1852688
+infliximab	Antibody	P	L04AB02	CHEMBL1201581
+ingenol mebutate	Small molecule	T	D06BX02	CHEMBL1863513
+inotersen	Oligonucleotide		N07|N07XX15	CHEMBL4297770
+inotuzumab ozogamicin	Antibody drug conjugate	P	L01FB01	CHEMBL2108611
+insects , mite dermatophagoides farinae				
+insects , mite dermatophagoides pteronyssinus				
+insulin	Protein	PT	A10AB01|A10AC01|A10AD01|A10AE01|A10AF01	CHEMBL1201631
+insulin aspart	Protein	P	A10AB05|A10AD05	CHEMBL1201496
+insulin aspart + insulin aspart protamine	Protein	P		CHEMBL1201496
+insulin aspart + insulin degludec	Protein	P	A10AD06	CHEMBL1201496|CHEMBL2107869
+insulin degludec	Protein	P	A10AE06	CHEMBL2107869
+insulin degludec + liraglutide	Protein	P	A10AE56	CHEMBL2107869|CHEMBL4084119
+insulin detemir	Protein	P	A10AE05	CHEMBL2104391
+insulin efsitora				
+insulin glargine	Protein	P	A10AE04	CHEMBL1201497
+insulin glargine + lixisenatide	Protein	P	A10AE54	CHEMBL1201497|CHEMBL2108336
+insulin glulisine	Protein	P	A10AB06	CHEMBL1201613
+insulin icodec	Protein		A10AE07	CHEMBL4594581
+insulin icodec + semaglutide	Protein	OP	A10AE57	CHEMBL2108724|CHEMBL4594581
+insulin lispro	Protein	P	A10AB04|A10AC04|A10AD04	CHEMBL1201538
+insulin lispro-aabc	Protein	P	A10AB04|A10AC04	CHEMBL1201538
+interferon alfa-2b	Protein	P	L03AB05	CHEMBL1201558
+interferon alfa-n3	Protein	P		CHEMBL2109047
+interferon alfacon			L03AB09	
+interferon beta-1a	Protein	P	L03AB07	CHEMBL1201562
+interferon beta-1b	Protein	P	L03AB08	CHEMBL1201563
+interferon gamma-1b	Protein	P	L03AB03	CHEMBL1201564
+inulin	Unknown	P		CHEMBL1201646
+iobenguane sulfate i-123	Small molecule	P		CHEMBL3989523
+iobenguane sulfate i-131	Small molecule	P		CHEMBL3989511
+iocetamic acid	Small molecule	O	V08AC07	CHEMBL1200770
+iodine povacrylex + isopropyl alcohol	Small molecule|Unknown	T		CHEMBL1201721|CHEMBL582
+iodixanol	Unknown	P	V08AB09	CHEMBL1200507
+iodohippurate sodium i-123	Small molecule	P	V09CX01	CHEMBL1200439
+iofetamine hydrochloride i-123	Small molecule	P	V09AB01	CHEMBL1200360
+ioflupane i-123	Small molecule	P	V09AB03	CHEMBL3989517
+iohexol	Small molecule	OPT	V08AB02	CHEMBL1200455
+iomeprol	Small molecule	P	V08AB10	CHEMBL2107214
+iopamidol	Small molecule	P	V08AB04	CHEMBL1200932
+iopanoic acid	Small molecule	O	V08AC06	CHEMBL867
+iopromide	Small molecule	P	V08AB05	CHEMBL1725
+iothalamate	Small molecule	P	V08AA04	CHEMBL1201300
+ioversol	Small molecule	P	V08AB07	CHEMBL1200614
+ioxaglate	Small molecule	P	V08AB03	CHEMBL1201291
+ioxilan	Small molecule	P	V08AB12	CHEMBL1201075
+ipilimumab	Antibody	P	L01FX04	CHEMBL1789844
+ipodate	Small molecule	O		CHEMBL1201243
+ipol				
+ipratropium	Small molecule	T		CHEMBL1621597
+iptacopan	Small molecule	O	L04A|L04AJ08	CHEMBL4594448
+irbesartan	Small molecule	O	C09CA04	CHEMBL1513
+irinotecan	Small molecule	P	L01CE02	CHEMBL481
+iron sucrose	Small molecule	P	B03AB02	CHEMBL1200823
+isatuximab	Antibody	P	L01FC02|L01XC38	CHEMBL3545131
+isavuconazonium	Small molecule	OP	J02AC05	CHEMBL1183349
+isocarboxazid	Small molecule	O	N06AF01	CHEMBL1201168
+isoflurane	Small molecule	T	N01AB06	CHEMBL1256
+isoniazid	Small molecule	OP	J04AC01|J04AC51	CHEMBL64
+isoniazid + pyrazinamide + rifampin	Small molecule	OP		CHEMBL374478|CHEMBL614|CHEMBL64
+isoproterenol	Small molecule	PT	C01CA02|R03AB02|R03CB01|R03CB51	CHEMBL434
+isoproterenol + phenylephrine	Small molecule	OPT		CHEMBL1215|CHEMBL434
+isosorbide dinitrate	Small molecule	OT	C01DA08|C01DA58|C05AE02	CHEMBL6622
+isosorbide mononitrate	Small molecule	O	C01DA14	CHEMBL1311
+isosulfan blue	Small molecule	P		CHEMBL1200859
+isotretinoin	Small molecule	O	D10AD04|D10AD54|D10BA01	CHEMBL547
+isradipine	Small molecule	O	C08CA03	CHEMBL1648
+istradefylline	Small molecule	O	N04CX01	CHEMBL431770
+itraconazole	Small molecule	OP	J02AC02	CHEMBL64391
+ivabradine	Small molecule	O	C01EB17	CHEMBL471737
+ivacaftor	Small molecule	O	R07AX02	CHEMBL2010601
+ivacaftor + lumacaftor	Small molecule	O	R07AX30	CHEMBL2010601|CHEMBL2103870
+ivacaftor + tezacaftor	Small molecule	O	R07AX31	CHEMBL2010601|CHEMBL3544914
+ivermectin	Unknown	OT	D11AX22|P02CF01	CHEMBL6067487
+ivosidenib	Small molecule	O	L01XM02	CHEMBL3989958
+ixabepilone	Small molecule	P	L01DC04	CHEMBL1201752
+ixazomib			L01XG03	
+ixchiq	Vaccine component		J07BP01	CHEMBL6068495
+ixekizumab	Antibody	P	L04AC13	CHEMBL1743034
+ixiaro	Vaccine component		J07BA02	CHEMBL6068364
+jcovden			J07BN02	
+jynneos			J07BX	
+ketamine	Small molecule	PT	N01AX03|N01AX14|N06AX27	CHEMBL395091|CHEMBL742
+ketoconazole	Small molecule	OT	D01AC08|G01AF11|H02CA03|J02AB02	CHEMBL157101
+ketoprofen	Small molecule	O	M01AE03|M01AE53|M02AA10	CHEMBL571
+ketorolac	Small molecule	OPT	M01AB15|S01BC05	CHEMBL469
+ketorolac + phenylephrine	Small molecule	OPT	S01	CHEMBL1215|CHEMBL469
+ketotifen	Small molecule	T	R06AX17|S01GX08	CHEMBL534
+kinrix				
+l-glutamine	Small molecule	O	A16AA03	CHEMBL930
+labetalol	Small molecule	OP	C07AG01	CHEMBL429
+lacosamide	Small molecule	OP	N03AX18	CHEMBL58323
+lactitol	Small molecule	O	A06AD12	CHEMBL1661
+lactulose	Small molecule	OT	A06AD11|A06AD61	CHEMBL296306
+lamivudine	Small molecule	O	J05AF05	CHEMBL141
+lamivudine + nevirapine + zidovudine	Small molecule	OP		CHEMBL129|CHEMBL141|CHEMBL57
+lamivudine + raltegravir	Small molecule	O	J05AR16	CHEMBL141|CHEMBL254316
+lamivudine + tenofovir disoproxil	Small molecule	O		CHEMBL141|CHEMBL1538
+lamivudine + zidovudine	Small molecule	OP	J05AR01	CHEMBL129|CHEMBL141
+lamotrigine	Small molecule	O	N03AX09	CHEMBL741
+lanadelumab	Antibody	P	B06AC05	CHEMBL3545189
+landiolol	Small molecule	P	C07AB14	CHEMBL1742466
+lanreotide	Protein	P	H01CB03	CHEMBL1201185
+lansoprazole	Small molecule	OP	A02BC03|A02BC53	CHEMBL480
+lansoprazole + naproxen	Small molecule	OP		CHEMBL154|CHEMBL480
+lanthanum carbonate	Small molecule	O	V03AE03	CHEMBL2096647
+lapatinib	Small molecule	O	L01EH01	CHEMBL554
+laronidase	Enzyme	P	A16AB05	CHEMBL1201595
+laropiprant + nicotinic acid	Small molecule	O	C10AD52	CHEMBL426559|CHEMBL573
+larotrectinib	Small molecule	O	L01EX12|L01XE53	CHEMBL3889654
+lasmiditan	Small molecule	O	N02CC08	CHEMBL3039520
+lasofoxifene	Small molecule	O	G03|G03XC03	CHEMBL328190
+latanoprost	Small molecule	T	S01EE01	CHEMBL1051
+latanoprost + netarsudil dimesylate	Small molecule	T	S01EE	CHEMBL1051|CHEMBL4594251
+latanoprostene bunod	Small molecule	T	S01EE06	CHEMBL2364612
+lazertinib	Small molecule	O	L01EB09	CHEMBL4558324
+lebrikizumab	Antibody	P	D11AH10	CHEMBL1743035
+lecanemab	Antibody	P	N06DX04	CHEMBL3833321
+ledipasvir + sofosbuvir	Small molecule	O	J05AX65	CHEMBL1259059|CHEMBL2374220
+lefamulin	Small molecule	OP	J01XX|J01XX12	CHEMBL3291398
+leflunomide	Small molecule	O	L04AK01	CHEMBL960
+lemborexant	Small molecule	O	N05CJ02	CHEMBL3545367
+lenacapavir	Small molecule	OP	J05AX|J05AX31	CHEMBL4594438
+lenalidomide	Small molecule	O	L04AX04	CHEMBL848
+leniolisib	Small molecule	O	L03AX22	CHEMBL3643413
+lenvatinib	Small molecule	O	L01EX08|L01XE|L01XE29	CHEMBL1289601
+lepirudin	Protein	P	B01AE02	CHEMBL1201666
+leriglitazone			A16AX23	
+lerodalcibep-liga			C10AX19	
+lesinurad	Small molecule	O	M04AB05	CHEMBL2105720
+letermovir	Small molecule	OP	J05|J05AX18	CHEMBL1241951
+letibotulinumtoxina	Unknown			CHEMBL3707322
+letrozole	Small molecule	O	L02BG04	CHEMBL1444
+letrozole + ribociclib	Small molecule	O		CHEMBL1444|CHEMBL3545110
+leucovorin	Small molecule	OP		CHEMBL1679
+leuprolide	Protein	OP	L02AE02	CHEMBL1201199
+leuprolide + norethindrone	Protein|Small molecule	OP		CHEMBL1162|CHEMBL1201199
+levacetylleucine	Small molecule	O	N07XX27	CHEMBL56021
+levalbuterol	Small molecule	T		CHEMBL1002
+levallorphan	Small molecule	P		CHEMBL1254682
+levamisole	Small molecule	O	P02CE01	CHEMBL1454
+levetiracetam	Small molecule	OP	N03AX14	CHEMBL1286
+levobunolol	Small molecule	T	S01ED03	CHEMBL1201237
+levobupivacaine	Small molecule	P	N01BB10	CHEMBL1201193
+levocabastine	Small molecule	T	R01AC02|S01GX02	CHEMBL1615438
+levocarnitine	Small molecule	OP	A16AA01	CHEMBL1149
+levocetirizine	Small molecule	O	R06AE09	CHEMBL1201191
+levodopa	Small molecule	OT	N04BA01	CHEMBL1009
+levofloxacin	Small molecule	OPT	J01MA12|S01AE05	CHEMBL5315124
+levoketoconazole	Small molecule	O	H02CA04	CHEMBL295698
+levoleucovorin	Small molecule	P		CHEMBL1908841
+levomethadyl			N02AC	
+levomilnacipran	Small molecule	O	N06AX28	CHEMBL99946
+levonordefrin + mepivacaine	Small molecule	P		CHEMBL1087|CHEMBL677
+levonordefrin + procaine + propoxycaine	Small molecule	P		CHEMBL1195|CHEMBL569|CHEMBL677
+levonorgestrel	Small molecule	OPT	G03AC03|G03AD01	CHEMBL1389
+levothyroxine	Small molecule	OP		CHEMBL1624
+lidocaine	Small molecule	OPT	C01BB01|C05AD01|D04AB01|N01BB02|N01BB52|R02AD02|S01HA07|S02DA01	CHEMBL79
+lidocaine + prilocaine	Small molecule	OPT	N01BB20	CHEMBL1194|CHEMBL79
+lidocaine + tetracaine	Small molecule	OPT		CHEMBL698|CHEMBL79
+lifileucel	Cell		L01XL11	CHEMBL4298200
+lifitegrast	Small molecule	T	S01XA25	CHEMBL2048028
+linaclotide	Protein	O	A06AX04	CHEMBL3301675
+linagliptin	Small molecule	O	A10BH05	CHEMBL237500
+linagliptin + metformin	Small molecule	O	A10BD11	CHEMBL1431|CHEMBL237500
+lincomycin	Small molecule	OP	J01FF02	CHEMBL1447
+linerixibat			A05AX	
+linezolid	Small molecule	OP	J01XX08	CHEMBL126
+linvoseltamab			L01FX37	
+linzagolix choline	Small molecule		H01CC04	CHEMBL4298171
+liothyronine	Small molecule	OP		CHEMBL1544
+lipase + pancrelipase (amylase + protease)				
+lipegfilgrastim	Protein		L03AA14	CHEMBL4594230
+lirafugratinib				
+liraglutide	Protein	P	A10BJ02	CHEMBL4084119
+lisdexamfetamine dimesylate	Small molecule	O		CHEMBL1201178
+lisinopril	Small molecule	O	C09AA03	CHEMBL419213
+lisocabtagene maraleucel			L01XL08	
+lithium carbonate	Small molecule	O		CHEMBL1200826
+lixisenatide	Protein	P	A10BJ03	CHEMBL2108336
+lodoxamide	Small molecule	T	S01GX05	CHEMBL1201266
+lofexidine	Small molecule	O	N07BC04	CHEMBL17860
+lomefloxacin	Small molecule	O	J01MA07|S01AE04	CHEMBL561
+lomitapide	Small molecule	O	C10AX12	CHEMBL354541
+lomustine	Small molecule	O	L01AD02	CHEMBL514
+lonafarnib	Small molecule	O	A16AX20	CHEMBL298734
+lonapegsomatropin-tcgd	Protein	P	H01AC09	CHEMBL4298185
+loncastuximab tesirine-lpyl	Antibody drug conjugate	P	L01FX22	CHEMBL4297778
+loperamide	Small molecule	O	A07DA03|A07DA53	CHEMBL841
+loperamide + simethicone	Small molecule|Unknown	O		CHEMBL4297192|CHEMBL841
+lopinavir + ritonavir	Small molecule	O	J05AR10	CHEMBL163|CHEMBL729
+loracarbef	Small molecule	O	J01DC08	CHEMBL1200610
+loratadine	Small molecule	O	R06AX13	CHEMBL998
+loratadine + pseudoephedrine	Small molecule	O		CHEMBL1590|CHEMBL998
+lorazepam	Small molecule	OP	N05BA06|N05BA56	CHEMBL580
+lorcaserin	Small molecule	O	A08AA11	CHEMBL360328
+lorlatinib	Small molecule	O	L01ED05	CHEMBL3286830
+losartan	Small molecule	O	C09CA01	CHEMBL191
+loteprednol etabonate	Small molecule	T	S01BA14	CHEMBL1200865
+loteprednol etabonate + tobramycin	Small molecule	PT		CHEMBL1200865|CHEMBL1747
+lotilaner	Small molecule	T	S01AX25	CHEMBL3707310
+lovastatin	Small molecule	O	C10AA02	CHEMBL503
+lovotibeglogene autotemcel	Gene			CHEMBL4650269
+loxapine	Small molecule	OPT	N05AH01	CHEMBL831
+lubiprostone	Small molecule	O	A06AX03	CHEMBL1201134
+lucinactant	Unknown	P		CHEMBL1963685
+luliconazole	Small molecule	T	D01AC18	CHEMBL2105689
+lumasiran	Oligonucleotide		A16AX18	CHEMBL4297779
+lumateperone	Small molecule	O	N05AD10	CHEMBL3306803
+lunsotogene parvec				
+lurasidone	Small molecule	O	N05AE05	CHEMBL1237021
+lurbinectedin	Small molecule	P	L01XX69	CHEMBL4297516
+luspatercept	Protein	P	B03XA06	CHEMBL3039545
+lusutrombopag	Small molecule	O	B02BX|B02BX07	CHEMBL2107831
+lutetium			V10|V10X	
+lutetium lu-177 dotatate	Protein	P	V10XX04	CHEMBL4297545
+lutetium lu-177 vipivotide tetraxetan	Protein	P	V10XX|V10XX05	CHEMBL4594406
+lutropin			G03GA07	
+lymphocyte immune globulin, anti-thymocyte globulin				
+m-m-r ii			J07BD52	
+macimorelin	Small molecule	O	V04CD06	CHEMBL278623
+macitentan	Small molecule	O	C02KX04	CHEMBL2103873
+macitentan + tadalafil	Small molecule	O	C02KX54	CHEMBL2103873|CHEMBL779
+magnesium + polyethylene glycol 3350 + potassium + sodium	Small molecule	O		CHEMBL1201479
+magnesium + polyethylene glycol 3350 + potassium + sodium + sodium bicarbonate	Small molecule	OP		CHEMBL1201479|CHEMBL1353
+magnesium + potassium + sodium				
+malathion	Small molecule	T	P03AX03	CHEMBL1200468
+mangafodipir	Small molecule	P	V08CA05	CHEMBL1201301
+mannitol	Small molecule	PT	A06AD16|B05BC01|B05CX04|R05CB16|V04CX04	CHEMBL689
+maprotiline	Small molecule	O	N06AA21	CHEMBL21731
+maralixibat	Small molecule	O	A05AX04	CHEMBL363392
+maraviroc	Small molecule	O	J05AX09	CHEMBL256907
+margetuximab	Antibody	P	L01FD06	CHEMBL2364649
+maribavir	Small molecule	O	J05AX10	CHEMBL515408
+marnetegragene autotemcel				
+marstacimab	Antibody	P	B02BX11	CHEMBL3990039
+masoprocol	Small molecule	T	L01XX10	CHEMBL313972
+mavacamten	Small molecule	O	C01EB|C01EB24	CHEMBL4297517
+mavorixafor	Small molecule	O	L03AX24	CHEMBL518924
+mazindol	Small molecule	O	A08AA05	CHEMBL781
+mcombriax			J07B	
+mebendazole	Small molecule	O	P02CA01|P02CA51	CHEMBL685
+mecamylamine	Small molecule	O	C02BB01	CHEMBL267936
+mecasermin	Protein	P	H01AC03	CHEMBL1201716
+mecasermin rinfabate	Protein	P	H01AC05	CHEMBL1201717
+mechlorethamine	Small molecule	PT	L01AA05	CHEMBL427
+meclizine	Small molecule	O	R06AE05|R06AE55	CHEMBL1623
+meclofenamate	Small molecule	O	M01AG04|M02AA18	CHEMBL509
+medroxyprogesterone	Small molecule	OP	G03AC06|G03DA02|L02AB02	CHEMBL717
+medrysone	Small molecule	T	S01BA08	CHEMBL1201173
+mefenamic acid	Small molecule	O	M01AG01	CHEMBL686
+mefloquine	Small molecule	O	P01BC02	CHEMBL416956
+megestrol	Small molecule	O	G03AC05|G03DB02|L02AB01	CHEMBL1201139
+melatonin	Small molecule	O	N05CH01	CHEMBL45
+meloxicam	Small molecule	OP	M01AC06|M01AC56	CHEMBL599
+meloxicam + rizatriptan	Small molecule	OP		CHEMBL599|CHEMBL905
+melphalan	Small molecule	OP	L01AA03	CHEMBL852
+melphalan flufenamide	Small molecule	P	L01AA10	CHEMBL4303060
+memantine	Small molecule	O	N06DX01	CHEMBL807
+menactra				
+menacyw conjugate vaccine			J07AH08	
+menhibrix				
+meningococcal group b vaccine			J07AH09	
+menomune-a				
+menomune-a/c				
+menomune-c				
+menveo	Vaccine component		J07AH08	CHEMBL6068368
+mepenzolate	Small molecule	O	A03AB12	CHEMBL524004
+meperidine	Small molecule	OP	N02AB02|N02AB52|N02AB72	CHEMBL607
+meperidine + promethazine	Small molecule	OPT		CHEMBL607|CHEMBL643
+mepivacaine	Small molecule	P	N01BB03|N01BB53	CHEMBL1087
+mepolizumab	Antibody	P	R03DX09	CHEMBL2108429
+meprobamate	Small molecule	O	N05BC01|N05BC51|N05CX01	CHEMBL979
+mequinol + tretinoin	Small molecule	OT		CHEMBL38|CHEMBL544
+mercaptopurine	Small molecule	O	L01BB02	CHEMBL1200751
+meropenem	Small molecule	P	J01DH02	CHEMBL127
+meropenem + vaborbactam	Small molecule	P	J01DH	CHEMBL127|CHEMBL3317857
+meruvax ii				
+mesalamine	Small molecule	OT	A07EC02	CHEMBL704
+mesna	Small molecule	OP	R05CB05|V03AF01	CHEMBL975
+mesoridazine	Small molecule	OP	N05AC03	CHEMBL1088
+mestranol + norethindrone	Small molecule	O		CHEMBL1162|CHEMBL1201151
+mestranol + norethynodrel	Small molecule	O		CHEMBL1201151|CHEMBL1387
+metaproterenol	Small molecule	OT	R03AB03|R03CB03	CHEMBL776
+metaxalone	Small molecule	O		CHEMBL1079604
+metformin	Small molecule	O	A10BA02	CHEMBL1431
+metformin + pioglitazone	Small molecule	O	A10BD05	CHEMBL1431|CHEMBL595
+metformin + repaglinide	Small molecule	O		CHEMBL1272|CHEMBL1431
+metformin + rosiglitazone	Small molecule	O	A10BD03	CHEMBL121|CHEMBL1431
+metformin + saxagliptin	Small molecule	O	A10BD10	CHEMBL1431
+metformin + sitagliptin	Small molecule	O	A10BD07	CHEMBL1422|CHEMBL1431
+metformin + vildagliptin	Small molecule	O	A10BD08	CHEMBL142703|CHEMBL1431
+methacholine	Small molecule	T	V04CX03	CHEMBL978
+methadone	Small molecule	OP	N02AC52|N07BC02	CHEMBL651
+methamphetamine	Small molecule	O	N06BA03	CHEMBL1201201
+methantheline	Small molecule	O	A03AB07	CHEMBL1201264
+methimazole	Small molecule	O	H03BB02|H03BB52	CHEMBL1515
+methocarbamol	Small molecule	OP	M03BA03|M03BA53|M03BA73	CHEMBL1201117
+methohexital	Small molecule	P	N01AF01|N05CA15	CHEMBL7413
+methotrexate	Small molecule	OP	L01BA01|L04AX03	CHEMBL34259
+methoxsalen	Small molecule	OPT	D05AD02|D05BA02	CHEMBL416
+methoxy polyethylene glycol-epoetin			B03XA03	
+methoxyflurane	Small molecule	T	N02BG09	CHEMBL1341
+methscopolamine	Small molecule	O	A03BB03|S01FA03	CHEMBL376897
+methsuximide	Small molecule	O	N03AD03	CHEMBL697
+methyclothiazide	Small molecule	O	C03AA08	CHEMBL1577
+methyldopa	Small molecule	O	C02AB01	CHEMBL459
+methylene blue	Small molecule	P		CHEMBL550495
+methylergonovine	Small molecule	OP	G02AB01	CHEMBL1201356
+methylnaltrexone	Small molecule	OP	A06AH01	CHEMBL1186579
+methylphenidate	Small molecule	OT	N06BA04	CHEMBL796
+methylprednisolone	Small molecule	OT	D07AA01|D10AA02|H02AB04|H02BX01	CHEMBL650
+methylthioninium			V03AB17|V04CX	
+methyprylon	Small molecule	O	N05CE02	CHEMBL1200790
+methysergide	Small molecule	O	N02CA04	CHEMBL1065
+metipranolol	Small molecule	T	S01ED04|S01ED54	CHEMBL1291
+metoclopramide	Small molecule	OPT	A03FA01	CHEMBL86
+metocurine	Small molecule	P		CHEMBL1259
+metolazone	Small molecule	O	C03BA08	CHEMBL878
+metoprolol	Small molecule	OP	C07AB02	CHEMBL13
+metreleptin	Protein	P	A16AA|A16AA07	CHEMBL2107857
+metrizamide	Small molecule	P	V08AB01	CHEMBL462394
+metronidazole	Small molecule	OPT	A01AB17|D06BX01|G01AF01|J01XD01|P01AB01|P01AB51	CHEMBL137
+metyrapone	Small molecule	O	V04CD01	CHEMBL934
+metyrosine	Small molecule	O	C02KB01	CHEMBL1200862
+mexiletine	Small molecule	O	C01BB02	CHEMBL558
+mezlocillin	Small molecule	P	J01CA10	CHEMBL1731
+micafungin	Small molecule	P	J02AX05	CHEMBL457547
+miconazole	Small molecule	PT	A01AB09|A07AC01|D01AC02|D01AC52|G01AF04|J02AB01|S02AA13	CHEMBL91
+midazolam	Small molecule	OPT	N05CD08	CHEMBL655
+midodrine	Small molecule	O	C01CA17	CHEMBL1201212
+midostaurin	Small molecule	O	L01EX10|L01XE	CHEMBL608533
+mifamurtide	Small molecule		L03AX15	CHEMBL2107354
+mifepristone	Small molecule	O	G03XB01|G03XB51	CHEMBL1276308
+migalastat	Small molecule	O	A16AX|A16AX14	CHEMBL110458
+miglitol	Small molecule	O	A10BF02	CHEMBL1561
+miglustat	Small molecule	O	A16AX06	CHEMBL1029
+milnacipran	Small molecule	O	N06AX17	CHEMBL259209
+milrinone	Small molecule	P	C01CE02	CHEMBL189
+milsaperidone				
+miltefosine	Small molecule	O	P01CX04	CHEMBL125
+minocycline	Small molecule	OPT	A01AB23|D10AF07|J01AA08	CHEMBL1434
+minoxidil	Small molecule	OT	C02DC01|D11AX01	CHEMBL802
+mipomersen	Oligonucleotide	P	C10AX11	CHEMBL2219536
+mirabegron	Small molecule	O	G04BD12	CHEMBL2095212
+mirdametinib			L01EE|L01EE05	
+mirikizumab	Antibody	P	L04AC|L04AC24	CHEMBL3990014
+mirtazapine	Small molecule	O	N06AX11	CHEMBL654
+mirvetuximab soravtansine	Antibody drug conjugate	P	L01FX26	CHEMBL3545132
+misoprostol	Small molecule	O	A02BB01|G02AD06	CHEMBL606
+mitapivat	Small molecule	O	B06AX04	CHEMBL4299940
+mitotane	Small molecule	O	L01XX23	CHEMBL1670
+mitoxantrone	Small molecule	P	L01DB07	CHEMBL58
+mivacurium	Small molecule	P		CHEMBL1182833
+mnexspike			J07BN01	
+mobocertinib	Small molecule	O	L01EB10	CHEMBL4650319
+modafinil	Small molecule	O	N06BA07	CHEMBL1373
+moexipril	Small molecule	O	C09AA13	CHEMBL1165
+mogamulizumab	Antibody	P	L01FX09|L01XC25	CHEMBL1743041
+molindone	Small molecule	O	N05AE02	CHEMBL460
+momelotinib	Small molecule	O	L01EJ04	CHEMBL1078178
+mometasone furoate	Small molecule	PT	D07AC13|D07XC03|R01AD09|R03BA07	CHEMBL1161
+mometasone furoate + olopatadine	Small molecule	PT		CHEMBL1161|CHEMBL1189432
+monobenzone	Small molecule	T	D11AX13	CHEMBL1388
+monoctanoin	Unknown			CHEMBL6066833
+montelukast	Small molecule	O	R03DC03|R03DC53	CHEMBL787
+moricizine	Small molecule	O	C01BG01	CHEMBL1075
+moroctocog			B02BD02	
+morphine	Small molecule	OP	A07DA52|N02AA01|N02AA51	CHEMBL70
+morphine + naltrexone	Small molecule	OP		CHEMBL19019|CHEMBL70
+mosunetuzumab	Antibody	P	L01FX25	CHEMBL4297788
+motixafortide			L03AX23	
+moxetumomab pasudotox-tdfk	Antibody drug conjugate	P	L01FB02|L01X	CHEMBL1743043
+moxidectin	Small molecule	O	P02CX03	CHEMBL2104415
+moxifloxacin	Small molecule	OPT	J01MA14|S01AE07	CHEMBL32
+mresvia	Vaccine component		J07BX05	CHEMBL6068496
+mumpsvax				
+mupirocin	Small molecule	T	D06AX09|R01AX06	CHEMBL719
+mvabea	Vaccine component		J07BX	CHEMBL6068379
+mycobacterium tuberculosis derived antigens			V04CF	
+mycobax				
+mycophenolate	Small molecule	O	L04AA06	CHEMBL866
+mycophenolate mofetil	Small molecule	OP	L04AA06	CHEMBL1456
+n/a				
+nabilone	Small molecule	O	A04AD11	CHEMBL2218896
+nabumetone	Small molecule	O	M01AX01	CHEMBL1070
+nadofaragene firadenovec			L01XL10	
+nadolol	Small molecule	O	C07AA12	CHEMBL521606
+nafarelin	Protein	T	H01CA02	CHEMBL1201309
+nafcillin	Small molecule	OP	J01CF06	CHEMBL1443
+naftifine	Small molecule	T	D01AE22	CHEMBL626
+nalbuphine	Small molecule	P	N02AF02	CHEMBL895
+naldemedine	Small molecule	O	A06AH05	CHEMBL2105755
+nalidixic acid	Small molecule	O	J01MB02	CHEMBL5
+nalmefene	Small molecule	PT	N07BB05	CHEMBL982
+naloxegol	Small molecule	O	A06AH03	CHEMBL2219418
+naloxone	Small molecule	OPT	A06AH04|V03AB15	CHEMBL80
+naloxone + oxycodone	Small molecule	OPT		CHEMBL656|CHEMBL80
+naloxone + pentazocine	Small molecule	OPT		CHEMBL100116|CHEMBL80
+naltrexone	Small molecule	OP	N07BB04	CHEMBL19019
+nandrolone phenpropionate	Small molecule	P		CHEMBL1200412
+naphazoline + pheniramine	Small molecule	T		CHEMBL1193|CHEMBL761
+naproxen	Small molecule	O	G02CC02|M01AE02|M02AA12	CHEMBL154
+naproxen + pseudoephedrine	Small molecule	O		CHEMBL154|CHEMBL1590
+naproxen + sumatriptan	Small molecule	OPT		CHEMBL128|CHEMBL154
+naratriptan	Small molecule	O	N02CC02	CHEMBL1278
+narsoplimab				
+natalizumab	Antibody	P	L04AG03	CHEMBL1201607
+natamycin	Small molecule	T	A01AB10|A07AA03|D01AA02|G01AA02|S01AA10	CHEMBL1200656
+nateglinide	Small molecule	O	A10BX03	CHEMBL783
+navepegritide				
+naxitamab	Antibody	P	L01FX21	CHEMBL4297984
+nebivolol	Small molecule	O	C07AB12	CHEMBL434394
+nebivolol + valsartan	Small molecule	O		CHEMBL1069|CHEMBL434394
+necitumumab	Antibody	P	L01|L01FE03	CHEMBL1743047
+nedocromil	Small molecule	T	R01AC07|R03BC03|S01GX04	CHEMBL746
+nedosiran			A16AX25	
+nefazodone	Small molecule	O	N06AX06	CHEMBL623
+neladalkib				
+nelarabine	Small molecule	P	L01BB07	CHEMBL1201112
+nelfinavir	Small molecule	O	J05AE04	CHEMBL584
+nemolizumab	Antibody	P	D11AH12	CHEMBL4297794
+neostigmine methylsulfate	Small molecule	P		CHEMBL211471
+nepafenac	Small molecule	T	S01BC10	CHEMBL1021
+nerandomilast			L04AA61	
+neratinib	Small molecule	O	L01EH02	CHEMBL180022
+nesiritide	Protein	P	C01DX19	CHEMBL1201668
+netarsudil	Small molecule	T	S01EX05	CHEMBL4594250
+netilmicin	Small molecule	P	J01GB07|S01AA23	CHEMBL1572
+netupitant + palonosetron	Small molecule	OP	A04AA	CHEMBL1189679|CHEMBL206253
+nevirapine	Small molecule	O	J05AG01	CHEMBL57
+niacin	Small molecule	O	C04AC01|C10AD02|C10AD52	CHEMBL573
+nicardipine	Small molecule	OP	C08CA04	CHEMBL1484
+nicotine	Small molecule	OT	N07BA01	CHEMBL3
+nicotine polacrilex	Unknown	OT		CHEMBL1201536
+nifedipine	Small molecule	O	C08CA05|C08CA55	CHEMBL193
+nifurtimox	Small molecule	O	P01CC01	CHEMBL290960
+nilotinib	Small molecule	O	L01EA03	CHEMBL255863
+nilutamide	Small molecule	O	L02BB02	CHEMBL1274
+nimenrix	Vaccine component		J07AH08	CHEMBL6068498
+nimodipine	Small molecule	O	C08CA06	CHEMBL1428
+nintedanib	Small molecule	O	L01EX09	CHEMBL502835
+nipocalimab			L04AL03	
+niraparib	Small molecule	O	L01XK02	CHEMBL1094636
+nirmatrelvir + ritonavir	Small molecule	O	J05AE30	CHEMBL163|CHEMBL4802135
+nirogacestat	Small molecule	O	L01XX81	CHEMBL1770916
+nirsevimab	Antibody	P	J06BD08	CHEMBL4297575
+nisoldipine	Small molecule	O	C08CA07	CHEMBL1726
+nitazoxanide	Small molecule	O	P01AX11	CHEMBL1401
+nitisinone	Small molecule	O	A16AX04	CHEMBL1337
+nitric oxide	Small molecule	T	R07AX|R07AX01	CHEMBL1200689
+nitrofurantoin	Small molecule	OP	J01XE01|J01XE51	CHEMBL572
+nitroglycerin	Small molecule	PT	C01DA02|C01DA52|C05AE01	CHEMBL730
+nivolumab	Antibody	P	L01FF01|L01XC17	CHEMBL2108738
+nivolumab + relatlimab	Antibody	P	L01FY02	CHEMBL2108738|CHEMBL3990044
+nizatidine	Small molecule	O	A02BA04	CHEMBL3183075
+nogapendekin alfa inbakicept	Protein	P	L03AC03	CHEMBL6068330
+norepinephrine	Small molecule	P	C01CA03	CHEMBL1437
+norepinephrine + procaine + propoxycaine	Small molecule	P		CHEMBL1195|CHEMBL1437|CHEMBL569
+norethindrone	Small molecule	O	G03AC01|G03DC02	CHEMBL1162
+norfloxacin	Small molecule	OT	J01MA06|S01AE02	CHEMBL9
+norgestrel	Small molecule	OPT	G03AC03|G03AD01	CHEMBL1389|CHEMBL2107797
+normal horse serum				
+nortriptyline	Small molecule	O	N06AA10	CHEMBL445
+novobiocin	Small molecule	O		CHEMBL36506
+nusinersen	Oligonucleotide		M09|M09AX07	CHEMBL3301572
+nuvaxovid	Vaccine component		J07BN04	CHEMBL6068382
+nystatin	Unknown	OT	A07AA02|D01AA01|G01AA01|G01AA51	CHEMBL5465559
+obecabtagene autoleucel	Gene		L01XL|L01XL12	CHEMBL5095440
+obeticholic acid	Small molecule	O	A05AA04	CHEMBL566315
+obicetrapib			C10AX22	
+obiltoxaximab	Antibody	P	J06BB22|J06BC04	CHEMBL3544926
+obinutuzumab	Antibody	P	L01FA03	CHEMBL1743048
+ocrelizumab	Antibody	P	L04AG08	CHEMBL2108041
+ocrelizumab and hyaluronidase				
+ocriplasmin	Protein	P	S01XA22	CHEMBL2095222
+octocog			B02BD02	
+octreotide	Protein	OP	H01CB02	CHEMBL1680
+odevixibat	Small molecule	O	A05AX|A05AX05	CHEMBL4297588
+odronextamab			L01FX34	
+ofatumumab	Antibody	P	L01FA02|L01XC10|L04AA52|L04AG12	CHEMBL1201836
+ofloxacin	Small molecule	OPT	J01MA01|S01AE01|S02AA16	CHEMBL4
+olanzapine	Small molecule	OP	N05AH03	CHEMBL715
+olanzapine + samidorphan l-malate	Small molecule	OP		CHEMBL2105749|CHEMBL715
+olaparib	Small molecule	O	L01XK01	CHEMBL521686
+olaratumab	Antibody		L01FX10|L01XC27	CHEMBL1743049
+olezarsen			C10AX	
+oliceridine	Small molecule	P	N02AX07	CHEMBL2443262
+olipudase			A16AB25	
+olmesartan medoxomil	Small molecule	O	C09CA08	CHEMBL1200692
+olodaterol	Small molecule	T	R03AC19	CHEMBL605846
+olodaterol + tiotropium	Small molecule	T		CHEMBL1900528|CHEMBL605846
+olopatadine	Small molecule	T	R01AC08|S01GX09	CHEMBL1189432
+olsalazine	Small molecule	O	A07EC03	CHEMBL425
+olutasidenib	Small molecule	O	L01XM03	CHEMBL4297610
+omacetaxine mepesuccinate	Small molecule	P	L01XX40	CHEMBL46286
+omadacycline	Small molecule	OP	J01AA15	CHEMBL1689772
+omalizumab	Antibody	P	R03DX05	CHEMBL1201589
+omaveloxolone	Small molecule	O	N07XX25	CHEMBL4303525
+ombitasvir + paritaprevir + ritonavir	Small molecule	O	J05AP53	CHEMBL163|CHEMBL3127326|CHEMBL3391662
+omega-3-acid ethyl esters	Small molecule	O	C10AX06	CHEMBL1200711
+omeprazole	Small molecule	O	A02BC01	CHEMBL1503
+omeprazole + sodium bicarbonate	Small molecule	OP		CHEMBL1353|CHEMBL1503
+omidenepag isopropyl	Small molecule	T		CHEMBL4297666
+omidubicel	Cell			CHEMBL4298190
+onabotulinumtoxina	Unknown	P	M03AX01	CHEMBL1201574
+onasemnogene abeparvovec	Gene		M09AX09	CHEMBL4297240
+ondansetron	Small molecule	OP	A04AA01	CHEMBL46
+opicapone	Small molecule	O	N04|N04BX04	CHEMBL1089318
+optaflu			J07BB02	
+orforglipron				
+oritavancin	Small molecule	P	J01XA05	CHEMBL1688530
+orlistat	Small molecule	O	A08AB01	CHEMBL175247
+orphenadrine	Small molecule	OP	M03BC51	CHEMBL900
+oseltamivir	Small molecule	O	J05AH02	CHEMBL1229
+osilodrostat	Small molecule	O	H02CA02	CHEMBL3099695
+osimertinib	Small molecule	O	L01EB04|L01XE	CHEMBL3353410
+ospemifene	Small molecule	O	G03XC05	CHEMBL2105395
+oteseconazole	Small molecule	O	J02AC06	CHEMBL3311228
+oveporexton				
+oxacillin	Small molecule	OP	J01CF04	CHEMBL819
+oxaliplatin	Small molecule	P	L01XA03	CHEMBL414804
+oxamniquine	Small molecule	O	P02BA02	CHEMBL847
+oxaprozin	Small molecule	O	M01AE12	CHEMBL1071
+oxazepam	Small molecule	O	N05BA04	CHEMBL568
+oxcarbazepine	Small molecule	O	N03AF02	CHEMBL1068
+oxiconazole	Small molecule	T	D01AC11|G01AF17	CHEMBL1262
+oxybutynin	Small molecule	OT	G04BD04	CHEMBL1231
+oxycodone	Small molecule	O	N02AA05	CHEMBL656
+oxymetazoline	Small molecule	T	D11AX27|R01AA05|R01AB07|S01GA04	CHEMBL762
+oxymetazoline + tetracaine	Small molecule	T		CHEMBL698|CHEMBL762
+oxyphenbutazone	Small molecule	O	M01AA03|M02AA04|S01BC02	CHEMBL3989676
+oxytetracycline	Small molecule	OPT	A01AB25|D06AA03|G01AA07|J01AA06|J01AA56|S01AA04	CHEMBL1517
+oxytocin	Protein	PT	H01BB02	CHEMBL395429
+ozanimod	Small molecule	O	L04AA38|L04AE02	CHEMBL3707247
+ozenoxacin	Small molecule	T	D06AX14	CHEMBL3990047
+paclitaxel	Small molecule	P	L01CD01	CHEMBL428647
+pacritinib	Small molecule	O	L01EJ03	CHEMBL2035187
+padeliporfin	Small molecule		L01XD07	CHEMBL4594284
+pafolacianine	Small molecule	P	V04CX10	CHEMBL4297412
+palbociclib	Small molecule	O	L01EF01	CHEMBL189963
+palifermin	Protein	P	V03AF08	CHEMBL1201821
+paliperidone	Small molecule	O	N05AX13	CHEMBL1621
+palivizumab	Antibody	P	J06BD01	CHEMBL1201586
+palonosetron	Small molecule	OP	A04AA05|A04AA55	CHEMBL1189679
+palopegteriparatide	Protein	P	H05AA|H05AA05	CHEMBL5095475
+palovarotene	Small molecule	O	M09AX11	CHEMBL2105648
+paltusotine			H01CB06	
+pamidronate	Small molecule	P	M05BA03	CHEMBL834
+pancreas			A09AA02	
+pancuronium	Small molecule	P	M03AC01	CHEMBL185073
+pandemic influenza vaccine h5n1 astrazeneca			J07BB03	
+pandemic influenza vaccine h5n1 baxter ag	Vaccine component		J07BB01	CHEMBL6068360
+pandemrix	Vaccine component		J07BB02	CHEMBL6068363
+panitumumab	Antibody	P	L01FE02|L01XC08	CHEMBL1201827
+panobinostat	Small molecule	O	L01XH03	CHEMBL483254
+pantoprazole	Small molecule	OP	A02BC02	CHEMBL1502
+para-aminosalicylic acid	Small molecule	O	J04AA01	CHEMBL1169
+paramethasone	Small molecule	O	H02AB05	CHEMBL1200342
+parathyroid hormone	Protein	P	H05AA03	CHEMBL2108078
+parecoxib	Small molecule		M01AH04	CHEMBL1206690
+paricalcitol	Small molecule	OP	H05BX02	CHEMBL1200622
+pariglasgene brecaparvovec				
+paroxetine	Small molecule	O	N06AB05	CHEMBL490
+pasireotide	Protein	P	H01CB05	CHEMBL3349607
+pasireotide diaspartate	Protein	P	H01CB05	CHEMBL5314380
+patiromer sorbitex			V03AE09	
+patisiran			N07|N07XX12	
+pazopanib	Small molecule	O	L01EX03|L01XE11	CHEMBL477772
+peanut allergen			V01	
+pediarix				
+pedvaxhib				
+pegademase bovine	Enzyme	P	L03AX04	CHEMBL1201514
+pegaptanib			S01LA03	
+pegaspargase	Enzyme	P	L01XX24	CHEMBL2108546
+pegcetacoplan	Protein	P	L04AJ03|S01XA31	CHEMBL4298211
+pegfilgrastim	Protein	P	L03AA13	CHEMBL1201568
+peginesatide	Protein	P	B03XA04	CHEMBL2107866
+peginterferon alfa-2a	Protein	P	L03AB11|L03AB61	CHEMBL1201560
+peginterferon alfa-2b	Protein	P	L03AB10|L03AB60	CHEMBL1201561
+peginterferon beta-1a	Protein	P	L03AB13	CHEMBL2108677
+pegloticase	Enzyme	P	M04AX02	CHEMBL1237025
+pegulicianine				
+pegunigalsidase			A16AB20	
+pegvaliase	Enzyme	P	A16AB19	CHEMBL4297802
+pegvisomant	Protein	P	H01AX01	CHEMBL1201515
+pegzilarginase	Enzyme		A16AB24	CHEMBL4297803
+pembrolizumab	Antibody	P	L01FF02	CHEMBL3137343
+pemetrexed	Small molecule	P	L01BA04	CHEMBL225072
+pemigatinib	Small molecule	O	L01EN02	CHEMBL4297522
+pemirolast	Small molecule	T		CHEMBL1201198
+pemoline	Small molecule	O	N06BA05	CHEMBL1177
+penbraya			J07AH11	
+penbutolol	Small molecule	O	C07AA23	CHEMBL1290
+penciclovir	Small molecule	T	D06BB06|J05AB13	CHEMBL1540
+penicillamine	Small molecule	O	M01CC01	CHEMBL1430
+penicillin g	Small molecule	OP	J01CE01|S01AA14	CHEMBL29
+penicillin g benzathine	Small molecule	OP	J01CE08	CHEMBL3989515
+penmenvy				
+penpulimab				
+pentacel				
+pentagastrin	Small molecule	P	V04CG04	CHEMBL1328
+pentamidine isethionate	Small molecule	PT	P01CX01	CHEMBL361506
+pentazocine	Small molecule	OP	N02AD01	CHEMBL100116
+pentetate				
+pentetate calcium trisodium yb-169	Small molecule	P		CHEMBL1200698
+pentosan polysulfate			G04BX15	
+pentostatin	Small molecule	P	L01XX08	CHEMBL1580
+pentoxifylline	Small molecule	O	C04AD03	CHEMBL628
+peramivir	Small molecule	P	J05AH03	CHEMBL3989402
+perampanel	Small molecule	O	N03AX22	CHEMBL1214124
+perflubron	Small molecule	O	V08CX01	CHEMBL1200866
+perfluorohexyloctane	Small molecule	T		CHEMBL5314588
+perfluoropolymethylisopropyl ether + polytetrafluoroethylene	Small molecule	T		CHEMBL1201480|CHEMBL1201517
+perflutren	Small molecule	P	V08DA04	CHEMBL1663
+pergolide	Small molecule	O	N04BC02	CHEMBL531
+perindopril	Small molecule	O	C09AA04	CHEMBL1581
+permethrin	Small molecule	T	P03AC04|P03AC54	CHEMBL1525
+perphenazine	Small molecule	OP	N05AB03	CHEMBL567
+pertuzumab	Antibody	P	L01FD02	CHEMBL2007641
+pexidartinib	Small molecule	O	L01EX15	CHEMBL3813873
+phenacemide	Small molecule	O	N03AX07	CHEMBL918
+phenazopyridine + sulfamethoxazole + trimethoprim	Small molecule	OPT		CHEMBL1242|CHEMBL22|CHEMBL443
+phenelzine	Small molecule	O	N06AF03	CHEMBL1089
+phenobarbital	Small molecule	P	N03AA02	CHEMBL40
+phenoxybenzamine	Small molecule	O	C04AX02	CHEMBL753
+phensuximide	Small molecule	O	N03AD02	CHEMBL797
+phentermine	Small molecule	O	A08AA01	CHEMBL1574
+phentermine + topiramate	Small molecule	O		CHEMBL1574|CHEMBL220492
+phentermine resin complex	Small molecule	O	A08AA01	CHEMBL1574
+phentolamine	Small molecule	PT	C04AB01|V03AB36	CHEMBL597
+phenylbutazone	Small molecule	O	M01AA01|M02AA01	CHEMBL101
+phenylephrine	Small molecule	OPT	C01CA06|C05AX06|R01AA04|R01AB01|R01BA03|R01BA53|S01FB01|S01GA05|S01GA55	CHEMBL1215
+phenylephrine + promethazine	Small molecule	OPT		CHEMBL1215|CHEMBL643
+phenytoin	Small molecule	OP	N03AB02|N03AB52	CHEMBL16
+phytonadione	Small molecule	OP	B02BA01	CHEMBL1550
+piflufolastat f-18	Small molecule	P	V09|V09IX16	CHEMBL4297334
+pilocarpine	Small molecule	OT	N07AX01|S01EB01|S01EB51	CHEMBL550
+pimavanserin	Small molecule	O	N05AX17	CHEMBL2111101
+pimecrolimus	Small molecule	T	D11AH02	CHEMBL1200686
+pimicotinib				
+pimozide	Small molecule	O	N05AG02	CHEMBL1423
+pinacidil	Small molecule	O	C02DG01	CHEMBL1200338
+pindolol	Small molecule	O	C07AA03	CHEMBL500
+pioglitazone	Small molecule	O	A10BG03	CHEMBL595
+pipecuronium	Small molecule	P		CHEMBL1201206
+piperacetazine	Small molecule	O		CHEMBL1584
+piperacillin	Small molecule	P	J01CA12	CHEMBL702
+piperacillin + tazobactam	Small molecule	P		CHEMBL404|CHEMBL702
+pipobroman	Small molecule	O	L01AX02	CHEMBL1585
+pirbuterol	Small molecule	T	R03AC08|R03CC07	CHEMBL1094966
+pirfenidone	Small molecule	O	L04AX05	CHEMBL1256391
+piroxicam	Small molecule	O	M01AC01|M02AA07|S01BC06	CHEMBL527
+pirtobrutinib	Small molecule	O	L01|L01EL05	CHEMBL4650485
+pitavastatin	Small molecule	O	C10AA08	CHEMBL1201753
+pitolisant	Small molecule	O	N07XX11	CHEMBL462605
+pivekimab sunirine-pvzy				
+pivmecillinam	Small molecule	O	J01CA08	CHEMBL1650818
+pixantrone	Small molecule		L01DB11	CHEMBL167731
+plasma protein fraction				
+plasminogen				
+plazomicin	Small molecule	P	J01GB14	CHEMBL1650559
+plecanatide	Protein	O	A06AX07	CHEMBL2103867
+plerixafor	Small molecule	P	L03AX16	CHEMBL18442
+plicamycin	Small molecule	P	L01DC02	CHEMBL1237054
+plozasiran			C10AX	
+pneumovax 23				
+polatuzumab vedotin	Antibody drug conjugate	P	L01FX14	CHEMBL3301582
+polidocanol	Small molecule	P	C05BB02	CHEMBL6067961
+polihexanide	Small molecule		D08AC05|S01AX24	CHEMBL2106939
+pollens - grasses, bermuda grass cynodon dactylon				
+pollens - grasses, bluegrass, kentucky poa pratensis				
+pollens - grasses, fescue, meadow festuca elatior				
+pollens - grasses, orchard grass dactylis glomerata				
+pollens - grasses, redtop agrostis alba				
+pollens - grasses, ryegrass, perennial lolium perenne				
+pollens - grasses, sweet vernal grass anthoxanthum odoratum				
+pollens - grasses, timothy phleum pratense				
+pollens - weeds and garden plants, ragweed, short ambrosia artemisiifolia				
+pollens - weeds and garden plants, ragweed, short ambrosia elatior				
+polyestradiol				
+polyethylene glycol 3350 + potassium + sodium + sodium bicarbonate	Small molecule	OP		CHEMBL1201479|CHEMBL1353
+polymyxin b + trimethoprim	Protein|Small molecule	OPT		CHEMBL22|CHEMBL5314354
+polythiazide	Small molecule	O	C03AA05	CHEMBL1587
+polythiazide + prazosin	Small molecule	O		CHEMBL1587|CHEMBL2
+polythiazide + reserpine	Small molecule	OP		CHEMBL1587|CHEMBL772
+pomalidomide	Small molecule	O	L04AX06	CHEMBL43452
+ponatinib	Small molecule	O	L01EA05	CHEMBL1171837
+ponesimod	Small molecule	O	L04AE04	CHEMBL1096146
+pooled plasma , solvent/detergent treated				
+poractant				
+porfimer			L01XD01	
+posaconazole	Small molecule	OP	J02AC04	CHEMBL1397
+positive skin test control-histamine				
+potassium + potassium hydrogen carbonate			A12BA30	
+potassium + sodium + tromethamine	Small molecule	P		CHEMBL1200391
+potassium perchlorate	Small molecule	O	H03BC01	CHEMBL1200696
+povorcitinib				
+pozelimab	Antibody	P	L04AJ11	CHEMBL4298086
+prabotulinumtoxina	Unknown	P		CHEMBL4297229
+prademagene zamikeracel				
+pralatrexate	Small molecule	P	L01BA05	CHEMBL1201746
+pralidoxime	Small molecule	OP	V03AB04	CHEMBL1420
+pralsetinib	Small molecule	O	L01EX23	CHEMBL4582651
+pramipexole	Small molecule	O	N04BC05	CHEMBL301265
+pramlintide	Protein	P	A10BX05	CHEMBL2103758
+prasterone	Small molecule	T	A14AA07|G03XX01	CHEMBL90593
+prasugrel	Small molecule	O	B01AC22	CHEMBL1201772
+pravastatin	Small molecule	O	C10AA03	CHEMBL1144
+praziquantel	Small molecule	O	P02BA01	CHEMBL976
+prazosin	Small molecule	O	C02CA01	CHEMBL2
+prednisolone	Small molecule	OT	A01AC04|A01AC54|A07EA01|C05AA04|D07AA03|D07XA02|H02AB06|R01AD02|R01AD52|S01BA04|S01CB02|S02BA03|S03BA02	CHEMBL131
+prednisolone + sulfacetamide	Small molecule	OT		CHEMBL131|CHEMBL455
+prednisone	Small molecule	O	A07EA03|H02AB07	CHEMBL635
+pregabalin	Small molecule	O	N02BF02	CHEMBL1059
+prehevbrio			J07BC01	
+prepandemic influenza vaccine (h5n1) (split virion, inactivated, adjuvanted) glaxosmithkline biologicals	Vaccine component			CHEMBL6068363
+prepandemic influenza vaccine (h5n1) (surface antigen, inactivated, adjuvanted) novartis vaccines and diagnostics				
+prepandrix	Vaccine component		J07BB02	CHEMBL6068363
+pretomanid	Small molecule	O	J04|J04AK08	CHEMBL227875
+prevnar			J07AL02	
+prevnar 13			J07AL02	
+prilocaine	Small molecule	PT	N01BB04|N01BB54	CHEMBL1194
+primaquine	Small molecule	O	P01BA03	CHEMBL506
+primavax			J07CA	
+primidone	Small molecule	O	N03AA03	CHEMBL856
+priorix				
+pritelivir				
+probenecid	Small molecule	O	M04AB01	CHEMBL897
+probenecid + sulopenem etzadroxil	Small molecule	O		CHEMBL4594246|CHEMBL897
+probucol	Small molecule	O	C10AX02	CHEMBL608
+procainamide	Small molecule	OP	C01BA02	CHEMBL640
+procarbazine	Small molecule	O	L01XB01	CHEMBL1321
+prochlorperazine	Small molecule	OPT	N05AB04	CHEMBL728
+procyclidine	Small molecule	O	N04AA04	CHEMBL86715
+progesterone	Small molecule	OPT	G03DA04	CHEMBL103
+promazine	Small molecule	OP	N05AA03	CHEMBL564
+promethazine	Small molecule	OPT	D04AA10|R06AD02|R06AD52	CHEMBL643
+propafenone	Small molecule	O	C01BC03	CHEMBL631
+propantheline	Small molecule	OP	A03AB05	CHEMBL1180725
+proparacaine	Small molecule	T	S01HA04	CHEMBL1196
+propiolactone	Small molecule			CHEMBL1200627
+propiomazine	Small molecule	P	N05CM06	CHEMBL1201210
+propofol	Small molecule	P	N01AX10	CHEMBL526
+propoxyphene	Small molecule	O	N02AC04	CHEMBL1213351|CHEMBL1738990
+propranolol	Small molecule	OP	C07AA05	CHEMBL27
+propylthiouracil	Small molecule	O	H03BA02	CHEMBL1518
+proquad			J07BD54	
+protamine	Unknown	P	V03AB14	CHEMBL1201651
+protein c concentrate			B01AD12	
+prothrombin complex concentrate				
+protirelin	Protein	P	V04CJ02	CHEMBL1472
+protriptyline	Small molecule	O	N06AA11	CHEMBL668
+prucalopride	Small molecule	O	A06AX05	CHEMBL117287
+pumarix	Vaccine component		J07BB02	CHEMBL6068363
+pyridostigmine	Small molecule	OP	N07AA02	CHEMBL1115
+pyrimethamine	Small molecule	O	P01BD01|P01BD51	CHEMBL36
+pyrimethamine + sulfadoxine	Small molecule	O		CHEMBL1539|CHEMBL36
+qdenga	Vaccine component		J07BX04	CHEMBL6068376
+quadracel				
+quazepam	Small molecule	O	N05CD10	CHEMBL1200472
+quetiapine	Small molecule	O	N05AH04	CHEMBL716
+quinapril	Small molecule	O	C09AA06	CHEMBL1592
+quinestrol	Small molecule	O		CHEMBL1201165
+quinethazone	Small molecule	O	C03BA02	CHEMBL1532
+quinidine	Small molecule	OP	C01BA01|C01BA51|C01BA71	CHEMBL1294
+quinine	Small molecule	O	M09AA72|P01BC01	CHEMBL170
+quintanrix			J07CA10	
+quizartinib	Small molecule	O	L01EX11	CHEMBL576982
+rabavert				
+rabeprazole	Small molecule	O	A02BC04|A02BC54	CHEMBL1219
+rabies immune globulin				
+radium ra-223 dichloride	Small molecule	P	V10XX03	CHEMBL2107816
+raloxifene	Small molecule	O	G03XC01	CHEMBL81
+raltegravir	Small molecule	O	J05AJ01	CHEMBL254316
+ramelteon	Small molecule	O	N05CH02	CHEMBL1218
+ramipril	Small molecule	O	C09AA05	CHEMBL1168
+ramucirumab	Antibody	P	L01FG02|L01FX06	CHEMBL1743062
+ranibizumab	Antibody	P	S01LA04	CHEMBL1201825
+ranitidine	Small molecule	OP	A02BA02	CHEMBL1790041
+ranolazine	Small molecule	O	C01EB18	CHEMBL1404
+rapacuronium	Small molecule	P		CHEMBL1201352
+rasagiline	Small molecule	O	N04BD02	CHEMBL887
+rasburicase	Enzyme	P	M04AX01|V03AF07	CHEMBL1201594
+ravulizumab	Antibody	P	L04AA43|L04AJ02	CHEMBL3989986
+raxibacumab	Antibody	P	J06BC02	CHEMBL2108638
+rebisufligene etisparvovec				
+recombivax, recombivax hb			J07BC01	
+regadenoson	Small molecule	P	C01EB21	CHEMBL3989695
+regdanvimab	Antibody		J06BD06	CHEMBL4650462
+regorafenib	Small molecule	O	L01EX05	CHEMBL1946170
+relacorilant				
+relugolix	Small molecule	O	L02BX|L02BX04	CHEMBL1800159
+remdesivir	Small molecule	P	J05AB16	CHEMBL4065616
+remestemcel-l				
+remibrutinib			L04AA60	
+remifentanil	Small molecule	P	N01AH06	CHEMBL1005
+remimazolam	Small molecule	P	N05CD14	CHEMBL4297526
+repaglinide	Small molecule	O	A10BX02	CHEMBL1272
+repotrectinib	Small molecule	O	L01EX28	CHEMBL4298138
+reserpine	Small molecule	OP	C02AA02|C02AA52	CHEMBL772
+reserpine + trichlormethiazide	Small molecule	OP		CHEMBL1054|CHEMBL772
+reslizumab	Antibody	P	R03DX08	CHEMBL2107884
+resmetirom	Small molecule	O	A05	CHEMBL3261331
+retapamulin	Small molecule	T	D06AX13	CHEMBL1658
+reteplase	Enzyme	P	B01AD07	CHEMBL2107885
+retifanlimab	Antibody	P	L01FF10	CHEMBL4298037
+revakinagene taroretcel				
+revefenacin	Small molecule	T	R03BB08	CHEMBL3833319
+revumenib	Small molecule	O		CHEMBL4650827
+rezafungin	Small molecule	P	J02AX08	CHEMBL3989945
+rho immune globulin				
+ribavirin	Small molecule	OT	J05AB04|J05AP01	CHEMBL1643
+ribitol				
+ribociclib	Small molecule	O	L01EF02	CHEMBL3545110
+rifabutin	Small molecule	O	J04AB04	CHEMBL444633
+rifampin	Small molecule	OP	J04AB02	CHEMBL374478
+rifamycin	Small molecule	O	A07AA13|D06AX15|J04AB03|S01AA16|S02AA12	CHEMBL2105680|CHEMBL437765
+rifapentine	Small molecule	O	J04AB05	CHEMBL1660
+rifaximin	Small molecule	O	A07AA11|D06AX11	CHEMBL1617
+rilonacept	Protein	P	L04AC04|L04AC08	CHEMBL1201830
+rilpivirine	Small molecule	OP	J05AG05	CHEMBL175691
+riluzole	Small molecule	O	N07XX02	CHEMBL744
+rilzabrutinib				
+rimantadine	Small molecule	O	J05AC02	CHEMBL959
+rimegepant	Small molecule	O	N02CD06	CHEMBL2178422
+rimexolone	Small molecule	T	H02AB12|S01BA13	CHEMBL1200617
+rimonabant	Small molecule	O	A08AX01	CHEMBL111
+riociguat	Small molecule	O	C02KX05	CHEMBL2107834
+ripretinib	Small molecule	O	L01|L01EX19	CHEMBL4216467
+risankizumab	Antibody	P	L04AC18	CHEMBL3990029
+risdiplam	Small molecule	O	M09AX10	CHEMBL4297528
+risedronate	Small molecule	O	M05BA07	CHEMBL923
+risperidone	Small molecule	OP	N05AX08	CHEMBL85
+ritlecitinib	Small molecule	O	L04AF08	CHEMBL4085457
+ritonavir	Small molecule	O	J05AE03	CHEMBL163
+rituximab	Antibody	P	L01FA01|L01XC02	CHEMBL1201576
+rivaroxaban	Small molecule	O	B01AF01	CHEMBL198362
+rivastigmine	Small molecule	OT	N06DA03	CHEMBL636
+rizatriptan	Small molecule	O	N02CC04	CHEMBL905
+rocuronium	Small molecule	P		CHEMBL1201244
+rofecoxib	Small molecule	O	M01AH02	CHEMBL122
+roflumilast	Small molecule	OT	D05AX06|R03DX07|R03DX08	CHEMBL193240
+rolapitant	Small molecule	OP	A04AD|A04AD14	CHEMBL3707331
+romidepsin	Protein	P	L01XH02	CHEMBL343448
+romiplostim	Protein	P	B02BX04	CHEMBL1201832
+romosozumab	Antibody	P	M05BX|M05BX06	CHEMBL2107874
+ropeginterferon alfa-2b-njft	Protein	P	L03AB15	CHEMBL4297819
+ropinirole	Small molecule	O	N04BC04	CHEMBL589
+ropivacaine	Small molecule	P	N01BB09	CHEMBL1077896
+rose bengal sodium i-131	Small molecule	P		CHEMBL3989461
+rosiglitazone	Small molecule	O	A10BG02	CHEMBL121
+rosuvastatin	Small molecule	O	C10AA07	CHEMBL1496
+rotarix	Vaccine component		J07BH01	CHEMBL6068351
+rotashield	Vaccine component		J07BH	CHEMBL6068351
+rotateq	Vaccine component		J07BH02	CHEMBL6068358
+rotigotine	Small molecule	T	N04BC09	CHEMBL1303
+roxadustat	Small molecule		B03XA05	CHEMBL2338329
+rozanolixizumab	Antibody	P	L04AG16|L04AL02	CHEMBL4297820
+rubber panel thin-layer rapid use epicutaneous patch				
+rubidium chloride rb-82	Small molecule	P	V09GX04	CHEMBL1200727
+rucaparib	Small molecule	O	L01XK03|L01XX	CHEMBL1173055
+rufinamide	Small molecule	O	N03AF03	CHEMBL1201754
+rurioctocog alfa pegol	Unknown		B02BD02	CHEMBL4594584
+rusfertide				
+ruxolitinib	Small molecule	OT	D11AH09|L01EJ01	CHEMBL1789941
+sacituzumab govitecan	Antibody drug conjugate	P	L01FX06|L01FX17	CHEMBL3545262
+sacrosidase	Enzyme	O	A16AB06	CHEMBL1201487
+sacubitril + valsartan	Small molecule	O	C09DX04	CHEMBL1069|CHEMBL3137301
+safflower oil	Unknown	P		CHEMBL1201660
+safflower oil + soybean oil	Unknown	P		CHEMBL1201485|CHEMBL1201660
+safinamide	Small molecule	O	N04B|N04BD03	CHEMBL396778
+salmeterol	Small molecule	T	R03AC12	CHEMBL1263
+salmon calcitonin			H05BA01	
+samarium sm-153 lexidronam pentasodium	Small molecule	P	V10BX02	CHEMBL2096660
+sapropterin	Small molecule	O	A16AX07	CHEMBL1201774
+saquinavir	Small molecule	O	J05AE01	CHEMBL114
+sarecycline	Small molecule	O	J01AA14	CHEMBL2364632
+sargramostim	Protein	P	L03AA09	CHEMBL1201670
+sarilumab	Antibody	P	L04AC14	CHEMBL2108730
+satralizumab	Antibody	P	L04AC|L04AC19	CHEMBL3833307
+saxagliptin			A10BH03	
+scopolamine	Small molecule	T	A04AD01|A04AD51|N05CM05|S01FA02	CHEMBL569713
+sebelipase			A16	
+sebetralstat			B06AC08	
+secnidazole	Small molecule	O	P01AB07	CHEMBL498847
+secretin	Protein	P	V04CK01	CHEMBL6067494
+secukinumab	Antibody	P	L04AC10	CHEMBL1743068
+seladelpar	Small molecule	O	A05AX07	CHEMBL230158
+selegiline	Small molecule	OT	N04BD01	CHEMBL972
+selenomethionine se-75	Small molecule	P		CHEMBL1201054
+selexipag	Small molecule	OP	B01AC27	CHEMBL238804
+selinexor	Small molecule	O	L01XX66	CHEMBL3545185
+selpercatinib	Small molecule	O	L01EX22	CHEMBL4559134
+selumetinib	Small molecule	O	L01EE04	CHEMBL1614701
+semaglutide	Protein	OP	A10BJ06	CHEMBL2108724
+senaparib			L01XK07	
+sepiapterin			A16AX28	
+sermorelin	Protein	P	H01AC04|V04CD03	CHEMBL1201490
+serplulimab			L01FF12	
+sertaconazole	Small molecule	T	D01AC14|G01AF19	CHEMBL1201196
+sertraline	Small molecule	O	N06AB06	CHEMBL809
+setmelanotide	Protein	P	A08AA|A08AA12	CHEMBL3301624
+sevabertinib				
+sevelamer	Small molecule	O	V03AE02	CHEMBL5314349
+sevelamer carbonate	Small molecule	O	V03AE02	CHEMBL5314347
+sevoflurane	Small molecule	T	N01AB08	CHEMBL1200694
+shingrix	Vaccine component		J07BK03	CHEMBL4297975
+short ragweed pollen allergen extract				
+sibeprenlimab				
+sibutramine	Small molecule	O	A08AA10	CHEMBL1419
+sildenafil	Small molecule	OP	G04BE03	CHEMBL192
+silodosin	Small molecule	O	G04CA04	CHEMBL24778
+siltuximab	Antibody	P	L04AC11	CHEMBL1743070
+silver sulfadiazine	Small molecule	T	D06BA01|D06BA51	CHEMBL1382627
+simeprevir	Small molecule	O	J05AE14|J05AP05	CHEMBL501849
+simoctocog			B02BD02	
+simvastatin	Small molecule	O	C10AA01	CHEMBL1064
+simvastatin + sitagliptin	Small molecule	O		CHEMBL1064|CHEMBL1422
+sincalide	Protein	P	V04CC03	CHEMBL1121
+sinecatechins	Unknown	T	D06BB12	CHEMBL1201723
+sipavibart			J06BD09	
+siponimod	Small molecule	O	L04|L04AE03	CHEMBL2336071
+sipuleucel-t	Cell		L03AX17	CHEMBL1237024
+sirolimus	Small molecule	OPT	L01EG04|L04AH01|S01XA23	CHEMBL413
+sitagliptin	Small molecule	O	A10BH01	CHEMBL1422
+sitaxentan	Small molecule	O	C02KX03	CHEMBL282724
+sodium + sodium phenylacetate	Small molecule	OP		CHEMBL1200358
+sodium bicarbonate + tartaric acid	Small molecule	OP		CHEMBL1236315|CHEMBL1353
+sodium ferric gluconate complex	Unknown	P		CHEMBL1201494
+sodium fluoride + triclosan	Small molecule	PT		CHEMBL1528|CHEMBL849
+sodium fluoride f-18	Small molecule	P	V09IX06	CHEMBL1200744
+sodium iodide i-123	Small molecule	O	V09FX02	CHEMBL1201083
+sodium iodide i-131	Small molecule	O	V09FX03|V10XA01	CHEMBL1201084
+sodium nitrite	Small molecule	P	V03AB08	CHEMBL93268
+sodium nitroprusside	Small molecule	P	C02DD01	CHEMBL136478
+sodium oxybate	Small molecule	O	N01AX11|N07XX04	CHEMBL1200682
+sodium phenylbutyrate	Small molecule	O	A16AX03	CHEMBL1746
+sodium phenylbutyrate + taurursodiol	Small molecule	O		CHEMBL1746|CHEMBL272427
+sodium polystyrene sulfonate	Small molecule	OT	V03AE01	CHEMBL1201484
+sodium tetradecyl				
+sodium thiosulfate	Small molecule	P	V03AB06	CHEMBL2096650
+sodium zirconium cyclosilicate	Small molecule	O	V03AE10	CHEMBL3301592
+sofosbuvir	Small molecule	O	J05AP08|J05AX15	CHEMBL1259059
+sofosbuvir + velpatasvir	Small molecule	O	J05A	CHEMBL1259059|CHEMBL3545062
+sofosbuvir + velpatasvir + voxilaprevir	Small molecule	O	J05A	CHEMBL1259059|CHEMBL3545062|CHEMBL3707372
+sofpironium	Small molecule	T		CHEMBL3707224
+solifenacin	Small molecule	O	G04BD08	CHEMBL1734
+solriamfetol	Small molecule	O	N06BA14	CHEMBL4297212|CHEMBL4297620
+somapacitan-beco	Small molecule	P	H01AC07	CHEMBL3707290
+somatrogon-ghla	Protein	P	H01AC08	CHEMBL4297830
+somatropin	Protein	P	H01AC01	CHEMBL1201621
+sonidegib	Small molecule	O	L01XJ02	CHEMBL2105737
+sonrotoclax				
+sorafenib	Small molecule	O	L01EX02	CHEMBL1336
+sotagliflozin	Small molecule	O	A10|A10BK06	CHEMBL3039507
+sotalol	Small molecule	OP	C07AA07	CHEMBL471
+sotatercept	Protein	P	C02KX06	CHEMBL1743073
+sotorasib	Small molecule	O	L01XX73	CHEMBL4535757
+sotrovimab	Antibody		J06BD05	CHEMBL4650524
+sparfloxacin	Small molecule	O	J01MA09	CHEMBL850
+sparsentan	Small molecule	O	C09XX01	CHEMBL539423
+spectinomycin	Small molecule	P	J01XX04	CHEMBL1167
+spesolimab	Antibody	P	L04AC22	CHEMBL4297911
+spheroids of human autologous matrix-associated chondrocytes	Unknown		M09AX02	CHEMBL5315113
+spikevax			J07BN01	
+spinosad	Small molecule	T		CHEMBL4297065
+spironolactone	Small molecule	O	C03DA01	CHEMBL1393
+stanozolol	Small molecule	O	A14AA02	CHEMBL2079587
+stavudine	Small molecule	O	J05AF04	CHEMBL991
+stiripentol	Small molecule	O	N03AX17	CHEMBL1983350
+streptozocin	Small molecule	P	L01AD04	CHEMBL1977579
+strontium chloride sr-89	Small molecule	P	V10BX01	CHEMBL1200625
+strontium ranelate	Small molecule		M05BX03	CHEMBL3707306
+succimer	Small molecule	O		CHEMBL1201073
+succinylcholine	Small molecule	P	M03AB01	CHEMBL703
+sucralfate	Unknown	O	A02BX02	CHEMBL6067980
+sufentanil	Small molecule	PT	N01AH03	CHEMBL658
+sugammadex	Oligosaccharide	P	V03AB35	CHEMBL2111107
+sugemalimab	Antibody		L01FF11	CHEMBL4594535
+sulconazole	Small molecule	T	D01AC09	CHEMBL1221
+sulesomab	Antibody		V09HA04	CHEMBL2108809
+sulfacetamide	Small molecule	T	D10AF06|S01AB04	CHEMBL455
+sulfacytine	Small molecule	O		CHEMBL1201056
+sulfadiazine	Small molecule	OPT	J01EC02	CHEMBL439
+sulfameter	Small molecule	O	J01ED04	CHEMBL1200359
+sulfamethizole	Small molecule	O	B05CA04|D06BA04|J01EB02|S01AB01	CHEMBL1191
+sulfamethoxazole	Small molecule	OP	J01EC01	CHEMBL443
+sulfamethoxazole + trimethoprim	Small molecule	OPT		CHEMBL22|CHEMBL443
+sulfapyridine	Small molecule	O	J01EB04	CHEMBL700
+sulfasalazine	Small molecule	O	A07EC01	CHEMBL421
+sulfinpyrazone	Small molecule	O	M04AB02	CHEMBL832
+sulfur hexafluoride lipid-type a microspheres	Small molecule	P	V08DA05	CHEMBL1796998
+sulindac	Small molecule	O	M01AB02	CHEMBL15770
+sumatriptan	Small molecule	OPT	N02CC01	CHEMBL128
+sunitinib	Small molecule	O	L01EX01	CHEMBL535
+sunvozertinib				
+sutilains	Unknown	T		CHEMBL1201495
+sutimlimab	Antibody	P	L04AJ04	CHEMBL4297832
+suvorexant	Small molecule	O	N05CJ01	CHEMBL1083659
+suzetrigine				
+sweet vernal, orchard, perennial rye, timothy, and kentucky blue grass mixed pollens allergen extract				
+synflorix			J07AL52	
+tabelecleucel	Cell		L01XL09	CHEMBL3990008
+tacrine	Small molecule	O	N06DA01	CHEMBL95
+tacrolimus	Small molecule	OPT	D11AH01|D11AX14|L04AD02	CHEMBL269732|CHEMBL3989887
+tadalafil	Small molecule	O	G04BE08	CHEMBL779
+tafamidis	Small molecule	O	N07XX08	CHEMBL2103837
+tafasitamab	Antibody	P	L01FX12	CHEMBL4298047
+tafenoquine	Small molecule	O	P01BA07	CHEMBL298470
+tafluprost	Small molecule	T	S01EE05	CHEMBL1963683
+tagraxofusp	Protein	P	L01XX67	CHEMBL4297573
+talazoparib	Small molecule	O	L01XK04	CHEMBL3137320
+talbutal	Small molecule	O	N05CA07	CHEMBL1200802
+talc	Small molecule	P		CHEMBL3989756
+taletrectinib adipate				
+taliglucerase				
+talimogene laherparepvec	Gene		L01XL02|L01XX51	CHEMBL2108727
+talquetamab	Antibody	P	L01FX29	CHEMBL4594503
+tamoxifen	Small molecule	O	L02BA01	CHEMBL83
+tamsulosin	Small molecule	O	G04CA02	CHEMBL836
+tapentadol	Small molecule	O	N02AX06	CHEMBL1201776
+tapinarof	Small molecule	T	D05AX07	CHEMBL259571
+tarlatamab	Antibody	P	L01FX33	CHEMBL5095292
+tasimelteon	Small molecule	O	N05CH|N05CH03	CHEMBL2103822
+tasonermin	Protein		L03AX11	CHEMBL2107891
+tavaborole	Small molecule	T	D01AE24	CHEMBL443052
+tavapadon				
+tazarotene	Small molecule	T	D05AX05	CHEMBL1657
+tazemetostat	Small molecule	O	L01XX72	CHEMBL3414621
+tbo-filgrastim	Protein	P	L03AA02	CHEMBL1201567
+tdap				
+tebentafusp	Protein	P	L01XX75	CHEMBL4297990
+tebipenem pivoxil			J01DH06	
+technetium tc-99m apcitide	Protein	P	V09GA07	CHEMBL1201524
+technetium tc-99m bicisate kit	Small molecule	P	V09AA02	CHEMBL1237111
+technetium tc-99m depreotide	Protein	P	V09IA05	CHEMBL1201413
+technetium tc-99m disofenin kit	Small molecule	P	V09DA01	CHEMBL1200923
+technetium tc-99m etidronate kit	Small molecule	P		CHEMBL1200835
+technetium tc-99m exametazime kit	Small molecule	P	V09AA01	CHEMBL2107074
+technetium tc-99m gluceptate kit	Small molecule	P	V09CA04	CHEMBL1200639
+technetium tc-99m lidofenin kit	Small molecule	P	V09DA03	CHEMBL1200663
+technetium tc-99m mebrofenin kit	Small molecule	P	V09DA04	CHEMBL1200421
+technetium tc-99m mertiatide kit	Protein	P	V09CA03	CHEMBL2107488
+technetium tc-99m sestamibi kit	Small molecule	P	V09GA01	CHEMBL6067977
+technetium tc-99m succimer kit	Small molecule	P	V09CA02	CHEMBL1200797
+technetium tc-99m teboroxime kit	Small molecule	P	V09GA03	CHEMBL4594222
+technetium tc-99m tetrofosmin kit	Small molecule	P	V09GA02	CHEMBL1200857
+technetium tc-99m tilmanocept	Protein	P	V09IA09	CHEMBL2108726
+teclistamab	Antibody	P	L01FX24	CHEMBL4594505
+tecovirimat	Small molecule	OP	J05AX24	CHEMBL1257073
+tedizolid	Small molecule		J01XX11	CHEMBL1257051
+teduglutide	Protein	P	A16AX08	CHEMBL2104987
+tegaserod	Small molecule	O	A06AX06	CHEMBL76370
+telaprevir	Small molecule	O	J05AE|J05AP02	CHEMBL231813
+telavancin	Protein	P	J01XA03	CHEMBL507870
+telbivudine	Small molecule	O	J05AF11	CHEMBL374731
+telisotuzumab vedotin				
+telithromycin	Small molecule	O	J01FA15	CHEMBL1136
+telmisartan	Small molecule	O	C09CA07	CHEMBL1017
+telotristat etiprate	Small molecule	O	A16A	CHEMBL3348963
+temazepam	Small molecule	O	N05CD07	CHEMBL967
+temoporfin	Small molecule		L01XD05	CHEMBL500576
+temozolomide	Small molecule	OP	L01AX03	CHEMBL810
+temsirolimus	Small molecule	P	L01EG01|L01XE09	CHEMBL1201182
+tenapanor	Small molecule	O	A06AX08	CHEMBL3304485
+tenecteplase	Enzyme	P	B01AD|B01AD11	CHEMBL2108791
+teniposide	Small molecule	P	L01CB02	CHEMBL452231
+tenofovir alafenamide	Small molecule	O	J05AF13	CHEMBL2107825
+tenofovir disoproxil	Small molecule	O	J05AF07	CHEMBL1538
+teplizumab	Antibody	P	A10XX01	CHEMBL1743078
+tepotinib	Small molecule	O	L01EX21	CHEMBL3402762
+teprotumumab	Antibody	P	L04AG13	CHEMBL1743079
+terazosin	Small molecule	O	G04CA03	CHEMBL611
+terbinafine	Small molecule	OT	D01AE15|D01BA02	CHEMBL822
+terbutaline	Small molecule	OPT	R03AC03|R03CC03|R03CC53	CHEMBL1760
+terconazole	Small molecule	T	G01AG02	CHEMBL1714574
+teriflunomide	Small molecule	O	L04AK02	CHEMBL973
+teriparatide	Protein	P	H05AA02	CHEMBL525610
+terlipressin	Protein	P	H01BA04	CHEMBL2135460
+tesamorelin	Protein	P	H01AC06	CHEMBL1237026
+testolactone	Small molecule	OP		CHEMBL1571
+testosterone	Small molecule	PT	G03BA03	CHEMBL386630
+testosterone undecanoate	Small molecule	OP		CHEMBL2107067
+tetanus and diphtheria toxoids adsorbed				
+tetanus immune globulin				
+tetanus toxoid adsorbed				
+tetrabenazine	Small molecule	O	N07XX06	CHEMBL117785
+tetracycline	Small molecule	OPT	A01AB13|D06AA04|J01AA07|S01AA09|S02AA08|S03AA02	CHEMBL1440
+tezepelumab	Antibody	P	R03DX11	CHEMBL3707229
+thalidomide	Small molecule	O	L04AX02	CHEMBL468
+thallous chloride tl-201	Small molecule	P	V09GX01	CHEMBL1200535
+theophylline	Protein	OP	R03DA04|R03DA54|R03DA74	CHEMBL1355736
+thiabendazole	Small molecule	O	D01AC06|P02CA02	CHEMBL625
+thiamylal	Small molecule	P		CHEMBL440
+thiethylperazine	Small molecule	OPT	R06AD03	CHEMBL1378
+thin-layer rapid use epicutaneous patch				
+thioguanine	Small molecule	O	L01BB03	CHEMBL727
+thiopental	Small molecule	T	N01AF03|N05CA19	CHEMBL441
+thioridazine	Small molecule	O	N05AC02	CHEMBL479
+thiotepa	Small molecule	P	L01AC01	CHEMBL671
+thiothixene	Small molecule	OP	N05AF04	CHEMBL1201
+thrombin	Unknown		B02BC06|B02BD30	CHEMBL2108110
+thyrotropin	Unknown	P	H01AB01|V04CJ01	CHEMBL1201532
+tiagabine	Small molecule	O	N03AG06	CHEMBL1027
+ticagrelor	Small molecule	O	B01AC24	CHEMBL398435
+ticarcillin	Small molecule	P	J01CA13	CHEMBL1449
+ticlopidine	Small molecule	O	B01AC05	CHEMBL833
+ticovac				
+tigecycline	Small molecule	P	J01AA12	CHEMBL376140
+tildrakizumab	Antibody	P	L04AC|L04AC17	CHEMBL2108681
+tiludronate	Small molecule	O	M05BA05	CHEMBL1350
+timolol	Small molecule	OT	C07AA06|S01ED01|S01ED51	CHEMBL499
+timolol + travoprost	Small molecule	OT	S01ED51	CHEMBL1200799|CHEMBL499
+timothy grass pollen allergen extract				
+tinidazole	Small molecule	O	G01AF21|J01XD02|P01AB02	CHEMBL1220
+tinzaparin			B01AB10	
+tioconazole	Small molecule	T	D01AC07|G01AF08	CHEMBL1200438
+tiopronin	Small molecule	O	G04BX16	CHEMBL1314
+tiotropium	Small molecule	T		CHEMBL1900528
+tipiracil + trifluridine	Small molecule	OT	L01BC59	CHEMBL1129|CHEMBL235668
+tipranavir	Small molecule	O	J05AE09	CHEMBL222559
+tirabrutinib	Small molecule	O	L01EL06	CHEMBL4071161
+tiratricol			D11AX08|H03AA04	
+tirbanibulin	Small molecule	T	D06BX03	CHEMBL571546
+tirofiban	Small molecule	P	B01AC17	CHEMBL916
+tirzepatide	Protein	P	A10BX16	CHEMBL4297839
+tisagenlecleucel	Cell		L01XL04	CHEMBL3301574
+tislelizumab	Antibody		L01FF09	CHEMBL4297840
+tisotumab vedotin	Antibody drug conjugate	P	L01FX23	CHEMBL4297841
+tividenofusp				
+tivozanib	Small molecule	O	L01EK03	CHEMBL1289494
+tizanidine	Small molecule	O	M03BX02	CHEMBL1079
+tobramycin	Small molecule	PT	J01GB01|S01AA12	CHEMBL1747
+tocainide	Small molecule	O	C01BB03	CHEMBL1762
+tocilizumab	Antibody	P	L04AC07	CHEMBL1237022
+tocofersolan	Small molecule		A11HA08	CHEMBL2108106
+tofacitinib	Small molecule	O	L04AF01	CHEMBL221959
+tofersen	Oligonucleotide	P	N07XX22	CHEMBL3833346
+tolazamide	Small molecule	O	A10BB05	CHEMBL817
+tolbutamide	Small molecule	OP	A10BB03|V04CA01	CHEMBL782
+tolcapone	Small molecule	O	N04BX01	CHEMBL1324
+tolebrutinib			L04AA62	
+tolmetin	Small molecule	O	M01AB03|M02AA21	CHEMBL1020
+tolterodine	Small molecule	O	G04BD07	CHEMBL1382
+tolvaptan	Small molecule	O	C03XA01	CHEMBL344159
+topiramate	Small molecule	O	N03AX11	CHEMBL220492
+topotecan	Small molecule	OP	L01CE01	CHEMBL84
+toremifene	Small molecule	O	L02BA02	CHEMBL1655
+toripalimab	Antibody	P	L01FF13	CHEMBL4297843
+torsemide	Small molecule	OP	C03CA04	CHEMBL1148
+tovorafenib	Small molecule	O	L01EC04	CHEMBL3348923
+trabectedin	Small molecule	P	L01CX01	CHEMBL450449
+tradipitant				
+tralokinumab	Antibody	P	D11|D11AH07	CHEMBL1743081
+tramadol	Small molecule	O	N02AX02	CHEMBL1237044
+trametinib dimethyl sulfoxide	Small molecule	O	L01EE01	CHEMBL2103875|CHEMBL2105741
+trandolapril	Small molecule	O	C09AA10	CHEMBL1519
+trandolapril + verapamil	Small molecule	OP		CHEMBL1519|CHEMBL6966
+tranexamic acid	Small molecule	OP	B02AA02	CHEMBL877
+tranylcypromine	Small molecule	O	N06AF04	CHEMBL3989843
+trastuzumab	Antibody	P	L01FD01	CHEMBL1201585
+trastuzumab and hyaluronidase				
+trastuzumab deruxtecan	Antibody drug conjugate	P	L01FD04	CHEMBL4297844
+trastuzumab emtansine	Antibody drug conjugate	P	L01FD03	CHEMBL1743082
+travoprost	Small molecule	T	S01EE04	CHEMBL1200799
+trazodone	Small molecule	O	N06AX05	CHEMBL621
+tremelimumab	Antibody	P	L01FX20	CHEMBL2108658
+trenibotulinumtoxine				
+treosulfan	Small molecule		L01AB02	CHEMBL455186
+treprostinil	Small molecule	OPT	B01AC21	CHEMBL1237119
+treprostinil diolamine	Small molecule	O		CHEMBL2107815
+tretinoin	Small molecule	OT	D10AD01|D10AD51|L01XF01	CHEMBL38
+triacelluvax			J07AJ	
+triamcinolone	Small molecule	O	A01AC01|C05AA12|D07AB09|D07XB02|H02AB08|R01AD11|R03BA06|S01BA05	CHEMBL1451
+triamcinolone acetonide	Small molecule	PT		CHEMBL1504
+triamterene	Small molecule	O	C03DB02	CHEMBL585
+triazolam	Small molecule	O	N05CD05	CHEMBL646
+trichlormethiazide	Small molecule	O	C03AA06	CHEMBL1054
+triclabendazole	Small molecule	O	P02BX04	CHEMBL1086440
+tridihexethyl	Small molecule	OP	A03AB08	CHEMBL1201354
+trientine	Small molecule	O	A16A|A16AX|A16AX12	CHEMBL609
+trifarotene	Small molecule	T	D10AD06	CHEMBL3707313
+trifluoperazine	Small molecule	OP	N05AB06	CHEMBL422
+triflupromazine	Small molecule	OP	N05AA05	CHEMBL570
+trifluridine	Small molecule	OT	L01BC59|S01AD02	CHEMBL1129
+triheptanoin	Small molecule	O	A16AX17	CHEMBL4297585
+trihexyphenidyl	Small molecule	O	N04AA01	CHEMBL1490
+trilaciclib	Small molecule	P	V03AF12	CHEMBL3894860
+trilostane	Small molecule	O	H02CA01	CHEMBL1200907
+trimethadione	Small molecule	O	N03AC02	CHEMBL695
+trimethaphan	Small molecule	P	C02BA01	CHEMBL1201329
+trimethoprim	Small molecule	OPT	J01EA01	CHEMBL22
+trimetrexate glucuronate	Small molecule	P		CHEMBL2218878
+trimipramine	Small molecule	O	N06AA06	CHEMBL644
+trioxsalen	Small molecule	O	D05AD01|D05BA01	CHEMBL1475
+tripedia				
+tripelennamine	Small molecule	O	D04AA04|R06AC04	CHEMBL1241
+triptorelin	Protein	P	L02AE04	CHEMBL1201334
+tritanrix hepb			J07CA05	
+trofinetide	Small molecule	O	N07XX24	CHEMBL197084
+troglitazone	Small molecule	O	A10BG01	CHEMBL408
+trolamine polypeptide oleate condensate	Protein	T		CHEMBL1201537
+tromethamine	Small molecule	P	B05BB03|B05XX02	CHEMBL1200391
+tropicamide	Small molecule	T	S01FA06|S01FA56	CHEMBL1200604
+trospium	Small molecule	O	G04BD09	CHEMBL1888176
+trospium + xanomeline	Small molecule	O		CHEMBL1888176|CHEMBL21536
+trovafloxacin	Small molecule	O	J01MA13	CHEMBL428
+trypan blue	Small molecule	T	S01KX02	CHEMBL1640
+tuberculin, purified protein derivative				
+tubocurarine	Small molecule	P	M03AA02	CHEMBL339427
+tucatinib	Small molecule	O	L01EH03	CHEMBL3989868
+twinrix adult	Vaccine component		J07BC20	CHEMBL4297973
+typhim vi				
+tyropanoate				
+ublituximab	Antibody	P	L04|L04AG14	CHEMBL2108354
+ubrogepant	Small molecule	O	N02CD04	CHEMBL2364638
+ulipristal	Small molecule		G03AD02|G03XB02	CHEMBL2103846
+umbralisib	Small molecule	O	L01EX25	CHEMBL3948730
+umeclidinium	Small molecule	T	R03BB07	CHEMBL1187833
+umeclidinium + vilanterol	Small molecule	T	R03AL03	CHEMBL1187833|CHEMBL1198857
+unoprostone isopropyl	Small molecule	T		CHEMBL1200661
+upadacitinib	Small molecule	O	L04AA44|L04AF03	CHEMBL3622821
+uracil mustard	Small molecule	O	L01AD08	CHEMBL1488
+urea c-13	Small molecule	O	V04CX|V04CX05	CHEMBL2096648
+uridine				
+urofollitropin	Unknown	P	G03GA04	CHEMBL1201520
+urokinase	Enzyme	P	B01AD04	CHEMBL1201420
+ursodiol	Small molecule	O	A05AA02	CHEMBL1551
+ustekinumab	Antibody	P	L04AC05	CHEMBL1201835
+vaccinia immune globulin				
+vacpertagen			J07AJ02	
+vadadustat	Small molecule	O	B03XA08	CHEMBL3646221
+valacyclovir	Small molecule	O	J05AB11	CHEMBL1349
+valbenazine	Small molecule	O	N07XX13	CHEMBL2364639
+valdecoxib	Small molecule	O	M01AH03	CHEMBL865
+valganciclovir	Small molecule	O	J05AB14	CHEMBL1201314
+valoctocogene roxaparvovec	Gene		B02BD15	CHEMBL4297579
+valproic acid	Small molecule	OP	N03AG01	CHEMBL109
+valrubicin	Small molecule	P	L01DB09	CHEMBL1096885
+valsartan	Small molecule	O	C09CA03	CHEMBL1069
+vamorolone	Small molecule	O	H02AB18	CHEMBL2348780
+vancomycin	Small molecule	OP	A07AA09|J01XA01|S01AA28	CHEMBL262777
+vandetanib	Small molecule	O	L01EX04|L01XE	CHEMBL24828
+vaqta				
+vardenafil	Small molecule	O	G04BE09	CHEMBL1520
+varenicline	Small molecule	OT	N07BA03|S01XA28	CHEMBL1076903
+varicella zoster immune globulin				
+varivax				
+vasopressin	Protein	P		CHEMBL373742
+vaxchora	Vaccine component		J07AE02	CHEMBL2108939
+vaxelis			J07CA09	
+vaxneuvance	Vaccine component		J07AL02	CHEMBL6068493
+vaxrabeo			J07BG01	
+vaxzevria			J07BN02	
+vecuronium	Small molecule	P	M03AC03	CHEMBL1201219
+vedolizumab	Antibody	P	L04AG05	CHEMBL1743087
+velaglucerase			A16AB10	
+veligrotug				
+velmanase			A16AB15	
+vemurafenib	Small molecule	O	L01EC01	CHEMBL1229517
+venetoclax	Small molecule	O	L01XX52	CHEMBL3137309
+venglustat				
+venlafaxine	Small molecule	O	N06AX16	CHEMBL637
+venoms, honey bee venom				
+venoms, mixed vespid venom protein				
+venoms, wasp venom protein				
+venoms, white faced hornet venom protein				
+venoms, yellow hornet venom protein				
+venoms, yellow jacket venom protein				
+vepacel	Vaccine component		J07BB01	CHEMBL6068360
+vepdegestrant				
+verapamil	Small molecule	OP	C08DA01|C08DA51	CHEMBL6966
+vericiguat	Small molecule	O	C01|C01DX22	CHEMBL4066936
+vernakalant	Small molecule		C01BG11	CHEMBL2111112
+verteporfin	Small molecule	P	S01LA01	CHEMBL5314346
+vestronidase			A16AB18	
+vibegron	Small molecule	O	G04BD15	CHEMBL2107826
+vidarabine	Small molecule	PT	J05AB03|S01AD06	CHEMBL1090
+vidprevtyn			J07BN04	
+vigabatrin	Small molecule	O	N03AG04	CHEMBL89598
+vilazodone	Small molecule	O	N06AX24	CHEMBL439849
+vildagliptin	Small molecule	O	A10BH02	CHEMBL142703
+vilobelimab			L04AJ10	
+viloxazine	Small molecule	O	N06AX09	CHEMBL306700
+viltolarsen	Oligonucleotide	P	M09AX12	CHEMBL4298062
+vimkunya				
+vimseltinib			L01EX	
+vinblastine	Small molecule	P	L01CA01	CHEMBL159
+vincristine	Small molecule	P	L01CA02	CHEMBL90555
+vinflunine	Small molecule		L01CA05	CHEMBL2110725
+vinorelbine	Small molecule	P	L01CA04	CHEMBL553025
+vismodegib	Small molecule	O	L01XJ01|L01XX43	CHEMBL473417
+vivotif				
+voclosporin	Protein	O	L04AD03	CHEMBL5314379
+volanesorsen	Oligonucleotide		C10AX18	CHEMBL3544994
+von willebrand factor	Unknown		B02BD10	CHEMBL4298126
+von willebrand factor/coagulation factor viii complex				
+vonoprazan	Small molecule	O	A02BC08	CHEMBL2079130
+vorapaxar	Small molecule	O	B01|B01AC26	CHEMBL493982
+vorasidenib	Small molecule	O	L01XM04	CHEMBL4279047
+voretigene neparvovec	Gene		S01XA27	CHEMBL3707275
+voriconazole	Small molecule	OP	J02AC03	CHEMBL638
+vorinostat	Small molecule	O	L01XH01	CHEMBL98
+vortioxetine	Small molecule	O	N06AX26	CHEMBL2104993
+vosoritide	Protein	P	M05BX|M05BX07	CHEMBL3707276
+votumumab	Antibody		V09IX	CHEMBL2108157
+voxelotor	Small molecule	O	B06AX03	CHEMBL4101807
+vusolimogene oderparepvec				
+vutrisiran	Oligonucleotide	P	N07XX18	CHEMBL4594511
+warfarin	Small molecule	OP	B01AA03	CHEMBL1464
+xenon xe-127	Small molecule	T	V09EX02	CHEMBL1200673
+xenon xe-129 hyperpolarized	Small molecule	T		CHEMBL4594411
+yf-vax				
+yttrium			V09	
+zabdeno	Vaccine component		J07	CHEMBL6068378
+zafirlukast	Small molecule	O	R03DC01	CHEMBL603
+zalcitabine	Small molecule	O	J05AF03	CHEMBL853
+zaleplon	Small molecule	O	N05CF03	CHEMBL1521
+zalmoxis	Unknown		L01	CHEMBL5315097
+zanamivir	Small molecule	T	J05AH01	CHEMBL222813
+zanidatamab	Antibody	P	L01FD07	CHEMBL4650256
+zanubrutinib	Small molecule	O	L01EL03	CHEMBL3936761
+zapomeran			J07BN01	
+zavegepant	Small molecule	T	N02CD08	CHEMBL2397415
+zenocutuzumab	Antibody			CHEMBL4298025
+ziconotide	Protein		N02BG08	CHEMBL4594214
+zidesamtinib				
+zidovudine	Small molecule	OP	J05AF01	CHEMBL129
+ziftomenib				
+zileuton	Small molecule	O		CHEMBL93
+zilganersen				
+zilucoplan			L04AJ06	
+zilurgisertib				
+zinc			A16AX05	
+ziprasidone	Small molecule	OP	N05AE04	CHEMBL708
+ziv-aflibercept	Protein	P	L01XX44|S01LA05	CHEMBL1742982
+zolbetuximab	Antibody	P	L01FX31	CHEMBL2109427
+zoledronic acid	Small molecule	P	M05BA08	CHEMBL4303669
+zoliflodacin				
+zolmitriptan	Small molecule	OT	N02CC03	CHEMBL1185
+zolpidem	Small molecule	OT	N05CF02	CHEMBL911
+zongertinib				
+zonisamide	Small molecule	O	N03AX15	CHEMBL750
+zoonotic influenza vaccine seqirus			J07BB02	
+zopapogene imadenovec				
+zostavax	Vaccine component		J07BK02	CHEMBL6068357
+zuranolone	Small molecule	O	N06AX31	CHEMBL4105630

@@ -1,0 +1,629 @@
+# 성분 키 | 한글 상품명 | 처음 낸 회사(지금 허가를 가진 회사와 다를 때만) | 표에 쓸 상품명(자동으로 고른 것이 어색할 때만)
+conjugated + estrogens|프레마린|에이어스트(지금 화이자)
+methylprednisolone|메드롤|업존(지금 화이자)
+medroxyprogesterone|데포프로베라 · 프로베라|업존(지금 화이자)
+spironolactone|알닥톤|썰(지금 화이자)
+alprazolam|자낙스|업존(지금 화이자)
+ampicillin + sulbactam|유나신|
+fluconazole|디푸루칸|
+epoetin|에포젠 · 프로크릿|암젠|Epogen
+ramipril|트리테이스 · 알타체|훽스트(지금 사노피)
+piperacillin + tazobactam|조신 · 타조신|레더리(지금 화이자)
+venlafaxine|이팩사|와이어스(지금 화이자)
+dalteparin|프라그민|파마시아(지금 화이자)
+atorvastatin|리피토|파크데이비스(워너램버트, 지금 화이자)
+tolterodine|디트루시톨|파마시아 업존(지금 화이자)
+celecoxib|쎄레브렉스|썰(지금 화이자)
+sirolimus|라파뮨|와이어스(지금 화이자)
+exemestane|아로마신|파마시아 업존(지금 화이자)
+dexmedetomidine|프리세덱스|애보트
+prevnar|프리베나|와이어스(지금 화이자)
+prevnar 13|프리베나13|와이어스(지금 화이자)
+linezolid|자이복스|파마시아 업존(지금 화이자)
+voriconazole|브이펜드|
+amlodipine + atorvastatin|카듀엣|
+tigecycline|타이가실|와이어스(지금 화이자)
+varenicline|챔픽스|
+desvenlafaxine|프리스틱|와이어스(지금 화이자)
+fesoterodine|토비애즈|
+brentuximab vedotin|애드세트리스|시애틀 제네틱스(지금 화이자)
+crizotinib|잴코리|
+axitinib|인라이타|
+bosutinib|보술리프|
+tofacitinib|젤잔즈|
+apixaban|엘리퀴스|BMS · 화이자
+palbociclib|입랜스|
+avibactam + ceftazidime|자비쎄프타|포레스트/악타비스(지금 애브비) · 아스트라제네카
+crisaborole|유크리사 · 스타키스|아나코(지금 화이자)
+inotuzumab ozogamicin|베스폰사|
+encorafenib|비라토비|어레이(지금 화이자)
+binimetinib|멕토비|어레이(지금 화이자)
+talazoparib|탈제나|
+lorlatinib|로비큐아|
+tafamidis|빈다켈 · 빈다맥스|
+voxelotor|옥스브리타|글로벌 블러드(지금 화이자)
+rimegepant|너텍|바이오헤이븐(지금 화이자)
+tucatinib|투키사|시애틀 제네틱스(지금 화이자)
+tisotumab vedotin|티브닥|시애틀 제네틱스(지금 화이자) · 젠맙
+abrocitinib|시빈코|
+nirmatrelvir + ritonavir|팍스로비드|
+ritlecitinib|리트풀로|
+elranatamab|엘렉스피오|
+somatropin|지노트로핀 · 유트로핀 · 노디트로핀|제넨텍(지금 로슈, 1985년 프로트로핀)|Genotropin
+nimenrix|님멘릭스|GSK
+pneumovax 23|프로디악스23|
+cilastatin + imipenem|티에남|
+temozolomide|테모달|
+peginterferon alfa-2b|페그인트론|쉐링플라우(지금 MSD)
+caspofungin|칸시다스|
+ertapenem|인반즈|
+aprepitant|에멘드|
+daptomycin|큐비신|큐비스트(지금 MSD)
+rotateq|로타텍|
+zostavax|조스타박스|
+gardasil|가다실|
+posaconazole|녹사필|쉐링플라우(지금 MSD)
+sitagliptin|자누비아|
+metformin + sitagliptin|자누메트|
+raltegravir|이센트레스||Isentress
+fidaxomicin|디피시드|옵티머(지금 MSD)
+suvorexant|벨솜라|
+pembrolizumab|키트루다|
+ceftolozane + tazobactam|저박사|큐비스트(지금 MSD)
+sugammadex|브리디온|
+elbasvir + grazoprevir|제파티어|
+letermovir|프레비미스|
+belzutifan|웰리렉|
+sotatercept|윈레브에어|
+vericiguat|베르쿠보|
+vaxneuvance|박스뉴반스|
+capvaxive|캡박시브|
+diclofenac|볼타렌|가이기(지금 노바티스)
+octreotide|산도스타틴|산도스(지금 노바티스)
+valsartan|디오반|
+imatinib|글리벡|
+deferasirox|엑스자이드|
+lapatinib|타이커브|GSK|Tykerb
+amlodipine + valsartan|엑스포지|
+nilotinib|타시그나|
+eltrombopag|레볼레이드|GSK
+everolimus|아피니토 · 써티칸|
+canakinumab|일라리스|
+pazopanib|보트리엔트|GSK
+ofatumumab|케심프타 · 아르제라|GSK · 젠맙(2009년 아르제라)
+fingolimod|길레니아|
+indacaterol|온브리즈|
+dabrafenib|라핀나|GSK
+trametinib dimethyl sulfoxide|매큐셀|GSK
+secukinumab|코센틱스|
+sacubitril + valsartan|엔트레스토|
+ribociclib|키스칼리|
+midostaurin|라이답|
+tisagenlecleucel|킴리아|
+lutetium lu-177 dotatate|루타테라|어드밴스드 액셀러레이터(지금 노바티스)
+siponimod|메이젠트|
+alpelisib|피크레이|
+onasemnogene abeparvovec|졸겐스마|아벡시스(지금 노바티스)
+brolucizumab|비오뷰|
+capmatinib|타브렉타|
+asciminib|셈블릭스|
+inclisiran|렉비오|
+lutetium lu-177 vipivotide tetraxetan|플루빅토|
+iptacopan|파발타|
+vildagliptin|가브스|
+glycopyrronium|시브리|
+glycopyrronium + indacaterol|조터나 · 울티브로|
+albuterol|벤토린|
+bupropion|웰부트린|버로스웰컴(지금 GSK)
+mupirocin|박트로반|비첨(지금 GSK)
+sumatriptan|이미그란|글락소(지금 GSK)|Imitrex
+salmeterol|세레벤트|글락소(지금 GSK)
+lamotrigine|라믹탈|버로스웰컴(지금 GSK)
+lamivudine|제픽스 · 쓰리티씨|글락소웰컴(지금 GSK)|Epivir
+infanrix|인판릭스|
+ropinirole|리큅|스미스클라인비첨(지금 GSK)
+fluticasone propionate + salmeterol|세레타이드||Advair Diskus
+benzoyl peroxide + clindamycin|듀악|
+boostrix|부스트릭스|
+rotarix|로타릭스|
+cervarix|서바릭스|
+menveo|멘비오|노바티스
+belimumab|벤리스타|휴먼 지놈 사이언스(지금 GSK)
+fluticasone furoate + vilanterol|렐바|
+umeclidinium + vilanterol|아노로|
+bexsero|벡세로|노바티스
+mepolizumab|누칼라|
+niraparib|제줄라|테사로(지금 GSK)
+shingrix|싱그릭스|
+dostarlimab|젬퍼리|
+priorix|프리오릭스|
+arexvy|아렉스비|
+momelotinib|옴짜라|
+valacyclovir|발트렉스|
+fluticasone furoate|아바미스|
+fluticasone furoate + umeclidinium + vilanterol|트렐리지|
+belantamab mafodotin|블렌렙|
+synflorix|신플로릭스|
+dexamethasone|덱사메타손|머크(MSD)|Decadron
+cyclosporine|산디문 · 사이폴엔 · 레스타시스|산도스(지금 노바티스)|Sandimmune
+leuprolide|루프린 · 루프론|TAP(다케다 · 애보트)
+mesalamine|아사콜 · 펜타사|리드로웰(P&G)|Asacol
+onabotulinumtoxina|보톡스|앨러간(지금 애브비)|Botox
+sevoflurane|세보레인|애보트
+brimonidine|알파간|앨러간(지금 애브비)
+lopinavir + ritonavir|칼레트라|애보트(지금 애브비)
+bimatoprost|루미간|앨러간(지금 애브비)
+adalimumab|휴미라|애보트(지금 애브비)
+memantine|에빅사 · 나멘다|메르츠 · 포레스트(지금 애브비)
+nebivolol|네비레트|
+silodosin|트루패스|
+ceftaroline fosamil|진포로|
+linaclotide|린제스|아이언우드 · 포레스트(지금 애브비)
+ibrutinib|임브루비카|파마사이클릭스(지금 애브비) · 얀센
+venetoclax|벤클렉스타|애브비 · 제넨텍
+glecaprevir + pibrentasvir|마비렛|
+dasabuvir + ombitasvir + paritaprevir + ritonavir|비키라팩|
+risankizumab|스카이리치|
+upadacitinib|린버크|
+atogepant|아큅타|
+mirvetuximab soravtansine|엘라히어|이뮤노젠(지금 애브비)
+levothyroxine|씬지로이드 · 씬지록신|
+escitalopram|렉사프로|포레스트(지금 애브비) · 룬드벡
+citalopram|셀렉사|포레스트(지금 애브비) · 룬드벡
+bortezomib|벨케이드|밀레니엄(지금 다케다)
+pantoprazole|판토록|비크굴덴/알타나(지금 다케다) · 와이어스|Protonix
+agalsidase|레프라갈 · 파브라자임|젠자임(지금 사노피) · 트랜스카리오틱(지금 다케다)
+guanfacine|인튜니브 · 테넥스|
+lanthanum carbonate|포스레놀|샤이어(지금 다케다)
+idursulfase|엘라프라제|샤이어(지금 다케다)
+lisdexamfetamine dimesylate|비반스|뉴리버 · 샤이어(지금 다케다)
+icatibant|피라지르|샤이어(지금 다케다)
+ponatinib|아이클루시그|아리아드(지금 다케다)
+alogliptin|네시나|
+vortioxetine|브린텔릭스|룬드벡 · 다케다
+vedolizumab|킨텔레스|
+ixazomib|닌라로|
+brigatinib|알룬브릭|아리아드(지금 다케다)
+lanadelumab|탁자이로|다이액스 · 샤이어(지금 다케다)
+prucalopride|레졸로|
+maribavir|리브텐시티|
+fruquintinib|프루자클라|허치메드(중국 2018년) · 다케다
+amphetamine + dextroamphetamine|애더럴|
+dexlansoprazole|덱실란트|
+lansoprazole|란스톤|다케다 · TAP
+pioglitazone|액토스|다케다
+tamoxifen|놀바덱스|ICI(지금 아스트라제네카)
+felodipine|스프렌딜|
+budesonide|풀미코트|
+fulvestrant|파슬로덱스|
+gefitinib|이레사|
+rosuvastatin|크레스토|
+exenatide|바이에타 · 바이듀리언|아밀린 · 릴리|Byetta
+budesonide + formoterol|심비코트|
+eculizumab|솔리리스|알렉시온(지금 아스트라제네카)
+saxagliptin|온글라이자|BMS · 아스트라제네카
+roflumilast|닥사스|니코메드(지금 다케다) · 포레스트
+ticagrelor|브릴린타|
+dapagliflozin|포시가|BMS · 아스트라제네카
+olaparib|린파자|
+asfotase|스트렌식|알렉시온(지금 아스트라제네카)
+osimertinib|타그리소|
+durvalumab|임핀지|
+acalabrutinib|칼퀀스|
+benralizumab|파센라|
+coagulation factor xa , inactivated|안덱사|포톨라(지금 아스트라제네카)
+sodium zirconium cyclosilicate|로켈마|
+ravulizumab|울토미리스|알렉시온(지금 아스트라제네카)
+selumetinib|코셀루고|
+anifrolumab|사프넬로|
+tezepelumab|테즈파이어|
+tremelimumab|이뮤도|
+capivasertib|티루캡|
+esomeprazole|넥시움|
+omeprazole|로섹|아스트라(지금 아스트라제네카)
+vaxzevria|백스제브리아|
+ceftriaxone|로세핀|로슈
+alteplase|액티라제|
+dornase|풀모자임|
+mycophenolate mofetil|셀셉트|
+rituximab|맙테라 · 리툭산|아이덱(지금 바이오젠) · 제넨텍|Rituxan
+trastuzumab|허셉틴|
+oseltamivir|타미플루|길리어드가 발굴 · 로슈
+omalizumab|졸레어|제넨텍 · 노바티스
+bevacizumab|아바스틴|
+ranibizumab|루센티스|제넨텍 · 노바티스
+tocilizumab|악템라|주가이 · 로슈
+vemurafenib|젤보라프|
+vismodegib|에리벳지|
+pertuzumab|퍼제타|
+trastuzumab emtansine|캐싸일라|
+obinutuzumab|가싸이바|
+alectinib|알레센자|
+atezolizumab|티쎈트릭|
+ocrelizumab|오크레부스|
+emicizumab|헴리브라|
+voretigene neparvovec|럭스터나|스파크(지금 로슈)
+baloxavir marboxil|조플루자|시오노기(일본 2018년) · 로슈
+polatuzumab vedotin|폴라이비|
+hyaluronidase + pertuzumab + trastuzumab|페스코|
+risdiplam|에브리스디|
+satralizumab|엔스프링|
+faricimab|바비스모|
+mosunetuzumab|룬수미오|
+glofitamab|컬럼비|
+casirivimab + imdevimab|로나프레브|리제네론
+methoxy polyethylene glycol-epoetin|미쎄라|
+filgrastim|뉴포젠 · 그라신|
+etanercept|엔브렐|이뮤넥스(지금 암젠) · 와이어스
+darbepoetin|네스프 · 아라네스프|
+pegfilgrastim|뉴라스타|
+cinacalcet|레그파라 · 센시파|
+panitumumab|벡티빅스|
+romiplostim|엔플레이트|
+denosumab|프롤리아 · 엑스지바|
+carfilzomib|키프롤리스|오닉스(지금 암젠)
+apremilast|오테즐라|셀진(지금 BMS)
+blinatumomab|블린사이토|
+ivabradine|프로코라란|세르비에(유럽 2005년) · 암젠
+evolocumab|레파타|
+erenumab|에이모빅|
+romosozumab|이베니티|
+teprotumumab|테페자|호라이즌(지금 암젠)
+inebilizumab|업리즈나|비엘라(지금 암젠)
+sotorasib|루마크라스|
+esomeprazole + naproxen|비모보|아스트라제네카 · 포젠
+pravastatin|프라바콜 · 메바로친|산쿄(일본 1989년) · BMS
+paclitaxel|탁솔 · 아브락산||Taxol
+thalidomide|탈로미드|그뤼넨탈(독일 1957년) · 셀진(1998년)
+efavirenz|스토크린|듀폰(지금 BMS)
+azacitidine|비다자|파미온(지금 BMS)
+entecavir|바라크루드|
+abatacept|오렌시아|
+lenalidomide|레블리미드|셀진(지금 BMS)
+dasatinib|스프라이셀|
+ipilimumab|여보이|
+pomalidomide|포말리스트|셀진(지금 BMS)
+nivolumab|옵디보|오노(일본) · BMS
+elotuzumab|엠플리시티|
+luspatercept|레블로질|
+ozanimod|제포시아|셀진(지금 BMS)
+mavacamten|캄지오스|
+deucravacitinib|소틱투|
+lisocabtagene maraleucel|브레얀지|
+idecabtagene vicleucel|아베크마|
+cladribine|류스타틴 · 마벤클라드|
+risperidone|리스페달|얀센|Risperdal
+infliximab|레미케이드|센토코(지금 존슨앤드존슨)
+bosentan|트라클리어|악텔리온(지금 존슨앤드존슨)
+darunavir|프레지스타|티보텍(지금 존슨앤드존슨)
+paliperidone|인베가||Invega
+golimumab|심퍼니|
+ustekinumab|스텔라라|
+abiraterone|자이티가|
+rilpivirine|에듀란트|
+bedaquiline|서튜러|
+canagliflozin|인보카나|미쓰비시다나베 · 얀센
+macitentan|옵서미트|악텔리온(지금 존슨앤드존슨)
+daratumumab|다잘렉스|젠맙 · 얀센
+selexipag|업트라비|악텔리온(지금 존슨앤드존슨)
+guselkumab|트렘피어|
+apalutamide|얼리다|
+amivantamab|리브리반트|
+ciltacabtagene autoleucel|카빅티|레전드 바이오텍 · 얀센
+teclistamab|텍베일리|얀센
+talquetamab|탈베이|
+methylphenidate|리탈린 · 콘서타|시바(지금 노바티스)|Ritalin
+esketamine|스프라바토|
+topiramate|토파맥스|
+galantamine|레미닐|
+enoxaparin|크렉산|
+imiglucerase|세레자임|젠자임(지금 사노피)
+irbesartan|아프로벨 · 아바프로|사노피 · BMS
+clopidogrel bisulfate|플라빅스|사노피 · BMS
+insulin glargine|란투스 · 투제오|아벤티스(지금 사노피)
+alemtuzumab|렘트라다 · 캠패스|밀레니엄 · 일렉스(지금 사노피)
+oxaliplatin|엘록사틴|사노피 신텔라보(지금 사노피)
+alglucosidase|마이오자임|젠자임(지금 사노피)
+dronedarone|멀택|
+cabazitaxel|제브타나|
+teriflunomide|오바지오|
+coagulation factor ix , fc fusion protein|알프로릭스|바이오젠(지금 사노피)
+antihemophilic factor , fc fusion protein|엘록테이트|바이오젠(지금 사노피)
+isatuximab|살클리사|
+olipudase|젠포자임|
+avalglucosidase|넥스비아자임|
+teplizumab|티지엘드|프로벤션 바이오(지금 사노피)
+nirsevimab|베이포투스|아스트라제네카 · 사노피
+nuvaxovid|뉴백소비드|노바백스
+levocetirizine|씨잘|UCB
+zolpidem|스틸녹스 · 앰비엔|
+insulin glulisine|애피드라|
+docetaxel|탁소텔|론풀랑로러(지금 사노피)
+leflunomide|아라바|
+tenofovir disoproxil|비리어드|
+adefovir dipivoxil|헵세라|
+emtricitabine + tenofovir disoproxil|트루바다|
+sofosbuvir|소발디|
+ledipasvir + sofosbuvir|하보니|
+sofosbuvir + velpatasvir|엡클루사|
+cobicistat + elvitegravir + emtricitabine + tenofovir disoproxil|스트리빌드|
+cobicistat + elvitegravir + emtricitabine + tenofovir alafenamide|젠보야|
+emtricitabine + tenofovir alafenamide|데스코비|
+bictegravir + emtricitabine + tenofovir alafenamide|빅타비|
+axicabtagene ciloleucel|예스카타|카이트(지금 길리어드)
+sacituzumab govitecan|트로델비|이뮤노메딕스(지금 길리어드)
+remdesivir|베클루리|
+lenacapavir|선렌카 · 예즈투고|
+tenofovir alafenamide|베믈리디|
+carbidopa + levodopa|시네메트|머크(MSD)
+mometasone furoate|나조넥스|쉐링플라우(지금 MSD)
+simvastatin|조코|머크(MSD)
+lovastatin|메바코|머크(MSD)
+finasteride|프로스카 · 프로페시아|머크(MSD)|Proscar
+losartan|코자|머크(MSD) · 듀폰
+alendronate|포사맥스|머크(MSD)
+mirtazapine|레메론|
+montelukast|싱귤레어|머크(MSD)
+rizatriptan|맥살트|머크(MSD)
+desloratadine|에리우스 · 클라리넥스|쉐링플라우(지금 MSD)
+ezetimibe|이지트롤 · 제티아|쉐링플라우 · 머크(MSD)
+ezetimibe + simvastatin|바이토린|쉐링플라우 · 머크(MSD)
+etonogestrel|임플라논 · 넥스플라논|
+ethinyl estradiol + etonogestrel|누바링|
+gemcitabine|젬자|
+insulin lispro|휴마로그|
+raloxifene|에비스타|
+atomoxetine|스트라테라|
+tadalafil|시알리스|아이코스 · 릴리
+pemetrexed|알림타|
+cetuximab|얼비툭스|임클론(지금 릴리) · BMS
+duloxetine|심발타|
+ramucirumab|사이람자|
+dulaglutide|트루리시티|
+ixekizumab|탈츠|
+abemaciclib|버제니오|
+baricitinib|올루미언트|인사이트 · 릴리
+galcanezumab|앰겔러티|
+tirzepatide|마운자로 · 젭바운드|
+donanemab|키썬라|
+orforglipron|파운다요|
+teriparatide|포스테오|
+fluoxetine|프로작|
+zidovudine|레트로비르|버로스웰컴(지금 GSK)
+lamivudine + zidovudine|컴비비어|글락소웰컴(지금 GSK)
+dolutegravir|티비케이|
+abacavir + dolutegravir + lamivudine|트리멕|
+dolutegravir + lamivudine|도바토|
+dolutegravir + rilpivirine|줄루카|
+maraviroc|셀센트리|화이자
+cabotegravir + rilpivirine|카베누바|
+cabotegravir|아프레튜드 · 보카브리아|
+doxazosin|카두라|화이자
+sertraline|졸로푸트|화이자
+amlodipine|노바스크|화이자
+gabapentin|뉴론틴|파크데이비스(지금 화이자)
+sildenafil|비아그라|화이자
+ziprasidone|젤독스|화이자
+fondaparinux|아릭스트라|사노피 신텔라보 · 오가논
+pregabalin|리리카|화이자
+loratadine|클라리틴|쉐링플라우
+moxifloxacin|아벨록스|
+sorafenib|넥사바|바이엘 · 오닉스
+rivaroxaban|자렐토|바이엘 · 얀센
+regorafenib|스티바가|
+radium ra-223 dichloride|조피고|
+riociguat|아뎀파스|
+larotrectinib|비트락비|록소 온콜로지 · 바이엘
+finerenone|케렌디아|
+elinzanetant|린쿠엣|
+interferon beta-1a|아보넥스 · 레비프|
+natalizumab|티사브리|바이오젠 · 엘란
+dimethyl|텍피데라|
+peginterferon beta-1a|플레그리디|
+nusinersen|스핀라자|아이오니스 · 바이오젠
+aducanumab|아두헬름|
+tofersen|칼소디|
+erlotinib|타쎄바|OSI · 제넨텍
+solifenacin|베시케어|
+enzalutamide|엑스탄디|메디베이션(지금 화이자) · 아스텔라스
+gilteritinib|조스파타|
+enfortumab vedotin|파드셉|시애틀 제네틱스(지금 화이자) · 아스텔라스
+fezolinetant|베오자|
+zolbetuximab|빌로이|
+tacrolimus|프로그랍|후지사와(지금 아스텔라스)
+roxadustat|에브렌조|파이브로젠 · 아스텔라스
+amphotericin|훈기존 · 암비솜|스퀴브(지금 BMS)|Fungizone
+insulin aspart|노보래피드|
+insulin detemir|레버미어|
+liraglutide|빅토자 · 삭센다||Victoza
+insulin aspart + insulin degludec|리조덱|
+insulin degludec|트레시바|
+semaglutide|오젬픽 · 위고비 · 리벨서스|
+eptacog|노보세븐|
+insulin degludec + liraglutide|줄토피|
+fluvoxamine|듀미록스|솔베이(지금 애브비)|Luvox
+sodium oxybate|자이렘|오펀 메디컬(지금 재즈)
+cannabidiol|에피디올렉스|GW(지금 재즈)
+cytarabine + daunorubicin|빅시오스|셀레이터(지금 재즈)
+lurbinectedin|젭젤카|파마마 · 재즈
+laronidase|알두라자임|바이오마린 · 젠자임
+galsulfase|나글라자임|
+sapropterin|쿠반|
+elosulfase|비미짐|
+vosoritide|복스조고|
+tiotropium|스피리바|
+dabigatran|프라닥사|
+linagliptin|트라젠타|
+afatinib|지오트립|
+empagliflozin|자디앙|
+nintedanib|오페브|
+telmisartan|미카르디스|
+spesolimab|스페비고|
+pramipexole|미라펙스|
+ivacaftor|칼리데코|
+elexacaftor + ivacaftor + tezacaftor|트리카프타|
+exagamglogene autotemcel|카스게비|
+suzetrigine|저나벡스|
+certolizumab pegol|심지아|
+levetiracetam|케프라|
+brivaracetam|브리비액트||Briviact
+lacosamide|빔팻|
+bimekizumab|빔젤릭스|
+aflibercept|아일리아|
+alirocumab|프랄런트|
+dupilumab|듀피젠트|
+cemiplimab|리브타요|
+glatiramer|코팍손|
+arsenic trioxide|트리세녹스|셀 테라퓨틱스(지금 테바)
+fremanezumab|아조비|
+deutetrabenazine|오스테도|
+olanzapine|자이프렉사|릴리
+quetiapine|쎄로켈|아스트라제네카|Seroquel
+capecitabine|젤로다|로슈
+orlistat|제니칼|로슈
+valganciclovir|발싸이트|로슈
+ruxolitinib|자카비|인사이트 · 노바티스
+pemigatinib|페마자이레|
+tafasitamab|민쥬비|
+hydroxyurea|하이드리아|스퀴브(지금 BMS)|Hydrea
+carvedilol|딜라트렌 · 코레그|스미스클라인비첨(지금 GSK)
+dutasteride|아보다트|GSK
+omega-3-acid ethyl esters|오마코 · 로바자|릴라이언트(뒤에 GSK) · 프로노바
+donepezil|아리셉트|
+perampanel|파이콤파|
+lenvatinib|렌비마|
+lecanemab|레켐비|에자이 · 바이오젠
+rabeprazole|파리에트|
+eribulin|할라벤|
+edoxaban|릭시아나|
+trastuzumab deruxtecan|엔허투|다이이찌산쿄 · 아스트라제네카
+datopotamab deruxtecan|다트로웨이|다이이찌산쿄 · 아스트라제네카
+olmesartan medoxomil|올메텍|산쿄(지금 다이이찌산쿄)
+patisiran|온파트로|
+givosiran|기브라리|
+lumasiran|옥슬루모|
+vutrisiran|암부트라|
+acyclovir|조비락스|버로스웰컴(지금 GSK)
+enalapril|바소텍 · 레니텍|머크(MSD)
+lifitegrast|자이드라|샤이어
+bicalutamide|카소덱스|제네카(지금 아스트라제네카)
+anastrozole|아리미덱스|제네카(지금 아스트라제네카)
+candesartan cilexetil|아타칸|아스트라 · 다케다
+treprostinil|레모둘린||Remodulin
+aripiprazole|아빌리파이|오츠카 · BMS
+tolvaptan|삼스카|
+zanubrutinib|브루킨사|
+tislelizumab|테빔브라|
+melphalan|알케란|버로스웰컴(지금 GSK)
+paroxetine|팍실 · 세로자트|스미스클라인비첨(지금 GSK)
+bupivacaine|마카인 · 엑스파렐|스털링(뒤에 호스피라)|Marcaine
+mifepristone|미프진|루셀위클라프(프랑스 1988년) · 단코|Mifeprex
+ranolazine|라넥사|CV 테라퓨틱스(뒤에 길리어드)
+bupropion + naltrexone|콘트라브|오렉시젠 · 다케다
+tapentadol|뉴신타|존슨앤드존슨(얀센)
+oxycodone|옥시콘틴|퍼듀|OxyContin
+avelumab|바벤시오|머크 KGaA · 화이자
+spikevax|스파이크박스|
+comirnaty|코미나티|비온텍 · 화이자
+lebrikizumab|엡글리스|릴리 · 알미랄
+furosemide|라식스|훽스트(지금 사노피)|Lasix
+amoxicillin + clavulanate|오구멘틴|비첨(지금 GSK)|Augmentin
+clozapine|클로자릴|산도스(지금 노바티스)
+propofol|디프리반|ICI(지금 아스트라제네카)
+goserelin|졸라덱스|ICI(지금 아스트라제네카)
+fluticasone propionate|후릭소나제 · 플로네이즈|글락소(지금 GSK)|Flonase
+cetirizine|지르텍|화이자 · UCB|Zyrtec
+palivizumab|시나지스|메드이뮨(지금 아스트라제네카)
+dorzolamide + timolol|코솝|머크(MSD)
+travoprost|트라바탄|
+latanoprost|잘라탄|파마시아 업존(지금 화이자)
+zoledronic acid|조메타 · 아클라스타|노바티스
+peginterferon alfa-2a|페가시스|로슈
+sunitinib|수텐|화이자
+lubiprostone|아미티자|수캄포 · 다케다
+bendamustine|트린다 · 심벤다|세팔론(지금 테바)|Treanda
+prasugrel|에피언트|다이이찌산쿄 · 릴리
+dalfampridine|팜피라|아코다
+sipuleucel-t|프로벤지|
+cabozantinib s-malate|카보메틱스|
+naloxegol|모벤틱|아스트라제네카
+pirfenidone|에스브리에트 · 피레스파|시오노기(일본 2008년) · 인터뮨(지금 로슈)
+tipiracil + trifluridine|론서프|
+defibrotide|데피텔리오|젠티움(뒤에 재즈)
+obeticholic acid|오칼리바|인터셉트
+edaravone|라디컷|미쓰비시다나베
+neratinib|너링스|
+prabotulinumtoxina|나보타 · 주보|대웅제약 · 에볼루스
+relugolix|오르고빅스|마이오반트 · 다케다
+efgartigimod|비브가르트|
+ublituximab|브리움비|
+epcoritamab|엡킨리|젠맙 · 애브비
+resmetirom|레즈디프라|
+testosterone|안드로겔 · 테스토겔|
+icosapent ethyl|바세파|
+levofloxacin|크라비트 · 레바퀸|다이이찌(일본 1993년) · 얀센|Levaquin
+insulin|휴물린 · 인슐린|릴리(1982년 휴물린, 동물 인슐린은 1923년)|Humulin
+ciprofloxacin|씨프로바이|바이엘
+azithromycin|지스로맥스|플리바 · 화이자
+clarithromycin|클래리시드|타이쇼 · 애보트
+ranitidine|잔탁|글락소(지금 GSK)
+cimetidine|타가메트|스미스클라인앤드프렌치(지금 GSK)
+famotidine|가스터 · 펩시드|야마노우치 · 머크(MSD)
+nifedipine|아달라트 · 프로카디아|바이엘 · 화이자
+diltiazem|헤르벤 · 카디젬|
+captopril|카프릴 · 카포텐|스퀴브(지금 BMS)
+metformin|글루코파지|리파(프랑스 1957년, 지금 머크 KGaA) · BMS
+glimepiride|아마릴|훽스트(지금 사노피)
+acarbose|글루코바이|바이엘
+warfarin|쿠마딘 · 와파린|엔도(뒤에 듀폰, BMS)
+acetaminophen|타이레놀|맥닐(지금 켄뷰)|Tylenol
+ibuprofen|부루펜 · 애드빌|부츠(영국 1969년) · 업존|Motrin
+naproxen|낙센 · 나프로신|신텍스(지금 로슈)|Naprosyn
+aspirin|아스피린|바이엘(1899년)
+diazepam|바륨|로슈|Valium
+lorazepam|아티반|와이어스(지금 화이자)
+triazolam|할시온|업존(지금 화이자)
+minoxidil|로게인 · 미녹시딜|업존(지금 화이자)
+isotretinoin|로아큐탄|로슈|Accutane
+rofecoxib|바이옥스|머크(MSD)
+rosiglitazone|아반디아|스미스클라인비첨(지금 GSK)
+cerivastatin|바이콜|바이엘
+phentermine|아디펙스 · 디에타민|
+sibutramine|리덕틸 · 메리디아|크놀(지금 애브비)
+lorcaserin|벨빅|아레나 · 에자이
+phentermine + topiramate|큐시미아|비버스
+vardenafil|레비트라|바이엘 · GSK
+tamsulosin|하루날 · 플로맥스|야마노우치(지금 아스텔라스) · 베링거인겔하임
+ketoconazole|니조랄|얀센
+itraconazole|스포라녹스|얀센
+terbinafine|라미실|산도스(지금 노바티스)
+cisplatin|플라티놀|BMS
+carboplatin|파라플라틴|BMS
+doxorubicin|아드리아마이신|아드리아(지금 화이자)
+letrozole|페마라|노바티스
+interferon beta-1b|베타페론|카이론 · 베를렉스(지금 바이엘)
+glucagon|글루카곤 · 바크시미|릴리
+ritonavir|노비르|애보트(지금 애브비)
+nelfinavir|비라셉트|아구론(지금 화이자)
+saquinavir|인비라제|로슈
+penicillin g benzathine|바이실린|와이어스(지금 화이자)
+vancomycin|반코신|릴리
+loperamide|로페린 · 이모디움|얀센
+haloperidol|할돌|얀센
+fentanyl|듀로제식|얀센
+lithium carbonate|리튬|
+levonorgestrel|미레나 · 노레보|
+drospirenone + ethinyl estradiol|야즈 · 야스민|바이엘
+ferric carboxymaltose|페린젝트|비포(지금 CSL)
+sevelamer|레나젤|겔텍스 · 젠자임(지금 사노피)
+mirabegron|베타미가|아스텔라스
+febuxostat|유로릭 · 페브릭|데이진 · 다케다
+cenobamate|엑스코프리|SK바이오팜
+lasmiditan|레이보우|
+eptinezumab|바이엡티|룬드벡
+lemborexant|데이비고|에자이
+vonoprazan|다케캡 · 보신티|다케다(일본 2014년)
+lazertinib|렉라자 · 라즈클루즈|유한양행 · 얀센
+tapinarof|비타마|더마반트(지금 오가논)
+risedronate|악토넬|P&G · 아벤티스
+ibandronate|본비바 · 보니바|로슈 · GSK

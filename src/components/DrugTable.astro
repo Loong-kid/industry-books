@@ -1,0 +1,183 @@
+---
+// 의약품 표. 자료가 커서(약 1MB) 페이지에 박지 않고 public/data/drugs.json 을 받아 그린다. 만드는 법은 scripts/drugs/build.py
+import '../styles/spec-table.css';
+import info from '../data/drugs-meta.json';
+const src = `${import.meta.env.BASE_URL}data/drugs.json?v=${info.asOf}-${info.n}-${info.eff}`;
+---
+<div class="spec-t drug-t" data-src={src}>
+  <div class="spec-bar">
+    <input type="search" placeholder="약 · 성분 · 병 · 회사 찾기" aria-label="의약품 찾기" data-q />
+    <div class="spec-ms" data-ms="kind" data-name="종류"></div>
+    <div class="spec-ms" data-ms="area" data-name="치료 영역"></div>
+    <div class="spec-ms" data-ms="co" data-name="회사"></div>
+    <div class="spec-ms" data-ms="form" data-name="형태"></div>
+    <div class="spec-ms" data-ms="st" data-name="상태"></div>
+    <div class="spec-ms" data-ms="has" data-name="자료"></div>
+    <select aria-label="보는 열" data-vw></select>
+    <button type="button" data-full>넓게 보기</button>
+  </div>
+  <p class="spec-n" data-n aria-live="polite">자료를 불러오는 중</p>
+  <div class="spec-scroll" tabindex="0" role="region" aria-label="의약품 표. 가로와 세로로 밀어서 본다">
+    <table><thead></thead><tbody></tbody></table>
+    <button type="button" class="drug-more" data-more hidden></button>
+  </div>
+  <p class="spec-k">제목을 누르면 그 열로 줄을 세우고, 한 번 더 누르면 거꾸로, 세 번째에는 처음 순서(기록된 매출이 큰 약부터, 그다음은 최근 승인부터)로 돌아간다. 이름을 누르면 모든 항목과 연도별 매출, 출처가 나온다. 빈칸(—)은 자료에서 확인하지 못했다는 뜻이다.</p>
+  <noscript><p>이 표는 자바스크립트를 켜야 보인다.</p></noscript>
+  <dialog class="spec-d"><button type="button" class="spec-x">닫기</button><div></div></dialog>
+</div>
+<style is:global>
+  .drug-t tbody th small { display: block; font-weight: 400; font-size: .76rem; line-height: 1.4; color: var(--ink-3); }
+  .drug-t td.k > span { display: inline-block; padding: 0 .4rem; border: 1px solid var(--line); border-radius: 4px; white-space: nowrap; }
+  .drug-t td.k > span.b { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .drug-t td.k > span.m { border: 1px dashed var(--ink-2); }
+  .drug-t td.e { min-width: 15rem; max-width: 20rem; }
+  .drug-t td.t { min-width: 9rem; }
+  .drug-t td.w, .drug-t td.w > span { max-width: none; white-space: nowrap; }
+  .drug-t .drug-more { position: sticky; left: 0; display: block; width: 100%; padding: .7rem; font: inherit; font-size: .87rem; color: var(--accent); background: var(--surface); border: 0; cursor: pointer; }
+  .drug-t .drug-more[hidden] { display: none; }
+  .drug-t .spec-d h4 small { display: block; margin-top: .2rem; font-size: .85rem; font-weight: 400; color: var(--ink-3); }
+  .drug-t .spec-d h5 { margin: 1.3rem 0 .5rem; font-size: .92rem; }
+  .drug-t .spec-d p { margin: .4rem 0; font-size: .85rem; line-height: 1.6; color: var(--ink-2); }
+  .drug-bars { display: flex; align-items: flex-end; gap: 2px; height: 7.5rem; padding-top: 1.2rem; border-bottom: 1px solid var(--line); }
+  .drug-bars > div { position: relative; flex: 1 1 0; min-width: 0; max-width: 2.6rem; height: 100%; display: flex; align-items: flex-end; }
+  .drug-bars i { display: block; width: 100%; min-height: 1px; background: var(--accent); opacity: .55; border-radius: 4px 4px 0 0; }
+  .drug-bars > div.pk i { opacity: 1; }
+  .drug-bars > div:hover i, .drug-bars > div:focus-visible i { outline: 2px solid var(--ink-2); }
+  .drug-bars b { position: absolute; left: 50%; transform: translate(-50%, -100%); padding-bottom: .15rem; font-size: .74rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .drug-bars b.l { left: 0; transform: translate(0, -100%); }
+  .drug-bars b.r { left: auto; right: 0; transform: translate(0, -100%); }
+  .drug-yrs { display: flex; justify-content: space-between; margin-top: .2rem; font-size: .74rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  @media (max-width: 600px) { .drug-t .spec-bar > input { flex: 1 1 100%; } .drug-t td.e { min-width: 12.5rem; max-width: 13rem; } }
+  @media (min-width: 601px) { .drug-t tr > :first-child { min-width: 11rem; max-width: 13rem; } }
+</style>
+<script>
+  type Sale = [[number, number][], number, number, string, string, string, string[] | ''];
+  type Row = [string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, string, number | '', number[] | '', string[] | '', Sale | '', string[], string, string[], string, number | ''];
+  const root = document.querySelector<HTMLElement>('.drug-t')!;
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  // 백만 달러 -> 억 달러
+  const usd = (m: number) => { const v = m / 100; return `${v >= 10 ? Math.round(v).toLocaleString('ko-KR') : v >= 0.1 ? +v.toFixed(1) : +v.toFixed(2)}억`; };
+  const near = (s: Sale) => { const a = s[0], i = a.findIndex((x) => x[0] === s[1]), lo = Math.max(0, Math.min(i - 1, a.length - 4)); return a.slice(lo, lo + 4); };
+  const VER = ['유의', '비열등', '일부', '실패'];
+  const verdict = (v: number[] | '') => v ? v.map((n, i) => n ? `${VER[i]} ${n}` : '').filter(Boolean).join(' · ') : '';
+  const FLAG: Record<string, string> = { a: '최고 해 바로 앞이나 뒤에 매출을 확인하지 못한 해가 있어, 실제 최고 매출은 다른 해였을 수 있다.', b: '가장 최근 해가 가장 높다. 아직 오르는 중일 수 있다.', c: '이 뒤로는 회사가 따로 밝힌 매출을 찾지 못했다. 매출이 없어졌다는 뜻이 아니다.' };
+  type Col = { l: string; get: (r: Row) => string; key?: (r: Row) => string | number; cls?: string; num?: boolean; html?: (r: Row) => string };
+  let AREA: Record<string, string> = {};
+  const day = (i: number): Col['get'] => (r) => String(r[i]);
+  const C: Record<string, Col> = {
+    name: { l: '이름', get: (r) => r[0] },
+    kind: { l: '종류', get: (r) => r[4], cls: 'k', html: (r) => `<span class="${r[4] === '바이오' ? 'b' : r[4] === '사이' ? 'm' : ''}">${r[4]}</span>` },
+    form: { l: '형태', get: (r) => r[5] }, route: { l: '쓰는 법', get: (r) => r[6], cls: 't' },
+    area: { l: '치료 영역', get: (r) => AREA[r[7]] }, use: { l: '어디에 쓰나', get: (r) => r[8], cls: 't' }, how: { l: '어떻게 듣나', get: (r) => r[9], cls: 'e' },
+    en: { l: '주성분(영문)', get: (r) => r[2] || (r[5] === '백신' ? '' : r[0]), cls: 't' }, ko: { l: '주성분', get: (r) => r[1], cls: 't' },
+    co: { l: '회사', get: (r) => r[10] }, org: { l: '처음 낸 회사', get: (r) => r[11] || r[10], cls: 't' },
+    first: { l: '첫 승인', get: day(12) }, us: { l: '미국', get: day(13) }, eu: { l: '유럽', get: day(14) }, kr: { l: '한국(국산 신약)', get: day(15) },
+    st: { l: '상태', get: (r) => r[16] },
+    p1: { l: '1상 완료', get: day(18) }, p2: { l: '2상 완료', get: day(19) }, p3: { l: '3상 완료', get: day(20) },
+    start: { l: '첫 임상', get: day(21) }, yrs: { l: '승인까지', get: (r) => r[22] === '' ? '' : `${r[22]}년`, key: (r) => r[22] === '' ? '' : +r[22], num: true },
+    ver: { l: '3상 판정', get: (r) => verdict(r[23]), key: (r) => r[23] ? r[23].reduce((a, b) => a + b, 0) : '' },
+    eff: { l: '치료 효과(대표 시험)', get: (r) => r[24] ? r[24][1] : '', cls: 'e' }, trial: { l: '시험', get: (r) => r[24] ? r[24][0] : '' },
+    pk: { l: '최고 매출', get: (r) => r[25] ? `${usd(r[25][2])} 달러` : '', key: (r) => r[25] ? r[25][2] : '', num: true },
+    py: { l: '최고 해', get: (r) => r[25] ? String(r[25][1]) : '', key: (r) => r[25] ? r[25][1] : '', num: true },
+    near: { l: '최고 해 앞뒤(억 달러)', get: (r) => r[25] ? near(r[25]).map(([y, v]) => `${y}년 ${usd(v).slice(0, -1)}`).join(' · ') : '', key: (r) => r[25] ? r[25][2] : '', cls: 'w' },
+    ls: { l: '최근 해', get: (r) => { if (!r[25]) return ''; const a = r[25][0].at(-1)!; return `${a[0]}년 ${usd(a[1])}`; }, key: (r) => r[25] ? r[25][0].at(-1)![1] : '', num: true },
+    gen: { l: '복제약', get: (r) => r[17].includes('g') ? '있음' : '' },
+  };
+  const V: [string, string, string[]][] = [
+    ['main', '한눈에', ['name', 'kind', 'area', 'use', 'co', 'first', 'eff', 'pk', 'py', 'st']],
+    ['how', '성분과 원리', ['name', 'en', 'kind', 'form', 'route', 'use', 'how']],
+    ['trial', '임상과 승인', ['name', 'start', 'p1', 'p2', 'p3', 'us', 'eu', 'kr', 'yrs', 'ver']],
+    ['eff', '치료 효과', ['name', 'eff', 'use', 'trial', 'ver']],
+    ['sale', '매출', ['name', 'co', 'pk', 'py', 'near', 'ls', 'gen', 'area']],
+    ['co', '회사', ['name', 'org', 'co', 'first', 'kind', 'area', 'st', 'gen']],
+  ];
+  const NUMF = new Set(['pk', 'py', 'ls', 'yrs', 'ver', 'near']);
+  const HAS: [string, (r: Row) => boolean][] = [['치료 효과', (r) => !!r[24]], ['매출', (r) => !!r[25]], ['임상 완료 달', (r) => !!(r[18] || r[19] || r[20])], ['국산 신약', (r) => !!r[30]], ['희귀의약품', (r) => r[17].includes('o')], ['우선심사', (r) => r[17].includes('p')], ['복제약 있음', (r) => r[17].includes('g')]];
+  const link = (u: string, t: string) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+  const fda = (n: string) => link(`https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=${n.replace(/\D/g, '')}`, n);
+  const nct = (n: string) => n ? link(`https://clinicaltrials.gov/study/${n}`, n) : '';
+  const effSrc = (e: string[]) => e[2] === 'L' ? `FDA 라벨 14절(${fda(e[3])})` : e[2] === 'P' ? link(`https://pubmed.ncbi.nlm.nih.gov/${e[3]}/`, `논문 초록(PubMed ${e[3]})`) : link(e[3], '국내 보도');
+  function bars(s: Sale) {
+    const a = s[0], y0 = a[0][0], y1 = a.at(-1)![0], m = new Map(a), top = s[2]; let h = '';
+    for (let y = y0; y <= y1; y++) { const v = m.get(y); h += `<div class="${y === s[1] ? 'pk' : ''}"${v === undefined ? ` title="${y}년 자료 없음"` : ` title="${y}년 ${usd(v)} 달러"`}>${v === undefined ? '' : `<i style="height:${Math.max(0.5, v / top * 100)}%"></i>`}${y === s[1] ? `<b class="${y1 > y0 && (y - y0) / (y1 - y0) < 0.25 ? 'l' : y1 > y0 && (y - y0) / (y1 - y0) > 0.75 ? 'r' : ''}" style="top:0">${y}년 ${usd(v!)} 달러</b>` : ''}</div>`; }
+    return `<h5>해마다 매출</h5><div class="drug-bars" role="img" aria-label="${y0}년부터 ${y1}년까지 매출. 가장 높은 해는 ${s[1]}년 ${usd(s[2])} 달러">${h}</div><div class="drug-yrs"><span>${y0}</span>${y1 > y0 ? `<span>${y1}</span>` : ''}</div><p>${a.map(([y, v]) => `${y}년 ${usd(v)}`).join(' · ')} (달러)</p>${s[3] ? `<p>${FLAG[s[3]]}</p>` : ''}<p>${s[4] ? `${esc(s[4])}${/[가-힣]$/.test(s[4]) && (s[4].charCodeAt(s[4].length - 1) - 0xac00) % 28 ? '이' : '가'} 밝힌 값` : '회사가 밝힌 값'}${s[5] ? `. ${esc(s[5])} 매출이 함께 들어 있다` : ''}.${s[6] ? ` ${s[6][0]}년은 ${link(s[6][2], s[6][1])}에서 읽었다.` : ''}</p>`;
+  }
+  function detail(r: Row) {
+    const L: [string, string][] = [];
+    const add = (k: string, v: string) => { if (v) L.push([k, v]); };
+    add('주성분', esc(r[1]) + (r[2] ? ` (${esc(r[2])})` : '')); add('종류', `${r[4]} · ${esc(r[5])}`); add('쓰는 법', esc(r[6])); add('치료 영역', esc(AREA[r[7]])); add('어디에 쓰나', esc(r[8])); add('어떻게 듣나', esc(r[9]));
+    if (r[24]) add('치료 효과', `${esc(r[24][1])}<br><small>${esc(r[24][0])} · ${effSrc(r[24])}</small>`);
+    add('회사', esc(r[10])); add('처음 낸 회사', esc(r[11])); add('첫 승인', r[12]); add('미국', r[13]); add('유럽', r[14]); add('한국', r[15] ? `${r[15]} · 국산 신약 ${r[30]}호` : '');
+    add('첫 임상', r[21] ? `${r[21]} 시작 · 승인까지 ${r[22]}년` : ''); (['1상', '2상', '3상'] as const).forEach((n, i) => add(`${n} 완료`, r[18 + i] ? `${r[18 + i]} · ${nct(r[28][i])}` : ''));
+    add('3상 판정', verdict(r[23]) ? `${verdict(r[23])} <small>(승인 뒤 시험까지 모두, 1차 지표 기준)</small>` : '');
+    add('상태', r[16]); add('심사', [r[17].includes('p') ? '우선심사' : '', r[17].includes('o') ? '희귀의약품' : ''].filter(Boolean).join(' · ')); add('복제약', r[17].includes('g') ? '있음' : '');
+    add('같은 성분의 다른 상품', esc(r[26].join(' · '))); add('FDA 허가 번호', r[27] ? fda(r[27]) : ''); add('ATC 분류', esc(r[29]));
+    return `<h4>${esc(r[0])}<small>${esc([r[3], r[1]].filter(Boolean).join(' · '))}</small></h4><dl>${L.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${r[25] ? bars(r[25]) : ''}`;
+  }
+  fetch(root.dataset.src!).then((x) => { if (!x.ok) throw new Error(String(x.status)); return x.json(); }).then((doc: { rows: Row[]; area: Record<string, string> }) => {
+    AREA = doc.area;
+    const rows = doc.rows, val = (r: Row) => r[25] ? r[25][2] : -1;
+    const home = [...rows].sort((a, b) => val(b) - val(a) || b[12].localeCompare(a[12]));
+    const hay = new Map(rows.map((r) => [r, [r[0], r[1], r[2], r[3], r[5], r[8], r[9], r[10], r[11], AREA[r[7]], r[24] ? r[24][0] : '', ...r[26]].join('\n').toLowerCase()]));
+    const q = $<HTMLInputElement>('[data-q]'), vw = $<HTMLSelectElement>('[data-vw]'), dlg = $<HTMLDialogElement>('dialog'), more = $<HTMLButtonElement>('[data-more]');
+    let sort = '', dir = 1, lim = 200, cur: Row[] = [];
+    const coN = new Map<string, number>(); rows.forEach((r) => coN.set(r[10], (coN.get(r[10]) ?? 0) + 1));
+    const OF: Record<string, (r: Row) => string[]> = { kind: (r) => [r[4]], area: (r) => [AREA[r[7]]], co: (r) => [(coN.get(r[10]) ?? 0) >= 5 && r[10] ? r[10] : '그 밖의 회사'], form: (r) => [r[5]], st: (r) => [r[16]], has: (r) => HAS.filter(([, f]) => f(r)).map(([n]) => n) };
+    const picks = [...root.querySelectorAll<HTMLElement>('[data-ms]')].map((box) => {
+      const id = box.dataset.ms!, name = box.dataset.name!, of = OF[id], on = new Set<string>(), m = new Map<string, number>();
+      rows.forEach((r) => of(r).forEach((x) => m.set(x, (m.get(x) ?? 0) + 1)));
+      const list = [...m].sort((a, b) => +(a[0] === '그 밖의 회사') - +(b[0] === '그 밖의 회사') || b[1] - a[1]);
+      box.innerHTML = `<button type="button" aria-expanded="false"><span>${name} 모두</span></button><div class="spec-pop" role="group" aria-label="${name} 고르기" hidden><div>${list.map(([n, k]) => `<label><input type="checkbox" value="${esc(n)}"><span>${esc(n)}</span><small>${k}</small></label>`).join('')}</div><p><button type="button" data-clear disabled>선택 지우기</button><button type="button" data-done>닫기</button></p></div>`;
+      const b = box.querySelector('button')!, pop = box.querySelector<HTMLElement>('.spec-pop')!, clear = box.querySelector<HTMLButtonElement>('[data-clear]')!;
+      const open = (v: boolean) => { pop.hidden = !v; b.setAttribute('aria-expanded', String(v)); if (v) { pop.style.left = '0'; const c = pop.getBoundingClientRect(), W = document.documentElement.clientWidth; pop.style.left = `${Math.max(8 - c.left, Math.min(0, W - 8 - c.right))}px`; } };
+      const sync = () => { const a = [...on]; b.firstElementChild!.textContent = !a.length ? `${name} 모두` : a.length === 1 ? a[0] : `${a[0]} 외 ${a.length - 1}`; b.classList.toggle('on', !!a.length); b.setAttribute('aria-label', a.length ? `${name}: ${a.join(', ')}` : `${name} 모두`); clear.disabled = !a.length; draw(true); };
+      b.addEventListener('click', () => open(pop.hidden));
+      pop.addEventListener('change', (e) => { const c = e.target as HTMLInputElement; if (c.checked) on.add(c.value); else on.delete(c.value); sync(); });
+      clear.addEventListener('click', () => { on.clear(); pop.querySelectorAll('input').forEach((c) => (c.checked = false)); sync(); b.focus(); open(true); });
+      box.querySelector('[data-done]')!.addEventListener('click', () => { open(false); b.focus(); });
+      box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { e.stopPropagation(); open(false); b.focus(); } });
+      document.addEventListener('pointerdown', (e) => { if (!pop.hidden && !box.contains(e.target as Node)) open(false); });
+      box.addEventListener('focusout', (e) => { const t = (e as FocusEvent).relatedTarget as Node | null; if (t && !box.contains(t)) open(false); });
+      return { on, of, all: id === 'has' }; // 자료는 고른 것을 모두 갖춘 약만
+    });
+    V.forEach(([id, l]) => vw.add(new Option(l, id)));
+    const ix = new Map(rows.map((r, i) => [r, i]));
+    const cell = (r: Row, id: string, k: number) => {
+      const c = C[id], x = c.get(r);
+      if (!k) return `<th scope="row"><button type="button" data-r="${ix.get(r)}">${esc(r[0])}</button><small>${esc([r[3], r[1]].filter(Boolean).join(' · '))}</small></th>`;
+      const nw = c.num || /^\d{4}(-\d\d){0,2}$/.test(x) || (!c.cls && x.length < 14);
+      return `<td class="${c.num ? 'r ' : ''}${nw ? 'nw ' : ''}${c.cls ?? ''}"${x.length > 40 ? ` title="${esc(x)}"` : ''}>${c.html ? c.html(r) : `<span>${esc(x) || '—'}</span>`}</td>`;
+    };
+    function body(reset: boolean) {
+      const cols = V.find((v) => v[0] === vw.value)![2];
+      $('tbody').innerHTML = cur.slice(0, lim).map((r) => `<tr>${cols.map((id, k) => cell(r, id, k)).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}">맞는 약이 없다. 다른 이름이나 성분으로 찾아 보자.</td></tr>`;
+      more.hidden = cur.length <= lim; more.textContent = `${Math.min(300, cur.length - lim).toLocaleString('ko-KR')}개 더 보기`;
+      if (reset) $('.spec-scroll').scrollTop = 0;
+    }
+    function draw(reset = false) {
+      const cols = V.find((v) => v[0] === vw.value)![2], w = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      if (sort && !cols.includes(sort)) { sort = ''; }
+      cur = home.filter((r) => picks.every((p) => !p.on.size || (p.all ? [...p.on].every((x) => p.of(r).includes(x)) : p.of(r).some((x) => p.on.has(x)))) && w.every((x) => hay.get(r)!.includes(x)));
+      if (sort) { const c = C[sort], K = new Map(cur.map((r) => [r, c.key ? c.key(r) : c.get(r)])); cur.sort((a, b) => { const x = K.get(a)!, y = K.get(b)!; if (x === '' || y === '') return +(x === '') - +(y === ''); return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'ko', { numeric: true })) * dir; }); }
+      $('thead').innerHTML = `<tr>${cols.map((id) => `<th scope="col" class="${C[id].num ? 'r' : ''}" aria-sort="${id === sort ? (dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-s="${id}">${C[id].l}${id === sort ? (dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr>`;
+      lim = 200; body(reset);
+      $('[data-n]').textContent = `${cur.length.toLocaleString('ko-KR')}개 / 모두 ${rows.length.toLocaleString('ko-KR')}개`;
+    }
+    root.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-s],[data-r],[data-full],[data-more],.spec-x'); if (!b) return;
+      if (b.dataset.s) {
+        const id = b.dataset.s, first = NUMF.has(id) ? -1 : 1;
+        if (id !== sort) { sort = id; dir = first; } else if (dir === first) dir = -first; else sort = '';
+        draw(true); $(`[data-s="${id}"]`).focus({ preventScroll: true });
+      } else if (b.dataset.r) { dlg.querySelector('div')!.innerHTML = detail(rows[+b.dataset.r]); dlg.showModal(); dlg.scrollTop = 0; }
+      else if (b === more) { lim += 300; body(false); }
+      else if (b.classList.contains('spec-x')) dlg.close();
+      else { const on = root.classList.toggle('full'); b.textContent = on ? '돌아가기' : '넓게 보기'; document.documentElement.style.overflow = on ? 'hidden' : ''; }
+    });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !dlg.open && root.classList.contains('full')) $<HTMLButtonElement>('[data-full]').click(); });
+    let tm = 0; q.addEventListener('input', () => { clearTimeout(tm); tm = window.setTimeout(() => draw(true), 90); });
+    vw.addEventListener('change', () => { draw(); $('.spec-scroll').scrollLeft = 0; }); draw();
+  }).catch(() => { $('[data-n]').textContent = '자료를 불러오지 못했다. 새로 고침해 보자.'; });
+</script>

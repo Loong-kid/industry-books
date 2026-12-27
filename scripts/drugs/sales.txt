@@ -1,0 +1,71 @@
+# 대시보드 자료(회사 보고서에서 자동으로 읽은 값)에 없는 옛 매출. 회사 보고서 원본 표에서 직접 읽었다. 단위는 백만(통화)
+# @ 출처 번호 | 이름 | 주소 | 통화를 달러로 바꾸는 환율(해=환율) | 회사
+@pfe|화이자 2006 재무 보고서|https://s206.q4cdn.com/795948973/files/doc_financials/2006/AR/financial2006.pdf||화이자
+@gsk|GSK 2006 연차보고서(파운드를 보고서의 그해 평균 환율로 바꿈)|https://www.gsk.com/media/8049/annual-report-2006.pdf|2004=1.83,2005=1.82,2006=1.85|GSK
+@az11|아스트라제네카 2012 연간 실적 발표|https://www.investegate.co.uk/announcement/rns/astrazeneca--azn/final-results/2966169||아스트라제네카
+@az00|아스트라제네카 2000 연차보고서|https://ddd.uab.cat/pub/infanu/40172/iaASTZENa2000ieng.pdf||아스트라제네카
+@jnj|존슨앤드존슨 2016 연차보고서|https://ddd.uab.cat/pub/infanu/46832/iaJNJa2016ieng.pdf||존슨앤드존슨
+@sny09|사노피 2009 연간 실적 발표(유로를 그해 평균 환율로 바꿈)|https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2010/02/FCECO014787_20100210.pdf|2009=1.39|사노피
+@sny14|사노피 2014 연간 실적 발표(유로를 그해 평균 환율로 바꿈)|https://echanges.dila.gouv.fr/OPENDATA/AMF/CNS/2015/02/FCCNS132129_20150205.pdf|2014=1.33|사노피
+@mrna|모더나 2022 연간 실적 발표|https://www.newswire.com/news/moderna-reports-fourth-quarter-and-fiscal-year-2022-financial-results-and||모더나
+@nvs|노바티스 2010 연간 실적 발표|https://www.globenewswire.com/news-release/2011/01/27/1878463/0/en/Innovation-drives-Novartis-to-double-digit-growth-for-2010.html||노바티스
+@lly|일라이 릴리 2010 · 2011 사업보고서|https://www.sec.gov/Archives/edgar/data/0000059478/000119312512078393/d266023d10k.htm||일라이 릴리
+@mrk|머크 2005 사업보고서|https://www.sec.gov/Archives/edgar/data/0000064978/000095012306003031/y18212exv13.htm||머크(MSD)
+atorvastatin|pfe|2004=10862,2005=12187,2006=12886
+amlodipine|pfe|2004=4463,2005=4706,2006=4866
+sertraline|pfe|2004=3361,2005=3256,2006=2110
+celecoxib|pfe|2004=3302,2005=1730,2006=2039
+azithromycin|pfe|2004=1851,2005=2025,2006=638
+gabapentin|pfe|2004=2723,2005=639,2006=496
+sildenafil|pfe|2004=1678,2005=1645,2006=1657
+doxazosin|pfe|2004=628,2005=586,2006=538
+pregabalin|pfe|2005=291,2006=1156
+ziprasidone|pfe|2004=467,2005=589,2006=758
+alprazolam|pfe|2004=378,2005=409,2006=316
+eletriptan|pfe|2004=169,2005=233,2006=286
+linezolid|pfe|2004=463,2005=618,2006=782
+voriconazole|pfe|2004=287,2005=397,2006=515
+fluconazole|pfe|2004=945,2005=498,2006=435
+tolterodine|pfe|2004=904,2005=988,2006=1100
+irinotecan|pfe|2004=554,2005=910,2006=903
+exemestane|pfe|2004=143,2005=247,2006=320
+epirubicin|pfe|2004=344,2005=367,2006=312
+latanoprost|pfe|2004=1227,2005=1372,2006=1453
+somatropin|pfe|2004=736,2005=808,2006=795
+fluticasone propionate + salmeterol|gsk|2004=2441,2005=3003,2006=3313
+salmeterol|gsk|2004=349,2005=330,2006=291
+fluticasone propionate|gsk|2004=1196,2005=1294,2006=970
+paroxetine|gsk|2004=1063,2005=615,2006=620
+bupropion|gsk|2004=751,2005=739,2006=900
+sumatriptan|gsk|2004=682,2005=697,2006=711
+lamotrigine|gsk|2004=677,2005=849,2006=996
+ropinirole|gsk|2004=116,2005=156,2006=268
+lamivudine + zidovudine|gsk|2004=570,2005=583,2006=528
+abacavir + lamivudine + zidovudine|gsk|2004=322,2005=303,2006=268
+abacavir|gsk|2004=155,2005=136,2006=117
+valacyclovir|gsk|2004=571,2005=695,2006=845
+acyclovir|gsk|2004=147,2005=131,2006=120
+rosiglitazone|gsk|2004=892,2005=1154,2006=1399
+carvedilol|gsk|2004=432,2005=573,2006=779
+dutasteride|gsk|2004=64,2005=129,2006=216
+amoxicillin + clavulanate|gsk|2004=708,2005=666,2006=570
+ondansetron|gsk|2004=763,2005=837,2006=847
+topotecan|gsk|2004=99,2005=99,2006=113
+ranitidine|gsk|2004=273,2005=244,2006=232
+rosuvastatin|az11|2011=6622,2012=6253
+quetiapine|az11|2011=5828,2012=2803
+esomeprazole|az11|2011=4429,2012=3944
+candesartan cilexetil|az11|2011=1450,2012=1009
+budesonide + formoterol|az11|2011=3148,2012=3194
+omeprazole|az00|1998=4799,1999=5909,2000=6260
+lisinopril|az00|1999=1221,2000=1188
+infliximab|jnj|2014=6868,2015=6561,2016=6966
+enoxaparin|sny09|2009=3043
+docetaxel|sny09|2009=2177
+insulin glargine|sny14|2014=6344
+spikevax|mrna|2021=17700,2022=18400
+valsartan|nvs|2009=6013,2010=6053
+olanzapine|lly|2010=5026,2011=4622
+simvastatin|mrk|2003=5011,2004=5197,2005=4382
+alendronate|mrk|2005=3191
+rofecoxib|mrk|2003=2549

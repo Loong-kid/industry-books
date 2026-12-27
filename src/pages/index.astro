@@ -6,6 +6,7 @@ import { books } from '../data/books';
 import cpuSpec from '../data/specs/cpu.json';
 import gpuSpec from '../data/specs/gpu.json';
 import aiSpec from '../data/specs/gpuai.json';
+import drugMeta from '../data/drugs-meta.json';
 const base = import.meta.env.BASE_URL;
 const all = await getCollection('chapters');
 const shelves = [...new Set(books.map((b) => b.shelf))];
@@ -66,6 +67,14 @@ const stats = Object.fromEntries(books.map((b) => {
                   <h3>반도체 제품 리스트</h3>
                   <p class="sub">CPU · GPU 탭에서 실제 제품의 사양 · 공정 · 전력 · 값을 찾아 견준다</p>
                   <p class="meta">CPU {cpuSpec.rows.length}개 · GPU {gpuSpec.rows.length}개 · AI 가속기 {aiSpec.rows.length}개</p>
+                </a>
+              )}
+              {sh === '바이오' && (
+                <a class="book-card" href={`${base}drugs/`}>
+                  <span class="eyebrow">비교표</span>
+                  <h3>의약품 표</h3>
+                  <p class="sub">미국 · 유럽 승인 약과 국산 신약의 성분 · 회사 · 임상 · 치료 효과 · 매출을 찾아 견준다</p>
+                  <p class="meta">약 {drugMeta.n.toLocaleString('ko-KR')}가지 · 치료 효과 {drugMeta.eff} · 매출 {drugMeta.sales}</p>
                 </a>
               )}
               {g.main.map(card)}

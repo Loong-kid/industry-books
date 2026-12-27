@@ -1,0 +1,420 @@
+# 성분 키 | 시험 | 결과 한 줄 | L: FDA 라벨 14절, P: PubMed 초록 | 번호
+pembrolizumab|KEYNOTE-024|PD-L1 이 많은 폐암 1차 치료에서 생존 기간 중앙값 30.0개월, 항암제 14.2개월|L|BLA125514
+adalimumab|DE019|류마티스 관절염에서 증상이 20% 넘게 나아진 환자 63%, 위약 30%(24주)|L|BLA125057
+nirmatrelvir + ritonavir|EPIC-HR|고위험 코로나19 환자의 입원 · 사망 0.9%, 위약 6.5%|L|NDA217188
+dupilumab|SOLO 1|아토피에서 피부가 거의 깨끗해진 환자 38%, 위약 10%(16주)|L|BLA761055
+risankizumab|UltIMMa-1|건선 병변이 90% 넘게 줄어든 환자 75%, 위약 5%(16주)|L|BLA761105
+apixaban|ARISTOTLE|심방세동 환자의 뇌졸중 · 색전 한 해 1.27%, 와파린 1.60%|L|NDA202155
+daratumumab|MAIA|새로 진단된 골수종에서 병이 진행하지 않은 기간 61.9개월, 뺀 군 34.4개월|L|BLA761036
+bictegravir + emtricitabine + tenofovir alafenamide|1489 시험|HIV 가 억제된 환자 92%, 비교 약(돌루테그라비르 복합제) 93%(48주)|P|28867497
+ledipasvir + sofosbuvir|ION-1|C형 간염 1형 환자의 99%가 완치(12주 복용)|L|NDA205834
+lenalidomide|FIRST(MM-020)|골수종에서 병이 진행하지 않은 기간 25.5개월, 비교 요법 21.2개월|L|NDA021880
+atorvastatin|CARDS|당뇨병 환자의 주요 심혈관 사건 위험 37% 감소(위약 대비)|L|NDA020702
+ustekinumab|PHOENIX 1|건선 병변이 75% 넘게 줄어든 환자 67.1%, 위약 3.1%(12주)|P|18486739
+elexacaftor + ivacaftor + tezacaftor|445-102 시험|낭성섬유증 환자의 폐활량 지표가 위약보다 14.3%p 높아졌다(24주)|L|NDA212273
+sofosbuvir|NEUTRINO|C형 간염 환자의 90%가 완치(12주, 병용)|L|NDA204671
+nivolumab|CheckMate 067|진행성 흑색종에서 생존 기간 중앙값 36.9개월, 이필리무맙 19.9개월|L|BLA125554
+empagliflozin|EMPA-REG OUTCOME|심장병이 있는 당뇨병 환자의 심혈관 사망 위험 38% 감소(위험비 0.62)|L|NDA204629
+gardasil|FUTURE II|HPV 16 · 18형으로 생기는 자궁경부 전암 병변을 98% 막았다|P|17494925
+ocrelizumab|OPERA I|다발성 경화증 재발 한 해 0.156회, 인터페론 0.292회|L|BLA761053
+dapagliflozin|DAPA-HF|심부전 악화 · 심혈관 사망 위험 26% 감소(위험비 0.74)|L|NDA202293
+upadacitinib|SELECT-COMPARE|류마티스 관절염에서 증상이 20% 넘게 나아진 환자 71%, 위약 36%(12주)|L|NDA211675
+fluticasone propionate + salmeterol|TORCH|COPD 급성 악화 한 해 0.85회, 위약 1.13회|P|17314337
+sacubitril + valsartan|PARADIGM-HF|심혈관 사망 · 심부전 입원 21.8%, 에날라프릴 26.5%|L|NDA207620
+prevnar 13|CAPiTA|65세 이상에서 백신 유형 폐렴을 45.6% 막았다|P|25785969
+rituximab|GELA LNH98-5|고령 거대 B세포 림프종에서 암이 모두 사라진 환자 76%, 항암제만 63%|P|11807147
+dulaglutide|REWIND|당뇨병 환자의 주요 심혈관 사건 위험 12% 감소(위험비 0.88)|L|BLA125469
+osimertinib|FLAURA|EGFR 변이 폐암에서 병이 진행하지 않은 기간 18.9개월, 앞 세대 약 10.2개월|L|NDA208065
+aflibercept|VIEW 1|습성 황반변성에서 시력을 지킨 환자 95%, 라니비주맙 94%(52주)|L|BLA125387
+trastuzumab|H0648g|HER2 양성 전이 유방암의 생존 기간 중앙값 25.1개월, 항암제만 20.3개월|L|BLA103792
+bevacizumab|AVF2107g|전이 대장암의 생존 기간 중앙값 20.3개월, 항암제만 15.6개월|L|BLA125085
+clopidogrel bisulfate|CURE|급성 관상동맥 증후군의 심혈관 사망 · 심근경색 · 뇌졸중 9.3%, 위약 11.4%|L|NDA020839
+secukinumab|ERASURE|건선 병변이 75% 넘게 줄어든 환자 81.6%, 위약 4.5%(12주)|P|25007392
+denosumab|FREEDOM|골다공증 환자의 새 척추 골절 2.3%, 위약 7.2%(3년)|L|BLA125320
+enzalutamide|AFFIRM|항암 치료 뒤 전립선암의 생존 기간 중앙값 18.4개월, 위약 13.6개월|L|NDA203415
+vedolizumab|GEMINI 1|궤양성 대장염이 52주째 가라앉은 환자 42%, 위약 16%|L|BLA125476
+tafamidis|ATTR-ACT|심근병증 환자의 30개월 사망 29.5%, 위약 42.9%|P|30145929
+onabotulinumtoxina|PREEMPT 2|만성 편두통의 한 달 두통 날이 9.0일 줄었다(위약 6.7일)|P|20647171
+infliximab|ATTRACT|류마티스 관절염에서 증상이 20% 넘게 나아진 환자 50%, 위약 20%(30주)|L|BLA103772
+durvalumab|PACIFIC|3기 폐암에서 병이 진행하지 않은 기간 16.8개월, 위약 5.6개월|L|BLA761069
+etanercept|단독 요법 시험|류마티스 관절염에서 증상이 20% 넘게 나아진 환자 59%, 위약 11%(6개월)|L|BLA103795
+emicizumab|HAVEN 3|A형 혈우병 출혈 한 해 1.5회, 예방 없이 38.2회|L|BLA761083
+abemaciclib|MONARCH 2|호르몬 양성 유방암에서 병이 진행하지 않은 기간 16.4개월, 위약군 9.3개월|L|NDA208716
+remdesivir|ACTT-1|입원한 코로나19 환자의 회복까지 10일, 위약 15일|L|NDA214787
+palbociclib|PALOMA-2|호르몬 양성 유방암에서 병이 진행하지 않은 기간 24.8개월, 레트로졸만 14.5개월|L|NDA207103
+ibrutinib|RESONATE-2|만성 림프구 백혈병의 진행 · 사망 위험 84% 감소(위험비 0.16)|L|NDA205552
+pregabalin|대상포진 후 신경통 시험(2003)|통증이 절반 넘게 준 환자 50%, 위약 20%|P|12707429
+guselkumab|VOYAGE 1|건선 병변이 90% 넘게 줄어든 환자 73%, 위약 3%(16주)|L|BLA761061
+rosuvastatin|JUPITER|염증 수치가 높은 사람의 주요 심혈관 사건 위험 44% 감소(위약 대비)|L|NDA021366
+faricimab|TENAYA|습성 황반변성 시력 5.8글자 개선, 애플리버셉트 5.1글자|L|BLA761235
+ribociclib|MONALEESA-2|호르몬 양성 유방암의 생존 기간 중앙값 63.9개월, 레트로졸만 51.4개월|L|NDA209092
+ravulizumab|301 시험|발작성 야간 혈색소뇨증에서 수혈을 피한 환자 73.6%, 에쿨리주맙 66.1%|L|BLA761108
+pegfilgrastim|유방암 항암 시험|발열성 호중구 감소증 1%, 위약 17%|L|BLA125031
+shingrix|ZOE-50|50세 이상에서 대상포진을 97.2% 막았다|P|25916341
+trastuzumab deruxtecan|DESTINY-Breast03|HER2 양성 유방암에서 병이 진행하지 않은 기간 28.8개월, T-DM1 6.8개월|P|36495879
+cobicistat + elvitegravir + emtricitabine + tenofovir alafenamide|104 · 111 시험|HIV 가 억제된 환자 92%, 앞 세대 복합제 90%(48주)|L|NDA207561
+dimethyl|DEFINE|다발성 경화증 재발 한 해 0.17회, 위약 0.36회|P|22992073
+ofatumumab|ASCLEPIOS I|다발성 경화증 재발 한 해 0.11회, 테리플루노미드 0.22회|L|BLA125326
+glatiramer|2년 위약 대조 시험|다발성 경화증 재발 2년에 1.19회, 위약 1.68회|L|NDA020622
+pertuzumab|CLEOPATRA|HER2 양성 전이 유방암의 생존 기간 중앙값 56.5개월, 뺀 군 40.8개월|L|BLA125409
+nintedanib|INPULSIS-1|특발성 폐섬유증의 폐활량 감소 한 해 115mL, 위약 240mL|L|NDA205832
+atezolizumab|IMpower133|확장기 소세포폐암의 생존 기간 중앙값 12.3개월, 항암제만 10.3개월|L|BLA761034
+efgartigimod|ADAPT|중증 근무력증에서 일상 기능이 뚜렷이 나아진 환자 68%, 위약 30%|P|34146511
+eculizumab|TRIUMPH|발작성 야간 혈색소뇨증에서 혈색소가 유지된 환자 49%, 위약 0%|L|BLA125166
+fluticasone furoate + umeclidinium + vilanterol|IMPACT|COPD 급성 악화 한 해 0.91회, 두 성분 흡입제 1.07회와 1.21회|L|NDA209482
+zanubrutinib|ALPINE|재발 만성 림프구 백혈병의 진행 · 사망 위험이 이브루티닙보다 35% 낮다(위험비 0.65)|L|NDA213217
+vaxzevria|COV002 · COV003 합산|증상이 있는 코로나19를 70.4% 막았다|P|33306989
+comirnaty|C4591001|증상이 있는 코로나19를 95% 막았다(초기 바이러스)|P|33301246
+spikevax|COVE|증상이 있는 코로나19를 94.1% 막았다(초기 바이러스)|P|33378609
+nuvaxovid|PREVENT-19|증상이 있는 코로나19를 90.4% 막았다(초기 바이러스)|P|34910859
+jcovden|ENSEMBLE|중등도 이상 코로나19를 66.9% 막았다(한 번 접종)|P|33882225
+tocilizumab|OPTION|류마티스 관절염에서 증상이 20% 넘게 나아진 환자 59%, 위약 26%(24주)|P|18358926
+ruxolitinib|COMFORT-I|골수섬유증에서 비장이 35% 넘게 줄어든 환자 41.9%, 위약 0.7%|P|22375971
+abatacept|AIM|류마티스 관절염에서 증상이 20% 넘게 나아진 환자 67.9%, 위약 39.7%(6개월)|P|16785475
+efavirenz + emtricitabine + tenofovir disoproxil|934 시험|HIV 가 억제된 환자 84%, 비교 요법 73%(48주)|P|16421366
+apalutamide|SPARTAN|전이 전 전립선암에서 전이 없이 지낸 기간 40.5개월, 위약 16.2개월|L|NDA210951
+emtricitabine + tenofovir disoproxil|iPrEx|노출 전 예방으로 HIV 감염을 44% 줄였다|P|21091279
+ixekizumab|UNCOVER-2|건선 병변이 75% 넘게 줄어든 환자 90%, 위약 2%(12주)|L|BLA125521
+pomalidomide|MM-003|재발 골수종의 생존 기간 중앙값 12.4개월, 고용량 스테로이드 8.0개월|L|NDA204026
+abacavir + dolutegravir + lamivudine|SINGLE|HIV 가 억제된 환자 88%, 비교 약 81%(48주)|L|NDA205551
+dolutegravir + lamivudine|GEMINI|HIV 가 억제된 환자 91%, 세 성분 요법 93%(48주)|L|NDA211994
+acalabrutinib|ELEVATE-TN|만성 림프구 백혈병의 진행 · 사망 위험 80% 감소(단독, 위험비 0.20)|L|NDA210259
+sofosbuvir + velpatasvir|ASTRAL-1|여러 유전자형 C형 간염 환자의 99%가 완치(12주)|L|NDA208341
+liraglutide|LEADER|당뇨병 환자의 주요 심혈관 사건 13.0%, 위약 14.9%|L|NDA022341
+abiraterone|COU-AA-301|항암 치료 뒤 전립선암의 생존 기간 중앙값 14.8개월, 위약 10.9개월|L|NDA202379
+glecaprevir + pibrentasvir|ENDURANCE-1|C형 간염 1형 환자의 99%가 완치(8주 복용)|L|NDA209394
+fingolimod|FREEDOMS|다발성 경화증 재발 한 해 0.18회, 위약 0.40회|L|NDA022527
+olaparib|SOLO-1|BRCA 변이 난소암의 진행 · 사망 위험 70% 감소(위험비 0.30)|P|32749942
+arexvy|AReSVi-006|60세 이상에서 RSV 폐 감염을 82.6% 막았다(첫 철)|P|36791160
+abrysvo|MATISSE|임신부 접종으로 아기의 심한 RSV 폐 감염을 90일 안에 81.8% 막았다|P|37018474
+mresvia|ConquerRSV|60세 이상에서 RSV 폐 감염을 83.7% 막았다|P|38091530
+evolocumab|FOURIER|스타틴에 더해 주요 심혈관 사건 위험 15% 추가 감소(위험비 0.85)|L|BLA125522
+interferon beta-1a|에이보넥스 3상|다발성 경화증의 장애가 2년 안에 진행한 환자 21.9%, 위약 34.9%|P|8602746
+hyaluronidase + pertuzumab + trastuzumab|FeDeriCa|수술 때 암이 사라진 환자 59.7%, 정맥주사 59.5%|L|BLA761170
+celecoxib|PRECISION|관절염 환자의 심혈관 사건 2.3%, 나프록센 2.5%, 이부프로펜 2.7%|L|NDA020998
+ipilimumab|MDX010-20|전이 흑색종의 생존 기간 중앙값 10.1개월, 비교 백신 6.4개월|P|20525992
+sotrovimab|COMET-ICE|고위험 코로나19 환자의 입원 · 사망 1%, 위약 7%|P|34706189
+venetoclax|VIALE-A|고령 급성 골수성 백혈병의 생존 기간 중앙값 14.7개월, 아자시티딘만 9.6개월|L|NDA208573
+pemetrexed|EMPHACIS|흉막중피종의 생존 기간 중앙값 12.1개월, 시스플라틴만 9.3개월|P|12860938
+golimumab|GO-FORWARD|류마티스 관절염에서 증상이 20% 넘게 나아진 환자 55%, 위약 33%(14주)|L|BLA125289
+ezetimibe|IMPROVE-IT|스타틴에 더했을 때 7년 심혈관 사건 32.7%, 스타틴만 34.7%|P|26039521
+mepolizumab|MENSA|호산구성 천식의 악화 한 해 0.83회, 위약 1.74회|L|BLA125526
+rivaroxaban|ROCKET AF|심방세동 환자의 뇌졸중 · 색전 한 해 2.1%, 와파린 2.4%|L|NDA022406
+sildenafil|용량 비교 시험|발기가 나아졌다고 답한 남성 82%(100mg), 위약 24%|L|NDA020895
+bimekizumab|BE READY|건선 병변이 90% 넘게 줄어든 환자 91%, 위약 1%(16주)|L|BLA761151
+esomeprazole|미란성 식도염 시험|8주 안에 식도가 나은 환자 94.1%, 오메프라졸 86.9%|L|NDA021153
+tofacitinib|ORAL Solo|류마티스 관절염에서 증상이 20% 넘게 나아진 환자 59.8%, 위약 26.7%(3개월)|P|22873530
+trastuzumab emtansine|EMILIA|HER2 양성 유방암의 생존 기간 중앙값 30.9개월, 비교 요법 25.1개월|L|BLA125427
+valbenazine|KINECT 3|지연성 운동장애 점수 3.2점 감소, 위약 0.1점|L|NDA209241
+belimumab|BLISS-52|루푸스에서 반응을 보인 환자 58%, 위약 44%(52주)|L|BLA125370
+teriflunomide|TEMSO|다발성 경화증 재발 한 해 0.37회, 위약 0.54회|P|21991951
+luspatercept|BELIEVE|지중해빈혈에서 수혈이 3분의 1 넘게 준 환자 21.4%, 위약 4.5%|P|32212518
+macitentan|SERAPHIN|폐동맥 고혈압의 악화 · 사망 위험 45% 감소(위험비 0.55)|L|NDA204410
+vutrisiran|HELIOS-B|심근병증 환자의 사망 · 심혈관 사건 위험 28% 감소(위험비 0.72)|L|NDA215515
+apremilast|ESTEEM 1|건선 병변이 75.3% 넘게 줄어든 환자 33.1%, 위약 5.3%(16주)|P|26089047
+edoxaban|ENGAGE AF-TIMI 48|심방세동 환자의 뇌졸중 · 색전 한 해 1.18%, 와파린 1.50%|P|24251359
+deutetrabenazine|First-HD|헌팅턴병 무도증 점수 4.4점 감소, 위약 1.9점|L|NDA208082
+dabrafenib|BREAK-3|BRAF 변이 흑색종에서 병이 진행하지 않은 기간 5.1개월, 항암제 2.7개월|L|NDA202806
+certolizumab pegol|RAPID 1|류마티스 관절염에서 증상이 20% 넘게 나아진 환자 59%, 위약 14%(24주)|L|BLA125160
+dolutegravir|SPRING-2|HIV 가 억제된 환자 88%, 랄테그라비르 85%(48주)|P|23306000
+darunavir|ARTEMIS|HIV 가 억제된 환자 84%, 로피나비르 78%(48주)|P|19203907
+dasatinib|DASISION|만성 골수성 백혈병에서 1년 안에 완전 세포유전 반응이 확인된 환자 77%, 이마티닙 66%|P|20525995
+ranibizumab|MARINA|습성 황반변성에서 1년 동안 시력을 지킨 환자 94.6%, 가짜 주사 62.2%|P|17021318
+cabozantinib s-malate|METEOR|신장암에서 병이 진행하지 않은 기간 7.4개월, 에베로리무스 3.8개월|P|26406150
+romosozumab|FRAME|골다공증 환자의 새 척추 골절 0.5%, 위약 1.8%(1년)|L|BLA761062
+nusinersen|ENDEAR|척수성 근위축증 아기 가운데 운동 기능이 자란 비율 51%, 가짜 시술 0%|L|NDA209531
+natalizumab|AFFIRM|다발성 경화증 재발을 1년째 68% 줄였다(위약 대비)|P|16510744
+nilotinib|ENESTnd|만성 골수성 백혈병에서 1년째 깊은 분자 반응 44%, 이마티닙 22%|L|NDA022068
+everolimus|RECORD-1|신장암에서 병이 진행하지 않은 기간 4.9개월, 위약 1.9개월|L|NDA022334
+lutetium lu-177 vipivotide tetraxetan|VISION|전립선암의 생존 기간 중앙값 15.3개월, 표준 치료만 11.3개월|L|NDA215833
+benralizumab|SIROCCO|호산구성 천식의 악화 한 해 0.74회, 위약 1.52회|L|BLA761070
+teprotumumab|OPTIC|갑상샘 눈병증에서 튀어나온 눈이 2mm 넘게 들어간 환자 83%, 위약 10%|L|BLA761143
+imatinib|IRIS|만성 골수성 백혈병에서 완전 세포유전 반응 76.2%, 인터페론 14.5%(18개월)|P|12637609
+enfortumab vedotin|EV-302|방광암 1차 치료(펨브롤리주맙 병용)의 생존 기간 중앙값 31.5개월, 항암제 16.1개월|L|BLA761137
+selexipag|GRIPHON|폐동맥 고혈압의 사망 · 합병증 위험 40% 감소(위험비 0.60)|L|NDA207947
+ciltacabtagene autoleucel|CARTITUDE-4|재발 골수종의 진행 · 사망 위험 74% 감소(위험비 0.26)|P|37272512
+idecabtagene vicleucel|KarMMa|여러 치료 뒤 재발한 골수종 환자의 73%에서 암이 줄었다|P|33626253
+alectinib|ALEX|ALK 양성 폐암에서 병이 진행하지 않은 기간 25.7개월, 크리조티닙 10.4개월|L|NDA208434
+canakinumab|CANTOS|심근경색 병력 환자의 심혈관 사건 위험 15% 감소(150mg, 위험비 0.85)|P|28845751
+cabotegravir + rilpivirine|ATLAS|두 달 안팎 간격 주사로 HIV 가 다시 나온 환자 1.6%, 매일 먹는 약 1.0%(48주)|P|32130809
+insulin degludec|DEVOTE|심한 저혈당을 겪은 환자 4.9%, 인슐린 글라진 6.6%|L|BLA203314
+casirivimab + imdevimab|REGEN-COV 외래 3상|고위험 코로나19 환자의 입원 · 사망 1.0%, 위약 3.2%(1,200mg)|P|34587383
+cinacalcet|투석 환자 시험|부갑상샘호르몬이 목표에 든 환자 43%, 위약 5%|P|15071126
+polatuzumab vedotin|POLARIX|거대 B세포 림프종에서 2년 동안 진행하지 않은 환자 76.7%, 표준 요법 70.2%|P|34904799
+teriparatide|골절 예방 시험|폐경 뒤 골다공증 환자의 새 척추 골절 5.0%, 위약 14.3%|L|NDA021318
+esketamine|TRANSFORM-2|치료 저항성 우울증 점수 19.8점 감소, 위약 분무 15.8점(4주)|L|NDA211243
+raltegravir|STARTMRK|HIV 가 억제된 환자 86.1%, 에파비렌즈 81.9%(48주)|P|19647866
+losartan|RENAAL|당뇨 콩팥병의 악화 · 투석 · 사망 43.5%, 위약 47.1%|L|NDA020386
+linagliptin|CARMELINA|당뇨병 환자의 심혈관 사건이 위약과 같다(위험비 1.02, 안전성 확인)|L|NDA201280
+elbasvir + grazoprevir|C-EDGE TN|C형 간염 환자의 95%가 완치(12주)|L|NDA208261
+dasabuvir + ombitasvir + paritaprevir + ritonavir|SAPPHIRE-I|C형 간염 1형 환자의 96.2%가 완치(12주)|P|24720703
+efavirenz|006 시험|HIV 가 억제된 환자 70%, 인디나비르 병용 48%(48주)|P|10601505
+ticagrelor|PLATO|급성 관상동맥 증후군의 심혈관 사망 · 심근경색 · 뇌졸중 9.8%, 클로피도그렐 11.7%|P|19717846
+axicabtagene ciloleucel|ZUMA-7|거대 B세포 림프종 2차 치료에서 사건 없이 지낸 기간 8.3개월, 표준 치료 2.0개월|P|34891224
+lisocabtagene maraleucel|TRANSFORM|거대 B세포 림프종 2차 치료에서 사건 없이 지낸 기간 10.1개월, 표준 치료 2.3개월|P|35717989
+tisagenlecleucel|ELIANA|재발한 어린이 · 청년 백혈병 환자의 81%에서 3개월 안에 암이 사라졌다|P|29385370
+brexucabtagene autoleucel|ZUMA-2|재발 외투세포 림프종 환자의 93%에서 암이 줄었다|P|32242358
+atazanavir|CASTLE|HIV 가 억제된 환자 78%, 로피나비르 76%(48주)|L|NDA021567
+blinatumomab|TOWER|재발 급성 림프모구 백혈병의 생존 기간 중앙값 7.7개월, 항암제 4.0개월|L|BLA125557
+entecavir|022 시험|B형 간염 바이러스가 검출되지 않게 된 환자 67%, 라미부딘 36%(48주)|P|16525137
+romiplostim|비장 절제 전 환자 시험|혈소판이 꾸준히 오른 환자 61%, 위약 5%|L|BLA125268
+carfilzomib|ENDEAVOR|재발 골수종에서 병이 진행하지 않은 기간 18.7개월, 보르테조밉 9.4개월|L|NDA202714
+lanadelumab|HELP|유전성 혈관부종 발작 한 달 0.26회, 위약 1.97회|L|BLA761090
+tezepelumab|NAVIGATOR|중증 천식의 악화 한 해 0.93회, 위약 2.10회|L|BLA761224
+cemiplimab|EMPOWER-Lung 1|PD-L1 이 많은 폐암의 생존 기간 중앙값 22.1개월, 항암제 14.3개월|L|BLA761097
+sotatercept|STELLAR|폐동맥 고혈압 환자의 6분 걷기 거리가 위약보다 40.8m 늘었다|P|36877098
+rimegepant|303 시험|두 시간 뒤 편두통이 사라진 환자 21%, 위약 11%|P|31311674
+ubrogepant|ACHIEVE I|두 시간 뒤 편두통이 사라진 환자 19.2%, 위약 11.8%|L|NDA211765
+atogepant|ADVANCE|한 달 편두통 날이 4.2일 줄었다(60mg, 위약 2.5일)|P|34407343
+erenumab|STRIVE|한 달 편두통 날이 3.7일 줄었다(위약 1.8일)|L|BLA761077
+alteplase|NINDS|뇌졸중 3시간 안에 맞으면 석 달 뒤 장애가 거의 없을 가능성이 위약보다 30% 높았다|P|7477192
+sacituzumab govitecan|ASCENT|삼중음성 유방암의 생존 기간 중앙값 11.8개월, 항암제 6.9개월|L|BLA761115
+onasemnogene abeparvovec|STR1VE-US|14개월째 인공호흡 없이 산 아기 91%, 치료하지 않은 아기 26%|P|33743238
+risdiplam|FIREFISH|척수성 근위축증 아기의 29%가 1년 뒤 혼자 앉았다|P|34320287
+pegloticase|MIRROR|난치성 통풍에서 요산이 꾸준히 떨어진 환자 71%, 메토트렉세이트를 뺀 군 39%|L|BLA125293
+dutasteride|3상 합산|전립선 비대증에서 소변이 갑자기 막힌 환자 1.8%, 위약 4.2%(2년)|L|NDA021319
+asciminib|ASCEMBL|만성 골수성 백혈병에서 24주째 깊은 분자 반응 25%, 보수티닙 13%|L|NDA215358
+irbesartan|IDNT|당뇨 콩팥병의 악화 · 투석 · 사망 32.6%, 위약 39.0%|L|NDA020757
+sunitinib|신장암 1차 3상|병이 진행하지 않은 기간 11개월, 인터페론 5개월|P|17215529
+bortezomib|VISTA|새로 진단된 골수종에서 진행까지 20.7개월, 비교 요법 15.0개월|L|NDA021602
+inclisiran|ORION-10|스타틴에 더해 LDL 콜레스테롤이 위약보다 52% 더 낮아졌다|L|NDA214012
+obinutuzumab|CLL11|만성 림프구 백혈병에서 병이 진행하지 않은 기간 26.7개월, 항암제만 11.1개월|P|26109852
+nivolumab + relatlimab|RELATIVITY-047|흑색종에서 병이 진행하지 않은 기간 10.1개월, 니볼루맙만 4.6개월|L|BLA761234
+pirfenidone|ASCEND|특발성 폐섬유증에서 폐활량이 크게 떨어지거나 숨진 환자가 위약보다 47.9% 적었다(52주)|P|24836312
+panitumumab|PRIME|RAS 정상 대장암에서 병이 진행하지 않은 기간 9.6개월, 항암제만 8.0개월|L|BLA125147
+telaprevir|ADVANCE|C형 간염 환자의 75%가 완치, 앞 표준 요법 44%|P|21696307
+dostarlimab|RUBY|불일치 복구 결함 자궁내막암의 24개월 무진행 생존 61.4%, 항암제만 15.7%|P|36972026
+baricitinib|RA-BEACON|류마티스 관절염에서 증상이 20% 넘게 나아진 환자 55%, 위약 27%(12주, 4mg)|P|27028914
+canagliflozin|CANVAS|당뇨병 환자의 주요 심혈관 사건 위험 14% 감소(위험비 0.86)|L|NDA204042
+linaclotide|변비형 과민성 장증후군 시험 1|복통과 변비가 함께 나아진 환자 34%, 위약 21%|L|NDA202811
+varenicline|금연 3상|9~12주 동안 담배를 끊은 사람 44.0%, 위약 17.7%|P|16820546
+tiotropium|퇴역군인 시험|COPD 가 급성으로 나빠진 환자 27.9%, 위약 32.3%(6개월)|L|NDA021395
+brentuximab vedotin|ECHELON-1|3 · 4기 호지킨 림프종에서 2년 동안 진행하지 않은 환자 82.1%, 표준 요법 77.2%|P|29224502
+mavacamten|EXPLORER-HCM|비대심근병증에서 운동 능력과 증상이 나아진 환자 37%, 위약 17%|L|NDA214998
+cannabidiol|GWPCARE4|레녹스가스토 증후군의 쓰러지는 발작이 43.9% 줄었다(위약 21.8%)|P|29395273
+lenvatinib|SELECT|갑상샘암에서 병이 진행하지 않은 기간 18.3개월, 위약 3.6개월|L|NDA206947
+raloxifene|MORE|골다공증 환자의 새 척추 골절 6.6%, 위약 10.1%(3년)|P|10517716
+erlotinib|BR.21|치료를 받은 폐암의 생존 기간 중앙값 6.7개월, 위약 4.7개월|P|16014882
+axitinib|AXIS|신장암 2차에서 병이 진행하지 않은 기간 6.7개월, 소라페닙 4.7개월|L|NDA202324
+ramucirumab|RAINBOW|위암 2차의 생존 기간 중앙값 9.6개월, 파클리탁셀만 7.4개월|L|BLA125477
+fulvestrant|CONFIRM|호르몬 양성 유방암의 생존 기간 중앙값 26.4개월, 절반 용량 22.3개월|L|NDA021344
+lorlatinib|CROWN|ALK 양성 폐암의 진행 · 사망 위험이 크리조티닙보다 72% 낮다(위험비 0.28)|L|NDA210868
+ivacaftor|STRIVE(낭성섬유증)|G551D 변이 환자의 폐활량 지표가 위약보다 10.6%p 높아졌다|L|NDA203188
+letermovir|001 시험|이식 뒤 거대세포바이러스 문제가 생긴 환자 37.5%, 위약 60.6%|P|29211658
+teduglutide|STEPS|수액이 20% 넘게 줄어든 짧은창자 환자 63%, 위약 30%|P|24134154
+resmetirom|MAESTRO-NASH|지방간염이 가라앉은 환자 25.9~29.9%, 위약 9.7%(52주)|P|38324483
+temozolomide|교모세포종 3상|생존 기간 중앙값 14.6개월, 방사선만 12.1개월|L|NDA021029
+vosoritide|111-301 시험|연골무형성증 어린이가 위약보다 한 해 1.57cm 더 자랐다|L|NDA214938
+ambrisentan|AMBITION|타다라필과 함께 쓰면 폐동맥 고혈압 악화 위험이 절반(위험비 0.50)|P|26308684
+alendronate|FIT|척추 골절이 있던 환자의 새 척추 골절 8.0%, 위약 15.0%(3년)|P|8950879
+ixazomib|TOURMALINE-MM1|재발 골수종에서 병이 진행하지 않은 기간 20.6개월, 뺀 군 14.7개월|L|NDA208462
+pazopanib|VEG105192|신장암에서 병이 진행하지 않은 기간 9.2개월, 위약 4.2개월|L|NDA022465
+azacitidine|AZA-001|고위험 골수형성이상증후군의 생존 기간 중앙값 24.5개월, 기존 치료 15.0개월|L|NDA050794
+voriconazole|아스페르길루스 3상|침습성 아스페르길루스증이 나아진 환자 52.8%, 암포테리신 B 31.6%|P|12167683
+palivizumab|IMpact-RSV|고위험 아기의 RSV 입원 4.8%, 위약 10.6%|P|9738173
+delandistrogene moxeparvovec|EMBARK|운동 기능 점수 2.57점 상승, 위약 1.92점. 1차 지표는 통계적으로 유의하지 않았다|P|39385046
+donanemab|TRAILBLAZER-ALZ 2|초기 알츠하이머병의 악화 폭 6.02점, 위약 9.27점(76주)|P|37459141
+lecanemab|CLARITY AD|인지 · 기능 악화 폭 1.21점, 위약 1.66점(18개월)|L|BLA761269
+aducanumab|EMERGE|한 3상에서 악화가 22% 느렸고, 쌍둥이 3상(ENGAGE)은 차이가 없었다|P|35542991
+zuranolone|SKYLARK|산후 우울증 점수 15.6점 감소, 위약 11.6점(15일)|L|NDA217369
+trospium + xanomeline|EMERGENT-2|조현병 증상 점수 21.2점 감소, 위약 11.6점(5주)|L|NDA216158
+suzetrigine|복부 성형 시험|48시간 통증 감소 점수 118.4, 위약 70.1|L|NDA219209
+tofersen|VALOR|기능 점수 감소 6.98점, 위약 8.14점. 1차 지표는 유의하지 않았고 신경 손상 표지자가 줄어 허가|P|36129998
+edaravone|MCI186-19|루게릭병 기능 점수 감소 5.01점, 위약 7.50점(24주)|P|28522181
+voretigene neparvovec|301 시험|어두운 길 찾기 시험 점수 1.8단계 상승, 치료 안 한 군 0.2단계|P|28712537
+exagamglogene autotemcel|CLIMB SCD-121|겸상적혈구병 환자 30명 가운데 29명이 1년 넘게 심한 통증 발작이 없었다|P|38661449
+betibeglogene autotemcel|HGB-207|지중해빈혈 환자의 91%가 수혈을 끊었다|P|34891223
+lifileucel|C-144-01|PD-1 약 뒤 흑색종 환자의 31.4%에서 암이 줄었다|P|36600653
+tebentafusp|IMCgp100-202|포도막 흑색종의 생존 기간 중앙값 21.7개월, 비교 치료 16.0개월|L|BLA761228
+nirsevimab|MELODY|건강한 아기의 RSV 폐 감염을 74.5% 막았다|P|35235726
+cabotegravir|HPTN 083|HIV 새 감염 한 해 0.41%, 매일 먹는 예방약 1.22%|P|34379922
+lenacapavir|PURPOSE 1|HIV 예방: 여성 2,134명 가운데 새 감염 0명(6개월에 한 번 주사)|P|39046157
+bedaquiline|C208|다제내성 결핵이 120주째 나은 환자 58%, 위약 32%|P|25140958
+fidaxomicin|OPT-80-003|디피실 장염이 다시 생긴 환자 15.4%, 반코마이신 25.3%|P|21288078
+bezlotoxumab|MODIFY I|디피실 장염이 다시 생긴 환자 17%, 위약 28%|P|28121498
+baloxavir marboxil|CAPSTONE-1|독감 증상이 가라앉기까지 53.7시간, 위약 80.2시간|P|30184455
+oseltamivir|성인 치료 시험|독감 증상이 1.3일 일찍 가라앉았다(위약 대비)|L|NDA021087
+artesunate|SEAQUAMAT|성인 중증 말라리아 사망 15%, 퀴닌 22%|P|16125588
+zidovudine|ACTG 076|임신부가 아기에게 HIV 를 옮긴 비율 8.3%, 위약 25.5%|P|7935654
+indinavir|ACTG 320|세 약 병용의 에이즈 진행 · 사망 6%, 두 약 11%|P|10651394
+simvastatin|4S|심장병 환자의 5년 사망 8%, 위약 12%|P|7968073
+pravastatin|WOSCOPS|콜레스테롤이 높은 남성의 첫 심장 사건 위험 31% 감소|P|7566020
+tamoxifen|NSABP P-1|고위험 여성의 유방암 발생 49% 감소|P|9747868
+docetaxel|TAX 327|전이 전립선암의 생존 기간 중앙값 18.9개월, 미톡산트론 16.5개월|L|NDA020449
+oxaliplatin|MOSAIC|수술한 대장암에서 3년 동안 재발하지 않은 환자 78.2%, 뺀 군 72.9%|P|15175436
+gemcitabine|췌장암 1차 3상|췌장암의 생존 기간 중앙값 5.65개월, 5-FU 4.41개월|P|9196156
+paclitaxel|MPACT(알부민 결합형)|전이 췌장암의 생존 기간 중앙값 8.5개월, 젬시타빈만 6.7개월|P|24131140
+sorafenib|SHARP|진행 간암의 생존 기간 중앙값 10.7개월, 위약 7.9개월|L|NDA021923
+vemurafenib|BRIM-3|BRAF 변이 흑색종에서 병이 진행하지 않은 기간 5.3개월, 항암제 1.6개월|L|NDA202429
+crizotinib|PROFILE 1014|ALK 양성 폐암에서 병이 진행하지 않은 기간 10.9개월, 항암제 7.0개월|L|NDA202570
+gefitinib|IPASS|아시아 폐암에서 1년 동안 진행하지 않은 환자 24.9%, 항암제 6.7%|P|19692680
+afatinib|LUX-Lung 3|EGFR 변이 폐암에서 병이 진행하지 않은 기간 11.1개월, 항암제 6.9개월|L|NDA201292
+sotorasib|CodeBreaK 100|KRAS G12C 폐암 환자의 37.1%에서 암이 줄었다|P|34096690
+adagrasib|KRYSTAL-1|KRAS G12C 폐암 환자의 42.9%에서 암이 줄었다|P|35658005
+larotrectinib|초기 세 시험 합산|TRK 융합 암 환자의 75%에서 암이 줄었다|P|29466156
+zolbetuximab|SPOTLIGHT|클라우딘 18.2 양성 위암에서 병이 진행하지 않은 기간 10.6개월, 항암제만 8.7개월|L|BLA761365
+tarlatamab|DeLLphi-301|재발 소세포폐암 환자의 40%에서 암이 줄었다|P|37861218
+niraparib|NOVA|BRCA 변이 재발 난소암에서 병이 진행하지 않은 기간 21.0개월, 위약 5.5개월|P|27717299
+radium ra-223 dichloride|ALSYMPCA|뼈로 번진 전립선암의 생존 기간 중앙값 14.9개월, 위약 11.3개월|L|NDA203971
+regorafenib|CORRECT|전이 대장암의 생존 기간 중앙값 6.4개월, 위약 5.0개월|L|NDA203085
+cetuximab|CO.17|전이 대장암의 생존 기간 중앙값 6.1개월, 지지 치료만 4.6개월|L|BLA125084
+tipiracil + trifluridine|RECOURSE|전이 대장암의 생존 기간 중앙값 7.1개월, 위약 5.3개월|L|NDA207981
+fruquintinib|FRESCO-2|전이 대장암의 생존 기간 중앙값 7.4개월, 위약 4.8개월|L|NDA217564
+gilteritinib|ADMIRAL|FLT3 변이 재발 백혈병의 생존 기간 중앙값 9.3개월, 항암제 5.6개월|L|NDA211349
+midostaurin|RATIFY|FLT3 변이 급성 골수성 백혈병의 사망 위험 22% 감소(위약 대비, 위험비 0.78)|P|28644114
+imetelstat|IMerge|저위험 골수형성이상증후군에서 8주 넘게 수혈 없이 지낸 환자 39.8%, 위약 15.0%|L|NDA217779
+capivasertib|CAPItello-291|호르몬 양성 유방암에서 병이 진행하지 않은 기간 7.2개월, 위약군 3.6개월|P|37256976
+inavolisib|INAVO120|PIK3CA 변이 유방암에서 병이 진행하지 않은 기간 15.0개월, 위약군 7.3개월|L|NDA219249
+elacestrant|EMERALD|ESR1 변이 유방암에서 병이 진행하지 않은 기간 3.8개월, 기존 호르몬제 1.9개월|L|NDA217639
+tucatinib|HER2CLIMB|HER2 양성 유방암의 생존 기간 중앙값 21.9개월, 뺀 군 17.4개월|L|NDA213411
+neratinib|ExteNET|HER2 양성 조기 유방암에서 2년 동안 재발하지 않은 환자 94.2%, 위약 91.9%|L|NDA208051
+belzutifan|004 시험|폰히펠린다우병 신장암 환자의 49%에서 암이 줄었다|L|NDA215383
+ivabradine|SHIFT|심부전 환자의 심혈관 사망 · 입원 24%, 위약 29%|P|20801500
+vericiguat|VICTORIA|심혈관 사망 · 심부전 입원 35.5%, 위약 38.5%|L|NDA214377
+finerenone|FIDELIO-DKD|당뇨 콩팥병의 악화 17.8%, 위약 21.1%|P|33264825
+bempedoic acid|CLEAR Outcomes|스타틴을 못 먹는 환자의 심혈관 사건 11.7%, 위약 13.3%|L|NDA211616
+alirocumab|ODYSSEY OUTCOMES|급성 관상동맥 증후군 뒤 심혈관 사건 9.5%, 위약 11.1%|L|BLA125559
+icosapent ethyl|REDUCE-IT|중성지방이 높은 환자의 심혈관 사건 17.2%, 위약(광유) 22.0%|L|NDA202057
+dronedarone|ATHENA|심방세동 환자의 심혈관 입원 · 사망 31.9%, 위약 39.4%|P|19213680
+prasugrel|TRITON-TIMI 38|시술받은 환자의 심혈관 사망 · 심근경색 · 뇌졸중 9.9%, 클로피도그렐 12.1%|P|17982182
+dabigatran|RE-LY|심방세동 환자의 뇌졸중 · 색전 한 해 1.11%, 와파린 1.69%(150mg)|P|19717844
+bosentan|BREATHE-1|폐동맥 고혈압 환자의 6분 걷기 거리가 위약보다 44m 늘었다|P|11907289
+spironolactone|RALES|심한 심부전 환자의 사망 35%, 위약 46%(2년)|P|10471456
+carvedilol|미국 심부전 시험|심부전 환자의 사망 3.2%, 위약 7.8%|P|8614419
+enalapril|SOLVD|심부전 환자의 사망 35.2%, 위약 39.7%|P|2057034
+ramipril|HOPE|고위험 환자의 심혈관 사건 14.0%, 위약 17.8%|P|10639539
+zoledronic acid|HORIZON|골다공증 환자의 새 척추 골절 3.3%, 위약 10.9%(3년)|P|17476007
+abaloparatide|ACTIVE|골다공증 환자의 새 척추 골절 0.6%, 위약 4.2%(18개월)|L|NDA208743
+saxagliptin|SAVOR-TIMI 53|심혈관 사건 7.3%, 위약 7.2%(심장에 이득은 없었다)|P|23992601
+teplizumab|TN-10|1형 당뇨병 진단까지 48.4개월, 위약 24.4개월|P|31180194
+orlistat|유럽 2년 시험|1년 체중 감소 10.2%, 위약 6.1%|P|9683204
+bupropion + naltrexone|COR-I|56주 체중 감소 6.1%, 위약 1.3%|L|NDA200063
+semaglutide|STEP 1|비만에서 68주 체중 감소 14.9%, 위약 2.4%(2.4mg)|P|33567185
+tirzepatide|SURMOUNT-1|비만에서 72주 체중 감소 20.9%, 위약 3.1%(15mg)|P|35658024
+orforglipron|ATTAIN-1|비만에서 72주 체중 감소 11.2%, 위약 2.1%(36mg)|P|40960239
+cagrilintide + semaglutide|REDEFINE 1|비만에서 68주 체중 감소 20.4%, 위약 3.0%|L|NDA220573
+ozanimod|True North|궤양성 대장염이 10주째 가라앉은 환자 18.4%, 위약 6.0%|P|34587385
+obeticholic acid|POISE|원발성 담즙성 담관염에서 간 수치 목표에 든 환자 46%, 위약 10%(12개월)|P|27532829
+crizanlizumab|SUSTAIN|겸상적혈구병 통증 발작 한 해 1.63회, 위약 2.98회|L|BLA761128
+voxelotor|HOPE|헤모글로빈이 1g/dL 넘게 오른 환자 51%, 위약 7%. 2024년 사망 우려로 철수|P|31199090
+hydroxyurea|MSH|겸상적혈구병 통증 발작 한 해 2.5회, 위약 4.5회|P|7715639
+cladribine|CLARITY|다발성 경화증 재발 한 해 0.14회, 위약 0.33회|P|20089960
+alemtuzumab|CARE-MS I|다발성 경화증이 2년 안에 재발한 환자 22%, 인터페론 40%|P|23122652
+trofinetide|LAVENDER|레트 증후군 행동 점수 4.9점 감소, 위약 1.7점|L|NDA217026
+omaveloxolone|MOXIe|프리드라이히 운동실조 점수 1.55점 개선, 위약 0.85점 악화(48주)|P|33068037
+patisiran|APOLLO|신경 손상 점수 6.0점 개선, 위약 28.0점 악화(18개월)|L|NDA210922
+givosiran|ENVISION|급성 포르피린증 발작이 위약보다 74% 적었다|P|32521132
+lumasiran|ILLUMINATE-A|소변 옥살산이 65.4% 줄었다(6개월)|P|33789010
+anifrolumab|TULIP-2|루푸스에서 반응을 보인 환자 47.8%, 위약 31.5%(52주)|L|BLA761123
+avacopan|ADVOCATE|혈관염이 52주째 가라앉아 있던 환자 65.7%, 스테로이드 54.9%|L|NDA214487
+voclosporin|AURORA 1|루푸스 신염이 완전히 반응한 환자 41%, 위약 23%(52주)|P|33971155
+deucravacitinib|POETYK PSO-1|건선 병변이 75% 넘게 줄어든 환자 58.4%, 위약 12.7%(16주)|P|35820547
+spesolimab|EFFISAYIL 1|1주 안에 고름집이 사라진 환자 54%, 위약 6%|L|BLA761244
+lebrikizumab|ADvocate1|아토피에서 피부가 거의 깨끗해진 환자 43.1%, 위약 12.7%(16주)|P|36920778
+ritlecitinib|ALLEGRO|머리카락이 80% 넘게 다시 난 환자 23%, 위약 2%(24주)|P|37062298
+rotarix|중남미 · 핀란드 3상|심한 로타바이러스 설사를 85% 막았다|P|16394298
+rotateq|REST|심한 로타바이러스 설사를 98% 막았다|P|16394299
+zostavax|Shingles Prevention Study|60세 이상에서 대상포진을 51.3% 줄였다|P|15930418
+cervarix|PATRICIA|HPV 16 · 18형으로 생기는 자궁경부 전암 병변을 92.9% 막았다|P|19586656
+ervebo|기니 고리 접종 시험|접종 10일 뒤부터 에볼라를 100% 막았다(고리 접종)|P|28017403
+prevnar|북캘리포니아 시험|어린이의 백신 유형 침습성 감염을 97.4% 막았다|P|10749457
+cyd dengue vaccine|CYD15|중남미 어린이의 뎅기열을 60.8% 막았다. 감염된 적 없는 사람은 오히려 위험이 커져 제한|P|25365753
+qdenga|TIDES|어린이의 뎅기열을 1년 동안 80.2% 막았다|P|31693803
+clozapine|088 시험|다른 약이 안 듣던 조현병 환자의 30%가 나아졌다(클로르프로마진 4%)|L|NDA019758
+tolvaptan|TEMPO 3:4|다낭콩팥병의 콩팥 부피 증가 한 해 2.8%, 위약 5.5%|P|23121377
+osilodrostat|LINC 3|약을 끊지 않은 쿠싱병 환자의 86%가 코르티솔 정상 유지, 위약 29%|L|NDA212801
+isavuconazonium|SECURE|침습성 곰팡이 감염의 42일 사망 19%, 보리코나졸 20%|P|26684607
+posaconazole|호중구 감소 예방 시험|침습성 곰팡이 감염 2%, 비교 약 8%|L|NDA022003
+caspofungin|칸디다혈증 3상|칸디다혈증이 나은 환자 73.4%, 암포테리신 B 61.7%|P|12490683
+arsenic trioxide|APL0406|급성 전골수구 백혈병에서 2년 동안 재발 없이 산 환자 97%, 항암 병용 86%|L|NDA021248
+sipuleucel-t|IMPACT|전립선암의 생존 기간 중앙값 25.8개월, 위약 21.7개월|P|20818862
+talimogene laherparepvec|OPTiM|6개월 넘게 이어진 반응 16.3%, 비교 약 2.1%|P|26014293
+nadofaragene firadenovec|3상(BCG 불응 방광암)|3개월 안에 상피내암이 사라진 환자 53.4%|P|33253641
+mirvetuximab soravtansine|MIRASOL|백금 저항성 난소암에서 병이 진행하지 않은 기간 5.62개월, 항암제 3.98개월|P|38055253
+tisotumab vedotin|innovaTV 301|재발 자궁경부암의 생존 기간 중앙값 11.5개월, 항암제 9.5개월|L|BLA761208
+amivantamab|MARIPOSA|EGFR 변이 폐암에서 병이 진행하지 않은 기간 23.7개월, 오시머티닙 16.6개월|L|BLA761210
+teclistamab|MajesTEC-1|재발 골수종 환자의 63.0%에서 암이 줄었다|P|35661166
+elranatamab|MagnetisMM-3|재발 골수종 환자의 61.0%에서 암이 줄었다|P|37582952
+epcoritamab|EPCORE NHL-1|재발 거대 B세포 림프종 환자의 63.1%에서 암이 줄었다|P|36548927
+glofitamab|NP30179|재발 거대 B세포 림프종 환자의 39%에서 암이 사라졌다|P|36507690
+mosunetuzumab|GO29781|재발 여포성 림프종 환자의 60%에서 암이 사라졌다|P|35803286
+tremelimumab|HIMALAYA|간암(더발루맙 병용)의 생존 기간 중앙값 16.4개월, 소라페닙 13.8개월|L|BLA761289
+nirogacestat|DeFi|데스모이드 종양의 진행 · 사망 위험 71% 감소(위험비 0.29)|P|36884323
+vorasidenib|INDIGO|IDH 변이 신경교종이 진행하지 않은 기간 27.7개월, 위약 11.1개월|P|37272516
+ripretinib|INVICTUS|위장관 기질종양 4차에서 병이 진행하지 않은 기간 6.3개월, 위약 1.0개월|L|NDA213973
+pexidartinib|ENLIVEN|건활막 거대세포종 환자의 39%에서 종양이 줄었다(위약 0%)|P|31229240
+sodium phenylbutyrate + taurursodiol|CENTAUR|2상에서 기능 점수 감소가 느렸으나 3상(PHOENIX)에서 차이가 없어 2024년 철수|P|32877582
+insulin icodec|ONWARDS 1|당화혈색소 1.55%p 감소, 매일 맞는 글라진 1.35%p|P|37356066
+finasteride|PLESS|전립선 비대증에서 소변이 갑자기 막힌 환자 3%, 위약 7%(4년)|P|9475762
+daraxonrasib|RASolute 302|전이 췌장암의 생존 기간 중앙값 13.2개월, 항암제 6.7개월|L|NDA220910
+asundexian|OCEANIC-STROKE|허혈성 뇌졸중 재발 위험 26% 감소(위약 대비, 위험비 0.74)|L|NDA221291
+baxdrostat|BaxHTN|약을 끊은 군보다 수축기 혈압이 5.1mmHg 낮게 유지됐다(8주)|L|NDA219878
+enlicitide|CORALreef Lipids|LDL 콜레스테롤이 위약보다 56% 더 낮아졌다(24주)|L|NDA220848
+icotrokinra|ICONIC(PSO-1)|건선 병변이 90% 넘게 줄어든 환자 55%, 위약 4%(16주)|L|NDA220149
+giredestrant|evERA|ESR1 변이 유방암에서 병이 진행하지 않은 기간 10.0개월, 기존 호르몬제 5.5개월|L|NDA220791
+camizestrant|SERENA-6|ESR1 변이 유방암에서 병이 진행하지 않은 기간 16.0개월, 기존 치료 유지 9.2개월|L|NDA220359
+vepdegestrant|VERITAC-2|ESR1 변이 유방암에서 병이 진행하지 않은 기간 5.0개월, 풀베스트란트 2.1개월|L|NDA219835
+oveporexton|3상(1형 기면증)|낮에 깨어 있는 시간이 위약보다 17.2분 길어졌다(12주)|L|NDA220860
+bepirovirsen|B-Well 1|바이러스 표면 항원이 사라진 상태가 이어진 환자 20%, 위약 0%|L|NDA221276
+aficamten|SEQUOIA-HCM|최대 산소 섭취량이 위약보다 1.7mL/kg/분 늘었다(24주)|L|NDA219083
+ianalumab|NEPTUNUS-1|중증 환자의 쇼그렌병 활성도 점수 11.0점 감소, 위약 8.1점(48주)|L|BLA761479
+apitegromab|SAPPHIRE|운동 기능 점수 1.0점 상승, 위약 1.2점 하락(1년)|L|BLA761463
+nerandomilast|FIBRONEER-IPF|폐활량 감소 106mL, 위약 170mL(52주, 18mg)|L|NDA218764
+atacicept|ORIGIN 3|단백뇨가 46% 줄었다(위약 7%, 36주)|L|BLA761486
+sibeprenlimab|VISIONARY|단백뇨가 50% 줄었다(위약 2% 증가, 9개월)|L|BLA761434
+depemokimab|SWIFT-1|호산구성 천식의 악화 한 해 0.46회, 위약 1.11회|L|BLA761458
+elinzanetant|OASIS 1|4주째 하루 안면 홍조가 위약보다 3.29회 더 줄었다|L|NDA219469
+relacorilant|ROSELLA|백금 저항성 난소암의 생존 기간 중앙값 16.0개월, 항암제만 11.9개월|L|NDA220641
+acoramidis|ATTRibute-CM|사망 · 심혈관 입원 위험 35.5% 감소(위약 대비)|L|NDA216540
+sparsentan|PROTECT|단백뇨가 45% 줄었다(이르베사르탄 15%, 36주)|L|NDA216403
+fezolinetant|SKYLIGHT 1|12주째 하루 안면 홍조가 위약보다 2.6회 더 줄었다|L|NDA216578
+paltusotine|PATHFNDR|말단비대증 호르몬이 조절된 환자 56%, 위약 5%(24주)|L|NDA219070
+rusfertide|VERIFY|피를 뽑지 않고 지낸 환자 77%, 위약 33%(20~32주)|P|42868322
+sonrotoclax|초기 시험|재발 외투세포 림프종 환자의 52%에서 암이 줄었다|L|NDA220711
+ensifentrine|ENHANCE-1|호흡기 증상 점수가 뚜렷이 나아진 환자 58.2%, 위약 45.9%(24주)|L|NDA217389
+efpeglenatide|국내 3상(40주)|비만 환자의 체중 9.75% 감소, 위약 0.95%|U|https://dailypharm.com/user/news/343190
+insulin glargine|Study G|2형 당뇨에서 하루 한 번 맞아 하루 두 번 맞는 NPH 인슐린과 비슷하게 혈당을 낮췄다(5년)|L|BLA021081
+montelukast|15세 이상 다국가 천식 시험|천식 발작을 겪은 환자 15.6%, 위약 27.3%|L|NDA020829
+olanzapine|조울증 유지 시험|환자 절반이 재발 등으로 시험을 그만두기까지 59일, 위약 23일|L|NDA020592
+amlodipine|CAMELOT|관상동맥병 환자의 입원 · 시술 · 심근경색 등 16.6%, 위약 23.1%(19개월)|L|NDA019787
+enoxaparin|ESSENCE|불안정 협심증 환자의 사망 · 심근경색 · 협심증 재발 19.8%, 헤파린 23.4%(30일)|L|NDA020164
+sitagliptin|24주 단독 시험|2형 당뇨에서 당화혈색소를 위약보다 0.8%포인트 더 낮췄다|L|NDA021995
+omalizumab|소아 천식 시험|알레르기 천식 어린이의 발작 0.45회, 위약 0.64회(24주)|L|BLA103976
+treprostinil|12주 폐동맥 고혈압 시험 2건|6분 동안 걷는 거리가 10미터 늘었다. 위약은 0미터(중앙값). 통계로는 뚜렷하지 않았다|L|NDA021272
+cariprazine|조현병 재발 예방 시험|재발한 환자 24.8%, 위약 47.5%|P|27427558
+lisdexamfetamine dimesylate|성인 ADHD 투약 중단 시험|증상이 도로 나빠진 환자 15.8%, 위약 67.5%|L|NDA021977
+sertraline|MDD-3|우울증이 나은 뒤 44주 동안 재발 8%, 위약 39%|L|NDA019839
+aripiprazole|조현병 26주 재발 예방 시험|재발한 환자 34%, 위약 57%|P|14628980
+gabapentin|뇌전증 보조 치료 시험|부분 발작이 절반 넘게 준 환자 23%, 위약 9%|L|NDA020235
+darbepoetin|TREAT|당뇨와 콩팥병 환자의 수혈 15%, 대조군 25%. 심혈관 이득은 없었다|L|BLA103951
+rosiglitazone|ADOPT|5년 안에 이 약만으로 혈당을 못 잡게 된 환자 15%, 메트포르민 21%, 글리부라이드 34%|P|17145742
+rofecoxib|VIGOR|위장 출혈 · 궤양이 100명을 1년 지켜볼 때 2.1건, 나프록센 4.5건. 심근경색은 나프록센보다 많았다|P|11087881
+tadalafil|36시간 시험|약을 먹고 36시간쯤 뒤 성관계에 성공한 환자 64%, 위약 37%|L|NDA021368
+eltrombopag|773B|면역성 혈소판 감소증에서 혈소판이 목표까지 오른 환자 59%, 위약 16%|L|NDA022291
+metformin + sitagliptin|24주 병용 시험|2형 당뇨에서 당화혈색소가 1.9%포인트 내려갔다(고용량). 위약은 0.2%포인트 올랐다|L|NDA022044
+paroxetine|MDD-7|우울증이 나은 뒤 1년까지 재발 15%, 위약 39%|L|NDA020031
+cobicistat + elvitegravir + emtricitabine + tenofovir disoproxil|Study 102|HIV가 검출되지 않게 된 환자 80%, 아트리플라 75%(144주)|L|NDA203100
+ezetimibe + simvastatin|5주 고위험군 시험|LDL 콜레스테롤 53% 감소(10/20mg), 심바스타틴 20mg만 먹으면 38% 감소|L|NDA021687
+lamotrigine|뇌전증 보조 치료 시험|부분 발작 횟수 36% 감소(500mg), 위약 8% 감소(중앙값)|L|NDA020241
+sugammadex|깊은 근육 이완 회복 시험|로쿠로늄으로 깊이 풀린 근육이 2.7분 만에 회복됐다(중앙값)|L|NDA022225
+sodium oxybate|N1|기면증 환자의 탈력 발작이 한 주 23.5회에서 16회 줄었다(9g). 위약은 4회 감소|L|NDA021196
+asfotase|1 · 2 연구 합산|저인산효소증 아기의 생존 91%, 치료 없던 시절 환자 27%|L|BLA125513
+rilpivirine|96주 2상 비교|HIV가 검출되지 않게 된 환자 76%, 에파비렌즈 71%(96주)|L|NDA202022
+latanoprost|6개월 비교 시험|안압을 6~8mmHg 낮춰, 하루 두 번 넣는 티몰롤과 같았다|L|NDA020597
+candesartan cilexetil|CHARM-Alternative|심부전 환자의 심혈관 사망 · 심부전 입원 위험 23% 감소(위약 대비)|L|NDA020838
+ivacaftor + tezacaftor|낭성 섬유증 24주 시험|폐 기능(ppFEV1)을 위약보다 4.0%포인트 높였다|L|NDA210491
+ivacaftor + lumacaftor|낭성 섬유증 3상 1번|폐 기능이 5% 넘게 좋아진 환자 37%, 위약 22%(24주)|L|NDA206038
+filgrastim|소세포 폐암 항암 시험|항암 치료 뒤 열을 동반한 호중구 감소 40%, 위약 76%|L|BLA103353
+linezolid|병원 폐렴 비교 시험|병원에서 걸린 폐렴이 나은 환자 57%, 반코마이신 60%|L|NDA021131
+sumatriptan|주사 시험(Study 2)|편두통이 1시간 안에 가라앉은 환자 70%, 위약 18%|L|NDA020080
+omeprazole|미국 십이지장 궤양 시험|십이지장 궤양이 4주 만에 아문 환자 75%, 위약 27%|P|2403908
+ondansetron|시스플라틴 구토 시험|항암 주사 뒤 24시간 동안 토한 횟수 1.5회, 위약 5.5회(중앙값)|P|1689807
+valacyclovir|50세 넘은 대상포진 환자 시험|6개월 뒤에도 아픈 환자 19.3%, 아시클로버 25.7%|P|7492102
+bupropion|금연 시험|1년 뒤 담배를 끊고 있던 사람 23.1%, 위약 12.4%(300mg)|P|9337378
+azithromycin|클라미디아 한 번 복용 시험|치료되지 않은 환자 4%, 독시사이클린 7일 2%|P|1325036
+octreotide|PROMID|중장 신경내분비종양이 자라기까지 14.3개월, 위약 6개월|P|19704057
+venlafaxine|PREVENT|우울증이 나은 뒤 1년 안에 재발 23.1%, 위약 42.0%|P|17685736
+lisinopril|ATLAS|심부전에서 고용량이 저용량보다 사망 · 입원 위험을 12% 더 줄였다|P|10587334
+valsartan|Val-HeFT|심부전 사망 · 악화를 합친 위험 13.2% 감소(위약 대비). 사망만 보면 차이가 없었다|P|11759645
+bexsero|영국 영아 접종 첫해|B군 수막구균 감염을 82.9% 막았다(두 번 접종)|P|28100432
+antihemophilic factor , fc-vwf-xten fusion protein|XTEND-1|중증 A형 혈우병의 한 해 출혈 2.96회에서 0.69회로 감소(주 1회 주사)|P|36720133

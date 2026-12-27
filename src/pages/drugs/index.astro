@@ -1,0 +1,50 @@
+---
+// 의약품 표: 자료는 public/data/drugs.json(scripts/drugs/build.py), 개수는 src/data/drugs-meta.json
+import Base from '../../layouts/Base.astro';
+import DrugTable from '../../components/DrugTable.astro';
+import info from '../../data/drugs-meta.json';
+const base = import.meta.env.BASE_URL;
+const n = (x: number) => x.toLocaleString('ko-KR');
+---
+<Base title="의약품 표 — 리서치 서가" description={`미국 · 유럽에서 승인된 약과 국산 신약 ${n(info.n)}가지의 성분 · 회사 · 임상 · 치료 효과 · 매출을 견주는 표`} crumbs={[{ href: `${base}drugs/`, text: '의약품 표' }]}>
+  <main class="shelf drugs">
+    <h1>의약품 표</h1>
+    <p class="intro">미국 FDA와 유럽 EMA가 승인한 약에 국산 신약을 더해, 모두 {n(info.n)}가지를 성분마다 한 줄로 모았다. 유명한 약은 한글 상품명으로도 찾을 수 있다(예: 키트루다, 위고비, 타이레놀). "한눈에"를 누르면 성분과 원리, 임상과 승인, 치료 효과, 매출로 열을 바꿔 볼 수 있다.</p>
+    <DrugTable />
+
+    <h2>읽는 법</h2>
+    <dl class="drug-how">
+      <dt>종류</dt><dd><b>화학</b>은 화학 반응으로 만드는 작은 분자, <b>바이오</b>는 살아 있는 세포로 만드는 단백질 · 백신 · 세포 · 유전자 치료제다. <b>사이</b>는 그 중간 크기인 펩타이드와 핵산이다. 오젬픽 같은 펩타이드는 짧은 단백질이지만 화학 합성으로도 만든다.</dd>
+      <dt>첫 승인</dt><dd>그 성분이 미국 · 유럽(국산 신약은 한국)에서 처음 허가된 날 가운데 가장 이른 날이다. 코로나19 약처럼 정식 허가 전에 긴급 사용으로 먼저 쓰인 날은 세지 않았다. 같은 성분이 나중에 다른 상품명이나 다른 병으로 또 허가된 날은 넣지 않았다. 복제약과 바이오시밀러는 줄을 따로 만들지 않고 "복제약 있음"이나 "같은 성분의 다른 상품"에 적었다.</dd>
+      <dt>1 · 2 · 3상 완료</dt><dd>임상시험에는 "통과일"이라는 공식 날짜가 없다. 그래서 첫 승인 전에 회사가 끝낸 시험 가운데, 단계마다 가장 먼저 마지막 환자의 핵심 결과를 얻은 달을 적었다. 등록 제도가 2000년 무렵 시작돼서 그 전 약은 대부분 비어 있다. 앞 단계 시험이 끝나기 전에 승인된 약(키트루다의 1상 등)도 비워 두었다. 시험이 끝난 달일 뿐, 성공했다는 뜻은 아니다.</dd>
+      <dt>3상 판정</dt><dd>결과가 등록된 3상의 1차 지표(시험 전에 정한 핵심 목표)를 통계로 나눈 것이다. <b>유의</b>는 목표를 모두 이룬 시험, <b>비열등</b>은 기존 약보다 못하지 않음을 보인 시험, <b>일부</b>는 일부만 이룬 시험, <b>실패</b>는 이루지 못한 시험이다. 승인 뒤에 새로운 병으로 넓히려던 시험도 들어 있어서, 많이 팔린 약일수록 실패도 많다. 기계로 읽은 판정이라 틀린 것이 있을 수 있다.</dd>
+      <dt>치료 효과</dt><dd>{n(info.eff)}가지 약의 대표 시험 하나씩이다. FDA 라벨의 임상 시험 항목이나 논문 초록에 같은 숫자가 있는 것만 적었고, 이름을 누르면 출처가 나온다. 시험마다 환자와 견준 상대, 기간이 달라서 <b>서로 다른 시험의 숫자로 어느 약이 더 낫다고 할 수는 없다.</b></dd>
+      <dt>매출</dt><dd>회사가 약 이름으로 매출을 밝힌 {n(info.sales)}가지만 있다. 대부분 2008년 뒤의 기록이고, 옛 대형 약 40여 가지는 그때의 연차보고서에서 따로 읽었다. 여러 회사가 나눠 파는 약은 밝힌 회사의 몫만 들어 있다(엘리퀴스는 BMS 몫). 물가를 맞추지 않은 그해의 달러이고, 단위는 억 달러다.</dd>
+      <dt>회사</dt><dd>지금 허가를 가진 회사를 인수한 모회사 이름으로 묶었다. 특허가 끝난 약은 허가가 다른 회사로 넘어간 경우가 많다. 유명한 약은 "처음 낸 회사"를 따로 적었다(리피토는 워너램버트가 만들었고, 지금은 비아트리스가 판다).</dd>
+      <dt>상태</dt><dd><b>판매 중</b>은 미국이나 유럽의 허가 목록에 살아 있는 상품이 하나라도 있다는 뜻이다. <b>중단</b>에는 부작용으로 거둬들인 약과, 더 나은 약에 밀려 회사가 스스로 접은 약이 함께 있다. 국산 신약은 지금 파는지까지 확인하지 못해 "국내 허가"로 적었다.</dd>
+    </dl>
+
+    <h2>빠진 것</h2>
+    <p>일본이나 중국, 한국에서만 허가된 외국 약, 1938년 미국 허가 제도가 생기기 전부터 쓰여 허가 기록이 없는 약, 알레르기 검사액과 벌독 · 꽃가루 추출물은 없다. 유럽 자료는 1995년부터 유럽 전체를 한 번에 허가한 약만 있어서, 나라별로만 허가된 약은 유럽 칸이 비어 있다. 한글 성분명과 용도, 원리는 이 서가가 짧게 풀어 썼고 ATC 분류 · ChEMBL · FDA 라벨과 견줘 확인했다. 약을 고르거나 끊는 결정에 쓸 자료는 아니다.</p>
+
+    <h2>출처</h2>
+    <ul class="drug-src">
+      <li><a href="https://open.fda.gov/data/drugsfda/">openFDA Drugs@FDA</a>, <a href="https://open.fda.gov/data/drug-labels/">openFDA 라벨</a>, <a href="https://purplebooksearch.fda.gov/">FDA 퍼플북</a>: 미국 승인일 · 회사 · 라벨 (2026년 12월 25일 자료)</li>
+      <li><a href="https://www.ema.europa.eu/en/medicines/download-medicine-data">EMA 의약품 자료</a>: 유럽 승인일 · 상태 · 적응증</li>
+      <li><a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a>: 임상시험 날짜와 3상 결과</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a>: 대표 시험 논문 초록</li>
+      <li><a href="https://www.ebi.ac.uk/chembl/">ChEMBL</a>(EMBL-EBI, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>): 분자 종류 · 작용 원리 대조 · ATC 분류</li>
+      <li><a href="https://www.khidi.or.kr/board?menuId=MENU03556">한국보건산업진흥원 국내 개발 신약 현황</a>: 국산 신약 1~41호. 42~45호는 <a href="https://dailymedi.com/news/news_view.php?wr_id=943864">데일리메디</a> · <a href="https://dailypharm.com/user/news/342288">데일리팜</a> 보도</li>
+      <li>매출: 각 회사의 사업보고서와 실적 발표. 옛 매출의 출처는 약 이름을 누르면 나온다</li>
+    </ul>
+  </main>
+  <style is:global>
+    .drugs h2 { font-size: 1.2rem; margin: 2.4rem 0 .6rem; }
+    .drugs > p:not(.intro), .drug-how, .drug-src { max-width: 46rem; color: var(--ink-2); }
+    .drug-how { display: grid; grid-template-columns: 7.5rem 1fr; gap: .8rem 1rem; margin: 0; line-height: 1.75; }
+    .drug-how dt { font-weight: 700; color: var(--ink); }
+    .drug-how dd { margin: 0; }
+    .drug-src { padding-left: 1.1rem; line-height: 1.75; font-size: .93rem; }
+    @media (max-width: 600px) { .drug-how { grid-template-columns: 1fr; gap: .2rem; } .drug-how dd { margin-bottom: .9rem; } }
+  </style>
+</Base>

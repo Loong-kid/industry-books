@@ -37,6 +37,7 @@
 | 반도체 | [D램과 HBM의 역사](https://loong-kid.github.io/industry-books/dram/) | 1킬로비트에서 16단 HBM까지, 줄이다가 쌓게 된 기억의 55년 |
 | 반도체 | [CPU와 모바일 AP의 역사](https://loong-kid.github.io/industry-books/cpu/) | 4004에서 2나노 스마트폰 칩까지, 명령어를 읽는 칩 55년 |
 | 반도체 | [반도체 제품 리스트](https://loong-kid.github.io/industry-books/chips/) | CPU · GPU · AI 가속기 제품 비교표 모음 |
+| 바이오 | [의약품 표](https://loong-kid.github.io/industry-books/drugs/) | 승인된 약의 성분 · 회사 · 임상 · 치료 효과 · 매출 비교표. 자료는 `scripts/drugs/` 에서 만든다 |
 | 반도체 | [GPU의 역사](https://loong-kid.github.io/industry-books/gpu/) | 그래픽 가속기에서 AI 공장까지, 병렬 칩 30년 |
 | 반도체 | [AI 가속기](https://loong-kid.github.io/industry-books/accel/) | 구글 TPU에서 맞춤형 칩까지, GPU가 아닌 길 10년 |
 | 반도체 | [네트워크 칩](https://loong-kid.github.io/industry-books/network/) | 이더넷 케이블 한 가닥에서 GPU 10만 개의 그물까지, 데이터를 나르는 칩 50년 |
