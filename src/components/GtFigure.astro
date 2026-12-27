@@ -1,6 +1,6 @@
 ---
 // 게임은 어떻게 돌아가나의 그림. 모두 개념도다. 파랑 = 보통의 흐름, 주황 = 눈여겨볼 곳.
-interface Props { mode: 'coords' | 'mud' | 'cells' | 'loop' | 'latency' | 'tree' | 'comp' | 'state' | 'save' | 'tunnel' | 'bt' | 'cull' | 'mip' | 'shadow' | 'audio' | 'lock' | 'rewind' | 'cache' | 'stream' }
+interface Props { mode: 'coords' | 'mud' | 'cells' | 'loop' | 'latency' | 'tree' | 'comp' | 'state' | 'save' | 'tunnel' | 'bt' | 'cull' | 'mip' | 'shadow' | 'audio' | 'lock' | 'rewind' | 'cache' | 'stream' | 'swap' | 'turns' | 'sidecam' | 'smoke' }
 const { mode } = Astro.props;
 const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
 const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="gtf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
@@ -178,6 +178,50 @@ if (mode === 'loop') {
   svg += cat(168, 144, 26) + hot(204, 130, 244, 130);
   svg += T(412, 48, '파랑: 지금 메모리에 있는 칸', 'b') + T(412, 82, '주황: 가는 쪽, 미리 부르는 칸', 'b') + T(412, 116, '회색: 지나온 칸, 버린다', 'b') + T(412, 160, '지켜야 할 것', 'b') + T(412, 182, '부르는 시간이 다음 칸까지', '') + T(412, 202, '가는 시간보다 짧아야 한다', '') + T(412, 236, '칸 100m, 1초 10m면 10초', 'sm') + T(412, 254, '칸 100m, 1초 50m면 2초', 'sm');
   cap = '세계가 아무리 넓어도 메모리에는 아홉 칸과 오는 중인 칸만 있다. 못 맞추면 텅 빈 땅이나 흐린 그림이 보인다.';
+} else if (mode === 'swap') {
+  vb = '0 0 640 226'; aria = '온전한 벽을 숨기고 같은 자리에 미리 쪼개 둔 조각을 꺼내며, 바꾸는 순간을 먼지로 가리는 네 단계';
+  const Q: [number, number, number, number][] = [[0, 0, 40, 34], [40, 0, 32, 26], [72, 0, 28, 40], [0, 34, 30, 36], [30, 34, 42, 30], [40, 26, 32, 8], [72, 40, 28, 28], [0, 70, 46, 40], [30, 64, 42, 6], [46, 70, 26, 40], [72, 68, 28, 42]];
+  ['1 온전한 벽', '2 조각으로 바꾼다', '3 먼지로 가린다', '4 조각이 굴러간다'].forEach((h, i) => {
+    const x = 10 + i * 158, y = 40; svg += T(x + 72, 24, h, 'b', 'middle') + R(x, 34, 144, 130, 'gtf-box', 4) + L(x, 156, x + 144, 156, 'gtf-lv');
+    if (i === 0) svg += R(x + 22, y + 6, 100, 110, 'gtf-key', 0);
+    if (i === 1) Q.forEach(([a, b, w, h2]) => { svg += R(x + 22 + a, y + 6 + b, w, h2, 'gtf-hotbox', 0); });
+    if (i === 2) { Q.forEach(([a, b, w, h2]) => { svg += R(x + 22 + a * 1.06 - 3, y + 6 + b * 1.02, w, h2, 'gtf-hotbox', 0); }); [[36, 70, 24], [62, 60, 28], [92, 66, 26], [50, 96, 26], [84, 98, 28], [112, 92, 20], [30, 108, 18]].forEach(([a, b, q]) => { svg += `<circle class="gtf-dust" cx="${x + a}" cy="${y + b}" r="${q}"/>`; }); }
+    if (i === 3) [[12, 98, 26, 18, 8], [40, 88, 30, 24, -14], [70, 96, 24, 20, 0], [98, 84, 26, 22, 24], [58, 70, 22, 18, 32], [116, 100, 18, 14, -10]].forEach(([a, b, w, h2, q]) => { svg += `<g transform="rotate(${q} ${x + a + w / 2} ${y + b + h2 / 2})">` + R(x + a, y + b, w, h2, 'gtf-hotbox', 0) + '</g>'; });
+    if (i < 3) svg += acc(x + 145, 98, x + 157, 98);
+  });
+  [['물건 하나', '물리도 쉬고 있다'], ['미리 만들어 둔 조각을', '같은 자리에 꺼낸다'], ['바뀌는 순간이', '보이지 않는다'], ['조각마다 물리로', '떨어진다']].forEach(([a, b], i) => { svg += T(82 + i * 158, 186, a, 'sm', 'middle') + T(82 + i * 158, 203, b, 'sm', 'middle'); });
+  cap = '2번과 3번은 사람 눈에는 한순간이다. 벽이 갈라지는 과정은 계산하지 않았다.';
+} else if (mode === 'turns') {
+  vb = '0 0 640 268'; aria = '고양이를 둘러싼 두 겹의 원. 자리 12칸을 병사가 4, 트롤이 8 써서 꽉 차고, 둘째 병사는 바깥 원 밖에서 기다린다';
+  svg += `<circle class="gtf-box" cx="170" cy="134" r="116"/><circle class="gtf-seen" cx="170" cy="134" r="58"/>` + cat(158, 148, 26) + T(170, 168, '고양이', 'sm', 'middle');
+  svg += C(170, 48, 17, 'gtf-ir') + T(194, 53, '병사 4', 'b') + C(82, 158, 26, 'gtf-pt') + T(82, 202, '트롤 8', 'b', 'middle') + hot(106, 152, 146, 143);
+  svg += `<circle class="gtf-who" cx="318" cy="70" r="17"/>` + T(318, 104, '병사 4', 'b', 'middle') + T(318, 122, '기다림', 'sm', 'middle');
+  svg += T(400, 34, '고양이 둘레의 자리: 12', 'b'); for (let i = 0; i < 12; i++) svg += R(400 + i * 19, 44, 17, 22, i < 4 ? 'gtf-ir' : 'gtf-pt', 2); svg += T(400, 86, '병사가 4, 트롤이 8을 써서 남은 자리가 없다', 'sm');
+  svg += T(400, 130, '한꺼번에 쓸 수 있는 공격: 10', 'b'); for (let i = 0; i < 10; i++) svg += R(400 + i * 19, 140, 17, 22, i < 6 ? 'gtf-pt' : i < 9 ? 'gtf-ir' : 'gtf-o', 2); svg += T(400, 182, '트롤이 돌진(6)을 고르면 4가 남는다', 'sm') + T(400, 200, '병사는 찌르기(5)를 못 쓰고 베기(3)를 쓴다', 'sm');
+  svg += T(400, 236, '때린 적은 자리를 내놓고', 'b') + T(400, 254, '기다리던 적이 들어온다', 'b');
+  cap = '노란 원 안에는 지금 때리는 적만 들어온다. 흰 병사는 바깥 원 밖에 서 있으므로 누가 덤빌 적인지 한눈에 보인다. 숫자는 마이클 도의 글에 나온 예다.';
+} else if (mode === 'sidecam') {
+  vb = '0 0 640 226'; aria = '고양이를 화면 한가운데 두면 앞이 10미터 보이고, 뒤로 물려 두면 13미터가 보여 게가 미리 보인다';
+  [['한가운데에 두면', 150, '앞으로 10미터', '1.3초 뒤에 닿을 곳까지 보인다'], ['가는 쪽을 더 보여 주면', 100, '앞으로 13.3미터', '1.7초 뒤에 닿을 곳까지 보인다']].forEach(([h, c, d, t], i) => {
+    const x = 10 + i * 320, k = +c; svg += T(x + 150, 22, String(h), 'b', 'middle') + R(x, 34, 300, 132, 'gtf-box', 4) + L(x, 142, x + 300, 142, 'gtf-lv') + cat(x + k - 10, 141, 24) + acc(x + k + 18, 126, x + k + 48, 126) + hot(x + k, 60, x + 298, 60) + T(x + (k + 300) / 2, 52, String(d), 'sm', 'middle');
+    if (i) svg += R(x + 268, 126, 24, 14, 'gtf-hotbox', 6) + L(x + 268, 130, x + 260, 122, 'gtf-hot') + L(x + 292, 130, x + 298, 122, 'gtf-hot') + T(x + 278, 118, '게', 'b', 'middle');
+    svg += T(x + 150, 188, String(t), 'sm', 'middle');
+  });
+  svg += T(320, 216, '게는 두 그림에서 고양이로부터 같은 거리에 있다. 왼쪽 화면에는 아직 나타나지 않았다', '', 'middle');
+  cap = '화면에 가로 20미터가 담기고 고양이가 1초에 8미터를 달린다고 놓았다.';
+} else if (mode === 'smoke') {
+  vb = '0 0 640 262'; aria = '위에서 본 두 방. 공 모양으로 퍼뜨린 연기는 벽을 뚫고, 이웃 칸으로 번지게 한 연기는 문으로만 새어 나간다';
+  const W = 14, H = 9, g = 21, wall = (x: number, y: number) => x === 7 && y !== 7, src = [5, 4], n0 = 60;
+  const all: [number, number][] = []; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) all.push([x, y]);
+  const ball = new Set(all.filter(([x, y]) => !wall(x, y)).sort((a, b) => Math.hypot(a[0] - src[0], a[1] - src[1]) - Math.hypot(b[0] - src[0], b[1] - src[1])).slice(0, n0).map(String));
+  const near = new Map<string, number>([[String(src), 0]]), qu: number[][] = [src]; while (qu.length) { const [x, y] = qu.shift()!, d = near.get(`${x},${y}`)!; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, b]) => { const X = x + a, Y = y + b, k = `${X},${Y}`; if (X < 0 || Y < 0 || X >= W || Y >= H || wall(X, Y) || near.has(k)) return; near.set(k, d + 1); qu.push([X, Y]); }); }
+  const fill = new Set([...near.keys()].slice(0, n0));
+  [['공 모양으로 퍼뜨리면', ball, '벽 너머에도 연기가 생긴다'], ['이웃 칸으로 번지게 하면', fill, '벽에 막히고 문으로만 새어 나간다']].forEach(([h, set, t], i) => {
+    const x0 = 12 + i * 322, y0 = 34; svg += T(x0 + 147, 22, String(h), 'b', 'middle');
+    all.forEach(([x, y]) => { const on = (set as Set<string>).has(`${x},${y}`); svg += R(x0 + x * g, y0 + y * g, g, g, 'gtf-box', 0); if (wall(x, y)) svg += R(x0 + x * g, y0 + y * g, g, g, 'gtf-fe', 0); else if (on) svg += R(x0 + x * g, y0 + y * g, g, g, x > 7 && !i ? 'gtf-leak' : 'gtf-shade', 0); });
+    svg += C(x0 + 5.5 * g, y0 + 4.5 * g, 6, 'gtf-pt') + T(x0 + 147, 246, String(t), '', 'middle');
+  });
+  cap = '주황 점이 연막탄, 가운데 세로줄이 벽이다. 벽은 아래쪽 한 칸만 문으로 뚫려 있다. 연기가 찬 칸은 두 그림 모두 60칸이다. 왼쪽의 주황 칸이 벽을 뚫고 새어 나간 연기다. 실제로는 높이까지 있는 3D 칸으로 한다.';
 }
 ---
 <figure class="gt-fig">
@@ -230,4 +274,6 @@ if (mode === 'loop') {
   .gtf-gull.me { fill: #d9730d; stroke: #d9730d; }
   .gtf-ghost { fill: var(--ink-3); opacity: .45; }
   .gtf-ha { fill: var(--accent); }
+  .gtf-dust { fill: color-mix(in srgb, var(--ink-3) 45%, var(--bg)); opacity: .9; }
+  .gtf-leak { fill: #d9730d; opacity: .55; }
 </style>

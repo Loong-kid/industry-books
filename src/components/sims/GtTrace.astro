@@ -1,0 +1,131 @@
+---
+// 게임 기술 책 19장 창문 속 가짜 방, 20장 거울 네 방법. 픽셀마다 광선을 긋는 셰이더(WebGL) 하나로 그린다. 외부 자료를 쓰지 않는다.
+interface Props { mode: 'room' | 'mirror' }
+const { mode } = Astro.props;
+const M = {
+  room: { h: '창문 앞을 걸으며 방 들여다보기', b: ['방 사진만 붙임', '가짜 방', '닿은 면 보기'], on: 1, aria: '창문이 줄지어 난 건물의 앞면. 창문마다 방이 들여다보인다',
+    t: ['"방 사진만 붙임"에서 자리를 좌우로 밀어 보자. 창문 속 그림이 벽과 함께 찌그러질 뿐, 방 안쪽이 새로 보이지 않는다.', '"가짜 방"으로 바꾸자. 왼쪽에서 보면 방의 오른쪽 벽이, 오른쪽에서 보면 왼쪽 벽이 보인다. <strong>건물 앞면은 여전히 삼각형 두 개다.</strong>', '"닿은 면 보기"는 시선이 방의 어느 면에 닿았는지를 색과 무늬로 나타낸 것이다. 파랑이 뒷벽, 주황과 노랑이 옆벽이다.', '맞은편 벽의 책장과 문을 비스듬히 보자. 벽에 그린 그림이라 튀어나온 데가 없다. 이 방법의 약점이다.'],
+    a: '방은 모두 너비 1.6미터, 높이 1.3미터, 깊이 1.5미터로 같고 벽의 색과 그림만 방마다 바꾸었다. 게임은 방의 그림을 사람이 그리거나 미리 찍어 둔다.' },
+  mirror: { h: '매끈한 바닥에 비친 모습 견주기', b: ['비치지 않음', '미리 찍은 그림', '화면에 있는 것만', '한 번 더 그리기'], on: 3, aria: '매끈한 바닥 위에 높은 기둥과 나무 상자가 서 있고 공이 튀는 3D 장면',
+    t: ['"한 번 더 그리기"가 정답이다. 바닥에 비친 기둥과 공을 잘 보아 두자.', '"미리 찍은 그림"으로 바꾸자. 비친 기둥이 엉뚱한 자리에 커다랗게 나타나고, 그림을 찍은 뒤에 생긴 <strong>공은 아예 비치지 않는다.</strong>', '"화면에 있는 것만"으로 바꾸고 고개를 숙여 보자. 기둥 윗부분이 화면 밖으로 나가면 <strong>바닥에 비친 기둥도 그만큼 잘려 나간다.</strong>', '같은 방법에서 공의 아래쪽이 비칠 자리를 보자. 공의 밑면은 화면에 보이지 않으므로 비출 색이 없어 비어 있다.'],
+    a: '비출 색이 없는 자리는 하늘빛으로 메웠다. 게임은 이 자리를 미리 찍은 그림으로 메우고 경계를 흐리게 해 티를 줄인다. "한 번 더 그리기"는 거울 속 세계를 따로 그리는 대신 광선으로 같은 결과를 냈다.' },
+}[mode];
+---
+<div class="sim gttr" data-mode={mode}>
+  <div class="sim-head"><span class="tag">3D 장면</span><h4>{M.h}</h4></div>
+  <div class="sim-body">
+    <div class="gts-btns" role="group" aria-label="보기 고르기" data-k="v">{M.b.map((t, i) => <button type="button" aria-pressed={String(i === M.on)}>{t}</button>)}</div>
+    <div class="gttr-view"><canvas role="img" aria-label={M.aria}></canvas><p class="gttr-no" hidden>이 기기의 브라우저에서는 3D 장면을 그릴 수 없다.</p></div>
+    <div class="sim-controls">
+      {mode === 'room' ? <label>서 있는 자리<output data-o="x"></output><input data-s="x" type="range" min="-3" max="3" step="0.05" value="-1.6" /></label>
+        : <label>고개 숙인 각도<output data-o="x"></output><input data-s="x" type="range" min="4" max="40" step="1" value="10" /></label>}
+    </div>
+    <div class="gts-btns"><button type="button" data-auto aria-pressed="true">{mode === 'room' ? '저절로 걷기' : '공 튀기기'}</button></div>
+    <div class="sim-out">{mode === 'room' ? <><div><span>건물 앞면의 삼각형</span><strong>2개</strong></div><div><span>방을 만들려고 더한 삼각형</span><strong>0개</strong></div></> : <><div><span>비친 모습을 얻는 곳</span><strong data-o="w"></strong></div><div><span>세계를 그리는 횟수</span><strong data-o="n"></strong></div></>}</div>
+    <ol class="sim-try">{M.t.map((t) => <li set:html={t} />)}</ol>
+  </div>
+  <p class="sim-assume">{M.a}</p>
+</div>
+<style is:global>
+  .gttr-view { margin: .2rem 0 .8rem; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface-2); }
+  .gttr-view canvas { display: block; width: 100%; aspect-ratio: 16 / 9; touch-action: pan-y; cursor: grab; }
+  @media (max-width: 640px) { .gttr-view canvas { aspect-ratio: 4 / 3; } }
+  .gttr-no { padding: 1rem; margin: 0; }
+  .gttr .gts-btns { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .6rem; }
+  .gttr .gts-btns button { padding: .3rem .6rem; font: inherit; font-size: .85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  .gttr .gts-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>
+<script>
+  type V = number[];
+  const HEAD = `precision highp float;uniform vec2 res;uniform vec3 eye,cx,cy,cz;uniform float v,fo,tm;
+float h1(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.y);}
+vec3 tone(vec3 c){return pow(clamp(c,0.,1.),vec3(1./2.2));}
+float bx(vec2 p,vec2 a,vec2 b){vec2 s=step(a,p)*step(p,b);return s.x*s.y;}
+`;
+  const ROOM = HEAD + `
+const vec3 S=vec3(1.6,1.3,1.5);
+vec3 wall(vec2 id){float k=h1(id+3.);return k<.25?vec3(.62,.5,.32):k<.5?vec3(.3,.42,.55):k<.75?vec3(.6,.57,.5):vec3(.46,.38,.33);}
+vec3 room(vec3 o,vec3 d,vec2 id,out float f){
+ vec3 lo=vec3(id*S.xy,-S.z),hi=vec3((id+1.)*S.xy,0.);vec3 t=vec3((d.x>0.?hi.x-o.x:lo.x-o.x)/d.x,(d.y>0.?hi.y-o.y:lo.y-o.y)/d.y,(lo.z-o.z)/d.z);
+ float m=min(t.x,min(t.y,t.z));vec3 q=(o+d*m-lo)/S,c;float k=h1(id+7.);vec3 w=wall(id);
+ if(m==t.z){f=0.;c=w;
+  if(k<.4){float b=bx(q.xy,vec2(.12,0.),vec2(.5,.78));vec2 g=vec2(fract((q.x-.12)/.38*9.),fract(q.y/.78*4.));float bk=h1(vec2(floor((q.x-.12)/.38*9.),floor(q.y/.78*4.))+id);vec3 bc=g.y>.86?vec3(.2,.11,.05):g.y<.5+.3*bk&&g.x>.08?mix(vec3(.12,.24,.42),vec3(.7,.42,.12),step(.5,bk))*(.6+.6*bk):vec3(.07,.05,.04);c=mix(c,bc,b);}
+  else{float b=bx(q.xy,vec2(.16,0.),vec2(.44,.76));c=mix(c,vec3(.3,.18,.09)*(.8+.3*step(.5,fract(q.x*7.1))),b);c=mix(c,vec3(.85,.7,.2),step(length((q.xy-vec2(.4,.36))*vec2(1.2,1.)),.018));}
+  float p=bx(q.xy,vec2(.6,.42),vec2(.88,.74)),pi=bx(q.xy,vec2(.62,.445),vec2(.86,.715));c=mix(c,vec3(.12,.08,.05),p);c=mix(c,mix(vec3(.75,.72,.62),vec3(.2,.36,.52),step(q.y,.5+.06*sin(q.x*30.))),pi);}
+ else if(m==t.x){f=d.x>0.?1.:2.;c=w*.82;c=mix(c,vec3(.8,.78,.7),step(q.y,.07));float p=bx(q.zy,vec2(.35,.45),vec2(.65,.72));c=mix(c,vec3(.75,.55,.25),p*step(.5,h1(id+f)));}
+ else if(d.y<0.){f=3.;c=mix(vec3(.33,.2,.1),vec3(.42,.27,.14),h1(vec2(floor(q.x*9.),floor(q.z*2.+h1(vec2(floor(q.x*9.),1.))))+id));float r=step(length((q.xz-vec2(.5,.45))*vec2(1.2,1.)),.3);c=mix(c,vec3(.2,.32,.5),r);}
+ else{f=4.;c=vec3(.75,.73,.68);c=mix(c,vec3(3.,2.7,2.),step(length((q.xz-.5)*vec2(1.,.95)),.13));}
+ if(v>1.5){vec2 g=m==t.z?q.xy:m==t.x?q.zy:q.xz;c=f<.5?vec3(.05,.2,.5):f<1.5?vec3(.75,.24,.02):f<2.5?vec3(.8,.58,.06):f<3.5?vec3(.2):vec3(.75);
+  float z=f<.5?step(.88,fract(g.x*6.)):f<1.5?step(.8,fract((g.x+g.y)*5.)):f<2.5?step(.8,fract((g.x-g.y)*5.)):f<3.5?step(.88,fract(g.y*6.)):0.;c=mix(c,vec3(.9),z*.75);return c;}
+ vec3 P=(q-vec3(.5,.93,.5))*S;float li=h1(id+11.)<.2?.1:1.;return c*(.12+li*1.05/(.75+dot(P,P)*1.25));}
+void main(){vec2 u=(gl_FragCoord.xy/res*2.-1.)*vec2(res.x/res.y,1.)/fo;vec3 d=normalize(cx*u.x+cy*u.y-cz);d+=(1.-step(1e-5,abs(d)))*2e-5;
+ if(d.z>-.001){gl_FragColor=vec4(.6,.7,.8,1.);return;}
+ vec3 p=eye+d*(-eye.z/d.z);vec2 id=floor(p.xy/S.xy),q=p.xy/S.xy-id;float w=bx(q,vec2(.14,.16),vec2(.86,.86)),fr=bx(q,vec2(.115,.13),vec2(.885,.89)),mu=step(abs(q.x-.5),.012);vec3 c;
+ if(w>.5&&mu<.5){float f;vec3 o=vec3(p.xy,0.),e=d;if(v<.5){vec3 ce=vec3((id+.5)*S.xy,2.6);e=normalize(o-ce);e+=(1.-step(1e-5,abs(e)))*2e-5;}
+  c=room(o,e,id,f);if(v<1.5){float g=pow(1.-abs(d.z),4.);c=mix(c,vec3(.45,.58,.72),.05+.5*g);c*=.75+.25*smoothstep(0.,.05,min(q.y-.16,min(.86-q.y,min(q.x-.14,.86-q.x))));}}
+ else if(fr>.5)c=vec3(.72,.7,.65)*(q.y<.16?1.1:.85);
+ else{float r=floor(p.y/.13);vec2 b=vec2(p.x/.4+mod(r,2.)*.5,p.y/.13);vec2 g=fract(b);float m=step(.035,g.x)*step(.09,g.y);c=mix(vec3(.42,.4,.37),mix(vec3(.4,.18,.12),vec3(.3,.13,.1),h1(floor(b))),m);c*=q.y<.13&&q.y>.06&&q.x>.09&&q.x<.91?.55:1.;}
+ gl_FragColor=vec4(tone(c),1.);}`;
+  const MIRROR = HEAD + `uniform float ball;
+const vec3 PA=vec3(-1.25,0.,-1.6),PB=vec3(-.75,2.7,-1.1),CA=vec3(.7,0.,-1.3),CB=vec3(1.5,.8,-.5);
+const vec3 L=vec3(.48,.72,.5);
+float ibox(vec3 o,vec3 d,vec3 a,vec3 b,out vec3 n){vec3 x=(a-o)/d,y=(b-o)/d,m=min(x,y),M=max(x,y);float s=max(m.x,max(m.y,m.z)),e=min(M.x,min(M.y,M.z));n=-sign(d)*step(vec3(s),m);return s<e&&s>.001?s:1e9;}
+float isph(vec3 o,vec3 d,vec4 s){vec3 q=o-s.xyz;float b=dot(q,d),h=b*b-dot(q,q)+s.w*s.w;if(h<0.)return 1e9;float t=-b-sqrt(h);return t>.001?t:1e9;}
+vec4 bs(){return vec4(-.05,.42+ball,-.55,.42);}
+float hit(vec3 o,vec3 d,float wb,out vec3 n,out float id){float t=1e9,s;vec3 m;id=-1.;n=vec3(0.,1.,0.);
+ if(d.y<0.){s=-o.y/d.y;if(s>.001&&s<t){t=s;id=0.;n=vec3(0.,1.,0.);}}
+ s=ibox(o,d,PA,PB,m);if(s<t){t=s;id=1.;n=m;}s=ibox(o,d,CA,CB,m);if(s<t){t=s;id=2.;n=m;}
+ if(wb>.5){s=isph(o,d,bs());if(s<t){t=s;id=3.;n=normalize(o+d*s-bs().xyz);}}
+ s=(-5.-o.z)/d.z;if(s>.001&&s<t&&o.y+d.y*s<3.6&&o.y+d.y*s>0.){t=s;id=4.;n=vec3(0.,0.,1.);}return t;}
+vec3 sky(vec3 d){return mix(vec3(.62,.7,.78),vec3(.2,.36,.6),smoothstep(0.,.7,d.y));}
+vec3 look(vec3 o,vec3 d,float t,vec3 n,float id,float wb){if(id<0.)return sky(d);vec3 p=o+d*t,c;
+ if(id<.5){vec2 g=floor(p.xz/.6);c=mix(vec3(.2,.21,.23),vec3(.32,.33,.35),mod(g.x+g.y,2.));}
+ else if(id<1.5){float a=p.y*4.+(p.x+p.z)*2.;c=p.y>2.35?vec3(.85,.6,.08):mix(vec3(.75,.24,.03),vec3(.85,.82,.75),step(.5,fract(a*.5)));}
+ else if(id<2.5){vec3 q=(p-CA)/(CB-CA);vec2 g=abs(n.x)>.5?q.zy:abs(n.y)>.5?q.xz:q.xy;float e=min(min(g.x,1.-g.x),min(g.y,1.-g.y));c=vec3(.5,.3,.14)*(e<.12?1.15:.7+.2*step(.12,fract(g.x*5.)));}
+ else if(id<3.5){c=mix(vec3(.05,.2,.55),vec3(.85),step(abs(p.y-bs().y),.07));}
+ else{vec2 g=vec2(p.x/.5+mod(floor(p.y/.25),2.)*.5,p.y/.25),f=fract(g);c=mix(vec3(.5,.48,.44),vec3(.4,.38,.36)*(.85+.3*h1(floor(g))),step(.04,f.x)*step(.08,f.y));}
+ vec3 m;float k,s=hit(p+n*.003,L,wb,m,k);float sh=k>=0.&&s<50.?0.:1.;float nl=max(dot(n,L),0.)*sh;return c*(.42+.16*n.y+1.05*nl);}
+void main(){vec2 u=(gl_FragCoord.xy/res*2.-1.)*vec2(res.x/res.y,1.)/fo;vec3 d=normalize(cx*u.x+cy*u.y-cz),n,m;d+=(1.-step(1e-5,abs(d)))*2e-5;float id,k,t=hit(eye,d,1.,n,id);vec3 c=look(eye,d,t,n,id,1.);
+ if(id>-.5&&id<.5&&v>.5){vec3 p=eye+d*t,r=reflect(d,n),o=p+n*.003,q;
+  if(v<1.5){vec3 C=vec3(.1,.9,.9);float s=hit(C,r,0.,m,k);q=look(C,r,s,m,k,0.);}
+  else{float s=hit(o,r,1.,m,k);q=look(o,r,s,m,k,1.);
+   if(v<2.5&&k>=0.){vec3 Q=o+r*s,e=Q-eye;float z=-dot(e,cz);vec2 a=vec2(dot(e,cx)*res.y/res.x,dot(e,cy))*fo/z;vec3 mm;float kk,l=length(e),w=hit(eye,e/l,1.,mm,kk);if(z<.05||abs(a.x)>1.||abs(a.y)>1.||w<l-.02)q=sky(vec3(0.,.25,1.));}}
+  float F=.3+.6*pow(1.-max(-d.y,0.),3.);c=mix(c,q,F);}
+ gl_FragColor=vec4(tone(c),1.);}`;
+  const start = (root: HTMLElement) => {
+    const room = root.dataset.mode === 'room', cv = root.querySelector<HTMLCanvasElement>('canvas')!, gl = cv.getContext('webgl', { antialias: false });
+    if (!gl) { cv.style.display = 'none'; root.querySelector<HTMLElement>('.gttr-no')!.hidden = false; return null; }
+    const sh = (t: number, s: string) => { const o = gl.createShader(t)!; gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o) ?? 'shader'); return o; };
+    const pr = gl.createProgram()!; gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, room ? ROOM : MIRROR)); gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const at = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+    const loc: Record<string, WebGLUniformLocation | null> = {}, U = (k: string) => (loc[k] ??= gl.getUniformLocation(pr, k)), f3 = (k: string, q: V) => gl.uniform3f(U(k), q[0], q[1], q[2]);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, inp = root.querySelector<HTMLInputElement>('[data-s]')!, auto = root.querySelector('[data-auto]')!, out = (k: string, t: string) => { const e = root.querySelector(`[data-o="${k}"]`); if (e) e.textContent = t; };
+    const S = { v: [...root.querySelectorAll('[data-k="v"] button')].findIndex((b) => b.getAttribute('aria-pressed') === 'true'), x: +inp.value, yaw: 0.18, auto: !still, t: room ? -0.6 : 0.35 };
+    auto.setAttribute('aria-pressed', String(S.auto));
+    const draw = () => {
+      const dpr = Math.min(room ? 2 : 1.5, devicePixelRatio || 1), w = Math.max(2, Math.round(cv.clientWidth * dpr)), h = Math.max(2, Math.round(cv.clientHeight * dpr)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      let eye: V, a: number, b: number;
+      if (room) { eye = [0.8 + S.x, 1.95, 3.1]; a = Math.atan2(S.x * 0.75, 3.1); b = 0; } else { b = S.x * Math.PI / 180; a = S.yaw; eye = [Math.sin(a) * 4.6 - 0.1, 1.55, Math.cos(a) * 4.6 - 0.6]; }
+      // a = 왼쪽으로 돌린 각도, b = 숙인 각도
+      const z = [Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b)], x = [Math.cos(a), 0, -Math.sin(a)], y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
+      gl.viewport(0, 0, w, h); gl.uniform2f(U('res'), w, h); f3('eye', eye); f3('cx', x); f3('cy', y); f3('cz', z); gl.uniform1f(U('v'), S.v); gl.uniform1f(U('fo'), 1 / Math.tan((room ? 46 : 44) * Math.PI / 360)); gl.uniform1f(U('ball'), Math.abs(Math.sin(S.t * 2.4)) * 0.8); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (room) out('x', Math.abs(S.x) < 0.03 ? '가운데' : `${S.x < 0 ? '왼쪽' : '오른쪽'} ${Math.abs(S.x).toFixed(1)}미터`);
+      else { out('x', `${S.x}도`); out('w', ['없음', '미리 찍어 둔 그림', '방금 그린 화면', '거울 쪽에서 새로 그린 그림'][S.v]); out('n', S.v === 3 ? '2번' : '1번'); }
+    };
+    let live = false, raf = 0, last = 0;
+    const tick = (now: number) => { raf = 0; if (!S.auto) { draw(); return; } const dt = Math.min(0.05, (now - last) / 1000); last = now; S.t += dt; if (room) { S.x = Math.sin(S.t * 0.6) * 2.4; inp.value = String(S.x); } draw(); go(); };
+    const go = () => { if (live && S.auto && !raf) raf = requestAnimationFrame(tick); };
+    const kick = () => { last = performance.now(); draw(); go(); }, setAuto = (on: boolean) => { S.auto = on; auto.setAttribute('aria-pressed', String(on)); if (on && room) S.t = Math.asin(Math.max(-1, Math.min(1, S.x / 2.4))) / 0.6; };
+    const g = root.querySelector('[data-k="v"]')!; g.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { g.querySelectorAll('button').forEach((q) => q.setAttribute('aria-pressed', String(q === b))); S.v = i; kick(); }));
+    inp.addEventListener('input', () => { S.x = +inp.value; if (room) setAuto(false); kick(); });
+    auto.addEventListener('click', () => { setAuto(!S.auto); kick(); });
+    let grab = false; cv.addEventListener('pointerdown', (e) => { grab = true; cv.setPointerCapture(e.pointerId); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((k) => cv.addEventListener(k, () => { grab = false; }));
+    cv.addEventListener('pointermove', (e) => { if (!grab) return; if (room) { setAuto(false); S.x = Math.max(-3, Math.min(3, S.x - e.movementX * 0.012)); inp.value = String(S.x); } else { S.yaw = Math.max(-0.9, Math.min(0.9, S.yaw - e.movementX * 0.006)); if (e.pointerType === 'mouse') { S.x = Math.round(Math.max(4, Math.min(40, S.x + e.movementY * 0.15))); inp.value = String(S.x); } } kick(); });
+    new ResizeObserver(() => draw()).observe(cv);
+    return { show: (on: boolean) => { live = on; if (on) kick(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } } };
+  };
+  const run = new Map<Element, ReturnType<typeof start>>();
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !run.has(e.target)) run.set(e.target, start(e.target as HTMLElement)); run.get(e.target)?.show(e.isIntersecting); }), { rootMargin: '120px' });
+  document.querySelectorAll('.gttr').forEach((r) => io.observe(r));
+</script>
