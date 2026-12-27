@@ -1,0 +1,101 @@
+---
+const endosome = 'M181 92 Q197 115 224 115 H369 A37 37 0 0 1 369 189 H224 Q197 189 181 212 A88 88 0 1 1 181 92Z'
+const surface = 'M0 447 H278 C304 447 287 393 343 393 S382 447 406 447 H440'
+const options = ['두 경로 함께','분해 경로','재활용 경로']
+---
+<figure class="fcr">
+  <div class="top">
+    <strong>같은 엔도솜에 들어온 IgG 두 분자</strong>
+    <div role="radiogroup" aria-label="강조할 항체의 이동 경로">
+      {options.map((name,i)=><label><input name="igg-path" value={i} type="radio" checked={i===0}/><span>{name}</span></label>)}
+    </div>
+  </div>
+  <svg viewBox="0 0 440 540" role="img" aria-label="위쪽 엔도솜의 왼쪽에 떠 있는 주황색 IgG는 리소좀에서 잘린다. 오른쪽 보라색 FcRn에 붙은 청록색 IgG는 가느다란 관과 운반 소낭을 거쳐 아래쪽 혈액으로 나온다.">
+    <defs>
+      <!-- The IgG stem points toward the membrane. The binding domain of FcRn faces the lumen. -->
+      <g id="fr-igg" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-3 -14V0L-15 14M3 -14V0L15 14"/>
+        <path d="M-12 0L-20 9M12 0L20 9" stroke-width="4"/>
+      </g>
+      <g id="fr-r">
+        <path d="M0 -10V12" stroke="#634391" stroke-width="6" stroke-linecap="round"/>
+        <path d="M-4 6Q-17 11 -11 22Q-5 28 0 19Q5 23 8 17Q12 7 -4 6" fill="#7650a7" stroke="#55357d" stroke-width="1.5"/>
+      </g>
+      <marker id="fr-go" viewBox="0 0 10 10" markerWidth="4" markerHeight="4" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#076e66"/></marker>
+      <marker id="fr-break" viewBox="0 0 10 10" markerWidth="4" markerHeight="4" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ac4918"/></marker>
+    </defs>
+    <rect width="440" height="540" fill="#faf9f4"/>
+    <g fill="#48565e" font-size="16" font-weight="650">
+      <text x="18" y="26">혈관 내피세포 안</text>
+      <text x="421" y="26" text-anchor="end" fill="#694493">보라색은 FcRn</text>
+    </g>
+    <path d={endosome} fill="#fdf0d5" stroke="#687c84" stroke-width="7"/>
+    <path d={endosome} fill="none" stroke="#dce4e4" stroke-width="3"/>
+    <g text-anchor="middle" fill="#3c444c" font-size="16">
+      <text x="113" y="104" font-size="18" font-weight="700">엔도솜</text>
+      <text x="113" y="126">pH 약 6</text>
+      <text x="302" y="77" font-weight="700">막이 뻗어 나온 관</text>
+      <path d="M261 86V111" stroke="#48565e" stroke-width="1.6"/>
+    </g>
+    <g class="loss" color="#b44c17">
+      <use href="#fr-igg" transform="translate(111 158) rotate(32)"/>
+      <text x="111" y="209">액체에 남은 IgG</text>
+      <path d="M111 243V278" stroke="currentColor" stroke-width="3" marker-end="url(#fr-break)"/>
+      <ellipse cx="111" cy="338" rx="88" ry="49" fill="#fce3d7" stroke="#ae5832" stroke-width="5"/>
+      <ellipse cx="111" cy="338" rx="88" ry="49" fill="none" stroke="#f9c7b5" stroke-width="1.5"/>
+      <text x="111" y="321">리소좀</text>
+      <path d="M53 342l8 8m-1 12 13 -4m10 -16 8 1m6 19 9 7m10 -16 9 -9m12 20 7 -3m10 -14 8 5" stroke="currentColor" stroke-linecap="round" stroke-width="6"/>
+      <path d="M111 333a11 11 0 1 0 1 13l-10 -5Z M149 329a10 10 0 1 0 3 11l-9 -3Z" fill="#8c3931"/>
+      <text x="111" y="416">효소가 자른 조각들</text>
+    </g>
+    <g class="save" color="#076e66">
+      <use href="#fr-r" x="342" y="115"/>
+      <use href="#fr-igg" x="351" y="151"/>
+      <text x="265" y="158">FcRn에 결합</text>
+      <path d="M343 202V238" stroke="currentColor" stroke-width="3" marker-end="url(#fr-go)"/>
+      <circle cx="343" cy="295" r="46" fill="#fdf0d5" stroke="#687c84" stroke-width="7"/>
+      <circle cx="343" cy="295" r="46" fill="none" stroke="#dce4e4" stroke-width="3"/>
+      <use href="#fr-r" x="343" y="249"/>
+      <use href="#fr-igg" x="352" y="285"/>
+      <text x="253" y="281">운반</text><text x="253" y="302">소낭</text>
+      <path d="M343 352V376" stroke="currentColor" stroke-width="3" marker-end="url(#fr-go)"/>
+      <text x="263" y="384">막 융합</text>
+    </g>
+    <path d={surface+' V540H0Z'} fill="#fcebef"/>
+    <path d={surface} stroke="#647985" stroke-width="7" fill="none"/>
+    <path d={surface} stroke="#dce4e4" stroke-width="3" fill="none"/>
+    <text x="18" y="479" font-size="17" fill="#924459" font-weight="700">혈액 · pH 약 7.4</text>
+    <text x="18" y="510" font-size="16" fill="#67414c">세포막에 FcRn이 남는다</text>
+    <g class="save" color="#076e66">
+      <use href="#fr-r" x="343" y="393"/>
+      <path d="M351 428V463" stroke="currentColor" stroke-width="3" marker-end="url(#fr-go)"/>
+      <use href="#fr-igg" transform="translate(353 495) rotate(24)"/>
+      <text x="274" y="503">IgG 방출</text>
+    </g>
+  </svg>
+  <figcaption>
+    <span class="both">두 Y자는 같은 종류의 IgG다. 이동 경로를 따라갈 수 있도록 색을 달리했다. 아래쪽이 혈액이고, 가운데 가는 관도 엔도솜의 일부다.</span>
+    <span class="breakdown">주황색을 따라가 보자. 둥근 부분에 남은 IgG는 후기 엔도솜을 거쳐 리소좀의 분해 효소를 만난다. 중간 단계는 생략했다.</span>
+    <span class="recycle">청록색을 따라가 보자. 보라색 FcRn은 계속 막에 박혀 있다. 소낭의 막이 세포막과 합쳐지면 안쪽이 혈액과 통하고 IgG가 떨어져 나온다.</span>
+  </figcaption>
+</figure>
+<style>
+  .fcr{margin:1.4rem 0;background:#faf9f4;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font:.92rem/1.55 var(--sans);word-break:keep-all}
+  .top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.72rem;padding:1rem;border-bottom:1px solid var(--line);background:var(--surface)}
+  .top strong{font-size:1rem;color:var(--ink)}
+  [role=radiogroup]{display:flex;flex-wrap:wrap;background:var(--surface-2);border-radius:1.2rem;padding:3px;gap:2px}
+  label{position:relative;cursor:pointer}
+  input{position:absolute;opacity:0;width:1px;height:1px}
+  label span{display:block;padding:.38rem .65rem;font-size:.82rem;font-weight:650;color:var(--ink-2);border-radius:1.2rem}
+  input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+  input:checked+span{color:white;background:#354955}
+  input[value="1"]:checked+span{background:#a14413}
+  input[value="2"]:checked+span{background:#076e66}
+  svg{display:block;width:100%;max-width:33rem;margin:auto}
+  .save text,.loss text{text-anchor:middle;fill:currentColor;font-weight:700;font-size:16px}
+  .fcr:has(input[value="1"]:checked) .save,.fcr:has(input[value="2"]:checked) .loss{opacity:.14}
+  figcaption{padding:.8rem 1rem;color:var(--ink-2);font-size:.86rem;background:var(--surface);border-top:1px solid var(--line)}
+  .breakdown,.recycle,.fcr:has(input[value="1"]:checked) .both,.fcr:has(input[value="2"]:checked) .both{display:none}
+  .fcr:has(input[value="1"]:checked) .breakdown,.fcr:has(input[value="2"]:checked) .recycle{display:inline}
+  @media(max-width:480px){.top{padding:.8rem .55rem;justify-content:center}label span{font-size:.76rem;padding:.46rem .5rem}}
+</style>
