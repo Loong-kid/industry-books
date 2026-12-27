@@ -1,6 +1,6 @@
 ---
 // 게임은 어떻게 돌아가나의 그림. 모두 개념도다. 파랑 = 보통의 흐름, 주황 = 눈여겨볼 곳.
-interface Props { mode: 'coords' | 'mud' | 'cells' | 'loop' | 'latency' | 'tree' | 'comp' | 'state' | 'save' | 'tunnel' | 'bt' | 'cull' | 'mip' | 'shadow' | 'audio' | 'lock' | 'rewind' | 'cache' | 'stream' | 'swap' | 'turns' | 'sidecam' | 'smoke' }
+interface Props { mode: 'coords' | 'mud' | 'cells' | 'loop' | 'latency' | 'tree' | 'comp' | 'state' | 'save' | 'tunnel' | 'bt' | 'cull' | 'mip' | 'shadow' | 'audio' | 'lock' | 'rewind' | 'cache' | 'stream' | 'swap' | 'turns' | 'sidecam' | 'smoke' | 'elo' | 'mush' | 'tri' | 'door' }
 const { mode } = Astro.props;
 const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
 const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="gtf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
@@ -222,6 +222,44 @@ if (mode === 'loop') {
     svg += C(x0 + 5.5 * g, y0 + 4.5 * g, 6, 'gtf-pt') + T(x0 + 147, 246, String(t), '', 'middle');
   });
   cap = '주황 점이 연막탄, 가운데 세로줄이 벽이다. 벽은 아래쪽 한 칸만 문으로 뚫려 있다. 연기가 찬 칸은 두 그림 모두 60칸이다. 왼쪽의 주황 칸이 벽을 뚫고 새어 나간 연기다. 실제로는 높이까지 있는 3D 칸으로 한다.';
+} else if (mode === 'elo') {
+  vb = '0 0 640 262'; aria = '점수 차이가 0이면 이길 확률이 50%, 100점이면 64%, 200점이면 76%, 400점이면 91%로 오르는 곡선';
+  const X = (d: number) => 70 + (d + 600) * 0.44, Y = (p: number) => 212 - p * 176, e = (d: number) => 1 / (1 + 10 ** (-d / 400));
+  [0, 0.25, 0.5, 0.75, 1].forEach((p) => { svg += L(70, Y(p), 598, Y(p), 'gtf-gr') + T(62, Y(p) + 4, `${p * 100}%`, 'sm', 'end'); });
+  [-600, -400, -200, 0, 200, 400, 600].forEach((d) => { svg += T(X(d), 230, d > 0 ? `+${d}` : String(d).replace('-', '−'), 'sm', 'middle'); });
+  svg += L(X(0), Y(0), X(0), Y(1), 'gtf-gh') + P('M' + Array.from({ length: 61 }, (_, i) => `${X(-600 + i * 20).toFixed(1)} ${Y(e(-600 + i * 20)).toFixed(1)}`).join(' L'), 'gtf-pr');
+  [[0, '같으면 50%'], [100, '100점 위면 64%'], [200, '200점 위면 76%'], [400, '400점 위면 91%']].forEach(([d, t]) => { const p = e(+d); svg += C(X(+d), Y(p), 5, 'gtf-pt') + T(X(+d) + 10, Y(p) + 17, String(t), 'b'); });
+  svg += T(334, 252, '내 점수에서 상대 점수를 뺀 값', '', 'middle') + T(70, 24, '내가 이길 것으로 기대하는 확률', 'b');
+  cap = '비기는 일이 있는 게임에서는 비김을 반으로 친 기댓값이다. 400점 차이마다 이길 가망이 10배가 되도록 정한 식이다.';
+} else if (mode === 'mush') {
+  vb = '0 0 640 236'; aria = '블록에서 나온 버섯이 오른쪽으로 굴러 떨어진 뒤 파이프에 부딪혀 주인공 쪽으로 돌아온다';
+  svg += L(10, 196, 630, 196, 'gtf-lv'); [230, 266, 302, 338, 374].forEach((x, i) => { svg += R(x, 84, 36, 32, i === 1 ? 'gtf-hotbox' : 'gtf-key', 2); }); svg += T(284, 106, '?', 'b', 'middle');
+  svg += R(520, 126, 62, 70, 'gtf-key', 2) + R(512, 112, 78, 20, 'gtf-key', 2) + T(551, 166, '파이프', 'b', 'middle') + cat(196, 195, 34, 'gtf-ir') + T(204, 218, '주인공', 'sm', 'middle');
+  const mu = (x: number, y: number) => P(`M${x - 11} ${y - 8} a11 10 0 0 1 22 0 Z`, 'gtf-pt') + R(x - 5, y - 8, 10, 8, 'gtf-o', 2);
+  svg += mu(284, 84) + hot(302, 72, 404, 72) + P('M408 72 Q438 76 446 178', 'gtf-hot gtf-nf') + head(444, 160, 446, 182, 'gtf-hh') + hot(456, 188, 506, 188) + mu(496, 180) + hot(486, 150, 262, 150);
+  svg += T(284, 60, '1 버섯이 나와 오른쪽으로 간다', 'b', 'middle') + T(458, 100, '2 떨어진다', 'b') + T(551, 218, '3 부딪혀 돌아선다', 'b', 'middle') + T(372, 142, '4 주인공에게 온다', 'b', 'middle');
+  svg += T(20, 130, '왼쪽 끝에서', 'sm') + T(20, 146, '시작한다', 'sm') + acc(24, 176, 150, 176);
+  cap = '뛰어서 피하려 해도 머리 위의 블록에 막혀 버섯에 닿기 쉽다. 크기와 거리는 알아보기 쉽게 바꾸었다.';
+} else if (mode === 'tri') {
+  vb = '0 0 640 322'; aria = '세모 언덕 뒤의 탑은 옆으로 걸을수록 꼭대기부터 조금씩 드러나고, 네모 건물 뒤의 탑은 끝까지 안 보이다가 모서리를 도는 순간 한꺼번에 나타난다';
+  [['세모난 언덕', 34], ['네모난 건물', 186]].forEach(([h, y0], r) => {
+    ['정면에 서 있을 때', '옆으로 조금 걸으면', '더 걸으면'].forEach((s, i) => {
+      const x = 86 + i * 186, y = +y0, gy = y + 112, tx = x + [78, 118, 150][i]; if (!r) svg += T(x + 86, 20, s, 'b', 'middle'); svg += R(x, y, 172, 120, 'gtf-box', 4);
+      svg += R(tx - 8, y + 48, 16, gy - y - 48, 'gtf-pt', 0) + P(`M${tx - 12} ${y + 50} v-18 h6 v5 h3 v-5 h6 v5 h3 v-5 h6 v18 Z`, 'gtf-pt');
+      svg += r ? R(x + 14, y + 16, 124, gy - y - 16, 'gtf-hill', 0) : P(`M${x + 2} ${gy} L${x + 78} ${y + 14} L${x + 154} ${gy} Z`, 'gtf-hill');
+      if (r && i === 2) svg += R(tx - 8, y + 48, 16, gy - y - 48, 'gtf-pt', 0) + P(`M${tx - 12} ${y + 50} v-18 h6 v5 h3 v-5 h6 v5 h3 v-5 h6 v18 Z`, 'gtf-pt'); svg += L(x, gy, x + 172, gy, 'gtf-lv');
+    });
+    svg += T(76, +y0 + 58, String(h).split(' ')[0], 'b', 'end') + T(76, +y0 + 76, String(h).split(' ')[1], 'b', 'end');
+  });
+  cap = '주황이 뒤에 숨은 탑이다. 위는 꼭대기부터 조금씩 드러나고, 아래는 모서리를 도는 순간 한꺼번에 나타난다. 언덕은 궁금하게 하는 데, 건물은 놀라게 하는 데 알맞다.';
+} else if (mode === 'door') {
+  vb = '0 0 640 236'; aria = '실제 크기 방에서는 등 뒤 3미터의 카메라가 벽 밖으로 나가고, 두 배로 키운 방에서는 방 안에 들어온다';
+  const k = 30, gy = 188; [[40, 5, 2.5, '실제 크기의 방', '길이 5미터, 높이 2.5미터'], [290, 10, 4, '게임에서 키운 방', '길이 10미터, 높이 4미터']].forEach(([x0, w, h, t, s], i) => {
+    const x = +x0 + (i ? 0 : 40), px = x + +w * k * (i ? 0.62 : 0.5), cxx = px - 3 * k; svg += R(x, gy - +h * k, +w * k, +h * k, 'gtf-key', 0) + L(x, gy, x + +w * k, gy, 'gtf-lv');
+    svg += R(px - 7, gy - 1.35 * k, 14, 1.35 * k, 'gtf-lvf', 5) + C(px, gy - 1.6 * k, 7, 'gtf-lvf') + R(cxx - 11, gy - 2.3 * k - 7, 18, 14, 'gtf-pt', 2) + P(`M${cxx + 7} ${gy - 2.3 * k} l9 -6 v12 Z`, 'gtf-pt') + L(cxx + 16, gy - 2.3 * k, px, gy - 1.6 * k, 'gtf-hot');
+    svg += T(x + +w * k / 2, 24, String(t), 'b', 'middle') + T(x + +w * k / 2, 42, String(s), 'sm', 'middle') + T(i ? x + +w * k / 2 : x + 75, 214, i ? '카메라가 방 안에 있다' : '카메라가 벽 밖으로 나간다', '', 'middle');
+  });
+  cap = '주황이 카메라다. 주인공의 등 뒤 3미터, 바닥에서 2.3미터 높이에 있다고 놓았다. 방의 크기는 「맥스 페인」 개발자가 든 침실의 예다.';
 }
 ---
 <figure class="gt-fig">
@@ -255,6 +293,8 @@ if (mode === 'loop') {
   .gtf-pr.dash { stroke-dasharray: 5 4; stroke-width: 1.8; }
   .gtf-ev { stroke: #d9730d; stroke-width: 1.2; stroke-dasharray: 3 3; }
   .gtf-gr { stroke: var(--line); }
+  .gtf-hill { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+  .gtf-nf { fill: none; }
   .gtf-gh { stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 3; }
   .gtf-lv { stroke: var(--ink); stroke-width: 2.4; }
   .gtf-ln { stroke: var(--ink-3); stroke-width: 1.4; }
