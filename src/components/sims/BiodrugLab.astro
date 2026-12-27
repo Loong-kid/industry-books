@@ -2,7 +2,6 @@
 type Control = [label:string, min:number, max:number, initial:number, step:number, unit:string]
 type Panel = [title:string, guide:string, controls:Control[], note:string]
 const panels = {
-  molecules:['주사기에서 분자까지','같은 제형의 주사기 여러 대에 든 항체를 합쳐 보자.',[['주사기',1,26,1,1,'대']],'한 대는 40mg, 몰질량은 약 148,000g/mol로 잡았다.'],
   antibody:['항체의 두 팔과 다리','두꺼운 선 두 개를 끝까지 따라가 보자.',[],'IgG의 구조를 단순화했다. 가벼운 사슬은 양팔에만 있다.'],
   decay:['반감기가 한 번 더 지나면','처음 한꺼번에 들어온 양을 100%로 둔다.',[['지난 시간',0,56,14,1,'일']],'흡수와 추가 투여를 생략한 소실 모형이다. 실제 피하주사의 농도 예측에 쓸 수 없다.'],
   lineage:['두 가지 경로로 따라가는 제조 기록','세로로 읽으면 완제 한 묶음의 이력, 가로로 읽으면 같은 재료를 쓴 날이 보인다.',[],'가상 사례다. 두 날에 겹친 부품을 찾으면 조사를 어디부터 시작할지 정할 수 있다.'],
@@ -84,10 +83,6 @@ const steps = mode==='calendar' ? [['2016. 09','미국 FDA 허가'],['2017. 09',
           out.append(el)
         }
         switch(panel.dataset.bd){
-          case 'molecules':
-            row('항체 무게',fmt(40*a)+'mg',a/26)
-            row('분자 수',fmt(a*.04/148000*6.02214076e6,2)+' × 10¹⁷개')
-            break
           case 'decay':
             row('반감기 14일',fmt(100*2**(-a/14),2)+'%',2**(-a/14))
             row('반감기 7일',fmt(100*2**(-a/7),2)+'%',2**(-a/7))
