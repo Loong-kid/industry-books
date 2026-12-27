@@ -1,0 +1,42 @@
+---
+// A hypothetical deletional V–J rearrangement. Token numbers are local labels.
+const rows = [
+  {title:'재조합 전의 DNA', note:'V2와 J2 사이에 V3와 J1이 있다.', blocks:['V1','V2','V3','J1','J2','J3','C'], x:[6,61,116,171,226,281,348]},
+  {title:'재조합 뒤의 DNA', note:'V2와 J2가 이웃이 된다. J3는 아직 염색체에 있다.', blocks:['V1','V2','J2','J3','C'], x:[6,103,147,243,348]},
+  {title:'처음 베낀 RNA', note:'V2부터 C까지 읽으면서 그 사이의 J3도 함께 베낀다.', blocks:['V2','J2','J3','C'], x:[103,147,243,348]},
+  {title:'다듬은 전령 RNA', note:'RNA에서 J3를 포함한 사이 구간이 빠지고 V2·J2와 C가 이어진다.', blocks:['V2','J2','C'], x:[134,178,222]},
+]
+---
+<figure class="join-map">
+  <strong>가벼운 사슬 하나가 만들어지기까지</strong>
+  {rows.map(({title,note,blocks,x},i)=>(
+    <div class="phase">
+      <div class="head"><b>{i+1}</b>{title}</div>
+      <svg viewBox="0 0 398 53" role="img" aria-label={title+'에 남은 부분은 왼쪽부터 '+blocks.join(', ')}>
+        <path d={i<2?'M0 23H398M0 30H398':i===2?'M85 26H398':'M117 26H283'} stroke="#9b9e9f" stroke-width="2.5"/>
+        {blocks.map((s,j)=>(
+          <g transform={'translate('+x[j]+' 9)'}>
+            <rect width="44" height="35" rx="5" fill={s==='V2'?'#12675f':s==='J2'?'#365b9b':s==='C'?'#856122':'#e9e7e1'}/>
+            <text x="22" y="24" text-anchor="middle" font-weight="700" font-size="18" fill={['V2','J2','C'].includes(s)?'white':'#494744'}>{s}</text>
+          </g>
+        ))}
+        {i===0 && <rect x="109" y="3" width="113" height="47" rx="6" fill="none" stroke="#ba4928" stroke-dasharray="5 3" stroke-width="2"/>}
+        {i===2 && <rect x="196" y="3" width="147" height="47" rx="6" fill="none" stroke="#ba4928" stroke-dasharray="5 3" stroke-width="2"/>}
+      </svg>
+      <div class="note">{note}</div>
+    </div>
+  ))}
+  <figcaption>점선은 다음 줄에서 빠질 부분이다. 위 두 줄은 세포핵의 DNA, 아래 두 줄은 그 DNA에서 베낀 RNA다. 숫자는 그림 안에서 붙인 예시 번호다. 실제 길이와 간격, 신호 서열 등은 생략했다.</figcaption>
+</figure>
+<style>
+  .join-map{border:1px solid var(--line);border-radius:var(--radius);margin:1.5rem 0;background:var(--surface);font: .92rem/1.6 var(--sans);color:var(--ink);word-break:keep-all}
+  strong,.phase,figcaption{display:block;padding:.8rem 1rem}
+  strong{font-size:1.02rem}
+  .phase,figcaption{border-top:1px solid var(--line)}
+  .head{font-weight:700;display:flex;gap:.55rem;align-items:center}
+  b{display:inline-grid;place-items:center;background:var(--surface-2);font-size:.8rem;height:1.45rem;width:1.45rem;border-radius:50%}
+  svg{display:block;margin:.45rem auto;width:100%;max-width:31rem}
+  .note,figcaption{color:var(--ink-2);font-size:.88rem}
+  figcaption{background:var(--surface-2);border-radius:0 0 var(--radius) var(--radius);font-size:.83rem}
+  @media(max-width:480px){strong,.phase,figcaption{padding:.65rem .7rem}}
+</style>

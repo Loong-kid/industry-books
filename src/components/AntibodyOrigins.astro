@@ -1,0 +1,38 @@
+---
+const models = [
+  ['mouse','쥐 항체','두 팔과 다리 전체가 쥐 유래다.'],
+  ['chimera','키메라 항체','양쪽 팔 끝의 가변 영역 전체가 쥐 유래다.'],
+  ['cdr','인간화 항체','가변 영역에서도 주로 CDR만 쥐 유래다.'],
+  ['human','완전 인간 항체','CDR까지 사람 항체 서열에서 왔다.'],
+]
+const base = import.meta.env.BASE_URL.replace(/\/$/,'')+'/photos/biodrug/origin-'
+---
+<figure class="origins">
+  <div class="top"><strong>어디까지가 쥐에서 왔을까?</strong>
+    <div class="keys"><span>쥐 유래</span><span>사람 유래</span></div>
+  </div>
+  <div class="grid">
+    {models.map(([file,name,desc])=><div class="type">
+      <b>{name}</b>
+      <img src={base+file+'.webp'} width="852" height="600" loading="lazy" decoding="async" alt={name+'의 서열 기원. '+desc} />
+      <span>{desc}</span>
+    </div>)}
+  </div>
+  <figcaption>6장의 사람 IgG1 구조 하나에 네 유형의 서열 출처를 색으로 표시했다. 같은 위치를 비교하기 위한 모형이다. 아래 표의 네 약은 각각 다른 항체다.</figcaption>
+</figure>
+<style>
+  .origins{margin:1.5rem 0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;color:#253035;background:#fffefa;font:.92rem/1.55 var(--sans);word-break:keep-all}
+  .top,.keys{display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap}
+  .top{padding:.85rem 1rem;justify-content:space-between}
+  .top strong{color:#253035;font-size:1rem}
+  .keys{font-size:.86rem;font-weight:650}
+  .keys span:before{display:inline-block;content:"";width:.82em;height:.82em;border-radius:50%;margin-right:.4em;background:#e35c0c}
+  .keys span+span:before{background:#077c82}
+  .grid{display:grid;grid-template-columns:1fr 1fr;background:#e0dfda;gap:1px;border-top:1px solid #e0dfda}
+  .type{background:#fffefa;display:flex;flex-direction:column;align-items:center;padding:.9rem;text-align:center;gap:.65rem}
+  .type img{width:100%;max-width:17rem;height:auto;display:block;margin:0}
+  .type b{font-size:1rem;color:#253035}
+  .type span{font-size:.87rem;color:#425057;max-width:18em;text-wrap:balance}
+  figcaption{color:var(--ink-2);background:var(--surface);border-top:1px solid var(--line);font-size:.85rem;padding:.75rem 1rem}
+  @media(max-width:490px){.type{padding:.75rem .34rem}.type b{font-size:.92rem}.type span{font-size:.79rem}}
+</style>
