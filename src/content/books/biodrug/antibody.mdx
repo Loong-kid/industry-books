@@ -26,8 +26,14 @@ import AntibodyFigure from '../../../components/AntibodyFigure.astro'
 
 먼저 왼쪽 위의 자주색 끝에서 아래로 청록색을 따라가 보자. 중간에 주황색이 끝나도 청록색은 경첩을 지나 아래까지 이어진다. 청록색은 **무거운 사슬**(H, heavy), 주황색은 **가벼운 사슬**(L, light)이다. 사슬 사이에는 이황화 결합이라는 공유결합이 있어 네 사슬이 한 분자를 이룬다.
 
-- **팔**(Fab) 하나에는 가벼운 사슬 한 줄 전체와 무거운 사슬 한 줄의 앞부분이 들어 있다. 두 사슬이 나란히 놓인 팔 끝이 <Term en="Antigen" tip="항체나 T세포가 알아보는 물질">항원</Term>을 붙든다.
-- **다리**(Fc)는 무거운 사슬 두 줄의 뒷부분이 모인 곳이다. 면역세포와 보체가 여기에 붙는다. 항체를 분해에서 구해 피로 돌려보내는 [FcRn](../fcrn/)도 이 부분을 알아본다.[^igg]
+### 왜 팔은 Fab, 다리는 Fc일까?
+
+두 이름의 **F**는 모두 **조각**을 뜻하는 영어 단어 *fragment*의 첫 글자다. 1959년 로드니 포터는 토끼의 항체를 파파인이라는 단백질 분해 효소로 잘라 연구한 결과를 발표했다. 위 그림에서 경첩 바로 위의 무거운 사슬을 양쪽에서 한 번씩 자른다고 생각해 보자. 팔은 하나씩 떨어져 나오고, 아래쪽 두 사슬은 서로 연결된 채 남는다. 이렇게 생긴 **팔 두 조각과 다리 한 조각**에서 서로 다른 성질이 나타났다.[^porter] <Claim level="peer" />
+
+- **팔 한쪽이 Fab**이다. 가벼운 사슬 한 줄 전체와 무거운 사슬 한 줄의 앞부분이 함께 떨어져 나온다. 떨어져 나온 팔 하나만으로도 원래 항체가 알아보던 <Term en="Antigen" tip="항체나 T세포가 알아보는 물질">항원</Term>에 붙었다. 그래서 *fragment antigen-binding*이라고 부른다. **a**는 항원(*antigen*), **b**는 결합(*binding*)에서 왔다.
+- **다리 한 조각이 Fc**다. 무거운 사슬 두 줄의 뒷부분이 모인 이 조각은 그 항원에 붙지 않았다. 대신 실험실에서 분자들이 규칙적으로 모여 결정을 잘 이루었다. 그래서 *fragment crystallizable*이라는 이름이 붙었다. **c**는 ‘결정을 만들 수 있는’이라는 뜻의 *crystallizable*에서 왔다.[^igg]
+
+여기서 c를 ‘일정한’을 뜻하는 *constant*로 기억하기 쉽다. 그런데 **일정 영역은 팔에도 있다.** 팔 끝에서 경첩 쪽으로 내려오면 무거운 사슬과 가벼운 사슬 모두에 일정 영역이 나온다. 몸속에서 Fc는 면역세포와 보체가 붙는 자리다. 항체를 분해에서 구해 피로 돌려보내는 [FcRn](../fcrn/)도 이 부분을 알아본다.[^igg]
 
 ### 한쪽 팔 끝에 모인 여섯 고리
 
@@ -194,6 +200,7 @@ V에는 [IGHV1-2, IGHV1-3, IGHV1-69 등](https://www.imgt.org/IMGTrepertoire/Loc
 
 [^tone]: N. Hozumi와 S. Tonegawa, PNAS(1976). https://pubmed.ncbi.nlm.nih.gov/824647/ 도네가와의 1987년 노벨 강연. https://www.nobelprize.org/uploads/2018/06/tonegawa-lecture.pdf
 [^pdb]: E. O. Saphire 외, Science(2001). 사람 IgG1 b12, X선 결정 구조, 해상도 2.7 Å. https://www.rcsb.org/structure/1HZH 그림은 wwPDB의 [공개 좌표](https://files.rcsb.org/download/1HZH.pdb)([CC0](https://www.rcsb.org/pages/usage-policy))를 PyMOL로 그렸다(2026-12-27). 전체는 단백질 사슬 H·K·L·M, 확대는 H와 L의 가변 영역이다. 당과 용매, 좌표가 없는 구간은 표시하지 않았다.
+[^porter]: R. R. Porter, 「The hydrolysis of rabbit γ-globulin and antibodies with crystalline papain」, Biochemical Journal(1959). https://pubmed.ncbi.nlm.nih.gov/14434282/ 실험에서 분리한 조각과 오늘날 Fab·Fc의 대응은 [포터의 1972년 노벨 강연](https://www.nobelprize.org/uploads/2018/06/porter-lecture.pdf#page=4)에 나온다.
 [^igg]: Janeway 외, Immunobiology 5판(2001), 「The structure of a typical antibody molecule」. https://www.ncbi.nlm.nih.gov/books/NBK27144/
 [^cdr]: 「Considerations for the Design of Antibody-Based Therapeutics」(2019). https://pmc.ncbi.nlm.nih.gov/articles/PMC6891151/ IMGT, 「Complementarity Determining Regions」(2026-12-27 확인). https://www.imgt.org/IMGTindex/CDR.php
 [^kabat]: [CDR 경계 비교표](https://services.novoprolabs.com/tools/cdr)의 Kabat 구간을 1HZH의 저자 잔기 번호에 적용했다. 무거운 사슬 31~35, 50~65, 95~102와 가벼운 사슬 24~34, 50~56, 89~97이다. 구간 안에 52A, 100A~100J, 28A처럼 따로 붙인 번호도 하나씩 세었다(2026-12-27). [번호 체계 비교 논문](https://doi.org/10.1093/protein/gzaf005).
