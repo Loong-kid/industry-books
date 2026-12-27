@@ -1,0 +1,49 @@
+---
+// 13장: 2007년 8월. 한 펀드의 매도가 같은 것을 든 다른 펀드의 손절로 번지는 문턱을 보인다.
+import './qt.css';
+---
+<div class="sim qts" id="qtun-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>한 펀드가 팔기 시작하면</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>같은 주식을 든 펀드<output id="qtun-n-out"></output><input id="qtun-n" type="range" min="1" max="40" step="1" value="15" /></label>
+      <label>펀드가 얹은 빚(레버리지)<output id="qtun-l-out"></output><input id="qtun-l" type="range" min="1" max="12" step="0.5" value="8" /></label>
+      <label>이만큼 잃으면 4분의 1을 판다<output id="qtun-s-out"></output><input id="qtun-s" type="range" min="5" max="60" step="1" value="15" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 시간, 세로는 함께 들고 있는 주식 묶음의 값"><g id="qtun-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>묶음의 값이 가장 내렸을 때</span><strong id="qtun-drop"></strong></div>
+      <div><span>펀드의 가장 큰 손실</span><strong id="qtun-loss"></strong></div>
+      <div><span>겁먹고 판 펀드</span><strong id="qtun-hit"></strong></div>
+      <div><span>두 주 뒤의 묶음 값</span><strong id="qtun-back"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"2007년 8월"에서 시작하자. 첫날 판 것은 펀드 하나다. 나머지는 그 여파로 손실 선을 넘고, 저마다 팔아서 서로를 민다.</li>
+      <li>"빚이 적었다면"을 누르자. 같은 펀드가 같은 만큼 팔았는데 <strong>아무도 따라 팔지 않는다.</strong> 값은 조금 내렸다가 돌아온다.</li>
+      <li>빚이 다섯 배여도 15%까지 참으면 조용하다. 그런데 "더 빨리 손절"처럼 6%만 잃어도 팔기로 하면 모두가 팔게 된다. 한 사람에게는 신중함인데 모이면 매도가 된다.</li>
+      <li>"2007년 8월"에서 펀드 수만 한 곳씩 늘려 보자. 아무것도 바꾸지 않은 내 펀드의 손실이 점점 커진다. 남이 몇이나 따라 하는지가 내 위험을 정한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 펀드는 모두 같은 묶음을 같은 크기의 자기 돈과 같은 빚으로 들고 있다. 판 만큼 값이 밀리고, 느긋한 손님이 조금씩 되사서 값이 원래로 돌아간다. 손실 선은 펀드마다 조금씩 다르다. 자기 돈의 90%를 잃으면 모두 판다. 숫자는 2007년과 비슷한 모양이 나오도록 맞춘 것이지 실제 값을 추정한 것이 아니다.</p>
+</div>
+<script>
+  import { mount, rng, T, L, path, pct } from './lib';
+  mount('qtun', ['n', 'l', 's'], [['2007년 8월', [15, 8, 15]], ['빚이 적었다면', [15, 3, 15]], ['더 빨리 손절', [15, 5, 6]], ['혼자만 아는 전략', [2, 8, 15]]], (v, set, draw) => {
+    const H = 70, r = rng(88), fund = Array.from({ length: v.n }, () => ({ lim: (v.s / 100) * (0.7 + 0.6 * r()), hold: 1, cut: 0, queue: 0 })), hist = [0]; let push = 0, worst = 0; const K = 0.0006;
+    const tot = v.l; let trig = tot * 5;
+    for (let t = 1; t <= H; t++) {
+      let sell = 0; if (t <= 7) { sell += (tot * 5) / 7; trig -= (tot * 5) / 7; }
+      const loss = -push * v.l; worst = Math.max(worst, Math.min(1, loss));
+      fund.forEach((f) => { if (loss > 0.9 && f.cut < 9) { f.queue = f.hold; f.cut = 9; } else if (f.cut < 3 && loss > f.lim * (1 + f.cut * 0.9)) { f.queue += f.hold * 0.25; f.cut++; } const q = Math.min(f.queue, Math.max(0.1, f.queue * 0.4)); f.queue -= q; f.hold = Math.max(0, f.hold - q); sell += q * v.l; });
+      push -= K * sell; push *= 0.955; push = Math.max(-0.6, push); hist.push(push);
+    }
+    const low = Math.min(...hist), X = (t: number) => 60 + (t / H) * 546, bot = Math.min(-0.05, low * 1.15), Y = (p: number) => 34 + (p / bot) * 222; let s = ''; const st = bot < -0.3 ? 0.1 : bot < -0.12 ? 0.05 : bot < -0.06 ? 0.02 : 0.01;
+    for (let g = 0; g >= bot - 1e-9; g -= st) s += L(60, Y(g), 606, Y(g), g ? 'gr' : 'ax') + T(54, Y(g) + 4, g ? `−${Math.round(-g * 100)}%` : '처음 값', '', 'end');
+    for (let d = 0; d <= 10; d += 2) s += T(X(d * 7), 276, d ? `${d}일 뒤` : '시작', '', d ? d === 10 ? 'end' : 'middle' : 'start'); s += path(hist.map((p, t) => [X(t), Y(p)] as [number, number])) + T(X(3.5), 22, '한 펀드가 판다', 'hot', 'middle') + L(X(0), 28, X(7), 28, 'dash'); draw(s);
+    const hit = fund.filter((f) => f.cut > 0).length; worst = Math.min(1, Math.max(worst, -low * v.l)); set('n-out', `${v.n}곳`); set('l-out', `${v.l}배`); set('s-out', `자기 돈의 ${v.s}%`); set('drop', pct(low * 100)); set('loss', worst >= 0.995 ? '자기 돈 모두' : `자기 돈의 ${Math.round(worst * 100)}%`); set('hit', `${v.n}곳 가운데 ${hit}곳`); set('back', pct(hist[H] * 100));
+  });
+</script>

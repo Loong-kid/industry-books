@@ -1,0 +1,44 @@
+---
+// 38장: 빚을 얼마나 얹을까. 좋은 전략도 어느 지점부터 빚이 수익을 갉아먹는다.
+import './qt.css';
+---
+<div class="sim qts" id="qtlv-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>좋은 전략에 빚을 얹으면</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>레버리지<output id="qtlv-l-out"></output><input id="qtlv-l" type="range" min="1" max="30" step="1" value="5" /></label>
+      <label>전략의 샤프 비율<output id="qtlv-s-out"></output><input id="qtlv-s" type="range" min="0.3" max="2.5" step="0.1" value="1.2" /></label>
+      <label>평균 5년에 한 번 오는 사고의 크기<output id="qtlv-j-out"></output><input id="qtlv-j" type="range" min="0" max="12" step="1" value="4" /></label>
+      <label>이만큼 잃으면 돈을 빌려준 쪽이 문을 닫는다<output id="qtlv-c-out"></output><input id="qtlv-c" type="range" min="30" max="90" step="5" value="50" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 레버리지, 세로는 열 해 뒤 가운데 사람의 돈과 쫓겨날 확률"><g id="qtlv-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>열 해 뒤 가운데 사람의 돈</span><strong id="qtlv-m"></strong></div>
+      <div><span>열 해 안에 쫓겨날 확률</span><strong id="qtlv-p"></strong></div>
+      <div><span>한 해 출렁임</span><strong id="qtlv-v"></strong></div>
+      <div><span>가운데 사람에게 가장 좋은 레버리지</span><strong id="qtlv-o"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"조심스럽게"와 "욕심껏"을 견주자. 레버리지를 두 배 반으로 올렸는데 가운데 사람의 돈은 거의 그대로다. 뛰어오른 것은 쫓겨날 확률이다.</li>
+      <li>"사고가 없는 세상"을 누르자. 같은 열 배가 훌륭한 선택처럼 보인다. <strong>과거 자료에 사고가 없었다면 이 그림을 보고 빚을 정하게 된다.</strong></li>
+      <li>"LTCM처럼"은 스물다섯 배다. 샤프 비율이 2라도 한 번의 사고에 끝난다.</li>
+      <li>주황 선(쫓겨날 확률)이 가파르게 솟는 자리와 파란 선이 꺾이는 자리를 견주어 보자.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 빚이 없을 때 한 해 출렁임이 4%인 전략이다. 이자를 뺀 수익으로 셌다. 달마다 셈하고, 사고는 평균 5년에 한 번 아무 때나 와서 정한 만큼 한꺼번에 잃는다. 가장 높았던 때보다 정한 비율만큼 잃으면 그 자리에서 끝나고 남은 돈만 가져간다. 1,500명을 흉내 냈다.</p>
+</div>
+<script>
+  import { mount, rng, gauss, median, T, L, C, path } from './lib';
+  const M = 1500, N = 120, r0 = rng(515), G = new Float32Array(M * N), J = new Uint8Array(M * N); for (let i = 0; i < M * N; i++) { G[i] = gauss(r0); J[i] = r0() < 1 / 60 ? 1 : 0; }
+  mount('qtlv', ['l', 's', 'j', 'c'], [['조심스럽게', [4, 1.2, 4, 50]], ['욕심껏', [10, 1.2, 4, 50]], ['사고가 없는 세상', [10, 1.2, 0, 50]], ['LTCM처럼', [25, 2, 6, 80]]], (v, set, draw) => {
+    const mu = (v.s * 0.04) / 12, sd = 0.04 / Math.sqrt(12), run = (l: number) => { let dead = 0; const e: number[] = []; for (let m = 0; m < M; m++) { let w = 1, top = 1; for (let i = 0; i < N; i++) { const k = m * N + i; w *= Math.max(0, 1 + l * (mu + sd * G[k] - (J[k] * v.j) / 100)); if (w > top) top = w; if (w <= top * (1 - v.c / 100)) { dead++; break; } } e.push(w); } return { m: median(e), p: dead / M }; };
+    const all = Array.from({ length: 30 }, (_, i) => run(i + 1)), now = all[v.l - 1], bi = all.reduce((b, a, i) => (a.m > all[b].m ? i : b), 0), hi = Math.max(2, all[bi].m) * 1.12, X = (l: number) => 56 + ((l - 1) / 29) * 506, Y = (m: number) => 256 - (Math.min(hi, m) / hi) * 222, Z = (p: number) => 256 - p * 222;
+    let s = L(56, 256, 562, 256, 'ax') + L(56, Y(1), 562, Y(1)) + T(50, Y(1) + 4, '1배', '', 'end') + T(50, Y(all[bi].m) + 4, `${all[bi].m.toFixed(1)}배`, '', 'end'); [0, 0.5, 1].forEach((p) => { s += T(570, Z(p) + 4, `${p * 100}%`, 'hot'); });
+    s += path(all.map((a, i) => [X(i + 1), Y(a.m)] as [number, number])) + path(all.map((a, i) => [X(i + 1), Z(a.p)] as [number, number]), 'l2') + C(X(v.l), Y(now.m), 6) + T(60, 20, '파랑: 가운데 사람의 돈(왼쪽 눈금)', 'acc') + T(600, 20, '주황: 쫓겨날 확률(오른쪽 눈금)', 'hot', 'end'); [1, 5, 10, 15, 20, 25, 30].forEach((l) => { s += T(X(l), 274, `${l}배`, '', 'middle'); }); s += T(309, 294, '레버리지', '', 'middle'); draw(s);
+    set('l-out', `${v.l}배`); set('s-out', v.s.toFixed(1)); set('j-out', v.j ? `${v.j}% 손실` : '없음'); set('c-out', `가장 높았던 때보다 ${v.c}%`); set('m', `${now.m.toFixed(2)}배`); set('p', `${Math.round(now.p * 100)}%`); set('v', `${v.l * 4}%`); set('o', `${bi + 1}배`);
+  });
+</script>

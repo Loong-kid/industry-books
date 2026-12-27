@@ -1,0 +1,45 @@
+---
+// 36장: 운용 규모와 시장 충격. 수익률이 아니라 번 돈이 가장 커지는 규모를 보인다.
+import './qt.css';
+---
+<div class="sim qts" id="qtim-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>전략이 담을 수 있는 돈의 크기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>굴리는 돈<output id="qtim-a-out"></output><input id="qtim-a" type="range" min="0" max="80" step="1" value="40" /></label>
+      <label>비용을 빼기 전 한 해 수익<output id="qtim-g-out"></output><input id="qtim-g" type="range" min="2" max="20" step="0.2" value="8.4" /></label>
+      <label>한 해에 가진 주식을 바꾸는 횟수<output id="qtim-t-out"></output><input id="qtim-t" type="range" min="1" max="60" step="1" value="12" /></label>
+      <label>나누어 담는 종목 수<output id="qtim-n-out"></output><input id="qtim-n" type="range" min="20" max="500" step="10" value="100" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 310" role="img" aria-label="가로는 굴리는 돈, 세로는 한 해에 번 돈"><g id="qtim-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>남는 수익률</span><strong id="qtim-net"></strong></div>
+      <div><span>한 해에 번 돈</span><strong id="qtim-won"></strong></div>
+      <div><span>번 돈이 가장 커지는 규모</span><strong id="qtim-opt"></strong></div>
+      <div><span>한 푼도 못 버는 규모</span><strong id="qtim-zero"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"100억 원"과 "500억 원"을 견주자. 수익률은 반도 안 남는데 번 돈은 두 배가 넘는다.</li>
+      <li>"1,000억 원"까지 키우면 수익률도 번 돈도 거의 사라진다. 돈이 스스로 전략을 망친 것이다.</li>
+      <li><strong>번 돈이 가장 커지는 규모에서 수익률은 이미 3분의 1로 줄어 있다.</strong> 투자자는 왼쪽을 바라고, 굴리는 돈에 비례해 보수를 받는 회사는 오른쪽으로 가고 싶어 한다.</li>
+      <li>"자주 바꾸기"를 누르자. 수익이 두 배가 넘는데도 담을 수 있는 돈은 오히려 작다. 메달리온이 손님 돈을 돌려준 까닭이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 근사 모델: 종목마다 하루에 100억 원어치가 거래되고 하루에 2.5% 움직인다. 바꿀 때마다 종목당 주문을 하루에 끝내고, 충격은 3분의 2 × 하루 변동 × (주문 ÷ 하루 거래)의 제곱근으로 셌다. 수수료와 스프레드는 바꿀 때마다 0.15%다. 실제로는 주문을 며칠에 나누고 큰 종목을 골라 규모를 더 키운다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, pct, won } from './lib';
+  mount('qtim', ['a', 'g', 't', 'n'], [['100억 원', [40, 8.4, 12, 100]], ['500억 원', [54, 8.4, 12, 100]], ['1,000억 원', [60, 8.4, 12, 100]], ['자주 바꾸기', [40, 20, 60, 100]], ['느린 전략', [40, 4, 1, 300]]], (v, set, draw) => {
+    const A = 10 ** (v.a / 20), base = v.g - v.t * 0.15, c = ((2 / 3) * 2.5 * v.t) / Math.sqrt(v.n * 100), net = (x: number) => base - c * Math.sqrt(x), mon = (x: number) => (x * net(x)) / 100, opt = base > 0 ? ((2 * base) / (3 * c)) ** 2 : 0, zero = base > 0 ? (base / c) ** 2 : 0;
+    const X = (x: number) => 64 + ((Math.log10(x)) / 4) * 540, top = Math.max(1e-6, opt ? mon(Math.min(opt, 10000)) : 1) * 1.15, Y = (m: number) => 170 - (Math.max(-0.75 * top, m) / top) * 136;
+    let s = L(64, Y(0), 604, Y(0), 'ax') + T(58, Y(0) + 4, '0', '', 'end') + T(58, Y(top / 1.15) + 4, won(top / 1.15), '', 'end') + L(64, Y(top / 1.15), 604, Y(top / 1.15)); const p: [number, number][] = [];
+    for (let i = 0; i <= 160; i++) { const x = 10 ** (i / 40), m = mon(x); if (m < -0.75 * top) { p.push([X(x), Y(-0.75 * top)]); break; } p.push([X(x), Y(m)]); } s += path(p);
+    ([[1, '1억'], [10, '10억'], [100, '100억'], [1000, '1,000억'], [10000, '1조']] as [number, string][]).forEach(([x, t]) => { s += T(X(x), 290, t, '', x === 1 ? 'start' : x === 10000 ? 'end' : 'middle'); }); if (opt >= 1 && opt <= 10000) s += L(X(opt), 30, X(opt), 274, 'dash') + T(X(opt), 22, '번 돈이 가장 큰 곳', 'hot', 'middle');
+    s += C(X(A), Y(mon(A)), 6) + T(X(A) + (v.a > 60 ? -10 : 10), Y(mon(A)) + 18, `지금 ${won(mon(A))}`, 'big', v.a > 60 ? 'end' : 'start') + T(334, 306, '굴리는 돈', '', 'middle'); draw(s);
+    const cap = (x: number) => x > 1e5 ? '10조 원 넘게' : won(x); set('a-out', won(A)); set('g-out', pct(v.g)); set('t-out', `${v.t}번`); set('n-out', `${v.n}개`); set('net', pct(net(A))); set('won', won(mon(A))); set('opt', opt ? cap(opt) : '없음'); set('zero', zero ? cap(zero) : '처음부터');
+  });
+</script>

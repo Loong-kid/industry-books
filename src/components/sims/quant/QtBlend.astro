@@ -1,0 +1,42 @@
+---
+// 37장: 서로 다른 전략을 섞을 때 상관이 정하는 한계.
+import './qt.css';
+---
+<div class="sim qts" id="qtbl-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>약한 전략 여럿을 섞으면</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>섞는 전략의 수<output id="qtbl-n-out"></output><input id="qtbl-n" type="range" min="1" max="100" step="1" value="25" /></label>
+      <label>전략끼리 닮은 정도(상관)<output id="qtbl-r-out"></output><input id="qtbl-r" type="range" min="0" max="0.8" step="0.05" value="0.1" /></label>
+      <label>전략 하나의 샤프 비율<output id="qtbl-s-out"></output><input id="qtbl-s" type="range" min="0.1" max="1.5" step="0.1" value="0.5" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 섞은 전략의 수, 세로는 합친 샤프 비율"><g id="qtbl-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>합친 샤프 비율</span><strong id="qtbl-c"></strong></div>
+      <div><span>아무리 늘려도 넘지 못하는 값</span><strong id="qtbl-m"></strong></div>
+      <div><span>손해 보는 해</span><strong id="qtbl-y"></strong></div>
+      <div><span>이미 얻은 몫</span><strong id="qtbl-e"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"조금 닮은 스물다섯"을 보자. 별 볼 일 없는 전략 스물다섯 개가 훌륭한 하나가 된다.</li>
+      <li>"전혀 안 닮은 스물다섯"은 더 놀랍다. 상관 0.1과 0의 차이가 이만큼이다.</li>
+      <li>"많이 닮은 백 개"를 누르자. <strong>백 개를 모았는데 서로 안 닮은 두 개만 못하다.</strong> 이름이 다르다고 다른 전략이 아니다.</li>
+      <li>"위기의 날"은 평소 0.1이던 상관이 0.6으로 뛴 날이다. 섞어서 얻은 것이 가장 필요한 때 사라진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 모든 전략의 샤프 비율과 출렁임이 같고 서로의 상관도 같다고 놓았다. 손해 보는 해는 종 모양 분포로 셈했다. 샤프 비율은 한 해 번 돈(이자 뺀 것)을 한 해 출렁임으로 나눈 값이다.</p>
+</div>
+<script>
+  import { mount, cdf, T, L, C, path, fx, pct } from './lib';
+  mount('qtbl', ['n', 'r', 's'], [['조금 닮은 스물다섯', [25, 0.1, 0.5]], ['전혀 안 닮은 스물다섯', [25, 0, 0.5]], ['많이 닮은 백 개', [100, 0.6, 0.5]], ['위기의 날', [25, 0.6, 0.5]]], (v, set, draw) => {
+    const f = (n: number, r = v.r) => v.s * Math.sqrt(n / (1 + (n - 1) * r)), lim = v.r ? v.s / Math.sqrt(v.r) : Infinity, now = f(v.n), hi = Math.max(1, Math.min(v.r ? lim * 1.15 : 99, f(100, v.r) * 1.25, 16), now * 1.1), X = (n: number) => 46 + ((n - 1) / 99) * 560, Y = (x: number) => 256 - (Math.min(hi, x) / hi) * 226;
+    let s = L(46, 256, 606, 256, 'ax'); const st = hi > 8 ? 2 : hi > 3 ? 1 : hi > 1.5 ? 0.5 : 0.25; for (let g = 0; g <= hi; g += st) s += (g ? L(46, Y(g), 606, Y(g)) : '') + T(40, Y(g) + 4, String(+g.toFixed(2)), '', 'end');
+    const z: [number, number][] = []; for (let n = 1; n <= 100 && f(n, 0) <= hi; n++) z.push([X(n), Y(f(n, 0))]); if (v.r && z.length > 1) s += path(z, 'dash') + T(z[z.length - 1][0] + 6, z[z.length - 1][1] + 12, '서로 전혀 안 닮았다면', 'hot');
+    s += path(Array.from({ length: 100 }, (_, i) => [X(i + 1), Y(f(i + 1))] as [number, number])) + C(X(v.n), Y(now), 6) + T(X(v.n) + (v.n > 75 ? -10 : 10), Y(now) + 20, `${v.n}개: ${fx(now, 2)}`, 'big', v.n > 75 ? 'end' : 'start'); [1, 25, 50, 75, 100].forEach((n) => { s += T(X(n), 274, `${n}개`, '', 'middle'); }); s += T(326, 294, '섞은 전략의 수', '', 'middle'); draw(s);
+    set('n-out', `${v.n}개`); set('r-out', v.r.toFixed(2)); set('s-out', v.s.toFixed(1)); set('c', fx(now, 2)); set('m', v.r ? fx(lim, 2) : '없음'); set('y', `100년에 ${Math.round(cdf(-now) * 100)}번`); set('e', v.r ? pct((now / lim) * 100, 0) : '끝없이 는다');
+  });
+</script>

@@ -3,14 +3,16 @@
 //  peer     — 동료심사 논문
 //  preprint — arXiv 등 프리프린트(검증 전)
 //  press    — 회사 보도자료·로드맵(검증 전)
+//  media    — 언론 보도나 책이 전한 숫자(당사자가 발표하지 않은 것)
 //  official — 정부·표준기구 공식 문서
 //  disputed — 반박·재현 실패가 나온 주장
-interface Props { level: 'peer' | 'preprint' | 'press' | 'official' | 'disputed' }
+interface Props { level: 'peer' | 'preprint' | 'press' | 'media' | 'official' | 'disputed' }
 const { level } = Astro.props;
 const text = {
   peer: '동료심사',
   preprint: '프리프린트',
   press: '회사 발표',
+  media: '언론 보도',
   official: '공식 문서',
   disputed: '논란 중',
 };

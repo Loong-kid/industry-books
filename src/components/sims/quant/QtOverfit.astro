@@ -1,0 +1,44 @@
+---
+// 34장: 여러 번 시도한 것 가운데 최고를 고르면 과거 성적이 얼마나 부풀어 오르나.
+import './qt.css';
+---
+<div class="sim qts" id="qtov-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>가장 좋은 것 하나를 골랐더니</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>시험해 본 전략의 수<output id="qtov-k-out"></output><input id="qtov-k" type="range" min="0" max="60" step="1" value="30" /></label>
+      <label>과거 자료의 길이<output id="qtov-y-out"></output><input id="qtov-y" type="range" min="1" max="20" step="1" value="5" /></label>
+      <label>전략들의 진짜 실력(샤프 비율)<output id="qtov-q-out"></output><input id="qtov-q" type="range" min="0" max="1" step="0.1" value="0" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="왼쪽은 고른 전략의 과거 성적, 오른쪽은 그 뒤의 성적"><g id="qtov-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>고른 전략의 과거 성적(평균)</span><strong id="qtov-a"></strong></div>
+      <div><span>그 뒤의 성적(평균)</span><strong id="qtov-b"></strong></div>
+      <div><span>사라진 몫</span><strong id="qtov-c"></strong></div>
+      <div><span>뒤 5년에 손해를 볼 확률</span><strong id="qtov-d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"하나만 시험"은 정직한 시험이다. 과거와 그 뒤가 평균으로는 같다.</li>
+      <li>"서른두 개에서 고르기"를 누르자. 실력이 0인 전략뿐인데도 고른 하나의 과거 성적은 훌륭하다. 점선을 넘으면 <strong>평균으로 아무것도 남지 않는다.</strong></li>
+      <li>"천 개에서 고르기"로 늘리면 과거 성적이 더 좋아진다. 그 뒤는 그대로 0이다. 성적이 좋을수록 의심할 까닭이 는다.</li>
+      <li>"진짜 실력이 조금"을 보자. 실력이 있어도 과거 성적은 그보다 부풀어 있다. 기대는 오른쪽에 맞춰야 한다.</li>
+      <li>과거 자료를 20년으로 늘려 보자. 부풀어 오르는 폭이 준다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 전략들은 서로 무관하고 하루 손익은 종 모양 분포를 따른다. 평균은 400번 되풀이해 구했고, 그림은 그 가운데 한 번이다. 샤프 비율은 한 해 번 돈(이자 뺀 것)을 한 해 출렁임으로 나눈 값이다.</p>
+</div>
+<script>
+  import { mount, rng, gauss, cdf, mean, T, L, path, fx } from './lib';
+  mount('qtov', ['k', 'y', 'q'], [['서른두 개에서 고르기', [30, 5, 0]], ['하나만 시험', [0, 5, 0]], ['천 개에서 고르기', [60, 5, 0]], ['진짜 실력이 조금', [30, 5, 0.5]]], (v, set, draw) => {
+    const K = v.k === 0 ? 1 : Math.round(10 ** (v.k / 20)), n = v.y, r = rng(2027), sd = 1 / Math.sqrt(n), best = (g: () => number) => { let m = -9; for (let i = 0; i < K; i++) m = Math.max(m, v.q + sd * gauss(g)); return m; };
+    const B = mean(Array.from({ length: 400 }, () => best(r))), AF = 5, r2 = rng(61 + v.k), PT = 60, seg = (yr: number, end: number, m: number) => { const st = Math.round(yr * PT / 5) + 12, w = [0]; for (let i = 1; i <= st; i++) w.push(w[i - 1] + gauss(r2) * Math.sqrt(yr / st)); return w.map((x, i) => [(i / st) * yr, x - (w[st] * i) / st + (end * i) / st + m] as [number, number]); };
+    const p1 = seg(n, B * n, 0), p2 = (() => { let b = seg(AF, v.q * AF, B * n); for (let i = 0; i < 60 && Math.max(...b.map(([a, y]) => Math.abs(y - B * n - v.q * a))) > 1; i++) b = seg(AF, v.q * AF, B * n); return b; })(), all = [...p1, ...p2].map((a) => a[1]), hi = Math.max(3, ...all), lo = Math.min(-1, ...all), X = (y: number) => 40 + (y / (n + AF)) * 566, Y = (x: number) => 254 - ((x - lo) / (hi - lo)) * 214;
+    let s = L(40, Y(0), 606, Y(0), 'ax') + path(p1.map(([a, b]) => [X(a), Y(b)] as [number, number])) + path(p2.map(([a, b]) => [X(n + a), Y(b)] as [number, number]), 'l2') + L(X(n), 24, X(n), 258, 'dash');
+    s += T(X(n) - 8, 20, '고를 때 본 과거', 'acc', 'end') + T(X(n) + 8, 20, '실제로 돈을 넣은 뒤', 'hot') + T(X(0), 276, `${n}년 전`) + T(X(n), 276, '고른 날', '', 'middle') + T(606, 276, '5년 뒤', '', 'end') + T(34, Y(0) + 4, '0', '', 'end'); draw(s);
+    set('k-out', `${K.toLocaleString('ko-KR')}개`); set('y-out', `${n}년`); set('q-out', v.q ? fx(v.q, 1) : '0(없음)'); set('a', `샤프 ${fx(B, 2)}`); set('b', `샤프 ${fx(v.q, 2)}`); set('c', B > 0.02 ? `${Math.round((1 - v.q / B) * 100)}%` : '없음'); set('d', `${Math.round(cdf(-v.q * Math.sqrt(AF)) * 100)}%`);
+  });
+</script>

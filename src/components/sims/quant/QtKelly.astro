@@ -1,0 +1,45 @@
+---
+// 4장: 이기는 노름에서 얼마를 걸까. 평균은 늘 커지는데 가운데 사람은 망하는 것을 보인다.
+import './qt.css';
+---
+<div class="sim qts" id="qtke-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>이기는 동전에 얼마를 걸까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>앞면이 나올 확률<output id="qtke-p-out"></output><input id="qtke-p" type="range" min="50" max="70" step="1" value="60" /></label>
+      <label>가진 돈에서 거는 비율<output id="qtke-f-out"></output><input id="qtke-f" type="range" min="0" max="60" step="1" value="20" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 던진 횟수, 세로는 처음 돈의 몇 배인지. 가는 선 하나가 한 사람이다"><g id="qtke-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>가운데 사람의 돈</span><strong id="qtke-med"></strong></div>
+      <div><span>모두의 평균</span><strong id="qtke-avg"></strong></div>
+      <div><span>처음보다 줄어든 사람</span><strong id="qtke-low"></strong></div>
+      <div><span>켈리가 권하는 비율</span><strong id="qtke-k"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"켈리대로"는 가진 돈의 20%를 건다. 300번 뒤 가운데 사람은 수백 배가 된다.</li>
+      <li>"두 배로 욕심"을 누르자. 동전은 똑같이 유리한데 가운데 사람은 본전도 못 찾는다. <strong>그런데 평균은 켈리보다 훨씬 크다.</strong> 몇 사람이 천문학적인 돈을 벌어 평균을 끌어올린 것이다.</li>
+      <li>"절반만"을 보자. 욕심을 반으로 줄였는데 자라는 빠르기는 4분의 3이 남고 출렁임은 크게 준다.</li>
+      <li>확률을 50%로 내리면 권하는 비율이 0%가 된다. 유리하지 않으면 걸지 않는 것이 답이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 맞히면 건 돈만큼 벌고 틀리면 건 돈을 잃는다. 300번 던지고 1,001명을 흉내 냈다. 그림에는 40명만 그렸다. 평균은 셈으로 구한 기댓값이다.</p>
+</div>
+<script>
+  import { mount, rng, median, T, L, path, pct } from './lib';
+  const mul = (x: number) => { if (x < 0.01) return '0.01배 아래'; if (x < 10) return `${x.toFixed(2)}배`; if (x < 10000) return `${Math.round(x).toLocaleString('ko-KR')}배`; if (x < 1e8) return `${Math.round(x / 1e4).toLocaleString('ko-KR')}만 배`; if (x < 1e12) return `${Math.round(x / 1e8).toLocaleString('ko-KR')}억 배`; return '1조 배 넘게'; };
+  mount('qtke', ['p', 'f'], [['켈리대로', [60, 20]], ['절반만', [60, 10]], ['두 배로 욕심', [60, 40]], ['아슬아슬한 우위', [52, 20]]], (v, set, draw) => {
+    const p = v.p / 100, f = v.f / 100, N = 300, r = rng(777), up = Math.log(1 + f), dn = Math.log(1 - f), end: number[] = [], paths: number[][] = [];
+    for (let m = 0; m < 1001; m++) { let w = 0; const q = [0]; for (let i = 1; i <= N; i++) { w += r() < p ? up : dn; if (m < 40 && i % 5 === 0) q.push(w); } end.push(w); if (m < 40) paths.push(q); }
+    const LN = Math.log(10), lo = -4, hi = 7, X = (i: number) => 66 + (i / N) * 540, Y = (w: number) => 262 - ((Math.max(lo, Math.min(hi, w / LN)) - lo) / (hi - lo)) * 236;
+    let s = ''; ([[-4, '만분의 1'], [-2, '백분의 1'], [0, '처음 돈'], [2, '100배'], [4, '1만 배'], [6, '100만 배']] as [number, string][]).forEach(([k, t]) => { s += L(66, Y(k * LN), 606, Y(k * LN), k ? 'gr' : 'ax') + T(60, Y(k * LN) + 4, t, '', 'end'); });
+    paths.forEach((q) => { s += path(q.map((w, i) => [X(i * 5), Y(w)] as [number, number]), 'thin'); });
+    const g = p * up + (1 - p) * dn, gm = Math.log(1 + f * (2 * p - 1)); s += path([[X(0), Y(0)], [X(N), Y(g * N)]], 'l') + path([[X(0), Y(0)], [X(N), Y(gm * N)]], 'dash');
+    s += T(600, Y(gm * N) - 8, '평균', 'hot', 'end') + T(600, Y(g * N) + 18, '가운데 사람', 'acc', 'end') + T(336, 288, '던진 횟수(0에서 300까지)', '', 'middle'); draw(s);
+    set('p-out', `${v.p}%`); set('f-out', `${v.f}%`); set('med', mul(Math.exp(median(end)))); set('avg', mul(Math.exp(gm * N))); set('low', pct((end.filter((w) => w < -1e-9).length / end.length) * 100, 0)); set('k', `${Math.max(0, Math.round((2 * p - 1) * 100))}%`);
+  });
+</script>

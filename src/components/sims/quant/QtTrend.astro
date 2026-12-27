@@ -1,0 +1,47 @@
+---
+// 26장: 추세 따르기. 대부분의 거래에서 지면서 버는 모양과 시장 수의 힘을 보인다.
+import './qt.css';
+---
+<div class="sim qts" id="qttr-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>자주 지고 가끔 크게 이기기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>추세의 세기<output id="qttr-t-out"></output><input id="qttr-t" type="range" min="0" max="100" step="5" value="50" /></label>
+      <label>함께 거래하는 시장 수<output id="qttr-n-out"></output><input id="qttr-n" type="range" min="1" max="60" step="1" value="1" /></label>
+      <label>되돌아보는 기간<output id="qttr-b-out"></output><input id="qttr-b" type="range" min="20" max="250" step="10" value="120" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 스무 해, 세로는 추세 따르기로 쌓인 손익"><g id="qttr-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>맞은 거래</span><strong id="qttr-win"></strong></div>
+      <div><span>번 거래와 잃은 거래의 평균 크기</span><strong id="qttr-pay"></strong></div>
+      <div><span>샤프 비율</span><strong id="qttr-sh"></strong></div>
+      <div><span>잃은 해</span><strong id="qttr-dn"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"시장 하나"를 보자. 열 번 가운데 예닐곱 번은 진다. 그런데도 번 거래가 잃은 거래보다 훨씬 커서 돈은 는다. 다만 몇 해씩 잃는 때가 있다.</li>
+      <li>"시장 쉰 개"를 누르자. 거래 하나하나의 성적은 그대로인데 <strong>합친 곡선이 매끈해진다.</strong> 추세 펀드가 옥수수부터 국채까지 모두 거래하는 까닭이다.</li>
+      <li>"추세 없는 세상"에서도 맞은 거래의 비율은 크게 다르지 않다. 번 거래가 큰 것도 여전하다. 그런데 돈은 늘지 않는다. 모양이 그럴듯한 것과 버는 것은 다르다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 시장마다 하루 변동에 천천히 방향을 바꾸는 흐름을 섞었다. 세기 50은 시장 하나의 샤프 비율이 0.4 안팎이 되도록 맞춘 값이다. 지난 기간의 수익이 플러스면 사고 마이너스면 판다. 시장끼리는 서로 무관하다고 놓아서 여럿을 섞은 결과가 실제보다 훨씬 좋게 나온다. 비용은 넣지 않았다. 맞은 거래와 크기는 방향을 한 번 잡아 바꿀 때까지를 한 거래로 셌다.</p>
+</div>
+<script>
+  import { mount, rng, gauss, mean, T, L, path, fx } from './lib';
+  const D = 5000, big: Record<string, { pnl: Float32Array; tr: number[] }> = {};
+  const market = (k: number, tr: number, b: number) => { const key = `${k}|${tr}|${b}`; if (big[key]) return big[key]; const r = rng(4242 + k * 131), a = (tr / 100) * 0.14, px = new Float64Array(D + b + 1); let m = gauss(r); for (let i = 1; i < px.length; i++) { m = 0.993 * m + 0.118 * gauss(r); px[i] = px[i - 1] + a * m + gauss(r); }
+    const pnl = new Float32Array(D), t: number[] = []; let side = 0, acc = 0; for (let i = 0; i < D; i++) { const s = px[i + b] > px[i] ? 1 : -1; if (s !== side) { if (side) t.push(acc); side = s; acc = 0; } pnl[i] = s * (px[i + b + 1] - px[i + b]); acc += pnl[i]; } return (big[key] = { pnl, tr: t }); };
+  mount('qttr', ['t', 'n', 'b'], [['시장 하나', [50, 1, 120]], ['시장 쉰 개', [50, 50, 120]], ['추세 없는 세상', [0, 50, 120]]], (v, set, draw) => {
+    if (Object.keys(big).length > 900) Object.keys(big).forEach((k) => delete big[k]);
+    const sum = new Float64Array(D), tr: number[] = []; for (let k = 0; k < v.n; k++) { const m = market(k, v.t, v.b); for (let i = 0; i < D; i++) sum[i] += m.pnl[i]; tr.push(...m.tr); }
+    const q = Math.sqrt(v.n) * Math.sqrt(250) / 10; let c = 0, mu = 0, sq = 0; const p: [number, number][] = [[0, 0]], yr: number[] = []; for (let i = 0; i < D; i++) { const x = sum[i] / q; c += x; mu += x; sq += x * x; if ((i + 1) % 10 === 0) p.push([i + 1, c]); if ((i + 1) % 250 === 0) yr.push(c - yr.reduce((s, y) => s + y, 0)); }
+    mu /= D; const sh = (mu / Math.sqrt(sq / D - mu * mu)) * Math.sqrt(250), hi = Math.max(60, ...p.map((a) => a[1])), lo = Math.min(-30, ...p.map((a) => a[1])), X = (i: number) => 52 + (i / D) * 554, Y = (x: number) => 258 - ((x - lo) / (hi - lo)) * 232;
+    let s = L(52, Y(0), 606, Y(0), 'ax'); const st = hi - lo > 400 ? 100 : hi - lo > 160 ? 50 : 20; for (let g = Math.ceil(lo / st) * st; g <= hi; g += st) s += (g ? L(52, Y(g), 606, Y(g)) : '') + T(46, Y(g) + 4, `${g > 0 ? '+' : g < 0 ? '−' : ''}${Math.abs(g)}`, '', 'end');
+    s += path(p.map(([i, x]) => [X(i), Y(x)] as [number, number])); [0, 5, 10, 15, 20].forEach((y) => { s += T(X(y * 250), 276, `${y}년`, '', 'middle'); }); s += T(60, 20, '쌓인 손익(한 해 출렁임을 10으로 맞춤)', 'big'); draw(s);
+    const w = tr.filter((x) => x > 0), l = tr.filter((x) => x <= 0); set('t-out', v.t ? String(v.t) : '없음'); set('n-out', `${v.n}개`); set('b-out', `${v.b}일`);
+    set('win', `100번에 ${Math.round((w.length / tr.length) * 100)}번`); set('pay', `${fx(mean(w) / Math.abs(mean(l)), 1)}배`); set('sh', fx(sh, 2)); set('dn', `20년에 ${yr.filter((y) => y < 0).length}번`);
+  });
+</script>

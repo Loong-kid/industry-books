@@ -1,0 +1,41 @@
+---
+// 30장: 시장 조성자의 스프레드. 정보 있는 손님의 비율에 따라 가장 알맞은 폭이 달라진다.
+import './qt.css';
+---
+<div class="sim qts" id="qtmk-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>얼마나 벌려 놓고 기다릴까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>가운데 값에서 벌린 폭<output id="qtmk-h-out"></output><input id="qtmk-h" type="range" min="1" max="60" step="1" value="15" /></label>
+      <label>무언가 아는 손님의 비율<output id="qtmk-i-out"></output><input id="qtmk-i" type="range" min="0" max="60" step="2" value="14" /></label>
+      <label>아는 손님이 맞히는 값의 움직임<output id="qtmk-j-out"></output><input id="qtmk-j" type="range" min="5" max="80" step="5" value="30" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 벌린 폭, 세로는 하루에 번 돈"><g id="qtmk-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>한 건에 평균 남는 돈</span><strong id="qtmk-e"></strong></div>
+      <div><span>하루에 받는 주문</span><strong id="qtmk-v"></strong></div>
+      <div><span>하루 손익</span><strong id="qtmk-d"></strong></div>
+      <div><span>가장 알맞은 폭</span><strong id="qtmk-b"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"보통 날"에서 시작하자. 모르는 손님에게 조금씩 벌고 아는 손님에게 한 번씩 크게 잃는다. 남는 돈은 폭보다 훨씬 작다.</li>
+      <li>"너무 좁게"는 손님이 몰리는데 하루가 손실이다. <strong>많이 팔수록 더 잃는다.</strong></li>
+      <li>"소식이 터진 날"에는 아는 손님이 는다. 평소의 폭으로 버티면 손해이고, 가장 알맞은 폭은 두 배 넘게 벌어진다. 큰일이 난 날 사고파는 값이 갑자기 비싸지는 까닭이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 모르는 손님은 폭이 넓어질수록 줄고, 아는 손님도 폭이 자기가 벌 몫에 가까워질수록 준다. 값은 주식 한 주에 몇 원인지로 적었고 주문은 모두 100주다. 재고를 떠안는 위험과 다른 조성자와의 경쟁은 넣지 않았다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx } from './lib';
+  mount('qtmk', ['h', 'i', 'j'], [['보통 날', [15, 14, 30]], ['너무 좁게', [2, 14, 30]], ['소식이 터진 날', [15, 30, 50]]], (v, set, draw) => {
+    const N = 10000, U = (h: number) => N * (1 - v.i / 100) * Math.exp(-h / 10), K = (h: number) => (h < v.j ? N * (v.i / 100) * (1 - h / v.j) : 0), day = (h: number) => (U(h) * h - K(h) * (v.j - h)) * 100, D = (x: number) => { const a = Math.abs(x), g = x < 0 ? '−' : ''; return a >= 1e8 ? `${g}${(a / 1e8).toFixed(1)}억 원` : `${g}${Math.round(a / 1e4).toLocaleString('ko-KR')}만 원`; };
+    let bh = 1; const hs = Array.from({ length: 400 }, (_, k) => 1 + (k / 399) * 59); hs.forEach((h) => { if (day(h) > day(bh)) bh = h; }); const ys = hs.map(day), hi = Math.max(...ys, 1e5), lo = Math.max(Math.min(...ys, 0), -2.2 * hi), X = (h: number) => 74 + ((h - 1) / 59) * 530, Y = (m: number) => 256 - ((Math.max(lo, m) - lo) / (hi - lo)) * 214;
+    let s = L(74, Y(0), 604, Y(0), 'ax') + T(68, Y(0) + 4, '0원', '', 'end') + T(68, Y(hi) + 4, D(hi), '', 'end') + (lo < -0.15 * hi ? T(68, Y(lo) + 4, Math.min(...ys) < lo ? '더 큰 손해' : D(lo), '', 'end') : '') + path(hs.map((h) => [X(h), Y(day(h))] as [number, number])) + L(X(bh), 32, X(bh), 256, 'dash') + T(X(bh), 24, '가장 알맞은 폭', 'hot', bh > 52 ? 'end' : 'middle') + C(X(v.h), Y(day(v.h)), 6) + T(X(v.h) + (v.h > 45 ? -10 : 10), Y(day(v.h)) + 18, '지금', 'big', v.h > 45 ? 'end' : 'start');
+    [1, 10, 20, 30, 40, 50, 60].forEach((h) => { s += T(X(h), 276, `${h}원`, '', 'middle'); }); s += T(339, 295, '가운데 값에서 벌린 폭', '', 'middle'); draw(s);
+    const q = U(v.h) + K(v.h); set('h-out', `${v.h}원`); set('i-out', `${v.i}%`); set('j-out', `${v.j}원`); set('e', `주당 ${fx(day(v.h) / q / 100, 2)}원`); set('v', `${Math.round(q).toLocaleString('ko-KR')}건`); set('d', D(day(v.h))); set('b', `${Math.round(bh)}원`);
+  });
+</script>

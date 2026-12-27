@@ -1,0 +1,46 @@
+---
+// 40장: 20이 2가 되기까지의 결산. 줄마다 조건을 바꿔 무엇이 남는지 본다.
+import './qt.css';
+---
+<div class="sim qts" id="qtle-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>20이 얼마가 되나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>굴리는 돈<output id="qtle-a-out"></output><input id="qtle-a" type="range" min="-20" max="80" step="1" value="40" /></label>
+      <label>시험 성적에서 운이었던 몫<output id="qtle-o-out"></output><input id="qtle-o" type="range" min="0" max="60" step="1" value="26" /></label>
+      <label>알려진 뒤 사라지는 몫<output id="qtle-d-out"></output><input id="qtle-d" type="range" min="0" max="80" step="1" value="43" /></label>
+      <label>한 해에 주식을 바꾸는 횟수<output id="qtle-t-out"></output><input id="qtle-t" type="range" min="1" max="60" step="1" value="12" /></label>
+      <label>운용보수<output id="qtle-m-out"></output><input id="qtle-m" type="range" min="0" max="3" step="0.25" value="2" /></label>
+      <label>성과보수<output id="qtle-f-out"></output><input id="qtle-f" type="range" min="0" max="40" step="5" value="20" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="20에서 시작해 줄마다 빠지고 남는 것을 보인 막대"><g id="qtle-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>통장에 남는 것</span><strong id="qtle-net"></strong></div>
+      <div><span>가장 크게 빼앗은 줄</span><strong id="qtle-big"></strong></div>
+      <div><span>한 해에 손님이 번 돈</span><strong id="qtle-won"></strong></div>
+      <div><span>한 해에 회사가 받은 돈</span><strong id="qtle-firm"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"100억 원 펀드"가 이 책의 본보기다. 20에서 2가 남는다.</li>
+      <li>"혼자 1,000만 원"은 보수도 충격도 없어 훨씬 많이 남는다. 다만 원으로 세면 한 해 60만 원 남짓이다. 컴퓨터와 자료에 쓰는 시간은 넣지 않았다.</li>
+      <li>"1,000억 원으로 크면"을 누르자. 손님은 손해인데 <strong>회사는 가장 많이 번다.</strong></li>
+      <li>"덜 바꾸기"를 보자. 바꾸는 횟수를 반으로 줄이면 두 줄이 한꺼번에 준다. 줄마다 하나씩 0으로 만들어 어느 줄이 가장 아픈지 찾아보자.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">이 책이 만든 본보기: 시험 성적은 은행 이자를 빼고 한 해 20%다. 종목 100개에 나누어 담고 종목마다 하루 100억 원어치가 거래되며 하루에 2.5% 움직인다. 수수료와 스프레드는 바꿀 때마다 0.15%, 충격은 36장의 제곱근 법칙으로 셌다. 덜 바꾸면 수익도 줄 수 있지만 여기서는 그대로라고 놓았다. 사라지는 몫 43%는 운을 뺀 나머지에 곱한다. 세금은 뺐다.</p>
+</div>
+<script>
+  import { mount, T, L, R, pct, won, fx } from './lib';
+  mount('qtle', ['a', 'o', 'd', 't', 'm', 'f'], [['100억 원 펀드', [40, 26, 43, 12, 2, 20]], ['혼자 1,000만 원', [-20, 26, 43, 12, 0, 0]], ['1,000억 원으로 크면', [60, 26, 43, 12, 2, 20]], ['덜 바꾸기', [40, 26, 43, 6, 2, 20]], ['시험대로라면', [40, 0, 0, 12, 0, 0]]], (v, set, draw) => {
+    const A = 10 ** (v.a / 20); let x = 20; const rows: [string, number][] = [], cut = (n: string, q: number) => { rows.push([n, q]); x -= q; };
+    cut('운', (x * v.o) / 100); cut('경쟁', (x * v.d) / 100); cut('사고파는 값', v.t * 0.15); cut('시장 충격', v.t * (2 / 3) * 2.5 * Math.sqrt(A / 100 / 100)); const pre = x; cut('보수', v.m + (Math.max(0, pre - v.m) * v.f) / 100);
+    const lo = Math.min(0, x, -1), bot = 252, Y = (q: number) => bot - ((q - lo) / (21 - lo)) * 216; let s = L(20, Y(0), 604, Y(0), 'ax') + R(26, Y(20), 66, Y(0) - Y(20)) + T(59, Y(20) - 7, '20', 'big', 'middle') + T(59, 280, '시험 성적', '', 'middle'), c = 20;
+    rows.forEach(([n, q], i) => { const px = 112 + i * 84; s += L(px - 20, Y(c), px, Y(c)) + R(px, Y(c), 66, Y(c - q) - Y(c), 'hotb') + T(px + 33, Y(c) - 7, q < 0.05 ? '0' : `−${fx(q)}`, 'big', 'middle') + T(px + 33, 280, n, '', 'middle'); c -= q; });
+    s += R(532, Math.min(Y(x), Y(0)), 66, Math.abs(Y(x) - Y(0)), x >= 0 ? 'key' : 'hotb') + T(565, Math.min(Y(x), Y(0)) - 7, fx(x), 'big', 'middle') + T(565, 280, '통장', '', 'middle'); draw(s);
+    const b = rows.reduce((p, q) => (q[1] > p[1] ? q : p)); set('a-out', won(A)); set('o-out', `${v.o}%`); set('d-out', `${v.d}%`); set('t-out', `${v.t}번`); set('m-out', pct(v.m, 2)); set('f-out', `이익의 ${v.f}%`); set('net', `한 해 ${pct(x)}`); set('big', b[1] ? b[0] : '없음'); set('won', won((A * x) / 100)); set('firm', rows[4][1] ? won((A * rows[4][1]) / 100) : '없음');
+  });
+</script>
