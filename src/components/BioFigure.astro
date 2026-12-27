@@ -1,0 +1,84 @@
+---
+// 바이오 의약품 개요의 그림. mode: chains(인슐린의 두 사슬) · clone(고리를 만들어 세균에 넣고 고르는 순서) · insulin(1978년의 두 사슬 따로 만들기)
+// 파랑 = A 사슬이나 옮겨 심은 유전자, 주황 = B 사슬, 노랑 = 표시, 회색 = 나머지. 글자로도 구별한다. 바탕 모양(of-*)은 OncoFigure 와 같다.
+interface Props { mode: 'chains' | 'clone' | 'insulin' }
+const { mode } = Astro.props;
+const n = (v: number) => +v.toFixed(1);
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="${c}" x="${n(x)}" y="${n(y)}" text-anchor="${a}">${t}</text>`;
+const M = (x: number, y: number, t: string, c = '') => T(x, y, t, c, 'middle');
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 3) => `<rect class="${c}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${rx}"/>`;
+const L = (x1: number, y1: number, x2: number, y2: number, c = 'of-ln') => `<line class="${c}" x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}"/>`;
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+const C = (x: number, y: number, r: number, c: string) => `<circle class="${c}" cx="${n(x)}" cy="${n(y)}" r="${r}"/>`;
+const A = (x: number, y: number, dx: number, dy: number, c = 'of-ar') => {
+  const l = Math.hypot(dx, dy), u = dx / l, v = dy / l, X = x + dx, Y = y + dy;
+  return `<line class="${c}" x1="${n(x)}" y1="${n(y)}" x2="${n(X - u * 6)}" y2="${n(Y - v * 6)}"/><path class="${c}h" d="M${n(X)} ${n(Y)} L${n(X - u * 9 - v * 5)} ${n(Y - v * 9 + u * 5)} L${n(X - u * 9 + v * 5)} ${n(Y - v * 9 - u * 5)} Z"/>`;
+};
+// 고리의 한 토막. 각도는 12시에서 시계 방향으로 센다
+const arc = (x: number, y: number, r: number, a: number, b: number, c: string, w: number) => {
+  const p = (d: number) => `${n(x + r * Math.sin(d * Math.PI / 180))} ${n(y - r * Math.cos(d * Math.PI / 180))}`;
+  return `<path class="bi-arc ${c}" style="stroke-width:${w}" d="M${p(a)} A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${p(b)}"/>`;
+};
+const ring = (x: number, y: number, r: number, w: number, g = 'bi-a') => arc(x, y, r, 40, 150, 'bi-g', w) + arc(x, y, r, 150, 240, 'bi-y', w) + arc(x, y, r, 240, 320, 'bi-g', w) + (g ? arc(x, y, r, -38, 38, g, w) : '');
+// 대장균: 자기 DNA(엉킨 줄) + 받은 고리
+const cell = (x: number, y: number, k = 1, got = true, dead = false, g = 'bi-a') => `<ellipse class="${dead ? 'of-cell2' : 'of-ves'}" cx="${x}" cy="${y}" rx="${30 * k}" ry="${15 * k}"/>`
+  + P(`M${n(x - 20 * k)} ${y} q${5 * k} ${-11 * k} ${9 * k} 0 t${9 * k} 0`, 'bi-dna') + (got ? ring(x + 14 * k, y, 6 * k, 3.4 * k, g) : '') + (dead ? L(x - 9, y - 9, x + 9, y + 9, 'bi-x') + L(x - 9, y + 9, x + 9, y - 9, 'bi-x') : '');
+let svg = '', vb = '', aria = '', cap = '';
+
+if (mode === 'chains') {
+  vb = '0 0 640 330';
+  aria = '몸은 B 사슬, 가운데 토막 C, A 사슬을 한 줄로 만든다. 접히면서 A와 B 사이에 다리 둘이 놓이고, 효소가 C를 잘라 내면 두 사슬이 다리로 묶인 인슐린이 남는다';
+  svg += T(14, 22, '① 한 줄로 만든다', 'b') + R(76, 36, 180, 26, 'of-o') + M(166, 54, 'B 사슬 30개', 'of-big') + R(256, 36, 186, 26, 'of-n', 0) + M(349, 54, '가운데 토막 C 31개', 'b') + R(442, 36, 126, 26, 'of-a') + M(505, 54, 'A 사슬 21개', 'of-big');
+  const u = 8.2, pair = (x: number, y: number) => {
+    const X = (i: number) => x + (i - 0.5) * u, br = (a: number, b: number) => L(X(a), y + 11, X(b), y + 62, 'bi-br');
+    return br(7, 7) + br(20, 19) + P(`M${n(X(6))} ${y - 10} V${y - 24} H${n(X(11))} V${y - 10}`, 'bi-br2') + R(x, y - 11, 21 * u, 24, 'of-a') + M(x + 21 * u / 2, y + 6, 'A 사슬', 'of-big') + R(x, y + 60, 30 * u, 24, 'of-o') + M(x + 15 * u, y + 77, 'B 사슬', 'of-big');
+  };
+  svg += T(14, 112, '② 접히면서 다리가 놓인다', 'b') + P('M284 252 H304 V142 H20 V180 H37', 'bi-c') + pair(38, 180) + M(236, 158, '토막 C', '') + L(280, 234, 292, 270, 'bi-cut') + L(24, 162, 36, 198, 'bi-cut') + T(100, 222, '다리', 'b') + T(206, 222, '다리', 'b');
+  svg += A(312, 214, 30, 0) + T(356, 112, '③ 효소가 토막 C를 잘라 낸다', 'b') + pair(364, 180) + T(426, 222, '다리', 'b') + T(532, 222, '다리', 'b') + M(487, 290, '완성된 인슐린: 사슬 둘, 아미노산 51개', 'b') + M(160, 290, '빗금 친 두 곳: 효소가 자르는 자리', '') + M(320, 318, '막대의 길이는 아미노산 수에 맞추었다. A 사슬 위의 꺾인 선은 A 사슬 안에서 이어진 다리다.', 'of-sm');
+  cap = '다리는 시스테인이라는 아미노산 둘의 황 원자가 이어진 것이다. ②의 이름은 프로인슐린이다. 토막 C의 양 끝에는 자를 자리를 알리는 아미노산이 둘씩 더 있는데 그림에서는 뺐다.';
+}
+
+if (mode === 'clone') {
+  vb = '0 0 640 452';
+  aria = '재조합의 다섯 걸음. 고리와 유전자를 자르고, 잇고, 세균에 넣고, 항생제로 고리를 받은 세균만 남기고, 키워서 단백질을 얻는다';
+  const box = (x: number, y: number, w: number, t: string, a: string, b: string) => R(x, y, w, 212, 'of-box', 8) + T(x + 12, y + 24, t, 'b') + M(x + w / 2, y + 180, a, '') + M(x + w / 2, y + 198, b, '');
+  svg += box(4, 4, 200, '① 자른다', '같은 제한효소로', '고리와 유전자를 자른다') + ring(104, 112, 34, 12, '') + arc(104, 88, 34, -38, 38, 'bi-a', 12) + T(148, 60, '유전자', 'b') + T(16, 168, '내성 유전자', 'b') + L(62, 156, 80, 144);
+  svg += box(220, 4, 200, '② 잇는다', '연결효소가', '이음매를 붙인다') + ring(320, 104, 34, 12) + L(298, 72, 304, 84, 'bi-cut') + L(342, 72, 336, 84, 'bi-cut') + T(352, 66, '이음매', '');
+  svg += box(436, 4, 200, '③ 넣는다', '세균과 섞으면', '아주 일부만 고리를 받는다') + cell(490, 64, 1, false) + cell(570, 58, 1, false) + cell(530, 100, 1, true) + cell(594, 126, 1, false) + cell(478, 138, 1, false);
+  svg += A(205, 104, 14, 0) + A(421, 104, 14, 0) + P('M536 218 V227 H150 V228', 'bi-flow') + A(150, 222, 0, 13);
+  svg += box(4, 236, 296, '④ 골라낸다', '항생제를 넣으면', '고리를 받은 세균만 살아남는다') + cell(60, 296, 1, false, true) + cell(142, 290, 1, false, true) + cell(102, 338, 1, true) + cell(196, 334, 1, false, true) + cell(232, 288, 1, false, true) + T(136, 372, '내성 유전자 덕분에 산다', 'b') + L(130, 366, 114, 354);
+  svg += A(302, 342, 18, 0) + box(324, 236, 312, '⑤ 키운다', '갈라질 때마다 고리도 복제되고', '세균마다 단백질을 만든다') + cell(362, 330, .8) + A(390, 330, 16, 0) + cell(434, 306, .8) + cell(434, 354, .8) + A(462, 330, 16, 0);
+  [282, 313, 344, 375].forEach((y) => { svg += cell(508, y, .8); [[546, -5], [556, 4], [566, -4]].forEach(([x, d]) => { svg += R(x, y + d, 8, 5, 'of-a', 2); }); });
+  svg += T(582, 326, '만들어진', '') + T(582, 342, '단백질', 'b');
+  cap = '파랑은 옮겨 심은 유전자와 그 단백질, 노랑은 항생제 내성 유전자다. 세균 속의 엉킨 줄은 세균이 원래 지닌 DNA다. 크기의 비율은 실제와 다르다.';
+}
+
+if (mode === 'insulin') {
+  vb = '0 0 640 640';
+  aria = '1978년의 방법. A 사슬과 B 사슬의 유전자를 다른 고리에 넣어 두 무리의 대장균을 따로 기른다. 긴 단백질 끝에 매달려 나온 사슬을 약품으로 잘라 모은 뒤 섞어 다리를 놓는다';
+  const lane = (x: number, g: string, f: string, t: string, w: number) => {
+    let s = M(x, 18, `${t} 사슬 쪽`, 'b') + arc(x, 74, 34, 70, 150, 'bi-g', 12) + arc(x, 74, 34, 150, 240, 'bi-y', 12) + arc(x, 74, 34, 240, 402, 'bi-g', 12) + arc(x, 74, 34, 42, 70, g, 12) + M(x, 79, '고리', '') + A(x, 116, 0, 20);
+    s += R(x - 62, 142, 124, 84, 'of-tc', 14) + cell(x - 26, 166, .8, true, false, g) + cell(x + 28, 182, .8, true, false, g) + cell(x - 24, 202, .8, true, false, g) + A(x, 230, 0, 20);
+    const bar = (y: number, gap: number) => R(x - 92, y, 118, 26, 'of-n') + M(x - 33, y + 17, 'β-갈락토시데이스', 'of-sm') + R(x + 26, y, 20, 26, 'of-y', 0) + M(x + 36, y + 18, 'M', 'dm-dk') + R(x + 46 + gap, y, 34, 26, f) + M(x + 63 + gap, y + 18, t, 'of-big');
+    s += bar(262, 0) + A(x, 294, 0, 20) + bar(326, 14) + L(x + 53, 320, x + 53, 358, 'bi-x') + A(x, 360, 0, 20);
+    return s + R(x - w / 2, 390, w, 26, f) + M(x, 408, `${t} 사슬`, 'of-big');
+  };
+  svg += lane(104, 'bi-a', 'of-a', 'A', 105) + lane(536, 'bi-o', 'of-o', 'B', 150);
+  const W: [number, string, string, string][] = [[62, '① 고리를 둘 만든다', '고리마다 사슬 하나의', '유전자만 넣는다'], [172, '② 세균도 따로 기른다', '한 무리는 A만,', '다른 무리는 B만 만든다'], [264, '③ 붙은 채로 나온다', '세균의 긴 단백질 끝에', '사슬이 매달려 있다'], [328, '④ M 자리를 자른다', '사이아노젠 브로마이드가', '메싸이오닌(M) 뒤를 끊는다'], [394, '⑤ 사슬만 모은다', '긴 단백질은 버린다', '']];
+  W.forEach(([y, a, b, c]) => { svg += M(320, y, a, 'b') + M(320, y + 18, b, '') + M(320, y + 34, c, ''); });
+  svg += P('M104 420 V470 H190', 'bi-flow') + A(184, 470, 14, 0) + P('M536 420 V470 H450', 'bi-flow') + A(456, 470, -14, 0) + M(320, 466, '⑥ 섞어서 다리를 놓는다', 'b') + M(320, 484, '공기 속 산소가 황 원자끼리 이어 준다', '') + A(320, 494, 0, 20);
+  const x0 = 212, u = 7.2, X = (i: number) => x0 + (i - .5) * u;
+  svg += L(X(7), 542, X(7), 576, 'bi-br') + L(X(20), 542, X(19), 576, 'bi-br') + R(x0, 522, 21 * u, 24, 'of-a') + M(x0 + 21 * u / 2, 539, 'A 사슬 21개', 'of-big') + R(x0, 574, 30 * u, 24, 'of-o') + M(x0 + 15 * u, 591, 'B 사슬 30개', 'of-big') + T(268, 565, '다리 둘', '') + T(446, 566, '사람 인슐린', 'b') + M(320, 626, '노랑 M은 메싸이오닌이다. 인슐린 사슬에는 M이 없어서 사슬은 잘리지 않는다.', 'of-sm');
+  cap = '④의 굵은 세로선이 약품이 끊는 자리다. 고리의 노란 토막은 항생제 내성 유전자다. β-갈락토시데이스는 실제로는 사슬보다 서른 배 넘게 길다. A 사슬 안의 다리 하나는 그리지 않았다. 자료: Goeddel 외(1979), Riggs(2021).';
+}
+---
+<figure class="alx of-fig srx">
+  <div class="al-scroll"><svg viewBox={vb} role="img" aria-label={aria}><Fragment set:html={svg} /></svg></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .bi-arc { fill: none; } .bi-a { stroke: var(--accent); } .bi-o { stroke: var(--sr-o); } .bi-y { stroke: var(--sr-y); } .bi-g { stroke: var(--ink-3); }
+  .bi-dna { fill: none; stroke: var(--ink-2); stroke-width: 1.5; } .bi-x { stroke: var(--ink); stroke-width: 2.6; }
+  .bi-br { stroke: var(--ink); stroke-width: 4; } .bi-br2 { fill: none; stroke: var(--ink); stroke-width: 2.6; } .bi-c { fill: none; stroke: var(--ink-3); stroke-width: 7; }
+  .bi-cut { stroke: var(--sr-o); stroke-width: 3.4; } .bi-flow { fill: none; stroke: var(--ink); stroke-width: 2.2; }
+</style>
