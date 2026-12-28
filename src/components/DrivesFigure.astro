@@ -1,0 +1,178 @@
+---
+const figures = {
+  scene: {
+    title: '같은 빵 한 봉지, 서로 다른 질문',
+    note: '가상의 장면이다. 질문을 바꾸면 필요한 기록도 달라진다.',
+    steps: [
+      ['가게 앞', '냄새를 맡았다', '줄 끝으로 갔다', '지금 얼마나 갖고 싶었을까? 기다린 시간은 그 마음을 가늠하는 한 가지 단서다.'],
+      ['첫입', '한입 베어 물었다', '생각보다 질겼다', '어느 정도 즐거웠을까? 앞에서 오래 기다렸어도 첫입에 실망할 수 있다.'],
+      ['다음 날', '반쪽이 남았다', '아침에 나눠 먹었다', '언제 먹을 생각으로 샀을까? 영수증에는 먹은 시각과 나눈 사람이 남지 않는다.'],
+    ],
+  },
+  cue: {
+    title: '먹이를 발견한 뒤의 AgRP 활동',
+    note: '생쥐의 세포 집단을 관찰한 두 연구를 바탕으로 그린 개념도다. 선의 높이와 시간 간격은 임의로 정했다.',
+    steps: [
+      ['단서만', '먹이 발견', '영양분 없음', '눈앞의 단서에 활동이 빠르게 줄어도 영양분이 들어오지 않으면 감소가 오래 유지되지 않는다.'],
+      ['섭취까지', '먹이 발견', '영양분 도착', '처음의 빠른 변화에 이어 영양분의 영향을 받는 더 느리고 지속적인 변화가 뒤따른다.'],
+    ],
+  },
+  gut: {
+    title: '한 숟가락에서 갈라지는 두 신호',
+    note: '두 경로는 실제 식사 중에 겹친다. 소화관에서 뇌로 가는 여러 경로 중 일부를 그렸다.',
+    steps: [
+      ['위가 늘어날 때', '위벽의 긴장 변화', '기계적 자극을 감지', '미주신경의 감각 말단은 위벽에서 일어나는 힘의 변화를 신경 신호로 바꾼다.'],
+      ['소장에 닿을 때', '지방·단백질 소화 산물', '장세포가 CCK 분비', 'CCK가 가까운 신경 말단에 작용한다. 위가 비는 속도에도 영향을 준다.'],
+    ],
+  },
+  dessert: {
+    title: '맛의 점수는 얼마나 달라졌을까',
+    note: '열 점 만점에 가상으로 매긴 즐거움이다. 국밥만 충분히 먹고 두 음식을 다시 평가했다.',
+    steps: [
+      ['먹기 전', '8', '9', '처음부터 빵의 평가가 한 점 더 높았다.'],
+      ['먹은 뒤', '3', '8', '식후에는 다섯 점 차이다. 두 음식 모두 처음보다 낮아졌다.'],
+      ['줄어든 점수', '5', '1', '국밥은 다섯 점, 빵은 한 점 낮아졌다. 두 변화량의 차이는 네 점이다.'],
+    ],
+  },
+  pressure: {
+    title: '같은 저녁, 다른 수면압',
+    note: '밤에 자는 사람의 두 과정을 따로 그린 개념도다. 각 선의 세로축은 서로 다른 상대적 세기다.',
+    steps: [
+      ['계속 깨어 있었다', '', '', '수면압이 계속 커지는 동안 저녁의 각성 신호도 강해진다. 잠을 자지 않아도 한동안 또렷해질 수 있다.'],
+      ['오후에 낮잠을 잤다', '', '', '낮잠 구간에서 수면압이 내려갔다가 다시 오른다. 여기서는 생체시계의 시각을 같게 두었다.'],
+    ],
+  },
+  context: {
+    title: '기대와 걱정을 따로 물어보면',
+    note: '모형을 설명하기 위한 가상 장면이다. 두 줄을 더하거나 빼서 동의나 행동을 예측할 수 없다.',
+    steps: [
+      ['기대도 걱정도 크다', '높음', '높음', '오래 기다린 저녁이지만 방해받을까 신경이 쓰인다. 두 느낌이 함께 강하다.'],
+      ['둘 다 잔잔하다', '낮음', '낮음', '불편한 일은 없지만 지금은 혼자 쉬고 싶다.'],
+      ['기대만 크다', '높음', '낮음', '편안하고 기대되는 순간이다. 어떤 행동을 할지는 서로의 의사를 확인하고 정한다.'],
+    ],
+  },
+  week: {
+    title: '마음이 겹치는 날을 찾아보자',
+    note: '가상의 한 주다. 점은 관심이 있던 날을 나타낸다. 겹친 날에도 서로의 의사를 확인해야 한다.',
+    steps: [
+      ['엇갈린 주', '05', '26', '둘 다 이틀씩 관심이 있었지만 같은 날은 하루도 없다.'],
+      ['일부 겹친 주', '05', '25', '각자 이틀이라는 합계는 같다. 토요일에만 겹친다.'],
+      ['같은 날을 고른 주', '05', '05', '월요일과 토요일에 겹친다. 하루 중 어느 시간대였는지는 아직 모른다.'],
+    ],
+  },
+  trial: {
+    title: '수면 연장 시험의 두 갈래',
+    note: '타살리 연구진의 무작위시험이다. 결과는 상담군의 변화에서 대조군의 변화를 뺀 값이다.',
+    steps: [
+      ['시험 순서', '개인별 수면 상담', '평소 수면 유지', '먼저 평소 생활을 관찰했다. 무작위 배정 뒤에도 두 집단은 각자 집에서 생활했다.'],
+      ['두 집단 비교', '밤잠 약 1.2시간 증가', '섭취량 하루 270 kcal 감소', '각각 수면과 섭취량의 집단 간 평균 변화 차이다. 잠 한 시간당 열량으로 바꿔 쓰지 않는다.'],
+    ],
+  },
+  odds: {
+    title: '같은 오즈비 1.14, 다른 확률 차이',
+    note: '출발 확률을 가정해 계산했다. 연구의 실제 참가율이나 개인의 예측값과 구별한다.',
+    steps: [10,20,50,80].map(p => {
+      const end = 100 * 1.14 * p / (100 - p + 1.14 * p);
+      return [p + '%에서', String(p), end.toFixed(1), '확률은 약 ' + (end-p).toFixed(1) + '%포인트 높아진다. 출발 확률을 바꾸면 같은 오즈비의 의미도 달라진다.'];
+    }),
+  },
+};
+interface Props { mode: keyof typeof figures }
+const {mode} = Astro.props;
+const {title, note, steps} = figures[mode];
+const days = ['월','화','수','목','금','토','일'];
+---
+<figure class="drives" data-mode={mode}>
+  <div class="heading">{title}</div>
+  <div class="options" role="group" aria-label={title}>
+    {steps.map(([name],i)=><button type="button" aria-pressed={i===0}>{name}</button>)}
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    {steps.map(([name,a,b,explain],i)=>(
+      <div class="panel" hidden={i!==0}>
+        {mode==='week' ? (
+          <div class="calendar">
+            <span></span>{days.map(day=><span>{day}</span>)}
+            {['지윤','민재'].map((who,row)=><><b>{who}</b>{days.map((day,j)=>{
+              const marked=[a,b][row].includes(String(j));
+              return <span class:list={{both:marked && a.includes(String(j)) && b.includes(String(j)), marked}} aria-label={who+' '+day+'요일 '+(marked?'관심 있음':'표시 없음')}>{marked?'●':'·'}</span>;
+            })}</>)}
+          </div>
+        ) : mode==='pressure' ? (
+          <svg role="img" aria-label={name+' 경우 수면압과 일주기 각성 신호의 상대적 변화'} viewBox="0 0 350 222">
+            <path d="M12 98H338M12 187H338" class="axis"/>
+            {i===1 && <rect x="147" y="30" width="35" height="158" fill="var(--check-soft)" />}
+            <text x="12" y="20">수면압</text><text x="12" y="125">일주기 각성 신호</text>
+            {i===1 && <text x="164" y="20" text-anchor="middle">낮잠</text>}
+            <path class="curve" d={i===0?'M14 92 Q130 38 334 28':'M14 92 Q69 66 147 50 Q161 72 182 77 Q252 55 334 48'}/>
+            <path class="curve alt" d="M14 177 C101 171 147 153 218 134 S291 148 334 181"/>
+            <text x="14" y="211">기상</text><text x="160" y="211" text-anchor="middle">오후</text><text x="253" y="211" text-anchor="middle">저녁</text><text x="334" y="211" text-anchor="end">밤</text>
+          </svg>
+        ) : mode==='cue' ? (
+          <svg role="img" aria-label={a+' 후 활동 감소, '+b} viewBox="0 0 350 188">
+            <path d="M20 48V145H333M105 42V145M225 42V145" class="axis"/>
+            <text x="10" y="22">활동 ↑</text><text x="105" y="22" text-anchor="middle">{a}</text><text x="225" y="22" text-anchor="middle">{b}</text>
+            <path class="curve" d={i===0?'M21 60H105 C119 60 108 124 141 124 S202 60 260 60H329':'M21 60H105 C119 60 108 124 141 124 S190 106 211 108 S263 128 329 128'}/>
+            <text x="332" y="174" text-anchor="end">시간 흐름 →</text>
+          </svg>
+        ) : ['context','odds','dessert'].includes(mode) ? (
+          <div class="bars">
+            {[a,b].map((v,j)=><div class="bar">
+              <b>{(mode==='odds'?['기준','환산']:mode==='context'?['기대','걱정']:['국밥','빵'])[j]}</b>
+              <span><i style={{width:(mode==='context'?(v==='높음'?85:22):Number(v)*(mode==='odds'?1:10))+'%'}}></i></span>
+              <strong>{v}{mode==='odds'?'%':mode==='context'?'':'점'}</strong>
+            </div>)}
+          </div>
+        ) : mode==='trial' ? (
+          <div class="flow"><span>{i===0?'평소 생활 2주 → 무작위 배정':'2주 뒤의 변화 비교'}</span>
+            <div class="branches"><b>{a}</b><b>{b}</b></div>
+          </div>
+        ) : (
+          <div class="flow"><div class="road"><b>{a}</b><span>→</span><b>{b}</b></div>
+            {mode==='gut' && <><span>↓</span><strong>미주신경 감각 경로 → 뇌줄기 고립로핵</strong></>}
+          </div>
+        )}
+        <div class="explain">{explain}</div>
+      </div>
+    ))}
+  </div>
+  <figcaption>{note}</figcaption>
+</figure>
+<script>
+  document.querySelectorAll<HTMLElement>('figure.drives').forEach(fig => {
+    const buttons=fig.querySelectorAll('button');
+    const panels=fig.querySelectorAll<HTMLElement>('.panel');
+    buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+      buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+      panels.forEach((panel,j)=>panel.hidden=i!==j);
+    }));
+  });
+</script>
+<style>
+  .drives {margin:1.7rem 0; padding:clamp(.8rem,3vw,1.5rem); font: .96rem/1.6 var(--sans); color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); word-break:keep-all; overflow-wrap:anywhere}
+  .heading {font-size:1.12rem;font-weight:750}
+  .options,.road,.branches {display:flex;align-items:center;gap:.45rem}
+  .options {flex-wrap:wrap;margin:.8rem 0 1.3rem}
+  button {background:var(--surface);color:var(--accent);border:1px solid var(--line);border-radius:2rem;padding:.4rem .74rem;font:600 .89rem/1.4 var(--sans);cursor:pointer;min-height:2.5rem}
+  button[aria-pressed=true] {color:var(--bg);background:var(--accent);border-color:var(--accent)}
+  button:focus-visible {outline:3px solid var(--money);outline-offset:2px}
+  .calendar {display:grid;grid-template-columns:2.6rem repeat(7,1fr);gap:.18rem;align-items:center;text-align:center}
+  .calendar span {color:var(--ink-2);padding:.25rem 0;border-radius:.32rem}
+  .calendar .marked {background:var(--accent-soft);color:var(--accent)}
+  .calendar .both {color:var(--money);background:var(--money-soft);box-shadow:inset 0 0 0 1px var(--money)}
+  .bars,.flow {display:grid;gap:.6rem;text-align:center}
+  .bar {display:grid;grid-template-columns:2.6rem 1fr 3.7rem;align-items:center;gap:.5rem}
+  .bar span,.bar i {border-radius:.3rem;display:block;background:var(--surface-2);height:1rem}
+  .bar i {background:var(--accent)}
+  .bar:nth-child(2) i {background:var(--money)}
+  .road b,.branches b,.flow strong {flex:1;padding:.8rem .4rem;color:var(--accent);background:var(--accent-soft);border-radius:.4rem}
+  .road b:last-child,.branches b:last-child,.flow strong {background:var(--money-soft);color:var(--money)}
+  .branches {align-items:stretch}
+  svg {display:block;width:100%;max-width:29rem;margin:auto;font-size:16px;fill:var(--ink)}
+  .axis {stroke:var(--line);stroke-width:1.5;fill:none}
+  .curve {stroke:var(--accent);stroke-width:4;stroke-linecap:round;fill:none}
+  .alt {stroke:var(--money)}
+  .explain {margin-top:1rem}
+  figcaption {margin-top:.75rem;padding-top:.7rem;border-top:1px solid var(--line);color:var(--ink-2);font-size:.86rem}
+  @media print { .options{display:none} .panel[hidden] {display:block;margin-top:1rem} }
+</style>
