@@ -11,7 +11,7 @@ const photos = { ...chipPhotos, gems: gemPhotos };
 interface Props { data: 'cpu' | 'gpu' | 'gpuai' | 'gems'; label: string }
 const { data, label } = Astro.props;
 // ui: 표마다 다른 말과 거르개. 없으면 칩 표의 기본값을 쓴다
-const CHIP = { home: 'rel', book: '', photos: 'chips', noun: '제품', first: '출시순', find: '이름 · 설계 · 메모 찾기', filters: [['maker', '만든 곳'], ['use', '용도']] };
+const CHIP = { home: 'rel', book: '', photos: 'chips', noun: '제품', first: '출시순', find: '이름 · 설계 · 메모 찾기', filters: [['maker', '만든 곳'], ['use', '용도'], ['pt', '패키지']] };
 const doc: any = { cpu, gpu, gpuai, gems }[data];
 const ui = { ...CHIP, ...doc.ui };
 const marked = doc.rows.some((r: any) => r[1] || r[2].length);
@@ -67,10 +67,10 @@ const json = JSON.stringify({ ...doc, ui, photos: pics, base: import.meta.env.BA
     // 만든 곳 · 용도: 체크한 것끼리는 "또는", 두 목록 사이는 "그리고"
     const picks = [...root.querySelectorAll<HTMLElement>('[data-ms]')].map((box) => {
       const i = at(box.dataset.ms!), name = box.dataset.name!, on = new Set<string>();
-      box.innerHTML = `<button type="button" aria-expanded="false"><span>${name} 모두</span></button><div class="spec-pop" role="group" aria-label="${name} 고르기" hidden><div>${cnt(i).map(([n, k]) => `<label><input type="checkbox" value="${esc(n)}"><span>${esc(n)}</span><small>${k}</small></label>`).join('')}</div><p><button type="button" data-clear disabled>선택 지우기</button><button type="button" data-done>닫기</button></p></div>`;
+      box.innerHTML = `<button type="button" aria-expanded="false"><span>${name} 모두</span></button><div class="spec-pop" role="group" aria-label="${name} 고르기" hidden><div>${cnt(i).map(([n, k]) => `<label><input type="checkbox" value="${esc(n)}"><span>${esc(n) || '확인하지 못함'}</span><small>${k}</small></label>`).join('')}</div><p><button type="button" data-clear disabled>선택 지우기</button><button type="button" data-done>닫기</button></p></div>`;
       const b = box.querySelector('button')!, pop = box.querySelector<HTMLElement>('.spec-pop')!, clear = box.querySelector<HTMLButtonElement>('[data-clear]')!;
       const open = (v: boolean) => { pop.hidden = !v; b.setAttribute('aria-expanded', String(v)); if (v) { pop.style.left = '0'; const r = pop.getBoundingClientRect(), W = document.documentElement.clientWidth; pop.style.left = `${Math.max(8 - r.left, Math.min(0, W - 8 - r.right))}px`; } }; // 창이 화면 밖으로 나가지 않게 옆으로 민다
-      const sync = () => { const a = [...on]; b.firstElementChild!.textContent = !a.length ? `${name} 모두` : a.length === 1 ? a[0] : `${a[0]} 외 ${a.length - 1}`; b.classList.toggle('on', !!a.length); b.setAttribute('aria-label', a.length ? `${name}: ${a.join(', ')}` : `${name} 모두`); clear.disabled = !a.length; draw(); };
+      const sync = () => { const a = [...on]; b.firstElementChild!.textContent = !a.length ? `${name} 모두` : a.length === 1 ? a[0] || '확인하지 못함' : `${a[0] || '확인하지 못함'} 외 ${a.length - 1}`; b.classList.toggle('on', !!a.length); b.setAttribute('aria-label', a.length ? `${name}: ${a.join(', ')}` : `${name} 모두`); clear.disabled = !a.length; draw(); };
       b.addEventListener('click', () => open(pop.hidden));
       pop.addEventListener('change', (e) => { const c = e.target as HTMLInputElement; if (c.checked) on.add(c.value); else on.delete(c.value); sync(); });
       clear.addEventListener('click', () => { on.clear(); pop.querySelectorAll('input').forEach((c) => (c.checked = false)); sync(); b.focus(); open(true); });

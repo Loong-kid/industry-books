@@ -2653,6 +2653,238 @@
     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "mod": "크기만 줄임"
    }
+  ],
+  "EPYC 9754": [
+   {
+    "f": "epyc-9754.webp",
+    "w": 845,
+    "h": 669,
+    "alt": "은색 덮개에 AMD EPYC 9754라고 적힌 큰 직사각형 프로세서가 세워져 있다",
+    "cap": "칩 겉모습. 은색 덮개 밑에 코어 128개를 담은 CPU 다이 여덟과 입출력 다이 하나가 있다. 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:AMD_Epyc_9754_in_Dual-CPU-Socket-Serversystem_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_03.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "Ryzen 9 7950X": [
+   {
+    "f": "ryzen-9-7950x.webp",
+    "w": 619,
+    "h": 800,
+    "alt": "가장자리가 톱니처럼 파인 은색 덮개의 라이젠 9 7950X. 위에 제품 이름이 자막으로 적혀 있다",
+    "cap": "칩 겉모습. 소켓을 AM5로 바꾸며 바닥이 LGA가 됐다. 덮개 가장자리의 파인 곳마다 작은 부품이 드러나 있다. 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:Ausf%C3%BChrlicher_Test_der_Ryzen_7000-Serie_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_03.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "Ryzen 9 5950X": [
+   {
+    "f": "ryzen-9-5950x.webp",
+    "w": 596,
+    "h": 626,
+    "alt": "네모난 은색 덮개에 AMD Ryzen 9 5950X라고 적힌 프로세서",
+    "cap": "칩 겉모습. AM4 소켓을 쓴 마지막 세대다. 덮개가 뒷세대와 달리 민무늬 네모다. 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:Ausf%C3%BChrlicher_Test_der_Ryzen_7000-Serie_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_07.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "Core i9-12900K": [
+   {
+    "f": "core-i9-12900k.webp",
+    "w": 729,
+    "h": 778,
+    "alt": "세로로 긴 은색 덮개에 INTEL CORE i9-12900K라고 적힌 프로세서",
+    "cap": "칩 겉모습. 소켓을 LGA1700으로 바꾸며 정사각형이던 몸체가 세로로 길어졌다. 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:Die_12._Generation_der_Intel_Core-Mikroprozessoren%EF%BC%81(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_36.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "Core i5-12600K": [
+   {
+    "f": "core-i5-12600k.webp",
+    "w": 614,
+    "h": 734,
+    "alt": "세로로 긴 은색 덮개에 INTEL CORE i5-12600K라고 적힌 프로세서",
+    "cap": "칩 겉모습. 같은 세대의 i9와 크기와 모양이 같고 글자로만 구별된다. 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:Die_12._Generation_der_Intel_Core-Mikroprozessoren%EF%BC%81(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_39.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "Ryzen Threadripper 3990X": [
+   {
+    "f": "threadripper-3990x.webp",
+    "w": 800,
+    "h": 860,
+    "alt": "검은 받침대에 끼운 큰 은색 프로세서. AMD RYZEN THREADRIPPER라고 적혀 있고 옆에 주황색 틀이 보인다",
+    "cap": "칩 겉모습. 주황색은 소켓에 밀어 넣을 때 쓰는 플라스틱 틀이다. 덮개 밑에 CPU 다이 여덟과 입출력 다이 하나가 있다. 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:Der_AMD_Ryzen_Threadripper_3990X_mit_64_Kernen_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_02.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "Ryzen 7 9800X3D": [
+   {
+    "f": "ryzen-7-9800x3d.webp",
+    "w": 1000,
+    "h": 494,
+    "alt": "파란 배경 앞에 놓인 라이젠 7 9800X3D. 옆에 제품 이름이 크게 적혀 있다",
+    "cap": "칩 겉모습. 겉으로는 다른 라이젠 9000과 같다. 캐시 다이가 CPU 다이 밑에 깔려 있다. 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:Video_zum_AMD_Ryzen_7_9800X3D_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_05.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "Ryzen Threadripper PRO 9995WX": [
+   {
+    "f": "threadripper-pro-9995wx.webp",
+    "w": 960,
+    "h": 603,
+    "alt": "주황색 틀에 끼운 커다란 은색 프로세서. AMD THREADRIPPER PRO라고 적혀 있다",
+    "cap": "칩 겉모습. 주황색은 소켓에 밀어 넣을 때 쓰는 플라스틱 틀이다. 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:%E5%9C%B0%E8%A1%A8%E6%9C%80%E5%BC%BACPU%EF%BC%81AMD_9995WX%E8%AF%84%E6%B5%8B%EF%BC%9A%E4%B8%8A%E5%8D%83%E7%93%A6%E5%8A%9F%E8%80%97%EF%BC%81%EF%BC%9F-00.00.03.049.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   },
+   {
+    "f": "threadripper-lids.webp",
+    "w": 1100,
+    "h": 513,
+    "alt": "떼어 낸 금속 덮개 두 개의 안쪽. 왼쪽은 네모 자국 넷, 오른쪽은 가운데 큰 자국과 양옆에 긴 자국 둘씩이 있다",
+    "cap": "떼어 낸 덮개의 안쪽. 다이가 붙어 있던 자리에 납땜 자국이 남는다. 오른쪽이 9995WX로, 가운데 큰 자국이 입출력 다이, 양옆의 긴 자국 넷이 셋씩 붙어 있던 CPU 다이 열둘의 자리다. 왼쪽은 2017년의 1900X다. 다이 넷이 똑같은 크기다. 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:%E5%AF%B910%E4%B8%87%E5%85%83%E7%9A%84CPU%E5%8A%A8%E5%88%80%EF%BC%81%E6%B0%B4%E7%9B%B4%E6%8E%A5%E6%B5%81%E8%BF%9BCPU%E7%9A%84%E7%BB%88%E6%9E%81%E6%95%A3%E7%83%AD%EF%BC%81_(20260205)-00.03.29.337.png",
+    "lic": "CC BY 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by/4.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "POWER5": [
+   {
+    "f": "power5-mcm-top.webp",
+    "w": 840,
+    "h": 900,
+    "alt": "갈색 세라믹 판 위에 마름모로 돌려 놓은 다이 여덟 개. 네 귀퉁이 쪽은 초록빛, 가운데는 검은빛이다",
+    "cap": "큰 서버용 POWER5. CPU 다이 넷과 L3 캐시 다이 넷을 세라믹 판 하나에 담았다. 아래 자의 눈금은 인치로, 한 변이 약 9.5cm다.",
+    "by": "Sonic84alpha",
+    "src": "https://commons.wikimedia.org/wiki/File:Power5_MCM_8_way_top.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   },
+   {
+    "f": "power5-mcm-bottom.webp",
+    "w": 750,
+    "h": 800,
+    "alt": "갈색 판의 바닥에 금색 접점이 네 구역으로 빽빽하게 깔려 있다",
+    "cap": "같은 부품의 바닥. 핀 없이 납작한 금색 접점만 있는 LGA다.",
+    "by": "Sonic84alpha",
+    "src": "https://commons.wikimedia.org/wiki/File:Power5_MCM_8_way_bottom.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Itanium 800 MHz": [
+   {
+    "f": "itanium-es.webp",
+    "w": 1000,
+    "h": 633,
+    "alt": "검은 틀 안에 초록 기판이 든 카트리지의 바닥. 오른쪽에 금색 핀이 두 묶음 있고 끝에 금색 단자가 있다",
+    "cap": "첫 아이테니엄 카트리지의 바닥(시제품, 클럭은 적혀 있지 않다). 핀 두 묶음이 소켓에 꽂히고, 오른쪽 끝의 금색 단자로는 전기를 따로 받는다.",
+    "by": "Konstantin Lanzet",
+    "src": "https://commons.wikimedia.org/wiki/File:KL_Intel_Itanium_ES.jpg",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Pentium II 300": [
+   {
+    "f": "pentium-ii-300-open.webp",
+    "w": 1100,
+    "h": 619,
+    "alt": "초록 기판 가운데에 CPU, 양옆에 검은 네모 칩이 하나씩 있고 아래쪽에 금색 단자가 줄지어 있다",
+    "cap": "검은 껍데기를 벗긴 카트리지. 가운데가 CPU, 양옆의 삼성 칩이 2차 캐시다. 1998년에 같은 이름으로 나온 새 공정(0.25µm, SL2W8) 제품이라 표의 다이 면적과는 다르다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Pentium_II_300_Deschutes_-_SL2W8_-_case_removed-4670.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   },
+   {
+    "f": "pentium-ii-300-cartridge.webp",
+    "w": 1000,
+    "h": 563,
+    "alt": "pentium II라고 적힌 검은 카트리지에 방열판과 팬이 달려 있다. 아래쪽 긴 틈에 금색 단자가 보인다",
+    "cap": "껍데기를 벗기기 전. 가운데 긴 틈의 금색 단자를 메인보드의 슬롯에 꽂는다. 아래쪽이 방열판과 팬이다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Pentium_II_300_Deschutes_-_SL2W8-4430.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Snapdragon S4 Plus MSM8960": [
+   {
+    "f": "msm8960-blackberry-z10-board.webp",
+    "w": 1200,
+    "h": 675,
+    "alt": "파란색 휴대폰 기판. 가운데 오른쪽의 큰 칩에 빨간 테두리가 있다",
+    "cap": "블랙베리 Z10의 기판. 빨간 테두리에서 보이는 것은 삼성 D램 2GB이고 스냅드래곤 S4 플러스(MSM8960)는 그 밑에 있다. 주황색은 전원 관리, 노란색은 무선 신호를 주고받는 칩, 초록색은 와이파이 · 블루투스다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/BlackBerry+Z10+Teardown/13445",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "MediaTek MT6589": [
+   {
+    "f": "mt6589-fairphone-board.webp",
+    "w": 1100,
+    "h": 752,
+    "alt": "초록색 휴대폰 기판. 가운데 MEDIATEK이라고 적힌 칩에 빨간 테두리가 있다",
+    "cap": "페어폰 1의 기판. 빨간 테두리가 MT6589이고, D램을 위에 얹지 않아 이름이 그대로 보인다. 주황색은 저장장치, 초록색은 전원 관리 칩, 노란색은 움직임을 재는 센서다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Fairphone+1+Teardown/20527",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "Core i7-1280P": [
+   {
+    "f": "core-i7-1280p-desktop-board.webp",
+    "w": 1000,
+    "h": 804,
+    "alt": "검은 데스크톱 메인보드에 납땜된 노트북용 CPU. 초록 판 위에 긴 다이와 작은 다이가 나란히 있다",
+    "cap": "노트북용 칩을 데스크톱 메인보드에 납땜한 별난 제품. 초록 판 위의 큰 다이가 CPU, 작은 다이가 입출력을 맡는 칩셋이다. 영상 화면을 갈무리한 것이다.",
+    "by": "Мой Компьютер",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Core_i7-1280P_as_mutant_in_a_desktop_computer_(%D0%9C%D0%BE%D0%B9_%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80)_06.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
   ]
  },
  "gpu": {
@@ -3485,6 +3717,334 @@
     "licUrl": "https://creativecommons.org/licenses/by/3.0",
     "mod": "크기만 줄임"
    }
+  ],
+  "GeForce RTX 5080": [
+   {
+    "f": "rtx-5080-fe-board.webp",
+    "w": 960,
+    "h": 524,
+    "alt": "RTX 5080 FE라는 글자 아래에 작은 기판의 뒷면과 앞면이 나란히 있다",
+    "cap": "파운더스 에디션의 기판 뒷면(왼쪽)과 앞면. 앞면 가운데가 GPU이고 둘레의 검은 네모가 메모리다. 카드보다 훨씬 짧은 정사각형 기판이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:Nvidia_RTX_5080_5090_FE_PCB.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   },
+   {
+    "f": "rtx-5080-fe.webp",
+    "w": 900,
+    "h": 686,
+    "alt": "검은 팬 두 개와 X자 테두리의 그래픽 카드. 아래에 RTX 5080이라고 적혀 있다",
+    "cap": "카드 전체(파운더스 에디션). 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:RTX_5080_FE%E9%A6%96%E5%8F%91%E8%AF%84%E6%B5%8B%EF%BC%9A%E8%B5%9B%E5%8D%9A%E5%B7%A5%E8%89%BA%E5%93%81_(2160p_60fps_VP9-128kbit_AAC)-00.01.28.737.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "GeForce RTX 3080": [
+   {
+    "f": "rtx-3080-vs-5080.webp",
+    "w": 1000,
+    "h": 439,
+    "alt": "왼쪽에 RTX 3080, 오른쪽에 RTX 5080이 비스듬히 놓여 있고 아래에 이름이 적혀 있다",
+    "cap": "왼쪽이 RTX 3080(파운더스 에디션, 뒷부분), 오른쪽이 RTX 5080이다. 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:RTX_5080_FE%E9%A6%96%E5%8F%91%E8%AF%84%E6%B5%8B%EF%BC%9A%E8%B5%9B%E5%8D%9A%E5%B7%A5%E8%89%BA%E5%93%81_(2160p_60fps_VP9-128kbit_AAC)-00.01.32.561.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "GeForce RTX 4080": [
+   {
+    "f": "rtx-4080-fe-board.webp",
+    "w": 1000,
+    "h": 657,
+    "alt": "한쪽이 톱니처럼 파인 검은 기판. 가운데 초록 판 위에 GPU가 있고 전원 부품에 초록과 파랑이 칠해져 있다",
+    "cap": "파운더스 에디션의 기판. 가운데가 GPU, 둘레의 검은 네모가 메모리다. 초록과 파랑은 전원부를 설명하려고 영상에서 칠한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:Video_%C3%BCber_die_RTX_4080_Super_und_Vergleichskarten_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_11.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   },
+   {
+    "f": "rtx-4080-chip.webp",
+    "w": 900,
+    "h": 867,
+    "alt": "초록 판 가운데의 검은 다이에 NVIDIA, AD103-300-A1이라고 적혀 있다",
+    "cap": "기판에 붙은 GPU. 초록 판이 기판(BGA)이고 가운데가 다이다. AD103-300이 칩 번호다. 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:Video_%C3%BCber_die_RTX_4080_Super_und_Vergleichskarten_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_17.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "GeForce RTX 4080 Super": [
+   {
+    "f": "rtx-4080-super-fe-board.webp",
+    "w": 1000,
+    "h": 755,
+    "alt": "한쪽이 톱니처럼 파인 검은 기판. 위에 Founders Edition RTX 4080 SUPER라고 적혀 있다",
+    "cap": "파운더스 에디션의 기판. RTX 4080의 것과 거의 같다. 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:Video_%C3%BCber_die_RTX_4080_Super_und_Vergleichskarten_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_08.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   },
+   {
+    "f": "rtx-4080-super-chip.webp",
+    "w": 900,
+    "h": 842,
+    "alt": "초록 판 가운데의 다이에 NVIDIA, AD103-400-A1, PRESS SAMPLE이라고 적혀 있다",
+    "cap": "기판에 붙은 GPU. RTX 4080과 같은 AD103 다이인데 번호가 300이 아니라 400이다. 막아 두었던 계산 장치까지 모두 켰다. 리뷰용으로 받은 제품이라 PRESS SAMPLE이라고 적혀 있다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:Video_%C3%BCber_die_RTX_4080_Super_und_Vergleichskarten_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_17.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "GeForce RTX 4060": [
+   {
+    "f": "rtx-4060-board.webp",
+    "w": 1000,
+    "h": 716,
+    "alt": "냉각기를 뗀 검은 그래픽 카드 기판. 가운데 작은 초록 판 위에 GPU가 있다",
+    "cap": "냉각기를 뗀 카드의 기판. GPU 위와 오른쪽의 검은 네모 넷이 메모리다. 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:Video_%C3%BCber_die_GeForce_RTX_4060_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_13.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   },
+   {
+    "f": "rtx-4060-chip.webp",
+    "w": 900,
+    "h": 812,
+    "alt": "초록 판 가운데의 작은 다이에 NVIDIA, AD107-400-A1이라고 적혀 있다",
+    "cap": "기판에 붙은 GPU. AD107-400이 칩 번호다. 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:Video_%C3%BCber_die_GeForce_RTX_4060_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_16.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "GeForce RTX 3060 12GB": [
+   {
+    "f": "rtx-3060-12gb-zotac.webp",
+    "w": 1000,
+    "h": 563,
+    "alt": "팬 하나가 달린 검은 그래픽 카드. 옆에 GEFORCE RTX 3060이라고 적혀 있다",
+    "cap": "카드 전체(조텍 제품, 채굴 성능을 낮춘 LHR판). 바람을 뒤로 내보내는 팬 하나로 식힌다.",
+    "by": "Qurren",
+    "src": "https://commons.wikimedia.org/wiki/File:Zotac_GeForce_RTX_3060_12GB_VRAM_LHR_video_card.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Radeon RX 9060 XT 16GB": [
+   {
+    "f": "rx-9060-xt-powercolor.webp",
+    "w": 1000,
+    "h": 598,
+    "alt": "팬 두 개가 달린 검은 그래픽 카드. 팬 가운데에 PowerColor 상표가 있다",
+    "cap": "카드 전체(파워컬러 제품). 8GB판도 있는데 어느 쪽인지는 원본에 적혀 있지 않다. 겉모습은 같다.",
+    "by": "Padgriffin",
+    "src": "https://commons.wikimedia.org/wiki/File:AMD_Radeon_RX9060XT.png",
+    "lic": "CC BY 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "GeForce RTX 4060 Laptop GPU": [
+   {
+    "f": "rtx-4060-laptop-chip.webp",
+    "w": 922,
+    "h": 756,
+    "alt": "파란 노트북 기판. 가운데 초록 판 위에 NVIDIA라고 적힌 다이가 있고 왼쪽에 CPU가 있다",
+    "cap": "노트북 기판에 붙은 GPU. 왼쪽에 열전도제가 묻은 것이 CPU다. GPU 위와 오른쪽의 네모는 메모리이고, 흰 것은 열을 옮기는 패드다. 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:Mechanical_Revolution-Laptops_mit_RTX_4060_und_RTX_4070_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_14.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "GeForce RTX 4050 Laptop GPU": [
+   {
+    "f": "rtx-4050-laptop-chip.webp",
+    "w": 960,
+    "h": 939,
+    "alt": "파란 노트북 기판 가운데 검은 판 위에 NVIDIA라고 적힌 다이가 있다. 둘레에 분홍빛 열 패드가 붙은 메모리가 있다",
+    "cap": "노트북 기판에 붙은 GPU. 분홍색 열 패드가 붙은 것이 메모리이고, 오른쪽에는 메모리를 달지 않은 빈자리가 보인다. 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:Video_%C3%BCber_ThunderRobot-Laptop_und_RTX_4050_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_17.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "Intel Graphics 4 Xe3": [
+   {
+    "f": "panther-lake-display.webp",
+    "w": 1100,
+    "h": 1031,
+    "alt": "큰 웨이퍼 아래에 작은 칩 두 개가 받침대에 세워져 있다. 이름표에 Panther Lake라고 적혀 있다",
+    "cap": "인텔 행사에 전시된 팬서 레이크. 오른쪽 칩이 이 GPU를 담은 Xe 코어 4개짜리이고, 왼쪽이 12개짜리다. 뒤의 원판은 계산 타일을 만든 18A 웨이퍼다. 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%89%8B%E4%BD%93%E9%AA%8C%E8%8B%B1%E7%89%B9%E5%B0%94%E4%B8%8B%E4%B8%80%E4%BB%A3%E8%8A%AF%E7%89%87%EF%BC%8C%E8%BF%98%E5%8F%82%E8%A7%82%E4%BA%86%E6%99%B6%E5%9C%86%E5%8E%82%EF%BC%81-00.11.57.179.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "Intel Arc B390": [
+   {
+    "f": "panther-lake-display.webp",
+    "w": 1100,
+    "h": 1031,
+    "alt": "큰 웨이퍼 아래에 작은 칩 두 개가 받침대에 세워져 있다. 이름표에 Panther Lake라고 적혀 있다",
+    "cap": "인텔 행사에 전시된 팬서 레이크. 왼쪽 칩이 이 GPU를 담은 Xe 코어 12개짜리이고, 오른쪽이 4개짜리다. 그래픽 타일이 큰 만큼 왼쪽 다이가 더 크다. 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%89%8B%E4%BD%93%E9%AA%8C%E8%8B%B1%E7%89%B9%E5%B0%94%E4%B8%8B%E4%B8%80%E4%BB%A3%E8%8A%AF%E7%89%87%EF%BC%8C%E8%BF%98%E5%8F%82%E8%A7%82%E4%BA%86%E6%99%B6%E5%9C%86%E5%8E%82%EF%BC%81-00.11.57.179.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "Intel Iris Graphics 6100": [
+   {
+    "f": "iris-6100-macbook-pro-board.webp",
+    "w": 1200,
+    "h": 597,
+    "alt": "가로로 긴 검은 노트북 기판. 왼쪽 위 초록 판의 CPU에 빨간 테두리가 있다",
+    "cap": "13인치 맥북 프로(2015)의 기판. 빨간 테두리가 이 GPU를 담은 코어 i5-5257U다. 큰 다이가 CPU와 GPU이고 작은 다이는 입출력을 맡는 칩이다. 주황색은 메모리다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/MacBook+Pro+13-Inch+Retina+Display+Early+2015+Teardown/38300",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "Radeon 680M": [
+   {
+    "f": "radeon-680m-razer-blade-board.webp",
+    "w": 752,
+    "h": 510,
+    "alt": "나무 탁자 위의 검은 노트북 기판. 위쪽 작은 칩에 빨간 테두리, 아래 큰 칩에 초록 테두리가 있다",
+    "cap": "레이저 블레이드 14(2022)의 기판. 빨간 테두리가 이 GPU를 담은 라이젠 9 6900HX다. 초록 테두리는 따로 단 엔비디아 RTX 3070 Ti다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Razer+Blade+14+2022+Teardown/239413",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "Intel HD Graphics 3000": [
+   {
+    "f": "core-i5-2500k-top.webp",
+    "w": 839,
+    "h": 850,
+    "alt": "은색 덮개에 i5-2500K 3.30GHZ라고 적힌 CPU",
+    "cap": "이 GPU를 담은 코어 i5-2500K. GPU는 CPU와 같은 다이 안에 있어 따로 보이지 않는다.",
+    "by": "Ashley Pomeroy",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Core_i5-2500k_7754.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Intel HD Graphics 4000": [
+   {
+    "f": "core-i7-3720qm-macbook-pro-15-board.webp",
+    "w": 1200,
+    "h": 750,
+    "alt": "팬 자리가 둥글게 파인 맥북 프로 기판. 가운데 아래 은빛 다이 칩에 주황 테두리, 그 왼쪽 칩에 빨간 테두리가 있다",
+    "cap": "15인치 맥북 프로(2012)의 기판. 주황색 테두리가 이 GPU를 담은 코어 i7-3720QM이다. 빨간색은 따로 단 엔비디아 GPU다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/MacBook+Pro+15-Inch+Retina+Display+Mid+2012+Teardown/9462",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Intel HD Graphics 4600": [
+   {
+    "f": "core-i7-4790k-top.webp",
+    "w": 850,
+    "h": 758,
+    "alt": "글자가 지워질 만큼 닳은 은색 덮개의 CPU 윗면",
+    "cap": "이 GPU를 담은 코어 i7-4790K. GPU는 CPU와 같은 다이 안에 있어 따로 보이지 않는다.",
+    "by": "Michael Wolf",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Core_i7_4790K_IMG_9589.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Intel UHD Graphics 620": [
+   {
+    "f": "core-i5-8250u-surface-pro-6-board.webp",
+    "w": 1100,
+    "h": 820,
+    "alt": "서피스 프로 6 기판. 가운데 초록 판에 다이 두 개가 얹힌 칩에 빨간 테두리가 있다",
+    "cap": "서피스 프로 6의 기판. 빨간 테두리가 이 GPU를 담은 코어 i5-8250U다. 초록 판 위의 큰 다이 안에 CPU와 GPU가 함께 있다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Microsoft+Surface+Pro+6+Teardown/113786",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "여백을 자르고 크기를 줄임"
+   }
+  ],
+  "Intel UHD Graphics 630": [
+   {
+    "f": "core-i7-8700k-die.webp",
+    "w": 1100,
+    "h": 602,
+    "alt": "8700K의 다이. 노란빛 코어 여섯 개가 위아래 두 줄로 놓였고 오른쪽 끝은 주황빛이다",
+    "cap": "이 GPU를 담은 코어 i7-8700K의 다이. 오른쪽 주황빛 부분이 GPU이고, 가운데의 되풀이되는 무늬 여섯이 CPU 코어다. 색은 촬영 조명에서 나온 것이다.",
+    "by": "Fritzchens Fritz",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel@14nm%2B%2B@CoffeeLake@Coffee_Lake-S@i7-8700K@SR3QR_DSCx07_poly@5x.jpg",
+    "lic": "CC0(자유 이용)",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Intel UHD Graphics 770": [
+   {
+    "f": "core-i9-13900k-die.webp",
+    "w": 1280,
+    "h": 589,
+    "alt": "코어 i9-13900K 다이에 구역 이름을 색으로 덧칠한 사진. 큰 코어 8개와 작은 코어 16개, 캐시, 그래픽이 표시돼 있다",
+    "cap": "이 GPU를 담은 코어 i9-13900K의 다이(시제품). 구역 이름은 사진을 만든 사람이 붙였다.",
+    "by": "JmsDoug · Fritzchens Fritz",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_Core_i9-13900K_Labelled_Die_Shot.jpg",
+    "lic": "CC0(자유 이용)",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Intel Arc 140V": [
+   {
+    "f": "core-ultra-9-288v-die.webp",
+    "w": 1000,
+    "h": 779,
+    "alt": "청록빛 다이 사진. 위에 큰 조각, 아래에 가로로 길고 작은 조각이 있다",
+    "cap": "이 GPU를 담은 코어 울트라 9 288V의 다이. 위쪽 큰 조각에 CPU와 GPU가 함께 있고, 아래쪽 작은 조각이 입출력을 맡는다.",
+    "by": "Fritzchens Fritz",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel@TSMC_N3_N6@LunarLake@LNL(4P%2B4LPE)@CoreUltra200Series@DSCx05_poly@5xBFPOL.jpg",
+    "lic": "CC0(자유 이용)",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mod": "크기만 줄임"
+   }
   ]
  },
  "gpuai": {
@@ -3531,6 +4091,48 @@
    }
   ],
   "GB200 NVL72": [
+   {
+    "f": "nvidia-gb200-nvl72-rack.webp",
+    "w": 445,
+    "h": 1100,
+    "alt": "검은 캐비닛 속에 얇은 서버가 층층이 꽂혀 있다",
+    "cap": "GB200 NVL72 랙 한 대. 층층이 꽂힌 얇은 상자가 계산 트레이와 스위치 트레이다. 이 한 대가 GPU 72개짜리 계산기 하나로 움직인다.",
+    "by": "Pokiiri",
+    "src": "https://commons.wikimedia.org/wiki/File:Nvidia_DGX_GB200.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "일부만 자르고 크기를 줄임"
+   }
+  ],
+  "GB200": [
+   {
+    "f": "gb200-computex-2024.webp",
+    "w": 1100,
+    "h": 653,
+    "alt": "구리로 된 냉각판과 굵은 검은 관이 달린 모듈 두 개. 저마다 GB200이라고 적혀 있다",
+    "cap": "2024년 컴퓨텍스에 전시된 GB200용 수랭 냉각판 두 벌. 칩은 구리판 밑에 있어 보이지 않는다. 검은 관으로 물이 드나들며 식힌다. 영상 화면을 갈무리한 것이다.",
+    "by": "极客湾 Geekerwan",
+    "src": "https://commons.wikimedia.org/wiki/File:Eindr%C3%BCcke_von_der_COMPUTEX_2024_(_%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_22.png",
+    "lic": "CC BY 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by/3.0",
+    "mod": "일부를 잘라 내고 크기를 줄임"
+   }
+  ],
+  "B200 · HGX/DGX 프로파일": [
+   {
+    "f": "nvidia-dgx-b200-board.webp",
+    "w": 985,
+    "h": 1000,
+    "alt": "큰 기판 위에 높은 방열판 탑 여덟 개가 두 줄로 서 있다",
+    "cap": "B200 여덟 개를 얹은 GPU 기판. 높이 솟은 탑이 모두 방열판이고 B200은 그 밑에 하나씩 있다.",
+    "by": "Pokiiri",
+    "src": "https://commons.wikimedia.org/wiki/File:Nvidia_DGX-B200-HGX.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "DGX GB200 · NVL72 계열": [
    {
     "f": "nvidia-gb200-nvl72-rack.webp",
     "w": 445,

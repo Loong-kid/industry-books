@@ -1,0 +1,64 @@
+---
+// 반도체 제품표의 "패키지 타입"에 나오는 말을 옆에서 본 그림으로 풀이한다. 색에만 기대지 않게 다이는 꽉 찬 면, D램은 빗금, 포장은 테두리로 가른다.
+const base = import.meta.env.BASE_URL;
+const range = (n: number, a: number, d: number) => Array.from({ length: n }, (_, i) => a + i * d);
+const board = '<rect class="bd" x="6" y="78" width="168" height="7"/>';
+const sub = (x = 40, w = 100, y = 60, h = 9) => `<rect class="pk" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const die = (x: number, w: number, y = 47, h = 13) => `<rect class="di" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const mem = (x: number, w: number, y: number, h: number) => `<rect class="dr" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const balls = (n = 9, a = 48, d = 10.5) => range(n, a, d).map((x) => `<circle class="so" cx="${x}" cy="73.5" r="4"/>`).join('');
+const outer = [
+  { n: 'DIP', t: '몸체 양옆에서 내려온 다리를 기판 구멍에 꽂는다. 다리가 두 줄뿐이라 수십 개가 한계다.', s: `${board}<rect class="pk" x="46" y="38" width="88" height="24"/>${die(76, 28, 45, 8)}<path class="ln" d="M46 52H34V88M134 52h12V88"/>` },
+  { n: 'QFP', t: '네 변에서 가는 다리가 나와 기판 겉에 납땜된다.', s: `${board}<rect class="pk" x="50" y="46" width="80" height="22"/>${die(76, 28, 52, 8)}<path class="ln" d="M50 58H40l-6 19H24M130 58h10l6 19h10"/>` },
+  { n: 'LCC', t: '긴 다리 없이 네 변의 접점이나 안으로 말린 짧은 다리로 잇는다. 다리가 말린 플라스틱판을 PLCC라고 한다.', s: `${board}<rect class="pk" x="46" y="44" width="88" height="24"/>${die(76, 28, 51, 8)}<path class="ln" d="M46 56h-6v17q0 5 5 5h6M134 56h6v17q0 5-5 5h-6"/>` },
+  { n: 'PGA', t: '바닥 전체에 핀을 심어 소켓에 꽂는다. 칩을 갈아 끼울 수 있다. 핀은 칩 쪽에 있다.', s: `${board}${sub()}${die(70, 40)}<path class="ln" d="${range(9, 48, 10.5).map((x) => `M${x} 69V84`).join('')}"/>` },
+  { n: 'LGA', t: '바닥에 납작한 접점만 있고 스프링 핀은 소켓 쪽에 있다. 접점을 수천 개까지 늘릴 수 있다.', s: `${board}${sub(40, 100, 54)}${die(70, 40, 41)}<path class="ln" d="${range(9, 48, 10.5).map((x) => `M${x - 3} 64.5h6M${x} 78l-3-6 3-6`).join('')}"/>` },
+  { n: 'BGA', t: '바닥의 납 구슬로 기판에 바로 붙인다. 얇고 접점이 많지만 갈아 끼울 수 없다. 노트북 · 휴대폰 · 그래픽 카드의 칩이 거의 이 방식이다.', s: `${board}${sub()}${die(70, 40)}${balls()}` },
+  { n: '카트리지', t: 'CPU와 캐시 칩을 작은 기판에 얹고 통째로 슬롯에 세워 꽂는다. 1997~2000년 무렵에 쓰였다.', s: `${board}<rect class="pk" x="82" y="10" width="9" height="66"/><rect class="di" x="91" y="22" width="12" height="26"/>${mem(91, 9, 54, 14)}<path class="ln" d="M76 78V66M97 78V70"/>` },
+];
+const inner = [
+  { n: '여러 다이', t: '포장 하나에 실리콘 조각을 둘 이상 담고 기판의 배선으로 잇는다. 요즘은 칩렛이라고 부른다.', s: `${board}${sub(30, 120)}${die(38, 30)}${die(75, 30)}${die(112, 30)}${balls(11, 38, 10.4)}` },
+  { n: '2.5D', t: '다이들 밑에 배선이 아주 촘촘한 실리콘 판이나 다리를 깔아 잇는다. HBM을 다는 GPU가 대표다. CoWoS와 EMIB가 여기에 든다.', s: `${board}${sub(26, 128)}<rect class="ip" x="34" y="53" width="112" height="7"/>${die(66, 48, 38, 15)}${mem(38, 22, 34, 19)}${mem(120, 22, 34, 19)}${balls(12, 34, 10.2)}` },
+  { n: '3D 적층', t: '다이 위에 다이를 쌓아 수직으로 잇는다. 캐시를 쌓는 3D V-캐시, 받침 다이에 타일을 세우는 포베로스가 있다.', s: `${board}${sub()}${die(58, 64, 48, 12)}${die(64, 24, 34, 12)}${die(92, 24, 34, 12)}${balls()}` },
+  { n: 'PoP', t: '칩을 담은 포장 위에 D램을 담은 포장을 한 층 더 얹는다. 휴대폰 칩의 기본이다. 위에서 보면 D램만 보인다.', s: `${board}${sub(40, 100, 62, 7)}${die(66, 48, 52, 10)}<path class="ln" d="M46 45V62M134 45V62M54 45V62M126 45V62"/><rect class="pk" x="40" y="38" width="100" height="7"/>${mem(52, 76, 24, 14)}${balls()}` },
+  { n: '팬아웃', t: '두꺼운 기판 대신 다이 둘레를 수지로 채우고 얇은 배선층을 입혀 접점을 바깥으로 넓힌다. 더 얇다. TSMC의 InFO가 대표다.', s: `${board}<rect class="pk" x="36" y="48" width="108" height="16"/>${die(66, 48, 51, 13)}<rect class="ip" x="36" y="64" width="108" height="5"/>${balls(10, 44, 10.2)}` },
+  { n: 'D램 같은 기판', t: 'D램을 칩 위가 아니라 옆에, 같은 기판 위에 둔다. 칩이 방열판에 바로 닿는다. 애플 M 시리즈가 이렇다.', s: `${board}${sub(26, 128)}${die(36, 62)}${mem(108, 38, 44, 16)}${balls(12, 34, 10.2)}` },
+  { n: 'SiP', t: '칩 · 메모리 · 전원 부품을 한 덩어리로 굳혀 작은 컴퓨터처럼 만든다. 시계와 이어폰에 쓰인다.', s: `${board}<rect class="pk" x="30" y="36" width="120" height="33"/>${die(38, 42, 47, 14)}${mem(88, 26, 47, 14)}<rect class="bd" x="122" y="50" width="8" height="11"/><rect class="bd" x="134" y="53" width="8" height="8"/>${balls(11, 38, 10.4)}` },
+];
+const defs = '<defs><pattern id="pkg-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" class="hb"/><path d="M0 0V5" class="hl"/></pattern></defs>';
+---
+<div class="pkg">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute" set:html={defs} />
+  <p class="pkg-key">
+    <span><svg viewBox="0 0 18 12" aria-hidden="true"><rect class="di" x="1" y="1" width="16" height="10"/></svg>다이(회로가 든 실리콘 조각)</span>
+    <span><svg viewBox="0 0 18 12" aria-hidden="true"><rect class="dr" x="1" y="1" width="16" height="10"/></svg>메모리</span>
+    <span><svg viewBox="0 0 18 12" aria-hidden="true"><rect class="pk" x="1" y="1" width="16" height="10"/></svg>포장(기판 · 수지)</span>
+    <span><svg viewBox="0 0 18 12" aria-hidden="true"><rect class="ip" x="1" y="3" width="16" height="6"/></svg>촘촘한 배선층</span>
+    <span><svg viewBox="0 0 18 12" aria-hidden="true"><rect class="bd" x="1" y="3" width="16" height="6"/></svg>메인보드</span>
+  </p>
+  {[['메인보드에 닿는 모양', outer], ['속을 짜는 법', inner]].map(([h, list]: any) => (
+    <>
+      <p class="pkg-h">{h}</p>
+      <ul>{list.map((x: any) => <li><svg viewBox="0 0 180 92" role="img" aria-label={`${x.n}을 옆에서 본 그림`} set:html={x.s} /><b>{x.n}</b><span>{x.t}</span></li>)}</ul>
+    </>
+  ))}
+  <p class="pkg-more">그림은 옆에서 본 모습이고 비율은 실제와 다르다. 표에는 "BGA · PoP"처럼 두 묶음의 말을 이어 적었다. 이 방식들이 왜 나왔는지는 「D램과 HBM의 역사」의 <a href={`${base}dram/package-basics/`}>패키지 기초</a> · <a href={`${base}dram/chiplet/`}>칩렛</a> · <a href={`${base}dram/cowos/`}>CoWoS</a> · <a href={`${base}dram/rivals/`}>EMIB · 포베로스 · InFO</a> 장에서 다룬다.</p>
+</div>
+<style is:global>
+  .pkg { margin: 1.2rem 0; }
+  .pkg svg { fill: none; stroke-width: 1.4; }
+  .pkg .bd { fill: var(--surface-2); stroke: var(--ink-3); } .pkg .pk { fill: var(--surface); stroke: var(--ink-2); }
+  .pkg .di { fill: var(--accent); stroke: var(--ink); } .pkg .dr { fill: url(#pkg-hatch); stroke: var(--ink); }
+  .pkg .ip { fill: #e8a33d; stroke: var(--ink); } .pkg .so { fill: var(--ink-3); stroke: none; } .pkg .ln { stroke: var(--ink-2); stroke-width: 2; }
+  .pkg .hb { fill: var(--surface); stroke: none; } .pkg .hl { stroke: var(--ink-2); stroke-width: 2.4; }
+  .pkg .pkg-key { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 0; font-size: .82rem; color: var(--ink-2); }
+  .pkg .pkg-key span { display: inline-flex; align-items: center; gap: .35rem; } .pkg .pkg-key svg { width: 18px; height: 12px; flex: none; }
+  .pkg .pkg-h { margin: 1rem 0 .5rem; font-weight: 700; }
+  .pkg ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .7rem; margin: 0; padding: 0; list-style: none; }
+  .pkg li { margin: 0; padding: .6rem .7rem .7rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .pkg li svg { display: block; width: 100%; height: auto; }
+  .pkg li b { display: block; margin: .3rem 0 .15rem; } .pkg li span { display: block; font-size: .84rem; line-height: 1.55; color: var(--ink-2); }
+  .pkg .pkg-more { margin: .8rem 0 0; font-size: .88rem; color: var(--ink-2); }
+  .pkg-fold { margin-top: 1.4rem; } .pkg-fold > summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+  @media (max-width: 600px) { .pkg ul { grid-template-columns: 1fr 1fr; gap: .5rem; } .pkg li { padding: .5rem; } }
+</style>
