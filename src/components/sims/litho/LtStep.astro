@@ -1,0 +1,45 @@
+---
+// 6장: 웨이퍼 전체를 찍을 때와 칸마다 맞춰 찍을 때의 겹침.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="ltst-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>한꺼번에 찍기와 한 칸씩 찍기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>웨이퍼 지름<output id="ltst-w-out"></output><input id="ltst-w" type="range" min="50" max="300" step="25" value="100" /></label>
+      <label>공정을 거치며 늘어난 정도<output id="ltst-p-out"></output><input id="ltst-p" type="range" min="1" max="10" step="1" value="5" /></label>
+      <label>한 칸의 크기<output id="ltst-f-out"></output><input id="ltst-f" type="range" min="5" max="30" step="1" value="10" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 280" role="img" aria-label="늘어난 웨이퍼를 한꺼번에 찍을 때와 한 칸씩 찍을 때 가장자리의 어긋남"><g id="ltst-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>한꺼번에 찍으면 가장자리가</span><strong id="ltst-a"></strong></div>
+      <div><span>한 칸씩 맞추면 칸 가장자리가</span><strong id="ltst-b"></strong></div>
+      <div><span>차이</span><strong id="ltst-r"></strong></div>
+      <div><span>겹침이 견디는 가장 가는 선</span><strong id="ltst-n"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"100mm 웨이퍼"가 본문의 셈이다. 250nm와 25nm.</li>
+      <li>"300mm로 키우면"을 누르자. 한꺼번에 찍는 쪽만 세 배로 나빠진다. <strong>한 칸씩 찍는 쪽은 웨이퍼 크기와 상관이 없다.</strong></li>
+      <li>칸을 30mm까지 키워 보자. 한 칸씩 찍어도 칸이 크면 어긋남이 되살아난다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 웨이퍼가 모든 방향으로 고르게 늘어났고 가운데는 정확히 맞췄다고 놓았다. 겹침은 선폭의 4분의 1까지 견딘다고 보았다. 실제 기계는 고르게 늘어난 만큼은 배율을 고쳐 더 줄인다. 그림의 늘어남은 크게 과장했다.</p>
+</div>
+<script>
+  import { mount, T, C, R, fx } from '../quant/lib';
+  const len = (x: number) => (x >= 1000 ? `${fx(x / 1000, 1)}µm` : `${fx(x, x < 20 ? 1 : 0)}nm`);
+  mount('ltst', ['w', 'p', 'f'], [['100mm 웨이퍼', [100, 5, 10]], ['300mm로 키우면', [300, 5, 10]], ['칸도 키우면', [300, 5, 30]]], (v, set, draw) => {
+    const a = (v.p * v.w) / 2, b = (v.p * v.f) / 2, r = 50 + (v.w / 300) * 50, g = 1 + v.p * 0.022; let s = '';
+    [150, 470].forEach((x, i) => {
+      s += T(x, 18, i ? '한 칸씩 자리를 맞춰 찍기' : '한꺼번에 찍기', 'big', 'middle') + C(x, 140, r, 'key'); const n = Math.max(1, Math.round((2 * r) / Math.max(12, (v.f / v.w) * 2 * r))), w = (2 * r) / n;
+      if (!i) s += C(x, 140, r * g, 'dash') + T(x, 144, '가운데만 맞음', '', 'middle');
+      else for (let p = 0; p < n; p++) for (let q = 0; q < n; q++) { const cx = x - r + (p + 0.5) * w, cy = 140 - r + (q + 0.5) * w; if ((cx - x) ** 2 + (cy - 140) ** 2 < (r * 0.98) ** 2) s += R(cx - w * 0.44, cy - w * 0.44, w * 0.88, w * 0.88, 'hotb'); }
+      s += T(x, 272, `어긋남 ${len(i ? b : a)}`, i ? 'acc' : 'hot', 'middle');
+    }); draw(s);
+    set('w-out', `${v.w}mm`); set('p-out', `${v.p}ppm`); set('f-out', `${v.f}mm`); set('a', len(a)); set('b', len(b)); set('r', `${fx(a / b, 0)}배`); set('n', `${len(a * 4)} → ${len(b * 4)}`);
+  });
+</script>

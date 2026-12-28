@@ -1,0 +1,43 @@
+---
+// 20장: 다층 거울을 거듭 거친 뒤 남는 빛.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="ltmi-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>거울을 거칠 때마다 남는 빛</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>거울의 수<output id="ltmi-n-out"></output><input id="ltmi-n" type="range" min="1" max="15" step="1" value="11" /></label>
+      <label>거울 한 장의 반사율<output id="ltmi-r-out"></output><input id="ltmi-r" type="range" min="0.5" max="0.99" step="0.01" value="0.7" /></label>
+      <label>광원의 세기<output id="ltmi-w-out"></output><input id="ltmi-w" type="range" min="10" max="1000" step="10" value="250" /></label>
+      <label>감광액이 바라는 빛의 양<output id="ltmi-d-out"></output><input id="ltmi-d" type="range" min="10" max="100" step="5" value="30" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 290" role="img" aria-label="거울을 하나씩 지날 때마다 남는 빛의 막대"><g id="ltmi-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>마지막에 남는 빛</span><strong id="ltmi-l"></strong></div>
+      <div><span>웨이퍼에 닿는 빛</span><strong id="ltmi-p"></strong></div>
+      <div><span>한 장을 쬐는 시간(빛만 따져서)</span><strong id="ltmi-t"></strong></div>
+      <div><span>반사율이 1%포인트 오르면</span><strong id="ltmi-u"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"지금의 EUV"를 보자. 250와트가 웨이퍼에서는 5와트가 된다.</li>
+      <li>"반사율 65%"를 누르자. 5%포인트 낮아졌을 뿐인데 웨이퍼의 빛은 <strong>절반 아래로</strong> 준다. 열한 번 곱하기 때문이다.</li>
+      <li>"거울 두 장 줄이기"와 "광원 두 배"를 견주어 보자. 웨이퍼에 닿는 빛이 거의 같다. 거울 두 장이 광원 하나만큼 무겁다.</li>
+      <li>"유리 렌즈였다면"은 한 면에서 1%만 잃는 때다. 거울을 열한 번 거쳐도 90%가 남는다. DUV가 걱정하지 않던 문제다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 거울의 반사율이 모두 같다고 놓았다. 쬐는 시간은 300mm 웨이퍼 전체(707cm²)에 바라는 빛을 채우는 데 드는 시간이고, 마스크의 어두운 곳이 삼키는 빛, 띠 모양으로 자르며 버리는 빛, 받침대가 움직이는 시간은 뺐다. 실제로는 더 걸린다.</p>
+</div>
+<script>
+  import { mount, T, L, R, fx, pct } from '../quant/lib';
+  mount('ltmi', ['n', 'r', 'w', 'd'], [['지금의 EUV', [11, 0.7, 250, 30]], ['반사율 65%', [11, 0.65, 250, 30]], ['거울 두 장 줄이기', [9, 0.7, 250, 30]], ['광원 두 배', [11, 0.7, 500, 30]], ['유리 렌즈였다면', [11, 0.99, 250, 30]]], (v, set, draw) => {
+    const left = v.r ** v.n, W = v.w * left, t = (707 * v.d) / 1000 / W, bw = 540 / (v.n + 1); let s = L(50, 240, 600, 240, 'ax');
+    [0, 25, 50, 75, 100].forEach((g) => { s += (g ? L(50, 240 - g * 2.1, 600, 240 - g * 2.1) : '') + T(44, 244 - g * 2.1, `${g}%`, '', 'end'); });
+    for (let i = 0; i <= v.n; i++) { const q = v.r ** i, x = 54 + i * bw, last = i === v.n; s += R(x, 240 - q * 210, bw - 6, q * 210, last ? 'hotb' : 'key') + T(x + bw / 2 - 3, 234 - q * 210, `${Math.round(q * 1000) / 10 >= 10 ? Math.round(q * 100) : fx(q * 100, 1)}`, last ? 'hot' : '', 'middle') + T(x + bw / 2 - 3, 258, i ? `${i}` : '광원', '', 'middle'); }
+    s += T(325, 280, '지나온 거울의 수', '', 'middle'); draw(s);
+    set('n-out', `${v.n}장`); set('r-out', pct(v.r * 100, 0)); set('w-out', `${v.w}W`); set('d-out', `${v.d}mJ/cm²`); set('l', pct(left * 100, 1)); set('p', `${fx(W, W < 10 ? 1 : 0)}W`); set('t', `${fx(t, t < 10 ? 1 : 0)}초`); set('u', v.r > 0.985 ? '한계' : `빛 +${pct((((v.r + 0.01) / v.r) ** v.n - 1) * 100, 0)}`);
+  });
+</script>

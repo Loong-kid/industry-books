@@ -1,0 +1,43 @@
+---
+// 39장: 노광 한 번의 값을 기계 몫과 마스크 몫으로.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="ltle-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>노광 한 번의 값</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>노광기 값<output id="ltle-g-out"></output><input id="ltle-g" type="range" min="50" max="6500" step="10" value="4100" /></label>
+      <label>하루에 찍는 웨이퍼<output id="ltle-d-out"></output><input id="ltle-d" type="range" min="500" max="7000" step="100" value="3000" /></label>
+      <label>마스크 한 장 값(로그 눈금)<output id="ltle-m-out"></output><input id="ltle-m" type="range" min="2" max="5.4" step="0.1" value="5" /></label>
+      <label>그 마스크로 찍는 웨이퍼(로그 눈금)<output id="ltle-n-out"></output><input id="ltle-n" type="range" min="2" max="6" step="0.1" value="3" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 310" role="img" aria-label="가로는 찍는 웨이퍼 수, 세로는 노광 한 번의 값. 기계 몫은 평평하고 마스크 몫은 내려간다"><g id="ltle-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>기계 몫</span><strong id="ltle-a"></strong></div>
+      <div><span>마스크 몫</span><strong id="ltle-b"></strong></div>
+      <div><span>노광 한 번의 값</span><strong id="ltle-s"></strong></div>
+      <div><span>두 몫이 같아지는 장수</span><strong id="ltle-x"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"첨단 EUV, 1,000장"에서 노광기 값을 절반으로 내려 보자. 합계가 거의 그대로다.</li>
+      <li>"첨단 EUV, 10만 장"에서 똑같이 해 보자. 이번에는 크게 준다. <strong>같은 기계, 같은 마스크인데 장수가 무엇을 아껴야 할지를 바꾼다.</strong></li>
+      <li>"28nm 액침"과 "굵은 층"은 마스크가 싸다. 그런데 두 몫이 같아지는 자리는 뜻밖에 멀지 않다. 기계도 함께 싸기 때문이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 노광기를 다섯 해(1,825일) 동안 쉬지 않고 쓴다고 놓고 기계 값만 나누었다. 감광액, 전기, 수리, 사람, 공장 건물은 뺐다. 마스크는 닳지 않는다고 보았다. 하루 장수와 액침 · i선 기계 값은 이 책이 둔 어림이다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx } from '../quant/lib';
+  const w = (x: number) => (x >= 1e8 ? `${fx(x / 1e8, x < 1e9 ? 1 : 0)}억 원` : x >= 1e4 ? `${fx(x / 1e4, x < 1e5 ? 1 : 0)}만 원` : `${(Math.round(x / 10) * 10).toLocaleString('ko-KR')}원`), sheet = (x: number) => (x >= 1e4 ? `${fx(x / 1e4, x < 1e5 ? 1 : 0)}만 장` : `${(+x.toPrecision(2)).toLocaleString('ko-KR')}장`);
+  mount('ltle', ['g', 'd', 'm', 'n'], [['첨단 EUV, 1,000장', [4100, 3000, 5, 3]], ['첨단 EUV, 10만 장', [4100, 3000, 5, 5]], ['28nm 액침, 1만 장', [1200, 5000, 3.6, 4]], ['굵은 층, 1만 장', [80, 4000, 2.7, 4]]], (v, set, draw) => {
+    const M = 10 ** v.m * 1e4, N = 10 ** v.n, a = (v.g * 1e8) / (1825 * v.d), b = M / N, x0 = M / a, X = (n: number) => 70 + ((Math.log10(n) - 2) / 4) * 530, lo = 1, hi = 7.5, Y = (y: number) => 260 - ((Math.min(hi, Math.max(lo, Math.log10(y))) - lo) / (hi - lo)) * 236; let s = '';
+    [[10, '10원'], [1000, '1천 원'], [1e5, '10만 원'], [1e7, '1천만 원']].forEach(([g, t]) => { s += L(70, Y(+g), 600, Y(+g), g === 10 ? 'ax' : 'gr') + T(64, Y(+g) + 4, t as string, '', 'end'); }); [[100, '100장'], [1000, '1천'], [1e4, '1만'], [1e5, '10만'], [1e6, '100만 장']].forEach(([n, t]) => { s += T(X(+n), 278, t as string, '', n === 1e6 ? 'end' : 'middle'); });
+    const line = (f: (n: number) => number) => Array.from({ length: 81 }, (_, i) => { const n = 10 ** (2 + i / 20); return [X(n), Y(f(n))] as [number, number]; });
+    s += path(line(() => a)) + path(line((n) => M / n), 'l2') + path(line((n) => a + M / n), 'thin') + T(596, Y(a) - 8, '기계 몫', 'acc', 'end') + T(X(130), Y(M / 130) + (v.m > 4.8 ? 24 : -8), '마스크 몫', 'hot') + L(X(N), 24, X(N), 260, 'dash') + C(X(N), Y(a + b), 6) + T(X(N) + (v.n > 4.6 ? -10 : 10), Y(a + b) - 14, `합계 ${w(a + b)}`, 'big', v.n > 4.6 ? 'end' : 'start') + T(335, 302, '그 마스크로 찍는 웨이퍼의 수', '', 'middle'); draw(s);
+    set('g-out', `${v.g.toLocaleString('ko-KR')}억 원`); set('d-out', `${v.d.toLocaleString('ko-KR')}장`); set('m-out', w(M)); set('n-out', sheet(N)); set('a', w(a)); set('b', w(b)); set('s', w(a + b)); set('x', sheet(x0));
+  });
+</script>

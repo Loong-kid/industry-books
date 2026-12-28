@@ -1,0 +1,47 @@
+---
+// 3장: 파장 · NA · k1 이 선폭과 초점 깊이를 함께 정한다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="ltfo-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>선을 가늘게 하면 초점은 얼마나 얕아지나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>빛의 파장<output id="ltfo-l-out"></output><input id="ltfo-l" type="range" min="0" max="5" step="1" value="2" /></label>
+      <label>개구수(NA)<output id="ltfo-a-out"></output><input id="ltfo-a" type="range" min="0.15" max="1.35" step="0.01" value="0.6" /></label>
+      <label>공정 계수 k1<output id="ltfo-k-out"></output><input id="ltfo-k" type="range" min="0.25" max="0.9" step="0.01" value="0.6" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 320" role="img" aria-label="가로는 찍을 수 있는 선폭, 세로는 초점 깊이. 둘 다 로그 눈금"><g id="ltfo-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>찍을 수 있는 선폭</span><strong id="ltfo-c"></strong></div>
+      <div><span>초점 깊이(위아래 각각)</span><strong id="ltfo-d"></strong></div>
+      <div><span>초점 깊이 ÷ 선폭</span><strong id="ltfo-r"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>단추를 왼쪽부터 차례로 눌러 보자. 점이 왼쪽 아래로 내려온다. 가늘어지면서 초점도 얕아진다.</li>
+      <li>"ArF 액침"에서 "EUV"로 넘어가 보자. <strong>선은 3분의 1로 가늘어졌는데 초점 깊이는 오히려 조금 깊어진다.</strong> 렌즈를 키우지 않고 파장을 줄였기 때문이다.</li>
+      <li>이어서 "고NA EUV"를 누르자. 이번에는 렌즈를 키웠다. 초점 깊이가 3분의 1로 준다.</li>
+      <li>k1만 움직여 보자. 이 식에서 초점 깊이는 그대로다. 그 대신 k1을 낮추는 값은 마스크와 감광액 쪽에서 치른다(29장).</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 선폭 = k1 × 파장 ÷ NA. 초점 깊이는 렌즈가 큰 경우에도 맞는 식(0.5 × 파장 ÷ (4n × sin²(θ/2)))을 썼고, 개구수가 0.95를 넘으면 물(굴절률 1.44)에 담갔다고 보았다. 실제 초점 여유는 그림의 모양과 비추는 방식에 따라 달라진다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx } from '../quant/lib';
+  const LAM: [number, string][] = [[436, 'g선 436nm'], [400, '넓은 띠 400nm쯤'], [365, 'i선 365nm'], [248, 'KrF 248nm'], [193, 'ArF 193nm'], [13.5, 'EUV 13.5nm']];
+  const PR: [string, number[]][] = [['마이크랄라인', [1, 0.17, 0.8]], ['GCA 스테퍼', [0, 0.28, 0.8]], ['KrF 스캐너', [3, 0.6, 0.6]], ['ArF 건식', [4, 0.93, 0.3]], ['ArF 액침', [4, 1.35, 0.28]], ['EUV', [5, 0.33, 0.33]], ['고NA EUV', [5, 0.55, 0.33]]];
+  const calc = (l: number, a: number, k: number) => { const n = a > 0.95 ? 1.44 : 1, w = LAM[l][0], h = Math.sin(Math.asin(a / n) / 2) ** 2; return [(k * w) / a, (0.5 * w) / (4 * n * h)]; };
+  const len = (x: number) => (x >= 1000 ? `${fx(x / 1000, 1)}µm` : `${fx(x, x < 20 ? 1 : 0)}nm`);
+  mount('ltfo', ['l', 'a', 'k'], PR, (v, set, draw) => {
+    const X = (c: number) => 60 + ((Math.log10(c) - 0.7) / 3) * 540, Y = (d: number) => 270 - ((Math.log10(d) - 1) / 3.2) * 250, [c, d] = calc(v.l, v.a, v.k);
+    let s = ''; [10, 100, 1000].forEach((g) => { s += L(X(g), 20, X(g), 270) + T(X(g), 288, len(g), '', 'middle'); }); [10, 100, 1000, 10000].forEach((g) => { s += L(60, Y(g), 600, Y(g), g === 10 ? 'ax' : 'gr') + T(54, Y(g) + 4, len(g), '', 'end'); });
+    s += T(330, 310, '찍을 수 있는 선폭', '', 'middle') + T(64, 14, '초점 깊이', '');
+    const q = PR.map(([, p]) => calc(p[0], p[1], p[2])); s += path(q.map(([a, b]) => [X(a), Y(b)] as [number, number]), 'thin');
+    PR.forEach(([t], i) => { const [a, b] = q[i], up = i !== 3 && i !== 6; s += C(X(a), Y(b), 4, 'key') + T(X(a) + (i === 4 ? 8 : i === 3 ? 8 : -8), Y(b) + (i === 4 ? 16 : up ? -8 : 14), t, '', i === 3 || i === 4 ? 'start' : 'end'); });
+    s += C(X(c), Y(d), 7); draw(s);
+    set('l-out', LAM[v.l][1]); set('a-out', v.a.toFixed(2) + (v.a > 0.95 ? ' (물)' : '')); set('k-out', v.k.toFixed(2)); set('c', len(c)); set('d', len(d)); set('r', `${fx(d / c, 1)}배`);
+  });
+</script>

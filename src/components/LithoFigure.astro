@@ -1,0 +1,171 @@
+---
+// 노광기의 역사의 그림. 파랑 = 빛 · 기준, 주황 = 눈여겨볼 곳, 회색 = 배경. 크기는 뜻을 보이려고 과장했다.
+type M = 'shot' | 'orders' | 'offner' | 'amplify' | 'scan' | 'twin' | 'droplet' | 'anamorphic' | 'blankflow' | 'seethrough' | 'writers' | 'phase' | 'stackup' | 'euvstack' | 'bigmask';
+interface Props { mode: M }
+const { mode } = Astro.props;
+const f = (x: number) => (Math.round(x * 10) / 10).toString();
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 3) => `<rect class="${c}" x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${rx}"/>`;
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="qf-t ${c}" x="${f(x)}" y="${f(y)}" text-anchor="${a}">${t}</text>`;
+const L = (a: number, b: number, c: number, d: number, k = 'qf-ln') => `<line class="${k}" x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(d)}"/>`;
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+const poly = (p: [number, number][], c: string) => P('M' + p.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L'), c);
+const arrow = (x1: number, y1: number, x2: number, y2: number, hot = false) => {
+  const a = Math.atan2(y2 - y1, x2 - x1), q = (s: number) => `${f(x2 - 9 * Math.cos(a + 0.42 * s))} ${f(y2 - 9 * Math.sin(a + 0.42 * s))}`;
+  return L(x1, y1, x2, y2, hot ? 'qf-hot' : 'qf-acc') + P(`M${f(x2)} ${f(y2)} L${q(1)} L${q(-1)} Z`, hot ? 'qf-hh' : 'qf-ha');
+};
+const card = (x: number, y: number, w: number, h: number, t: string, sub = '', c = 'qf-key') => R(x, y, w, h, c, 6) + T(x + w / 2, y + h / 2 + (sub ? -3 : 5), t, 'b', 'middle') + (sub ? T(x + w / 2, y + h / 2 + 15, sub, 'sm', 'middle') : '');
+const C = (x: number, y: number, r: number, c = 'qf-pt') => `<circle class="${c}" cx="${f(x)}" cy="${f(y)}" r="${f(r)}"/>`;
+const E = (x: number, y: number, rx: number, ry: number, c: string) => `<ellipse class="${c}" cx="${f(x)}" cy="${f(y)}" rx="${f(rx)}" ry="${f(ry)}"/>`;
+let svg = '', vb = '0 0 640 240', aria = '', cap = '';
+
+if (mode === 'shot') {
+  vb = '0 0 640 330'; aria = '광원의 빛이 마스크를 지나 렌즈로 4분의 1로 줄어 웨이퍼의 한 칸에 떨어지는 모습';
+  svg += T(148, 40, '빛', 'acc', 'end') + P('M160 14 L300 14 L300 62 L160 62 Z', 'lf-light') + arrow(230, 18, 230, 56);
+  svg += R(130, 66, 200, 14, 'qf-key') + [148, 176, 190, 226, 262, 290].map((x, i) => R(x, 80, [16, 8, 22, 22, 10, 24][i], 6, 'lf-dark', 0)).join('') + T(346, 78, '마스크 — 그림을 네 배 크게', 'b');
+  svg += P('M148 88 L312 88 L268 134 L192 134 Z', 'lf-light') + E(230, 142, 56, 16, 'qf-key') + T(346, 146, '렌즈 — 4분의 1로 줄인다', 'b') + P('M196 150 L264 150 L246 226 L214 226 Z', 'lf-light');
+  svg += E(230, 262, 190, 46, 'qf-box'); for (let r = 0; r < 3; r++) for (let c = 0; c < 9; c++) { const x = 70 + c * 36, y = 232 + r * 21; if (((x + 16 - 230) / 178) ** 2 + ((y + 9 - 262) / 40) ** 2 < 1.02) svg += R(x, y, 32, 18, r === 0 && c === 4 ? 'qf-hotbox' : r === 0 && c < 4 ? 'qf-key' : 'lf-cell', 1); }
+  svg += T(436, 236, '웨이퍼 — 한 칸씩 되풀이', 'b') + T(436, 254, '주황: 지금 찍는 칸', 'sm') + T(436, 270, '파랑: 이미 찍은 칸', 'sm') + T(230, 326, '찍고, 옆으로 옮기고, 또 찍는다', 'sm', 'middle');
+  cap = '마스크의 선이 네 배 굵어도 되므로 마스크 만들기가 쉬워지고, 작은 먼지는 줄어들어 보이지 않는다.';
+} else if (mode === 'orders') {
+  vb = '0 0 640 262'; aria = '성긴 줄무늬에서 갈라진 빛은 렌즈에 들어가지만 촘촘한 줄무늬에서 갈라진 빛은 렌즈를 벗어나는 모습';
+  ([[160, 46, true, '성긴 줄무늬'], [480, 104, false, '촘촘한 줄무늬']] as [number, number, boolean, string][]).forEach(([x, w, ok, t]) => {
+    svg += T(x, 20, t, 'b', 'middle') + L(x, 30, x, 60, 'qf-acc'); for (let k = -6; k <= 6; k++) svg += R(x + k * (ok ? 10 : 5) - (ok ? 3 : 1.5), 62, ok ? 6 : 3, 7, 'lf-dark', 0);
+    svg += arrow(x, 74, x, 150) + arrow(x, 74, x - w, 150, !ok) + arrow(x, 74, x + w, 150, !ok) + E(x, 162, 62, 12, 'qf-key') + T(x, 166, '렌즈', 'sm', 'middle');
+    if (ok) { svg += L(x - w, 172, x, 216, 'qf-acc') + L(x + w, 172, x, 216, 'qf-acc') + L(x, 174, x, 216, 'qf-acc'); for (let k = -3; k <= 3; k++) svg += R(x + k * 8 - 2.5, 218, 5, 8, 'lf-dark', 0); svg += T(x, 250, '줄무늬가 다시 그려진다', '', 'middle'); }
+    else svg += L(x, 174, x, 216, 'qf-acc') + R(x - 26, 218, 52, 8, 'qf-key', 0) + T(x, 250, '고른 밝기만 남는다', 'hot', 'middle') + T(x + w + 4, 140, '놓침', 'hot');
+  });
+  cap = '줄이 촘촘할수록 빛이 넓게 벌어진다. 렌즈가 갈라진 빛을 받지 못하면 줄무늬에 관한 정보가 사라진다.';
+} else if (mode === 'offner') {
+  vb = '0 0 640 262'; aria = '마스크에서 온 빛이 큰 오목 거울, 작은 볼록 거울, 큰 오목 거울을 거쳐 웨이퍼에 닿는 오프너의 짜임. 또렷한 곳은 얇은 고리뿐이다';
+  svg += P('M330 30 Q392 125 330 220', 'qf-l lf-thick') + P('M196 92 Q218 125 196 158', 'qf-l lf-thick') + T(372, 128, '큰 오목 거울', 'b') + T(188, 128, '작은 볼록 거울', 'b', 'end');
+  svg += arrow(60, 58, 344, 58) + arrow(344, 58, 212, 116) + arrow(212, 134, 344, 192) + arrow(344, 192, 60, 192) + R(38, 34, 12, 48, 'qf-hotbox') + R(38, 168, 12, 48, 'qf-key') + T(44, 24, '마스크', 'b', 'middle') + T(44, 236, '웨이퍼', 'b', 'middle');
+  svg += C(548, 112, 74, 'qf-box') + P('M488 112 A60 60 0 0 1 608 112 L601 112 A53 53 0 0 0 495 112 Z', 'qf-hotf') + T(548, 118, '또렷한 곳은', '', 'middle') + T(548, 136, '얇은 고리뿐', 'hot', 'middle') + arrow(500, 214, 596, 214, true) + T(548, 238, '마스크와 웨이퍼를 함께 훑는다', 'sm', 'middle');
+  cap = '거울 셋을 거치면 어떤 색의 빛이든 같은 곳에 모인다. 얇은 고리에서만 일그러짐이 지워져, 움직여서 전체를 찍었다.';
+} else if (mode === 'amplify') {
+  vb = '0 0 640 214'; aria = '옛 감광액은 빛 하나가 분자 하나를 바꾸고, 화학증폭 감광액은 빛 하나가 만든 산이 여러 분자를 차례로 바꾼다';
+  svg += T(20, 24, '옛 감광액', 'b') + T(20, 122, '화학증폭 감광액', 'b');
+  for (let i = 0; i < 14; i++) { const x = 170 + i * 32; svg += C(x, 62, 10, i === 4 || i === 10 ? 'qf-hotf' : 'lf-cellc') + C(x, 172, 10, i >= 2 && i <= 12 ? 'qf-hotf' : 'lf-cellc'); }
+  svg += arrow(170 + 4 * 32, 20, 170 + 4 * 32, 48) + arrow(170 + 10 * 32, 20, 170 + 10 * 32, 48) + arrow(170 + 7 * 32, 112, 170 + 7 * 32, 144) + T(170 + 7 * 32 + 12, 128, '빛 하나 → 산 하나', 'acc');
+  for (let i = 7; i < 12; i++) svg += P(`M${170 + i * 32} 184 q16 14 32 0`, 'qf-or'); for (let i = 7; i > 2; i--) svg += P(`M${170 + i * 32} 184 q-16 14 -32 0`, 'qf-or');
+  svg += T(20, 66, '빛 하나에 분자 하나', 'sm') + T(20, 176, '산이 옮겨 다닌다', 'sm');
+  cap = '산은 분자를 바꾸고도 그대로 남아 다음으로 간다. 그림은 열한 개지만 실제로는 수백 개를 바꾼다.';
+} else if (mode === 'scan') {
+  vb = '0 0 640 268'; aria = '스테퍼는 칸 전체를 담는 큰 렌즈가 필요하고 스캐너는 띠만 담는 작은 렌즈로 훑는다';
+  svg += T(160, 24, '스테퍼', 'b', 'middle') + C(160, 140, 105, 'qf-key') + R(95, 57.5, 130, 165, 'qf-hotbox', 0) + T(160, 136, '26 × 33mm', 'b', 'middle') + T(160, 154, '한꺼번에', 'sm', 'middle') + T(160, 264, '렌즈 지름 42mm', 'acc', 'middle');
+  svg += T(470, 24, '스캐너', 'b', 'middle') + R(405, 57.5, 130, 165, 'qf-box', 0) + C(470, 120, 68, 'qf-key') + R(405, 100, 130, 40, 'qf-hotbox', 0) + T(470, 125, '띠 26 × 8mm', 'b', 'middle') + arrow(562, 84, 562, 208, true) + T(572, 150, '33mm', 'hot') + T(470, 264, '렌즈 지름 27mm', 'acc', 'middle');
+  cap = '원은 렌즈가 한 번에 담아야 하는 넓이다. 띠로 훑으면 지름이 3분의 2로 줄고, 유리의 부피는 4분의 1쯤이 된다.';
+} else if (mode === 'twin') {
+  vb = '0 0 640 214'; aria = '받침대가 하나면 재기와 찍기를 번갈아 하고 둘이면 나란히 한다';
+  const u = 5.2, X = 120; svg += T(16, 44, '받침대 하나', 'b'); for (let i = 0; i < 3; i++) { const x = X + i * 30 * u; svg += R(x, 26, 10 * u - 2, 28, 'qf-box') + T(x + 5 * u, 45, '재기', 'sm', 'middle') + R(x + 10 * u, 26, 20 * u - 2, 28, 'qf-hotbox') + T(x + 20 * u, 45, `찍기 ${i + 1}`, '', 'middle'); }
+  svg += T(16, 112, '받침대 둘', 'b') + T(X - 10, 100, '갑', '', 'end') + T(X - 10, 140, '을', '', 'end');
+  for (let i = 0; i < 4; i++) { const y = i % 2 ? 122 : 82, x = X + (i * 20 + 10) * u; svg += R(x, y, 20 * u - 2, 28, 'qf-hotbox') + T(x + 10 * u, y + 19, `찍기 ${i + 1}`, '', 'middle'); svg += R(x - 10 * u, y, 10 * u - 2, 28, 'qf-box') + T(x - 5 * u, y + 19, '재기', 'sm', 'middle'); }
+  svg += L(X, 166, X + 90 * u, 166) + T(X, 184, '0초', 'sm', 'middle') + T(X + 30 * u, 184, '30초', 'sm', 'middle') + T(X + 60 * u, 184, '60초', 'sm', 'middle') + T(X + 90 * u, 184, '90초', 'sm', 'middle') + T(X + 45 * u, 206, '같은 90초에 석 장과 넉 장. 오래 돌수록 차이는 1.5배에 가까워진다', '', 'middle');
+  cap = '한 장을 재는 데 10초, 찍는 데 20초가 걸린다고 놓았다. 둘이면 렌즈가 쉬지 않는다.';
+} else if (mode === 'droplet') {
+  vb = '0 0 640 236'; aria = '주석 방울이 약한 레이저에 맞아 납작해지고 센 레이저에 맞아 플라스마가 되어 빛을 내는 차례';
+  svg += C(80, 100, 15, 'qf-key') + T(80, 160, '1. 주석 방울', 'b', 'middle') + T(80, 178, '지름 25~30µm', 'sm', 'middle') + arrow(80, 24, 80, 76);
+  svg += arrow(186, 100, 234, 100) + E(252, 100, 5, 32, 'qf-key') + T(236, 160, '2. 약한 레이저', 'b', 'middle') + T(236, 178, '납작하게 편다', 'sm', 'middle');
+  svg += P('M330 86 L398 94 L398 106 L330 114 Z', 'qf-hotf') + E(412, 100, 13, 36, 'qf-hotbox') + T(388, 160, '3. 센 레이저', 'b', 'middle') + T(388, 178, '통째로 태운다', 'sm', 'middle');
+  for (let k = 0; k < 10; k++) { const a = (k / 10) * 2 * Math.PI; svg += L(548 + 16 * Math.cos(a), 100 + 16 * Math.sin(a), 548 + 40 * Math.cos(a), 100 + 40 * Math.sin(a), 'qf-acc'); } svg += C(548, 100, 13, 'qf-hotf') + P('M486 38 Q456 100 486 162', 'qf-l lf-thick') + T(560, 160, '4. 13.5nm 빛', 'b', 'middle') + T(560, 178, '거울이 모은다', 'sm', 'middle');
+  svg += T(320, 220, '1초에 5만 번 되풀이한다', 'b', 'middle');
+  cap = '크기와 거리는 실제 비율이 아니다. 방울 하나가 이 네 단계를 거치는 데 10만분의 2초도 걸리지 않는다.';
+} else if (mode === 'anamorphic') {
+  vb = '0 0 640 272'; aria = '같은 6인치 마스크에서 0.33 기계는 26×33mm, 고NA 기계는 26×16.5mm 칸을 찍는다';
+  const s = 1.35, m = (x: number, t: string, w: number, h: number, l: string, hot: boolean) => { svg += T(x + 70, 22, t, 'b', 'middle') + R(x, 34, 140, 178, 'qf-key', 2) + T(x + 70, 118, '마스크의 그림', '', 'middle') + T(x + 70, 136, '104 × 132mm', 'sm', 'middle') + arrow(x + 148, 123, x + 184, 123) + R(x + 192, 123 - (h * s * 1.6) / 2, w * s * 1.6, h * s * 1.6, hot ? 'qf-hotbox' : 'qf-key', 0) + T(x + 192 + w * s * 0.8, 128, l, 'sm', 'middle'); };
+  m(20, '지금의 EUV (0.33)', 26, 33, '26×33', false); m(340, '고NA EUV (0.55)', 26, 16.5, '26×16.5', true);
+  svg += T(160, 238, '가로 4분의 1, 세로 4분의 1', '', 'middle') + T(480, 238, '가로 4분의 1, 세로 8분의 1', 'hot', 'middle') + T(320, 264, '마스크는 그대로인데 한쪽을 두 배로 줄이니 칸이 절반이 된다', 'sm', 'middle');
+  cap = '오른쪽 칸은 웨이퍼에서의 크기를 마스크보다 조금 크게 그렸다. 비율은 두 칸끼리만 맞다.';
+} else if (mode === 'blankflow') {
+  vb = '0 0 640 250'; aria = '석영판에 막과 감광액을 입혀 블랭크마스크를 만들고 전자빔으로 그림을 새겨 마스크를 만드는 차례';
+  const p = (x: number, n: number) => { svg += R(x, 124, 104, 40, 'qf-key', 2) + T(x + 52, 149, '석영', 'sm', 'middle'); if (n === 1 || n === 2) svg += R(x, 112, 104, 12, 'lf-dark', 0); if (n === 2) svg += R(x, 98, 104, 14, 'qf-hotbox', 0); if (n >= 3) [0, 26, 60, 84].forEach((d, i) => { svg += R(x + d, 112, [14, 20, 12, 20][i], 12, 'lf-dark', 0); }); if (n === 4) svg += L(x, 74, x + 104, 74, 'qf-acc') + L(x + 2, 74, x + 2, 112, 'qf-ln') + L(x + 102, 74, x + 102, 112, 'qf-ln'); };
+  [['유리판', '갈고 씻는다'], ['막', '진공에서 입힌다'], ['감광액', '고르게 바른다'], ['그림', '전자빔과 식각'], ['펠리클', '먼지막을 씌운다']].forEach(([a, b], i) => { const x = 14 + i * 126; p(x, i); svg += T(x + 52, 188, a, 'b', 'middle') + T(x + 52, 206, b, 'sm', 'middle'); if (i < 4) svg += arrow(x + 107, 144, x + 122, 144); });
+  svg += P('M14 44 L14 34 L370 34 L370 44', 'qf-or') + T(192, 24, '블랭크 회사가 만드는 것 = 블랭크마스크', 'hot', 'middle') + P('M392 44 L392 34 L622 34 L622 44', 'qf-l') + T(507, 24, '마스크 회사가 하는 일', 'acc', 'middle') + T(320, 240, '막 두께는 수십 나노미터, 판 두께는 6.35mm. 막을 3만 배쯤 두껍게 그렸다', 'sm', 'middle');
+  cap = '블랭크마스크는 세 번째 단계까지 끝난 판이다. 마스크 회사는 이것을 사서 회로를 새긴다.';
+} else if (mode === 'seethrough') {
+  vb = '0 0 640 220'; aria = '유제는 자외선과 보이는 빛을 모두 막고 산화크롬은 자외선만 막고 보이는 빛은 통과시킨다';
+  [['사진 유제', false], ['비쳐 보이는 산화크롬', true]].forEach(([t, ok], i) => { const x = 30 + i * 310; svg += T(x + 130, 24, t as string, 'b', 'middle') + R(x, 100, 260, 12, 'lf-dark', 0) + R(x, 84, 260, 16, 'qf-key', 0) + arrow(x + 70, 40, x + 70, 80, true) + T(x + 82, 58, '자외선', 'hot') + arrow(x + 180, 40, x + 180, 80) + T(x + 192, 58, '보이는 빛', 'acc'); svg += T(x + 70, 142, '막힘', 'hot', 'middle'); if (ok) svg += arrow(x + 180, 116, x + 180, 164) + T(x + 180, 184, '지나감 → 표시가 보인다', 'acc', 'middle'); else svg += T(x + 180, 142, '막힘 → 표시가 안 보인다', '', 'middle'); });
+  svg += T(320, 212, '감광액은 자외선에만 반응하므로 둘 다 마스크로는 쓸 수 있다', 'sm', 'middle');
+  cap = '사람이 마스크 너머를 보며 맞추던 때에는 오른쪽 막이 훨씬 편했다. 기계가 맞추게 되면서 이 장점은 사라졌다.';
+} else if (mode === 'writers') {
+  vb = '0 0 640 236'; aria = '가는 붓 하나로 쓸기, 네모 도장으로 찍기, 26만 개의 붓으로 함께 쓸기의 비교';
+  const sh = (x: number) => P(`M${x + 20} 150 L${x + 20} 70 L${x + 70} 70 Q${x + 120} 70 ${x + 120} 110 L${x + 120} 150 L${x + 92} 150 L${x + 92} 112 Q${x + 90} 98 ${x + 70} 98 L${x + 48} 98 L${x + 48} 150 Z`, 'qf-key');
+  [['붓 하나로 쓸기', '늘 느리다'], ['네모 도장으로 찍기', '그림이 복잡하면 느려진다'], ['붓 26만 개로 쓸기', '복잡해도 시간이 같다']].forEach(([a, b], i) => { const x = 30 + i * 206; svg += T(x + 70, 26, a, 'b', 'middle') + R(x, 44, 142, 122, 'qf-box') + sh(x) + T(x + 70, 190, b, i === 1 ? 'hot' : '', 'middle'); });
+  for (let k = 0; k < 9; k++) svg += L(36, 54 + k * 13, 166, 54 + k * 13, 'lf-dash'); svg += C(110, 80, 4);
+  [[256, 70, 28, 40], [256, 110, 28, 40], [284, 70, 24, 28], [308, 71, 12, 28], [320, 74, 10, 27], [330, 80, 10, 26], [340, 88, 8, 24], [344, 98, 12, 14], [328, 112, 28, 38], [348, 90, 6, 8]].forEach(([x, y, w, h]) => { svg += R(x, y, w, h, 'lf-stamp', 0); });
+  for (let r = 0; r < 9; r++) for (let c = 0; c < 10; c++) svg += C(452 + c * 13.4, 54 + r * 12.6, 1.8);
+  svg += T(320, 224, '도장 방식은 굽은 곳마다 작은 네모를 여럿 찍어야 한다', 'sm', 'middle');
+  cap = '1970년대의 붓, 2000년대의 도장, 2016년 뒤의 다중 빔. 다중 빔은 처음의 쓸기 방식으로 돌아간 것이다.';
+} else if (mode === 'phase') {
+  vb = '0 0 640 270'; aria = '두 틈을 지난 빛의 박자가 같으면 가운데가 밝고 한쪽을 뒤집으면 가운데가 어둡다';
+  const g = (x: number, m: number) => Math.exp(-((x - m) ** 2) / 1.1);
+  [1, -1].forEach((sg, i) => { const x0 = 40 + i * 310, X = (v: number) => x0 + 125 + v * 38, Y = (v: number) => 226 - v * 62, amp: [number, number][] = [], it: [number, number][] = [];
+    for (let v = -3.1; v <= 3.11; v += 0.1) { const a = g(v, -0.85), b = sg * g(v, 0.85); amp.push([X(v), 112 - (a + b) * 26]); it.push([X(v), Y((a + b) ** 2)]); }
+    svg += T(x0 + 125, 20, sg > 0 ? '박자가 같을 때' : '한쪽의 박자를 뒤집었을 때', 'b', 'middle') + R(x0 + 10, 34, 70, 10, 'lf-dark', 0) + R(x0 + 108, 34, 34, 10, 'lf-dark', 0) + R(x0 + 170, 34, 70, 10, 'lf-dark', 0) + L(x0 + 10, 112, x0 + 240, 112, 'lf-dash') + poly(amp, 'qf-l') + L(x0 + 10, 226, x0 + 240, 226) + poly(it, 'qf-or');
+    if (sg < 0) svg += R(x0 + 142, 30, 28, 14, 'qf-hotbox', 0); svg += T(x0 + 125, 250, sg > 0 ? '가운데가 밝다: 두 줄이 붙는다' : '가운데가 캄캄하다: 두 줄이 갈라진다', sg > 0 ? '' : 'hot', 'middle'); });
+  svg += T(14, 100, '빛의 파도', 'acc') + T(14, 172, '밝기', 'hot');
+  cap = '밝기는 파도 높이의 제곱이다. 마루와 골이 만나는 가운데는 언제나 정확히 0이 된다. 주황 칸이 박자를 뒤집는 곳이다.';
+} else if (mode === 'stackup') {
+  vb = '0 0 640 262'; aria = '블랭크 막의 변화. 크롬 70nm에서 MoSi 60nm와 크롬 5nm로';
+  const k = 1.2, st = (x: number, t: string, ls: [number, string, string][], n: string) => { svg += T(x + 80, 22, t, 'b', 'middle'); let y = 186; ls.forEach(([h, c, l]) => { y -= h * k; svg += R(x, y, 100, h * k, c, 0) + T(x + 106, y + (h * k) / 2 + 4, l, 'sm'); }); svg += R(x, 186, 100, 30, 'qf-key', 0) + T(x + 50, 206, '석영 6.35mm', 'sm', 'middle') + T(x + 60, 242, n, '', 'middle'); };
+  st(20, '크롬 블랭크', [[60, 'lf-dark', '크롬'], [10, 'lf-mid', '산화크롬']], '막 70nm쯤'); st(230, '위상반전 블랭크', [[69, 'qf-hotbox', 'MoSi(6% 통과)'], [48, 'lf-dark', '크롬 가리개']], '박자를 뒤집는 막'); st(450, 'OMOG 블랭크', [[60, 'qf-hotf', 'MoSi 60nm'], [5, 'lf-dark', '크롬 5nm']], '크롬은 깎는 가리개');
+  cap = '막만 같은 비율로 그렸고 판은 훨씬 두껍다. 가운데의 두께는 어림이고, 마스크가 되면 가리개 크롬은 벗겨 낸다.';
+} else if (mode === 'euvstack') {
+  vb = '0 0 640 330'; aria = 'EUV 마스크의 단면. 저열팽창 유리 위에 40쌍의 다층 거울, 루테늄 덮개, 탄탈럼 흡수막이 있고 묻힌 돌기가 거울을 솟게 한다';
+  const X0 = 40, W = 360, b = (x: number, y: number) => { const d = (x - 300) / 26; return y - 9 * Math.exp(-d * d); };
+  for (let i = 0; i < 14; i++) { const y = 250 - i * 9, p: string[] = [], q: string[] = []; for (let x = X0; x <= X0 + W; x += 8) { p.push(`${x} ${f(b(x, y))}`); q.unshift(`${x} ${f(b(x, y - 4.5))}`); } svg += P(`M${p.join(' L')} L${q.join(' L')} Z`, i % 1 ? 'qf-key' : 'lf-blue'); }
+  const ru: string[] = []; for (let x = X0; x <= X0 + W; x += 8) ru.push(`${x} ${f(b(x, 124))}`); svg += P(`M${ru.join(' L')}`, 'qf-l lf-thick');
+  svg += R(X0, 254, W, 40, 'qf-key', 0) + R(X0 + 2, 294, W - 4, 6, 'lf-mid', 0) + E(300, 254, 12, 7, 'qf-hotf') + R(60, 84, 60, 38, 'lf-dark', 0) + R(170, 84, 44, 38, 'lf-dark', 0);
+  svg += arrow(120, 30, 142, 118) + arrow(146, 118, 168, 30) + T(178, 40, '되비친다', 'acc') + arrow(56, 30, 80, 80) + T(20, 24, '삼켜진다', '') + arrow(276, 30, 298, 108, true) + arrow(304, 108, 328, 30, true) + T(336, 40, '박자가 어긋난다', 'hot');
+  ([[104, '흡수막: 탄탈럼 화합물 수십 nm'], [126, '덮개: 루테늄 몇 nm'], [190, '거울: Mo/Si 40쌍, 약 280nm'], [262, '묻힌 돌기: 높이 몇 nm'], [282, '판: 저열팽창 유리 6.35mm'], [302, '뒷면: 전기가 통하는 막']] as [number, string][]).forEach(([y, t], i) => { svg += T(414, y + 4, t, i === 3 ? 'hot' : '') + L(402, y, 410, y); });
+  cap = '거울은 40쌍 가운데 14쌍만 그렸다. 판 위의 작은 돌기 하나가 위의 모든 층을 솟게 하고, 겉에서는 고칠 수 없다.';
+} else if (mode === 'bigmask') {
+  vb = '0 0 640 236'; aria = '6×6인치 마스크와 6×12인치 마스크, 그리고 고NA에서 찍히는 칸의 비교';
+  svg += T(90, 24, '지금: 6 × 6인치', 'b', 'middle') + R(30, 40, 120, 120, 'qf-key', 3) + R(49, 48, 82, 104, 'lf-line', 0) + arrow(158, 100, 190, 100) + R(200, 74, 82, 52, 'qf-hotbox', 0) + T(241, 105, '26 × 16.5mm', 'sm', 'middle') + T(241, 146, '큰 칩은 두 번', 'hot', 'middle');
+  svg += T(400, 24, '계획: 6 × 12인치', 'b', 'middle') + R(340, 34, 100, 200 * 0.94, 'qf-key', 3) + R(356, 42, 68, 172, 'lf-line', 0) + arrow(450, 126, 482, 126) + R(492, 74, 82, 104, 'qf-key', 0) + T(533, 130, '26 × 33mm', 'sm', 'middle') + T(533, 198, '한 번에', 'acc', 'middle');
+  svg += T(150, 196, '2033년 양산이 목표다', '', 'middle') + T(150, 216, '그때까지는 6인치를 쓴다', 'sm', 'middle');
+  cap = '마스크를 긴 쪽으로만 두 배 늘려, 고NA가 8분의 1로 줄이는 방향의 손해를 메운다.';
+}
+---
+<figure class="lt-fig" aria-label={aria}>
+  <div class="qf-scroll"><svg viewBox={vb} role="img" aria-label={aria} set:html={svg} /></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .lt-fig { margin: 1.8rem 0; padding: 1rem 1rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .lt-fig svg { width: 100%; height: auto; display: block; }
+  .lt-fig .qf-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { .lt-fig svg { min-width: 560px; } }
+  .lt-fig figcaption { margin-top: .6rem; font-size: .84rem; color: var(--ink-2); }
+  .qf-t { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+  .qf-t.b { font-weight: 700; }
+  .qf-t.sm { font-size: 11.5px; fill: var(--ink-2); }
+  .qf-t.hot { font-weight: 700; fill: color-mix(in srgb, #d9730d 82%, var(--ink)); }
+  .qf-t.acc { font-weight: 700; fill: var(--accent); }
+  .qf-box { fill: var(--bg); stroke: var(--ink-3); }
+  .qf-key { fill: var(--accent-soft); stroke: var(--accent); }
+  .qf-hotbox { fill: color-mix(in srgb, #d9730d 16%, var(--bg)); stroke: #d9730d; }
+  .qf-bar { fill: var(--accent); opacity: .75; }
+  .qf-hotf { fill: #d9730d; }
+  .qf-l { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; }
+  .qf-or { fill: none; stroke: #d9730d; stroke-width: 2.2; stroke-linejoin: round; }
+  .qf-dash { fill: none; stroke: var(--ink-3); stroke-width: 1.4; stroke-dasharray: 5 4; }
+  .qf-odash { fill: none; stroke: #d9730d; stroke-width: 1.4; stroke-dasharray: 5 4; }
+  .qf-gh { stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .qf-gr { stroke: var(--line); }
+  .qf-ln { stroke: var(--ink-3); stroke-width: 1.4; }
+  .qf-acc { stroke: var(--accent); stroke-width: 2; }
+  .qf-hot { stroke: #d9730d; stroke-width: 2; }
+  .qf-ha { fill: var(--accent); }
+  .qf-hh, .qf-pt { fill: #d9730d; }
+  .qf-pt2 { fill: var(--accent); }
+  .lf-light { fill: var(--accent); opacity: .13; }
+  .lf-dark { fill: var(--ink-2); }
+  .lf-mid { fill: var(--ink-3); }
+  .lf-cell { fill: var(--surface); stroke: var(--line); }
+  .lf-cellc { fill: var(--bg); stroke: var(--ink-3); }
+  .lf-thick { stroke-width: 5; stroke-linecap: round; }
+  .lf-dash { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 4; }
+  .lf-stamp { fill: none; stroke: #d9730d; stroke-width: 1.3; }
+  .lf-blue { fill: var(--accent); opacity: .5; }
+  .lf-line { fill: none; stroke: var(--accent); stroke-dasharray: 4 3; }
+</style>
