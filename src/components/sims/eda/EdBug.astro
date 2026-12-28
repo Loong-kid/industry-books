@@ -1,0 +1,42 @@
+---
+// 24장: 드문 오류를 무작위 시험으로 만날 확률.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="edbu-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>드문 오류를 시험으로 만날 확률</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>몇 번에 한 번 틀리나(로그 눈금)<output id="edbu-n-out"></output><input id="edbu-n" type="range" min="2" max="12" step="0.05" value="9.95" /></label>
+      <label>시험 횟수(로그 눈금)<output id="edbu-m-out"></output><input id="edbu-m" type="range" min="2" max="14" step="0.1" value="9" /></label>
+      <label>1초에 하는 시험(로그 눈금)<output id="edbu-r-out"></output><input id="edbu-r" type="range" min="0" max="9" step="1" value="3" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 290" role="img" aria-label="가로는 시험 횟수, 세로는 오류를 한 번이라도 만날 확률"><g id="edbu-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>만날 확률</span><strong id="edbu-p"></strong></div>
+      <div><span>놓칠 확률</span><strong id="edbu-q"></strong></div>
+      <div><span>이만큼 시험하는 시간</span><strong id="edbu-t"></strong></div>
+      <div><span>95%로 만나려면</span><strong id="edbu-u"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"펜티엄 나눗셈"을 보자. 10억 번을 시험해도 만날 확률은 열에 하나쯤이다.</li>
+      <li>95%로 만나려면 오류 빈도의 세 배쯤을 시험해야 한다. 1초에 천 번 하는 시뮬레이션으로는 몇백 일이 걸린다. "에뮬레이터로"를 누르면 몇 시간이 된다.</li>
+      <li>"딱 그만큼 시험하면"은 만 번에 한 번 틀리는 오류를 만 번 시험한 경우다. 셋에 하나는 놓친다. <strong>평균 한 번은 반드시 한 번이 아니다.</strong></li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 입력을 아무렇게나 골라 넣고, 틀리면 바로 알아챈다고 놓았다. 실제 검증은 틀릴 만한 자리를 골라 넣어 훨씬 잘 찾는다. 펜티엄의 오류도 표의 경계를 겨냥해 넣었다면 금방 드러났을 것이다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx, pct } from '../quant/lib';
+  const cnt = (x: number) => { const U: [number, string][] = [[1e12, '조'], [1e8, '억'], [1e4, '만']], u = U.find(([k]) => x >= k * 0.9995); return u ? `${fx(x / u[0], x / u[0] < 9.95 ? 1 : 0)}${u[1]} 번`.replace('.0', '') : `${Math.round(x).toLocaleString('ko-KR')}번`; };
+  const time = (s: number) => (s < 1 ? '1초도 안 걸림' : s < 60 ? `${fx(s, 0)}초` : s < 3600 ? `${fx(s / 60, 0)}분` : s < 86400 ? `${fx(s / 3600, 0)}시간` : s < 3.156e7 ? `${fx(s / 86400, 0)}일` : `${fx(s / 3.156e7, 0)}년`);
+  mount('edbu', ['n', 'm', 'r'], [['펜티엄 나눗셈', [9.95, 9, 3]], ['에뮬레이터로', [9.95, 10.4, 6]], ['딱 그만큼 시험하면', [4, 4, 3]]], (v, set, draw) => {
+    const N = 10 ** v.n, M = 10 ** v.m, hit = (m: number) => -Math.expm1(m * Math.log1p(-1 / N)), X = (e: number) => 60 + ((e - 2) / 12) * 540, Y = (p: number) => 236 - p * 200, p = hit(M); let s = ''; [0, 0.25, 0.5, 0.75, 1].forEach((g) => { s += L(60, Y(g), 600, Y(g), g ? 'gr' : 'ax') + T(54, Y(g) + 4, `${g * 100}%`, '', 'end'); });
+    [[2, '100번'], [4, '1만'], [6, '100만'], [8, '1억'], [10, '100억'], [12, '1조'], [14, '100조']].forEach(([e, t]) => { s += T(X(+e), 254, t as string, '', e === 14 ? 'end' : 'middle'); }); s += path(Array.from({ length: 121 }, (_, i) => { const e = 2 + i / 10; return [X(e), Y(hit(10 ** e))] as [number, number]; }));
+    s += L(X(v.n), 36, X(v.n), 236, 'dash') + T(X(v.n) + (v.n > 10 ? -6 : 6), 30, '평균 한 번 틀리는 횟수', 'hot', v.n > 10 ? 'end' : v.n < 4 ? 'start' : 'middle') + C(X(v.m), Y(p), 6) + T(X(v.m) + (v.m > 9.5 ? -10 : 10), Y(p) + (p > 0.85 ? 22 : -10), `만날 확률 ${pct(p * 100, p < 0.1 ? 1 : 0)}`, 'big', v.m > 3.6 ? 'end' : 'start') + T(330, 280, '시험 횟수', '', 'middle'); draw(s);
+    set('n-out', `${cnt(N)}에 한 번`); set('m-out', cnt(M)); set('r-out', cnt(10 ** v.r)); set('p', pct(p * 100, p < 0.1 ? 1 : 0)); set('q', pct((1 - p) * 100, p < 0.1 ? 1 : 0)); set('t', time(M / 10 ** v.r)); set('u', `${cnt(3 * N)} (${time((3 * N) / 10 ** v.r)})`);
+  });
+</script>

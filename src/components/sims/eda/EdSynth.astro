@@ -1,0 +1,47 @@
+---
+// 17장: 시간을 맞추는 가장 작은 회로를 자리마다 고르기.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="edsy-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>급한 곳만 빠르게</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>더하는 두 수의 자릿수<output id="edsy-n-out"></output><input id="edsy-n" type="range" min="3" max="6" step="1" value="5" /></label>
+      <label>급한 자리에 주어진 시간<output id="edsy-t-out"></output><input id="edsy-t" type="range" min="4" max="70" step="1" value="14" /></label>
+      <label>느긋한 자리에 주어진 시간<output id="edsy-r-out"></output><input id="edsy-r" type="range" min="4" max="130" step="1" value="70" /></label>
+      <label>급한 자리의 비율<output id="edsy-p-out"></output><input id="edsy-p" type="range" min="0" max="1" step="0.05" value="0.1" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 걸리는 시간, 세로는 게이트 수. 덧셈 회로 세 가지를 점으로 찍었다"><g id="edsy-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>급한 자리에 고른 회로</span><strong id="edsy-u"></strong></div>
+      <div><span>느긋한 자리에 고른 회로</span><strong id="edsy-e"></strong></div>
+      <div><span>전부 급하다고 보고 만들면</span><strong id="edsy-a"></strong></div>
+      <div><span>자리마다 골라 쓰면</span><strong id="edsy-b"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"열에 하나만 급함"을 보자. 사람은 겁이 나서 100개를 모두 빠른 회로로 만든다. 도구는 급한 열 개만 빠르게 만들어 게이트를 39% 줄인다. <strong>칩의 속도는 똑같다.</strong></li>
+      <li>"모두 급함"에서는 줄일 것이 없다. 도구의 힘은 자리마다 급한 정도가 다를 때 나온다.</li>
+      <li>"너무 급함"은 어떤 회로로도 맞출 수 없다. 이때는 도구가 아니라 설계를 바꿔야 한다.</li>
+      <li>자릿수를 64로 올리고 느긋한 자리의 시간을 조금씩 줄여 보자. 고르는 회로가 계단처럼 바뀐다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 칩 안에 덧셈 회로가 100개 있다고 놓았다. 게이트 하나가 시간 한 칸, 자리 한 칸을 쓴다고 보았다. 게이트의 크기를 바꾸는 일과 선의 길이는 뺐다. 세 회로의 셈은 부록 A에 있다.</p>
+</div>
+<script>
+  import { mount, T, L, C, fx, pct } from '../quant/lib';
+  const NM = ['차례로 넘기기', '브렌트-쿵', '스클란스키'];
+  const opts = (N: number) => { const g = Math.log2(N); return [[N - 1, N - 1], [2 * N - 2 - g, 2 * g - 1], [(N / 2) * g, g]].map(([m, l], i) => ({ i, a: 3 * N + 3 * m, d: 2 + 2 * l })); };
+  mount('edsy', ['n', 't', 'r', 'p'], [['열에 하나만 급함', [5, 14, 70, 0.1]], ['모두 급함', [5, 14, 14, 1]], ['너무 급함', [5, 8, 70, 0.1]], ['64자리, 어중간함', [6, 16, 40, 0.3]]], (v, set, draw) => {
+    const N = 2 ** v.n, o = opts(N), pick = (t: number) => o.filter((x) => x.d <= t).sort((x, y) => x.a - y.a)[0], u = pick(v.t), e = pick(Math.max(v.r, v.t)), k = Math.round(v.p * 100), mx = Math.max(...o.map((x) => x.d), v.r, v.t) * 1.12, my = Math.max(...o.map((x) => x.a)) * 1.2;
+    const X = (d: number) => 60 + (d / mx) * 530, Y = (a: number) => 250 - (a / my) * 210; let s = L(60, 250, 600, 250, 'ax') + L(60, 30, 60, 250, 'ax') + T(64, 22, '게이트 수', '') + T(330, 290, '걸리는 시간(게이트 몇 개를 거치나)', '', 'middle');
+    [0, 0.25, 0.5, 0.75, 1].forEach((f) => { const d = Math.round((f * mx) / 1.12); s += T(X(d), 268, String(d), '', 'middle'); });
+    s += L(X(v.t), 34, X(v.t), 250, 'dash') + T(X(v.t) + 4, 44, `급한 자리 ${v.t}`, 'hot'); if (v.r > v.t) s += L(X(v.r), 34, X(v.r), 250, 'thin') + T(X(v.r) + (X(v.r) > 480 ? -4 : 4), 242, `느긋한 자리 ${v.r}`, 'acc', X(v.r) > 480 ? 'end' : 'start');
+    o.forEach((x) => { const h = x === u, c = x === e; s += C(X(x.d), Y(x.a), h || c ? 8 : 4, h ? 'dot' : 'key') + T(X(x.d) + (X(x.d) > 450 ? -12 : 12), Y(x.a) + (x.i === 1 ? 18 : -6), `${NM[x.i]} ${x.a}개`, h || c ? 'big' : '', X(x.d) > 450 ? 'end' : 'start'); });
+    draw(s); const all = u ? u.a * 100 : 0, mix = u && e ? u.a * k + e.a * (100 - k) : 0, c = (x: number) => `${x.toLocaleString('ko-KR')}개`;
+    set('n-out', `${N}자리`); set('t-out', `${v.t}칸`); set('r-out', `${v.r}칸`); set('p-out', pct(k, 0)); set('u', u ? NM[u.i] : '맞는 회로가 없다'); set('e', e ? NM[e.i] : '맞는 회로가 없다'); set('a', u ? c(all) : '만들 수 없다'); set('b', u && e ? `${c(mix)} (${mix < all ? `${pct((1 - mix / all) * 100, 0)} 적다` : '같다'})` : '만들 수 없다');
+  });
+</script>

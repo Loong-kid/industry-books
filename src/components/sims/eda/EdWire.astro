@@ -1,0 +1,43 @@
+---
+// 23장: 배선 지연이 게이트 지연을 앞지르는 자리와 버퍼.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="edwi-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>선과 게이트의 역전</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>선폭(로그 눈금)<output id="edwi-w-out"></output><input id="edwi-w" type="range" min="-1.35" max="0" step="0.05" value="-0.9" /></label>
+      <label>선의 길이<output id="edwi-l-out"></output><input id="edwi-l" type="range" min="0.1" max="10" step="0.1" value="1" /></label>
+      <label>중간에 넣는 버퍼<output id="edwi-k-out"></output><input id="edwi-k" type="range" min="0" max="20" step="1" value="0" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 선폭, 세로는 걸리는 시간. 게이트는 가늘수록 빨라지고 선은 느려진다"><g id="edwi-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>게이트 하나</span><strong id="edwi-g"></strong></div>
+      <div><span>선(버퍼 포함)</span><strong id="edwi-d"></strong></div>
+      <div><span>선 ÷ 게이트</span><strong id="edwi-r"></strong></div>
+      <div><span>가장 알맞은 버퍼 수</span><strong id="edwi-b"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"1µm"에서 "0.13µm"까지 눌러 보자. 게이트는 여덟 배 가까이 빨라지고, 같은 길이의 선은 예순 배 느려진다. 0.13µm에서 둘이 만난다.</li>
+      <li>"0.065µm"에서 버퍼를 하나씩 넣어 보자. 처음에는 크게 줄고, 너무 많으면 버퍼 자신의 시간 때문에 다시 는다.</li>
+      <li>"칩을 가로지르면"은 10mm짜리 선이다. 버퍼를 알맞게 넣어도 게이트 수십 개만큼 걸린다. <strong>어디에 놓을지 모르고는 회로를 고를 수 없는</strong> 까닭이다.</li>
+      <li>길이를 0.1mm로 줄이면 선은 거의 보이지 않는다. 가까이 놓으면 풀리는 문제이기도 하다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 두께가 폭의 두 배인 알루미늄 선, 1µm에 0.2fF의 전기 용량, 게이트 지연은 선폭 1µm에 500ps로 놓았다. 버퍼 하나는 게이트 하나만큼 걸린다고 보았다. 실제 칩은 긴 선을 위쪽의 굵은 층으로 보내고 구리를 써서 이보다 낫다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx } from '../quant/lib';
+  const gate = (w: number) => 500 * w, wire = (w: number, l: number, k: number) => ((0.38 * 0.027) / (2 * w * w)) * 0.2e-15 * (l * 1000) ** 2 * 1e12 / (k + 1) + k * gate(w), ps = (x: number) => (x >= 1000 ? `${fx(x / 1000, 1)}ns` : `${fx(x, x < 10 ? 1 : 0)}ps`);
+  mount('edwi', ['w', 'l', 'k'], [['1µm', [0, 1, 0]], ['0.13µm', [-0.9, 1, 0]], ['0.065µm', [-1.2, 1, 0]], ['칩을 가로지르면', [-1.2, 10, 20]]], (v, set, draw) => {
+    const w = 10 ** v.w, X = (e: number) => 70 + (-e / 1.35) * 530, Y = (y: number) => 250 - ((Math.min(6, Math.max(-1, Math.log10(y))) + 1) / 7) * 220; let s = ''; [[0.1, '0.1ps'], [10, '10ps'], [1000, '1ns'], [1e5, '100ns']].forEach(([g, t]) => { s += L(70, Y(+g), 600, Y(+g), g === 0.1 ? 'ax' : 'gr') + T(64, Y(+g) + 4, t as string, '', 'end'); });
+    [1, 0.5, 0.25, 0.13, 0.065].forEach((m) => { s += T(X(Math.log10(m)), 268, `${m}µm`, '', 'middle'); }); const es = Array.from({ length: 28 }, (_, i) => -i * 0.05), line = (f: (w: number) => number) => es.map((e) => [X(e), Y(f(10 ** e))] as [number, number]);
+    s += path(line(gate)) + path(line((m) => wire(m, v.l, v.k)), 'l2') + T(76, Y(gate(1)) - 8, '게이트', 'acc') + T(150, Y(wire(10 ** -0.2, v.l, v.k)) - 12, `선 ${fx(v.l, 1)}mm`, 'hot') + L(X(v.w), 30, X(v.w), 250, 'dash') + C(X(v.w), Y(gate(w)), 5, 'key') + C(X(v.w), Y(wire(w, v.l, v.k)), 6) + T(335, 292, '선폭 (오른쪽으로 갈수록 가늘다)', '', 'middle'); draw(s);
+    let best = 0; for (let k = 1; k < 400; k++) if (wire(w, v.l, k) < wire(w, v.l, best)) best = k; const d = wire(w, v.l, v.k), g = gate(w);
+    set('w-out', `${fx(w, w < 0.1 ? 3 : 2)}µm`); set('l-out', `${fx(v.l, 1)}mm`); set('k-out', `${v.k}개`); set('g', ps(g)); set('d', ps(d)); set('r', `${fx(d / g, d / g < 10 ? 1 : 0)}배`); set('b', best ? `${best}개 → ${ps(wire(w, v.l, best))}` : '넣지 않는 편이 낫다');
+  });
+</script>

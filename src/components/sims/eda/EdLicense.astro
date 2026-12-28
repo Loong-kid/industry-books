@@ -1,0 +1,42 @@
+---
+// 27장: 매출을 계약 기간에 나누어 잡을 때의 구덩이와 흔들림.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="edli-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>한꺼번에 잡기와 나누어 잡기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>계약 기간<output id="edli-m-out"></output><input id="edli-m" type="range" min="4" max="20" step="4" value="12" /></label>
+      <label>나누어 잡기로 바꾸는 계약의 비율<output id="edli-s-out"></output><input id="edli-s" type="range" min="0" max="1" step="0.05" value="1" /></label>
+      <label>16분기에 계약이 줄어드는 정도<output id="edli-d-out"></output><input id="edli-d" type="range" min="0" max="1" step="0.05" value="0.5" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 분기, 세로는 장부의 매출. 주황 점선은 한꺼번에 잡을 때, 막대는 바꾼 뒤"><g id="edli-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>바꾼 첫 분기의 매출</span><strong id="edli-a"></strong></div>
+      <div><span>매출이 제자리로 오는 때</span><strong id="edli-b"></strong></div>
+      <div><span>16분기, 한꺼번에 잡았다면</span><strong id="edli-c"></strong></div>
+      <div><span>16분기, 나누어 잡으면</span><strong id="edli-e"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"전부 바꾸면"을 보자. 바꾼 분기의 매출이 100에서 8로 떨어진다. 손님도 계약도 그대로인데 장부만 그렇다. 3년에 걸쳐 돌아온다.</li>
+      <li>16분기에 계약이 절반으로 준다. 한꺼번에 잡는 회사는 매출이 50이 되고, 나누어 잡는 회사는 96이다. <strong>처음의 구덩이가 나중의 흔들림을 막아 주는 값이다.</strong></li>
+      <li>"4분의 3만 바꾸면"은 시높시스가 2000년에 고른 길이다. 구덩이는 얕아지고, 나중의 흔들림은 조금 더 남는다.</li>
+      <li>계약 기간을 5년으로 늘려 보자. 구덩이가 더 깊고 길어진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 분기마다 100어치를 계약하고 기간이 모두 같으며, 바꾸기 전의 계약은 이미 다 잡았다고 놓았다. 유지비와 할인은 뺐다. 계약이 줄어드는 것은 16분기 한 번뿐이다.</p>
+</div>
+<script>
+  import { mount, T, L, R, path, fx, pct } from '../quant/lib';
+  mount('edli', ['m', 's', 'd'], [['전부 바꾸면', [12, 1, 0.5]], ['4분의 3만 바꾸면', [12, 0.75, 0.5]], ['5년 계약이면', [20, 1, 0.5]], ['바꾸지 않으면', [12, 0, 0.5]]], (v, set, draw) => {
+    const book = (q: number) => (q === 16 ? 100 * (1 - v.d) : 100), rev = (q: number) => { if (q < 1) return 100; let r = book(q) * (1 - v.s); for (let i = Math.max(1, q - v.m + 1); i <= q; i++) r += (book(i) * v.s) / v.m; return r; };
+    const X = (q: number) => 60 + (q + 3) * 20, Y = (y: number) => 244 - y * 1.8; let s = ''; [0, 25, 50, 75, 100].forEach((g) => { s += L(60, Y(g), 600, Y(g), g ? 'gr' : 'ax') + T(54, Y(g) + 4, String(g), '', 'end'); });
+    for (let q = -3; q <= 23; q++) { const y = rev(q); s += R(X(q) + 2, Y(y), 15, 244 - Y(y), q === 16 ? 'hotb' : 'key'); if (q === 1 || q === 16 || q === 23) s += T(X(q) + 9, 260, `${q}`, '', 'middle'); }
+    s += path(Array.from({ length: 27 }, (_, i) => i - 3).flatMap((q) => [[X(q), Y(book(q))], [X(q + 1), Y(book(q))]] as [number, number][]), 'dash') + T(X(1) + 2, 40, '← 여기서 바꾼다', '') + T(X(16) + 9, Y(100) - 14, '계약이 준 분기', 'hot', 'middle') + T(330, 288, '바꾼 뒤 몇 번째 분기', '', 'middle'); draw(s);
+    set('m-out', `${v.m / 4}년`); set('s-out', pct(v.s * 100, 0)); set('d-out', pct(v.d * 100, 0)); set('a', fx(rev(1), 0)); set('b', v.s ? (v.m <= 15 ? `${v.m}분기 뒤` : `${v.m}분기쯤 뒤`) : '떨어지지 않는다'); set('c', fx(book(16), 0)); set('e', fx(rev(16), 0));
+  });
+</script>

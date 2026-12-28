@@ -1,0 +1,43 @@
+---
+// 40장: 도구 값이 본전이 되는 생산성.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="edle-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>도구에 얼마까지 낼 만한가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>한 사람에게 드는 돈(한 해)<output id="edle-w-out"></output><input id="edle-w" type="range" min="10" max="60" step="1" value="30" /></label>
+      <label>한 사람의 도구 값(한 해)<output id="edle-t-out"></output><input id="edle-t" type="range" min="0" max="60" step="0.5" value="11.5" /></label>
+      <label>도구가 늘려 주는 일의 양<output id="edle-g-out"></output><input id="edle-g" type="range" min="0" max="3" step="0.05" value="1" /></label>
+      <label>막아 주는 다시 찍기<output id="edle-r-out"></output><input id="edle-r" type="range" min="0" max="2" step="1" value="0" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 도구가 늘려 주는 일의 양, 세로는 설계에 드는 돈. 도구를 쓸 때의 곡선이 쓰지 않을 때의 선 아래로 내려가는 곳이 본전이다"><g id="edle-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>도구 없이</span><strong id="edle-a"></strong></div>
+      <div><span>도구를 쓰면</span><strong id="edle-b"></strong></div>
+      <div><span>본전이 되는 자리</span><strong id="edle-x"></strong></div>
+      <div><span>낼 만한 도구 값의 상한</span><strong id="edle-u"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"본문의 어림"을 보자. 본전은 38%다. 일을 두 배로 늘려 주면 4억 5,000만 달러가 3억 1,000만 달러로 준다.</li>
+      <li>"조금 나은 새 도구"는 지금 쓰는 도구보다 20% 나은 경우다. 낼 만한 상한이 한 사람에 6만 달러로 뚝 떨어진다. <strong>도구의 값은 도구 없음이 아니라 지금 도구와의 차이가 정한다.</strong></li>
+      <li>"다시 찍기를 막으면"은 일의 양은 하나도 늘려 주지 못하지만 다시 찍기 한 번을 막는다. 그것만으로 한 사람에 5만 달러까지 낼 만하다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 지금 쓰는 방식으로 1,500인년(500명 × 3년)이 드는 칩이고, 다시 찍기 한 번은 7,500만 달러로 놓았다. 일정이 빨라져 얻는 매출, 마스크와 시제품 값은 뺐다. 한 사람에게 드는 30만 달러는 이 책의 가정이다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx } from '../quant/lib';
+  const E = 1500, usd = (x: number) => { const a = Math.round(x), e = Math.floor(a / 1e4), m = Math.round((a % 1e4) / 100) * 100; return e ? `${e}억${m ? ` ${m.toLocaleString('ko-KR')}만` : ''} 달러` : `${m.toLocaleString('ko-KR')}만 달러`; };
+  mount('edle', ['w', 't', 'g', 'r'], [['본문의 어림', [30, 11.5, 1, 0]], ['조금 나은 새 도구', [30, 11.5, 0.2, 0]], ['다시 찍기를 막으면', [30, 5, 0, 1]]], (v, set, draw) => {
+    const base = E * v.w + v.r * 7500, cost = (g: number) => (E * (v.w + v.t)) / (1 + g), mx = Math.max(base, cost(0)) * 1.15, X = (g: number) => 78 + (g / 3) * 522, Y = (c: number) => 246 - (c / mx) * 210; let s = ''; [0, 0.25, 0.5, 0.75, 1].forEach((f) => { const c = (mx / 1.15) * f; s += L(78, Y(c), 600, Y(c), f ? 'gr' : 'ax') + T(72, Y(c) + 4, f ? `${fx(c / 1e4, 1)}억` : '0', '', 'end'); });
+    [0, 0.5, 1, 1.5, 2, 2.5, 3].forEach((g) => { s += T(X(g), 264, g ? `+${g * 100}%` : '0', '', g === 3 ? 'end' : 'middle'); }); const be = (E * (v.w + v.t)) / base - 1;
+    s += L(78, Y(base), 600, Y(base), 'dash') + T(596, Y(base) - 8, v.r ? '도구 없이(다시 찍기 포함)' : '도구 없이', 'hot', 'end') + path(Array.from({ length: 61 }, (_, i) => [X(i / 20), Y(cost(i / 20))] as [number, number])) + T(596, Y(cost(3)) - 8, '도구를 쓰면', 'acc', 'end');
+    if (be > 0 && be <= 3) s += L(X(be), Y(base), X(be), 246, 'ax') + T(X(be) + 6, 238, `본전 +${fx(be * 100, 0)}%`, 'big'); s += C(X(v.g), Y(cost(v.g)), 6) + T(339, 290, '도구가 늘려 주는 일의 양', '', 'middle'); draw(s);
+    const cap = (base * (1 + v.g)) / E - v.w; set('w-out', `${v.w}만 달러`); set('t-out', `${fx(v.t, 1)}만 달러`); set('g-out', `+${fx(v.g * 100, 0)}%`); set('r-out', `${v.r}번`); set('a', usd(base)); set('b', usd(cost(v.g))); set('x', be <= 0 ? '늘려 주지 않아도 본전' : `+${fx(be * 100, 0)}%`); set('u', cap > 0.05 ? `한 사람에 ${fx(cap, 1)}만 달러` : '0');
+  });
+</script>

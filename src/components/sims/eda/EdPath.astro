@@ -1,0 +1,40 @@
+---
+// 18장: 정적 타이밍 분석이 길의 수에 매이지 않는 까닭.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="edpa-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>길을 세는 셈과 도착 시각만 남기는 셈</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>거치는 게이트의 단수<output id="edpa-n-out"></output><input id="edpa-n" type="range" min="2" max="80" step="1" value="40" /></label>
+      <label>단마다 갈라지는 갈래<output id="edpa-b-out"></output><input id="edpa-b" type="range" min="2" max="4" step="1" value="2" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 280" role="img" aria-label="가로는 단수, 세로는 셈의 수를 로그 눈금으로. 길을 하나씩 세면 곧게 치솟고 도착 시각만 남기면 거의 평평하다"><g id="edpa-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>끝까지 가는 길의 수</span><strong id="edpa-p"></strong></div>
+      <div><span>하나씩 재면(1초에 10억 개)</span><strong id="edpa-t"></strong></div>
+      <div><span>도착 시각만 남기면(1초도 안 걸림)</span><strong id="edpa-s"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"40단"을 보자. 길은 1조 개다. 하나씩 재면 18분, 도착 시각만 남기면 덧셈 160번이다.</li>
+      <li>단수를 한 칸 올려 보자. 길은 두 배가 되고 덧셈은 네 번 늘 뿐이다.</li>
+      <li>"70단"에서는 하나씩 재는 데 수만 년이 걸린다. 실제 칩의 한 박자에는 수십 단이 들어간다. <strong>빠른 컴퓨터가 아니라 셈하는 순서가 이 문제를 풀었다.</strong></li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 단마다 게이트가 갈래 수만큼 있고 이웃한 단끼리 모두 이어졌다고 놓았다. 실제 회로는 이어진 모양이 고르지 않지만, 길의 수가 폭발하고 게이트의 수는 그렇지 않다는 점은 같다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx } from '../quant/lib';
+  const big = (x: number) => { const U: [number, string][] = [[1e20, '해'], [1e16, '경'], [1e12, '조'], [1e8, '억'], [1e4, '만']]; if (x >= 1e24) return `10의 ${Math.floor(Math.log10(x))}제곱 개쯤`; const u = U.find(([k]) => x >= k); return u ? `${fx(x / u[0], x / u[0] < 10 ? 1 : 0)}${u[1]} 개` : `${x.toLocaleString('ko-KR')}개`; };
+  const time = (s: number) => { const y = s / 3.156e7; return s < 1 ? '1초도 안 걸림' : s < 60 ? `${fx(s, 0)}초` : s < 3600 ? `${fx(s / 60, 0)}분` : s < 86400 ? `${fx(s / 3600, 0)}시간` : y < 1 ? `${fx(s / 86400, 0)}일` : y < 1e4 ? `${fx(y, 0)}년` : y < 1e8 ? `${fx(y / 1e4, 0)}만 년` : y < 1.38e10 ? `${fx(y / 1e8, 0)}억 년` : '우주의 나이보다 길다'; };
+  mount('edpa', ['n', 'b'], [['10단', [10, 2]], ['40단', [40, 2]], ['70단', [70, 2]], ['네 갈래 40단', [40, 4]]], (v, set, draw) => {
+    const X = (n: number) => 70 + (n / 80) * 530, Y = (e: number) => 230 - (Math.min(e, 50) / 50) * 200; let s = ''; [[0, '1'], [12, '1조'], [24, '1조 × 1조'], [36, ''], [48, '']].forEach(([e, t]) => { s += L(70, Y(+e), 600, Y(+e), e ? 'gr' : 'ax') + (t ? T(64, Y(+e) + 4, t as string, '', 'end') : ''); }); [0, 20, 40, 60, 80].forEach((n) => { s += T(X(n), 248, `${n}단`, '', 'middle'); });
+    const lp = Math.log10(v.b), pts = Array.from({ length: 80 }, (_, i) => i + 1), sum = v.b * v.b * v.n; s += path(pts.map((n) => [X(n), Y(n * lp)] as [number, number]), 'l2') + path(pts.map((n) => [X(n), Y(Math.log10(v.b * v.b * n))] as [number, number]));
+    const tn = 58; s += T(X(tn) - 10, Y(tn * lp) - 8, '길을 하나씩', 'hot', 'end') + T(596, Y(Math.log10(v.b * v.b * 80)) - 8, '도착 시각만', 'acc', 'end') + L(X(v.n), 30, X(v.n), 230, 'dash') + C(X(v.n), Y(v.n * lp), 6) + C(X(v.n), Y(Math.log10(sum)), 5, 'key') + T(335, 272, '거치는 게이트의 단수', '', 'middle'); draw(s);
+    const P = v.b ** v.n; set('n-out', `${v.n}단`); set('b-out', `${v.b}갈래`); set('p', big(P)); set('t', time(P / 1e9)); set('s', `덧셈 ${sum.toLocaleString('ko-KR')}번`);
+  });
+</script>
