@@ -1,0 +1,267 @@
+---
+// GPU의 역사 9장: 정점 셰이더와 픽셀 셰이더를 골라 끼우거나 직접 고쳐 쓰는 실험실. 브라우저(WebGL)가 코드를 그 자리에서 번역해 돌린다.
+// 농구공, 깃발, 수면의 그림은 모두 이 파일의 식으로 만든다. 외부 자료를 쓰지 않는다.
+const NAMES = [
+  ['pos', '정점의 자리. 정점 셰이더에서 바꾸면 물체의 모양이 바뀐다'],
+  ['color', '이 점의 색. 빨강, 초록, 파랑을 0에서 1 사이로 적는다. 픽셀 셰이더가 정해야 하는 값이다'],
+  ['uv', '그림에서 읽을 자리. 가로와 세로가 각각 0에서 1이다'],
+  ['n', '표면이 바라보는 방향'],
+  ['light, eye', '빛이 있는 쪽, 눈이 있는 쪽'],
+  ['halfway', '빛과 눈의 한가운데 방향. 표면이 이쪽을 보면 반짝인다'],
+  ['picture(uv)', '그림에서 색을 읽는다'],
+  ['bump(b)', '높낮이를 적은 그림을 읽어 기울인 표면 방향'],
+  ['noise(pos)', '자리마다 다른 얼룩. 0에서 1 사이'],
+  ['vertexDiffuse, vertexShine', '정점에서 미리 셈해 둔 밝기와 반짝임'],
+  ['time, a, b', '흐른 시간(초), 아래 막대 두 개의 숫자'],
+];
+---
+<div class="sim gpsh">
+  <div class="sim-head"><span class="tag">실험실</span><h4>셰이더를 직접 끼워 보기</h4></div>
+  <div class="sim-body">
+    <div class="gpsh-row"><span>물체</span><div class="gpsh-btns" role="group" aria-label="물체 고르기" data-k="o"></div></div>
+    <div class="gpsh-view"><canvas role="img" aria-label="고른 셰이더로 그린 3D 물체"></canvas>
+      <p class="gpsh-no" hidden>이 기기의 브라우저에서는 3D 장면을 그릴 수 없다.</p></div>
+    <div class="gpsh-two">
+      <section>
+        <h5>정점 셰이더 <small>모양을 정한다</small></h5>
+        <div class="gpsh-btns" role="group" aria-label="정점 셰이더 고르기" data-k="v"></div>
+        <textarea data-c="v" aria-label="정점 셰이더 코드" rows="7" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        <p class="gpsh-msg" data-m="v" role="status"></p>
+        <div class="sim-controls"><label><span data-l="a"></span><output data-o="a"></output><input data-s="a" type="range" /></label></div>
+      </section>
+      <section>
+        <h5>픽셀 셰이더 <small>색을 정한다</small></h5>
+        <div class="gpsh-btns" role="group" aria-label="픽셀 셰이더 고르기" data-k="p"></div>
+        <textarea data-c="p" aria-label="픽셀 셰이더 코드" rows="7" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        <p class="gpsh-msg" data-m="p" role="status"></p>
+        <div class="sim-controls"><label><span data-l="b"></span><output data-o="b"></output><input data-s="b" type="range" /></label></div>
+      </section>
+    </div>
+    <div class="sim-controls">
+      <label>정점의 촘촘함<output data-o="d"></output><input data-s="d" type="range" min="0" max="4" step="1" value="3" /></label>
+      <label>빛이 오는 쪽<output data-o="l"></output><input data-s="l" type="range" min="-80" max="80" step="5" value="-35" /></label>
+    </div>
+    <div class="gpsh-btns"><button type="button" data-play aria-pressed="false">시간 멈추기</button><button type="button" data-reset>고친 코드 되돌리기</button></div>
+    <div class="sim-out">
+      <div><span>그림 한 장에 정점 셰이더가 도는 횟수</span><strong data-o="nv"></strong></div>
+      <div><span>그림 한 장에 픽셀 셰이더가 도는 횟수</span><strong data-o="np"></strong></div>
+      <div><span>1초에 60장을 그리면 모두</span><strong data-o="ns"></strong></div>
+    </div>
+    <details class="gpsh-names"><summary>코드에서 쓸 수 있는 이름</summary><dl>{NAMES.map(([k, t]) => <><dt><code>{k}</code></dt><dd>{t}</dd></>)}</dl></details>
+    <ol class="sim-try">
+      <li>깃발에서 정점 셰이더를 "그대로"와 "물결"로 번갈아 눌러 보자. 색칠하는 코드는 그대로인데 <strong>모양</strong>이 달라진다. 픽셀 셰이더를 바꾸면 거꾸로 모양은 그대로이고 <strong>색</strong>만 달라진다.</li>
+      <li>농구공을 고르고 촘촘함을 왼쪽 끝까지 내린 뒤 "빛, 정점마다"와 "빛, 픽셀마다"를 견주어 보자. 정점에서만 빛을 셈하면 반짝임이 각지거나 사라진다. 고정 회로 시절의 조명이 이랬다.</li>
+      <li>촘촘함을 다시 올리고 농구공의 <strong>둘레</strong>를 보자. 픽셀 셰이더 "오돌토돌"은 둘레가 매끈한 원 그대로이고, 정점 셰이더 "울퉁불퉁"은 둘레까지 우그러진다.</li>
+      <li>코드도 고쳐 보자. "한 가지 색"을 누르고 괄호 안의 숫자를 바꾸면 색이 바로 바뀐다. 숫자 대신 <code>uv, 0.5</code>라고 적으면 자리마다 색이 달라진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">진짜 셰이더다. 적은 코드를 브라우저가 번역해 이 기기의 GPU에서 돌린다. 말은 요즘 웹에서 쓰는 GLSL이고, 자리를 화면에 옮기는 셈처럼 늘 똑같은 부분은 숨겨 두었다. 2001년의 픽셀 셰이더에는 이렇게 긴 코드나 조건문을 쓸 수 없었다. 픽셀 셰이더의 횟수는 물체가 지금 화면에서 차지한 점을 센 어림값이다.</p>
+</div>
+<style is:global>
+  .gpsh-view { position: relative; margin: .2rem 0 .8rem; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface-2); }
+  .gpsh-view canvas { display: block; width: 100%; aspect-ratio: 16 / 9; touch-action: pan-y; cursor: grab; }
+  .gpsh-no { padding: 1rem; margin: 0; }
+  .gpsh-row { display: flex; align-items: baseline; gap: .6rem; }
+  .gpsh-row > span { font-size: .85rem; font-weight: 700; }
+  .gpsh-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  .gpsh-two > section { min-width: 0; display: grid; grid-row: span 5; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .gpsh-two > section > .gpsh-btns { align-content: start; }
+  .gpsh-two h5 { margin: 0 0 .4rem; font-size: .95rem; }
+  .gpsh-two h5 small { font-weight: 400; color: var(--ink-2); margin-left: .3rem; }
+  .gpsh-two .sim-controls { grid-template-columns: 1fr; }
+  .gpsh-btns { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .6rem; }
+  .gpsh-btns button { padding: .3rem .6rem; font: inherit; font-size: .85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  .gpsh-btns button[aria-pressed='true'] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .gpsh textarea { display: block; box-sizing: border-box; width: 100%; padding: .6rem .7rem; font-family: Consolas, Menlo, 'D2Coding', var(--sans), monospace; font-size: .78rem; line-height: 1.55; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; resize: vertical; tab-size: 2; }
+  .gpsh textarea.bad { border: 2px dashed #d9730d; }
+  .gpsh-msg { min-height: 1.4em; margin: .3rem 0 .5rem; font-size: .8rem; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; }
+  .gpsh-names { margin: .8rem 0; font-size: .88rem; }
+  .gpsh-names summary { cursor: pointer; font-weight: 700; }
+  .gpsh-names dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .9rem; margin: .5rem 0 0; }
+  .gpsh-names dd { margin: 0; }
+  @media (max-width: 640px) { .gpsh-view canvas { aspect-ratio: 4 / 3; } .gpsh-two { grid-template-columns: 1fr; } .gpsh-two > section + section { margin-top: 1.2rem; } .gpsh textarea { font-size: 16px; } .gpsh-names dl { grid-template-columns: 1fr; } .gpsh-names dd { margin-bottom: .3rem; } }
+</style>
+<script>
+  type V = number[];
+  type Knob = [string, number, number, number, number]; // 이름, 최소, 최대, 간격, 처음 값
+  type Shader = { t: string; k?: Knob; c: string | string[] }; // c가 배열이면 물체마다 다른 코드
+  const OBJ = ['농구공', '깃발', '수면'];
+  const FAR = 'float far = (pos.x + 1.2) / 2.4;\n'; // 깃대에서 먼 정도, 0에서 1
+  const VSH: Shader[] = [
+    { t: '그대로', c: '// 정점을 옮기지 않는다.\n// 아래 줄의 0.0을 0.5로 바꾸어 보자.\npos.y += 0.0;' },
+    { t: '물결', k: ['물결의 높이', 0, 0.3, 0.01, 0.12], c: [
+      '// 표면이 바라보는 쪽으로 밀었다 당긴다\nfloat w = sin(7.0 * pos.y - 4.0 * time);\npos += n * a * w;',
+      '// 깃대에서 멀수록 크게 흔든다\n' + FAR + 'float w = sin(6.0 * pos.x - 5.0 * time);\npos.z += a * far * w;\npos.y -= a * far * far;',
+      '// 두 방향의 물결을 겹친다\nfloat w1 = sin(4.0 * pos.x + 2.0 * time);\nfloat w2 = sin(5.0 * pos.z - 3.0 * time);\npos.y += a * 0.5 * (w1 + w2);'] },
+    { t: '울퉁불퉁', k: ['튀어나온 높이', 0, 0.3, 0.01, 0.12], c: '// 자리에 따라 튀어나오거나 들어간다\nvec3 k = sin(9.0 * pos + 1.5);\npos += n * a * k.x * k.y * k.z;' },
+    { t: '비틀기', k: ['비트는 정도', -3, 3, 0.1, 1.5], c: [
+      '// 높이에 따라 다른 각도로 돌린다\nfloat q = a * pos.y;\nfloat c = cos(q), s = sin(q);\npos.xz = mat2(c, -s, s, c) * pos.xz;',
+      '// 깃대에서 멀수록 많이 돌린다\n' + FAR + 'float q = a * far;\nfloat c = cos(q), s = sin(q);\npos.yz = mat2(c, -s, s, c) * pos.yz;',
+      '// 옆으로 갈수록 많이 돌린다\nfloat q = 0.25 * a * pos.x;\nfloat c = cos(q), s = sin(q);\npos.yz = mat2(c, -s, s, c) * pos.yz;'] },
+  ];
+  const PSH: Shader[] = [
+    { t: '한 가지 색', c: '// 빨강, 초록, 파랑의 세기(0~1)\ncolor = vec3(0.20, 0.50, 0.85);' },
+    { t: '그림 붙이기', c: '// 그림에서 이 점의 색을 읽는다\ncolor = picture(uv);' },
+    { t: '빛, 정점마다', k: ['반짝임의 또렷함', 2, 100, 1, 30], c: '// 정점에서 셈한 빛을 이어받아 쓴다\ncolor = picture(uv) * vertexDiffuse;\ncolor += 0.6 * vertexShine;' },
+    { t: '빛, 픽셀마다', k: ['반짝임의 또렷함', 2, 100, 1, 30], c: '// 점마다 빛을 다시 셈한다\nfloat d = max(dot(n, light), 0.0);\nfloat s = pow(max(dot(n, halfway), 0.0), b);\ncolor = picture(uv) * (0.2 + 0.8 * d);\ncolor += 0.6 * s;' },
+    { t: '오돌토돌', k: ['요철의 깊이', 0, 3, 0.1, 1.2], c: '// 표면 방향을 조금씩 기울인 뒤 빛을 셈한다\nn = bump(b);\nfloat d = max(dot(n, light), 0.0);\nfloat s = pow(max(dot(n, halfway), 0.0), 30.0);\ncolor = picture(uv) * (0.2 + 0.8 * d);\ncolor += 0.6 * s;' },
+    { t: '만화', k: ['명암의 단계', 1, 8, 1, 3], c: '// 밝기를 몇 단계로 끊는다\nfloat d = max(dot(n, light), 0.0);\nd = ceil(d * b) / b;\ncolor = picture(uv) * (0.3 + 0.7 * d);\n// 비스듬한 곳은 검은 테두리\nif (dot(n, eye) < 0.3) color = vec3(0.05);' },
+    { t: '사라지기', k: ['사라진 정도', 0, 1, 0.01, 0.45], c: '// 얼룩이 b보다 어두운 점은 칠하지 않는다\nfloat k = noise(5.0 * pos);\nif (k < b) discard;\nfloat d = max(dot(n, light), 0.0);\ncolor = picture(uv) * (0.2 + 0.8 * d);\n// 막 사라지려는 가장자리\nif (k < b + 0.05) color = vec3(1.0, 0.8, 0.2);' },
+  ];
+  const START = [[0, 3], [1, 3], [1, 4]]; // 물체를 고를 때 끼우는 셰이더
+  const LEVEL = [8, 16, 32, 64, 120];
+
+  // ── 그림: 색 셋과 높낮이 하나 ──
+  const TW = 1024, TH = 512;
+  const hash = (x: number, y: number, z: number) => { let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 1274126177); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const noise = (x: number, y: number, z: number) => { const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), s = (t: number) => t * t * (3 - 2 * t), f = s(x - i), g = s(y - j), h = s(z - k), L = (a: number, b: number, t: number) => a + (b - a) * t, r = (c: number, d: number) => L(hash(i, j + c, k + d), hash(i + 1, j + c, k + d), f); return L(L(r(0, 0), r(1, 0), g), L(r(0, 1), r(1, 1), g), h); };
+  const step = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const mix = (a: V, b: V, t: number) => a.map((q, i) => q + (b[i] - q) * t);
+  const PAINT: ((u: number, v: number) => [V, number])[] = [
+    (u, v) => { const a = u * Math.PI * 2, b = v * Math.PI, x = Math.sin(b) * Math.cos(a), y = -Math.cos(b), z = -Math.sin(b) * Math.sin(a), l = Math.min(Math.abs(x), Math.abs(y), Math.abs(Math.abs(x) - 0.68) * 1.35), t = step(0.014, 0.03, l), g = noise(x * 34 + 50, y * 34 + 50, z * 34 + 50); return [mix([0.09, 0.08, 0.08], mix([0.74, 0.35, 0.13], [0.86, 0.45, 0.18], g), t), t * (0.55 + 0.45 * step(0.35, 0.7, g))]; },
+    (u, v) => { const w = 0.5 + 0.25 * (Math.sin(u * Math.PI * 2 * 64) + Math.sin(v * Math.PI * 2 * 40)), k = ((u * 1.6 + v) * 1.25) % 1, s = v > 0.62 && u < 0.4, c = s ? [0.96, 0.8, 0.25] : k < 0.28 ? [0.95, 0.95, 0.93] : [0.15, 0.38, 0.7]; return [c.map((q) => q * (0.94 + 0.06 * w)), w]; },
+    (u, v) => { const T = Math.PI * 2, h = 0.5 + 0.13 * (Math.sin(T * (9 * u + 4 * v)) + Math.sin(T * (-5 * u + 11 * v) + 1) + Math.sin(T * (16 * u - 9 * v) + 2) + 0.7 * Math.sin(T * (13 * u + 19 * v) + 4)); return [mix([0.05, 0.27, 0.46], [0.16, 0.5, 0.66], h), h]; },
+  ];
+  const bake = (o: number) => { const d = new Uint8Array(TW * TH * 4); for (let y = 0; y < TH; y++) for (let x = 0; x < TW; x++) { const [c, h] = PAINT[o]((x + 0.5) / TW, (y + 0.5) / TH), k = (y * TW + x) * 4; for (let i = 0; i < 3; i++) d[k + i] = Math.max(0, Math.min(255, c[i] * 255)); d[k + 3] = Math.max(0, Math.min(255, h * 255)); } return d; };
+
+  // ── 모양: 꼭짓점 하나는 자리 3, 표면 방향 3, 가로 방향 3, 그림 자리 2 ──
+  const mesh = (o: number, n: number) => {
+    const m = o === 0 ? n / 2 : o === 1 ? Math.round(n * 0.625) : n, P: number[] = [], I: number[] = [];
+    for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) { const u = i / n, v = j / m;
+      if (o === 0) { const a = u * Math.PI * 2, b = v * Math.PI, q = [Math.sin(b) * Math.cos(a), -Math.cos(b), -Math.sin(b) * Math.sin(a)]; P.push(...q, ...q, -Math.sin(a), 0, -Math.cos(a), u, v); }
+      else if (o === 1) P.push(-1.2 + 2.4 * u, -0.75 + 1.5 * v, 0, 0, 0, 1, 1, 0, 0, u, v);
+      else P.push(-1.7 + 3.4 * u, 0, 1.7 - 3.4 * v, 0, 1, 0, 1, 0, 0, u, v); }
+    for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const k = j * (n + 1) + i; I.push(k, k + 1, k + n + 2, k, k + n + 2, k + n + 1); }
+    return { v: new Float32Array(P), i: new Uint16Array(I), n: (n + 1) * (m + 1) };
+  };
+  const pole = () => { const P: number[] = [], I: number[] = [], K = 16; for (let i = 0; i <= K; i++) { const a = i / K * Math.PI * 2, c = Math.cos(a), s = -Math.sin(a); [-1.9, 0.86].forEach((y) => P.push(-1.235 + 0.035 * c, y, 0.035 * s, c, 0, s, s, 0, -c, 0, 0)); if (i < K) I.push(i * 2, i * 2 + 2, i * 2 + 3, i * 2, i * 2 + 3, i * 2 + 1); } return { v: new Float32Array(P), i: new Uint16Array(I), n: 0 }; };
+
+  // ── 행렬 ──
+  const dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a: V, b: V) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a: V) => { const l = Math.hypot(...a) || 1; return a.map((q) => q / l); };
+  const view = (e: V, at: V, fov: number, asp: number) => { const z = unit(e.map((q, i) => q - at[i])), x = unit(cross([0, 1, 0], z)), y = cross(z, x), f = 1 / Math.tan(fov * Math.PI / 360), n = 0.05, r = 60, W = [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1], Q = [f / asp, 0, 0, 0, 0, f, 0, 0, 0, 0, (r + n) / (n - r), -1, 0, 0, 2 * r * n / (n - r), 0], O = new Float32Array(16); for (let c = 0; c < 4; c++) for (let k = 0; k < 4; k++) { let s = 0; for (let i = 0; i < 4; i++) s += Q[i * 4 + k] * W[c * 4 + i]; O[c * 4 + k] = s; } return O; };
+
+  // ── 숨겨 둔 앞뒤 코드. 고친 코드는 이 사이에 들어간다 ──
+  const VARY = 'varying vec3 xW,xN,xT,xO;varying vec2 xU;varying float vertexDiffuse,vertexShine;';
+  const V0 = `precision highp float;attribute vec3 xp,xn,xt;attribute vec2 xu;uniform mat4 xV;uniform float time,a,b,xR;uniform vec3 xL,xE;${VARY}
+void xMove(inout vec3 pos,vec3 n,vec2 uv){
+`;
+  const V1 = `
+}
+vec3 xAt(vec3 q){vec3 m=xn;if(xR>.5){m=normalize(q);q=m;}xMove(q,m,xu);return q;}
+void main(){vec3 o=xAt(xp),p=xAt(xp+.01*xt)-o,q=xAt(xp+.01*cross(xn,xt))-o,N=normalize(cross(p,q));xW=o;xN=N;xT=p*100.;xO=xp;xU=xu;
+vec3 e=normalize(xE-o),l=normalize(xL);if(xR<.5&&dot(N,e)<0.)N=-N;float d=max(dot(N,l),0.);vertexDiffuse=.2+.8*d;vertexShine=pow(max(dot(N,normalize(l+e)),0.),max(b,1.));gl_Position=xV*vec4(o,1.);}`;
+  const F0 = `precision highp float;uniform sampler2D xI;uniform float time,a,b;uniform vec3 xL,xE;uniform vec2 xS;${VARY}
+vec3 picture(vec2 u){return texture2D(xI,u).rgb;}
+float height(vec2 u){return texture2D(xI,u).a;}
+vec3 xB(vec3 n,float k){vec3 t=normalize(xT-n*dot(xT,n)),c=cross(n,t);vec2 e=vec2(1./512.,1./256.);float x=height(xU+vec2(e.x,0.))-height(xU-vec2(e.x,0.)),y=height(xU+vec2(0.,e.y))-height(xU-vec2(0.,e.y));return normalize(n-k*xS.x*(t*x+c*y*xS.y));}
+float xH(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float xK(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec2 e=vec2(0.,1.);return mix(mix(mix(xH(i),xH(i+e.yxx),f.x),mix(xH(i+e.xyx),xH(i+e.yyx),f.x),f.y),mix(mix(xH(i+e.xxy),xH(i+e.yxy),f.x),mix(xH(i+e.xyy),xH(i+e.yyy),f.x),f.y),f.z);}
+float noise(vec3 p){return clamp((xK(p+9.)*.65+xK(p*2.3+31.)*.35-.15)/.7,0.,.999);}
+void main(){vec3 n=normalize(xN),eye=normalize(xE-xW),light=normalize(xL),halfway=normalize(light+eye),pos=xO,color=vec3(0.);vec2 uv=xU;if(!gl_FrontFacing)n=-n;vec3 xM=n;
+#define bump(k) xB(xM,k)
+{
+`;
+  const F1 = `
+}
+gl_FragColor=vec4(color,1.);}`;
+  const plain = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, (q) => q.replace(/[^\n]/g, ' ')).replace(/\/\/[^\n]*/g, '');
+  const lines = (s: string) => s.split('\n').length - 1;
+
+  type Prog = { p: WebGLProgram; u: (k: string) => WebGLUniformLocation | null };
+  type Geo = { v: WebGLBuffer | null; i: WebGLBuffer | null; c: number; n: number };
+  const start = (root: HTMLElement) => {
+    const cv = root.querySelector<HTMLCanvasElement>('.gpsh-view canvas')!, no = root.querySelector<HTMLElement>('.gpsh-no')!;
+    const gl = cv.getContext('webgl', { antialias: true, alpha: true });
+    if (!gl) { cv.style.display = 'none'; no.hidden = false; return null; }
+    const q1 = <T extends Element>(s: string) => root.querySelector<T>(s)!, code = (k: string) => q1<HTMLTextAreaElement>(`[data-c="${k}"]`), out = (k: string, t: string) => { q1(`[data-o="${k}"]`).textContent = t; }, inp = (k: string) => q1<HTMLInputElement>(`[data-s="${k}"]`);
+    const S = { o: 1, v: 1, p: 3, a: 0.12, b: 30, d: 3, l: -35, yaw: -0.35, pit: 0.12, t: 0.6, play: !matchMedia('(prefers-reduced-motion: reduce)').matches, own: { v: false, p: false } };
+
+    // ── 번역 ──
+    const compile = (type: number, src: string, skip: number, rows: number): WebGLShader => {
+      const o = gl.createShader(type)!; gl.shaderSource(o, src); gl.compileShader(o);
+      if (gl.getShaderParameter(o, gl.COMPILE_STATUS)) return o;
+      const log = gl.getShaderInfoLog(o) ?? '', m = /ERROR: \d+:(\d+): ([^\n]*)/.exec(log); gl.deleteShader(o);
+      throw new Error(m ? `${Math.min(rows, Math.max(1, +m[1] - skip))}번째 줄 근처에서 막혔다(브라우저가 한 말: ${m[2].trim()}).${/syntax error/.test(m[2]) ? ' 줄 끝의 ;이나 괄호가 빠지지 않았는지 보자.' : ''}` : log || '번역하지 못했다.');
+    };
+    const link = (vs: WebGLShader, fs: WebGLShader): Prog => {
+      const p = gl.createProgram()!; gl.attachShader(p, vs); gl.attachShader(p, fs); ['xp', 'xn', 'xt', 'xu'].forEach((k, i) => gl.bindAttribLocation(p, i, k)); gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) ?? '두 셰이더를 잇지 못했다.');
+      const c: Record<string, WebGLUniformLocation | null> = {}; return { p, u: (k) => (c[k] ??= gl.getUniformLocation(p, k)) };
+    };
+    const check = (s: string) => { const t = plain(s), i = t.split('\n').findIndex((r) => /[^\x20-\x7e\t\r]/.test(r)); if (i >= 0) throw new Error(`${i + 1}번째 줄에 한글이나 특수 문자가 있다. 한글은 // 뒤에만 쓸 수 있다.`); return t; };
+    const makeV = (s: string) => compile(gl.VERTEX_SHADER, V0 + check(s) + V1, lines(V0), lines(s) + 1), makeP = (s: string) => compile(gl.FRAGMENT_SHADER, F0 + check(s) + F1, lines(F0), lines(s) + 1);
+    let vs = makeV(''), ps = makeP(''), main: Prog | null = null, cover: Prog | null = null;
+    const solid = makeP('color = vec3(1.0);'), bar = link(makeV(''), makeP('color = vec3(0.62, 0.64, 0.68) * vertexDiffuse;'));
+    const say = (k: 'v' | 'p', e: string) => { q1(`[data-m="${k}"]`).textContent = e ? `${e} 그림은 마지막으로 돌아간 코드로 그린다.` : ''; code(k).classList.toggle('bad', !!e); };
+    const build = (k: 'v' | 'p') => {
+      try {
+        const s = k === 'v' ? makeV(code('v').value) : makeP(code('p').value), v = k === 'v' ? s : vs, p = k === 'p' ? s : ps, next = link(v, p), cov = k === 'v' || !cover ? link(v, solid) : null;
+        if (main) gl.deleteProgram(main.p); main = next; if (cov) { if (cover) gl.deleteProgram(cover.p); cover = cov; }
+        gl.deleteShader(k === 'v' ? vs : ps); if (k === 'v') vs = s; else ps = s; say(k, '');
+      } catch (e) { say(k, (e as Error).message); }
+      cnt = 0;
+    };
+
+    // ── 물체와 그림 ──
+    const buf = (t: number, d: Float32Array | Uint16Array) => { const b = gl.createBuffer(); gl.bindBuffer(t, b); gl.bufferData(t, d, gl.STATIC_DRAW); return b; };
+    const geo = (m: { v: Float32Array; i: Uint16Array; n: number }): Geo => ({ v: buf(gl.ARRAY_BUFFER, m.v), i: buf(gl.ELEMENT_ARRAY_BUFFER, m.i), c: m.i.length, n: m.n });
+    const geos: Record<string, Geo> = {}, G = () => (geos[`${S.o}-${S.d}`] ??= geo(mesh(S.o, LEVEL[S.d]))), stick = geo(pole());
+    const pics: (WebGLTexture | null)[] = [], aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+    const pic = (o: number) => { if (pics[o]) return pics[o]; const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, TW, TH, 0, gl.RGBA, gl.UNSIGNED_BYTE, bake(o)); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); if (aniso) gl.texParameteri(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8); return (pics[o] = t); };
+    gl.enable(gl.DEPTH_TEST); gl.cullFace(gl.BACK);
+
+    const num = (x: number) => x >= 1e8 ? `약 ${(x / 1e8).toFixed(1)}억 번` : x >= 1e4 ? `약 ${Math.round(x / 1e4).toLocaleString('ko-KR')}만 번` : `${Math.round(x).toLocaleString('ko-KR')}번`;
+    let cnt = 0;
+    const draw = (now = performance.now()) => {
+      if (!main || !cover || gl.isContextLost()) return;
+      const dpr = Math.min(2, devicePixelRatio || 1), w = Math.max(8, Math.round(cv.clientWidth * dpr)), h = Math.max(8, Math.round(cv.clientHeight * dpr)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cnt = 0; }
+      const asp = w / h, far = asp < 1.5 ? 1.2 : 1, R = [3.3, 3.5, 5.1][S.o] * far, at = [[0, 0, 0], [-0.05, -0.05, 0], [0, -0.1, 0]][S.o], eye = [at[0] + Math.sin(S.yaw) * Math.cos(S.pit) * R, at[1] + Math.sin(S.pit) * R, at[2] + Math.cos(S.yaw) * Math.cos(S.pit) * R], M = view(eye, at, 40, asp), lr = S.l * Math.PI / 180, L = S.o === 2 ? [Math.sin(lr), 0.55, -Math.cos(lr)] : [Math.sin(lr), 0.55, Math.cos(lr)], tex = pic(S.o), g = G();
+      const pass = (p: Prog, m: Geo, round: number) => {
+        gl.useProgram(p.p); gl.bindBuffer(gl.ARRAY_BUFFER, m.v); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.i); [[3, 0], [3, 12], [3, 24], [2, 36]].forEach(([n, o], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 44, o); });
+        gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(p.u('xI'), 0); gl.uniformMatrix4fv(p.u('xV'), false, M); gl.uniform3f(p.u('xL'), L[0], L[1], L[2]); gl.uniform3f(p.u('xE'), eye[0], eye[1], eye[2]);
+        gl.uniform1f(p.u('time'), S.t); gl.uniform1f(p.u('a'), S.a); gl.uniform1f(p.u('b'), S.b); gl.uniform1f(p.u('xR'), round); gl.uniform2f(p.u('xS'), [0.9, 0.35, 1.6][S.o], [1, 0.8, 0.5][S.o]);
+        if (round) gl.enable(gl.CULL_FACE); else gl.disable(gl.CULL_FACE); gl.drawElements(gl.TRIANGLES, m.c, gl.UNSIGNED_SHORT, 0);
+      };
+      gl.clearColor(0, 0, 0, 0);
+      if (!cnt || now - cnt > 700) { // 물체가 차지한 점: 가로세로 1/4로 한 번 그려 센다
+        cnt = now; const cw = Math.max(2, w >> 2), ch = Math.max(2, h >> 2), d = new Uint8Array(cw * ch * 4); gl.viewport(0, 0, cw, ch); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); pass(cover, g, S.o === 0 ? 1 : 0); gl.readPixels(0, 0, cw, ch, gl.RGBA, gl.UNSIGNED_BYTE, d);
+        let c = 0; for (let i = 3; i < d.length; i += 4) c += d[i]; const px = c / 255 * (w * h) / (cw * ch); out('nv', `${g.n.toLocaleString('ko-KR')}번`); out('np', num(px)); out('ns', num((px + g.n) * 60));
+      }
+      gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); pass(main, g, S.o === 0 ? 1 : 0); if (S.o === 1) pass(bar, stick, 0);
+    };
+
+    // ── 조작 ──
+    const fill = (k: string, t: string[]) => { const g = q1(`[data-k="${k}"]`); t.forEach((s) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; g.appendChild(b); }); return g; };
+    const gs = { o: fill('o', OBJ), v: fill('v', VSH.map((s) => s.t)), p: fill('p', PSH.map((s) => s.t)) };
+    const press = (g: Element, i: number) => g.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    const show = () => { (['a', 'b'] as const).forEach((k) => { const s = (k === 'a' ? VSH[S.v] : PSH[S.p]).k, own = S.own[k === 'a' ? 'v' : 'p']; q1(`[data-l="${k}"]`).textContent = `숫자 ${k}${own ? '' : s ? ` (${s[0]})` : ' (이 코드는 쓰지 않음)'}`; inp(k).disabled = !s && !own; out(k, String(+S[k].toFixed(2))); }); out('d', `${G().n.toLocaleString('ko-KR')}개`); out('l', S.l === 0 ? '가운데' : `${S.l < 0 ? '왼쪽' : '오른쪽'} ${Math.abs(S.l)}도`); };
+    const use = (k: 'v' | 'p', i: number) => {
+      const s = (k === 'v' ? VSH : PSH)[i], n = k === 'v' ? 'a' : 'b'; S[k] = i; S.own[k] = false; press(gs[k], i); code(k).value = typeof s.c === 'string' ? s.c : s.c[S.o];
+      const r = s.k ?? (k === 'v' ? ['', 0, 1, 0.01, 0.2] : ['', 0, 1, 0.01, 0.5]) as Knob, e = inp(n); e.min = String(r[1]); e.max = String(r[2]); e.step = String(r[3]); e.value = String(r[4]); S[n] = r[4]; build(k);
+    };
+    const pick = (o: number) => { S.o = o; press(gs.o, o); [S.yaw, S.pit] = [[0.5, 0.25], [-0.35, 0.12], [0.3, 0.5]][o]; if (!S.own.v) use('v', START[o][0]); if (!S.own.p) use('p', START[o][1]); };
+    let live = false, raf = 0, last = 0;
+    const tick = (now: number) => { raf = 0; S.t += Math.min(0.05, (now - last) / 1000); last = now; draw(now); go(); };
+    const go = () => { if (live && S.play && !raf) raf = requestAnimationFrame(tick); };
+    const kick = () => { cnt = 0; show(); last = performance.now(); draw(); go(); };
+    const each = (g: Element, f: (i: number) => void) => g.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { f(i); kick(); }));
+    each(gs.o, pick); each(gs.v, (i) => use('v', i)); each(gs.p, (i) => use('p', i));
+    let wait = 0;
+    (['v', 'p'] as const).forEach((k) => code(k).addEventListener('input', () => { S.own[k] = true; press(gs[k], -1); clearTimeout(wait); wait = window.setTimeout(() => { build(k); kick(); }, 250); }));
+    root.querySelectorAll<HTMLInputElement>('[data-s]').forEach((e) => e.addEventListener('input', () => { S[e.dataset.s as 'a' | 'b' | 'd' | 'l'] = +e.value; kick(); }));
+    const play = q1<HTMLButtonElement>('[data-play]'), setPlay = (on: boolean) => { S.play = on; play.setAttribute('aria-pressed', String(!on)); play.textContent = on ? '시간 멈추기' : '시간 흐르게 하기'; };
+    play.addEventListener('click', () => { setPlay(!S.play); kick(); });
+    q1('[data-reset]').addEventListener('click', () => { use('v', S.v); use('p', S.p); kick(); });
+    let grab = false;
+    cv.addEventListener('pointerdown', (e) => { grab = true; cv.setPointerCapture(e.pointerId); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((k) => cv.addEventListener(k, () => { grab = false; }));
+    cv.addEventListener('pointermove', (e) => { if (!grab) return; S.yaw -= e.movementX * 0.008; if (S.o !== 0) S.yaw = Math.max(-1.2, Math.min(1.2, S.yaw)); S.pit = Math.max(-0.2, Math.min(1.3, S.pit + e.movementY * 0.006)); draw(); });
+    cv.addEventListener('webglcontextlost', () => { no.textContent = 'GPU가 이 코드를 감당하지 못해 그리기를 멈추었다. 페이지를 새로 고치면 다시 그린다.'; no.hidden = false; cv.style.display = 'none'; });
+    setPlay(S.play); pick(1); show();
+    new ResizeObserver(() => draw()).observe(cv);
+    return { show: (on: boolean) => { live = on; if (on) kick(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } } };
+  };
+  const run = new Map<Element, ReturnType<typeof start>>();
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !run.has(e.target)) run.set(e.target, start(e.target as HTMLElement)); run.get(e.target)?.show(e.isIntersecting); }), { rootMargin: '120px' });
+  document.querySelectorAll('.gpsh').forEach((r) => io.observe(r));
+</script>
