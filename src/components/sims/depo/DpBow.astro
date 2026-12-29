@@ -1,0 +1,42 @@
+---
+// 29장: 막 더미의 남은 힘과 웨이퍼의 휨.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="dpbw-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>막 더미는 웨이퍼를 얼마나 휘게 할까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>쌓은 쌍의 수<output id="dpbw-n-out"></output><input id="dpbw-n" type="range" min="32" max="500" step="4" value="232" /></label>
+      <label>유리막이 미는 힘<output id="dpbw-o-out"></output><input id="dpbw-o" type="range" min="0" max="400" step="10" value="200" /></label>
+      <label>질화막이 당기는 힘<output id="dpbw-i-out"></output><input id="dpbw-i" type="range" min="0" max="400" step="10" value="220" /></label>
+      <label>뒷면 막의 두께<output id="dpbw-k-out"></output><input id="dpbw-k" type="range" min="0" max="600" step="20" value="0" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 240" role="img" aria-label="휜 웨이퍼의 옆모습. 세로를 크게 늘려 그렸다. 점선은 척이 붙잡을 수 있는 한계"><g id="dpbw-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>더미의 두께</span><strong id="dpbw-h"></strong></div>
+      <div><span>지우고 남은 힘</span><strong id="dpbw-z"></strong></div>
+      <div><span>웨이퍼의 휨</span><strong id="dpbw-b"></strong></div>
+      <div><span>척이 붙잡을 수 있나</span><strong id="dpbw-j"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"잘 맞춘 짝"은 두 힘이 10%만 어긋난 경우다. 0.06mm쯤 휜다.</li>
+      <li>"짝이 깨지면"은 질화막만 남은 것처럼 센 쪽이 이긴 경우다. 한계를 훌쩍 넘는다.</li>
+      <li>"500쌍"은 힘이 똑같이 어긋나도 층이 늘어 더 휜다. <strong>휨은 층수에 비례해 자란다.</strong></li>
+      <li>"뒷면에 붙이면"에서 뒷면 막의 두께를 늘렸다 줄여 보자. 너무 두꺼우면 반대로 휜다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">스토니의 식으로 셈했다. 웨이퍼는 지름 300mm, 두께 775µm이고 유리막과 질화막은 한 겹에 21.5nm씩이다. 뒷면 막은 특허에 적힌 "440nm에 약 0.2mm"에 맞추어 730MPa로 당긴다고 놓았다. 0.15mm는 특허들이 목표로 적은 값이다. 가로와 세로의 힘이 다른 경우는 넣지 않았다.</p>
+</div>
+<script>
+  import { mount, T, L, R, C, path, fx, pct } from '../quant/lib';
+  mount('dpbw', ['n', 'o', 'i', 'k'], [['잘 맞춘 짝', [232, 200, 220, 0]], ['짝이 깨지면', [232, 200, 330, 0]], ['500쌍', [500, 200, 230, 0]], ['뒷면에 붙이면', [500, 200, 230, 340]]], (v, set, draw) => {
+    const one = v.n * 21.5e-9, front = (v.i - v.o) * 1e6 * one, back = 730e6 * v.k * 1e-9, net = front - back, bow = ((0.0225 / 2) * 6 * net) / (1.805e11 * 775e-6 * 775e-6) * 1000, ok = Math.abs(bow) <= 0.15, e = Math.max(-95, Math.min(95, bow * 160));
+    let s = ''; const cy = 118, pts = (d: number) => { const p: [number, number][] = []; for (let x = 0; x <= 40; x++) { const u = x / 20 - 1; p.push([90 + x * 11, cy + d / 2 - d * u * u]); } return p; };
+    s += path(pts(24), 'dash') + path(pts(-24), 'dash') + path(pts(e), 'l') + T(540, cy - 6, '점선 사이가', '') + T(540, cy + 12, '붙잡는 범위', '') + T(310, 26, Math.abs(bow) < 0.005 ? '평평하다' : bow > 0 ? '앞면이 오므라든다' : '앞면이 볼록해진다', 'big', 'middle') + T(310, 226, '옆에서 본 웨이퍼 (세로를 크게 늘려 그렸다)', '', 'middle'); draw(s);
+    set('n-out', `${v.n}쌍`); set('o-out', `${v.o}MPa`); set('i-out', `${v.i}MPa`); set('k-out', v.k ? `${v.k}nm` : '없음'); set('h', `${fx(one * 2e6, 1)}µm`); set('z', `${fx(net, 0)}N/m`); set('b', `${fx(Math.abs(bow), 2)}mm`); set('j', ok ? '붙잡는다' : '어렵다');
+  });
+</script>

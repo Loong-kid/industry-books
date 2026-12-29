@@ -1,0 +1,43 @@
+---
+// 30장: 한 장짜리와 화로형 원자층 증착.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="dpbt-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>한 장씩 할까, 백 장씩 할까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>구멍의 종횡비<output id="dpbt-a-out"></output><input id="dpbt-a" type="range" min="0" max="120" step="5" value="70" /></label>
+      <label>막의 두께<output id="dpbt-t-out"></output><input id="dpbt-t" type="range" min="2" max="20" step="1" value="10" /></label>
+      <label>화로에 넣는 장수<output id="dpbt-n-out"></output><input id="dpbt-n" type="range" min="10" max="150" step="10" value="100" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 종횡비, 세로는 웨이퍼 한 장의 장비 값. 한 장짜리는 위로 휘고 화로는 거의 평평하다"><g id="dpbt-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>한 장짜리: 한 장에</span><strong id="dpbt-s"></strong></div>
+      <div><span>화로: 한 장에</span><strong id="dpbt-b"></strong></div>
+      <div><span>더 싼 쪽</span><strong id="dpbt-w"></strong></div>
+      <div><span>바닥까지 채우려면(평평한 곳의)</span><strong id="dpbt-e"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"평평한 막"에서는 한 장짜리가 싸다. 화로는 데우고 식히는 두 시간을 나누어 내야 한다.</li>
+      <li>"깊은 구멍"으로 바꾸자. 한 장짜리의 값만 몇 배로 뛴다. <strong>깊이의 제곱으로 느는 시간을 혼자 감당하기 때문이다.</strong></li>
+      <li>"화로가 비면"을 눌러 보자. 스무 장만 넣고 돌리면 깊은 구멍에서도 화로가 진다. 종류가 많은 논리 칩 공장이 화로를 꺼리는 까닭이다.</li>
+      <li>종횡비를 천천히 올려 두 선이 만나는 곳을 찾아보자. 막이 두꺼울수록 만나는 곳이 왼쪽으로 옮겨 간다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">이 책의 어림: 한 장짜리 자리는 15억 원, 화로는 50억 원이고 다섯 해 동안 85% 돌린다. 한 바퀴에 0.1nm, 비우는 시간은 한 장짜리 2초, 화로 60초다. 드나드는 시간은 1분과 120분. 채우는 시간은 고든의 식을 따르고 종횡비 100에서 기체마다 10초라고 놓았다. 만나는 종횡비는 이 어림에 따라 크게 움직인다.</p>
+</div>
+<script>
+  import { mount, T, L, R, C, path, fx, pct } from '../quant/lib';
+  mount('dpbt', ['a', 't', 'n'], [['평평한 막', [0, 10, 100]], ['깊은 구멍', [70, 10, 100]], ['화로가 비면', [70, 10, 20]]], (v, set, draw) => {
+    const m = 5 * 365.25 * 24 * 60 * 0.85, ex = (a: number) => 1 + 4.75 * a + 1.5 * a * a, fill = (a: number) => (20 * ex(a)) / ex(100), N = v.t * 10, one = (a: number) => (1 + (N * (2 + fill(a))) / 60) * (15e8 / m), many = (a: number) => ((120 + (N * (60 + fill(a))) / 60) / v.n) * (50e8 / m);
+    const top = Math.max(one(120), many(0)) * 1.05, hi = [5000, 10000, 20000, 40000, 80000, 120000].find((h) => h >= top) || 120000, X = (a: number) => 76 + a * 4, Y = (y: number) => 250 - (Math.min(y, hi) / hi) * 222;
+    let s = ''; [0, 0.25, 0.5, 0.75, 1].forEach((g) => { s += L(76, Y(g * hi), 556, Y(g * hi), g ? 'gr' : 'ax') + T(70, Y(g * hi) + 4, `${fx(g * hi, 0)}원`, '', 'end'); }); [0, 20, 40, 60, 80, 100, 120].forEach((a) => { s += T(X(a), 268, `${a}`, '', 'middle'); });
+    const line = (g: (a: number) => number) => { const p: [number, number][] = []; for (let a = 0; a <= 120; a += 2) p.push([X(a), Y(g(a))]); return p; }, S = one(v.a), B = many(v.a);
+    s += path(line(many), 'l2') + path(line(one), 'l') + L(X(v.a), 28, X(v.a), 250, 'dash') + C(X(v.a), Y(B), 6) + C(X(v.a), Y(S), 6).replace('/>', ' style="fill:var(--accent)"/>') + T(560, Y(one(120)) + 4, '한 장짜리', 'big') + T(560, Y(many(120)) + 4, '화로', '') + T(316, 292, '구멍의 종횡비 (깊이를 지름으로 나눈 값)', '', 'middle'); draw(s);
+    set('a-out', v.a ? `${v.a}` : '평평함'); set('t-out', `${v.t}nm`); set('n-out', `${v.n}장`); set('s', `${fx(Math.round(S / 100) * 100, 0)}원`); set('b', `${fx(Math.round(B / 100) * 100, 0)}원`); set('w', S < B ? '한 장짜리' : '화로'); set('e', `${fx(ex(v.a), 0)}배`);
+  });
+</script>

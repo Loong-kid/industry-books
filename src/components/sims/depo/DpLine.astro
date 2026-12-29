@@ -1,0 +1,42 @@
+---
+// 19장: 선폭과 저항, 보호막의 몫.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="dpln-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>구리가 지는 선폭은 어디일까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>선의 폭<output id="dpln-w-out"></output><input id="dpln-w" type="range" min="8" max="100" step="1" value="14" /></label>
+      <label>보호막(한쪽)<output id="dpln-b-out"></output><input id="dpln-b" type="range" min="0" max="4" step="0.5" value="2" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 선폭, 세로는 선 전체로 본 비저항. 선이 가늘어지면 구리의 선이 가파르게 올라 루테늄, 몰리브데넘과 만난다"><g id="dpln-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>구리 선의 비저항</span><strong id="dpln-c"></strong></div>
+      <div><span>루테늄(보호막 없이)</span><strong id="dpln-r"></strong></div>
+      <div><span>몰리브데넘(보호막 없이)</span><strong id="dpln-m"></strong></div>
+      <div><span>단면에서 구리의 몫</span><strong id="dpln-k"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"굵은 선"에서는 구리가 루테늄보다 세 배쯤 낫다. 바꿀 까닭이 없다.</li>
+      <li>"아주 가는 선"으로 가면 순위가 뒤집힌다. 구리가 나빠진 것이지 다른 금속이 좋아진 것이 아니다.</li>
+      <li>"보호막을 절반으로"를 눌러 보자. 같은 14nm에서 구리가 다시 앞선다. <strong>보호막 1nm가 금속의 종류만큼 중요하다.</strong> 회사들이 보호막 얇게 만들기에 매달리는 까닭이다.</li>
+      <li>선폭을 움직여 두 선이 만나는 곳을 찾아보자. 보호막이 두꺼울수록 만나는 곳이 굵은 쪽으로 옮겨 간다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 비저항 = 덩어리의 값 × (1 + 전자가 달리는 거리 ÷ 금속의 폭)으로 놓고, 보호막은 전기가 통하지 않는다고 보았다. 덩어리의 값과 달리는 거리는 구리 1.7과 39nm, 루테늄 7.1과 6.6nm, 몰리브데넘 5.3과 11nm다. 결정 경계의 영향과 선의 높이는 넣지 않아 만나는 폭은 실제와 몇 nm 다를 수 있다.</p>
+</div>
+<script>
+  import { mount, T, L, R, C, path, fx, pct } from '../quant/lib';
+  mount('dpln', ['w', 'b'], [['굵은 선', [80, 2]], ['가는 선', [20, 2]], ['아주 가는 선', [12, 2]], ['보호막을 절반으로', [14, 1]]], (v, set, draw) => {
+    const cu = (w: number) => { const k = w - 2 * v.b; return k <= 0.5 ? 999 : (1.7 * (1 + 39 / k) * w) / k; }, ru = (w: number) => 7.1 * (1 + 6.6 / w), mo = (w: number) => 5.3 * (1 + 11 / w), X = (w: number) => 60 + (Math.log(w / 8) / Math.log(12.5)) * 460, Y = (y: number) => 250 - (Math.min(y, 26) / 25) * 222;
+    let s = ''; [0, 5, 10, 15, 20, 25].forEach((g) => { s += L(60, Y(g), 524, Y(g), g ? 'gr' : 'ax') + T(54, Y(g) + 4, `${g}`, '', 'end'); }); [8, 10, 15, 20, 30, 50, 100].forEach((w) => { s += T(X(w), 268, `${w}nm`, '', 'middle'); });
+    const line = (g: (w: number) => number) => { const p: [number, number][] = []; for (let w = 8; w <= 100.01; w *= 1.03) if (g(w) <= 25.5) p.push([X(w), Y(g(w))]); return p; };
+    s += path(line(ru), 'dash') + path(line(mo), 'l2') + path(line(cu), 'l') + T(530, Y(ru(100)) + 0, '루테늄', '') + T(530, Y(mo(100)) + 6, '몰리브데넘', '') + T(530, Y(cu(100)) + 4, '구리', 'big');
+    s += L(X(v.w), 28, X(v.w), 250, 'dash') + C(X(v.w), Y(ru(v.w)), 4, 'dot2') + C(X(v.w), Y(mo(v.w)), 5) + C(X(v.w), Y(cu(v.w)), 6).replace('/>', ' style="fill:var(--accent)"/>') + T(290, 292, '선의 폭 (세로는 비저항, µΩ·cm)', '', 'middle'); draw(s);
+    set('w-out', `${v.w}nm`); set('b-out', v.b ? `${fx(v.b, 1)}nm` : '없음'); set('c', cu(v.w) > 200 ? '아주 큼' : fx(cu(v.w), 1)); set('r', fx(ru(v.w), 1)); set('m', fx(mo(v.w), 1)); set('k', pct(Math.max(0, (v.w - 2 * v.b) / v.w) * 100, 0));
+  });
+</script>

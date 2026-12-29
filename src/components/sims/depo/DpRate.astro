@@ -1,0 +1,40 @@
+---
+// 7장: 표면이 정하는 속도와 기체가 정하는 속도.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="dprt-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>온도에 민감한가, 기체에 민감한가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>웨이퍼 온도<output id="dprt-t-out"></output><input id="dprt-t" type="range" min="520" max="900" step="5" value="620" /></label>
+      <label>기체를 나르는 힘<output id="dprt-s-out"></output><input id="dprt-s" type="range" min="10" max="1000" step="10" value="30" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 온도, 세로는 증착 속도. 낮은 온도에서는 가파르게 오르다가 높은 온도에서 평평해진다"><g id="dprt-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>1분에 쌓이는 두께</span><strong id="dprt-r"></strong></div>
+      <div><span>온도가 5도 높은 웨이퍼</span><strong id="dprt-a"></strong></div>
+      <div><span>기체가 20% 모자란 자리</span><strong id="dprt-b"></strong></div>
+      <div><span>속도를 정하는 쪽</span><strong id="dprt-w"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"저압 화로"에서 시작하자. 온도 5도의 차이는 10%가 넘는데 기체가 20% 모자라도 두께가 거의 그대로다. <strong>웨이퍼를 빽빽이 세워도 되는 까닭</strong>이다.</li>
+      <li>온도를 그대로 두고 "대기압 판"으로 바꾸자. 나르는 힘이 약해지면 기체의 많고 적음이 두께에 나타나기 시작한다.</li>
+      <li>"뜨겁게 한 장씩"은 거꾸로다. 온도가 조금 달라도 괜찮은 대신, 기체가 20% 모자라면 두께도 20% 가까이 준다. 샤워기처럼 고르게 뿌려야 한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 표면의 반응은 온도에 따라 지수로 빨라지고(활성화 에너지 1.6전자볼트, 620℃에서 1분에 10nm), 나르는 힘은 온도와 상관없다고 놓았다. 전체 속도는 둘을 저항처럼 이어 셈했다. 실제 값은 기체와 압력, 방의 모양에 따라 다르다.</p>
+</div>
+<script>
+  import { mount, T, L, R, C, path, fx, pct } from '../quant/lib';
+  mount('dprt', ['t', 's'], [['저압 화로', [620, 1000]], ['대기압 판', [620, 30]], ['뜨겁게 한 장씩', [850, 200]]], (v, set, draw) => {
+    const ks = (t: number) => 10 * Math.exp((-1.6 / 8.617e-5) * (1 / (t + 273) - 1 / 893)), r = (t: number, s: number) => 1 / (1 / ks(t) + 1 / s), X = (t: number) => 66 + ((t - 520) / 380) * 520, Y = (y: number) => 252 - (Math.log10(Math.max(0.1, y)) + 1) * 54;
+    let s = ''; [0.1, 1, 10, 100, 1000].forEach((g) => { s += L(66, Y(g), 590, Y(g), g === 0.1 ? 'ax' : 'gr') + T(60, Y(g) + 4, `${g}nm`, '', 'end'); }); [550, 600, 650, 700, 750, 800, 850].forEach((t) => { s += T(X(t), 270, `${t}℃`, '', 'middle'); });
+    const line = (g: (t: number) => number) => { const p: [number, number][] = []; for (let t = 520; t <= 900; t += 5) if (g(t) <= 1400) p.push([X(t), Y(g(t))]); return p; }, now = r(v.t, v.s), surf = ks(v.t) < v.s, right = v.t > 760;
+    s += path(line(ks), 'dash') + path(line(() => v.s), 'dash') + path(line((t) => r(t, v.s)), 'l') + T(X(535), Y(v.s) - 7, '기체를 나르는 힘', '') + C(X(v.t), Y(now), 6) + T(X(v.t) + (right ? -10 : 10), Y(now) + 22, `1분에 ${fx(now, now < 10 ? 1 : 0)}nm`, 'big', right ? 'end' : 'start') + T(328, 293, '웨이퍼 온도 (비스듬한 점선은 표면의 반응)', '', 'middle'); draw(s);
+    const a = (r(v.t + 5, v.s) / now - 1) * 100, b = (r(v.t, v.s * 0.8) / now - 1) * 100; set('t-out', `${v.t}℃`); set('s-out', `1분에 ${fx(v.s, 0)}nm어치`); set('r', `${fx(now, 1)}nm`); set('a', `+${pct(a, 1)}`); set('b', pct(b, 1)); set('w', surf ? '표면의 반응' : '나르는 기체');
+  });
+</script>

@@ -1,0 +1,43 @@
+---
+// 40장: 막 더미의 계산서.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="dply-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>막 한 쌍의 값</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>쌍의 수<output id="dply-p-out"></output><input id="dply-p" type="range" min="64" max="500" step="4" value="232" /></label>
+      <label>한 쌍의 두께<output id="dply-h-out"></output><input id="dply-h" type="range" min="20" max="60" step="0.5" value="43" /></label>
+      <label>쌓는 속도(1분)<output id="dply-r-out"></output><input id="dply-r" type="range" min="100" max="1000" step="50" value="300" /></label>
+      <label>기체를 바꾸는 시간<output id="dply-g-out"></output><input id="dply-g" type="range" min="1" max="10" step="0.5" value="3" /></label>
+      <label>자리 하나의 값<output id="dply-c-out"></output><input id="dply-c" type="range" min="5" max="40" step="1" value="15" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 170" role="img" aria-label="웨이퍼 한 장에 드는 값을 쌓는 시간, 바꾸는 시간, 전기, 재료와 부품으로 나눈 막대"><g id="dply-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>웨이퍼 한 장</span><strong id="dply-s"></strong></div>
+      <div><span>막 한 쌍</span><strong id="dply-o"></strong></div>
+      <div><span>1nm</span><strong id="dply-n"></strong></div>
+      <div><span>걸리는 시간</span><strong id="dply-m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"232쌍"이 본문의 계산서다.</li>
+      <li>"두께는 그대로, 층만 두 배"를 보자. 쌓는 시간은 같은데 바꾸는 시간이 두 배가 된다. 비트는 두 배, 값은 1.3배다.</li>
+      <li>"두 배 빠른 증착"과 "두 배 빠른 교체"를 견주자. <strong>쌓는 속도만 올려서는 절반도 줄지 않는다.</strong></li>
+      <li>"싸지만 느린 기계"는 값이 20% 싸고 쌓는 일과 바꾸는 일이 모두 20% 느린 기계다. 본문의 계산서와 거의 같은 값이 나온다. 39장의 물음에 대한 답이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">이 책의 어림: 다섯 해 동안 85% 돌리고, 전기는 20kW에 1kWh당 180원이다. 재료와 청소와 부품은 10µm에 1만 5천 원으로 놓고 두께에 비례해 늘렸다. 자리의 값과 재료 값은 근거가 약하다. 믿을 만한 숫자를 얻으면 바꾸어 넣자.</p>
+</div>
+<script>
+  import { mount, T, L, R, C, path, fx, pct } from '../quant/lib';
+  mount('dply', ['p', 'h', 'r', 'g', 'c'], [['232쌍', [232, 43, 300, 3, 15]], ['두께는 그대로, 층만 두 배', [464, 21.5, 300, 3, 15]], ['두 배 빠른 증착', [232, 43, 600, 3, 15]], ['두 배 빠른 교체', [232, 43, 300, 1.5, 15]], ['싸지만 느린 기계', [232, 43, 250, 3.5, 12]]], (v, set, draw) => {
+    const nm = v.p * v.h, w = (v.c * 1e8) / (5 * 365.25 * 24 * 60 * 0.85), a = nm / v.r, b = (v.p * 2 * v.g) / 60, part = [a * w, b * w, ((20 * (a + b)) / 60) * 180, (nm / 10000) * 15000], sum = part.reduce((x, y) => x + y, 0), name = ['쌓는 시간', '바꾸는 시간', '전기', '재료 · 부품'], cls = ['key', 'hotb', 'key', 'hotb'], hi = [80000, 160000, 320000, 640000, 1600000].find((q) => q >= sum) || 1600000;
+    let s = '', x = 20; part.forEach((q, i) => { const W = (q / hi) * 580; s += R(x, 50, W, 46, cls[i]); if (W > 62) s += T(x + W / 2, 78, name[i], '', 'middle'); x += W; });
+    part.forEach((q, i) => { s += T(20 + i * 150, 130, name[i], '') + T(20 + i * 150, 150, `${fx(Math.round(q / 100) * 100, 0)}원`, 'big'); }); s += T(20, 32, `웨이퍼 한 장에 ${fx(Math.round(sum / 1000) / 10, 1)}만 원`, 'big'); draw(s);
+    set('p-out', `${v.p}쌍`); set('h-out', `${fx(v.h, v.h % 1 ? 1 : 0)}nm`); set('r-out', `${v.r}nm`); set('g-out', `${fx(v.g, 1)}초`); set('c-out', `${v.c}억 원`); set('s', `${fx(Math.round(sum / 1000) / 10, 1)}만 원`); set('o', `${fx(sum / v.p, 0)}원`); set('n', `${fx(sum / nm, 1)}원`); set('m', `${fx(a + b, 0)}분`);
+  });
+</script>
