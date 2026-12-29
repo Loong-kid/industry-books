@@ -20,7 +20,7 @@ export interface Book {
   shelf: string;     // 서가 첫 화면에서 묶는 칸 (예: '핵공학')
   z?: number;        // 원소 책이면 원자번호. 서가에서 이 순서로 놓는다
   sym?: string;      // 원소 기호
-  sub?: string;      // 서가 칸 안의 소분류 (예: '희토류')
+  sub?: string;      // 서가 칸 안의 소분류 (예: '희토류', '설비')
   overview?: string; // 칸 전체의 바탕 책이면 이름표 (예: '광물 개요'). 카드 제목 위에 작게 보인다
   title: string;
   subtitle: string;
@@ -739,6 +739,7 @@ export const books: Book[] = [
   {
     id: 'litho',
     shelf: '반도체',
+    sub: '설비',
     title: '노광기의 역사',
     subtitle: '현미경을 거꾸로 댄 사진에서 고NA EUV까지, 그리고 그 앞에 끼우는 빈 판 블랭크마스크의 70년',
     lede:
@@ -777,6 +778,7 @@ export const books: Book[] = [
   {
     id: 'etch',
     shelf: '반도체',
+    sub: '설비',
     title: '식각 장비의 역사',
     subtitle: '감광액을 태우던 석영 통에서 원자 한 겹씩 깎는 기계까지, 칩을 깎는 회사들의 60년',
     lede:
@@ -854,6 +856,7 @@ export const books: Book[] = [
   {
     id: 'dram',
     shelf: '반도체',
+    sub: 'Application',
     title: 'D램과 HBM의 역사',
     subtitle: '1킬로비트에서 16단 HBM까지, 줄이다가 쌓게 된 기억의 55년',
     lede:
@@ -898,6 +901,7 @@ export const books: Book[] = [
   {
     id: 'cpu',
     shelf: '반도체',
+    sub: 'Application',
     title: 'CPU와 모바일 AP의 역사',
     subtitle: '4004에서 2나노 스마트폰 칩까지, 명령어를 읽는 칩 55년',
     lede:
@@ -943,6 +947,7 @@ export const books: Book[] = [
   {
     id: 'gpu',
     shelf: '반도체',
+    sub: 'Application',
     title: 'GPU의 역사',
     subtitle: '그래픽 가속기에서 AI 공장까지, 병렬 칩 30년',
     lede:
@@ -982,6 +987,7 @@ export const books: Book[] = [
   {
     id: 'accel',
     shelf: '반도체',
+    sub: 'Application',
     title: 'AI 가속기',
     subtitle: '구글 TPU에서 맞춤형 칩까지, GPU가 아닌 길 10년',
     lede:
@@ -1021,6 +1027,7 @@ export const books: Book[] = [
   {
     id: 'network',
     shelf: '반도체',
+    sub: 'Application',
     title: '네트워크 칩',
     subtitle: '이더넷 케이블 한 가닥에서 GPU 10만 개의 그물까지, 데이터를 나르는 칩 50년',
     lede:
@@ -1059,6 +1066,7 @@ export const books: Book[] = [
   {
     id: 'wireless',
     shelf: '반도체',
+    sub: 'Application',
     title: '무선 통신 칩',
     subtitle: '와이파이에서 5G 기지국과 위성까지, 모자란 전파를 계산으로 바꾼 칩 60년',
     lede:
@@ -1098,6 +1106,7 @@ export const books: Book[] = [
   {
     id: 'autochip',
     shelf: '반도체',
+    sub: 'Application',
     title: '자동차 칩과 MCU',
     subtitle: '창문을 올리는 10센트 칩에서 스스로 달리는 두뇌까지, 차를 움직이는 작은 컴퓨터 50년',
     lede:
@@ -1137,6 +1146,7 @@ export const books: Book[] = [
   {
     id: 'analog',
     shelf: '반도체',
+    sub: 'Application',
     title: '아날로그와 전력관리 칩',
     subtitle: '밥 와이들러의 증폭기에서 GPU 심장의 1,000암페어까지, 작아지지 않는 칩 60년',
     lede:
@@ -1175,6 +1185,7 @@ export const books: Book[] = [
   {
     id: 'storage',
     shelf: '반도체',
+    sub: 'Application',
     title: 'HDD와 낸드의 역사',
     subtitle: '자기 원판에서 400층 낸드까지, 저장장치 70년',
     lede:
