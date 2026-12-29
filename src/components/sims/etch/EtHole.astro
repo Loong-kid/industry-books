@@ -1,0 +1,44 @@
+---
+// 39장: 구멍 하나의 값.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="etho-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>구멍 하나의 값</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>방 하나의 값<output id="etho-c-out"></output><input id="etho-c" type="range" min="5" max="100" step="5" value="30" /></label>
+      <label>깎는 시간<output id="etho-t-out"></output><input id="etho-t" type="range" min="3" max="120" step="1" value="33" /></label>
+      <label>방이 쓰는 전력<output id="etho-p-out"></output><input id="etho-p" type="range" min="10" max="100" step="5" value="40" /></label>
+      <label>부품과 가스(한 장에)<output id="etho-g-out"></output><input id="etho-g" type="range" min="0" max="10" step="0.5" value="2.5" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 200" role="img" aria-label="웨이퍼 한 장의 값을 방, 전기, 부품과 가스로 나눈 막대. 기준 계산서와 나란히 견준다"><g id="etho-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>웨이퍼 한 장</span><strong id="etho-w"></strong></div>
+      <div><span>1원으로 파는 구멍</span><strong id="etho-n"></strong></div>
+      <div><span>1TB SSD의 구멍 모두</span><strong id="etho-s"></strong></div>
+      <div><span>한 달 10만 장에 필요한 방</span><strong id="etho-m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"기준"에서 전력을 두 배로 올려 보자. 합계는 6%도 오르지 않는다. 전기를 더 써서라도 빨라지면 이득이라는 뜻이다.</li>
+      <li>"저온 식각"은 방의 값이 1.5배인데도 한 장의 값이 싸다. 방의 수는 절반 아래로 준다. <strong>장비 회사는 덜 팔고, 칩 회사는 바닥을 아낀다.</strong></li>
+      <li>"저온 식각"에서 방의 값을 계속 올려 기준과 같아지는 곳을 찾아보자. 그 근처가 장비 회사가 부를 수 있는 값의 위쪽 끝이다.</li>
+      <li>"1µm만 팔 때"는 웨이퍼를 갈아 넣는 4분이 깎는 시간보다 길다. 얕은 식각에서는 로봇이 느린 장비가 진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 방을 다섯 해 동안 85% 돌리고, 웨이퍼마다 갈아 넣고 씻는 데 4분, 전기는 1kWh에 180원, 구멍은 웨이퍼 한 장에 1조 5천억 개, 1TB에 115억 개(232층, 셀당 3비트)로 놓았다. 방의 값과 부품, 가스 값은 이 책이 둔 어림이다. 사람, 건물, 가림막, 검사는 뺐다.</p>
+</div>
+<script>
+  import { mount, T, R, L, fx } from '../quant/lib';
+  const M = 5 * 365 * 24 * 60 * 0.85, w = (x: number) => (x >= 1e4 ? `${fx(x / 1e4, 1)}만 원` : `${(Math.round(x / 100) * 100).toLocaleString('ko-KR')}원`);
+  const parts = (c: number, t: number, p: number, g: number) => [((c * 1e8) / M) * (t + 4), ((p * (t + 4)) / 60) * 180, g * 1e4], B = parts(30, 33, 40, 2.5);
+  mount('etho', ['c', 't', 'p', 'g'], [['기준', [30, 33, 40, 2.5]], ['저온 식각', [45, 13, 40, 2.5]], ['두 배로 깊게', [30, 100, 40, 7]], ['1µm만 팔 때', [30, 3, 40, 0.5]]], (v, set, draw) => {
+    const a = parts(v.c, v.t, v.p, v.g), sum = a[0] + a[1] + a[2], bs = B[0] + B[1] + B[2], hi = Math.max(sum, bs) * 1.05, K = 470 / hi; let s = '';
+    ([['기준', B, bs, 34], ['지금', a, sum, 104]] as [string, number[], number, number][]).forEach(([n, q, tot, y]) => { let x = 60; s += T(52, y + 25, n, 'b', 'end'); q.forEach((z, i) => { s += R(x, y, z * K, 38, ['key', 'dim', 'hotb'][i]); if (i !== 1 && z * K > 62) s += T(x + (z * K) / 2, y + 24, i ? '부품 · 가스' : '방', '', 'middle'); x += z * K; }); s += T(x + 8, y + 24, w(tot), 'big'); });
+    s += L(60, 24, 60, 152, 'ax') + T(60, 180, '파랑: 방의 값') + T(180, 180, '회색: 전기') + T(280, 180, '주황: 부품과 가스', 'hot'); draw(s);
+    const per = 1.5e12 / sum; set('c-out', `${v.c}억 원`); set('t-out', `${v.t}분`); set('p-out', `${v.p}kW`); set('g-out', w(v.g * 1e4)); set('w', w(sum)); set('n', per >= 1e8 ? `${fx(per / 1e8, 1)}억 개` : `${(+(per / 1e4).toPrecision(2)).toLocaleString('ko-KR')}만 개`); set('s', `${(+(1.15e10 / per).toPrecision(2)).toLocaleString('ko-KR')}원`); set('m', `${Math.ceil((1e5 * (v.t + 4)) / (M / 60)).toLocaleString('ko-KR')}개`);
+  });
+</script>

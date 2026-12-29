@@ -1,0 +1,43 @@
+---
+// 24장: 깊이와 식각 시간, 단을 나누었을 때.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="etde-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>한 번에 팔까, 나누어 팔까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>모두 파야 할 깊이<output id="etde-z-out"></output><input id="etde-z" type="range" min="1" max="30" step="0.5" value="10" /></label>
+      <label>구멍의 지름<output id="etde-d-out"></output><input id="etde-d" type="range" min="50" max="200" step="5" value="100" /></label>
+      <label>몇 단으로 나눌까<output id="etde-n-out"></output><input id="etde-n" type="range" min="1" max="4" step="1" value="1" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 깊이, 세로는 식각 시간. 한 번에 팔 때는 위로 휘고 나누어 팔면 낮아진다"><g id="etde-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>한 단의 종횡비</span><strong id="etde-a"></strong></div>
+      <div><span>식각 시간의 합</span><strong id="etde-t"></strong></div>
+      <div><span>한 번에 팔 때와 견주면</span><strong id="etde-r"></strong></div>
+      <div><span>바닥에서의 속도(처음의)</span><strong id="etde-e"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"10µm 한 번에"가 도쿄일렉트론이 발표한 33분이다. 깊이만 20µm로 올려 보자. 두 배가 아니라 세 배가 된다.</li>
+      <li>"20µm를 두 단으로"와 견주자. 한 번에 팔 때보다 33분쯤 번다. 대신 노광, 맞추기, 막 쌓기를 한 벌 더 해야 한다.</li>
+      <li>단을 셋, 넷으로 늘려 보자. <strong>처음 나눌 때 가장 많이 벌고 그 뒤로는 덜 번다.</strong> 단마다 드는 다른 공정은 똑같이 느니 끝없이 나눌 수 없다.</li>
+      <li>"가는 구멍"에서 지름을 다시 100nm로 넓혀 보자. 층을 올리면서 구멍까지 줄이는 일이 얼마나 비싼지 보인다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 바닥의 속도가 처음 속도(1분에 0.6µm) ÷ (1 + 0.02 × 종횡비)라고 놓고 시간을 더했다. 숫자 둘은 이 책이 "지름 100nm, 깊이 10µm에 33분"이라는 발표에 맞춘 것이다. 가림막의 두께, 웨이퍼를 갈아 넣는 시간, 단을 나눌 때 더 드는 공정은 넣지 않았다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx, pct } from '../quant/lib';
+  mount('etde', ['z', 'd', 'n'], [['10µm 한 번에', [10, 100, 1]], ['20µm 한 번에', [20, 100, 1]], ['20µm를 두 단으로', [20, 100, 2]], ['가는 구멍', [20, 60, 2]]], (v, set, draw) => {
+    const d = v.d / 1000, one = (z: number) => (z + (0.02 * z * z) / (2 * d)) / 0.6, f = (z: number, n: number) => n * one(z / n), top = Math.max(60, f(v.z, 1) * 1.15), hi = [60, 120, 240, 480, 960].find((h) => h >= top)!, X = (z: number) => 66 + z * 17.7, Y = (t: number) => 250 - (t / hi) * 222;
+    let s = ''; [0, 0.25, 0.5, 0.75, 1].forEach((g) => { s += L(66, Y(g * hi), 597, Y(g * hi), g ? 'gr' : 'ax') + T(60, Y(g * hi) + 4, `${g * hi}분`, '', 'end'); }); [0, 5, 10, 15, 20, 25, 30].forEach((z) => { s += T(X(z), 268, `${z}µm`, '', 'middle'); });
+    const line = (n: number) => { const p: [number, number][] = []; for (let z = 0; z <= 30; z += 0.5) { const t = f(z, n); if (t <= hi) p.push([X(z), Y(t)]); } return p; }, t1 = f(v.z, 1), t = f(v.z, v.n);
+    s += path(line(1), v.n > 1 ? 'dash' : 'l') + (v.n > 1 ? path(line(v.n)) + L(X(v.z), Y(t1), X(v.z), Y(t), 'dash') + C(X(v.z), Y(t1), 5, 'dot2') + T(X(v.z) - 10, Y(t1) - 6, `한 번에 ${fx(t1, 0)}분`, '', 'end') : '');
+    const right = v.z > 20; s += C(X(v.z), Y(t), 6) + T(X(v.z) + (right ? -10 : 10), Y(t) + 22, `${v.n > 1 ? `${v.n}단으로 ` : ''}${fx(t, 0)}분`, 'big', right ? 'end' : 'start') + T(332, 292, '모두 파야 할 깊이', '', 'middle'); draw(s);
+    const ar = v.z / v.n / d; set('z-out', `${fx(v.z, 1)}µm`); set('d-out', `${v.d}nm`); set('n-out', v.n === 1 ? '한 번에' : `${v.n}단`); set('a', fx(ar, 0)); set('t', `${fx(t, t < 100 ? 1 : 0)}분`); set('r', v.n === 1 ? '같음' : `${fx(t1 - t, 0)}분 짧음`); set('e', pct(100 / (1 + 0.02 * ar), 0));
+  });
+</script>

@@ -1,0 +1,42 @@
+---
+// 7장: 이온과 중성 조각 가운데 모자란 쪽이 식각 속도를 정한다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="etsy-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>이온과 기체, 어느 쪽이 모자란가</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>이온의 양<output id="etsy-i-out"></output><input id="etsy-i" type="range" min="10" max="400" step="10" value="100" /></label>
+      <label>입구로 들어오는 중성 조각의 양<output id="etsy-n-out"></output><input id="etsy-n" type="range" min="100" max="4000" step="100" value="1000" /></label>
+      <label>지금까지 판 깊이(지름의 몇 배)<output id="etsy-a-out"></output><input id="etsy-a" type="range" min="0" max="100" step="1" value="0" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 구멍의 깊이를 지름으로 나눈 값, 세로는 바닥이 깎이는 속도. 이온의 한계와 기체의 한계를 점선으로 보인다"><g id="etsy-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>바닥에 닿는 중성 조각</span><strong id="etsy-b"></strong></div>
+      <div><span>모자란 쪽</span><strong id="etsy-w"></strong></div>
+      <div><span>이온만 두 배로 늘리면</span><strong id="etsy-x"></strong></div>
+      <div><span>기체만 두 배로 늘리면</span><strong id="etsy-y"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"평평한 표면"에서는 기체가 남아돈다. 기체를 두 배로 늘려도 5%밖에 빨라지지 않는다.</li>
+      <li>"깊은 구멍"은 이온도 기체도 그대로인데 답이 뒤집힌다. <strong>이제 이온을 늘리는 것은 거의 쓸모가 없고 기체가 발목을 잡는다.</strong></li>
+      <li>"깊은 구멍"에서 기체를 끝까지 올려 보자. 네 배를 넣어도 평평한 표면의 속도를 되찾지 못한다. 넣는 양보다 바닥까지 나르는 길이 문제다. 26장의 저온 식각이 푸는 것이 이것이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 단순 모델: 속도는 이온이 정하는 한계와 기체가 정하는 한계의 역수를 더해 뒤집은 값이다. 바닥에 닿는 기체는 긴 관의 통과 확률 1 ÷ (1 + 0.75 × 종횡비)로 어림했고, 이온은 모두 바닥까지 온다고 보았다. 양은 서로 견주는 눈금이라 단위가 없다. 실제로는 이온도 일부가 벽에 걸린다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, pct } from '../quant/lib';
+  mount('etsy', ['i', 'n', 'a'], [['평평한 표면', [100, 1000, 0]], ['얕은 구멍', [100, 1000, 10]], ['깊은 구멍', [100, 1000, 100]], ['깊은 구멍, 기체 네 배', [100, 4000, 100]]], (v, set, draw) => {
+    const k = (a: number) => 1 / (1 + 0.75 * a), f = (i: number, n: number, a: number) => (i * n * k(a)) / (i + n * k(a)), X = (a: number) => 62 + a * 5.36, top = 400, Y = (y: number) => 250 - (Math.min(y, top) / top) * 222;
+    let s = ''; [0, 100, 200, 300, 400].forEach((g) => { s += L(62, Y(g), 598, Y(g), g ? 'gr' : 'ax') + T(56, Y(g) + 4, String(g), '', 'end'); }); [0, 25, 50, 75, 100].forEach((a) => { s += T(X(a), 268, a ? `${a}배` : '표면', '', 'middle'); });
+    const line = (g: (a: number) => number) => Array.from({ length: 101 }, (_, a) => [X(a), Y(g(a))] as [number, number]);
+    s += path(line(() => v.i), 'dash') + path(line((a) => v.n * k(a)), 'l2') + path(line((a) => f(v.i, v.n, a))) + T(596, Y(v.i) - 7, '이온이 정하는 한계', '', 'end') + T(X(1) + 6, 20, '주황: 기체가 정하는 한계', 'hot');
+    const r = f(v.i, v.n, v.a), right = v.a > 60; s += C(X(v.a), Y(r), 6) + T(X(v.a) + (right ? -10 : 10), Y(r) + (r > v.i * 0.6 ? 34 : -12), `속도 ${Math.round(r)}`, 'big', right ? 'end' : 'start') + T(330, 292, '판 깊이 ÷ 지름', '', 'middle'); draw(s);
+    const g = (x: number) => `${pct((x / r - 1) * 100, 0)} 빨라짐`; set('i-out', String(v.i)); set('n-out', String(v.n)); set('a-out', v.a ? `${v.a}배` : '표면'); set('b', pct(k(v.a) * 100, k(v.a) < 0.1 ? 1 : 0)); set('w', v.n * k(v.a) > v.i ? '이온' : '기체'); set('x', g(f(v.i * 2, v.n, v.a))); set('y', g(f(v.i, v.n * 2, v.a)));
+  });
+</script>
