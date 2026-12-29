@@ -1,0 +1,78 @@
+---
+// GPU의 역사의 그림. 파랑 = 기준, 주황 = 눈여겨볼 곳, 회색 = 배경. 색만으로 가르지 않고 글자를 함께 단다.
+interface Props { mode: 'cells' | 'trip' | 'sum' | 'sparse' }
+const { mode } = Astro.props;
+const f = (x: number) => (Math.round(x * 10) / 10).toString();
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 4) => `<rect class="${c}" x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${rx}"/>`;
+const T = (x: number, y: number, t: string, c = '', a = 'middle') => `<text class="${c}" x="${f(x)}" y="${f(y)}" text-anchor="${a}">${t}</text>`;
+const arrow = (x1: number, y1: number, x2: number, y2: number, hot = false) => {
+  const a = Math.atan2(y2 - y1, x2 - x1), q = (s: number) => `${f(x2 - 8 * Math.cos(a + 0.42 * s))} ${f(y2 - 8 * Math.sin(a + 0.42 * s))}`;
+  return `<line class="${hot ? 'hl' : 'al'}" x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"/><path class="${hot ? 'hf' : 'af'}" d="M${f(x2)} ${f(y2)} L${q(1)} L${q(-1)} Z"/>`;
+};
+let svg = '', vb = '', aria = '', cap = '';
+if (mode === 'cells') {
+  vb = '0 0 640 274'; aria = '칸 10개를 스레드 4개짜리 블록 3개가 나누어 맡는 모습. 2번 블록의 1번 스레드는 9번 칸을 맡고, 남은 스레드 두 개는 할 일이 없다';
+  const W = 46, X = (i: number) => 44 + i * W;
+  svg += T(20, 20, '한 번에 띄운 블록 전체(그리드)', 'sm', 'start');
+  for (let b = 0; b < 3; b++) {
+    svg += R(X(b * 4) - 4, 32, W * 4 - 2, 84, 'box', 8) + T(X(b * 4) + W * 2 - 5, 51, `블록 ${b}`, 'b');
+    for (let t = 0; t < 4; t++) { const i = b * 4 + t, k = i === 9 ? 'hot' : i > 9 ? 'off' : 'key'; svg += R(X(i) + 1, 62, W - 12, 42, k) + T(X(i) + (W - 10) / 2, 80, '스레드', 'xs') + T(X(i) + (W - 10) / 2, 97, String(t), 'b'); if (i < 10) svg += arrow(X(i) + (W - 10) / 2, 108, X(i) + (W - 10) / 2, 142, i === 9); }
+  }
+  ['a', 'b', 'c'].forEach((n, r) => { svg += T(26, 165 + r * 30, n, 'b'); for (let i = 0; i < 10; i++) svg += R(X(i) - 3, 147 + r * 30, W - 4, 26, i === 9 ? 'hot' : r === 2 ? 'key' : 'cell', 2) + T(X(i) + (W - 10) / 2, 165 + r * 30, r === 2 ? 'a+b' : `${n}[${i}]`, 'xs'); });
+  svg += T(X(10) + W - 6, 161, '맡을 칸이', 'sm') + T(X(10) + W - 6, 179, '없어 쉰다', 'sm');
+  svg += T(320, 262, '블록 2의 스레드 1  →  2 × 4 + 1 = 9번 칸', 'hott');
+  cap = '모두 같은 코드를 돌린다. 다른 것은 번호뿐이고, 번호가 맡을 칸을 정한다.';
+} else if (mode === 'trip') {
+  vb = '0 0 640 296'; aria = 'CPU 쪽 메모리와 GPU 쪽 메모리를 오가는 네 단계. 자리 잡기, 보내기, 커널 띄우기, 가져오기';
+  svg += R(12, 34, 200, 236, 'box', 8) + T(112, 24, 'CPU 쪽', 'b') + R(428, 34, 200, 236, 'box', 8) + T(528, 24, 'GPU 쪽(그래픽 카드)', 'b');
+  svg += R(28, 50, 168, 66, 'cell') + T(112, 78, 'CPU', 'b') + T(112, 98, '일을 시키는 쪽', 'sm') + R(28, 172, 168, 82, 'cell') + T(112, 192, '본체 메모리', 'b') + ['a', 'b', 'c'].map((n, i) => R(44 + i * 48, 204, 40, 34, i === 2 ? 'hot' : 'key') + T(64 + i * 48, 226, n, 'b')).join('');
+  svg += R(444, 50, 168, 66, 'cell') + T(528, 72, '계산 장치 수천 개', 'b') + Array.from({ length: 22 }, (_, i) => R(456 + (i % 11) * 13.2, 82 + Math.floor(i / 11) * 13, 10, 10, 'dot', 1)).join('') + R(444, 172, 168, 82, 'cell') + T(528, 192, '카드 메모리', 'b') + ['da', 'db', 'dc'].map((n, i) => R(460 + i * 48, 204, 40, 34, i === 2 ? 'hot' : 'key') + T(480 + i * 48, 226, n, 'b')).join('');
+  svg += arrow(216, 64, 424, 64) + T(320, 56, '1. 자리를 잡아라', '') + arrow(216, 106, 424, 106) + T(320, 98, '3. 커널을 돌려라', '');
+  svg += arrow(216, 196, 424, 196) + T(320, 188, '2. a와 b를 보낸다', '') + arrow(424, 240, 216, 240, true) + T(320, 232, '4. 결과 c를 가져온다', 'hott');
+  svg += arrow(504, 170, 504, 120) + arrow(552, 120, 552, 170, true) + T(494, 148, '읽고', 'sm', 'end') + T(562, 148, '쓴다', 'sm', 'start');
+  cap = '두 메모리는 따로다. GPU는 카드 메모리에 있는 것만 바로 읽으므로 먼저 보내고, 끝나면 가져온다.';
+} else if (mode === 'sparse') {
+  vb = '0 0 640 268'; aria = '왼쪽 밀집 계산은 0까지 네 번 곱하고, 오른쪽 희소 계산은 0이 아닌 가중치 둘과 자리 번호만 저장해 두 번 곱한다. 답은 0.6으로 같다';
+  const W = ['0.9', '0', '−0.4', '0'], I = ['2', '5', '3', '1'], O = ['1.8', '0', '−1.2', '0'];
+  svg += R(8, 34, 300, 194, 'box', 8) + T(158, 24, '밀집: 네 칸을 다 곱한다', 'b') + R(332, 34, 300, 194, 'box', 8) + T(482, 24, '희소: 0은 저장하지도 곱하지도 않는다', 'b');
+  ['가중치', '들어온 값', '곱한 값'].forEach((n, r) => { svg += T(20, 71 + r * 56, n, 'sm', 'start'); });
+  W.forEach((w, i) => { const x = 82 + i * 55, z = w === '0'; svg += R(x, 50, 46, 34, z ? 'off' : 'key') + T(x + 23, 72, w, z ? '' : 'b') + T(x + 23, 99, '×', 'sm') + R(x, 106, 46, 34, 'cell') + T(x + 23, 128, I[i], '') + arrow(x + 23, 142, x + 23, 160) + R(x, 162, 46, 34, z ? 'off' : 'cell') + T(x + 23, 184, O[i], z ? '' : 'b'); });
+  svg += T(158, 217, '곱셈 4번, 더하면 0.6', '');
+  svg += T(344, 63, '가중치', 'sm', 'start') + T(344, 79, '(자리)', 'sm', 'start') + T(344, 127, '들어온 값', 'sm', 'start') + T(344, 183, '곱한 값', 'sm', 'start');
+  [0, 2].forEach((k, i) => { const x = 406 + k * 55; svg += R(x, 50, 46, 34, 'hot') + T(x + 23, 66, W[k], 'b') + T(x + 23, 79, `${k + 1}번`, 'xs') + arrow(x + 23, 86, x + 23, 104, true) + arrow(x + 23, 142, x + 23, 160, true) + R(x, 162, 46, 34, 'cell') + T(x + 23, 184, O[k], 'b'); });
+  I.forEach((n, i) => { const x = 406 + i * 55; svg += R(x, 106, 46, 34, i % 2 ? 'off' : 'hot') + T(x + 23, 128, n, i % 2 ? 'sm' : 'b'); });
+  svg += T(482, 217, '곱셈 2번, 더하면 0.6', 'hott') + T(320, 254, '자리 번호를 보고 짝이 되는 1번과 3번 값만 집는다', 'sm');
+  cap = '작은 가중치 둘을 0으로 바꾼 뒤의 계산이다. 답은 같고 곱셈은 절반이다.';
+} else {
+  vb = '0 0 640 236'; aria = '숫자 백만 개의 합을 구하는 세 번의 줄이기. 백만 개가 3,907개, 16개, 1개로 준다';
+  const S: [string, string][] = [['1,000,000개', '처음 숫자'], ['3,907개', '블록마다 합 하나'], ['16개', '그 합들을 다시 묶는다'], ['1개', '전체의 합']], w = [148, 128, 128, 88]; let x = 8;
+  S.forEach(([n, s], i) => { svg += R(x, 44, w[i], 62, i === 3 ? 'hot' : 'key', 6) + T(x + w[i] / 2, 70, n, 'b') + T(x + w[i] / 2, 91, s, 'sm'); if (i < 3) { svg += arrow(x + w[i] + 4, 75, x + w[i] + 40, 75) + T(x + w[i] + 22, 34, '256개씩', 'xs'); } x += w[i] + 44; });
+  svg += R(60, 134, 520, 84, 'box', 8) + T(76, 156, '블록 하나 안에서', 'b', 'start') + Array.from({ length: 7 }, (_, i) => R(80 + i * 32, 170, 26, 32, i === 5 ? 'none' : 'cell', 3) + T(93 + i * 32, 191, i === 5 ? '…' : i === 6 ? '255' : String(i), 'xs')).join('') + arrow(308, 186, 344, 186) + R(350, 168, 112, 36, 'key') + T(406, 191, '공유 메모리', '') + arrow(466, 186, 500, 186, true) + R(506, 168, 58, 36, 'hot') + T(535, 191, '합 하나', '');
+  cap = '블록 안의 스레드는 공유 메모리에 모여 합을 만든다. 블록끼리는 기다리지 않는다.';
+}
+---
+<figure class="gpfig">
+  <div class="gpfig-s"><svg viewBox={vb} role="img" aria-label={aria} set:html={svg} /></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .gpfig { margin: 1.8rem 0; padding: 1rem 1rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .gpfig-s { overflow-x: auto; }
+  .gpfig svg { display: block; width: 100%; height: auto; }
+  @media (max-width: 640px) { .gpfig svg { min-width: 560px; } }
+  .gpfig text { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+  .gpfig text.b { font-weight: 700; }
+  .gpfig text.sm { font-size: 11.5px; fill: var(--ink-2); }
+  .gpfig text.xs { font-size: 10.5px; }
+  .gpfig text.hott { font-weight: 700; fill: #d9730d; }
+  .gpfig .box { fill: var(--surface-2); stroke: var(--line); }
+  .gpfig .cell { fill: var(--bg); stroke: var(--line); }
+  .gpfig .key { fill: var(--accent-soft); stroke: var(--accent); }
+  .gpfig .hot { fill: var(--bg); stroke: #d9730d; stroke-width: 2.4; }
+  .gpfig .off { fill: none; stroke: var(--ink-3); stroke-dasharray: 4 3; }
+  .gpfig .none { fill: none; }
+  .gpfig .dot { fill: var(--accent); }
+  .gpfig .al { stroke: var(--accent); stroke-width: 2; } .gpfig .af { fill: var(--accent); }
+  .gpfig .hl { stroke: #d9730d; stroke-width: 2; } .gpfig .hf { fill: #d9730d; }
+  .gpfig figcaption { margin-top: .6rem; font-size: .84rem; color: var(--ink-2); }
+</style>
