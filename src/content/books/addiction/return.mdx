@@ -1,0 +1,66 @@
+---
+title: "퇴원한 다음 주가 중요한 이유"
+part: p4
+order: 19
+question: "금단을 무사히 넘겼는데 과다복용 위험은 왜 남을까?"
+goals: ["내성과 단서 기억이 다른 속도로 변함을 이해한다","관찰 연구에서 사망률의 분모를 읽는다"]
+status: draft
+updated: 2026-12-30
+asOf: 2026-12-30
+---
+
+import AddictionFigure from '../../../components/AddictionFigure.astro'
+
+입원 기간 동안 잠을 잘 자게 됐고 몸의 통증도 잦아들었다. 퇴원 전날에는 병동을 편하게 걸었다. 오피오이드사용장애로 치료받는 사람에게 좋은 소식이다. 그러나 병원에서 편안해진 사실만으로 집에 돌아간 뒤의 안전까지 보장되지는 않는다.
+
+## 서로 다른 속도로 사라지는 것
+
+약물을 사용하지 않은 기간 동안 몸의 내성이 낮아질 수 있다. 그동안 예전에 사용하던 환경의 기억과 갈망까지 같은 속도로 사라지지는 않는다. 익숙한 장소에서 욕구가 되살아난 시점에 몸은 이미 과거와 달라져 있을 수 있다. 사용을 재개하면 치명적인 과다복용으로 이어질 위험이 있다.[^zod1] <Claim level="official" /> [^zper] <Claim level="peer" />
+
+입원 후 해독을 마친 사람을 추적한 초기 연구에서도 내성 저하와 퇴원 후 과다복용 사망이 연결될 가능성이 제기됐다.[^zdet] <Claim level="peer" /> 표본이 작은 관찰에서 정확한 개인별 위험을 구할 수는 없다. 더 많은 사람을 오래 관찰한 연구는 무엇을 보았을까?
+
+## 한 사람을 두 기간으로 나눠 센다
+
+치료에 참여한 기간과 참여하지 못한 기간을 구분하고, 각각에서 사람들이 관찰된 시간을 모두 합한다. 한 명을 일 년 동안 관찰하면 1인년, 두 명을 반년씩 관찰해도 합계는 1인년이다. 이렇게 시간을 분모로 삼으면 관찰 길이가 다른 기록을 한데 모을 수 있다.
+
+여러 코호트를 종합한 연구가 보고한 **모든 원인에 의한 사망률**은 다음과 같다. 단위는 1,000인년당 사망 건수다.[^zmed] <Claim level="peer" />
+
+<AddictionFigure mode="rates" />
+
+메타돈 치료 중에는 11.3건, 치료 밖의 기간에는 36.1건이었다. 부프레노르핀에 관한 별도 연구들을 모았을 때는 각각 4.3건과 9.5건이었다.[^zmed] <Claim level="peer" /> 이 숫자는 과다복용 사망에만 한정한 값도, 환자 가운데 사망한 사람의 백분율도 아니다.
+
+## 왜 더 작은 숫자의 약이 무조건 낫다고 못 할까
+
+두 약을 연구한 지역과 시기, 참여자의 건강과 치료 여건이 달랐다. 한 집단을 두 약에 무작위로 배정해 맞대어 비교한 결과가 아니다. 치료에서 멀어진 시기에 주거와 건강이 함께 불안정해졌을 가능성도 있다. 연구에서 일관되게 눈에 띄는 대목은 각 약의 연구 안에서 치료를 지속한 기간의 사망률이 더 낮았다는 점이다.
+
+오피오이드사용장애에서 해독만 하고 끝내는 접근은 권장되지 않는다.[^zoud] <Claim level="official" /> 퇴원하기 전에 다음에 만날 의료진과 연락할 곳, 예약에 오기 힘들 때의 대안, 응급 상황에 주변 사람이 할 일을 확인하는 것까지가 퇴원 뒤를 준비하는 치료다.
+
+<Box kind="summary">
+
+1. 중단 기간에 내성이 낮아질 수 있다.
+2. 환경 단서가 일으키는 갈망은 남을 수 있다.
+3. 인년은 여러 사람의 관찰 시간을 더한 단위다.
+4. 다른 코호트의 수치로 두 약의 우열을 정하기 어렵다.
+5. 퇴원 뒤 치료의 연결까지 준비해야 한다.
+
+</Box>
+
+<Quiz
+  q="두 명을 각각 반년 동안 관찰했다. 사망률을 계산할 관찰 시간의 합은?"
+  choices={['한 명을 일 년 관찰한 시간', '두 명을 일 년씩 본 시간', '한 명을 반년만 관찰한 시간', '두 명을 두 해씩 본 시간']}
+  answer={0}
+  why="각자의 관찰 시간을 더하면 반년 두 번은 일 년이다. 관찰 인원만 세면 시간 차이를 잃는다."
+/>
+
+<Quiz
+  q="서로 다른 지역의 두 치료 코호트에서 사망률이 달랐다. 약의 우열을 곧장 정하기 어려운 이유는?"
+  choices={['참여자의 건강과 치료 환경도 다를 수 있어서', '사망률에는 관찰 시간이 들어 있지 않아서', '두 집단이 무작위로 똑같이 배정돼서', '치료 중 사망은 분석에 포함되지 않아서']}
+  answer={0}
+  why="각 치료를 받은 집단의 차이가 약의 차이와 섞인다. 시간을 보정한 사망률도 이 차이를 모두 없애지는 못한다."
+/>
+
+[^zod1]: Opioid overdose (2026-12-30 확인). https://www.who.int/news-room/fact-sheets/detail/opioid-overdose
+[^zper]: Context-induced relapse to drug seeking: a review (2026-12-30 확인). https://pmc.ncbi.nlm.nih.gov/articles/PMC2607323/
+[^zdet]: Loss of tolerance and overdose mortality after inpatient opiate detoxification: follow up study (2026-12-30 확인). https://pubmed.ncbi.nlm.nih.gov/12727768/
+[^zmed]: Mortality risk during and after opioid substitution treatment: systematic review and meta-analysis of cohort studies (2026-12-30 확인). https://pubmed.ncbi.nlm.nih.gov/28446428/
+[^zoud]: Opioid Use Disorder: Treating | Overdose Prevention | CDC (2026-12-30 확인). https://www.cdc.gov/overdose-prevention/hcp/clinical-care/opioid-use-disorder-treating.html

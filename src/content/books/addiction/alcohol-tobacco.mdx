@@ -1,0 +1,67 @@
+---
+title: "술과 담배의 치료 성적표"
+part: p4
+order: 22
+question: "한 번이라도 다시 마신 사람과 과음한 날을 세면 결과가 어떻게 다를까?"
+goals: ["알코올과 니코틴 치료의 근거를 읽는다","사람을 세는 결과와 날을 세는 결과를 구분한다"]
+status: draft
+updated: 2026-12-30
+asOf: 2026-12-30
+---
+
+import AddictionFigure from '../../../components/AddictionFigure.astro'
+
+현호의 달력에는 술을 마신 날과 많이 마신 날에 다른 표시가 있다. 술을 완전히 끊지는 못했지만 과음한 날은 크게 줄었다. 우진은 금연한 뒤 회식에서 한 번 담배를 피웠고 이튿날부터 다시 피우지 않았다. 두 사람을 어떤 기준으로 평가해야 할까?
+
+## 술을 다시 마신 사람과 과음으로 돌아간 사람
+
+알코올사용장애의 약물치료를 다룬 연구진이 임상시험 118건, 참가자 2만 976명의 자료를 모았다. 심리사회적 치료와 함께 쓰는 아캄프로세이트와 경구 날트렉손을 지지하는 근거가 있었다. 연구진은 다시 음주한 사람과 다시 과음한 사람 등 여러 결과를 구별했다.[^zalctx] <Claim level="peer" />
+
+날트렉손은 오피오이드 수용체에 작용하는 약이다. 알코올의 보상 효과에 몸 안의 오피오이드 신호도 참여하므로 다른 종류의 물질을 치료할 때 같은 표적이 등장할 수 있다.[^zgen2] <Claim level="peer" /> [앞 장의 오피오이드 치료](../medication/)에서처럼 동반 질환과 현재 복용하는 약을 살펴야 한다. 심한 알코올 금단에 대한 응급 치료와 장기적인 음주 조절 치료 역시 구별한다.
+
+## 실로시빈 연구에서 센 것은 날이었다
+
+알코올사용장애 환자에게 심리치료를 함께 제공하며 실로시빈과 활성 위약을 비교한 무작위시험에서는 32주 동안 과음한 날의 비율이 각각 9.7%와 23.6%였다.[^zpi] <Claim level="peer" /> 이 비율의 분모는 관찰한 날이다. 참가자의 몇 퍼센트가 회복했는지, 누가 완전히 금주했는지 이 값만으로 알아낼 수 없다.
+
+<AddictionFigure mode="days" />
+
+이 연구에는 심리치료, 참가자 선별, 의료진의 관찰이 함께 있었다. 특유의 체험으로 배정을 짐작했을 가능성도 따져야 한다. 한 시험에서 유망한 결과를 얻는 일과 여러 환자에게 적용할 일반적인 치료로 자리 잡는 일 사이에는 반복 검증이 필요하다.
+
+## 담배를 피우지 않은 기간
+
+금연 연구에서는 조사 직전 일정 기간 담배를 피우지 않았는지와 처음부터 계속 피우지 않았는지를 구별할 수 있다. 한 번 피운 뒤 다시 멈춘 우진이라면 두 질문에 다른 답을 낸다.
+
+코크란 검토에서 패치처럼 오래 작용하는 니코틴 대체요법과 빠르게 작용하는 제형을 함께 쓴 경우 한 종류만 쓸 때보다 장기 금연 성공 가능성이 높았다.[^znictx] <Claim level="peer" /> 니코틴 수용체에 부분작용제로 작용하는 바레니클린 역시 금연에 도움이 되는 근거가 있다.[^znictx1] <Claim level="peer" />
+
+치료를 고를 때에는 본인의 건강 상태와 이전 시도에서 어려웠던 순간을 의료진과 함께 검토한다. 국내에서는 보건소 금연클리닉에서 상담과 지원을 알아볼 수 있다.[^zkore] <Claim level="official" />
+
+<Box kind="summary">
+
+1. 음주 재개와 과음 재개는 서로 다른 결과다.
+2. 금단 처치와 장기 치료의 목표는 다르다.
+3. 과음일 비율의 분모는 관찰한 날이다.
+4. 금연 평가에서는 관찰 기간을 확인한다.
+5. 금연 치료에는 여러 약리학적 선택지가 있다.
+
+</Box>
+
+<Quiz
+  q="한 시험에서 과음일의 비율이 줄었다. 이 수치만으로 답하기 어려운 것은?"
+  choices={['전체 기간에 완전 금주한 사람의 비율', '연구진이 비교에 사용한 결과의 단위', '집단별 과음일 비율의 차이', '어느 쪽의 과음일 비율이 낮은지']}
+  answer={0}
+  why="날짜가 같은 수로 표시돼도 소수에게 집중되거나 여러 사람에게 흩어져 있을 수 있다. 완전 금주자는 사람별 기록이 필요하다."
+/>
+
+<Quiz
+  q="금연 초기에 한 번 피우고 이후에는 피우지 않았다. 어떤 질문에서 답이 달라질 수 있을까?"
+  choices={['최근 금연과 처음부터 지속한 금연', '지난주 흡연 횟수와 같은 주의 흡연 횟수', '금연 상담을 진행한 지역과 장소', '치료제의 성분명과 제조사 이름']}
+  answer={0}
+  why="최근 일정 기간에는 피우지 않았어도 처음부터 이어진 금연은 중간에 끊겼다. 관찰 구간의 차이다."
+/>
+
+[^zalctx]: Pharmacotherapy for Alcohol Use Disorder: A Systematic Review and Meta-Analysis (2026-12-30 확인). https://pubmed.ncbi.nlm.nih.gov/37934220/
+[^zgen2]: Substance use disorders: a comprehensive update of classification, epidemiology, neurobiology, clinical aspects, treatment and prevention (2026-12-30 확인). https://pmc.ncbi.nlm.nih.gov/articles/PMC10168177/
+[^zpi]: Percentage of Heavy Drinking Days Following Psilocybin-Assisted Psychotherapy vs Placebo in the Treatment of Adult Patients With Alcohol Use Disorder: A Randomized Clinical Trial (2026-12-30 확인). https://pubmed.ncbi.nlm.nih.gov/36001306/
+[^znictx]: What is the best way to use nicotine replacement therapy to quit smoking? | Cochrane (2026-12-30 확인). https://www.cochrane.org/evidence/CD013308_what-best-way-use-nicotine-replacement-therapy-quit-smoking
+[^znictx1]: Can medications like varenicline and cytisine (nicotine receptor partial agonists) help people to stop smoking and do they cause unwanted effects? | Cochrane (2026-12-30 확인). https://www.cochrane.org/evidence/CD006103_can-medications-varenicline-and-cytisine-nicotine-receptor-partial-agonists-help-people-stop-smoking
+[^zkore]: 금연두드림 | 금연서비스 | 보건소 금연클리닉 (2026-12-30 확인). https://nosmk.khepi.or.kr/nsk/ntcc/subIndex/66.do

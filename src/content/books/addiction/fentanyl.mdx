@@ -1,0 +1,66 @@
+---
+title: "펜타닐이라는 이름 아래"
+part: p2
+order: 7
+question: "병원의 진통제와 위조 알약을 같은 이름만으로 비교할 수 있을까?"
+goals: ["효력과 노출의 불확실성을 구분한다","사망 통계에서 중복 집계를 찾아낸다"]
+status: draft
+updated: 2026-12-30
+asOf: 2026-12-30
+---
+
+import AddictionFigure from '../../../components/AddictionFigure.astro'
+
+서진은 수술 기록에서 펜타닐이라는 이름을 발견했다. 전날 뉴스에서 본 것과 같은 이름이었다. 의사가 수술 중에 썼다는 약과 미국의 과다복용 사망 기사에 등장하는 물질 사이에는 어떤 관계가 있을까?
+
+펜타닐은 강력한 합성 오피오이드다. 의료용으로 제조해 마취와 통증 관리에 쓰이는 제품이 있고 불법으로 제조돼 다른 약처럼 유통되는 경우도 있다. 같은 수용체가 관여하더라도 누가 성분과 양을 확인했는지, 호흡을 살필 수 있는 상황이었는지가 다르다.[^zfent1] <Claim level="official" />
+
+## 강하다는 말에 빠진 기준
+
+약리학에서 <Term en="Potency" tip="정해진 효과를 내는 데 필요한 양으로 비교하는 약물의 성질">효력</Term>을 견줄 때는 양쪽에서 같은 크기의 효과를 정한다. 그 효과를 더 적은 양으로 내는 약물의 효력이 더 크다. 한편 아무리 양을 늘려도 실험에서 도달할 수 있는 반응의 크기에는 한계가 있다. 이 최대 반응과 효력은 다른 성질이다.[^zmu] <Claim level="peer" />
+
+신문의 ‘몇 배 강하다’는 표현을 읽을 때는 무엇을 비교했는지 묻자. 통증이 같은 정도로 줄어드는 조건인가. 세포에서 수용체의 반응을 비교했는가. 이 숫자를 특정 개인의 사망 확률로 바꾸려면 실제 노출량과 다른 약물, 건강 상태 같은 정보가 더 필요하다.
+
+## 눈으로 보이지 않는 차이
+
+의료 현장에서는 제품의 표시와 환자의 상태를 확인하고 호흡이 나빠질 때 대응할 수 있다. 불법 유통되는 위조 알약은 익숙한 처방약처럼 보여도 펜타닐을 포함할 수 있다. 겉모양이나 냄새로 성분과 함량을 판별할 수 없다.[^zfent1] <Claim level="official" /> 예상하지 못한 오피오이드 노출까지 응급 대응에서 고려하는 까닭이다.
+
+알코올이나 벤조디아제핀 같은 중추신경 억제 물질이 겹치면 깊은 진정과 호흡 억제 위험이 커질 수 있다.[^zrisk1] <Claim level="official" /> 의식이 없는 사람 곁에서 본인이 무슨 약을 썼을지 논쟁하는 사이에도 호흡은 나빠질 수 있다.
+
+## 사망자 수를 더했더니 전체보다 많다
+
+미국 질병통제예방센터는 처방 오피오이드 관련 사망 증가에 이어 2010년 무렵 헤로인, 2013년 무렵부터 불법 제조 펜타닐을 포함한 합성 오피오이드 관련 사망이 가파르게 늘어난 흐름을 구분한다.[^zop] <Claim level="official" /> 특정 국가의 공급 환경과 시기를 설명하는 구분이다. 우리나라의 유행 시점이나 모든 환자가 거친 순서로 옮길 수 없다.
+
+<AddictionFigure mode="overlap" />
+
+사망 한 건에 여러 물질이 관여할 수 있다. 합성 오피오이드와 자극제가 함께 관련된 사망은 물질별 집계에 각각 등장할 수 있다.[^zcount] <Claim level="official" /> 그러므로 전체 사망자 수를 구하려면 표의 행 이름과 중복 처리 방식을 먼저 확인한다. 한 사람에게서 여러 물질이 검출됐다는 사실과 각 물질의 기여도를 정확히 안다는 말도 구분해야 한다.
+
+<Box kind="summary">
+
+1. 의료용 제품과 불법 유통 물질은 노출 환경이 다르다.
+2. 효력과 최대 반응을 구별한다.
+3. 위조 알약의 외형으로 성분을 판단할 수 없다.
+4. 진정 작용이 겹치면 호흡이 위험해질 수 있다.
+5. 물질별 사망 통계는 중복될 수 있다.
+
+</Box>
+
+<Quiz
+  q="같은 효과를 내는 데 필요한 양이 더 작았다. 실험이 직접 비교한 것은?"
+  choices={['정해진 효과에 대한 약물의 효력', '사람마다 달라지는 사망 위험', '약물이 낼 수 있는 최대 반응', '지역에서 유통되는 제품의 수']}
+  answer={0}
+  why="같은 크기의 효과를 기준으로 양을 견주면 효력을 본다. 최대 반응은 실험에서 다른 지점을 확인해야 한다."
+/>
+
+<Quiz
+  q="두 물질이 함께 관여한 사망을 각각의 통계에 넣었다. 전체 인원을 구하려면 어떻게 할까?"
+  choices={['겹친 사람을 한 번만 센다', '두 항목의 인원을 그대로 합친다', '인원이 많은 항목만 남긴다', '각각의 인원을 절반씩 더한다']}
+  answer={0}
+  why="두 집단에 모두 속한 사람은 단순 합에서 두 번 센다. 큰 집단만 남기면 다른 집단에만 속한 사람이 빠진다."
+/>
+
+[^zfent1]: Fentanyl Facts | Stop Overdose | CDC (2026-12-30 확인). https://www.cdc.gov/stop-overdose/caring/fentanyl-facts.html
+[^zmu]: The pharmacological basis of opioids (2026-12-30 확인). https://pmc.ncbi.nlm.nih.gov/articles/PMC4708964/
+[^zrisk1]: Risks and How to Reduce Them | Overdose Prevention | CDC (2026-12-30 확인). https://www.cdc.gov/overdose-prevention/manage-treat-pain/reduce-risks.html
+[^zop]: Understanding the Opioid Overdose Epidemic | Overdose Prevention | CDC (2026-12-30 확인). https://www.cdc.gov/overdose-prevention/about/understanding-the-opioid-overdose-epidemic.html
+[^zcount]: Provisional Drug-Specific Mortality Counts (2026-12-30 확인). https://www.cdc.gov/nchs/nvss/vsrr/prov-drug-involved-mortality.htm

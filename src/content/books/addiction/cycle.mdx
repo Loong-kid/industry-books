@@ -1,0 +1,66 @@
+---
+title: "좋아서 시작하고 힘들어서 계속할 때"
+part: p1
+order: 5
+question: "즐거움이 줄었는데도 사용을 멈추기 더 어려워질 수 있을까?"
+goals: ["내성과 금단의 시간 관계를 이해한다","정적 강화와 부적 강화를 실제 행동에 대입한다"]
+status: draft
+updated: 2026-12-30
+asOf: 2026-12-30
+---
+
+import AddictionFigure from '../../../components/AddictionFigure.astro'
+
+“처음에는 기분이 좋아져서였어. 나중에는 안 하면 하루를 시작할 수가 없었어.” 우진은 금연 상담에서 아침 담배를 그렇게 설명했다. 담배를 피우는 모습은 같았지만 전후에 일어난 변화는 달랐다.
+
+어떤 행동에 뒤따른 결과 때문에 다음에 그 행동을 할 가능성이 높아지면 강화가 일어났다고 한다. 그 결과가 즐거움일 수도 있고 괴로움의 감소일 수도 있다.
+
+## 불편함이 사라진 것도 학습된다
+
+즐거운 감각이 더해져 그 행동이 잦아지면 정적 강화다. 반대로 불편한 상태가 줄어 그 행동이 잦아지면 <Term en="Negative reinforcement" tip="불쾌한 자극이 줄어 그에 앞선 행동이 더 자주 일어나는 학습">부적 강화</Term>다. ‘부적’은 무엇이 빠졌는지 가리킨다. 행동을 줄이는 벌과는 반대 방향이다.[^zcycle] <Claim level="peer" />
+
+밤사이 니코틴 공급이 끊겨 초조해진 사람이 아침에 다시 담배를 피우고 잠깐 편안해진다. 이때 느낀 안도감에는 앞선 니코틴 노출이 만들어 놓은 불편이 가라앉은 몫도 있다. 담배를 전혀 피우지 않던 때보다 장기적인 스트레스가 줄었는지 알려면 더 긴 비교가 필요하다.[^znic1] <Claim level="peer" />
+
+<AddictionFigure mode="cycle" />
+
+## 약의 효과와 몸의 적응은 서로 다른 속도로 변한다
+
+같은 노출에 특정 효과가 작아지는 현상을 <Term en="Tolerance" tip="반복 노출 뒤 같은 양에서 특정 효과가 줄어드는 현상">내성</Term>이라고 부른다. 수용체가 같은 자극에 덜 반응하거나 세포 안의 신호 전달이 달라지고, 연결된 다른 회로가 반대 방향으로 작용할 수도 있다. 적응의 크기는 물질과 효과에 따라 다르다.[^zsyn] <Claim level="peer" />
+
+노출이 줄어든 뒤에도 일부 적응이 남아 불편한 증상이 나타나는 일이 <Term en="Withdrawal" tip="반복 사용하던 물질을 중단하거나 줄인 뒤 나타나는 특징적인 증상군">금단</Term>이다. 오피오이드에서는 통증과 소화기 증상이 나타날 수 있고 알코올에서는 경련과 섬망까지 생길 수 있다. 한 물질에서의 경험을 다른 약을 중단할 때 그대로 적용하면 위험하다.[^zgen2] <Claim level="peer" /> [^zalc2] <Claim level="peer" />
+
+## 한 바퀴를 그려 보는 이유
+
+쿠브와 볼코프의 모형은 반복적인 사용과 취한 상태, 금단과 부정적 감정, 다음 사용을 떠올리고 기대하는 시기를 연결한다. 각각 기저핵의 행동 선택과 습관, 확장 편도체의 스트레스 처리, 전전두피질의 계획과 통제 기능에 주목한다.[^zcycle] <Claim level="peer" /> 여러 회로가 동시에 일하며 모든 사람이 이 순서를 똑같이 밟지는 않는다.
+
+아침 불편함이 큰 사람과 특정 모임에서만 강하게 끌리는 사람은 같은 하루 사용량을 보고할 수 있다. 두 사람에게 서로 다른 질문을 던질 수 있게 해 주는 것이 이 모형의 쓸모다.
+
+<Box kind="summary">
+
+1. 강화가 일어나면 행동의 가능성이 높아진다.
+2. 부적 강화에서는 불편이 줄어든다.
+3. 내성의 정도는 효과마다 달라질 수 있다.
+4. 금단의 위험은 물질에 따라 다르다.
+5. 중독의 순환 모형은 서로 연결된 여러 회로를 다룬다.
+
+</Box>
+
+<Quiz
+  q="불안이 잠시 줄어든 뒤 같은 행동을 더 자주 하게 됐다. 어느 설명에 해당할까?"
+  choices={['불편이 줄면서 행동이 강화됐다', '불안이 사라져 행동이 처벌됐다', '즐거움이 늘어야만 학습이 생긴다', '행동 빈도가 낮아져 소거가 일어났다']}
+  answer={0}
+  why="부적 강화에서 빠진 것은 불편이다. 벌은 행동을 줄이므로 제시된 결과와 방향이 다르다."
+/>
+
+<Quiz
+  q="한 약을 반복해 쓰자 졸리는 효과가 예전보다 작아졌다. 이때 알 수 있는 것은?"
+  choices={['졸림에 대한 내성이 생겼을 수 있다', '모든 부작용이 같은 비율로 줄었다', '어느 때 중단해도 금단이 없어진다', '사용장애가 확실하게 생긴 상태다']}
+  answer={0}
+  why="적응은 특정 효과에서 관찰됐다. 다른 효과의 크기나 사용장애 여부는 각각 확인해야 한다."
+/>
+
+[^zcycle]: Neurobiology of addiction: a neurocircuitry analysis (2026-12-30 확인). https://pmc.ncbi.nlm.nih.gov/articles/PMC6135092/
+[^znic1]: Nicotine Addiction (2026-12-30 확인). https://pmc.ncbi.nlm.nih.gov/articles/PMC2928221/
+[^zsyn]: The Neuroscience of Drug Reward and Addiction (2026-12-30 확인). https://pmc.ncbi.nlm.nih.gov/articles/PMC6890985/
+[^zgen2]: Substance use disorders: a comprehensive update of classification, epidemiology, neurobiology, clinical aspects, treatment and prevention (2026-12-30 확인). https://pmc.ncbi.nlm.nih.gov/articles/PMC10168177/
+[^zalc2]: Alcohol withdrawal syndrome: mechanisms, manifestations, and management (2026-12-30 확인). https://pmc.ncbi.nlm.nih.gov/articles/PMC6084325/

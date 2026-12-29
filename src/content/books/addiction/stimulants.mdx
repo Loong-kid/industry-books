@@ -1,0 +1,64 @@
+---
+title: "코카인과 메스암페타민의 갈림길"
+part: p2
+order: 8
+question: "도파민이 늘었다는 설명에서 무엇이 빠졌을까?"
+goals: ["재흡수 억제와 방출 촉진을 구별한다","자극제의 심혈관 위험과 정신 증상을 연결한다"]
+status: draft
+updated: 2026-12-30
+asOf: 2026-12-30
+---
+
+import AddictionFigure from '../../../components/AddictionFigure.astro'
+
+도파민이 세포 밖에 더 많이 남았다는 문장을 읽은 우진이 묻는다. “그러면 코카인도 메스암페타민도 같은 약이야?” 답을 찾으려면 신경 말단을 가로질러 막 안과 밖을 들여다봐야 한다.
+
+평소 도파민은 세포 안에서 만들어져 작은 소포에 담긴다. 전기 신호가 도착하면 소포에서 나와 이웃에 신호를 보낸다. 밖에 나온 도파민의 일부는 도파민 운반체(DAT)를 거쳐 안으로 돌아간다. 세포 안의 소포막에도 물질을 옮기는 별도의 운반체인 VMAT2가 있다.[^zheart2] <Claim level="peer" />
+
+## 두 겹의 막에서 생기는 차이
+
+**코카인**은 세포 바깥쪽 막에 있는 DAT에 결합해 도파민의 재흡수를 방해한다. 앞서 분비된 도파민이 틈에 더 오래 남는다. 노르아드레날린과 세로토닌의 운반체도 영향을 받는다.[^zmeth] <Claim level="peer" />
+
+**메스암페타민**은 운반체의 기질이 되어 말단 안으로 들어갈 수 있다. 소포 속에 저장돼 있던 물질의 분포가 바뀌고 세포질의 도파민이 늘어난다. 조건에 따라 DAT를 통한 이동이 바깥 방향으로 일어나기도 한다. 전기 신호에 맞춰 소포가 열리는 평소의 방출과도 구분된다.[^zheart2] <Claim level="peer" />
+
+<AddictionFigure mode="transport" />
+
+이 차이를 이해하면 같은 농도 그래프에 이르는 경로가 여럿이라는 사실이 보인다. 실제 사람에게서 나타날 증상은 어느 전달 물질이 어느 조직에서 얼마나 오래 영향을 받았는지에 따라서도 달라진다.
+
+## 몸은 깨어 있는데 위험 판단은 흐려진다
+
+노르아드레날린을 포함한 교감신경 계통의 영향이 커지면 심장이 빨리 뛰고 혈압이 오를 수 있다. 심장은 산소를 더 많이 요구하는데 혈관 수축이 겹치면 공급은 오히려 어려워진다. 심한 흉통, 고열, 경련, 의식 변화가 나타나면 즉시 119에 도움을 청해야 한다.[^zstim] <Claim level="official" />
+
+잠을 이루기 어려워지고 심하게 불안하거나 누군가 자신을 위협한다고 확신하는 증상이 나타나기도 한다. 환청이나 피해망상이 있을 때에는 주변의 안전을 확보하고 의료진에게 평가를 요청한다. 당사자와 말다툼으로 사실을 가리려는 시도는 위험을 키울 수 있다.[^zstim] <Claim level="official" />
+
+## 각성이 지나간 뒤
+
+수면과 식욕이 달라지고, 기운이 없고, 전에는 즐거웠던 일에 마음이 가지 않는 시기가 올 수 있다. 의료진은 마지막 사용 시점, 수면 부족의 기간, 원래부터 있던 기분 증상, 지금 자신을 안전하게 지킬 수 있는지 함께 확인한다.[^zstim] <Claim level="official" /> [치료 연구](../incentives/)에서 소변 검사 결과 외에 일상과 진료 참여까지 계속 살펴야 하는 이유다.
+
+<Box kind="summary">
+
+1. 세포막과 소포막에는 다른 운반체가 있다.
+2. 코카인은 도파민의 재흡수를 방해한다.
+3. 메스암페타민은 저장과 이동 방향에도 영향을 준다.
+4. 자극제는 심장과 혈관에 부담을 줄 수 있다.
+5. 사용 뒤의 기분과 안전도 평가해야 한다.
+
+</Box>
+
+<Quiz
+  q="소포 안과 밖의 도파민 분포까지 바뀌었다. 어느 단백질의 기능을 추가로 살필까?"
+  choices={['소포막에서 물질을 옮기는 VMAT2', '근육을 움직이는 수축 단백질', '이웃 세포의 뮤 오피오이드 수용체', '산소를 운반하는 혈액 단백질']}
+  answer={0}
+  why="소포에 담는 과정에 VMAT2가 관여한다. 표면에서 회수하는 일과 소포에 보관하는 일은 다르다."
+/>
+
+<Quiz
+  q="자극제 노출 뒤 심장이 빨리 뛰면서 혈관도 수축했다. 왜 가슴 통증이 위험 신호일까?"
+  choices={['산소 수요가 커지며 공급이 어려워져서', '맥박이 빨라지면 산소 수요가 줄어서', '혈관이 좁아질수록 흐름이 더 원활해져서', '각성이 높아지면 심장은 쉬게 되어서']}
+  answer={0}
+  why="심장은 일을 더 하는데 혈액 공급은 제한될 수 있다. 깨어 있어도 심혈관 응급 상태가 생길 수 있다."
+/>
+
+[^zheart2]: Disruption of Dopamine Homeostasis by Psychostimulants (2026-12-30 확인). https://pmc.ncbi.nlm.nih.gov/articles/PMC12963094/
+[^zmeth]: Cocaine and amphetamine-like psychostimulants: neurocircuitry and glutamate neuroplasticity (2026-12-30 확인). https://pmc.ncbi.nlm.nih.gov/articles/PMC3202508/
+[^zstim]: The ASAM/AAAP Clinical Practice Guideline on the Management of Stimulant Use Disorder (2026-12-30 확인). https://downloads.asam.org/sitefinity-production-blobs/docs/default-source/quality-science/stud_guideline_document_final.pdf
