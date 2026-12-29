@@ -1,6 +1,6 @@
 ---
 // GPU의 역사의 그림. 파랑 = 기준, 주황 = 눈여겨볼 곳, 회색 = 배경. 색만으로 가르지 않고 글자를 함께 단다.
-interface Props { mode: 'cells' | 'trip' | 'sum' | 'sparse' }
+interface Props { mode: 'cells' | 'trip' | 'sum' | 'sparse' | 'float' | 'gaps' | 'formats' }
 const { mode } = Astro.props;
 const f = (x: number) => (Math.round(x * 10) / 10).toString();
 const R = (x: number, y: number, w: number, h: number, c: string, rx = 4) => `<rect class="${c}" x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${rx}"/>`;
@@ -43,6 +43,33 @@ if (mode === 'cells') {
   I.forEach((n, i) => { const x = 406 + i * 55; svg += R(x, 106, 46, 34, i % 2 ? 'off' : 'hot') + T(x + 23, 128, n, i % 2 ? 'sm' : 'b'); });
   svg += T(482, 217, '곱셈 2번, 더하면 0.6', 'hott') + T(320, 254, '자리 번호를 보고 짝이 되는 1번과 3번 값만 집는다', 'sm');
   cap = '작은 가중치 둘을 0으로 바꾼 뒤의 계산이다. 답은 같고 곱셈은 절반이다.';
+} else if (mode === 'float') {
+  vb = '0 0 640 236'; aria = '6.5를 32비트로 적은 모습. 부호 한 칸은 0, 지수 여덟 칸은 129, 가수 스물세 칸은 101 뒤에 0이 이어진다';
+  svg += T(320, 24, '6.5  =  이진수 110.1  =  1.101 × 2²', 'b');
+  const B = '01000000110100000000000000000000', X = (i: number) => 12 + i * 18.6 + (i > 0 ? 9 : 0) + (i > 8 ? 9 : 0);
+  [...B].forEach((b, i) => { svg += R(X(i), 78, 16.6, 34, i === 0 ? 'sg' : i < 9 ? 'hot' : 'key', 2) + T(X(i) + 8.3, 100, b, b === '1' ? 'b' : 'sm'); });
+  svg += T(12, 56, '부호', 'b', 'start') + T(12, 71, '1칸', 'sm', 'start') + T((X(1) + X(8) + 17) / 2, 56, '지수', 'b') + T((X(1) + X(8) + 17) / 2, 71, '8칸', 'sm') + T((X(9) + X(31) + 17) / 2, 56, '가수', 'b') + T((X(9) + X(31) + 17) / 2, 71, '23칸', 'sm');
+  svg += arrow(20.3, 116, 20.3, 146) + T(12, 164, '0', 'b', 'start') + T(12, 182, '양수', 'sm', 'start');
+  const ex = (X(1) + X(8) + 17) / 2, mx = X(11) + 8; svg += arrow(ex, 116, ex, 146, true) + T(ex, 164, '129', 'b') + T(ex, 182, '129 − 127 = 2', 'sm') + T(ex, 199, '2²만큼 옮긴다', 'sm');
+  svg += arrow(mx, 116, mx, 146) + T(mx - 30, 164, '101 뒤로 0', 'b', 'start') + T(mx - 30, 182, '맨 앞의 1은 늘 1이라 적지 않는다. 읽을 때 붙여 1.101', 'sm', 'start');
+  svg += T(320, 226, '1.101은 십진수로 1.625다. 1.625 × 4 = 6.5', '');
+  cap = '왼쪽부터 부호, 지수, 가수. 지수는 소수점을 어디로 옮길지, 가수는 어떤 숫자가 늘어서는지를 적는다.';
+} else if (mode === 'gaps') {
+  vb = '0 0 640 158'; aria = '가수가 세 칸인 형식이 1부터 16까지 적을 수 있는 수. 1과 2 사이, 2와 4 사이, 4와 8 사이, 8과 16 사이에 눈금이 똑같이 여덟 개씩 있어 뒤로 갈수록 성기다';
+  const X = (v: number) => 20 + (v - 1) * 40, seg = [[1, 2, '0.125'], [2, 4, '0.25'], [4, 8, '0.5'], [8, 16, '1']] as const;
+  svg += `<line class="ax" x1="${X(1)}" y1="96" x2="${X(16)}" y2="96"/>`;
+  seg.forEach(([a, b, g], k) => { svg += R(X(a), 58, X(b) - X(a), 38, k % 2 ? 'box' : 'key', 0); for (let i = 0; i < 8; i++) svg += `<line class="tk" x1="${f(X(a + (b - a) * i / 8))}" y1="70" x2="${f(X(a + (b - a) * i / 8))}" y2="96"/>`; svg += T((X(a) + X(b)) / 2, 46, k ? `간격 ${g}` : g, 'b') + T(X(a), 114, String(a), ''); });
+  svg += `<line class="tk" x1="${X(16)}" y1="70" x2="${X(16)}" y2="96"/>` + T(X(16), 114, '16', '');
+  svg += T(X(1.5), 29, '간격', 'b') + T(320, 146, '네 구간 모두 눈금은 여덟 개다. 구간이 두 배로 길어지니 간격도 두 배가 된다', 'hott');
+  cap = '가수가 세 칸인 FP8의 눈금이다. FP32는 같은 구간에 눈금이 여덟 개가 아니라 약 839만 개 있지만, 성겨지는 모양은 같다.';
+} else if (mode === 'formats') {
+  vb = '0 0 640 268'; aria = '여섯 형식의 비트 나누기. FP64는 지수 11칸과 가수 52칸, FP32는 8칸과 23칸, BF16은 8칸과 7칸, FP16은 5칸과 10칸, FP8은 4칸과 3칸, FP4는 2칸과 1칸';
+  const F: [string, number, number][] = [['FP64', 11, 52], ['FP32', 8, 23], ['BF16', 8, 7], ['FP16', 5, 10], ['FP8', 4, 3], ['FP4', 2, 1]], w = 8.6;
+  F.forEach(([n, e, m], i) => { const y = 34 + i * 38, x = 66; svg += T(56, y + 19, n, 'b', 'end') + R(x, y, w, 28, 'sg', 1) + R(x + w, y, e * w, 28, 'hot', 1) + R(x + w + e * w, y, m * w, 28, 'key', 1);
+    if (e >= 5) svg += T(x + w + e * w / 2, y + 19, String(e), 'b'); if (m >= 7) svg += T(x + w + e * w + m * w / 2, y + 19, String(m), 'b');
+    if (m < 7) svg += T(x + (1 + e + m) * w + 10, y + 19, `지수 ${e}칸, 가수 ${m}칸`, 'sm', 'start'); });
+  svg += T(66, 22, '부호 1칸', 'sm', 'start') + T(66 + w * 6.5 + 22, 22, '지수', 'hott') + T(66 + w * 38, 22, '가수', 'b');
+  cap = '막대 길이가 비트 수다. BF16과 FP16은 길이가 같고 나누는 자리만 다르다. BF16은 지수가 길어 범위가 넓고, FP16은 가수가 길어 촘촘하다.';
 } else {
   vb = '0 0 640 236'; aria = '숫자 백만 개의 합을 구하는 세 번의 줄이기. 백만 개가 3,907개, 16개, 1개로 준다';
   const S: [string, string][] = [['1,000,000개', '처음 숫자'], ['3,907개', '블록마다 합 하나'], ['16개', '그 합들을 다시 묶는다'], ['1개', '전체의 합']], w = [148, 128, 128, 88]; let x = 8;
@@ -71,6 +98,8 @@ if (mode === 'cells') {
   .gpfig .hot { fill: var(--bg); stroke: #d9730d; stroke-width: 2.4; }
   .gpfig .off { fill: none; stroke: var(--ink-3); stroke-dasharray: 4 3; }
   .gpfig .none { fill: none; }
+  .gpfig .sg { fill: var(--surface-2); stroke: var(--ink-3); stroke-width: 1.4; }
+  .gpfig .ax { stroke: var(--ink-2); stroke-width: 1.4; } .gpfig .tk { stroke: var(--ink); stroke-width: 1.3; }
   .gpfig .dot { fill: var(--accent); }
   .gpfig .al { stroke: var(--accent); stroke-width: 2; } .gpfig .af { fill: var(--accent); }
   .gpfig .hl { stroke: #d9730d; stroke-width: 2; } .gpfig .hf { fill: #d9730d; }

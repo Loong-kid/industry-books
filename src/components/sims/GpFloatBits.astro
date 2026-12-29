@@ -1,0 +1,120 @@
+---
+// GPU의 역사 4장: 비트를 하나씩 눌러 부동소수점 숫자가 어떻게 적히는지 본다. 수를 넣으면 그 형식이 적을 수 있는 가장 가까운 값과 옆 눈금까지의 간격을 보여 준다.
+---
+<div class="sim" id="gfb-sim">
+  <div class="sim-head">
+    <span class="tag">실험</span>
+    <h4>비트를 직접 눌러 숫자 적어 보기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="gfb-row" role="group" aria-label="숫자 형식">
+      <button type="button" data-f="FP32">FP32</button><button type="button" data-f="BF16">BF16</button><button type="button" data-f="FP16">FP16</button><button type="button" data-f="FP8">FP8</button><button type="button" data-f="FP4">FP4</button>
+    </div>
+    <div class="gfb-in">
+      <label for="gfb-x">적고 싶은 수</label>
+      <input id="gfb-x" type="text" inputmode="decimal" autocomplete="off" value="0.1" />
+      <span class="gfb-pre" role="group" aria-label="보기 숫자"><button type="button" data-x="0.1">0.1</button><button type="button" data-x="6.5">6.5</button><button type="button" data-x="1000">1000</button><button type="button" data-x="16777217">16777217</button><button type="button" data-x="100000">100000</button></span>
+    </div>
+    <div class="gfb-bits" id="gfb-bits"></div>
+    <p class="gfb-read" id="gfb-read" aria-live="polite"></p>
+    <div class="sim-out">
+      <div><span>실제로 적힌 수</span><strong id="gfb-v"></strong></div>
+      <div><span>적고 싶은 수와의 차이</span><strong id="gfb-d"></strong></div>
+      <div><span>바로 다음 수까지의 간격</span><strong id="gfb-g"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>0.1을 FP32에서 FP4까지 차례로 적어 보자. 어느 형식도 정확히 0.1을 적지 못하고, 짧을수록 멀리 빗나간다. FP4에서는 0이 된다.</li>
+      <li>지수 칸의 맨 오른쪽 비트를 눌러 보자. 값이 두 배나 절반이 된다. 가수 칸의 비트는 그 안에서 조금씩만 움직인다.</li>
+      <li>16777217을 FP32로 적어 보자. 하나 모자란 16777216이 적힌다. 이 크기에서는 다음 수까지의 간격이 2라 홀수를 적을 자리가 없다.</li>
+      <li>100000을 BF16과 FP16으로 적어 보자. 같은 16비트인데 BF16은 거칠게나마 적고, FP16은 무한대가 된다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">가까운 눈금으로 반올림하고, 딱 가운데면 가수의 끝이 0인 쪽을 고른다(표준의 기본 규칙). FP8은 E4M3, FP4는 E2M1 형식이다. 두 형식에는 무한대가 없어 넘치면 적을 수 있는 가장 큰 수에서 멈추게 했다. 실제 칩은 FP4 숫자 16개마다 배율을 따로 붙여 이 거친 눈금을 보완한다(18장).</p>
+</div>
+<style is:global>
+  #gfb-sim .gfb-row, #gfb-sim .gfb-pre { display: flex; flex-wrap: wrap; gap: .3rem; }
+  #gfb-sim .gfb-row button, #gfb-sim .gfb-pre button { padding: .3rem .65rem; font: inherit; font-size: .85rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  #gfb-sim .gfb-row button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 700; }
+  #gfb-sim .gfb-in { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; font-size: .9rem; }
+  #gfb-sim .gfb-in input { width: 9rem; padding: .35rem .55rem; font: inherit; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+  #gfb-sim .gfb-bits { display: flex; flex-wrap: wrap; gap: .8rem 1rem; }
+  #gfb-sim .gfb-g > span { display: block; font-size: .78rem; font-weight: 700; margin-bottom: .25rem; }
+  #gfb-sim .gfb-g > div { display: flex; flex-wrap: wrap; gap: 3px; }
+  #gfb-sim .gfb-g button { width: 1.55rem; height: 2rem; padding: 0; font: inherit; font-size: .92rem; font-variant-numeric: tabular-nums; border-radius: 4px; cursor: pointer; background: var(--bg); color: var(--ink-3); border: 1.5px solid var(--c); }
+  #gfb-sim .gfb-g button[aria-pressed='true'] { background: var(--c); color: var(--bg); font-weight: 700; }
+  #gfb-sim .gfb-s { --c: var(--ink-3); } #gfb-sim .gfb-e { --c: #d9730d; } #gfb-sim .gfb-m { --c: var(--accent); }
+  #gfb-sim .gfb-read { margin: 0; font-size: .95rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  #gfb-sim .sim-out strong { font-size: 1.1rem; overflow-wrap: anywhere; }
+  @media (max-width: 480px) { #gfb-sim .sim-out strong { font-size: .95rem; } }
+</style>
+<script>
+  const root = document.getElementById('gfb-sim');
+  if (root) {
+    type F = { e: number; m: number; bias: number; inf: boolean };
+    const FM: Record<string, F> = { FP32: { e: 8, m: 23, bias: 127, inf: true }, BF16: { e: 8, m: 7, bias: 127, inf: true }, FP16: { e: 5, m: 10, bias: 15, inf: true }, FP8: { e: 4, m: 3, bias: 7, inf: false }, FP4: { e: 2, m: 1, bias: 1, inf: false } };
+    const $ = (i: string) => document.getElementById(i)!;
+    const inp = $('gfb-x') as HTMLInputElement;
+    let name = 'FP32', S = 0, E = 0, M = 0, want: number | null = 0.1;
+    const sup = (n: number) => String(n).split('').map((c) => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
+    const show = (v: number) => {
+      if (Number.isNaN(v)) return '숫자 아님(NaN)';
+      if (!Number.isFinite(v)) return v < 0 ? '−무한대' : '무한대';
+      if (v === 0) return '0';
+      const a = Math.abs(v), s = v < 0 ? '−' : '';
+      if (a >= 1e12 || a < 1e-6) { const [p, q] = a.toExponential(3).split('e'); return `${s}${+p} × 10${sup(+q)}`; }
+      return s + a.toPrecision(12).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '').replace(/^(\d+)/, (d) => (+d).toLocaleString('en-US'));
+    };
+    const top = (f: F) => (1 << f.e) - 1;
+    function decode(f: F) {
+      const mx = 2 ** f.m;
+      if (f.inf && E === top(f)) return M ? NaN : S ? -Infinity : Infinity;
+      if (name === 'FP8' && E === top(f) && M === mx - 1) return NaN;
+      return (S ? -1 : 1) * (E ? (1 + M / mx) * 2 ** (E - f.bias) : (M / mx) * 2 ** (1 - f.bias));
+    }
+    function encode(x: number, f: F) {
+      const mx = 2 ** f.m, lo = 1 - f.bias; let a = Math.abs(x);
+      S = x < 0 || Object.is(x, -0) ? 1 : 0;
+      const full = () => { if (f.inf) { E = top(f); M = 0; } else if (name === 'FP8') { E = top(f); M = mx - 2; } else { E = top(f); M = mx - 1; } };
+      if (!Number.isFinite(a)) { full(); return; }
+      if (a === 0) { E = 0; M = 0; return; }
+      let e = Math.floor(Math.log2(a)); if (2 ** e > a) e--; if (2 ** (e + 1) <= a) e++;
+      e = Math.max(e, lo);
+      const q = a / 2 ** (e - f.m), fl = Math.floor(q), r = q - fl;
+      let n = r > 0.5 || (r === 0.5 && fl % 2 === 1) ? fl + 1 : fl;
+      if (n >= 2 * mx) { n = mx; e++; }
+      if (n < mx) { E = 0; M = n; return; }
+      const be = e + f.bias, last = f.inf ? top(f) - 1 : top(f);
+      if (be > last || (name === 'FP8' && be === last && n - mx === mx - 1)) { full(); return; }
+      E = be; M = n - mx;
+    }
+    function draw() {
+      const f = FM[name], v = decode(f), box = $('gfb-bits'); box.textContent = '';
+      root!.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => { const on = b.dataset.f === name; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+      const grp = (c: string, label: string, n: number, get: () => number, set: (x: number) => void) => {
+        const g = document.createElement('div'); g.className = `gfb-g ${c}`; const s = document.createElement('span'); s.textContent = label; const d = document.createElement('div');
+        for (let i = n - 1; i >= 0; i--) {
+          const b = document.createElement('button'), on = Math.floor(get() / 2 ** i) % 2 === 1; b.type = 'button'; b.textContent = on ? '1' : '0'; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', `${label} 왼쪽에서 ${n - i}번째 비트`); b.dataset.k = `${c}${i}`;
+          b.onclick = () => { set(get() + (on ? -1 : 1) * 2 ** i); want = null; const w = decode(FM[name]); inp.value = Number.isFinite(w) ? String(+w.toPrecision(12)) : ''; draw(); (box.querySelector(`[data-k="${c}${i}"]`) as HTMLElement)?.focus(); };
+          d.append(b);
+        }
+        g.append(s, d); box.append(g);
+      };
+      grp('gfb-s', '부호', 1, () => S, (x) => { S = x; });
+      grp('gfb-e', `지수 ${f.e}칸`, f.e, () => E, (x) => { E = x; });
+      grp('gfb-m', `가수 ${f.m}칸`, f.m, () => M, (x) => { M = x; });
+      const mx = 2 ** f.m;
+      $('gfb-read').textContent = Number.isNaN(v) ? '지수와 가수가 정해진 모양으로 1이면 "숫자 아님"이라는 약속이다.' : !Number.isFinite(v) ? '지수가 모두 1이고 가수가 모두 0이면 무한대라는 약속이다.'
+        : E === 0 && M === 0 ? '지수와 가수가 모두 0이면 0이라는 약속이다.'
+        : `${S ? '−' : '+'} ${+((E ? 1 : 0) + M / mx).toPrecision(9)} × 2${sup(E ? E - f.bias : 1 - f.bias)}  (지수 칸 ${E || 1} − 기준값 ${f.bias} = ${String((E || 1) - f.bias).replace('-', '−')})${E ? '' : ' · 지수 칸이 모두 0이면 앞의 1을 붙이지 않는다'}`;
+      $('gfb-v').textContent = show(v);
+      const d = want == null ? null : v - want;
+      $('gfb-d').textContent = d == null ? '비트로 고름' : d === 0 ? '없음' : Number.isFinite(d) ? show(d) : '적을 수 없음';
+      $('gfb-g').textContent = Number.isFinite(v) ? show(2 ** ((E || 1) - f.bias - f.m)) : '없음';
+    }
+    const read = () => { const x = Number(inp.value.replace(/,/g, '').replace('−', '-').trim()); if (inp.value.trim() === '' || Number.isNaN(x)) return; want = x; encode(x, FM[name]); draw(); };
+    inp.addEventListener('input', read);
+    root.querySelectorAll<HTMLButtonElement>('[data-x]').forEach((b) => b.addEventListener('click', () => { inp.value = b.dataset.x!; read(); }));
+    root.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.addEventListener('click', () => { const v = want ?? decode(FM[name]); name = b.dataset.f!; if (Number.isNaN(v)) { want = 0.1; inp.value = '0.1'; } else want = v; encode(want!, FM[name]); draw(); }));
+    encode(0.1, FM[name]); draw();
+  }
+</script>
