@@ -4146,5 +4146,791 @@
     "mod": "일부만 자르고 크기를 줄임"
    }
   ]
+ },
+ "dram": {
+  "Samsung KM4132G112": [
+   {
+    "f": "samsung-km4132g112q.webp",
+    "w": 960,
+    "h": 625,
+    "alt": "네 변에서 가는 다리가 촘촘히 나온 검은 플라스틱 칩. SAMSUNG KM4132G112 글자가 옅게 보인다",
+    "cap": "그래픽용 D램 KM4132G112Q. 네 변에 다리가 난 QFP 포장이다. 데이터를 한꺼번에 32가닥으로 주고받아 다리가 많다.",
+    "by": "John McMaster",
+    "src": "https://commons.wikimedia.org/wiki/File:Package_top_-_Samsung_KM4132G112Q_-_John_McMaster.jpg",
+    "lic": "CC BY 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung SDR 64Mb H다이": [
+   {
+    "f": "samsung-k4s641632h-tc60.webp",
+    "w": 400,
+    "h": 300,
+    "alt": "초록 기판 위의 검은 직사각형 칩. 위아래 두 변에 가는 다리가 줄지어 있다. SAMSUNG K4S641632H-TC60 글자가 찍혀 있다",
+    "cap": "기판에 붙은 모습. 번호 K4S641632H-TC60에서 H가 다이 세대를 나타낸다. 찍힌 513은 2005년 13주차에 만들었다는 표시다.",
+    "by": "Solomon203",
+    "src": "https://commons.wikimedia.org/wiki/File:Samsung_K4S641632H-TC60.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "파일 형식만 바꿈"
+   }
+  ],
+  "Samsung SDR 64Mb K다이": [
+   {
+    "f": "samsung-k4s641632k-uc60.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "초록 기판 위의 검은 직사각형 칩. 위아래 두 변에 가는 다리가 줄지어 있다. SAMSUNG K4S641632K-UC60 글자가 찍혀 있다",
+    "cap": "삼성 250GB 하드디스크 SP2504C의 기판에 붙은 모습. 번호 K4S641632K-UC60에서 K가 다이 세대를 나타낸다. 찍힌 652는 2006년 52주차에 만들었다는 표시다. 하드디스크는 읽고 쓸 자료를 이런 D램에 잠깐 모아 둔다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Samsung_SP2504C_-_board_-_Samsung_K4S641632K-UC60-3189.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung SDR 64Mb N다이": [
+   {
+    "f": "samsung-k4s641632n-lc60.webp",
+    "w": 960,
+    "h": 540,
+    "alt": "연두 기판 위의 검은 직사각형 칩. 위아래 두 변에 가는 다리가 줄지어 있다. SAMSUNG K4S641632N-LC60 글자가 찍혀 있다",
+    "cap": "삼성 노트북용 160GB 하드디스크 HM160HC의 기판에 붙은 모습. 번호 K4S641632N-LC60에서 N이 다이 세대를 나타낸다. 찍힌 922는 2009년 22주차에 만들었다는 표시다. 하드디스크는 읽고 쓸 자료를 이런 D램에 잠깐 모아 둔다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Samsung_HM160HC_-_controller_-_Samsung_K4S641632N-LC60-3527.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung SDR 256Mb E다이": [
+   {
+    "f": "samsung-k4s561632e-tc75.webp",
+    "w": 640,
+    "h": 480,
+    "alt": "초록 기판 위의 검은 직사각형 칩. 위아래 두 변에 가는 다리가 줄지어 있다. SAMSUNG K4S561632E-TC75 글자가 찍혀 있다",
+    "cap": "기판에 붙은 모습. 번호 K4S561632E-TC75에서 E가 다이 세대를 나타낸다. 찍힌 531은 2005년 31주차에 만들었다는 표시다.",
+    "by": "Solomon203",
+    "src": "https://commons.wikimedia.org/wiki/File:Samsung_K4S561632E-TC75.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "파일 형식만 바꿈"
+   }
+  ],
+  "Samsung DDR 64Mb N다이": [
+   {
+    "f": "samsung-k4h641638n-lccc.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "초록 기판 위의 검은 직사각형 칩. 위아래 두 변에 가는 다리가 줄지어 있다. SAMSUNG K4H641638N-LCCC 글자가 찍혀 있다",
+    "cap": "웨스턴디지털 노트북용 320GB 하드디스크(스콜피오 블루 WD3200BEVT)의 기판에 붙은 모습. 번호 K4H641638N-LCCC에서 N이 다이 세대를 나타낸다. 찍힌 940은 2009년 40주차에 만들었다는 표시다. 하드디스크는 읽고 쓸 자료를 이런 D램에 잠깐 모아 둔다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:WD_Scorpio_Blue_WD3200BEVT_-_controller_-_Samsung_K4H641638N-LCCC-0359.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung DDR 64Mb Q다이": [
+   {
+    "f": "samsung-k4h641638q-lccc.webp",
+    "w": 960,
+    "h": 540,
+    "alt": "초록 기판 위의 검은 직사각형 칩. 위아래 두 변에 가는 다리가 줄지어 있다. SAMSUNG K4H641638Q-LCCC 글자가 찍혀 있다",
+    "cap": "노트북용 750GB 하드디스크 ST750LM022의 기판에 붙은 모습. 번호 K4H641638Q-LCCC에서 Q가 다이 세대를 나타낸다. 찍힌 201은 2012년 1주차에 만들었다는 표시다. 하드디스크는 읽고 쓸 자료를 이런 D램에 잠깐 모아 둔다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Samsung_ST750LM022_-_controller_board_-_Samsung_K4H641638Q-LCCC-0044.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung DDR 512Mb D다이": [
+   {
+    "f": "samsung-k4h510838d-uccc.webp",
+    "w": 960,
+    "h": 540,
+    "alt": "청록 기판 위의 검은 직사각형 칩. 위아래 두 변에 가는 다리가 줄지어 있다. SAMSUNG K4H510838D-UCCC 글자가 찍혀 있다",
+    "cap": "기판에 붙은 모습. 번호 K4H510838D-UCCC에서 D가 다이 세대를 나타낸다. 찍힌 552는 2005년 52주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Samsung_K4H510838D-UCC-1339.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung DDR 512Mb G다이": [
+   {
+    "f": "samsung-k4h511638g-lccc.webp",
+    "w": 960,
+    "h": 540,
+    "alt": "초록 기판 위의 검은 직사각형 칩. 위아래 두 변에 가는 다리가 줄지어 있다. SAMSUNG K4H511638G-LCCC 글자가 찍혀 있다",
+    "cap": "시게이트 2TB 하드디스크(바라쿠다 그린 ST2000DL003)의 기판에 붙은 모습. 번호 K4H511638G-LCCC에서 G가 다이 세대를 나타낸다. 찍힌 128은 2011년 28주차에 만들었다는 표시다. 하드디스크는 읽고 쓸 자료를 이런 D램에 잠깐 모아 둔다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Seagate_Barracuda_Green_ST2000DL003_-_controller_-_Samsung_K4H511638G-LCCC-0272.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung DDR2 128Mb P다이": [
+   {
+    "f": "samsung-k4t28163qp-bce7.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "파란 기판 위의 검은 직사각형 칩. SAMSUNG K4T28163QP-BCE7 글자가 찍혀 있다",
+    "cap": "시게이트 노트북용 500GB 하드디스크의 기판에 붙은 모습. 번호 K4T28163QP-BCE7에서 P가 다이 세대를 나타낸다. 찍힌 331은 2013년 31주차에 만들었다는 표시다. 하드디스크는 읽고 쓸 자료를 이런 D램에 잠깐 모아 둔다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Seagate_ST500LT12_-_controller_-_Samsung_K4T28163QP-BCE7-2692.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung DDR2 512Mb E다이": [
+   {
+    "f": "samsung-k4t51083qe.webp",
+    "w": 960,
+    "h": 960,
+    "alt": "초록 기판 위의 검은 직사각형 칩. SEC K4T51083QE 글자가 찍혀 있다",
+    "cap": "기판에 붙은 모습. 번호 K4T51083QE에서 E가 다이 세대를 나타낸다. 찍힌 707은 2007년 7주차에 만들었다는 표시다. SEC는 삼성전자의 영문 약자다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Samsung_K4T51083QE-2985.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung DDR2 512Mb I다이": [
+   {
+    "f": "samsung-k4t51163qi-hce6.webp",
+    "w": 960,
+    "h": 540,
+    "alt": "초록 기판 위의 검은 직사각형 칩. SAMSUNG K4T51163QI-HCE6 글자가 찍혀 있다",
+    "cap": "시스코의 케이블 모뎀 EPC3212의 기판에 붙은 모습. 번호 K4T51163QI-HCE6에서 I가 다이 세대를 나타낸다. 찍힌 040은 2010년 40주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Cisco_EPC3212_-_Samsung_K4T51163QI-HCE6-8773.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung DDR2 512Mb J다이": [
+   {
+    "f": "samsung-k4t51163qj-bce7.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "연두 기판 위의 검은 직사각형 칩. SAMSUNG K4T51163QJ-BCE7 글자가 찍혀 있다",
+    "cap": "엡손 프로젝터(H428B)의 기판에 붙은 모습. 번호 K4T51163QJ-BCE7에서 J가 다이 세대를 나타낸다. 찍힌 134는 2011년 34주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Epson_H428B_-_board_1_-_Samsung_K4T51163QJ-BCE7-2721.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung DDR2 1Gb Q다이": [
+   {
+    "f": "samsung-k4t1g164qq-hce6.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "초록 기판 위의 검은 직사각형 칩. SAMSUNG K4T1G164QQ-HCE6 글자가 찍혀 있다",
+    "cap": "기판에 붙은 모습. 번호 K4T1G164QQ-HCE6에서 Q가 다이 세대를 나타낸다. 찍힌 834는 2008년 34주차에 만들었다는 표시다. 끝의 Q 두 개 가운데 뒤엣것이 다이 세대다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Samsung_K4T1G164QQ-HCE6-92213.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung DDR2 1Gb F다이": [
+   {
+    "f": "samsung-k4t1g084qf.webp",
+    "w": 400,
+    "h": 400,
+    "alt": "초록 기판 위의 검은 직사각형 칩. SEC K4T1G084QF 글자가 찍혀 있다",
+    "cap": "기판에 붙은 모습. 번호 K4T1G084QF에서 F가 다이 세대를 나타낸다. 찍힌 034는 2010년 34주차에 만들었다는 표시다. SEC는 삼성전자의 영문 약자다.",
+    "by": "Solomon203",
+    "src": "https://commons.wikimedia.org/wiki/File:Samsung_K4T1G084QF-BCF7.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "파일 형식만 바꿈"
+   }
+  ],
+  "Samsung DDR3 1Gb E다이": [
+   {
+    "f": "samsung-k4b1g1646e-hch9.webp",
+    "w": 960,
+    "h": 540,
+    "alt": "검은 기판 위의 검은 직사각형 칩. SAMSUNG K4B1G1646E-HCH9 글자가 찍혀 있다",
+    "cap": "인텐소 128GB SSD의 기판에 붙은 모습. 번호 K4B1G1646E-HCH9에서 E가 다이 세대를 나타낸다. 찍힌 040은 2010년 40주차에 만들었다는 표시다. SSD는 자료가 낸드의 어디에 있는지 적은 표를 D램에 펼쳐 둔다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Intenso_2.5-_128_GB_SATA_III_SSD_-_board_-_Samsung_K4B1G1646E-HCH9-40586.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung DDR3 1Gb F다이": [
+   {
+    "f": "samsung-k4b1g0846f.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "초록 기판 위의 검은 직사각형 칩. SEC K4B1G0846F 글자가 찍혀 있다",
+    "cap": "기판에 붙은 모습. 번호 K4B1G0846F에서 F가 다이 세대를 나타낸다. 찍힌 107은 2011년 7주차에 만들었다는 표시다. SEC는 삼성전자의 영문 약자다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Samsung_K4B1G0846F-HCF-7529.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung DDR3 1Gb G다이": [
+   {
+    "f": "samsung-k4b1g1646g-bck0.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "초록 기판 위의 검은 직사각형 칩. SAMSUNG K4B1G1646G-BCK0 글자가 찍혀 있다",
+    "cap": "베스텔 VES236WNEC-01의 기판에 붙은 모습. 번호 K4B1G1646G-BCK0에서 G가 다이 세대를 나타낸다. 찍힌 416은 2014년 16주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Vestel_VES236WNEC-01_-_board_2_-_Samsung_K4B1G1646G-BCKO-1838.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung DDR3 2Gb C다이": [
+   {
+    "f": "samsung-k4b2g1646c-hch9.webp",
+    "w": 768,
+    "h": 1024,
+    "alt": "초록 기판에 위아래로 붙은 검은 칩 두 개. 둘 다 SAMSUNG K4B2G1646C-HCH9 글자가 찍혀 있다",
+    "cap": "같은 칩 두 개가 나란히 붙은 모습. 번호 K4B2G1646C-HCH9에서 C가 다이 세대를 나타낸다. 찍힌 107은 2011년 7주차에 만들었다는 표시다.",
+    "by": "Solomon203",
+    "src": "https://commons.wikimedia.org/wiki/File:Samsung_K4B2G1646C-HCH9.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "파일 형식만 바꿈"
+   }
+  ],
+  "Samsung DDR3 2Gb E다이": [
+   {
+    "f": "samsung-k4b2g1646e-bck0.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "초록 기판 위의 검은 직사각형 칩. SAMSUNG K4B2G1646E-BCK0 글자가 찍혀 있다",
+    "cap": "파나소닉 텔레비전 TX-L42E5E의 기판에 붙은 모습. 번호 K4B2G1646E-BCK0에서 E가 다이 세대를 나타낸다. 2012년에 만든 칩이다. 글자가 옅어 바탕과 잘 구별되지 않는다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Panasonic_TX-L42E5E_-_board_1_-_Samsung_K4B2G1646E-8512.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung DDR3 2Gb F다이": [
+   {
+    "f": "samsung-k4b2g1646f-byma.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "초록 기판 위의 검은 직사각형 칩. SEC K4B2G1646F-BYMA 글자가 찍혀 있다",
+    "cap": "와이파이 중계기 스피드홈 와이파이의 기판에 붙은 모습. 번호 K4B2G1646F-BYMA에서 F가 다이 세대를 나타낸다. 찍힌 928은 2019년 28주차에 만들었다는 표시다. 왼쪽 위의 네모난 무늬는 기계가 읽는 이력 코드다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Speed_Home_WiFi_-board_-_Samsung_K4B2G1646F-BYMA-8031.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung DDR3 4Gb E다이": [
+   {
+    "f": "samsung-k4b4g1646e-bcma.webp",
+    "w": 800,
+    "h": 600,
+    "alt": "초록 기판 위의 검은 직사각형 칩. SEC K4B4G1646E-BCMA 글자가 찍혀 있다",
+    "cap": "기판에 붙은 모습. 번호 K4B4G1646E-BCMA에서 E가 다이 세대를 나타낸다. 찍힌 607은 2016년 7주차에 만들었다는 표시다. SEC는 삼성전자의 영문 약자다.",
+    "by": "Solomon203",
+    "src": "https://commons.wikimedia.org/wiki/File:SEC_K4B4G1646E-BCMA_20160412.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "파일 형식만 바꿈"
+   }
+  ],
+  "Samsung LPDDR 2Gb C다이": [
+   {
+    "f": "samsung-k4x2g323pc-8gd8.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "초록 기판 위의 검은 직사각형 칩. SAMSUNG K4X2G323PC-8GD8 글자가 찍혀 있다",
+    "cap": "전자책 단말기 아마존 킨들 3의 기판에 붙은 모습. 번호 K4X2G323PC-8GD8에서 C가 다이 세대를 나타낸다. 찍힌 049는 2010년 49주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Amazon_Kindle_3_(model_D00901)_-_board_-_Samsung_K4X2G323PC-8GD8-0518.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung LPDDR3 8Gb B다이": [
+   {
+    "f": "samsung-k4e8e324eb-agcf.webp",
+    "w": 960,
+    "h": 960,
+    "alt": "파란 기판 위의 검은 직사각형 칩. SEC K4E8E324EB-AGCF 글자가 찍혀 있다",
+    "cap": "태블릿 아마존 파이어 7(5세대)의 기판에 붙은 모습. 번호 K4E8E324EB-AGCF에서 B가 다이 세대를 나타낸다. 찍힌 546은 2015년 46주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Amazon_Kindle_Fire_7-_(5th_Gen,_Model_SV98LN)_-_board_-_Samsung_K4E8E324EBAGCF-2465.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung gDDR2 512Mb G다이": [
+   {
+    "f": "samsung-k4n51163qg-hc25.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "파란 기판 위의 검은 직사각형 칩. SAMSUNG K4N51163QG-HC25 글자가 찍혀 있다",
+    "cap": "노트북 델 래티튜드 E6400의 메인보드에 붙은 모습. 번호 K4N51163QG-HC25에서 G가 다이 세대를 나타낸다. 찍힌 901은 2009년 1주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Dell_Latitude_E6400,_model_no._PP27L_-_motherboard_-_Samsung_K4N51163QG-HC25-8281.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung gDDR2 1Gb E다이": [
+   {
+    "f": "samsung-k4n1g164qe-hc20.webp",
+    "w": 320,
+    "h": 240,
+    "alt": "붉은 기판 위의 검은 직사각형 칩. SAMSUNG K4N1G164QE-HC20 글자가 찍혀 있다",
+    "cap": "기판에 붙은 모습. 번호 K4N1G164QE-HC20에서 E가 다이 세대를 나타낸다. 찍힌 019는 2010년 19주차에 만들었다는 표시다.",
+    "by": "Solomon203",
+    "src": "https://commons.wikimedia.org/wiki/File:Samsung_K4N1G164QE-HC20.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "파일 형식만 바꿈"
+   }
+  ],
+  "Samsung gDDR3 2Gb C다이": [
+   {
+    "f": "samsung-k4w2g1646c-hc11.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "파란 기판 위의 검은 직사각형 칩. SAMSUNG K4W2G1646C-HC11 글자가 찍혀 있다",
+    "cap": "노트북 아수스 젠북 UX32V의 메인보드에 붙은 모습. 번호 K4W2G1646C-HC11에서 C가 다이 세대를 나타낸다. 찍힌 219는 2012년 19주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Asus_Zenbook_UX32V_-_motherboard_-_Samsung_K4W2G1646C-HC11-0146.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung GDDR5 8Gb B다이": [
+   {
+    "f": "samsung-k4g80325fb-hc28.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "초록 기판 위의 검은 직사각형 칩. SAMSUNG K4G80325FB-HC28 글자가 찍혀 있다",
+    "cap": "노트북 메인보드(LA-E892P)에 붙은 모습. 번호 K4G80325FB-HC28에서 B가 다이 세대를 나타낸다. 찍힌 707은 2017년 7주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Mainboard_C5V01_LA-E892P_-_Samsung_K4G80325FB-HC28-5913.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Samsung RDRAM 128Mb F다이": [
+   {
+    "f": "samsung-k4r271669f-ps2.webp",
+    "w": 960,
+    "h": 576,
+    "alt": "파란 기판 위에 나란히 붙은 칩 두 개. 가운데 은빛 다이에 K4R271669F 글자가 있다",
+    "cap": "플레이스테이션 2(SCPH-70001)의 메인보드. 128Mb 램버스 D램 두 개가 본체의 주기억장치 32MB를 이룬다. 플라스틱으로 덮지 않아 은빛 다이의 뒷면이 그대로 보인다. 찍힌 516은 2005년 16주차에 만들었다는 표시다.",
+    "by": "Evan-Amos",
+    "src": "https://commons.wikimedia.org/wiki/File:Sony-PlayStation2-SCPH-70001-Motherboard-Top_(cropped)_2x_Samsung_K4R271669F.jpg",
+    "lic": "퍼블릭 도메인",
+    "licUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix SDR 64Mb E다이": [
+   {
+    "f": "hynix-hy57v641620etp-h.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "초록 기판 위의 검은 직사각형 칩. 위아래 두 변에 가는 다리가 줄지어 있다. hynix HY57V641620ETP-H 글자가 찍혀 있다",
+    "cap": "인터넷 공유기 스피드포트 500V의 기판에 붙은 모습. 번호 HY57V641620ETP-H에서 E가 다이 세대를 나타낸다. 찍힌 550은 2005년 50주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Speedport_500V_-_board_-_Hynix_HY57V641620ETP-H-0331.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix SDR 64Mb F다이": [
+   {
+    "f": "hynix-hy57v641620ftp-6.webp",
+    "w": 960,
+    "h": 540,
+    "alt": "초록 기판 위의 검은 직사각형 칩. 위아래 두 변에 가는 다리가 줄지어 있다. hynix HY57V641620FTP-6 글자가 찍혀 있다",
+    "cap": "기판에 붙은 모습. 번호 HY57V641620FTP-6에서 F가 다이 세대를 나타낸다. 찍힌 925는 2009년 25주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Hynix_SDRAM_HY57V641620FTP-2766.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix DDR 128Mb G다이": [
+   {
+    "f": "hynix-h5du1262gtr-e3c.webp",
+    "w": 700,
+    "h": 400,
+    "alt": "파란 기판 위의 검은 직사각형 칩. 위아래 두 변에 가는 다리가 줄지어 있다. hynix H5DU1262GTR-E3C 글자가 찍혀 있다",
+    "cap": "기판에 붙은 모습. 번호 H5DU1262GTR-E3C에서 G가 다이 세대를 나타낸다. 찍힌 139는 2011년 39주차에 만들었다는 표시다.",
+    "by": "Solomon203",
+    "src": "https://commons.wikimedia.org/wiki/File:Hynix_H5DU1262GTR-E3C.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "파일 형식만 바꿈"
+   }
+  ],
+  "SK hynix DDR 256Mb D다이": [
+   {
+    "f": "hynix-hy5du561622dt-j.webp",
+    "w": 960,
+    "h": 540,
+    "alt": "초록 기판 위의 검은 직사각형 칩. 위아래 두 변에 가는 다리가 줄지어 있다. hynix HY5DU561622DT-J 글자가 찍혀 있다",
+    "cap": "기판에 붙은 모습. 번호 HY5DU561622DT-J에서 D가 다이 세대를 나타낸다. 찍힌 445는 2004년 45주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Hynix_HY5DU561622DT-J-2282.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix DDR 256Mb G다이": [
+   {
+    "f": "hynix-h5du2562gtr-e3c.webp",
+    "w": 960,
+    "h": 540,
+    "alt": "초록 기판 위의 검은 직사각형 칩. 위아래 두 변에 가는 다리가 줄지어 있다. hynix H5DU2562GTR-E3C 글자가 찍혀 있다",
+    "cap": "시게이트 2TB 하드디스크(바라쿠다 LP ST32000542AS)의 기판에 붙은 모습. 번호 H5DU2562GTR-E3C에서 G가 다이 세대를 나타낸다. 찍힌 049는 2010년 49주차에 만들었다는 표시다. 하드디스크는 읽고 쓸 자료를 이런 D램에 잠깐 모아 둔다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Seagate_Barracuda_LP_ST32000542AS_-_controller_-_Hynix_H5DU2562GTR-E3C-1087.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix DDR 512Mb D다이": [
+   {
+    "f": "hynix-hy5du121622dtp-d43.webp",
+    "w": 960,
+    "h": 540,
+    "alt": "초록 기판 위의 검은 직사각형 칩. 위아래 두 변에 가는 다리가 줄지어 있다. hynix HY5DU121622DTP-D43 글자가 찍혀 있다",
+    "cap": "인터넷 공유기 터보링크 7211의 기판에 붙은 모습. 번호 HY5DU121622DTP-D43에서 D가 다이 세대를 나타낸다. 찍힌 905는 2009년 5주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Sphairon_Turbolink_7211_-_board_-_Hynix_HY5DU121622DTP-D43-2374.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix DDR2 256Mb A다이": [
+   {
+    "f": "hynix-hy5ps561621afp-25.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "파란 기판 위의 검은 직사각형 칩. hynix HY5PS561621AFP-25 글자가 찍혀 있다",
+    "cap": "그래픽 카드 라데온 X1650 프로에 붙은 모습. 번호 HY5PS561621AFP-25에서 A가 다이 세대를 나타낸다. 찍힌 643은 2006년 43주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:ATI_Radeon_X1650_Pro_-_Hynix_HY5PS561621AFP-25-4355.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix DDR2 512Mb G다이": [
+   {
+    "f": "hynix-h5ps5162gfr.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "파란 기판 위의 검은 직사각형 칩. SK hynix H5PS5162GFR 글자가 찍혀 있다",
+    "cap": "시게이트의 노트북용 1TB 하드디스크 ST1000LM014의 기판에 붙은 모습. 번호 H5PS5162GFR에서 G가 다이 세대를 나타낸다. 찍힌 415는 2014년 15주차에 만들었다는 표시다. 하드디스크는 읽고 쓸 자료를 이런 D램에 잠깐 모아 둔다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Seagate_ST1000LM014_-_controller_-_SK_Hynix_H5PS5162GFR-8429.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix DDR2 1Gb C다이": [
+   {
+    "f": "hynix-hy5ps1g831cfp-s6.webp",
+    "w": 480,
+    "h": 360,
+    "alt": "초록 기판 위의 검은 직사각형 칩. hynix HY5PS1G831CFP-S6 글자가 찍혀 있다",
+    "cap": "기판에 붙은 모습. 번호 HY5PS1G831CFP-S6에서 C가 다이 세대를 나타낸다. 찍힌 104는 2011년 4주차에 만들었다는 표시다.",
+    "by": "Solomon203",
+    "src": "https://commons.wikimedia.org/wiki/File:Hynix_HY5PS1G831C_FP-S6.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "파일 형식만 바꿈"
+   }
+  ],
+  "SK hynix DDR2 1Gb E다이": [
+   {
+    "f": "hynix-h5ps1g83efr.webp",
+    "w": 531,
+    "h": 377,
+    "alt": "청록빛이 도는 검은 칩을 가까이서 찍은 사진. hynix H5PS1G83EFR 글자가 옅게 보인다",
+    "cap": "태블릿 아이놀 노보7 팔라딘에 든 모습. 번호 H5PS1G83EFR에서 E가 다이 세대를 나타낸다. 찍힌 146은 2011년 46주차에 만들었다는 표시다.",
+    "by": "Crazyblocks",
+    "src": "https://commons.wikimedia.org/wiki/File:Ainol_NOVO7_Paladin_-_Hynix_H5PS1G83EFR.jpg",
+    "lic": "CC0(자유 이용)",
+    "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mod": "파일 형식만 바꿈"
+   }
+  ],
+  "SK hynix DDR3 1Gb B다이": [
+   {
+    "f": "hynix-h5tq1g63bfr.webp",
+    "w": 640,
+    "h": 480,
+    "alt": "초록 기판 위의 검은 직사각형 칩. hynix H5TQ1G63BFR 글자가 찍혀 있다",
+    "cap": "기판에 붙은 모습. 번호 H5TQ1G63BFR에서 B가 다이 세대를 나타낸다. 찍힌 042는 2010년 42주차에 만들었다는 표시다.",
+    "by": "Solomon203",
+    "src": "https://commons.wikimedia.org/wiki/File:Hynix_H5TQ1G63BFR-H9C.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "파일 형식만 바꿈"
+   }
+  ],
+  "SK hynix DDR3 1Gb D다이": [
+   {
+    "f": "hynix-h5tq1g63dfr.webp",
+    "w": 960,
+    "h": 540,
+    "alt": "초록 기판 위의 검은 직사각형 칩. hynix H5TQ1G63DFR 글자가 찍혀 있다",
+    "cap": "필립스 블루레이 재생기 BDP3280의 기판에 붙은 모습. 번호 H5TQ1G63DFR에서 D가 다이 세대를 나타낸다. 찍힌 125는 2011년 25주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Philips_BDP3280-12_-_Hynix_H5TQ1G63DFR-H9C_-1771.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix DDR3 2Gb B다이": [
+   {
+    "f": "hynix-h5tq2g83bfr.webp",
+    "w": 480,
+    "h": 480,
+    "alt": "초록 기판 위의 검은 직사각형 칩. hynix H5TQ2G83BFR 글자가 찍혀 있다",
+    "cap": "기판에 붙은 모습. 번호 H5TQ2G83BFR에서 B가 다이 세대를 나타낸다. 찍힌 148은 2011년 48주차에 만들었다는 표시다.",
+    "by": "Solomon203",
+    "src": "https://commons.wikimedia.org/wiki/File:Hynix_H5TQ2G83BFR_H9C_148HK.jpg",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "파일 형식만 바꿈"
+   }
+  ],
+  "SK hynix DDR3 2Gb C다이": [
+   {
+    "f": "hynix-h5tc2g83cfr.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "초록 기판 위의 검은 직사각형 칩. hynix H5TC2G83CFR 글자가 찍혀 있다",
+    "cap": "태블릿 넥서스 7(2012년판)의 기판에 붙은 모습. 번호 H5TC2G83CFR에서 C가 다이 세대를 나타낸다. 찍힌 233은 2012년 33주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Nexus_7_(2012)_-_board_-_Hynix_H5TC2G83CFR-4856.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix DDR3 4Gb M다이": [
+   {
+    "f": "hynix-h5tq4g83mfr.webp",
+    "w": 960,
+    "h": 960,
+    "alt": "파란 기판 위의 검은 직사각형 칩. hynix H5TQ4G83MFR 글자가 찍혀 있다",
+    "cap": "기판에 붙은 모습. 번호 H5TQ4G83MFR에서 M이 다이 세대를 나타낸다. 찍힌 207은 2012년 7주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Hynix_H5TQ4G83MFR-H9C-7127.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix DDR3 4Gb A다이": [
+   {
+    "f": "hynix-h5tc4g63afr.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "연두 기판 위의 검은 직사각형 칩. SK hynix H5TC4G63AFR 글자가 찍혀 있다",
+    "cap": "태블릿 넥서스 7(2013년판)의 기판에 붙은 모습. 번호 H5TC4G63AFR에서 A가 다이 세대를 나타낸다. 찍힌 322는 2013년 22주차에 만들었다는 표시다. 2012년에 회사 이름이 바뀌어 SK hynix라고 찍혔다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Nexus_7_(2013)_-_main_board_-_SKhynix_H5TC4G63AFR-9714.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix LPDDR 2Gb A다이": [
+   {
+    "f": "hynix-h5ms2g22afr.webp",
+    "w": 960,
+    "h": 960,
+    "alt": "초록 기판 위의 검은 직사각형 칩. hynix H5MS2G22AFR 글자가 찍혀 있다",
+    "cap": "전자책 단말기 아마존 킨들 4의 기판에 붙은 모습. 번호 H5MS2G22AFR에서 A가 다이 세대를 나타낸다. 찍힌 302는 2013년 2주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Amazon_Kindle_4_-_board_-_Hynix_H5MS2G22AFR-E3M-7115.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix GDDR3 512Mb C다이": [
+   {
+    "f": "hynix-h5rs5223cfr.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "파란 기판 위의 검은 직사각형 칩. hynix H5RS5223CFR 글자가 찍혀 있다",
+    "cap": "1세대 애플 TV의 메인보드에 붙은 모습. 번호 H5RS5223CFR에서 C가 다이 세대를 나타낸다. 찍힌 907은 2009년 7주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Apple_TV,_1st_generation_-_mainboard_-_Hynix_H5RS5223CFR-3213.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix GDDR3 1Gb M다이": [
+   {
+    "f": "hynix-h5rs1h23mfr.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "초록 기판 위의 검은 직사각형 칩. hynix H5RS1H23MFR 글자가 찍혀 있다",
+    "cap": "게임기 엑스박스 360 S의 메인보드에 붙은 모습. 번호 H5RS1H23MFR에서 M이 다이 세대를 나타낸다. 찍힌 215는 2012년 15주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Xbox_360_S,_model_1439_-_motherboard_-_Hynix_H5RS1H23MFR-14C-0338.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix GDDR5 2Gb B다이": [
+   {
+    "f": "hynix-h5gc2h24bfr.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "검은 기판 위의 검은 직사각형 칩. SK hynix H5GC2H24BFR 글자가 찍혀 있다",
+    "cap": "그래픽 카드 지포스 GTX 750(팰릿)에 붙은 모습. 번호 H5GC2H24BFR에서 B가 다이 세대를 나타낸다. 찍힌 404는 2014년 4주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Palit_GeForce_GTX_750_StormX_OC_-_SK_Hynix_H5GC2H24BFR-T2C-0219.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Nanya DDR2 1Gb H다이": [
+   {
+    "f": "nanya-nt5tu64m16hg-ac.webp",
+    "w": 960,
+    "h": 540,
+    "alt": "초록 기판 위의 검은 직사각형 칩. NANYA NT5TU64M16HG-AC 글자가 찍혀 있다",
+    "cap": "웨스턴디지털 4TB 외장 하드디스크(WD40NMZW)의 기판에 붙은 모습. 번호 NT5TU64M16HG-AC에서 H가 다이 세대를 나타낸다. 찍힌 1729는 2017년 29주차에 만들었다는 표시다. 하드디스크는 읽고 쓸 자료를 이런 D램에 잠깐 모아 둔다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:WD_Blue_WD40NMZW-11GX6S1_-_controller_-_Nanya_NT5TU64M16HG-AC-9725.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Nanya DDR3 1Gb G다이": [
+   {
+    "f": "nanya-nt5cc64m16gp-di.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "초록 기판 위의 검은 직사각형 칩. NANYA NT5CC64M16GP-DI 글자가 찍혀 있다",
+    "cap": "보다폰의 인터넷 공유기 이지박스 804의 기판에 붙은 모습. 번호 NT5CC64M16GP-DI에서 G가 다이 세대를 나타낸다. 찍힌 1651은 2016년 51주차에 만들었다는 표시다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:SerComm_Vodafone_Easybox_804_-_board_-_Nanya_NT5CC64M16GP-DI-9306.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Qimonda GDDR3 1Gb HYB18H1G321AF": [
+   {
+    "f": "qimonda-hyb18h1g321af-gts250.webp",
+    "w": 960,
+    "h": 720,
+    "alt": "붉은 기판 위의 검은 네모 칩. Qimonda HYB18H1G321AF-10 글자가 찍혀 있다",
+    "cap": "그래픽 카드 지포스 GTS 250(게인워드)에 붙은 모습. 찍힌 0902는 2009년 2주차에 만들었다는 표시다. 키몬다는 그달 23일 파산을 신청했다.",
+    "by": "Raimond Spekking",
+    "src": "https://commons.wikimedia.org/wiki/File:Gainward_GTS250_-_Qimonda_HYB18H1G321AF-10-8496.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Fujitsu MB8265A": [
+   {
+    "f": "fujitsu-mb8265a-12.webp",
+    "w": 651,
+    "h": 599,
+    "alt": "기판에 위아래로 놓인 검은 플라스틱 칩 두 개. MB8265A-12 글자가 있고 양옆으로 굵은 다리가 나와 있다",
+    "cap": "다리 16개짜리 DIP 포장 두 개. 번호 끝의 12는 접근 시간 120ns를 뜻한다. 아랫줄의 8348과 8350은 1983년 48주차와 50주차에 만들었다는 표시다.",
+    "by": "Trio3D",
+    "src": "https://commons.wikimedia.org/wiki/File:Fujitsu_MB8265A-12.png",
+    "lic": "CC BY-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mod": "파일 형식만 바꿈"
+   }
+  ],
+  "TI TMS4164": [
+   {
+    "f": "ti-tms4164-15jdl.webp",
+    "w": 960,
+    "h": 1198,
+    "alt": "보랏빛 세라믹 몸체에 금색 뚜껑을 덮은 칩. TMS4164-15JDL 글자와 텍사스 지도 모양의 상표가 있다",
+    "cap": "세라믹 몸체에 금색 뚜껑을 덮은 64Kb D램. 번호의 15는 접근 시간 150ns를 뜻하고, 8131은 1981년 31주차에 만들었다는 표시다.",
+    "by": "Mister rf",
+    "src": "https://commons.wikimedia.org/wiki/File:TMS4164-15JDL.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Vitelic V53C256": [
+   {
+    "f": "vitelic-v53c256j80l.webp",
+    "w": 960,
+    "h": 699,
+    "alt": "초록 기판 위의 검은 네모 칩. 네 변에 짧은 다리가 있고 V53C256J80L 글자가 찍혀 있다",
+    "cap": "다리를 몸체 밑으로 말아 넣은 PLCC 포장의 V53C256J80L. 같은 칩을 긴 다리의 DIP 포장으로도 팔았다. 80은 접근 시간 80ns, 9004는 1990년 4주차에 만들었다는 표시다.",
+    "by": "Drahtlos",
+    "src": "https://commons.wikimedia.org/wiki/File:Vitelic_V53C256J80L.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "Intel 1103": [
+   {
+    "f": "intel-c1103.webp",
+    "w": 960,
+    "h": 640,
+    "alt": "보랏빛 세라믹 몸체에 금색 뚜껑과 금색 다리가 달린 칩. 뚜껑에 C1103과 R7041 글자가 있다",
+    "cap": "세라믹 포장의 C1103. 다리는 한쪽에 9개씩 18개다. 뚜껑의 7041은 1970년 41주차에 만들었다는 표시로 보인다. 이 칩이 나온 바로 그달이다.",
+    "by": "Thomas Nguyen",
+    "src": "https://commons.wikimedia.org/wiki/File:Intel_C1103.jpg",
+    "lic": "CC BY-SA 4.0",
+    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mod": "크기만 줄임"
+   }
+  ]
  }
 }

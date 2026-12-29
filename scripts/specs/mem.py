@@ -176,6 +176,13 @@ for (mk,root),r in OLD.items():
     ns=[str(n) for n in sorted(set(r['ns']))]; two=r['dies']==2
     R.append(dict(name=f'{mk} {root}',maker=mk,fam='비동기 D램',use='초기 D램',cap=f"{r['kb']//r['dies']}Kb",pc='' if not two else f"{r['kb']//8}KB",org='x1',acc=(ns[0]+' ~ '+ns[-1] if len(ns)>1 else ns[0])+'ns' if ns else '',proc=' · '.join(t for t in r['tech'] if t!='?'),pt='DIP',pk='DIP' if two else 'DIP 16',pi='칩 2개를 겹치거나 붙임' if two else '다이 1개',
       parts=', '.join(r['parts']),basis='수집 목록',st='옛 자료에만 있음',src='https://minuszerodegrees.net/memory/'+r['page'],note=WAS.get(mk,''),_mb=r['kb']/r['dies']/1024))
+# ---- 실물 사진에서 확인한 포장
+SEEN={'Samsung KM4132G112':dict(pt='QFP',pk='QFP'),'Intel 1103':dict(pt='DIP',pk='DIP 18'),'Vitelic V53C256':dict(pt='DIP · LCC',pk='DIP 16 · PLCC 18',plus='V53C256J80L')}
+for v in R:
+    if v['name'] in SEEN:
+        s=SEEN.pop(v['name']); v['pt'],v['pk']=s['pt'],s['pk']
+        if 'plus' in s: v['parts']+=', '+s['plus']
+assert not SEEN,SEEN
 # ---- 순서: 회사 → 규격 → 용량 → 때
 vint=[m for m,_ in collections.Counter(v['maker'] for v in R).most_common() if m not in MAKER]
 def yr(v): m=re.match(r'\d{4}',v.get('rel') or ''); return int(m[0]) if m else 9999
