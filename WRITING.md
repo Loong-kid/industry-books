@@ -96,6 +96,15 @@ asOf: 2026-12-01         # 본문 숫자의 기준일 (숫자가 있으면 필�
 - 휴대폰 칩의 PoP는 분해 기록이나 분석으로 확인한 것만 적는다. 확인하지 못했으면 "BGA"만 적고 `pi` 를 비운다.
 - 새 제품을 표에 넣으면 `packages.py` 에도 줄을 넣는다. 소켓 이름이 있으면 모양은 저절로 정해진다. AI 가속기는 줄이 없으면 빌드가 멈춘다.
 
+## 메모리 표 (D램 · HBM)
+
+`python scripts/specs/mem.py` 가 `src/data/specs/dram.json` 과 `hbm.json` 을 만든다. CPU · GPU 표의 `build.py` 와 따로 돈다.
+
+- D램은 **같은 다이에서 나온 부품을 한 줄로** 묶는다(회사 × 규격 × 다이 용량 × 다이 세대). 부품 번호 목록은 `mem_parts.json`, 1970~80년대는 `mem_old.json`, 원본 주소는 `mem_src.json`.
+- 다이 글자까지 확인된 공정 · 면적은 `mem.py` 의 `NOTE` 에, 글자를 밝히지 않은 회사 발표는 `X(...)` 로 따로 한 줄을 넣는다. 짐작으로 둘을 합치지 않는다.
+- 회사 목록에 처음 보인 때는 출시일이 아니므로 "YYYY-MM 이전"으로 적는다. 모르는 칸은 비운다.
+- HBM은 `mem_hbm.py` 에 한 줄씩 적는다.
+
 ## 칩 실물 사진
 
 자료는 `src/data/chip-photos.json`(표 → 제품 이름 → 사진 목록), 그림은 `public/photos/chips/*.webp`. 여기 넣으면 제품 표의 상세 창에 저절로 나오고, 본문에는 `<ChipPhoto data="cpu" name="Intel 4004" n={0} />` 로 넣는다. 이름이 표와 다르면 빌드가 멈춘다.

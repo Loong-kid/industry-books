@@ -9,6 +9,7 @@ const mem = (x: number, w: number, y: number, h: number) => `<rect class="dr" x=
 const balls = (n = 9, a = 48, d = 10.5) => range(n, a, d).map((x) => `<circle class="so" cx="${x}" cy="73.5" r="4"/>`).join('');
 const outer = [
   { n: 'DIP', t: '몸체 양옆에서 내려온 다리를 기판 구멍에 꽂는다. 다리가 두 줄뿐이라 수십 개가 한계다.', s: `${board}<rect class="pk" x="46" y="38" width="88" height="24"/>${die(76, 28, 45, 8)}<path class="ln" d="M46 52H34V88M134 52h12V88"/>` },
+  { n: 'TSOP', t: '얇고 납작한 몸체의 마주 보는 두 변에서 다리가 나와 기판 겉에 납땜된다. 1990~2000년대 D램이 주로 썼다.', s: `${board}<rect class="pk" x="44" y="58" width="92" height="12"/>${die(76, 28, 61, 5)}<path class="ln" d="M44 64h-8l-5 13h-8M136 64h8l5 13h8"/>` },
   { n: 'QFP', t: '네 변에서 가는 다리가 나와 기판 겉에 납땜된다.', s: `${board}<rect class="pk" x="50" y="46" width="80" height="22"/>${die(76, 28, 52, 8)}<path class="ln" d="M50 58H40l-6 19H24M130 58h10l6 19h10"/>` },
   { n: 'LCC', t: '긴 다리 없이 네 변의 접점이나 안으로 말린 짧은 다리로 잇는다. 다리가 말린 플라스틱판을 PLCC라고 한다.', s: `${board}<rect class="pk" x="46" y="44" width="88" height="24"/>${die(76, 28, 51, 8)}<path class="ln" d="M46 56h-6v17q0 5 5 5h6M134 56h6v17q0 5-5 5h-6"/>` },
   { n: 'PGA', t: '바닥 전체에 핀을 심어 소켓에 꽂는다. 칩을 갈아 끼울 수 있다. 핀은 칩 쪽에 있다.', s: `${board}${sub()}${die(70, 40)}<path class="ln" d="${range(9, 48, 10.5).map((x) => `M${x} 69V84`).join('')}"/>` },

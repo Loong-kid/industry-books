@@ -1,0 +1,14828 @@
+[
+{
+"maker": "Micron",
+"fam": "DDR2",
+"dens": 512,
+"gen": "H",
+"org": [
+"x16",
+"x8"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84",
+"FBGA 60"
+],
+"parts": [
+"MT47H32M16NF",
+"MT47H64M8SH"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"End of Life",
+"Production"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "DDR2",
+"dens": 1024,
+"gen": "M",
+"org": [
+"x16",
+"x8"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84",
+"FBGA 60"
+],
+"parts": [
+"MT47H128M8SH",
+"MT47H64M16NF"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"Contact Sales",
+"End of Life",
+"Production"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "DDR2",
+"dens": 2048,
+"gen": "C",
+"org": [
+"x16",
+"x8"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84",
+"FBGA 60"
+],
+"parts": [
+"MT47H128M16RT",
+"MT47H256M8EB"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "DDR3",
+"dens": 1024,
+"gen": "J",
+"org": [
+"x16",
+"x8"
+],
+"sp": 1866,
+"volt": [
+"1.35V"
+],
+"pkg": [
+"FBGA 96",
+"FBGA 78"
+],
+"parts": [
+"MT41K128M8DA",
+"MT41K64M16TW"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"Contact Sales",
+"End of Life",
+"Production"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "DDR3",
+"dens": 2048,
+"gen": "K",
+"org": [
+"x16",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 96",
+"FBGA 78"
+],
+"parts": [
+"MT41J128M16JT",
+"MT41K128M16JT",
+"MT41K256M8DA"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"End of Life",
+"Production"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "DDR3",
+"dens": 4096,
+"gen": "P",
+"org": [
+"x16",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.35V"
+],
+"pkg": [
+"FBGA 96",
+"FBGA 78"
+],
+"parts": [
+"MT41K1G8RKB",
+"MT41K256M16TW",
+"MT41K512M16VRP",
+"MT41K512M8DA"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [
+"Contact Sales",
+"End of Life",
+"Production"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "DDR4",
+"dens": 8192,
+"gen": "E",
+"org": [
+"x8"
+],
+"sp": 3200,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA 78"
+],
+"parts": [
+"MT40A1G8SA"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "DDR4",
+"dens": 8192,
+"gen": "R",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 3200,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA 78",
+"FBGA 96"
+],
+"parts": [
+"MT40A1G8AG",
+"MT40A1G8SA",
+"MT40A2G4SA",
+"MT40A2G8NEA",
+"MT40A512M16TB",
+"MT40A512M16TD"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [
+"Contact Sales",
+"End of Life",
+"Production"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "DDR4",
+"dens": 16384,
+"gen": "F",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 3200,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA 96",
+"FBGA 78"
+],
+"parts": [
+"MT40A1G16TB",
+"MT40A1G16TD",
+"MT40A2G16TBB",
+"MT40A2G8SA",
+"MT40A4G4SA",
+"MT40A4G8NEA",
+"MT40A8G4NEA"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [
+"Contact Sales",
+"End of Life",
+"Production"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "DDR5",
+"dens": 16384,
+"gen": "A",
+"org": [
+"x16"
+],
+"sp": 4800,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"FBGA 102"
+],
+"parts": [
+"MT60B1G16HC"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "DDR5",
+"dens": 16384,
+"gen": "D",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 6400,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"FBGA 78",
+"FBGA 102"
+],
+"parts": [
+"MT60B1G16HD",
+"MT60B2G8RZ",
+"MT60B4G4RZ"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"Contact Sales",
+"End of Life",
+"Production"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "DDR5",
+"dens": 16384,
+"gen": "G",
+"org": [
+"x8"
+],
+"sp": 5600,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"FBGA 82"
+],
+"parts": [
+"MT60B2G8HB"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "DDR5",
+"dens": 16384,
+"gen": "H",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 6400,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"FBGA 78",
+"FBGA 102"
+],
+"parts": [
+"MT60B1G16HD",
+"MT60B2G8RZ",
+"MT60B4G4RZ"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"Contact Sales",
+"Production"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "DDR5",
+"dens": 24576,
+"gen": "B",
+"org": [
+"x16",
+"x8"
+],
+"sp": 5600,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"FBGA 78",
+"FBGA 102"
+],
+"parts": [
+"MT60B1536M16RV",
+"MT60B3G8RW"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "DDR5",
+"dens": 32768,
+"gen": "B",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 6400,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"FBGA 78",
+"FBGA 102"
+],
+"parts": [
+"MT60B2G16HD",
+"MT60B4G8AT",
+"MT60B8G4AT"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"Contact Sales",
+"End of Life",
+"Production"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "DDR5",
+"dens": 32768,
+"gen": "E",
+"org": [
+"x16"
+],
+"sp": 8000,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"FBGA 102"
+],
+"parts": [
+"MT60B2G16HD"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"Production"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "GDDR6",
+"dens": 16384,
+"gen": "C",
+"org": [
+"x32"
+],
+"sp": 14000,
+"volt": [
+"1.35V"
+],
+"pkg": [
+"FBGA 180"
+],
+"parts": [
+"MT61K512M32KPA"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "GDDR6",
+"dens": 16384,
+"gen": "E",
+"org": [
+"x32"
+],
+"sp": 18000,
+"volt": [
+"1.35V"
+],
+"pkg": [
+"FBGA 180"
+],
+"parts": [
+"MT61K512M32KPA"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "GDDR7",
+"dens": 16384,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 32000,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA 266"
+],
+"parts": [
+"MT68A512M32DF"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "GDDR7",
+"dens": 24576,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 32000,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA 266"
+],
+"parts": [
+"MT68A768M32DF"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"Contact Sales",
+"Production"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "LPDDR4",
+"dens": 4096,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 3733,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"FBGA 200"
+],
+"parts": [
+"MT53B128M32D1DT"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"Production"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "LPDDR4X",
+"dens": 4096,
+"gen": "B",
+"org": [
+"x16",
+"x32"
+],
+"sp": 4266,
+"volt": [
+"1.1",
+"0.6V"
+],
+"pkg": [
+"FBGA 200"
+],
+"parts": [
+"MT53E256M16D1DS",
+"MT53E256M16D1FW",
+"MT53E256M32D2DS",
+"MT53E256M32D2FW"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [
+"Contact Sales",
+"Production"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "LPDDR4X",
+"dens": 12288,
+"gen": "C",
+"org": [
+"x16",
+"x32",
+"x64"
+],
+"sp": 4266,
+"volt": [
+"1.1",
+"0.6V"
+],
+"pkg": [
+"FBGA 200",
+"FBGA 556"
+],
+"parts": [
+"MT53E1536M32D4DE",
+"MT53E1536M64D8HJ",
+"MT53E768M16D1ZW",
+"MT53E768M32D2ZW",
+"MT53E768M64D4HJ"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2",
+"4",
+"8"
+],
+"st": [
+"Contact Sales",
+"End of Life",
+"Production"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "LPDDR4X",
+"dens": 16384,
+"gen": "B",
+"org": [
+"x32",
+"x64"
+],
+"sp": 4266,
+"volt": [
+"1.1",
+"0.6V"
+],
+"pkg": [
+"FBGA 200",
+"FBGA 376"
+],
+"parts": [
+"MT53E1G32D2FW",
+"MT53E512M32D1ZW",
+"MT53E512M64D2NZ"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [
+"Contact Sales",
+"Production"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "LPDDR4X",
+"dens": 16384,
+"gen": "C",
+"org": [
+"x16",
+"x32",
+"x64"
+],
+"sp": 4266,
+"volt": [
+"1.1",
+"0.6V"
+],
+"pkg": [
+"FBGA 200",
+"FBGA 556"
+],
+"parts": [
+"MT53E1G16D1ZW",
+"MT53E1G32D2FW",
+"MT53E1G64D4HJ",
+"MT53E2G32D4DE",
+"MT53E2G64D8TN",
+"MT53E4G32D8GS"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2",
+"4",
+"8"
+],
+"st": [
+"Contact Sales",
+"Production"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "LPDDR5",
+"dens": 8192,
+"gen": "B",
+"org": [
+"x32"
+],
+"sp": 6400,
+"volt": [
+"0.5V"
+],
+"pkg": [
+"FBGA 315"
+],
+"parts": [
+"MT62F1G32D4DS"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"4"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "LPDDR5X",
+"dens": 8192,
+"gen": "D",
+"org": [
+"x32"
+],
+"sp": 7500,
+"volt": [
+"0.5V"
+],
+"pkg": [
+"FBGA 315"
+],
+"parts": [
+"MT62F4G32DADV"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"16"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "LPDDR5X",
+"dens": 12288,
+"gen": "B",
+"org": [
+"x32",
+"x64"
+],
+"sp": 8533,
+"volt": [
+"0.5V"
+],
+"pkg": [
+"FBGA 315",
+"FBGA 441",
+"FBGA 496"
+],
+"parts": [
+"MT62F1536M32D4DS",
+"MT62F1536M64D8CL",
+"MT62F1536M64D8EK",
+"MT62F3G32D8DV",
+"MT62F768M32D2DS",
+"MT62F768M64D4EK",
+"MT62F768M64D4ZU"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"2",
+"4",
+"8"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "LPDDR5X",
+"dens": 12288,
+"gen": "C",
+"org": [
+"x32",
+"x64"
+],
+"sp": 8533,
+"volt": [
+"0.5V"
+],
+"pkg": [
+"FBGA 315",
+"FBGA 441",
+"FBGA 561"
+],
+"parts": [
+"MT62F1536M32D4DS",
+"MT62F1536M64D8CZ",
+"MT62F1536M64D8EK",
+"MT62F3G32D8DV",
+"MT62F768M32D2DS",
+"MT62F768M64D4CZ",
+"MT62F768M64D4EK"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"2",
+"4",
+"8"
+],
+"st": [
+"Contact Sales",
+"End of Life",
+"Production"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "LPDDR5X",
+"dens": 12288,
+"gen": "D",
+"org": [
+"x32",
+"x64"
+],
+"sp": 9600,
+"volt": [
+"0.5V"
+],
+"pkg": [
+"FBGA 315",
+"FBGA 441",
+"FBGA 561"
+],
+"parts": [
+"MT62F1536M32D4DS",
+"MT62F1536M64D8EK",
+"MT62F768M32D2DS",
+"MT62F768M64D4CZ",
+"MT62F768M64D4EK"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"2",
+"4",
+"8"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "LPDDR5X",
+"dens": 16384,
+"gen": "B",
+"org": [
+"x32",
+"x64"
+],
+"sp": 8533,
+"volt": [
+"0.5V"
+],
+"pkg": [
+"FBGA 315",
+"FBGA 441",
+"FBGA 496"
+],
+"parts": [
+"MT62F1G32D2DS",
+"MT62F1G64D4EK",
+"MT62F1G64D4ZV",
+"MT62F2G32D4DS",
+"MT62F2G64D8EK",
+"MT62F4G32D8DV"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"2",
+"4",
+"8"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "LPDDR5X",
+"dens": 16384,
+"gen": "C",
+"org": [
+"x32",
+"x64"
+],
+"sp": 8533,
+"volt": [
+"0.5V"
+],
+"pkg": [
+"FBGA 315",
+"FBGA 441",
+"FBGA 561",
+"FBGA 496"
+],
+"parts": [
+"MT62F1G32D2DS",
+"MT62F1G64D4CZ",
+"MT62F1G64D4EK",
+"MT62F1G64D4ZX",
+"MT62F2G32D4DS",
+"MT62F2G64D8CZ",
+"MT62F2G64D8EK",
+"MT62F2G64D8ZA",
+"MT62F4G32D8DV"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"2",
+"4",
+"8"
+],
+"st": [
+"Contact Sales",
+"End of Life",
+"Production"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "LPDDR5X",
+"dens": 16384,
+"gen": "D",
+"org": [
+"x32",
+"x64"
+],
+"sp": 10700,
+"volt": [
+"0.5V"
+],
+"pkg": [
+"FBGA 315",
+"FBGA 561",
+"FBGA 441",
+"FBGA 496"
+],
+"parts": [
+"MT62F1G32D2DS",
+"MT62F1G64D4CZ",
+"MT62F1G64D4EK",
+"MT62F1G64D4K2",
+"MT62F2G32D4DS",
+"MT62F2G64D8CZ",
+"MT62F2G64D8EK",
+"MT62F2G64D8K2",
+"MT62F4G32D8DV",
+"MT62F8G32DADV"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"16",
+"2",
+"4",
+"8"
+],
+"st": [
+"Contact Sales",
+"Introduction",
+"Production",
+"Sampling"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "LPDDR5X",
+"dens": 16384,
+"gen": "E",
+"org": [
+"x32",
+"x64"
+],
+"sp": 9600,
+"volt": [
+"0.5V"
+],
+"pkg": [
+"FBGA 441",
+"FBGA 315",
+"FBGA 561",
+"FBGA 496"
+],
+"parts": [
+"MT62F512M32D1DS",
+"MT62F512M64D2CZ",
+"MT62F512M64D2EK",
+"MT62F512M64D2ZX"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "LPDDR5X",
+"dens": 16384,
+"gen": "F",
+"org": [
+"x64"
+],
+"sp": 8533,
+"volt": [
+"0.5V"
+],
+"pkg": [
+"FBGA 441"
+],
+"parts": [
+"MT62F1G64D4EK",
+"MT62F2G64D8EK"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"4",
+"8"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "LPDDR5X",
+"dens": 24576,
+"gen": "B",
+"org": [
+"x32",
+"x64"
+],
+"sp": 10700,
+"volt": [
+"0.5V"
+],
+"pkg": [
+"FBGA 315",
+"FBGA 561"
+],
+"parts": [
+"MT62F1536M32D2DS",
+"MT62F1536M64D4CZ",
+"MT62F3G32D4DS",
+"MT62F6G32D8DV"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"2",
+"4",
+"8"
+],
+"st": [
+"Production",
+"Sampling"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "RLDRAM 2",
+"dens": 288,
+"gen": "B",
+"org": [
+"x18",
+"x36"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 144"
+],
+"parts": [
+"MT49H16M18SJ",
+"MT49H8M36SJ"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "RLDRAM 2",
+"dens": 576,
+"gen": "B",
+"org": [
+"x36"
+],
+"sp": 1066,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 144"
+],
+"parts": [
+"MT49H16M36SJ"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "RLDRAM 3",
+"dens": 576,
+"gen": "B",
+"org": [
+"x36"
+],
+"sp": 2133,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"TBGA"
+],
+"parts": [
+"MT44K16M36RB"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "RLDRAM 3",
+"dens": 1152,
+"gen": "A",
+"org": [
+"x18",
+"x36"
+],
+"sp": 2133,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"TBGA"
+],
+"parts": [
+"MT44K32M36RB",
+"MT44K64M18RB"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "SDR",
+"dens": 64,
+"gen": "J",
+"org": [
+"x16",
+"x32"
+],
+"sp": 166,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54",
+"FBGA 90"
+],
+"parts": [
+"MT48LC2M32B2B5",
+"MT48LC4M16A2P"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "SDR",
+"dens": 128,
+"gen": "L",
+"org": [
+"x16",
+"x32"
+],
+"sp": 166,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54",
+"FBGA 90",
+"FBGA 54"
+],
+"parts": [
+"MT48LC4M32B2B5",
+"MT48LC8M16A2B4",
+"MT48LC8M16A2P"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Micron",
+"fam": "SDR",
+"dens": 256,
+"gen": "G",
+"org": [
+"x16"
+],
+"sp": 166,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"FBGA 54",
+"TSOP 54"
+],
+"parts": [
+"MT48LC16M16A2B4",
+"MT48LC16M16A2P"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"End of Life"
+],
+"src": [
+"mic_cat"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "DDR2",
+"dens": 512,
+"gen": "F",
+"org": [
+"x16",
+"x8"
+],
+"sp": 1066,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"BGA 84",
+"BGA 60"
+],
+"parts": [
+"NT5TU32M16FG",
+"NT5TU64M8FE"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"EOL Announced"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "DDR2",
+"dens": 1024,
+"gen": "H",
+"org": [
+"x16",
+"x8"
+],
+"sp": 1066,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"BGA 60",
+"BGA 84"
+],
+"parts": [
+"NT5TU128M8HE",
+"NT5TU64M16HG"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"EOL Announced"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "DDR3",
+"dens": 1024,
+"gen": "G",
+"org": [
+"x16",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"BGA 78",
+"BGA 96"
+],
+"parts": [
+"NT5CB128M8GN",
+"NT5CB64M16GP",
+"NT5CC128M8GN",
+"NT5CC64M16GP"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"EOL Announced"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "DDR3",
+"dens": 1024,
+"gen": "H",
+"org": [
+"x16",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.35V"
+],
+"pkg": [
+"BGA 96",
+"BGA 78"
+],
+"parts": [
+"NT5CC128M8H3",
+"NT5CC64M16H4"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"Available",
+"In Development"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "DDR3",
+"dens": 2048,
+"gen": "J",
+"org": [
+"x16",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"BGA 96",
+"BGA 78"
+],
+"parts": [
+"NT5CB128M16JR",
+"NT5CB256M8JQ",
+"NT5CC128M16JR",
+"NT5CC256M8JQ"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"Available"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "DDR3",
+"dens": 4096,
+"gen": "E",
+"org": [
+"x16",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"BGA 96",
+"BGA 78"
+],
+"parts": [
+"NT5CB256M16ER",
+"NT5CB512M8EQ",
+"NT5CB512T16EH",
+"NT5CC256M16ER",
+"NT5CC512M8EQ",
+"NT5CC512T16EH"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [
+"Available"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "DDR4",
+"dens": 4096,
+"gen": "E",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 3200,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"BGA 78",
+"BGA 96"
+],
+"parts": [
+"NT5AD1024M4E3",
+"NT5AD256M16E4",
+"NT5AD512M8E3"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"Available"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "DDR4",
+"dens": 4096,
+"gen": "F",
+"org": [
+"x16",
+"x8"
+],
+"sp": 3200,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"BGA 96",
+"BGA 78"
+],
+"parts": [
+"NT5AD256M16F4",
+"NT5AD512M8F3"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"Available",
+"In Development"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "DDR4",
+"dens": 8192,
+"gen": "C",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 3200,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"BGA 78",
+"BGA 96"
+],
+"parts": [
+"NT5AD1024M8C3",
+"NT5AD2048M4C3",
+"NT5AD512M16C4"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"Available"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "DDR4",
+"dens": 8192,
+"gen": "H",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 3200,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"BGA 78",
+"BGA 96"
+],
+"parts": [
+"NT5AD1024M8H3",
+"NT5AD2048M4H3",
+"NT5AD512M16H4"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"Available",
+"In Development"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "DDR4",
+"dens": 16384,
+"gen": "A",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 3200,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"BGA 78",
+"BGA 96"
+],
+"parts": [
+"NT5AD1024M16A4",
+"NT5AD2048M8A3",
+"NT5AD4096M4A3",
+"NT5AD4096T8A3"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [
+"Available",
+"In Development"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "DDR5",
+"dens": 16384,
+"gen": "A",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 5600,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"BGA 82",
+"BGA 106"
+],
+"parts": [
+"NT5FF1024M16A4",
+"NT5FF2048M8A3",
+"NT5FF4096M4A3"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"Available"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "DDR5",
+"dens": 16384,
+"gen": "C",
+"org": [
+"x4",
+"x8"
+],
+"sp": 6400,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"BGA 82"
+],
+"parts": [
+"NT5FF2048M8C3",
+"NT5FF4096M4C3"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"In Development"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "DDR5",
+"dens": 16384,
+"gen": "D",
+"org": [
+"x4",
+"x8"
+],
+"sp": 7200,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"BGA 78"
+],
+"parts": [
+"NT5FF2048M8DK",
+"NT5FF4096M4DK"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"In Development"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "DDR5",
+"dens": 16384,
+"gen": "E",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 8000,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"BGA 78",
+"BGA 102"
+],
+"parts": [
+"NT5FF1024M16EL",
+"NT5FF2048M8EK",
+"NT5FF4096M4EK"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"In Development"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "LPDDR2",
+"dens": 1024,
+"gen": "NT6TL·B",
+"org": [
+"x16",
+"x32"
+],
+"sp": 1066,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"BGA 134"
+],
+"parts": [
+"NT6TL32M32BA",
+"NT6TL32M32BQ",
+"NT6TL64M16BA",
+"NT6TL64T32BA"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [
+"EOL Announced"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "LPDDR2",
+"dens": 2048,
+"gen": "NT6TL·C",
+"org": [
+"x16",
+"x32",
+"x64"
+],
+"sp": 1066,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"BGA 134"
+],
+"parts": [
+"NT6TL128M16CA",
+"NT6TL128M16CQ",
+"NT6TL64M32CA",
+"NT6TL64M32CQ",
+"NT6TL64T64CR"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [
+"EOL Announced"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "LPDDR2",
+"dens": 4096,
+"gen": "NT6TL·B",
+"org": [
+"x16",
+"x32",
+"x64"
+],
+"sp": 1066,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"BGA 134"
+],
+"parts": [
+"NT6TL128M32BA",
+"NT6TL128M32BQ",
+"NT6TL128T64BR",
+"NT6TL256M16BA",
+"NT6TL256T32B9",
+"NT6TL256T32BA",
+"NT6TL256T32BQ"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [
+"EOL Announced"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "LPDDR3",
+"dens": 4096,
+"gen": "NT6CL·D",
+"org": [
+"x16",
+"x32",
+"x64"
+],
+"sp": 2133,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"BGA 178"
+],
+"parts": [
+"NT6CL128M32DM",
+"NT6CL128T64D4",
+"NT6CL128T64DR",
+"NT6CL256M16DM"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [
+"Available"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "LPDDR3",
+"dens": 8192,
+"gen": "NT6CL·A",
+"org": [
+"x32",
+"x64"
+],
+"sp": 2133,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"BGA 178",
+"BGA 253"
+],
+"parts": [
+"NT6CL1024F32AP",
+"NT6CL256M32AM",
+"NT6CL256T64A7",
+"NT6CL256T64AH",
+"NT6CL256T64AJ",
+"NT6CL512F64A7",
+"NT6CL512F64AH",
+"NT6CL512F64AJ",
+"NT6CL512T32AM",
+"NT6CL512T32AQ"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2",
+"4"
+],
+"st": [
+"Available"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "LPDDR4",
+"dens": 2048,
+"gen": "NT6AN·A",
+"org": [
+"x16",
+"x32"
+],
+"sp": 4267,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"BGA 200"
+],
+"parts": [
+"NT6AN128M16AC",
+"NT6AN128M16AV",
+"NT6AN128T32AC",
+"NT6AN128T32AV"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [
+"Available"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "LPDDR4",
+"dens": 2048,
+"gen": "NT6AP·B",
+"org": [
+"x16",
+"x32"
+],
+"sp": 4267,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"BGA 200"
+],
+"parts": [
+"NT6AP128M16BV",
+"NT6AP128M16BY",
+"NT6AP128T32BV"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [
+"Available"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "LPDDR4",
+"dens": 4096,
+"gen": "NT6AN·A",
+"org": [
+"x16",
+"x32"
+],
+"sp": 4267,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"BGA 200"
+],
+"parts": [
+"NT6AN256M16AC",
+"NT6AN256M16AV",
+"NT6AN256T32AC",
+"NT6AN256T32AV"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [
+"Available"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "LPDDR4",
+"dens": 4096,
+"gen": "NT6AP·B",
+"org": [
+"x16",
+"x32",
+"x64"
+],
+"sp": 4267,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"BGA 200"
+],
+"parts": [
+"NT6AP256F64BN",
+"NT6AP256M16BV",
+"NT6AP256M16BY",
+"NT6AP256T32BV",
+"NT6AP256T32BY"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2",
+"4"
+],
+"st": [
+"Available"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "LPDDR4",
+"dens": 8192,
+"gen": "NT6AN·A",
+"org": [
+"x16",
+"x32"
+],
+"sp": 4267,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"BGA 200"
+],
+"parts": [
+"NT6AN1024F32AC",
+"NT6AN1024F32AV",
+"NT6AN512M16AC",
+"NT6AN512M16AV",
+"NT6AN512T32AC",
+"NT6AN512T32AV"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2",
+"4"
+],
+"st": [
+"Available"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "LPDDR4",
+"dens": 8192,
+"gen": "NT6AP·B",
+"org": [
+"x16",
+"x32",
+"x64"
+],
+"sp": 4267,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"BGA 200"
+],
+"parts": [
+"NT6AP1024F32BL",
+"NT6AP1024F32BY",
+"NT6AP512F64BN",
+"NT6AP512M16BL",
+"NT6AP512M16BY",
+"NT6AP512T32BL",
+"NT6AP512T32BY"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2",
+"4"
+],
+"st": [
+"Available"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "LPDDR4",
+"dens": 8192,
+"gen": "NT6AT·D",
+"org": [
+"x16",
+"x32",
+"x64"
+],
+"sp": 4267,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"BGA 200"
+],
+"parts": [
+"NT6AT512F64DN",
+"NT6AT512M16DV",
+"NT6AT512T32DV"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2",
+"4"
+],
+"st": [
+"Available",
+"In Development"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "LPDDR4",
+"dens": 16384,
+"gen": "NT6AT·A",
+"org": [
+"x16",
+"x32",
+"x64"
+],
+"sp": 4267,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"BGA 200"
+],
+"parts": [
+"NT6AT1024F64AN",
+"NT6AT1024M16AV",
+"NT6AT1024T32AV",
+"NT6AT2048F32AV"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2",
+"4"
+],
+"st": [
+"In Development"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "LPDDR5",
+"dens": 8192,
+"gen": "NT6BR·A",
+"org": [
+"x16",
+"x32",
+"x64"
+],
+"sp": 7500,
+"volt": [],
+"pkg": [
+"BGA 315",
+"BGA 245",
+"BGA 441"
+],
+"parts": [
+"NT6BR512F64AT",
+"NT6BR512M16A3",
+"NT6BR512M16AF",
+"NT6BR512T32A3",
+"NT6BR512T32AF"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2",
+"4"
+],
+"st": [
+"In Development"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "LPDDR5",
+"dens": 16384,
+"gen": "NT6BR·B",
+"org": [
+"x16",
+"x32",
+"x64"
+],
+"sp": 7500,
+"volt": [],
+"pkg": [
+"BGA 315",
+"BGA 441"
+],
+"parts": [
+"NT6BR1024F64BT",
+"NT6BR1024M16B3",
+"NT6BR1024T32B3",
+"NT6BR2048F32B3",
+"NT6BR4096H32B3"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2",
+"4",
+"8"
+],
+"st": [
+"In Development"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "Nanya",
+"fam": "LPDDR5",
+"dens": 16384,
+"gen": "NT6BR·C",
+"org": [
+"x16",
+"x32"
+],
+"sp": 9600,
+"volt": [],
+"pkg": [
+"BGA 315"
+],
+"parts": [
+"NT6BR1024M16C3",
+"NT6BR1024T32C3"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [
+"In Development"
+],
+"src": [
+"nan_site"
+],
+"basis": "제품 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR",
+"dens": 64,
+"gen": "C",
+"org": [
+"x16"
+],
+"sp": 500,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66"
+],
+"parts": [
+"H5DU6462CTR"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+],
+"2010-Q3": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR",
+"dens": 128,
+"gen": "F",
+"org": [
+"x16"
+],
+"sp": 500,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66"
+],
+"parts": [
+"HY5DU281622FTP"
+],
+"seen": {
+"2008-Q4": [
+"Now"
+],
+"2009-Q1": [
+"Now"
+],
+"2010-Q3": [
+"EOL"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR",
+"dens": 128,
+"gen": "G",
+"org": [
+"x16"
+],
+"sp": 500,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66"
+],
+"parts": [
+"H5DU1262GTR"
+],
+"seen": {
+"2010-Q3": [
+"Now"
+],
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR",
+"dens": 256,
+"gen": "B",
+"org": [
+"x8"
+],
+"sp": 400,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66"
+],
+"parts": [
+"HY5DU56822BT"
+],
+"seen": {
+"2008-Q4": [
+"EOL"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR",
+"dens": 256,
+"gen": "D",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 500,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66",
+"FBGA 60"
+],
+"parts": [
+"HY5DU561622DT",
+"HY5DU56422DF",
+"HY5DU56422DT",
+"HY5DU56822DT"
+],
+"seen": {
+"2008-Q4": [
+"EOL"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR",
+"dens": 256,
+"gen": "E",
+"org": [
+"x16",
+"x8"
+],
+"sp": 500,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66",
+"FBGA 60"
+],
+"parts": [
+"HY5DU561622EFP",
+"HY5DU561622ETP",
+"HY5DU56822EFP",
+"HY5DU56822ETP"
+],
+"seen": {
+"2008-Q4": [
+"Now"
+],
+"2009-Q1": [
+"EOL",
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR",
+"dens": 256,
+"gen": "F",
+"org": [
+"x16",
+"x8"
+],
+"sp": 500,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66",
+"FBGA 60",
+"TSOP 67"
+],
+"parts": [
+"HY5DU561622FFP",
+"HY5DU561622FTP",
+"HY5DU561623FTP",
+"HY5DU56822FTP"
+],
+"seen": {
+"2009-Q1": [
+"EOL",
+"Now"
+],
+"2010-Q3": [
+"EOL"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR",
+"dens": 256,
+"gen": "G",
+"org": [
+"x16",
+"x8"
+],
+"sp": 500,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66",
+"FBGA 60"
+],
+"parts": [
+"H5DU2562GFR",
+"H5DU2562GTR",
+"H5DU2582GTR"
+],
+"seen": {
+"2010-Q3": [
+"Now"
+],
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR",
+"dens": 512,
+"gen": "A",
+"org": [
+"x4",
+"x8"
+],
+"sp": 400,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66"
+],
+"parts": [
+"HY5DU12422AS",
+"HY5DU12422AT",
+"HY5DU12822AT"
+],
+"seen": {
+"2008-Q4": [
+"EOL"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR",
+"dens": 512,
+"gen": "B",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 400,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66",
+"FBGA 60"
+],
+"parts": [
+"HY5DU121622BT",
+"HY5DU12422BF",
+"HY5DU12422BS",
+"HY5DU12422BT",
+"HY5DU12822BF",
+"HY5DU12822BT"
+],
+"seen": {
+"2008-Q4": [
+"EOL"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR",
+"dens": 512,
+"gen": "C",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 500,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66",
+"FBGA 60"
+],
+"parts": [
+"HY5DU121622CFP",
+"HY5DU121622CTP",
+"HY5DU12422CFP",
+"HY5DU12422CSP",
+"HY5DU12422CTP",
+"HY5DU12822CFP",
+"HY5DU12822CTP"
+],
+"seen": {
+"2008-Q4": [
+"EOL",
+"Now"
+],
+"2009-Q1": [
+"Now"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR",
+"dens": 512,
+"gen": "D",
+"org": [
+"x16",
+"x8"
+],
+"sp": 500,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66",
+"FBGA 60"
+],
+"parts": [
+"HY5DU121622DFP",
+"HY5DU121622DTP",
+"HY5DU12822DFP",
+"HY5DU12822DTP"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+],
+"2010-Q3": [
+"EOL"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR",
+"dens": 512,
+"gen": "E",
+"org": [
+"x16",
+"x8"
+],
+"sp": 400,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66",
+"FBGA 60"
+],
+"parts": [
+"H5DU5162EFR",
+"H5DU5162ETR",
+"H5DU5182EFR",
+"H5DU5182ETR"
+],
+"seen": {
+"2010-Q3": [
+"Now"
+],
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR2",
+"dens": 256,
+"gen": "A",
+"org": [
+"x16"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84"
+],
+"parts": [
+"HY5PS561621AFP"
+],
+"seen": {
+"2009-Q1": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR2",
+"dens": 256,
+"gen": "B",
+"org": [
+"x16"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84"
+],
+"parts": [
+"HY5PS561621BFP"
+],
+"seen": {
+"2009-Q1": [
+"",
+"Now"
+],
+"2010-Q3": [
+"EOL"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR2",
+"dens": 256,
+"gen": "G",
+"org": [
+"x16"
+],
+"sp": 1066,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84"
+],
+"parts": [
+"H5PS2562GFR"
+],
+"seen": {
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+],
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Q3’14"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR2",
+"dens": 512,
+"gen": "B",
+"org": [
+"x16"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60",
+"FBGA 84"
+],
+"parts": [
+"HY5PS121621BFP",
+"HY5PS12821BFP"
+],
+"seen": {
+"2009-Q1": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR2",
+"dens": 512,
+"gen": "C",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60",
+"FBGA 84"
+],
+"parts": [
+"HY5PS121621CFP",
+"HY5PS12421CFP",
+"HY5PS12821CFP"
+],
+"seen": {
+"2008-Q4": [
+"Now"
+],
+"2009-Q1": [
+"",
+"Now"
+],
+"2010-Q3": [
+"EOL"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR2",
+"dens": 512,
+"gen": "F",
+"org": [
+"x16",
+"x32",
+"x4",
+"x8"
+],
+"sp": 1066,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84",
+"FBGA 60",
+"FBGA 128"
+],
+"parts": [
+"H5PS1GC2FMR",
+"H5PS5142FFP",
+"H5PS5162FFR",
+"H5PS5182FFP",
+"HY5PS12821FFP"
+],
+"seen": {
+"2008-Q4": [
+"Now"
+],
+"2009-Q1": [
+"",
+"Now"
+],
+"2010-Q3": [
+"",
+"Now"
+],
+"2011": [
+"EOL",
+"Now"
+],
+"2012-Q3": [
+"EOL"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR2",
+"dens": 512,
+"gen": "G",
+"org": [
+"x16",
+"x8"
+],
+"sp": 1066,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84",
+"FBGA 60"
+],
+"parts": [
+"H5PS5162GFR",
+"H5PS5182GFR"
+],
+"seen": {
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+],
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Q3’14"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR2",
+"dens": 512,
+"gen": "K",
+"org": [
+"x16",
+"x8"
+],
+"sp": 1066,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60",
+"FBGA 84"
+],
+"parts": [
+"H5PS5162KFR",
+"H5PS5182KFR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+],
+"2015-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR2",
+"dens": 1024,
+"gen": "C",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60",
+"FBGA 84",
+"FBGA 63"
+],
+"parts": [
+"HY5PS1G1631CFP",
+"HY5PS1G1631CFR",
+"HY5PS1G431CFP",
+"HY5PS1G831CFP",
+"HY5PS2G431CMP",
+"HY5PS2G831CMP"
+],
+"seen": {
+"2008-Q4": [
+"Now"
+],
+"2009-Q1": [
+"",
+"Now"
+],
+"2010-Q3": [
+"",
+"Now"
+],
+"2011": [
+"Now"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR2",
+"dens": 1024,
+"gen": "E",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 1066,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60",
+"FBGA 84",
+"FBGA 63"
+],
+"parts": [
+"H5PS1G43EFR",
+"H5PS1G63EFR",
+"H5PS1G83EFR",
+"H5PS2G43EMR",
+"H5PS2G63EMR",
+"H5PS2G83EMR"
+],
+"seen": {
+"2008-Q4": [
+"Dec'08",
+"Now"
+],
+"2009-Q1": [
+"",
+"Dec'08",
+"Now"
+],
+"2010-Q3": [
+"",
+"Now"
+],
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR2",
+"dens": 1024,
+"gen": "J",
+"org": [
+"x16",
+"x8"
+],
+"sp": 1066,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60",
+"FBGA 84"
+],
+"parts": [
+"H5PS1G43JFR",
+"H5PS1G63JFR",
+"H5PS1G83JFR"
+],
+"seen": {
+"2011": [
+"3Q'11"
+],
+"2012-Q3": [
+"Now"
+],
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Q3’14"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR2",
+"dens": 1024,
+"gen": "K",
+"org": [
+"x16",
+"x8"
+],
+"sp": 1066,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60",
+"FBGA 84"
+],
+"parts": [
+"H5PS1G63KFR",
+"H5PS1G83KFR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+],
+"2015-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR2",
+"dens": 1024,
+"gen": "N",
+"org": [
+"x8"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60"
+],
+"parts": [
+"H5PS1G43NFR",
+"H5PS1G83NFR"
+],
+"seen": {
+"2010-Q3": [
+"Now"
+],
+"2011": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR2",
+"dens": 2048,
+"gen": "A",
+"org": [
+"x4",
+"x8"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60",
+"FBGA 63"
+],
+"parts": [
+"H5PS2G43AFR",
+"H5PS2G83AFR",
+"H5PS4G43AMR",
+"H5PS4G83AMR"
+],
+"seen": {
+"2008-Q4": [
+"Q1'09"
+],
+"2009-Q1": [
+"Feb'09",
+"Now"
+],
+"2010-Q3": [
+"Now"
+],
+"2011": [
+"Now"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR2",
+"dens": 2048,
+"gen": "M",
+"org": [
+"x4",
+"x8"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 63",
+"FBGA 60"
+],
+"parts": [
+"H5PS2G43MFP",
+"H5PS2G83MFP",
+"H5PS4G43MMP",
+"H5PS4G83MMP"
+],
+"seen": {
+"2008-Q4": [
+"Now"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 512,
+"gen": "M",
+"org": [
+"x16"
+],
+"sp": 0,
+"volt": [
+"1.5V"
+],
+"pkg": [
+"FBGA 96"
+],
+"parts": [
+"H5TQ5163MFR"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 1024,
+"gen": "A",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 1333,
+"volt": [
+"1.5V"
+],
+"pkg": [
+"FBGA 78",
+"FBGA 96",
+"FBGA 82"
+],
+"parts": [
+"H5TQ1G43AFP",
+"H5TQ1G63AFP",
+"H5TQ1G83AFP",
+"H5TQ2G43AMP",
+"H5TQ2G43AMR",
+"H5TQ2G83AMP"
+],
+"seen": {
+"2008-Q4": [
+"Now",
+"Q2'09"
+],
+"2009-Q1": [
+"Now",
+"Q3'09"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 1024,
+"gen": "B",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 1600,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 78",
+"FBGA 96"
+],
+"parts": [
+"H5TC1G43BFR",
+"H5TC1G63BFR",
+"H5TC1G83BFR",
+"H5TC2G43BMR",
+"H5TC2G83BMR",
+"H5TQ1G43BFR",
+"H5TQ1G63BFR",
+"H5TQ1G83BFR",
+"H5TQ2G43BMR",
+"H5TQ2G83BMR"
+],
+"seen": {
+"2008-Q4": [
+"Dec'08",
+"Q1'09"
+],
+"2009-Q1": [
+"",
+"May'09",
+"Now",
+"Q1'09",
+"rch'09"
+],
+"2010-Q3": [
+"Now"
+],
+"2011": [
+"Now"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 1024,
+"gen": "D",
+"org": [
+"x16",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.5V"
+],
+"pkg": [
+"FBGA 96",
+"FBGA 78"
+],
+"parts": [
+"H5TQ1G63DFR",
+"H5TQ1G83DFR"
+],
+"seen": {
+"2010-Q3": [
+""
+],
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 1024,
+"gen": "E",
+"org": [
+"x16",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 96",
+"FBGA 78"
+],
+"parts": [
+"H5TC1G63EFR",
+"H5TC1G83EFR",
+"H5TQ1G63EFR",
+"H5TQ1G83EFR"
+],
+"seen": {
+"2012-Q3": [
+"2Q'12",
+"Now",
+"Sep’12"
+],
+"2013-Q1": [
+"Now"
+],
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Q4’14"
+],
+"2015-Q1": [
+"Q1’15"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 1024,
+"gen": "M",
+"org": [
+"x4",
+"x8"
+],
+"sp": 1333,
+"volt": [
+"1.5V"
+],
+"pkg": [
+"FBGA 82"
+],
+"parts": [
+"H5TQ2G43MMP",
+"H5TQ4G43MHP",
+"H5TQ4G83MHP"
+],
+"seen": {
+"2008-Q4": [
+"Now",
+"Q2'08"
+]
+},
+"dies": [
+"2",
+"4"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 1024,
+"gen": "T",
+"org": [
+"x4",
+"x8"
+],
+"sp": 1333,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 78"
+],
+"parts": [
+"H5TC1G43TFR",
+"H5TC1G83TFR",
+"H5TQ1G43TFR",
+"H5TQ1G83TFR"
+],
+"seen": {
+"2010-Q3": [
+"Now"
+],
+"2011": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 2048,
+"gen": "A",
+"org": [
+"x4",
+"x8"
+],
+"sp": 1333,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 82"
+],
+"parts": [
+"H5TC2G43AFR",
+"H5TC2G83AFR",
+"H5TQ2G43AFR",
+"H5TQ2G83AFR",
+"H5TQ4G43AMR",
+"H5TQ4G83AMR"
+],
+"seen": {
+"2008-Q4": [
+"Q2'09"
+],
+"2009-Q1": [
+"Q3'09",
+"une'09"
+],
+"2010-Q3": [
+"Now"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 2048,
+"gen": "B",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 82",
+"FBGA 96"
+],
+"parts": [
+"H5TC2G43BFR",
+"H5TC2G83BFR",
+"H5TC4G43BMR",
+"H5TC4G83BMR",
+"H5TQ2G43BFR",
+"H5TQ2G63BFR",
+"H5TQ2G83BFR",
+"H5TQ4G43BMR",
+"H5TQ4G83BMR"
+],
+"seen": {
+"2010-Q3": [
+"Now",
+"Sep '10"
+],
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 2048,
+"gen": "C",
+"org": [
+"x4",
+"x8"
+],
+"sp": 1600,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 78"
+],
+"parts": [
+"H5TC2G43CFR",
+"H5TC2G83CFR",
+"H5TC4G43CMR",
+"H5TC4G83CMR",
+"H5TQ2G43CFR",
+"H5TQ2G83CFR",
+"H5TQ4G43CMR",
+"H5TQ4G83CMR"
+],
+"seen": {
+"2011": [
+"Now",
+"Sep '11"
+],
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+],
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"EOL"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 2048,
+"gen": "D",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 96",
+"FBGA 78"
+],
+"parts": [
+"H5TC2G63DFR",
+"H5TC2G83DFR",
+"H5TQ2G63DFR",
+"H5TQ2G83DFR",
+"H5TQ4G43DMR"
+],
+"seen": {
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+],
+"2014-Q2": [
+"Now",
+"Q2'14"
+],
+"2014-Q3": [
+"EOL"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 2048,
+"gen": "E",
+"org": [
+"x4",
+"x8"
+],
+"sp": 1866,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 78"
+],
+"parts": [
+"H5TC2G43EFR",
+"H5TC2G83EFR",
+"H5TQ2G43EFR",
+"H5TQ2G83EFR"
+],
+"seen": {
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+],
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+],
+"2015-Q3": [
+"EOL"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 2048,
+"gen": "F",
+"org": [
+"x16",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 96",
+"FBGA 78"
+],
+"parts": [
+"H5TC2G63FFR",
+"H5TC2G83FFR",
+"H5TQ2G63FFR",
+"H5TQ2G83FFR"
+],
+"seen": {
+"2012-Q3": [
+"Dec’12",
+"Mar’13",
+"Q4'12"
+],
+"2013-Q1": [
+"",
+"Now",
+"Q1'13"
+],
+"2014-Q2": [
+"",
+"Now"
+],
+"2014-Q3": [
+"",
+"Now"
+],
+"2014-Q4": [
+"",
+"Now"
+],
+"2015-Q1": [
+"Now"
+],
+"2015-Q3": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 2048,
+"gen": "M",
+"org": [
+"x4",
+"x8"
+],
+"sp": 1333,
+"volt": [
+"1.5V"
+],
+"pkg": [
+"FBGA 82"
+],
+"parts": [
+"H5TQ2G43MFR",
+"H5TQ2G83MFR",
+"H5TQ4G83MMR"
+],
+"seen": {
+"2008-Q4": [
+"Now"
+],
+"2009-Q1": [
+"Now"
+],
+"2010-Q3": [
+"EOL"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 4096,
+"gen": "A",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 78",
+"FBGA 96",
+"FBGA 82"
+],
+"parts": [
+"H5TC4G43AFR",
+"H5TC4G63AFR",
+"H5TC4G83AFR",
+"H5TC8G43AMR",
+"H5TC8G63AMR",
+"H5TC8G83AMR",
+"H5TQ4G43AFR",
+"H5TQ4G63AFR",
+"H5TQ4G83AFR",
+"H5TQ6G63AMR",
+"H5TQ8G43AMR",
+"H5TQ8G63AMR",
+"H5TQ8G83AMR",
+"H5TQAG43AHR",
+"H5TQAG83AHR"
+],
+"seen": {
+"2012-Q3": [
+"Jan’13",
+"Oct’12",
+"Q2'13",
+"Q4'12"
+],
+"2013-Q1": [
+"",
+"Now",
+"Q2'13"
+],
+"2014-Q2": [
+"",
+"Now"
+],
+"2014-Q3": [
+"",
+"Now"
+],
+"2014-Q4": [
+"",
+"Now"
+],
+"2015-Q1": [
+"Now"
+],
+"2015-Q3": [
+"Now"
+]
+},
+"dies": [
+"1",
+"2",
+"4"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 4096,
+"gen": "B",
+"org": [
+"x8"
+],
+"sp": 1866,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 78"
+],
+"parts": [
+"H5TC4G83BFR",
+"H5TC8G83BMR",
+"H5TQ4G83BFR",
+"H5TQ8G83BMR"
+],
+"seen": {
+"2014-Q2": [
+"Jun'14",
+"Q3'14"
+],
+"2014-Q3": [
+"Q1'15",
+"Q4'14",
+"Sep'14"
+],
+"2015-Q3": [
+"Now"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 4096,
+"gen": "C",
+"org": [
+"x16",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 96",
+"FBGA 78"
+],
+"parts": [
+"H5TC4G63CFR",
+"H5TC4G83CFR",
+"H5TC8G63CMR",
+"H5TQ4G63CFR",
+"H5TQ4G83CFR",
+"H5TQ6G63CMR"
+],
+"seen": {
+"2014-Q3": [
+"",
+"Sep’14"
+],
+"2014-Q4": [
+"",
+"Now"
+],
+"2015-Q1": [
+"Now"
+],
+"2015-Q3": [
+"Now",
+"Q3'15"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 4096,
+"gen": "D",
+"org": [
+"x8"
+],
+"sp": 1866,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 78"
+],
+"parts": [
+"H5TC4G83DFR",
+"H5TC8G83DMR",
+"H5TQ4G83DFR",
+"H5TQ8G83DMR"
+],
+"seen": {
+"2015-Q3": [
+"Q2'16"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 4096,
+"gen": "M",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 78",
+"FBGA 96"
+],
+"parts": [
+"H5TC4G43MFR",
+"H5TC4G63MFR",
+"H5TC4G83MFR",
+"H5TC8G43MMR",
+"H5TC8G83MMR",
+"H5TQ4G43MFR",
+"H5TQ4G63MFR",
+"H5TQ4G83MFR",
+"H5TQ8G43MMR",
+"H5TQ8G83MMR"
+],
+"seen": {
+"2011": [
+"2Q'11",
+"3Q'11",
+"Jun'11",
+"Oct'11"
+],
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+],
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"EOL",
+"Now"
+],
+"2014-Q4": [
+"Now"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR3",
+"dens": 8192,
+"gen": "A",
+"org": [
+"x16",
+"x8"
+],
+"sp": 1600,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 78",
+"FBGA 96"
+],
+"parts": [
+"H5TC8G63AFR",
+"H5TC8G83AFR",
+"H5TQ8G63AFR",
+"H5TQ8G83AFR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+],
+"2015-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR4",
+"dens": 4096,
+"gen": "A",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 2666,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA 78",
+"FBGA 96"
+],
+"parts": [
+"H5AN4G4NAFR",
+"H5AN4G6NAFR",
+"H5AN4G8NAFR"
+],
+"seen": {
+"2015-Q1": [
+"Q2'15"
+],
+"2015-Q3": [
+"Q4'15"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR4",
+"dens": 4096,
+"gen": "M",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 2400,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA 78",
+"FBGA 96"
+],
+"parts": [
+"H5AN4G4NMFR",
+"H5AN4G6NMFR",
+"H5AN4G8NMFR"
+],
+"seen": {
+"2014-Q2": [
+"Now",
+"Q2'14"
+],
+"2014-Q3": [
+"Now"
+],
+"2015-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR4",
+"dens": 8192,
+"gen": "A",
+"org": [
+"x4",
+"x8"
+],
+"sp": 2666,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA 78"
+],
+"parts": [
+"H5AN8G4NAFR",
+"H5AN8G8NAFR"
+],
+"seen": {
+"2015-Q3": [
+"Q1'16"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR4",
+"dens": 8192,
+"gen": "C",
+"org": [
+"x16",
+"x8"
+],
+"sp": 3200,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FCBGA",
+"FBGA"
+],
+"parts": [
+"H5AN8G6NCJR-VKC",
+"H5AN8G6NCJR-VKI",
+"H5AN8G6NCJR-WMC",
+"H5AN8G6NCJR-XNC",
+"H5AN8G8NCJR-VKC",
+"H5AN8G8NCJR-WMC",
+"H5AN8G8NCJR-XNC",
+"H5AN8G8NCJR-XNI",
+"H5ANAG6NCMR-VKC",
+"H5ANAG6NCMR-WMC",
+"H5ANAG6NCMR-XNC",
+"H5ANAG8NCMR-VKC",
+"H5ANAG8NCMR-WMC",
+"H5ANAG8NCMR-XNC"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [
+"EOL",
+"MP"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR4",
+"dens": 8192,
+"gen": "D",
+"org": [
+"x16",
+"x8"
+],
+"sp": 3200,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA",
+"FCBGA"
+],
+"parts": [
+"H5AN8G6NDJR-VKC",
+"H5AN8G6NDJR-WMC",
+"H5AN8G6NDJR-XNC",
+"H5AN8G8NDJR-VKC",
+"H5AN8G8NDJR-WMC",
+"H5AN8G8NDJR-XNC",
+"H5ANAG6NDMR-VKC",
+"H5ANAG6NDMR-WMC",
+"H5ANAG6NDMR-XNC",
+"H5ANAG8NDMR-VKC",
+"H5ANAG8NDMR-WMC",
+"H5ANAG8NDMR-XNC"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [
+"MP"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR4",
+"dens": 16384,
+"gen": "A",
+"org": [
+"x16",
+"x8"
+],
+"sp": 3200,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA"
+],
+"parts": [
+"H5ANBG6NAMR-VKC",
+"H5ANBG6NAMR-WMC",
+"H5ANBG6NAMR-XNC",
+"H5ANBG8NABR-VKC",
+"H5ANBG8NABR-WMC",
+"H5ANBG8NABR-XNC"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"2"
+],
+"st": [
+"MP"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR4",
+"dens": 16384,
+"gen": "C",
+"org": [
+"x16"
+],
+"sp": 3200,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FCBGA"
+],
+"parts": [
+"H5ANAG6NCJR-VKC",
+"H5ANAG6NCJR-WMC",
+"H5ANAG6NCJR-XNC"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"MP"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR5",
+"dens": 16384,
+"gen": "A",
+"org": [
+"x16",
+"x8"
+],
+"sp": 5600,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"FCBGA"
+],
+"parts": [
+"H5CG46AGBDX017N",
+"H5CG48AGBDX018N"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"MP"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기"
+},
+{
+"maker": "SK hynix",
+"fam": "DDR5",
+"dens": 16384,
+"gen": "M",
+"org": [
+"x16",
+"x8"
+],
+"sp": 4800,
+"volt": [
+"1.1V"
+],
+"pkg": [
+"FCBGA"
+],
+"parts": [
+"H5CG46MEBDX015N",
+"H5CG48MEBDX014N"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"MP"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기"
+},
+{
+"maker": "SK hynix",
+"fam": "GDDR3",
+"dens": 512,
+"gen": "C",
+"org": [
+"x32"
+],
+"sp": 1800,
+"volt": [],
+"pkg": [
+"FBGA 136"
+],
+"parts": [
+"H5RS5223CFR"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+],
+"2010-Q3": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "GDDR3",
+"dens": 512,
+"gen": "D",
+"org": [
+"x32"
+],
+"sp": 1800,
+"volt": [],
+"pkg": [
+"FBGA 136"
+],
+"parts": [
+"H5RS5223DFR"
+],
+"seen": {
+"2010-Q3": [
+"Now"
+],
+"2011": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "GDDR3",
+"dens": 1024,
+"gen": "M",
+"org": [
+"x16",
+"x32"
+],
+"sp": 1800,
+"volt": [],
+"pkg": [
+"FBGA 136"
+],
+"parts": [
+"H5RS1H23MFR"
+],
+"seen": {
+"2009-Q1": [
+"Q1'09"
+],
+"2010-Q3": [
+""
+],
+"2011": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "GDDR5",
+"dens": 512,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 4500,
+"volt": [
+"1.5V"
+],
+"pkg": [
+"FBGA 170"
+],
+"parts": [
+"H5GQ5223MFR"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "GDDR5",
+"dens": 1024,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 6000,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 170"
+],
+"parts": [
+"H5GQ1H24AFR"
+],
+"seen": {
+"2009-Q1": [
+"Q2'09"
+],
+"2010-Q3": [
+"",
+"Now"
+],
+"2011": [
+"",
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "GDDR5",
+"dens": 1024,
+"gen": "B",
+"org": [
+"x32"
+],
+"sp": 6000,
+"volt": [
+"1.6V",
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 170"
+],
+"parts": [
+"H5GQ1H24BFR"
+],
+"seen": {
+"2011": [
+"",
+"Now"
+],
+"2012-Q3": [
+"",
+"Now"
+],
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "GDDR5",
+"dens": 1024,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 4500,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 170"
+],
+"parts": [
+"H5GQ1H24MJR"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+],
+"2010-Q3": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "GDDR5",
+"dens": 2048,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 7000,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 170"
+],
+"parts": [
+"H5GC2H24AFR",
+"H5GQ2H24AFR"
+],
+"seen": {
+"2012-Q3": [
+"",
+"Now"
+],
+"2013-Q1": [
+"Now"
+],
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "GDDR5",
+"dens": 2048,
+"gen": "B",
+"org": [
+"x32"
+],
+"sp": 7000,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 170"
+],
+"parts": [
+"H5GC2H24BFR",
+"H5GQ2H24BFR"
+],
+"seen": {
+"2013-Q1": [
+"",
+"Q3'13"
+],
+"2014-Q2": [
+"",
+"Now"
+],
+"2014-Q3": [
+"",
+"Now"
+],
+"2014-Q4": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "GDDR5",
+"dens": 2048,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 4000,
+"volt": [
+"1.6V",
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 170"
+],
+"parts": [
+"H5GQ2H24MFR"
+],
+"seen": {
+"2010-Q3": [
+"",
+"Sep '10"
+],
+"2011": [
+"",
+"Now"
+],
+"2012-Q3": [
+"",
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "GDDR5",
+"dens": 4096,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 8000,
+"volt": [
+"1.5V"
+],
+"pkg": [
+"FBGA 170"
+],
+"parts": [
+"H5GC4H24AJR",
+"H5GQ4H24AJR"
+],
+"seen": {
+"2014-Q4": [
+"",
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "GDDR5",
+"dens": 4096,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 7000,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 170"
+],
+"parts": [
+"H5GC4H24MFR",
+"H5GQ4H24MFR"
+],
+"seen": {
+"2012-Q3": [
+"",
+"Q1'13"
+],
+"2013-Q1": [
+"",
+"Q1'13"
+],
+"2014-Q2": [
+"",
+"Now"
+],
+"2014-Q3": [
+"",
+"Now"
+],
+"2014-Q4": [
+"",
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "GDDR5",
+"dens": 8192,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 8000,
+"volt": [
+"1.5V"
+],
+"pkg": [
+"FCBGA"
+],
+"parts": [
+"H5GC8H24AJR-R0C",
+"H5GC8H24AJR-R2C",
+"H5GC8H24AJR-R4C"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"EOL"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기"
+},
+{
+"maker": "SK hynix",
+"fam": "GDDR6",
+"dens": 8192,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 14000,
+"volt": [
+"1.35V"
+],
+"pkg": [
+"FCBGA"
+],
+"parts": [
+"H56C8H24AIR-S0C",
+"H56C8H24AIR-S2C"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"EOL"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기"
+},
+{
+"maker": "SK hynix",
+"fam": "GDDR6",
+"dens": 8192,
+"gen": "C",
+"org": [
+"x32"
+],
+"sp": 16000,
+"volt": [
+"1.35V"
+],
+"pkg": [
+"FCBGA"
+],
+"parts": [
+"H56G32CS2DX005",
+"H56G32CS4DX005"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"MP"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기"
+},
+{
+"maker": "SK hynix",
+"fam": "GDDR6",
+"dens": 16384,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 20000,
+"volt": [
+"1.35V"
+],
+"pkg": [
+"FCBGA"
+],
+"parts": [
+"H56G42AS2DX014",
+"H56G42AS4DX014",
+"H56G42AS6DX014",
+"H56G42AS8DX014"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"CS",
+"MP"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기"
+},
+{
+"maker": "SK hynix",
+"fam": "GDDR6",
+"dens": 16384,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 14000,
+"volt": [
+"1.35V"
+],
+"pkg": [
+"FCBGA"
+],
+"parts": [
+"H56CBM24MIR-S2C"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"EOL"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기"
+},
+{
+"maker": "SK hynix",
+"fam": "GDDR7",
+"dens": 16384,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 16000,
+"volt": [
+"1.2V"
+],
+"pkg": [],
+"parts": [
+"H57G42MP4AX004N"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [
+"MP"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR",
+"dens": 128,
+"gen": "E",
+"org": [
+"x16",
+"x32"
+],
+"sp": 0,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60",
+"FBGA 90"
+],
+"parts": [
+"H5MS1222EFP",
+"H5MS1262EFP"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR",
+"dens": 256,
+"gen": "B",
+"org": [
+"x16",
+"x32"
+],
+"sp": 0,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60",
+"FBGA 90"
+],
+"parts": [
+"HY5MS5B2ALFP",
+"HY5MS5B6BLFP"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR",
+"dens": 256,
+"gen": "J",
+"org": [
+"x16",
+"x32"
+],
+"sp": 400,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 90",
+"FBGA 60"
+],
+"parts": [
+"H5MS2532JFR",
+"H5MS2562JFR",
+"H5MS2622JFR"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+],
+"2010-Q3": [
+"Now"
+],
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR",
+"dens": 256,
+"gen": "N",
+"org": [
+"x16",
+"x32"
+],
+"sp": 400,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 90",
+"FBGA 60"
+],
+"parts": [
+"H5MS2532NFR",
+"H5MS2562NFR",
+"H5MS2622NFR"
+],
+"seen": {
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR",
+"dens": 512,
+"gen": "B",
+"org": [
+"x16",
+"x32"
+],
+"sp": 0,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60",
+"FBGA 90"
+],
+"parts": [
+"HY5MS7B2BLFP",
+"HY5MS7B6BLFP"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR",
+"dens": 512,
+"gen": "D",
+"org": [
+"x16",
+"x32"
+],
+"sp": 400,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 90",
+"FBGA 60"
+],
+"parts": [
+"H5MS5122DFR",
+"H5MS5132DFR",
+"H5MS5162DFR"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+],
+"2010-Q3": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR",
+"dens": 512,
+"gen": "E",
+"org": [
+"x16",
+"x32"
+],
+"sp": 400,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 90",
+"FBGA 60"
+],
+"parts": [
+"H5MS5122EFR",
+"H5MS5132EFR",
+"H5MS5162EFR"
+],
+"seen": {
+"2010-Q3": [
+"Now"
+],
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR",
+"dens": 512,
+"gen": "F",
+"org": [
+"x16",
+"x32"
+],
+"sp": 400,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 90",
+"FBGA 60"
+],
+"parts": [
+"H5MS5122FFR",
+"H5MS5132FFR",
+"H5MS5162FFR"
+],
+"seen": {
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR",
+"dens": 1024,
+"gen": "A",
+"org": [
+"x16",
+"x32"
+],
+"sp": 400,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 90",
+"FBGA 60"
+],
+"parts": [
+"H5MS1G22AFR",
+"H5MS1G32AFR",
+"H5MS1G62AFR"
+],
+"seen": {
+"2010-Q3": [
+"Now"
+],
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR",
+"dens": 1024,
+"gen": "B",
+"org": [
+"x16",
+"x32"
+],
+"sp": 400,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 90",
+"FBGA 60"
+],
+"parts": [
+"H5MS1G22BFR",
+"H5MS1G32BFR",
+"H5MS1G62BFR"
+],
+"seen": {
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR",
+"dens": 1024,
+"gen": "M",
+"org": [
+"x16",
+"x32"
+],
+"sp": 400,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 90",
+"FBGA 60"
+],
+"parts": [
+"H5MS1G22MFP",
+"H5MS1G32MFP",
+"H5MS1G62MFP"
+],
+"seen": {
+"2009-Q1": [
+"",
+"Now"
+],
+"2010-Q3": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR",
+"dens": 2048,
+"gen": "A",
+"org": [
+"x16",
+"x32"
+],
+"sp": 400,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 90",
+"FBGA 60"
+],
+"parts": [
+"H5MS2G22AFR",
+"H5MS2G32AFR",
+"H5MS2G62AFR"
+],
+"seen": {
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR",
+"dens": 2048,
+"gen": "B",
+"org": [
+"x16",
+"x32"
+],
+"sp": 400,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 90",
+"FBGA 60"
+],
+"parts": [
+"H5MS2G22BFR",
+"H5MS2G32BFR",
+"H5MS2G62BFR"
+],
+"seen": {
+"2013-Q1": [
+"Now"
+],
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR",
+"dens": 2048,
+"gen": "M",
+"org": [
+"x16",
+"x32"
+],
+"sp": 400,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 90",
+"FBGA 60"
+],
+"parts": [
+"H5MS2G22MFR",
+"H5MS2G32MFR",
+"H5MS2G62MFR"
+],
+"seen": {
+"2010-Q3": [
+"Now"
+],
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR2",
+"dens": null,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 800,
+"volt": [],
+"pkg": [
+"FBGA 168"
+],
+"parts": [
+"H9TKNNN1GDAPLR"
+],
+"seen": {
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 1024
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR2",
+"dens": null,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 1066,
+"volt": [],
+"pkg": [
+"FBGA 168"
+],
+"parts": [
+"H9TKNNN2GDAPLR"
+],
+"seen": {
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+],
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 2048
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR2",
+"dens": null,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 1066,
+"volt": [],
+"pkg": [
+"FBGA 216",
+"FBGA 168"
+],
+"parts": [
+"H9TKNNN4GDAPLR",
+"H9TKNNN4GDARHR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 4096
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR2",
+"dens": null,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 1066,
+"volt": [],
+"pkg": [
+"FBGA 168"
+],
+"parts": [
+"H9TKNNN4JDAPLR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 4096
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR2",
+"dens": null,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 1066,
+"volt": [],
+"pkg": [
+"FBGA 216",
+"FBGA 240"
+],
+"parts": [
+"H9TKNNN4KDAPQR",
+"H9TKNNN4KDAPRR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 4096
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR2",
+"dens": null,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 1066,
+"volt": [],
+"pkg": [
+"FBGA 168",
+"FBGA 216"
+],
+"parts": [
+"H9TKNNN8JDAPLR",
+"H9TKNNN8JDARHR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 8192
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR2",
+"dens": null,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 1066,
+"volt": [],
+"pkg": [
+"FBGA 220"
+],
+"parts": [
+"H9TKNNN8KDARAR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 8192
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR2",
+"dens": null,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 1066,
+"volt": [],
+"pkg": [
+"FBGA 220"
+],
+"parts": [
+"H9TKNNNBPDARAR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 16384
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR2",
+"dens": null,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 1066,
+"volt": [],
+"pkg": [
+"FBGA 134"
+],
+"parts": [
+"H9TCNNN8JDMMPR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 8192
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR2",
+"dens": null,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 1066,
+"volt": [],
+"pkg": [
+"FBGA 134"
+],
+"parts": [
+"H9TCNNNBLDMMPR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 16384
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR2",
+"dens": null,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 800,
+"volt": [],
+"pkg": [
+"FBGA 168"
+],
+"parts": [
+"H9TKNNN2GDMPLR"
+],
+"seen": {
+"2010-Q3": [
+"Now"
+],
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 2048
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR2",
+"dens": null,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 1066,
+"volt": [],
+"pkg": [
+"FBGA 168",
+"FBGA 216"
+],
+"parts": [
+"H9TKNNN4GDMPLR",
+"H9TKNNN4GDMRHR"
+],
+"seen": {
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+],
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 4096
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR2",
+"dens": null,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 1066,
+"volt": [],
+"pkg": [
+"FBGA 220"
+],
+"parts": [
+"H9TKNNN4KDMRAR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 4096
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR2",
+"dens": null,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 1066,
+"volt": [],
+"pkg": [
+"FBGA 168",
+"FBGA 216"
+],
+"parts": [
+"H9TKNNN8JDMPLR",
+"H9TKNNN8JDMRHR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 8192
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR2",
+"dens": null,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 1066,
+"volt": [],
+"pkg": [
+"FBGA 220",
+"FBGA 240"
+],
+"parts": [
+"H9TKNNN8KDMPRR",
+"H9TKNNN8KDMRAR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 8192
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR2",
+"dens": null,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 1066,
+"volt": [],
+"pkg": [
+"FBGA 168"
+],
+"parts": [
+"H9TKNNNBLDMPLR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 16384
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR2",
+"dens": null,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 1066,
+"volt": [],
+"pkg": [
+"FBGA 216",
+"FBGA 220"
+],
+"parts": [
+"H9TKNNNBPDMPQR",
+"H9TKNNNBPDMRAR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 16384
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR3",
+"dens": null,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 1866,
+"volt": [
+"1.8V",
+"1.2V"
+],
+"pkg": [
+"FBGA 178"
+],
+"parts": [
+"H9CCNNN8JTALAR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 8192
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR3",
+"dens": null,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 1866,
+"volt": [
+"1.8V",
+"1.2V"
+],
+"pkg": [
+"FBGA 253"
+],
+"parts": [
+"H9CCNNN8KTALBR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 8192
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR3",
+"dens": null,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 1866,
+"volt": [],
+"pkg": [
+"FBGA 178"
+],
+"parts": [
+"H9CCNNNBLTALAR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 16384
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR3",
+"dens": null,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 1866,
+"volt": [
+"1.8V",
+"1.2V"
+],
+"pkg": [
+"FBGA 253"
+],
+"parts": [
+"H9CCNNNBPTALBR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 16384
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR3",
+"dens": null,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 1866,
+"volt": [
+"1.8V",
+"1.2V"
+],
+"pkg": [
+"FBGA 216"
+],
+"parts": [
+"H9CKNNNBPTATDR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 16384
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR3",
+"dens": null,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 1600,
+"volt": [
+"1.8V",
+"1.2V"
+],
+"pkg": [
+"FBGA 178"
+],
+"parts": [
+"H9CCNNN4GTMLAR"
+],
+"seen": {
+"2013-Q1": [
+"Now"
+],
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 4096
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR3",
+"dens": null,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 1866,
+"volt": [
+"1.8V",
+"1.2V"
+],
+"pkg": [
+"FBGA 168"
+],
+"parts": [
+"H9CKNNN8GTMPLR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 8192
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR3",
+"dens": null,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 1600,
+"volt": [],
+"pkg": [
+"FBGA 216"
+],
+"parts": [
+"H9CKNNN8KTMRLR"
+],
+"seen": {
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 8192
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR3",
+"dens": null,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 1866,
+"volt": [],
+"pkg": [
+"FBGA 168"
+],
+"parts": [
+"H9CKNNNBJTMPLR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 16384
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR3",
+"dens": null,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 1866,
+"volt": [],
+"pkg": [
+"FBGA 216",
+"FBGA 256"
+],
+"parts": [
+"H9CKNNNBKTMRPR",
+"H9CKNNNBKTMTDR"
+],
+"seen": {
+"2014-Q2": [
+"Now"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 16384
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR3",
+"dens": null,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 1600,
+"volt": [],
+"pkg": [
+"FBGA 216"
+],
+"parts": [
+"H9CKNNNBPTMRLR"
+],
+"seen": {
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 16384
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR3",
+"dens": null,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 1866,
+"volt": [],
+"pkg": [
+"FBGA 216",
+"FBGA 256"
+],
+"parts": [
+"H9CKNNNDATMRPR",
+"H9CKNNNDATMTDR"
+],
+"seen": {
+"2014-Q2": [
+"Now",
+"Q2’14"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 24576
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR3",
+"dens": null,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 1866,
+"volt": [],
+"pkg": [
+"FBGA 504"
+],
+"parts": [
+"H9CKNNNDBTMTAR"
+],
+"seen": {
+"2014-Q2": [
+"Q2’14"
+],
+"2014-Q3": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록",
+"pd": 24576
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR5",
+"dens": null,
+"gen": "",
+"org": [],
+"sp": 6400,
+"volt": [
+"1.8V",
+"1.05V",
+"0.5V"
+],
+"pkg": [
+"BGA 436"
+],
+"parts": [
+"H9JKNNNFB3MVJR-N6H"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [
+"EOL"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기",
+"pkgcap": "8GB"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR5",
+"dens": null,
+"gen": "",
+"org": [],
+"sp": 6400,
+"volt": [
+"1.8V",
+"1.05V",
+"0.5V"
+],
+"pkg": [
+"BGA 436"
+],
+"parts": [
+"H9JKNNNHA3MVJR-N6H"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [
+"EOL"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기",
+"pkgcap": "12GB"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR5X",
+"dens": null,
+"gen": "A",
+"org": [],
+"sp": 8533,
+"volt": [
+"1.8V",
+"1.05V",
+"0.5V"
+],
+"pkg": [
+"BGA 315"
+],
+"parts": [
+"H58GD6AK8PX091N",
+"H58GD6AK8QX091N",
+"H58GD6AK8VX091N"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [
+"MP"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기",
+"pkgcap": "3GB"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR5X",
+"dens": null,
+"gen": "A",
+"org": [],
+"sp": 8533,
+"volt": [
+"1.8V",
+"1.05V",
+"0.5V"
+],
+"pkg": [
+"BGA 561",
+"BGA 441",
+"BGA 315"
+],
+"parts": [
+"H58GE6AK8PX104N",
+"H58GE6AK8PX107N",
+"H58GE6AK8PX168N",
+"H58GE6AK8QX104N",
+"H58GE6AK8QX107N",
+"H58GE6AK8QX168N",
+"H58GE6AK8VX104N",
+"H58GE6AK8VX107N",
+"H58GE6AK8VX168N"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [
+"MP"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기",
+"pkgcap": "6GB"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR5X",
+"dens": null,
+"gen": "A",
+"org": [],
+"sp": 8533,
+"volt": [
+"1.8V",
+"1.05V",
+"0.5V"
+],
+"pkg": [
+"BGA 561",
+"BGA 441"
+],
+"parts": [
+"H58GG6AK8PX108N",
+"H58GG6AK8PX169N",
+"H58GG6AK8QX108N",
+"H58GG6AK8QX169N",
+"H58GG6AK8VX108N",
+"H58GG6AK8VX169N"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [
+"MP"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기",
+"pkgcap": "12GB"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR5X",
+"dens": null,
+"gen": "A",
+"org": [],
+"sp": 8533,
+"volt": [
+"1.8V",
+"1.05V",
+"0.5V"
+],
+"pkg": [
+"BGA 315"
+],
+"parts": [
+"H58GG8AK8PX103N",
+"H58GG8AK8QX103N",
+"H58GG8AK8VX103N"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [
+"MP"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기",
+"pkgcap": "12GB"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR5X",
+"dens": null,
+"gen": "B",
+"org": [],
+"sp": 8533,
+"volt": [
+"1.8V",
+"1.05V",
+"0.5V"
+],
+"pkg": [
+"BGA 315"
+],
+"parts": [
+"H58G56BK8PX068N",
+"H58G56BK8QX068N",
+"H58G56BK8VX068N"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [
+"MP"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기",
+"pkgcap": "4GB"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR5X",
+"dens": null,
+"gen": "B",
+"org": [],
+"sp": 8533,
+"volt": [
+"1.8V",
+"1.05V",
+"0.5V"
+],
+"pkg": [
+"BGA 561",
+"BGA 441",
+"BGA 315"
+],
+"parts": [
+"H58G66BK8PX067N",
+"H58G66BK8PX105N",
+"H58G66BK8PX170N",
+"H58G66BK8QX067N",
+"H58G66BK8QX105N",
+"H58G66BK8QX170N",
+"H58G66BK8VX067N",
+"H58G66BK8VX105N",
+"H58G66BK8VX170N"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [
+"MP"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기",
+"pkgcap": "8GB"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR5X",
+"dens": null,
+"gen": "B",
+"org": [],
+"sp": 8533,
+"volt": [
+"1.8V",
+"1.05V",
+"0.5V"
+],
+"pkg": [
+"BGA 561",
+"BGA 441",
+"BGA 496"
+],
+"parts": [
+"H58G76BK8HX095N",
+"H58G76BK8PX106N",
+"H58G76BK8PX171N",
+"H58G76BK8QX106N",
+"H58G76BK8QX171N",
+"H58G76BK8VX106N",
+"H58G76BK8VX171N"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [
+"CS",
+"MP"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기",
+"pkgcap": "16GB"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR5X",
+"dens": null,
+"gen": "B",
+"org": [],
+"sp": 8533,
+"volt": [
+"1.8V",
+"1.05V",
+"0.5V"
+],
+"pkg": [
+"BGA 315"
+],
+"parts": [
+"H58G78BK8PX114N",
+"H58G78BK8QX114N",
+"H58G78BK8VX114N"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [
+"MP"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기",
+"pkgcap": "16GB"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR5X",
+"dens": null,
+"gen": "D",
+"org": [],
+"sp": 9600,
+"volt": [
+"1.8V",
+"1.05V",
+"0.5V"
+],
+"pkg": [
+"BGA 315"
+],
+"parts": [
+"H58G56DK9QX068N",
+"H58G56DK9VX068N"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [
+"CS"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기",
+"pkgcap": "4GB"
+},
+{
+"maker": "SK hynix",
+"fam": "LPDDR5X",
+"dens": null,
+"gen": "D",
+"org": [],
+"sp": 9600,
+"volt": [
+"1.8V",
+"1.05V",
+"0.5V"
+],
+"pkg": [
+"BGA 561",
+"BGA 441",
+"BGA 315"
+],
+"parts": [
+"H58G66DK9QX067N",
+"H58G66DK9QX105N",
+"H58G66DK9QX170N",
+"H58G66DK9VX067N",
+"H58G66DK9VX105N",
+"H58G66DK9VX170N"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [
+"CS"
+],
+"src": [
+"hy_site"
+],
+"basis": "제품 찾기",
+"pkgcap": "8GB"
+},
+{
+"maker": "SK hynix",
+"fam": "LPSDR",
+"dens": 128,
+"gen": "E",
+"org": [
+"x16",
+"x32"
+],
+"sp": 0,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 54",
+"FBGA 90"
+],
+"parts": [
+"H55S1222EFP",
+"H55S1262EFP"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPSDR",
+"dens": 256,
+"gen": "B",
+"org": [
+"x16",
+"x32"
+],
+"sp": 0,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 54",
+"FBGA 90"
+],
+"parts": [
+"HY5S5B2CLFP",
+"HY5S5B6HLFP"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPSDR",
+"dens": 256,
+"gen": "J",
+"org": [
+"x16",
+"x32"
+],
+"sp": 166,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 90",
+"FBGA 54"
+],
+"parts": [
+"H55S2532JFR",
+"H55S2562JFR",
+"H55S2622JFR"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+],
+"2010-Q3": [
+"Now"
+],
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPSDR",
+"dens": 256,
+"gen": "N",
+"org": [
+"x16",
+"x32"
+],
+"sp": 166,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 90",
+"FBGA 54"
+],
+"parts": [
+"H55S2532NFR",
+"H55S2562NFR",
+"H55S2622NFR"
+],
+"seen": {
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPSDR",
+"dens": 512,
+"gen": "B",
+"org": [
+"x16",
+"x32"
+],
+"sp": 0,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 54",
+"FBGA 90"
+],
+"parts": [
+"HY5S7B2ALFP",
+"HY5S7B6ALFP"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPSDR",
+"dens": 512,
+"gen": "D",
+"org": [
+"x16",
+"x32"
+],
+"sp": 166,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 90",
+"FBGA 54"
+],
+"parts": [
+"H55S5122DFR",
+"H55S5132DFR",
+"H55S5162DFR"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+],
+"2010-Q3": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPSDR",
+"dens": 512,
+"gen": "E",
+"org": [
+"x16",
+"x32"
+],
+"sp": 166,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 90",
+"FBGA 54"
+],
+"parts": [
+"H55S5122EFR",
+"H55S5132EFR",
+"H55S5162EFR"
+],
+"seen": {
+"2010-Q3": [
+"Now"
+],
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPSDR",
+"dens": 1024,
+"gen": "A",
+"org": [
+"x16",
+"x32"
+],
+"sp": 166,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 90",
+"FBGA 54"
+],
+"parts": [
+"H55S1G22AFR",
+"H55S1G32AFR",
+"H55S1G62AFR"
+],
+"seen": {
+"2010-Q3": [
+"Now"
+],
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPSDR",
+"dens": 1024,
+"gen": "M",
+"org": [
+"x16",
+"x32"
+],
+"sp": 166,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 90",
+"FBGA 54"
+],
+"parts": [
+"H55S1G22MFP",
+"H55S1G22MFR",
+"H55S1G32MFP",
+"H55S1G32MFR",
+"H55S1G62MFP",
+"H55S1G62MFR"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+],
+"2010-Q3": [
+"Now"
+],
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+],
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "LPSDR",
+"dens": 2048,
+"gen": "M",
+"org": [
+"x16",
+"x32"
+],
+"sp": 166,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 90",
+"FBGA 54"
+],
+"parts": [
+"H55S2G22MFP",
+"H55S2G32MFP",
+"H55S2G62MFP"
+],
+"seen": {
+"2013-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "SDR",
+"dens": 64,
+"gen": "E",
+"org": [
+"x16"
+],
+"sp": 200,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54",
+"FBGA 54",
+"FBGA 60"
+],
+"parts": [
+"HY57V641620ETP",
+"HY5V66EF6P",
+"HY5V66EFP"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "SDR",
+"dens": 64,
+"gen": "F",
+"org": [
+"x16"
+],
+"sp": 200,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54",
+"FBGA 54",
+"FBGA 60"
+],
+"parts": [
+"HY57V641620FTP",
+"HY5V66FF6P",
+"HY5V66FFP"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+],
+"2010-Q3": [
+"EOL"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "SDR",
+"dens": 128,
+"gen": "E",
+"org": [
+"x16",
+"x8"
+],
+"sp": 200,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54",
+"FBGA 54"
+],
+"parts": [
+"HY57V281620ETP",
+"HY57V28820ETP",
+"HY5V26EFP"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+],
+"2010-Q3": [
+"EOL"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "SDR",
+"dens": 128,
+"gen": "F",
+"org": [
+"x16"
+],
+"sp": 200,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54",
+"FBGA 54"
+],
+"parts": [
+"HY57V281620FTP",
+"HY5V26FFP"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+],
+"2010-Q3": [
+"EOL"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "SDR",
+"dens": 128,
+"gen": "G",
+"org": [
+"x16",
+"x32"
+],
+"sp": 200,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54",
+"FBGA 90",
+"FBGA 54"
+],
+"parts": [
+"H57V1262GFR",
+"H57V1262GTR",
+"H57V2622GMR"
+],
+"seen": {
+"2010-Q3": [
+"Now"
+],
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "SDR",
+"dens": 256,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 166,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"FBGA 90"
+],
+"parts": [
+"HY5V52AFP"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+],
+"2010-Q3": [
+"EOL"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "SDR",
+"dens": 256,
+"gen": "F",
+"org": [
+"x16",
+"x8"
+],
+"sp": 200,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54",
+"FBGA 54"
+],
+"parts": [
+"HY57V561620FTP",
+"HY57V56820FTP",
+"HY5V56FFP"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+],
+"2010-Q3": [
+"EOL"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "SDR",
+"dens": 256,
+"gen": "G",
+"org": [
+"x16",
+"x8"
+],
+"sp": 200,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54",
+"FBGA 54"
+],
+"parts": [
+"H57V2562GFR",
+"H57V2562GTR",
+"H57V2582GTR"
+],
+"seen": {
+"2010-Q3": [
+"Now"
+],
+"2011": [
+"Now"
+],
+"2012-Q3": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "gDDR3",
+"dens": 512,
+"gen": "M",
+"org": [
+"x16"
+],
+"sp": 0,
+"volt": [
+"1.5V"
+],
+"pkg": [
+"FBGA 96"
+],
+"parts": [
+"H5TS5163MFR"
+],
+"seen": {
+"2009-Q1": [
+"Now"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "gDDR3",
+"dens": 1024,
+"gen": "B",
+"org": [
+"x16"
+],
+"sp": 0,
+"volt": [
+"1.5V"
+],
+"pkg": [
+"FBGA 96"
+],
+"parts": [
+"H5TS1G63BFR"
+],
+"seen": {
+"2009-Q1": [
+"Q1'09"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "SK hynix",
+"fam": "gDDR3",
+"dens": 4096,
+"gen": "M",
+"org": [
+"x16",
+"x32"
+],
+"sp": 4000,
+"volt": [
+"1.5V"
+],
+"pkg": [
+"FBGA 96"
+],
+"parts": [
+"H5HC4H63MFR",
+"H5HQ4H63MFR"
+],
+"seen": {
+"2012-Q3": [
+"Q3'13"
+],
+"2013-Q1": [
+"",
+"Q3'13"
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"hy_book"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR",
+"dens": 64,
+"gen": "N",
+"org": [
+"x16"
+],
+"sp": 400,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66"
+],
+"parts": [
+"K4H641638N"
+],
+"seen": {
+"2007-12": [
+""
+],
+"2009-09": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_sep_09_2009",
+"sam_ddr_product_guide_dec_07_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR",
+"dens": 64,
+"gen": "Q",
+"org": [
+"x16"
+],
+"sp": 400,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66"
+],
+"parts": [
+"K4H641638Q"
+],
+"seen": {
+"2011-07": [
+"Now"
+],
+"2012-11": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_jul_11_2011",
+"sam_consumer_product_guide_nov_12_0_2015"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR",
+"dens": 128,
+"gen": "L",
+"org": [
+"x16"
+],
+"sp": 400,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66"
+],
+"parts": [
+"K4H281638L"
+],
+"seen": {
+"2009-09": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_sep_09_2009"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR",
+"dens": 128,
+"gen": "O",
+"org": [
+"x16"
+],
+"sp": 400,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66"
+],
+"parts": [
+"K4H281638O"
+],
+"seen": {
+"2010-07": [
+""
+],
+"2011-07": [
+"Now"
+],
+"2012-11": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_jul_11_2011",
+"sam_consumer_product_guide_nov_12_0_2015",
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR",
+"dens": 256,
+"gen": "H",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 400,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66",
+"FBGA 60"
+],
+"parts": [
+"K4H560438H",
+"K4H560838H",
+"K4H561638H"
+],
+"seen": {
+"2007-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_ddr_product_guide_dec_07_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR",
+"dens": 256,
+"gen": "J",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 400,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66"
+],
+"parts": [
+"K4H560438J",
+"K4H560838J",
+"K4H561638J"
+],
+"seen": {
+"2007-12": [
+""
+],
+"2009-09": [
+"",
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_sep_09_2009",
+"sam_ddr_product_guide_dec_07_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR",
+"dens": 256,
+"gen": "N",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 400,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66"
+],
+"parts": [
+"K4H560438N",
+"K4H560838N",
+"K4H561638N"
+],
+"seen": {
+"2010-07": [
+""
+],
+"2011-07": [
+"",
+"Now"
+],
+"2012-11": [
+"",
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_jul_11_2011",
+"sam_consumer_product_guide_nov_12_0_2015",
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR",
+"dens": 512,
+"gen": "D",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 400,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66"
+],
+"parts": [
+"K4H510438D",
+"K4H510838D",
+"K4H511638D"
+],
+"seen": {
+"2007-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_ddr_product_guide_dec_07_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR",
+"dens": 512,
+"gen": "F",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 333,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66"
+],
+"parts": [
+"K4H510438F",
+"K4H510838F",
+"K4H511638F"
+],
+"seen": {
+"2009-09": [
+"",
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_sep_09_2009"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR",
+"dens": 512,
+"gen": "G",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 400,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"TSOP 66",
+"FBGA 60"
+],
+"parts": [
+"K4H510438G",
+"K4H510838G",
+"K4H511638G"
+],
+"seen": {
+"2009-09": [
+""
+],
+"2010-07": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_sep_09_2009",
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR",
+"dens": 512,
+"gen": "J",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 0,
+"volt": [
+"2.5V"
+],
+"pkg": [],
+"parts": [
+"K4H510438J",
+"K4H510838J",
+"K4H511638J"
+],
+"seen": {
+"2011-07": [
+"",
+"Now"
+],
+"2012-11": [
+"",
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_jul_11_2011",
+"sam_consumer_product_guide_nov_12_0_2015"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR2",
+"dens": 128,
+"gen": "O",
+"org": [
+"x16"
+],
+"sp": 1066,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84"
+],
+"parts": [
+"K4T28163QO"
+],
+"seen": {
+"2009-09": [
+"CS"
+],
+"2011-07": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_jul_11_2011",
+"sam_consumer_product_guide_sep_09_2009"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR2",
+"dens": 128,
+"gen": "P",
+"org": [
+"x16"
+],
+"sp": 1066,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84"
+],
+"parts": [
+"K4T28163QP"
+],
+"seen": {
+"2011-07": [
+"Now"
+],
+"2012-11": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_jul_11_2011",
+"sam_consumer_product_guide_nov_12_0_2015"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR2",
+"dens": 256,
+"gen": "I",
+"org": [
+"x16"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84"
+],
+"parts": [
+"K4T56163QI"
+],
+"seen": {
+"2009-09": [
+"CS"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_sep_09_2009"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR2",
+"dens": 256,
+"gen": "N",
+"org": [
+"x16"
+],
+"sp": 1066,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84"
+],
+"parts": [
+"K4T56163QN"
+],
+"seen": {
+"2009-09": [
+"Now"
+],
+"2010-07": [
+"Now"
+],
+"2011-07": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_jul_11_2011",
+"sam_consumer_product_guide_sep_09_2009",
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR2",
+"dens": 256,
+"gen": "O",
+"org": [
+"x16"
+],
+"sp": 1066,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84"
+],
+"parts": [
+"K4T56163QO"
+],
+"seen": {
+"2011-07": [
+"Now"
+],
+"2012-11": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_jul_11_2011",
+"sam_consumer_product_guide_nov_12_0_2015"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR2",
+"dens": 512,
+"gen": "E",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84",
+"FBGA 60"
+],
+"parts": [
+"K4T51043QE",
+"K4T51083QE",
+"K4T51163QE"
+],
+"seen": {
+"2008-05": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_ddr2_product_guide_may_08_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR2",
+"dens": 512,
+"gen": "G",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 1066,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84",
+"FBGA 60"
+],
+"parts": [
+"K4T51043QG",
+"K4T51083QG",
+"K4T51163QG"
+],
+"seen": {
+"2008-05": [
+""
+],
+"2009-09": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_sep_09_2009",
+"sam_ddr2_product_guide_may_08_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR2",
+"dens": 512,
+"gen": "I",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 1066,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84",
+"FBGA 60"
+],
+"parts": [
+"K4T51043QI",
+"K4T51083QI",
+"K4T51163QI"
+],
+"seen": {
+"2009-09": [
+"",
+"CS"
+],
+"2010-07": [
+"Now"
+],
+"2011-05": [
+""
+],
+"2011-07": [
+"",
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_jul_11_2011",
+"sam_consumer_product_guide_sep_09_2009",
+"sam_ddr2_product_guide_may_11_2011",
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR2",
+"dens": 512,
+"gen": "J",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 1066,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84",
+"FBGA 60"
+],
+"parts": [
+"K4T51043QJ",
+"K4T51083QJ",
+"K4T51163QJ"
+],
+"seen": {
+"2010-07": [
+""
+],
+"2011-07": [
+"",
+"Now"
+],
+"2012-11": [
+"",
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_jul_11_2011",
+"sam_consumer_product_guide_nov_12_0_2015",
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR2",
+"dens": 1024,
+"gen": "C",
+"org": [
+"x4",
+"x8"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60"
+],
+"parts": [
+"K4T1G044QC",
+"K4T1G084QC"
+],
+"seen": {
+"2008-05": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_ddr2_product_guide_may_08_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR2",
+"dens": 1024,
+"gen": "D",
+"org": [
+"x16",
+"x8"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60",
+"FBGA 84"
+],
+"parts": [
+"K4T1G084QD",
+"K4T1G164QD"
+],
+"seen": {
+"2008-05": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_ddr2_product_guide_may_08_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR2",
+"dens": 1024,
+"gen": "E",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 1066,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60",
+"FBGA 84"
+],
+"parts": [
+"K4T1G044QE",
+"K4T1G084QE",
+"K4T1G164QE"
+],
+"seen": {
+"2009-09": [
+"",
+"Now"
+],
+"2011-05": [
+""
+],
+"2011-07": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_jul_11_2011",
+"sam_consumer_product_guide_sep_09_2009",
+"sam_ddr2_product_guide_may_11_2011"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR2",
+"dens": 1024,
+"gen": "F",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 1066,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84",
+"FBGA 60",
+"FBGA 68"
+],
+"parts": [
+"K4T1G044QF",
+"K4T1G084QF",
+"K4T1G164QF"
+],
+"seen": {
+"2010-07": [
+"Now"
+],
+"2011-05": [
+""
+],
+"2011-07": [
+""
+],
+"2012-02": [
+""
+],
+"2012-11": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_jul_11_2011",
+"sam_consumer_product_guide_nov_12_0_2015",
+"sam_ddr2_product_guide_feb_12_0_2015",
+"sam_ddr2_product_guide_may_11_2011",
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR2",
+"dens": 1024,
+"gen": "I",
+"org": [],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 128"
+],
+"parts": [
+"K4T1G313QI"
+],
+"seen": {
+"2009-09": [
+"CS"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_sep_09_2009"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR2",
+"dens": 1024,
+"gen": "J",
+"org": [
+"x8"
+],
+"sp": 0,
+"volt": [
+"1.8V"
+],
+"pkg": [],
+"parts": [
+"K4T1G084QJ"
+],
+"seen": {
+"2018-01": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "DDR2",
+"dens": 1024,
+"gen": "Q",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84",
+"FBGA 68"
+],
+"parts": [
+"K4T1G044QQ",
+"K4T1G084QQ",
+"K4T1G164QQ"
+],
+"seen": {
+"2008-05": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_ddr2_product_guide_may_08_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR2",
+"dens": 2048,
+"gen": "A",
+"org": [
+"x4",
+"x8"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 68"
+],
+"parts": [
+"K4T2G044QA",
+"K4T2G084QA"
+],
+"seen": {
+"2008-05": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_ddr2_product_guide_may_08_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR3",
+"dens": 1024,
+"gen": "B",
+"org": [
+"x8"
+],
+"sp": 1333,
+"volt": [
+"1.5V"
+],
+"pkg": [],
+"parts": [
+"K4B2G0846B"
+],
+"seen": {
+"2009-06": [
+""
+]
+},
+"dies": [
+"2"
+],
+"st": [],
+"src": [
+"sam_ddr3_product_guide_jun_09_2009"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR3",
+"dens": 1024,
+"gen": "D",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 1333,
+"volt": [
+"1.5V"
+],
+"pkg": [
+"FBGA 78"
+],
+"parts": [
+"K4B1G0446D",
+"K4B1G0846D",
+"K4B1G1646D",
+"K4B2G0446D",
+"K4B2G0846D"
+],
+"seen": {
+"2008-07": [
+""
+],
+"2009-06": [
+""
+]
+},
+"dies": [
+"2"
+],
+"st": [],
+"src": [
+"sam_ddr3_product_guide_july_08_2008",
+"sam_ddr3_product_guide_jun_09_2009"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR3",
+"dens": 1024,
+"gen": "E",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 1600,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 96",
+"FBGA 78"
+],
+"parts": [
+"K4B1G0446E",
+"K4B1G0846E",
+"K4B1G1646E",
+"K4B2G0446E",
+"K4B2G0846E"
+],
+"seen": {
+"2008-07": [
+""
+],
+"2009-06": [
+""
+],
+"2009-09": [
+"",
+"CS"
+],
+"2011-07": [
+"",
+"Now"
+]
+},
+"dies": [
+"2"
+],
+"st": [],
+"src": [
+"sam_consumer_product_guide_jul_11_2011",
+"sam_consumer_product_guide_sep_09_2009",
+"sam_ddr3_product_guide_july_08_2008",
+"sam_ddr3_product_guide_jun_09_2009"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR3",
+"dens": 1024,
+"gen": "F",
+"org": [
+"x4",
+"x8"
+],
+"sp": 1600,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 78"
+],
+"parts": [
+"K4B1G0446F",
+"K4B1G0846F"
+],
+"seen": {
+"2010-07": [
+"",
+"Now"
+],
+"2011-02": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_ddr3_product_guide_feb_11_2014",
+"sam_ddr3_product_guide_jul_10_2010",
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR3",
+"dens": 1024,
+"gen": "G",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 96",
+"FBGA 78"
+],
+"parts": [
+"K4B1G0446G",
+"K4B1G0846G",
+"K4B1G1646G"
+],
+"seen": {
+"2010-07": [
+""
+],
+"2011-02": [
+""
+],
+"2011-07": [
+"",
+"Now"
+],
+"2012-11": [
+"",
+"Now"
+],
+"2012-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_jul_11_2011",
+"sam_consumer_product_guide_nov_12_0_2015",
+"sam_ddr3_product_guide_dec_12_0_2013",
+"sam_ddr3_product_guide_feb_11_2014",
+"sam_ddr3_product_guide_jul_10_2010"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR3",
+"dens": 1024,
+"gen": "I",
+"org": [
+"x16"
+],
+"sp": 1600,
+"volt": [
+"1.5V"
+],
+"pkg": [],
+"parts": [
+"K4B1G1646I"
+],
+"seen": {
+"2018-04": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "DDR3",
+"dens": 1024,
+"gen": "S",
+"org": [
+"x8"
+],
+"sp": 1333,
+"volt": [
+"1.5V"
+],
+"pkg": [
+"FBGA 78"
+],
+"parts": [
+"K4B1G0846S"
+],
+"seen": {
+"2009-09": [
+"CS"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_sep_09_2009"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR3",
+"dens": 2048,
+"gen": "B",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 1600,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 96",
+"FBGA 78"
+],
+"parts": [
+"K4B2G0446B",
+"K4B2G0846B",
+"K4B2G1646B",
+"K4B4G0446B"
+],
+"seen": {
+"2008-07": [
+""
+],
+"2009-06": [
+""
+],
+"2009-09": [
+"",
+"CS"
+],
+"2011-07": [
+"",
+"Now"
+]
+},
+"dies": [
+"2"
+],
+"st": [],
+"src": [
+"sam_consumer_product_guide_jul_11_2011",
+"sam_consumer_product_guide_sep_09_2009",
+"sam_ddr3_product_guide_july_08_2008",
+"sam_ddr3_product_guide_jun_09_2009"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR3",
+"dens": 2048,
+"gen": "C",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 96",
+"FBGA 78"
+],
+"parts": [
+"K4B2G0446C",
+"K4B2G0846C",
+"K4B2G1646C",
+"K4B4G0446C",
+"K4B4G0846C"
+],
+"seen": {
+"2010-07": [
+"",
+"Now"
+],
+"2011-02": [
+""
+],
+"2011-07": [
+"",
+"Now"
+],
+"2012-11": [
+"Now"
+],
+"2012-12": [
+""
+]
+},
+"dies": [
+"2"
+],
+"st": [],
+"src": [
+"sam_consumer_product_guide_jul_11_2011",
+"sam_consumer_product_guide_nov_12_0_2015",
+"sam_ddr3_product_guide_dec_12_0_2013",
+"sam_ddr3_product_guide_feb_11_2014",
+"sam_ddr3_product_guide_jul_10_2010",
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR3",
+"dens": 2048,
+"gen": "D",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 96",
+"FBGA 78"
+],
+"parts": [
+"K4B2G0446D",
+"K4B2G0846D",
+"K4B4G0446D",
+"K4B4G0846D",
+"K4B4G1646D"
+],
+"seen": {
+"2010-07": [
+""
+],
+"2011-02": [
+""
+],
+"2011-07": [
+"Now"
+],
+"2012-11": [
+"Now"
+],
+"2012-12": [
+""
+]
+},
+"dies": [
+"2"
+],
+"st": [],
+"src": [
+"sam_consumer_product_guide_jul_11_2011",
+"sam_consumer_product_guide_nov_12_0_2015",
+"sam_ddr3_product_guide_dec_12_0_2013",
+"sam_ddr3_product_guide_feb_11_2014",
+"sam_ddr3_product_guide_jul_10_2010"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR3",
+"dens": 2048,
+"gen": "E",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 96"
+],
+"parts": [
+"K4B2G0446E",
+"K4B2G0846E",
+"K4B2G1646E"
+],
+"seen": {
+"2012-11": [
+"Now"
+],
+"2012-12": [
+"",
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_nov_12_0_2015",
+"sam_ddr3_product_guide_dec_12_0_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR3",
+"dens": 2048,
+"gen": "F",
+"org": [
+"x16",
+"x8"
+],
+"sp": 1866,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [],
+"parts": [
+"K4B2G0846F",
+"K4B2G1646F"
+],
+"seen": {
+"2017-12": [
+""
+],
+"2019-07": [
+""
+],
+"2019-10": [
+""
+],
+"2021-05": [
+""
+],
+"2021-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "DDR3",
+"dens": 4096,
+"gen": "A",
+"org": [
+"x4",
+"x8"
+],
+"sp": 1600,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [],
+"parts": [
+"K4B4G0446A",
+"K4B4G0846A",
+"K4B8G0446A",
+"K4B8G0846A"
+],
+"seen": {
+"2010-07": [
+""
+],
+"2011-02": [
+""
+]
+},
+"dies": [
+"2"
+],
+"st": [],
+"src": [
+"sam_ddr3_product_guide_feb_11_2014",
+"sam_ddr3_product_guide_jul_10_2010"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR3",
+"dens": 4096,
+"gen": "B",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [
+"FBGA 96",
+"FBGA 78"
+],
+"parts": [
+"K4B4G0446B",
+"K4B4G0846B",
+"K4B4G1646B",
+"K4B8G0446B",
+"K4B8G0846B",
+"K4B8G1646B",
+"K4B8G3346B",
+"K4BAG0446B"
+],
+"seen": {
+"2010-07": [
+""
+],
+"2011-02": [
+""
+],
+"2012-11": [
+"",
+"Now"
+],
+"2012-12": [
+""
+]
+},
+"dies": [
+"2",
+"4"
+],
+"st": [],
+"src": [
+"sam_consumer_product_guide_nov_12_0_2015",
+"sam_ddr3_product_guide_dec_12_0_2013",
+"sam_ddr3_product_guide_feb_11_2014",
+"sam_ddr3_product_guide_jul_10_2010"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR3",
+"dens": 4096,
+"gen": "C",
+"org": [
+"x4",
+"x8"
+],
+"sp": 1866,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [],
+"parts": [
+"K4B4G0446C",
+"K4B4G0846C"
+],
+"seen": {
+"2012-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_ddr3_product_guide_dec_12_0_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR3",
+"dens": 4096,
+"gen": "D",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 2133,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [],
+"parts": [
+"K4B4G0446D",
+"K4B4G0846D",
+"K4B4G1646D",
+"K4B8G0846D"
+],
+"seen": {
+"2012-12": [
+""
+],
+"2018-01": [
+""
+],
+"2018-02": [
+""
+],
+"2018-06": [
+""
+],
+"2021-12": [
+""
+]
+},
+"dies": [
+"2"
+],
+"st": [],
+"src": [
+"sam_ddr3_product_guide_dec_12_0_2013",
+"sam_site_old"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR3",
+"dens": 4096,
+"gen": "E",
+"org": [
+"x16",
+"x8"
+],
+"sp": 1866,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [],
+"parts": [
+"K4B4G0846E",
+"K4B4G1646E"
+],
+"seen": {
+"2018-01": [
+""
+],
+"2018-02": [
+""
+],
+"2018-04": [
+""
+],
+"2018-06": [
+""
+],
+"2019-06": [
+""
+],
+"2021-05": [
+""
+],
+"2021-09": [
+""
+],
+"2024-04": [
+""
+],
+"2024-06": [
+""
+],
+"2025-11": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "DDR3",
+"dens": 8192,
+"gen": "D",
+"org": [
+"x16",
+"x8"
+],
+"sp": 1866,
+"volt": [
+"1.5V",
+"1.35V"
+],
+"pkg": [],
+"parts": [
+"K4B8G0846D",
+"K4B8G1646D"
+],
+"seen": {
+"2017-12": [
+""
+],
+"2018-04": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "DDR4",
+"dens": 4096,
+"gen": "D",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 2400,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA 78",
+"FBGA 96"
+],
+"parts": [
+"K4A4G045WD",
+"K4A4G085WD",
+"K4A4G165WD"
+],
+"seen": {
+"2013-12": [
+""
+],
+"2014-08": [
+""
+],
+"2018-05": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_ddr4_product_guide_aug14_2014",
+"sam_ddr4_product_guide_dec13_2014",
+"sam_ddr4_product_guide_may_18_2019"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR4",
+"dens": 4096,
+"gen": "E",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 3200,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA 78",
+"FBGA 96"
+],
+"parts": [
+"K4A4G045WE",
+"K4A4G085WE",
+"K4A4G165WE"
+],
+"seen": {
+"2018-02": [
+""
+],
+"2018-05": [
+""
+],
+"2021-08": [
+""
+],
+"2023-12": [
+""
+],
+"2025-08": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_ddr4_product_guide_may_18_2019",
+"sam_site_old"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR4",
+"dens": 4096,
+"gen": "F",
+"org": [
+"x16",
+"x8"
+],
+"sp": 3200,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA 78",
+"FBGA 96"
+],
+"parts": [
+"K4A4G085WF",
+"K4A4G165WF"
+],
+"seen": {
+"2018-05": [
+""
+],
+"2020-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_ddr4_product_guide_may_18_2019",
+"sam_site_old"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR4",
+"dens": 8192,
+"gen": "B",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 3200,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA 96",
+"FBGA 78"
+],
+"parts": [
+"K4A8G045WB",
+"K4A8G085WB",
+"K4A8G165WB",
+"K4AAG085WB",
+"K4AAG165WB"
+],
+"seen": {
+"2014-08": [
+""
+],
+"2018-01": [
+""
+],
+"2018-02": [
+""
+],
+"2018-03": [
+""
+],
+"2018-04": [
+""
+],
+"2018-05": [
+"",
+"'19 2Q"
+],
+"2019-08": [
+""
+],
+"2019-12": [
+""
+],
+"2020-07": [
+""
+],
+"2020-11": [
+""
+],
+"2021-01": [
+""
+],
+"2021-09": [
+""
+]
+},
+"dies": [
+"2"
+],
+"st": [],
+"src": [
+"sam_ddr4_product_guide_aug14_2014",
+"sam_ddr4_product_guide_may_18_2019",
+"sam_site_old"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR4",
+"dens": 8192,
+"gen": "C",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 3200,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA 96",
+"FBGA 78"
+],
+"parts": [
+"K4A8G045WC",
+"K4A8G085WC",
+"K4A8G165WC"
+],
+"seen": {
+"2018-03": [
+""
+],
+"2018-04": [
+""
+],
+"2018-05": [
+""
+],
+"2018-06": [
+""
+],
+"2022-03": [
+""
+],
+"2025-08": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_ddr4_product_guide_may_18_2019",
+"sam_site_old"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR4",
+"dens": 8192,
+"gen": "D",
+"org": [
+"x4",
+"x8"
+],
+"sp": 3200,
+"volt": [
+"1.2V"
+],
+"pkg": [],
+"parts": [
+"K4A8G045WD",
+"K4A8G085WD"
+],
+"seen": {
+"2018-05": [
+"'18 4Q",
+"CS"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_ddr4_product_guide_may_18_2019"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR4",
+"dens": 16384,
+"gen": "A",
+"org": [
+"x16",
+"x8"
+],
+"sp": 3200,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA 78",
+"FBGA 96"
+],
+"parts": [
+"K4AAG085WA",
+"K4AAG165WA",
+"K4ABG085WA",
+"K4ABG165WA"
+],
+"seen": {
+"2018-05": [
+""
+],
+"2019-08": [
+""
+],
+"2020-08": [
+""
+],
+"2021-04": [
+""
+],
+"2025-08": [
+""
+],
+"2026-02": [
+""
+]
+},
+"dies": [
+"2"
+],
+"st": [],
+"src": [
+"sam_ddr4_product_guide_may_18_2019",
+"sam_site_old"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "DDR5",
+"dens": 16384,
+"gen": "B",
+"org": [
+"x16",
+"x8"
+],
+"sp": 4800,
+"volt": [
+"1.1V"
+],
+"pkg": [],
+"parts": [
+"K4RAH086VB",
+"K4RAH165VB"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR",
+"dens": 128,
+"gen": "K",
+"org": [
+"x16",
+"x32"
+],
+"sp": 0,
+"volt": [],
+"pkg": [
+"FBGA 144",
+"TSOP 66",
+"TQFP 100"
+],
+"parts": [
+"K4D261638K",
+"K4D263238K"
+],
+"seen": {
+"2007-01": [
+""
+],
+"2009-09": [
+"Now"
+],
+"2010-07": [
+"",
+"EOL"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_sep_09_2009",
+"sam_graphic_2007",
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR",
+"dens": 256,
+"gen": "H",
+"org": [
+"x16"
+],
+"sp": 0,
+"volt": [],
+"pkg": [],
+"parts": [
+"K4D551638H"
+],
+"seen": {
+"2007-01": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_2007"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR3",
+"dens": 256,
+"gen": "G",
+"org": [
+"x32"
+],
+"sp": 1600,
+"volt": [
+"1.8V"
+],
+"pkg": [],
+"parts": [
+"K4J55323QG"
+],
+"seen": {
+"2007-01": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_2007"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR3",
+"dens": 256,
+"gen": "I",
+"org": [
+"x32"
+],
+"sp": 1800,
+"volt": [
+"1.8V"
+],
+"pkg": [],
+"parts": [
+"K4J55323QI"
+],
+"seen": {
+"2008-08": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_aug_08_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR3",
+"dens": 512,
+"gen": "E",
+"org": [
+"x32"
+],
+"sp": 1600,
+"volt": [
+"1.8V"
+],
+"pkg": [],
+"parts": [
+"K4J52324QE"
+],
+"seen": {
+"2007-01": [
+""
+],
+"2008-08": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_2007",
+"sam_graphic_product_guide_aug_08_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR3",
+"dens": 512,
+"gen": "H",
+"org": [
+"x32"
+],
+"sp": 2400,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 136"
+],
+"parts": [
+"K4J52324QH"
+],
+"seen": {
+"2008-08": [
+"",
+"Now"
+],
+"2009-06": [
+""
+],
+"2010-07": [
+"EOL"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_aug_08_2008",
+"sam_graphic_product_guide_q2_09_2009",
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR3",
+"dens": 1024,
+"gen": "D",
+"org": [
+"x32"
+],
+"sp": 2400,
+"volt": [
+"1.8V"
+],
+"pkg": [],
+"parts": [
+"K4J10324QD"
+],
+"seen": {
+"2008-08": [
+"",
+"Now"
+],
+"2009-06": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_aug_08_2008",
+"sam_graphic_product_guide_q2_09_2009"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR3",
+"dens": 1024,
+"gen": "E",
+"org": [
+"x32"
+],
+"sp": 2600,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 136"
+],
+"parts": [
+"K4J10324KE"
+],
+"seen": {
+"2009-06": [
+"CS"
+],
+"2009-09": [
+"CS"
+],
+"2010-07": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_sep_09_2009",
+"sam_graphic_product_guide_q2_09_2009",
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR3",
+"dens": 1024,
+"gen": "G",
+"org": [
+"x32"
+],
+"sp": 2000,
+"volt": [
+"1.8V"
+],
+"pkg": [],
+"parts": [
+"K4J10324KG"
+],
+"seen": {
+"2012-11": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_nov_12_0_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR4",
+"dens": 512,
+"gen": "E",
+"org": [
+"x32"
+],
+"sp": 3200,
+"volt": [
+"1.8V"
+],
+"pkg": [],
+"parts": [
+"K4U52324QE"
+],
+"seen": {
+"2007-01": [
+""
+],
+"2008-08": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_2007",
+"sam_graphic_product_guide_aug_08_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR5",
+"dens": 512,
+"gen": "G",
+"org": [
+"x32"
+],
+"sp": 5000,
+"volt": [
+"1.5V"
+],
+"pkg": [],
+"parts": [
+"K4G52324FG"
+],
+"seen": {
+"2008-08": [
+"CS"
+],
+"2009-06": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_aug_08_2008",
+"sam_graphic_product_guide_q2_09_2009"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR5",
+"dens": 1024,
+"gen": "E",
+"org": [
+"x32"
+],
+"sp": 5000,
+"volt": [
+"1.5V"
+],
+"pkg": [
+"FBGA 170"
+],
+"parts": [
+"K4G10325FE"
+],
+"seen": {
+"2009-06": [
+"CS"
+],
+"2010-07": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_q2_09_2009",
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR5",
+"dens": 1024,
+"gen": "G",
+"org": [
+"x32"
+],
+"sp": 6000,
+"volt": [
+"1.5V"
+],
+"pkg": [],
+"parts": [
+"K4G10325FG"
+],
+"seen": {
+"2012-11": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_nov_12_0_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR5",
+"dens": 2048,
+"gen": "D",
+"org": [
+"x32"
+],
+"sp": 7000,
+"volt": [
+"1.5V"
+],
+"pkg": [],
+"parts": [
+"K4G20325FD"
+],
+"seen": {
+"2012-11": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_nov_12_0_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR5",
+"dens": 4096,
+"gen": "C",
+"org": [
+"x32"
+],
+"sp": 7000,
+"volt": [
+"1.5V"
+],
+"pkg": [],
+"parts": [
+"K4G41325FC"
+],
+"seen": {
+"2012-11": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_nov_12_0_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR5",
+"dens": 4096,
+"gen": "E",
+"org": [
+"x32"
+],
+"sp": 8000,
+"volt": [
+"1.5V"
+],
+"pkg": [],
+"parts": [
+"K4G41325FE"
+],
+"seen": {
+"2018-04": [
+""
+],
+"2020-09": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR5",
+"dens": 8192,
+"gen": "B",
+"org": [
+"x32"
+],
+"sp": 9000,
+"volt": [
+"1.5V"
+],
+"pkg": [],
+"parts": [
+"K4G80325FB"
+],
+"seen": {
+"2018-01": [
+""
+],
+"2018-02": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR6",
+"dens": 8192,
+"gen": "C",
+"org": [
+"x32"
+],
+"sp": 16000,
+"volt": [
+"1.35V"
+],
+"pkg": [],
+"parts": [
+"K4Z80325BC"
+],
+"seen": {
+"2019-05": [
+""
+],
+"2020-03": [
+""
+],
+"2020-05": [
+""
+],
+"2021-03": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR6",
+"dens": 16384,
+"gen": "C",
+"org": [
+"x32"
+],
+"sp": 24000,
+"volt": [
+"1.35V"
+],
+"pkg": [],
+"parts": [
+"K4ZAF325BC"
+],
+"seen": {
+"2021-12": [
+""
+],
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site",
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR6",
+"dens": 16384,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 18000,
+"volt": [
+"1.35V"
+],
+"pkg": [],
+"parts": [
+"K4ZAF325BM"
+],
+"seen": {
+"2018-10": [
+""
+],
+"2021-02": [
+""
+],
+"2021-10": [
+""
+],
+"2021-12": [
+""
+],
+"2026-01": [
+""
+],
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site",
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "GDDR7",
+"dens": 16384,
+"gen": "C",
+"org": [
+"x32"
+],
+"sp": 32000,
+"volt": [
+"1.2V"
+],
+"pkg": [],
+"parts": [
+"K4VAF325ZC"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR",
+"dens": 256,
+"gen": "N",
+"org": [
+"x16",
+"x32"
+],
+"sp": 0,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60",
+"FBGA 90"
+],
+"parts": [
+"K4X56163PN",
+"K4X56323PN"
+],
+"seen": {
+"2010-07": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR",
+"dens": 512,
+"gen": "I",
+"org": [
+"x16",
+"x32"
+],
+"sp": 0,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60",
+"FBGA 90"
+],
+"parts": [
+"K4X51163PI",
+"K4X51323PI"
+],
+"seen": {
+"2010-07": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR",
+"dens": 1024,
+"gen": "E",
+"org": [
+"x16",
+"x32"
+],
+"sp": 0,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60",
+"FBGA 90"
+],
+"parts": [
+"K4X1G163PE",
+"K4X1G323PE"
+],
+"seen": {
+"2010-07": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR",
+"dens": 1024,
+"gen": "F",
+"org": [
+"x16",
+"x32"
+],
+"sp": 0,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60",
+"FBGA 90"
+],
+"parts": [
+"K4X1G163PF",
+"K4X1G323PF"
+],
+"seen": {
+"2010-07": [
+"MP"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR",
+"dens": 2048,
+"gen": "C",
+"org": [
+"x16",
+"x32"
+],
+"sp": 0,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 60",
+"FBGA 90"
+],
+"parts": [
+"K4X2G163PC",
+"K4X2G323PC"
+],
+"seen": {
+"2010-07": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR",
+"dens": 4096,
+"gen": "B",
+"org": [
+"x32"
+],
+"sp": 0,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 168",
+"FBGA 240"
+],
+"parts": [
+"K4X4G303PB"
+],
+"seen": {
+"2010-07": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR2",
+"dens": 512,
+"gen": "I",
+"org": [
+"x32"
+],
+"sp": 0,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA 168"
+],
+"parts": [
+"K4P51323EI"
+],
+"seen": {
+"2010-07": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR2",
+"dens": 1024,
+"gen": "E",
+"org": [
+"x32"
+],
+"sp": 0,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA 168"
+],
+"parts": [
+"K4P1G324EE"
+],
+"seen": {
+"2010-07": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR2",
+"dens": 2048,
+"gen": "C",
+"org": [
+"x32"
+],
+"sp": 0,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA 168"
+],
+"parts": [
+"K4P2G324EC"
+],
+"seen": {
+"2010-07": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR2",
+"dens": 4096,
+"gen": "C",
+"org": [
+"x32"
+],
+"sp": 0,
+"volt": [
+"1.2V"
+],
+"pkg": [
+"FBGA 168"
+],
+"parts": [
+"K4P4G304EC"
+],
+"seen": {
+"2010-07": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR3",
+"dens": null,
+"gen": "B",
+"org": [],
+"sp": 0,
+"volt": [
+"1.2V"
+],
+"pkg": [],
+"parts": [
+"K3QF3F30BM"
+],
+"seen": {
+"2018-05": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR3",
+"dens": null,
+"gen": "C",
+"org": [],
+"sp": 0,
+"volt": [
+"1.2V"
+],
+"pkg": [],
+"parts": [
+"K3QFAFA0CM"
+],
+"seen": {
+"2025-08": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR3",
+"dens": 8192,
+"gen": "B",
+"org": [
+"x32"
+],
+"sp": 0,
+"volt": [
+"1.2V"
+],
+"pkg": [],
+"parts": [
+"K4E8E324EB"
+],
+"seen": {
+"2021-06": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR3",
+"dens": 16384,
+"gen": "B",
+"org": [],
+"sp": 0,
+"volt": [
+"1.2V"
+],
+"pkg": [],
+"parts": [
+"K4E6E304EB"
+],
+"seen": {
+"2019-11": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR3",
+"dens": 16384,
+"gen": "D",
+"org": [],
+"sp": 0,
+"volt": [
+"1.2V"
+],
+"pkg": [],
+"parts": [
+"K4E6E304ED"
+],
+"seen": {
+"2024-07": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4",
+"dens": null,
+"gen": "B",
+"org": [],
+"sp": 3733,
+"volt": [
+"1.1V"
+],
+"pkg": [],
+"parts": [
+"K3RG2G20BM"
+],
+"seen": {
+"2018-05": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4",
+"dens": null,
+"gen": "M",
+"org": [],
+"sp": 3733,
+"volt": [
+"1.1V"
+],
+"pkg": [],
+"parts": [
+"K3RG5G50MM"
+],
+"seen": {
+"2019-09": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4",
+"dens": 4096,
+"gen": "F",
+"org": [
+"x16"
+],
+"sp": 4266,
+"volt": [
+"1.1V"
+],
+"pkg": [],
+"parts": [
+"K4F4E164HF"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4",
+"dens": 8192,
+"gen": "F",
+"org": [
+"x32"
+],
+"sp": 4266,
+"volt": [
+"1.1V"
+],
+"pkg": [],
+"parts": [
+"K4F8E3S4HF"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4",
+"dens": 12288,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 4266,
+"volt": [
+"1.1V"
+],
+"pkg": [],
+"parts": [
+"K4F2E3S4HA"
+],
+"seen": {
+"2018-01": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4",
+"dens": 16384,
+"gen": "B",
+"org": [
+"x32"
+],
+"sp": 4266,
+"volt": [
+"1.1V"
+],
+"pkg": [],
+"parts": [
+"K4F6E304HB",
+"K4F6E3S4HB",
+"K4FBE3D4HB"
+],
+"seen": {
+"2018-05": [
+""
+],
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"sam_site",
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4",
+"dens": 16384,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 4266,
+"volt": [
+"1.1V"
+],
+"pkg": [],
+"parts": [
+"K4F6E3S4HM"
+],
+"seen": {
+"2023-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4",
+"dens": 24576,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 4266,
+"volt": [
+"1.1V"
+],
+"pkg": [],
+"parts": [
+"K4FHE3S4HA"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4X",
+"dens": null,
+"gen": "A",
+"org": [],
+"sp": 4266,
+"volt": [
+"1.1V",
+"0.6V"
+],
+"pkg": [],
+"parts": [
+"K3UH5H50AM"
+],
+"seen": {
+"2019-11": [
+""
+],
+"2020-03": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4X",
+"dens": null,
+"gen": "A",
+"org": [],
+"sp": 4266,
+"volt": [
+"1.1V",
+"0.6V"
+],
+"pkg": [],
+"parts": [
+"K3UH6H60AM"
+],
+"seen": {
+"2017-12": [
+""
+],
+"2021-04": [
+""
+],
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site",
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4X",
+"dens": null,
+"gen": "A",
+"org": [],
+"sp": 4266,
+"volt": [
+"1.1V",
+"0.6V"
+],
+"pkg": [],
+"parts": [
+"K3UH7H70AM"
+],
+"seen": {
+"2019-06": [
+""
+],
+"2020-11": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4X",
+"dens": null,
+"gen": "A",
+"org": [],
+"sp": 4266,
+"volt": [
+"1.1V",
+"0.6V"
+],
+"pkg": [],
+"parts": [
+"K3UHAHA0AM"
+],
+"seen": {
+"2022-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4X",
+"dens": null,
+"gen": "B",
+"org": [],
+"sp": 4266,
+"volt": [
+"1.1V",
+"0.6V"
+],
+"pkg": [],
+"parts": [
+"K3UH6H60BM"
+],
+"seen": {
+"2021-08": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4X",
+"dens": null,
+"gen": "B",
+"org": [],
+"sp": 4266,
+"volt": [
+"1.1V",
+"0.6V"
+],
+"pkg": [],
+"parts": [
+"K3UH7H70BM"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4X",
+"dens": null,
+"gen": "B",
+"org": [],
+"sp": 4266,
+"volt": [
+"1.1V",
+"0.6V"
+],
+"pkg": [],
+"parts": [
+"K3UHDHD0BA"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4X",
+"dens": null,
+"gen": "B",
+"org": [],
+"sp": 4266,
+"volt": [
+"1.1V",
+"0.6V"
+],
+"pkg": [],
+"parts": [
+"K3UHDHD0BM"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4X",
+"dens": null,
+"gen": "M",
+"org": [],
+"sp": 3733,
+"volt": [
+"1.1V",
+"0.6V"
+],
+"pkg": [],
+"parts": [
+"K3UH5H50MM"
+],
+"seen": {
+"2018-04": [
+""
+],
+"2020-11": [
+""
+],
+"2025-08": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4X",
+"dens": null,
+"gen": "M",
+"org": [],
+"sp": 4266,
+"volt": [
+"1.1V",
+"0.6V"
+],
+"pkg": [],
+"parts": [
+"K3UH7H70MM"
+],
+"seen": {
+"2019-05": [
+""
+],
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site",
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4X",
+"dens": 8192,
+"gen": "F",
+"org": [
+"x32"
+],
+"sp": 4266,
+"volt": [
+"1.1V",
+"0.6V"
+],
+"pkg": [],
+"parts": [
+"K4U8E3S4AF"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1"
+],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4X",
+"dens": 12288,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 4266,
+"volt": [
+"1.1V",
+"0.6V"
+],
+"pkg": [],
+"parts": [
+"K4U2E3S4AA",
+"K4UHE3D4AA",
+"K4UJE3Q4AA"
+],
+"seen": {
+"2022-04": [
+""
+],
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2",
+"4"
+],
+"st": [],
+"src": [
+"sam_site",
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4X",
+"dens": 16384,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 4266,
+"volt": [
+"1.1V",
+"0.6V"
+],
+"pkg": [],
+"parts": [
+"K4U6E3S4AA",
+"K4UBE3D4AA"
+],
+"seen": {
+"2020-11": [
+""
+],
+"2022-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4X",
+"dens": 16384,
+"gen": "B",
+"org": [
+"x32"
+],
+"sp": 4266,
+"volt": [
+"1.1V",
+"0.6V"
+],
+"pkg": [],
+"parts": [
+"K4U6E3S4AB",
+"K4UBE3D4AB",
+"K4UCE3Q4AB"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2",
+"4"
+],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4X",
+"dens": 16384,
+"gen": "M",
+"org": [
+"x32"
+],
+"sp": 4266,
+"volt": [
+"1.1V",
+"0.6V"
+],
+"pkg": [],
+"parts": [
+"K4U6E3S4AM",
+"K4UBE3D4AM"
+],
+"seen": {
+"2018-05": [
+""
+],
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"sam_site",
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR4X",
+"dens": 24576,
+"gen": "A",
+"org": [
+"x32"
+],
+"sp": 4266,
+"volt": [
+"1.1V",
+"0.6V"
+],
+"pkg": [],
+"parts": [
+"K4UHE3S4AA",
+"K4UJE3D4AA"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [
+"1",
+"2"
+],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR5",
+"dens": null,
+"gen": "B",
+"org": [],
+"sp": 5500,
+"volt": [
+"1.05V",
+"0.5V"
+],
+"pkg": [],
+"parts": [
+"K3LK2K20BM"
+],
+"seen": {
+"2021-11": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site_old"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR5",
+"dens": null,
+"gen": "B",
+"org": [],
+"sp": 6400,
+"volt": [
+"1.05V",
+"0.5V"
+],
+"pkg": [],
+"parts": [
+"K3LK6K60BM"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR5",
+"dens": null,
+"gen": "B",
+"org": [],
+"sp": 6400,
+"volt": [
+"1.05V",
+"0.5V"
+],
+"pkg": [],
+"parts": [
+"K3LK7K70BM"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR5",
+"dens": null,
+"gen": "B",
+"org": [],
+"sp": 6400,
+"volt": [
+"1.05V",
+"0.5V"
+],
+"pkg": [],
+"parts": [
+"K3LKBKB0BM"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR5",
+"dens": null,
+"gen": "B",
+"org": [],
+"sp": 6400,
+"volt": [
+"1.05V",
+"0.5V"
+],
+"pkg": [],
+"parts": [
+"K3LKCKC0BM"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR5",
+"dens": null,
+"gen": "C",
+"org": [],
+"sp": 6400,
+"volt": [
+"1.05V",
+"0.5V"
+],
+"pkg": [],
+"parts": [
+"K3LK4K40CM"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR5",
+"dens": null,
+"gen": "C",
+"org": [],
+"sp": 6400,
+"volt": [
+"1.05V",
+"0.5V"
+],
+"pkg": [],
+"parts": [
+"K3LKDKD0CM"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR5X",
+"dens": null,
+"gen": "C",
+"org": [],
+"sp": 7500,
+"volt": [
+"1.05V",
+"0.5V"
+],
+"pkg": [],
+"parts": [
+"K3KL3L30CM"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR5X",
+"dens": null,
+"gen": "C",
+"org": [],
+"sp": 7500,
+"volt": [
+"1.05V",
+"0.5V"
+],
+"pkg": [],
+"parts": [
+"K3KL5L50CM"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR5X",
+"dens": null,
+"gen": "C",
+"org": [],
+"sp": 7500,
+"volt": [
+"1.05V",
+"0.5V"
+],
+"pkg": [],
+"parts": [
+"K3KL8L80CM"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR5X",
+"dens": null,
+"gen": "D",
+"org": [],
+"sp": 7500,
+"volt": [
+"1.05V",
+"0.5V"
+],
+"pkg": [],
+"parts": [
+"K3KL2L20DM"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR5X",
+"dens": null,
+"gen": "D",
+"org": [],
+"sp": 7500,
+"volt": [
+"1.05V",
+"0.5V"
+],
+"pkg": [],
+"parts": [
+"K3KL4L40DM"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR5X",
+"dens": null,
+"gen": "D",
+"org": [],
+"sp": 8533,
+"volt": [
+"1.05V",
+"0.5V"
+],
+"pkg": [],
+"parts": [
+"K3KL8L80DM"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR5X",
+"dens": null,
+"gen": "D",
+"org": [],
+"sp": 8533,
+"volt": [
+"1.05V",
+"0.5V"
+],
+"pkg": [],
+"parts": [
+"K3KL9L90DM"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR5X",
+"dens": null,
+"gen": "D",
+"org": [],
+"sp": 8533,
+"volt": [
+"1.05V",
+"0.5V"
+],
+"pkg": [],
+"parts": [
+"K3KLALA0DM"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPDDR5X",
+"dens": null,
+"gen": "E",
+"org": [],
+"sp": 8533,
+"volt": [
+"1.05V",
+"0.5V"
+],
+"pkg": [],
+"parts": [
+"K3KL7L70EM"
+],
+"seen": {
+"2026-12": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_site"
+],
+"basis": "제품 페이지 번호"
+},
+{
+"maker": "Samsung",
+"fam": "LPSDR",
+"dens": 256,
+"gen": "N",
+"org": [
+"x16",
+"x32"
+],
+"sp": 0,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 54",
+"FBGA 90"
+],
+"parts": [
+"K4M56163PN",
+"K4M56323PN"
+],
+"seen": {
+"2010-07": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "LPSDR",
+"dens": 512,
+"gen": "I",
+"org": [
+"x16",
+"x32"
+],
+"sp": 0,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 54",
+"FBGA 90"
+],
+"parts": [
+"K4M51163PI",
+"K4M51323PI"
+],
+"seen": {
+"2010-07": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "RDRAM",
+"dens": 128,
+"gen": "F",
+"org": [
+"x16"
+],
+"sp": 0,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"WBGA 54"
+],
+"parts": [
+"K4R271669F"
+],
+"seen": {
+"2006-03": [
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_rdram_product_guide_mar_06_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "RDRAM",
+"dens": 128,
+"gen": "H",
+"org": [
+"x16"
+],
+"sp": 0,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"FBGA 54"
+],
+"parts": [
+"K4R271669H"
+],
+"seen": {
+"2006-03": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_rdram_product_guide_mar_06_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "RDRAM",
+"dens": 288,
+"gen": "E",
+"org": [
+"x18"
+],
+"sp": 0,
+"volt": [
+"2.5V"
+],
+"pkg": [],
+"parts": [
+"K4R881869E"
+],
+"seen": {
+"2006-03": [
+"",
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_rdram_product_guide_mar_06_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "RDRAM",
+"dens": 288,
+"gen": "I",
+"org": [
+"x18"
+],
+"sp": 0,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"FBGA 92"
+],
+"parts": [
+"K4R881869I"
+],
+"seen": {
+"2009-06": [
+"Now"
+],
+"2010-07": [
+"EOL"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_rdram_product_guide_june_09_2009",
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "RDRAM",
+"dens": 576,
+"gen": "A",
+"org": [
+"x18"
+],
+"sp": 0,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"WBGA 92"
+],
+"parts": [
+"K4R761869A"
+],
+"seen": {
+"2006-03": [
+"",
+"EOL"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_rdram_product_guide_mar_06_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "RDRAM",
+"dens": 576,
+"gen": "E",
+"org": [
+"x16"
+],
+"sp": 0,
+"volt": [
+"2.5V"
+],
+"pkg": [
+"WBGA 84"
+],
+"parts": [
+"K4R571669E"
+],
+"seen": {
+"2006-03": [
+"",
+"EOL"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_rdram_product_guide_mar_06_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "SDR",
+"dens": 16,
+"gen": "H",
+"org": [
+"x16"
+],
+"sp": 200,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 50"
+],
+"parts": [
+"K4S161622H"
+],
+"seen": {
+"2004-02": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_sdr_product_guide_feb04_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "SDR",
+"dens": 64,
+"gen": "H",
+"org": [
+"x16",
+"x32",
+"x4",
+"x8"
+],
+"sp": 200,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 86",
+"TSOP 54"
+],
+"parts": [
+"K4S640432H",
+"K4S640832H",
+"K4S641632H",
+"K4S643232H"
+],
+"seen": {
+"2004-02": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_sdr_product_guide_feb04_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "SDR",
+"dens": 64,
+"gen": "K",
+"org": [
+"x16",
+"x8"
+],
+"sp": 200,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54"
+],
+"parts": [
+"K4S640832K",
+"K4S641632K"
+],
+"seen": {
+"2007-11": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_sdr_product_guide_nov_07_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "SDR",
+"dens": 64,
+"gen": "N",
+"org": [
+"x16",
+"x8"
+],
+"sp": 200,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54"
+],
+"parts": [
+"K4S640832N",
+"K4S641632N"
+],
+"seen": {
+"2007-11": [
+""
+],
+"2009-09": [
+""
+],
+"2010-07": [
+"EOL"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_sep_09_2009",
+"sam_samsungpsg_july2010_final_2_2013",
+"sam_sdr_product_guide_nov_07_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "SDR",
+"dens": 128,
+"gen": "E",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 166,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54"
+],
+"parts": [
+"K4S280432E",
+"K4S280832E",
+"K4S281632E"
+],
+"seen": {
+"2004-02": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_sdr_product_guide_feb04_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "SDR",
+"dens": 128,
+"gen": "F",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 166,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54"
+],
+"parts": [
+"K4S280432F",
+"K4S280832F",
+"K4S281632F"
+],
+"seen": {
+"2004-02": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_sdr_product_guide_feb04_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "SDR",
+"dens": 128,
+"gen": "I",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 166,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54"
+],
+"parts": [
+"K4S280432I",
+"K4S280832I",
+"K4S281632I"
+],
+"seen": {
+"2007-11": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_sdr_product_guide_nov_07_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "SDR",
+"dens": 128,
+"gen": "K",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 200,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54"
+],
+"parts": [
+"K4S280432K",
+"K4S280832K",
+"K4S281632K"
+],
+"seen": {
+"2007-11": [
+""
+],
+"2009-09": [
+"",
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_sep_09_2009",
+"sam_sdr_product_guide_nov_07_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "SDR",
+"dens": 128,
+"gen": "O",
+"org": [
+"x16",
+"x8"
+],
+"sp": 200,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54"
+],
+"parts": [
+"K4S280832O",
+"K4S281632O"
+],
+"seen": {
+"2010-07": [
+""
+],
+"2011-07": [
+"",
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_jul_11_2011",
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "SDR",
+"dens": 256,
+"gen": "E",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 166,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54"
+],
+"parts": [
+"K4S510632E",
+"K4S510732E",
+"K4S560432E",
+"K4S560832E",
+"K4S561632E"
+],
+"seen": {
+"2004-02": [
+""
+]
+},
+"dies": [
+"2"
+],
+"st": [],
+"src": [
+"sam_sdr_product_guide_feb04_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "SDR",
+"dens": 256,
+"gen": "H",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 166,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54"
+],
+"parts": [
+"K4S560432H",
+"K4S560832H",
+"K4S561632H"
+],
+"seen": {
+"2007-11": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_sdr_product_guide_nov_07_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "SDR",
+"dens": 256,
+"gen": "J",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 166,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54"
+],
+"parts": [
+"K4S560432J",
+"K4S560832J",
+"K4S561632J"
+],
+"seen": {
+"2007-11": [
+""
+],
+"2009-09": [
+"",
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_sep_09_2009",
+"sam_sdr_product_guide_nov_07_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "SDR",
+"dens": 256,
+"gen": "N",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 200,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54"
+],
+"parts": [
+"K4S560432N",
+"K4S560832N",
+"K4S561632N"
+],
+"seen": {
+"2010-07": [
+""
+],
+"2011-07": [
+"",
+"Now"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_consumer_product_guide_jul_11_2011",
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "SDR",
+"dens": 512,
+"gen": "B",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 133,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54"
+],
+"parts": [
+"K4S1G0732B",
+"K4S510432B",
+"K4S510832B",
+"K4S511632B"
+],
+"seen": {
+"2004-02": [
+""
+]
+},
+"dies": [
+"2"
+],
+"st": [],
+"src": [
+"sam_sdr_product_guide_feb04_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "SDR",
+"dens": 512,
+"gen": "D",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 133,
+"volt": [
+"3.3V"
+],
+"pkg": [
+"TSOP 54"
+],
+"parts": [
+"K4S510432D",
+"K4S510832D",
+"K4S511632D"
+],
+"seen": {
+"2007-11": [
+""
+],
+"2010-07": [
+"EOL"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_samsungpsg_july2010_final_2_2013",
+"sam_sdr_product_guide_nov_07_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "XDR",
+"dens": 256,
+"gen": "F",
+"org": [
+"x16",
+"x4",
+"x8"
+],
+"sp": 3200,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"BGA 104"
+],
+"parts": [
+"K4Y54044UF",
+"K4Y54084UF",
+"K4Y54164UF"
+],
+"seen": {
+"2006-03": [
+"",
+"EOL"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_xdr_product_guide_mar_06_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "XDR",
+"dens": 512,
+"gen": "C",
+"org": [
+"x16",
+"x2",
+"x4",
+"x8"
+],
+"sp": 4000,
+"volt": [
+"1.8V"
+],
+"pkg": [],
+"parts": [
+"K4Y50024UC",
+"K4Y50044UC",
+"K4Y50084UC",
+"K4Y50164UC"
+],
+"seen": {
+"2006-03": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_xdr_product_guide_mar_06_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "XDR",
+"dens": 512,
+"gen": "E",
+"org": [
+"x16",
+"x2",
+"x4",
+"x8"
+],
+"sp": 4000,
+"volt": [
+"1.8V"
+],
+"pkg": [],
+"parts": [
+"K4Y50024UE",
+"K4Y50044UE",
+"K4Y50084UE",
+"K4Y50164UE"
+],
+"seen": {
+"2006-03": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_xdr_product_guide_mar_06_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "gDDR2",
+"dens": 256,
+"gen": "G",
+"org": [
+"x16"
+],
+"sp": 0,
+"volt": [
+"1.8V"
+],
+"pkg": [],
+"parts": [
+"K4N56163QG"
+],
+"seen": {
+"2007-01": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_2007"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "gDDR2",
+"dens": 256,
+"gen": "I",
+"org": [
+"x16"
+],
+"sp": 1000,
+"volt": [
+"1.8V"
+],
+"pkg": [],
+"parts": [
+"K4N56163QI"
+],
+"seen": {
+"2008-08": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_aug_08_2008"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "gDDR2",
+"dens": 512,
+"gen": "C",
+"org": [
+"x16"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [],
+"parts": [
+"K4N51163QC"
+],
+"seen": {
+"2007-01": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_2007"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "gDDR2",
+"dens": 512,
+"gen": "E",
+"org": [
+"x16"
+],
+"sp": 800,
+"volt": [
+"1.8V"
+],
+"pkg": [],
+"parts": [
+"K4N51163QE"
+],
+"seen": {
+"2007-01": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_2007"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "gDDR2",
+"dens": 512,
+"gen": "G",
+"org": [
+"x16"
+],
+"sp": 1000,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84"
+],
+"parts": [
+"K4N51163QG"
+],
+"seen": {
+"2008-08": [
+""
+],
+"2009-06": [
+""
+],
+"2010-07": [
+"EOL"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_aug_08_2008",
+"sam_graphic_product_guide_q2_09_2009",
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "gDDR2",
+"dens": 512,
+"gen": "Z",
+"org": [
+"x16"
+],
+"sp": 1000,
+"volt": [
+"1.8V"
+],
+"pkg": [],
+"parts": [
+"K4N51163QZ"
+],
+"seen": {
+"2008-08": [
+""
+],
+"2009-06": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_aug_08_2008",
+"sam_graphic_product_guide_q2_09_2009"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "gDDR2",
+"dens": 1024,
+"gen": "E",
+"org": [
+"x16"
+],
+"sp": 1000,
+"volt": [
+"1.8V"
+],
+"pkg": [
+"FBGA 84"
+],
+"parts": [
+"K4N1G164QE"
+],
+"seen": {
+"2008-08": [
+"CS"
+],
+"2009-06": [
+""
+],
+"2010-07": [
+"EOL"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_aug_08_2008",
+"sam_graphic_product_guide_q2_09_2009",
+"sam_samsungpsg_july2010_final_2_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "gDDR2",
+"dens": 1024,
+"gen": "Q",
+"org": [
+"x16"
+],
+"sp": 1000,
+"volt": [
+"1.8V"
+],
+"pkg": [],
+"parts": [
+"K4N1G164QQ"
+],
+"seen": {
+"2008-08": [
+""
+],
+"2009-06": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_aug_08_2008",
+"sam_graphic_product_guide_q2_09_2009"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "gDDR3",
+"dens": 1024,
+"gen": "D",
+"org": [
+"x16"
+],
+"sp": 1600,
+"volt": [
+"1.5V"
+],
+"pkg": [],
+"parts": [
+"K4W1G1646D"
+],
+"seen": {
+"2008-08": [
+""
+],
+"2009-06": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_aug_08_2008",
+"sam_graphic_product_guide_q2_09_2009"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "gDDR3",
+"dens": 1024,
+"gen": "E",
+"org": [
+"x16"
+],
+"sp": 2000,
+"volt": [
+"1.5V"
+],
+"pkg": [],
+"parts": [
+"K4W1G1646E"
+],
+"seen": {
+"2009-06": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_q2_09_2009"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "gDDR3",
+"dens": 1024,
+"gen": "G",
+"org": [
+"x16"
+],
+"sp": 2400,
+"volt": [
+"1.5V"
+],
+"pkg": [],
+"parts": [
+"K4W1G1646G"
+],
+"seen": {
+"2012-11": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_nov_12_0_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "gDDR3",
+"dens": 2048,
+"gen": "B",
+"org": [
+"x16"
+],
+"sp": 1600,
+"volt": [
+"1.5V"
+],
+"pkg": [],
+"parts": [
+"K4W2G1646B"
+],
+"seen": {
+"2009-06": [
+"CS"
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_q2_09_2009"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "gDDR3",
+"dens": 2048,
+"gen": "C",
+"org": [
+"x16"
+],
+"sp": 2000,
+"volt": [
+"1.5V"
+],
+"pkg": [],
+"parts": [
+"K4W2G1646C"
+],
+"seen": {
+"2012-11": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_nov_12_0_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "gDDR3",
+"dens": 2048,
+"gen": "E",
+"org": [
+"x16"
+],
+"sp": 2000,
+"volt": [
+"1.5V"
+],
+"pkg": [],
+"parts": [
+"K4W2G1646E"
+],
+"seen": {
+"2012-11": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_nov_12_0_2013"
+],
+"basis": "부품 번호 목록"
+},
+{
+"maker": "Samsung",
+"fam": "gDDR3",
+"dens": 4096,
+"gen": "B",
+"org": [
+"x16"
+],
+"sp": 2000,
+"volt": [
+"1.5V"
+],
+"pkg": [],
+"parts": [
+"K4W4G1646B"
+],
+"seen": {
+"2012-11": [
+""
+]
+},
+"dies": [],
+"st": [],
+"src": [
+"sam_graphic_product_guide_nov_12_0_2013"
+],
+"basis": "부품 번호 목록"
+}
+]

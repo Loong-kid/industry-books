@@ -1,0 +1,2299 @@
+[
+{
+"maker": "Hitachi",
+"root": "HM48128",
+"kb": 128,
+"dies": 2,
+"ns": [
+150
+],
+"parts": [
+"HM48128P-2"
+],
+"tech": [],
+"page": "41128.htm"
+},
+{
+"maker": "Micron",
+"root": "MT1128",
+"kb": 128,
+"dies": 2,
+"ns": [
+150,
+200
+],
+"parts": [
+"MT1128-15",
+"MT1128-20"
+],
+"tech": [],
+"page": "41128.htm"
+},
+{
+"maker": "Mostek",
+"root": "MK4128N",
+"kb": 128,
+"dies": 2,
+"ns": [
+150,
+200
+],
+"parts": [
+"MK4128N-15",
+"MK4128N-20"
+],
+"tech": [],
+"page": "41128.htm"
+},
+{
+"maker": "Samsung",
+"root": "KM4128",
+"kb": 128,
+"dies": 2,
+"ns": [
+150,
+200
+],
+"parts": [
+"KM4128U-15",
+"KM4128U-20"
+],
+"tech": [],
+"page": "41128.htm"
+},
+{
+"maker": "TI",
+"root": "ZA1250NL",
+"kb": 128,
+"dies": 2,
+"ns": [
+150
+],
+"parts": [
+"ZA1250NL"
+],
+"tech": [],
+"page": "41128.htm"
+},
+{
+"maker": "TI",
+"root": "TMS41128",
+"kb": 128,
+"dies": 2,
+"ns": [
+150
+],
+"parts": [
+"TMS41128A-15NL",
+"TMS41128B-15NL"
+],
+"tech": [],
+"page": "41128.htm"
+},
+{
+"maker": "AMD",
+"root": "AM9016",
+"kb": 16,
+"dies": 1,
+"ns": [
+150,
+200,
+250,
+300
+],
+"parts": [
+"AM9016C",
+"AM9016D",
+"AM9016E",
+"AM9016F"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "동독(ZMD 계열)",
+"root": "U256",
+"kb": 16,
+"dies": 1,
+"ns": [],
+"parts": [
+"U256C",
+"U256D"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "Fairchild",
+"root": "F4116",
+"kb": 16,
+"dies": 1,
+"ns": [
+150,
+200,
+250
+],
+"parts": [
+"F4116-2",
+"F4116-3",
+"F4116-4"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "Fujitsu",
+"root": "MB8116",
+"kb": 16,
+"dies": 1,
+"ns": [
+150,
+200
+],
+"parts": [
+"MB8116E",
+"MB8116H"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "Fujitsu",
+"root": "MB8216",
+"kb": 16,
+"dies": 1,
+"ns": [
+120,
+250
+],
+"parts": [
+"MB8216E",
+"MB8216N"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "Hitachi",
+"root": "HM4716A",
+"kb": 16,
+"dies": 1,
+"ns": [
+120,
+150,
+200,
+250
+],
+"parts": [
+"HM4716A-1",
+"HM4716A-2",
+"HM4716A-3",
+"HM4716A-4",
+"HM4716AP-1",
+"HM4716AP-2",
+"HM4716AP-3",
+"HM4716AP-4"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "Intel",
+"root": "2117",
+"kb": 16,
+"dies": 1,
+"ns": [
+150,
+200,
+250
+],
+"parts": [
+"2117-2",
+"2117-3",
+"2117-4"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "Intersil",
+"root": "IM4116",
+"kb": 16,
+"dies": 1,
+"ns": [
+150,
+200,
+250
+],
+"parts": [
+"IM4116-2",
+"IM4116-3",
+"IM4116-4"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "ITT",
+"root": "ITT4116",
+"kb": 16,
+"dies": 1,
+"ns": [
+150,
+200,
+250
+],
+"parts": [
+"ITT4116-2",
+"ITT4116-3",
+"ITT4116-4"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "Panasonic(마쓰시타)",
+"root": "MN4116",
+"kb": 16,
+"dies": 1,
+"ns": [
+200
+],
+"parts": [
+"MN4116"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "Mitsubishi",
+"root": "M5K4116",
+"kb": 16,
+"dies": 1,
+"ns": [
+150,
+200,
+250
+],
+"parts": [
+"M5K4116P-2",
+"M5K4116P-3",
+"M5K4116P-4",
+"M5K4116S-2",
+"M5K4116S-3",
+"M5K4116S-4"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "Mitsubishi",
+"root": "M58759",
+"kb": 16,
+"dies": 1,
+"ns": [
+150,
+200,
+250
+],
+"parts": [
+"M58759-15",
+"M58759-20",
+"M58759-25"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "Mostek",
+"root": "MK4116",
+"kb": 16,
+"dies": 1,
+"ns": [
+150,
+200,
+250
+],
+"parts": [
+"MK4116J-2",
+"MK4116J-3",
+"MK4116J-4",
+"MK4116N-2",
+"MK4116N-3",
+"MK4116N-4",
+"MK4116N-44",
+"MK4116N-53",
+"MK4116P-2",
+"MK4116P-3",
+"MKB4116J-82",
+"MKB4116J-83",
+"MKB4116J-84",
+"MKB4116P-82",
+"MKB4116P-83",
+"MKB4116P-84",
+"MKI4116J-72",
+"MKI4116J-73",
+"MKI4116J-74"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "Motorola",
+"root": "MCM4116B",
+"kb": 16,
+"dies": 1,
+"ns": [
+150,
+200,
+250,
+300
+],
+"parts": [
+"MCM4116BC-15",
+"MCM4116BC-20",
+"MCM4116BC-25",
+"MCM4116BC-30",
+"MCM4116BP-15",
+"MCM4116BP-20",
+"MCM4116BP-25",
+"MCM4116BP-30"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "Motorola",
+"root": "MCM6616",
+"kb": 16,
+"dies": 1,
+"ns": [
+200,
+250,
+300,
+350
+],
+"parts": [
+"MCM6616-3",
+"MCM6616-4",
+"MCM6616-5",
+"MCM6616L"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "National Semi",
+"root": "MM5290J",
+"kb": 16,
+"dies": 1,
+"ns": [
+150,
+200,
+250
+],
+"parts": [
+"MM5290J-2",
+"MM5290J-3",
+"MM5290J-4"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "National Semi",
+"root": "MM5290N",
+"kb": 16,
+"dies": 1,
+"ns": [
+150,
+200,
+250
+],
+"parts": [
+"MM5290N-2",
+"MM5290N-3",
+"MM5290N-4"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "NEC",
+"root": "μPD416",
+"kb": 16,
+"dies": 1,
+"ns": [
+120,
+150,
+200,
+250,
+300
+],
+"parts": [
+"μPD416C",
+"μPD416C-1",
+"μPD416C-2",
+"μPD416C-3",
+"μPD416C-5",
+"μPD416D",
+"μPD416D-1",
+"μPD416D-2",
+"μPD416D-3",
+"μPD416D-5"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "Oki",
+"root": "MSM3716",
+"kb": 16,
+"dies": 1,
+"ns": [
+150,
+200
+],
+"parts": [
+"MSM3716-2",
+"MSM3716-3"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "Sharp",
+"root": "LH6116",
+"kb": 16,
+"dies": 1,
+"ns": [
+200,
+250,
+300
+],
+"parts": [
+"LH6116-3",
+"LH6116-4",
+"LH6116-5"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "Siemens",
+"root": "HYB4116",
+"kb": 16,
+"dies": 1,
+"ns": [
+150,
+200
+],
+"parts": [
+"HYB4116-A3",
+"HYB4116-A4",
+"HYB4116-P2",
+"HYB4116-P3"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "Signetics",
+"root": "N2690",
+"kb": 16,
+"dies": 1,
+"ns": [
+150,
+200,
+250
+],
+"parts": [
+"N2690-2",
+"N2690-3",
+"N2690-4"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "소련",
+"root": "К565РУ3",
+"kb": 16,
+"dies": 1,
+"ns": [],
+"parts": [
+"К565РУ3"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "TI",
+"root": "TMS4116",
+"kb": 16,
+"dies": 1,
+"ns": [
+150,
+200,
+250
+],
+"parts": [
+"TMS4116-15",
+"TMS4116-20",
+"TMS4116-25"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "Toshiba",
+"root": "TMM416",
+"kb": 16,
+"dies": 1,
+"ns": [
+150,
+200,
+250
+],
+"parts": [
+"TMM416D-2",
+"TMM416D-3",
+"TMM416D-4",
+"TMM416P-2",
+"TMM416P-3",
+"TMM416P-4"
+],
+"tech": [],
+"page": "4116.htm"
+},
+{
+"maker": "Austin Semi",
+"root": "AS4C1259",
+"kb": 256,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"AS4C1259-10",
+"AS4C1259-12",
+"AS4C1259-15"
+],
+"tech": [
+"CMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Fujitsu",
+"root": "MB81256",
+"kb": 256,
+"dies": 1,
+"ns": [
+80,
+100,
+120,
+150
+],
+"parts": [
+"MB81256-10",
+"MB81256-12",
+"MB81256-15",
+"MB81256-80"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "LG(금성)",
+"root": "GM71256",
+"kb": 256,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"GM71256-10",
+"GM71256-12",
+"GM71256-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "LG(금성)",
+"root": "GM71C256A",
+"kb": 256,
+"dies": 1,
+"ns": [
+70,
+80,
+100
+],
+"parts": [
+"GM71C256A-10",
+"GM71C256A-70",
+"GM71C256A-80"
+],
+"tech": [
+"CMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Hitachi",
+"root": "HM50256",
+"kb": 256,
+"dies": 1,
+"ns": [
+120,
+150,
+200
+],
+"parts": [
+"HM50256-12",
+"HM50256-15",
+"HM50256-20",
+"HM50256P-12",
+"HM50256P-15",
+"HM50256P-20"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Hitachi",
+"root": "HM51256",
+"kb": 256,
+"dies": 1,
+"ns": [
+85,
+100,
+120,
+150
+],
+"parts": [
+"HM51256LP-10",
+"HM51256LP-12",
+"HM51256LP-15",
+"HM51256LP-8",
+"HM51256P-10",
+"HM51256P-12",
+"HM51256P-15",
+"HM51256P-8"
+],
+"tech": [
+"CMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "SK hynix",
+"root": "HY53C256L",
+"kb": 256,
+"dies": 1,
+"ns": [
+70,
+80,
+100
+],
+"parts": [
+"HY53C256L-10",
+"HY53C256L-70",
+"HY53C256L-80",
+"HY53C256LS-10",
+"HY53C256LS-70",
+"HY53C256LS-80"
+],
+"tech": [
+"CMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Intel",
+"root": "21256",
+"kb": 256,
+"dies": 1,
+"ns": [
+60,
+70,
+80,
+100
+],
+"parts": [
+"P21256-06",
+"P21256-07",
+"P21256-08",
+"P21256-10"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Intel",
+"root": "51C256H",
+"kb": 256,
+"dies": 1,
+"ns": [
+100,
+120,
+150,
+200
+],
+"parts": [
+"P51C256H-10",
+"P51C256H-12",
+"P51C256H-15",
+"P51C256H-20"
+],
+"tech": [
+"CMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Panasonic(마쓰시타)",
+"root": "MN41256",
+"kb": 256,
+"dies": 1,
+"ns": [
+120,
+150
+],
+"parts": [
+"MN41256-12",
+"MN41256-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Panasonic(마쓰시타)",
+"root": "MN41256A",
+"kb": 256,
+"dies": 1,
+"ns": [
+80,
+100,
+120
+],
+"parts": [
+"MN41256A-08",
+"MN41256A-10",
+"MN41256A-12"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Micron",
+"root": "MT1256",
+"kb": 256,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"MT1256-10",
+"MT1256-12",
+"MT1256-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Micron",
+"root": "MT1259",
+"kb": 256,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"MT1259-10",
+"MT1259-12",
+"MT1259-15"
+],
+"tech": [
+"CMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Mitsubishi",
+"root": "M5M4256A",
+"kb": 256,
+"dies": 1,
+"ns": [
+85,
+100,
+120,
+150
+],
+"parts": [
+"M5M4256AP-10",
+"M5M4256AP-12",
+"M5M4256AP-15",
+"M5M4256AP-85"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Mitsubishi",
+"root": "M5M4256",
+"kb": 256,
+"dies": 1,
+"ns": [
+100,
+120,
+150,
+200
+],
+"parts": [
+"M5M4256P-10",
+"M5M4256P-12",
+"M5M4256P-15",
+"M5M4256P-20",
+"M5M4256S-12",
+"M5M4256S-15",
+"M5M4256S-20"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Mosel",
+"root": "MS51256",
+"kb": 256,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"MS51256-10",
+"MS51256-12",
+"MS51256-15"
+],
+"tech": [
+"?"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Motorola",
+"root": "MCM6256",
+"kb": 256,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"MCM6256-10",
+"MCM6256-12",
+"MCM6256-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Motorola",
+"root": "MCM6256B",
+"kb": 256,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"MCM6256BP-10",
+"MCM6256BP-12",
+"MCM6256BP-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "National Semi",
+"root": "NMC41256",
+"kb": 256,
+"dies": 1,
+"ns": [],
+"parts": [
+"NMC41256"
+],
+"tech": [
+"?"
+],
+"page": "41256.htm"
+},
+{
+"maker": "NEC",
+"root": "μPD41256",
+"kb": 256,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"μPD41256C-10",
+"μPD41256C-12",
+"μPD41256C-15",
+"μPD41256D-10",
+"μPD41256D-12",
+"μPD41256D-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Oki",
+"root": "MSM41256",
+"kb": 256,
+"dies": 1,
+"ns": [
+150
+],
+"parts": [
+"MSM41256-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Oki",
+"root": "MSM41256A",
+"kb": 256,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"MSM41256A-10",
+"MSM41256A-12",
+"MSM41256A-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Oki",
+"root": "MSM51C256",
+"kb": 256,
+"dies": 1,
+"ns": [
+80,
+100
+],
+"parts": [
+"MSM51C256-10",
+"MSM51C256-80"
+],
+"tech": [
+"CMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Samsung",
+"root": "KM41256",
+"kb": 256,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"KM41256-10",
+"KM41256-12",
+"KM41256-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Samsung",
+"root": "KM41256A",
+"kb": 256,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"KM41256AP-10",
+"KM41256AP-12",
+"KM41256AP-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Samsung",
+"root": "KM41C256",
+"kb": 256,
+"dies": 1,
+"ns": [
+70,
+80,
+100
+],
+"parts": [
+"KM41C256P-10",
+"KM41C256P-7",
+"KM41C256P-8"
+],
+"tech": [
+"CMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Sanyo",
+"root": "LM33256",
+"kb": 256,
+"dies": 1,
+"ns": [
+120,
+150
+],
+"parts": [
+"LM33256G-12",
+"LM33256G-15",
+"LM33256K-15",
+"LM33256N-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Sharp",
+"root": "LH21256",
+"kb": 256,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"LH21256-10",
+"LH21256-12",
+"LH21256-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Siemens",
+"root": "HYB41256",
+"kb": 256,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"HYB41256-10",
+"HYB41256-12",
+"HYB41256-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "TI",
+"root": "SMJ4256",
+"kb": 256,
+"dies": 1,
+"ns": [
+120,
+150,
+200
+],
+"parts": [
+"SMJ4256-12 JD",
+"SMJ4256-15 JD",
+"SMJ4256-20 JD"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "TI",
+"root": "TMS4256",
+"kb": 256,
+"dies": 1,
+"ns": [
+80,
+100,
+120,
+150,
+200
+],
+"parts": [
+"TMS4256-10",
+"TMS4256-12",
+"TMS4256-15",
+"TMS4256-20",
+"TMS4256-8"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Toshiba",
+"root": "TMM41256A",
+"kb": 256,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"TMM41256AP-10",
+"TMM41256AP-12",
+"TMM41256AP-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Toshiba",
+"root": "TMM41256",
+"kb": 256,
+"dies": 1,
+"ns": [
+150
+],
+"parts": [
+"TMM41256P-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Toshiba",
+"root": "TC51256",
+"kb": 256,
+"dies": 1,
+"ns": [
+60,
+70,
+80
+],
+"parts": [
+"TC51256P-60",
+"TC51256P-70",
+"TC51256P-80"
+],
+"tech": [
+"CMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Vitelic",
+"root": "V53C256",
+"kb": 256,
+"dies": 1,
+"ns": [
+70,
+80,
+100,
+120
+],
+"parts": [
+"V53C256-10",
+"V53C256-12",
+"V53C256-70",
+"V53C256-80",
+"V53C256P80"
+],
+"tech": [
+"CMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Vitelic",
+"root": "V53C256A",
+"kb": 256,
+"dies": 1,
+"ns": [
+60,
+70,
+80,
+100
+],
+"parts": [
+"V53C256AP10",
+"V53C256AP60",
+"V53C256AP70",
+"V53C256AP80"
+],
+"tech": [
+"CMOS"
+],
+"page": "41256.htm"
+},
+{
+"maker": "Western Electric",
+"root": "WCM41256",
+"kb": 256,
+"dies": 1,
+"ns": [
+200
+],
+"parts": [
+"WCM41256FX-20"
+],
+"tech": [
+"?"
+],
+"page": "41256.htm"
+},
+{
+"maker": "ZMD",
+"root": "U61256C",
+"kb": 256,
+"dies": 1,
+"ns": [],
+"parts": [
+"U61256C"
+],
+"tech": [
+"?"
+],
+"page": "41256.htm"
+},
+{
+"maker": "NEC",
+"root": "μPD4132",
+"kb": 32,
+"dies": 2,
+"ns": [],
+"parts": [
+"μPD4132"
+],
+"tech": [],
+"page": "4132.htm"
+},
+{
+"maker": "TI",
+"root": "TMS4132",
+"kb": 32,
+"dies": 2,
+"ns": [
+150,
+200,
+250
+],
+"parts": [
+"TMS4132-15",
+"TMS4132-20",
+"TMS4132-25"
+],
+"tech": [],
+"page": "4132.htm"
+},
+{
+"maker": "TI",
+"root": "TMS4133",
+"kb": 32,
+"dies": 2,
+"ns": [],
+"parts": [
+"TMS4133"
+],
+"tech": [],
+"page": "4132.htm"
+},
+{
+"maker": "AMD",
+"root": "AM9064",
+"kb": 64,
+"dies": 1,
+"ns": [
+100,
+120,
+150,
+200
+],
+"parts": [
+"AM9064-10",
+"AM9064-12",
+"AM9064-15",
+"AM9064-20"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Fairchild",
+"root": "F4164",
+"kb": 64,
+"dies": 1,
+"ns": [
+120,
+150,
+200
+],
+"parts": [
+"F4164-1",
+"F4164-2",
+"F4164-3"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Fujitsu",
+"root": "MB8264",
+"kb": 64,
+"dies": 1,
+"ns": [
+150,
+200
+],
+"parts": [
+"MB8264-15",
+"MB8264-20"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Fujitsu",
+"root": "MB8264A",
+"kb": 64,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"MB8264A-10",
+"MB8264A-12",
+"MB8264A-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Fujitsu",
+"root": "MB8265",
+"kb": 64,
+"dies": 1,
+"ns": [
+150,
+200
+],
+"parts": [
+"MB8265-15",
+"MB8265-20"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Fujitsu",
+"root": "MB8265A",
+"kb": 64,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"MB8265A-10",
+"MB8265A-12",
+"MB8265A-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Fujitsu",
+"root": "MB8266A",
+"kb": 64,
+"dies": 1,
+"ns": [
+100,
+120
+],
+"parts": [
+"MB8266A-10",
+"MB8266A-12"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Hitachi",
+"root": "HM4864",
+"kb": 64,
+"dies": 1,
+"ns": [
+150,
+200
+],
+"parts": [
+"HM4864-2",
+"HM4864-3",
+"HM4864P-2",
+"HM4864P-3"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Hitachi",
+"root": "HM4864A",
+"kb": 64,
+"dies": 1,
+"ns": [
+120,
+150,
+200
+],
+"parts": [
+"HM4864A-12",
+"HM4864A-15",
+"HM4864A-20",
+"HM4864AP-12",
+"HM4864AP-15",
+"HM4864AP-20"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Hitachi",
+"root": "HM4865A",
+"kb": 64,
+"dies": 1,
+"ns": [
+120,
+150,
+200
+],
+"parts": [
+"HM4865AP-12",
+"HM4865AP-15",
+"HM4865AP-20"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "IBM",
+"root": "2164",
+"kb": 64,
+"dies": 1,
+"ns": [
+200
+],
+"parts": [
+"2164-20"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Inmos",
+"root": "IMS2600",
+"kb": 64,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"IMS2600P-10",
+"IMS2600P-12",
+"IMS2600P-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Intel",
+"root": "2164",
+"kb": 64,
+"dies": 1,
+"ns": [
+150,
+200,
+250
+],
+"parts": [
+"2164-5",
+"2164-6",
+"C2164-15",
+"C2164-20",
+"C2164-25"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Intel",
+"root": "2164A",
+"kb": 64,
+"dies": 1,
+"ns": [
+150,
+200
+],
+"parts": [
+"C2164A-15",
+"C2164A-20",
+"P2164A-15",
+"P2164A-20"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Intel",
+"root": "2164B",
+"kb": 64,
+"dies": 1,
+"ns": [
+120,
+150
+],
+"parts": [
+"P2164B-12",
+"P2164B-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Panasonic(마쓰시타)",
+"root": "MN4164",
+"kb": 64,
+"dies": 1,
+"ns": [
+100,
+120,
+150,
+200,
+250
+],
+"parts": [
+"MN4164P-10",
+"MN4164P-12",
+"MN4164P-15",
+"MN4164P-20",
+"MN4164P-25"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Micron",
+"root": "MT4264",
+"kb": 64,
+"dies": 1,
+"ns": [
+100,
+120,
+150,
+200
+],
+"parts": [
+"MT4264-10",
+"MT4264-12",
+"MT4264-15",
+"MT4264-20",
+"MT4264N-2",
+"MT4264N-3"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Mitsubishi",
+"root": "M5K4164A",
+"kb": 64,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"M5K4164ANP-10",
+"M5K4164ANP-12",
+"M5K4164ANP-15",
+"M5K4164ANP-20",
+"M5K4164AP-10",
+"M5K4164AP-12",
+"M5K4164AP-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Mitsubishi",
+"root": "M5K4164",
+"kb": 64,
+"dies": 1,
+"ns": [
+150,
+200
+],
+"parts": [
+"M5K4164NP-15",
+"M5K4164NP-20",
+"M5K4164NS-15",
+"M5K4164NS-20",
+"M5K4164P-15",
+"M5K4164P-20",
+"M5K4164S-15",
+"M5K4164S-20"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Mitsubishi",
+"root": "M5M4164",
+"kb": 64,
+"dies": 1,
+"ns": [
+120,
+200
+],
+"parts": [
+"M5M4164NP-12",
+"M5M4164NS-20",
+"M5M4164P-12"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Mostek",
+"root": "MK4164",
+"kb": 64,
+"dies": 1,
+"ns": [
+120
+],
+"parts": [
+"MK4164J-12",
+"MK4164N-12"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Mostek",
+"root": "MK4564",
+"kb": 64,
+"dies": 1,
+"ns": [
+120,
+150,
+200,
+250
+],
+"parts": [
+"MK4564J-12",
+"MK4564J-15",
+"MK4564J-20",
+"MK4564J-25",
+"MK4564N-12",
+"MK4564N-15",
+"MK4564N-20",
+"MK4564N-25"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Motorola",
+"root": "MCM6664",
+"kb": 64,
+"dies": 1,
+"ns": [
+150,
+200,
+250
+],
+"parts": [
+"MCM6664-15",
+"MCM6664-20",
+"MCM6664L15",
+"MCM6664L20",
+"MCM6664L25"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Motorola",
+"root": "MCM6664A",
+"kb": 64,
+"dies": 1,
+"ns": [
+120,
+150,
+200
+],
+"parts": [
+"MCM6664AL-12",
+"MCM6664AL-15",
+"MCM6664AL-20",
+"MCM6664AP-12",
+"MCM6664AP-15",
+"MCM6664AP-20"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Motorola",
+"root": "MCM6665",
+"kb": 64,
+"dies": 1,
+"ns": [
+150,
+200,
+250
+],
+"parts": [
+"MCM6665-15",
+"MCM6665-20",
+"MCM6665L15",
+"MCM6665L20",
+"MCM6665L25"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Motorola",
+"root": "MCM6665A",
+"kb": 64,
+"dies": 1,
+"ns": [
+150,
+200
+],
+"parts": [
+"MCM6665AL-15",
+"MCM6665AL-20",
+"MCM6665AP15",
+"MCM6665AP20"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Motorola",
+"root": "MCM6665B",
+"kb": 64,
+"dies": 1,
+"ns": [
+150,
+200
+],
+"parts": [
+"MCM6665BP15",
+"MCM6665BP20"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "National Semi",
+"root": "NMC3764",
+"kb": 64,
+"dies": 1,
+"ns": [
+120,
+150,
+200
+],
+"parts": [
+"NMC3764-12",
+"NMC3764-15",
+"NMC3764-20"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "National Semi",
+"root": "NMC4164",
+"kb": 64,
+"dies": 1,
+"ns": [
+120,
+150
+],
+"parts": [
+"NMC4164-1",
+"NMC4164-2"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "NEC",
+"root": "μPD4164",
+"kb": 64,
+"dies": 1,
+"ns": [
+100,
+120,
+150,
+200,
+250
+],
+"parts": [
+"μPD4164C-1",
+"μPD4164C-10",
+"μPD4164C-12",
+"μPD4164C-15",
+"μPD4164C-2",
+"μPD4164C-20",
+"μPD4164C-3",
+"μPD4164D-1",
+"μPD4164D-12",
+"μPD4164D-15",
+"μPD4164D-2",
+"μPD4164D-20",
+"μPD4164D-3"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Oki",
+"root": "MSM3764",
+"kb": 64,
+"dies": 1,
+"ns": [
+120,
+150,
+200
+],
+"parts": [
+"MSM3764-12",
+"MSM3764-15",
+"MSM3764-2",
+"MSM3764-20"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Oki",
+"root": "MSM3764A",
+"kb": 64,
+"dies": 1,
+"ns": [
+120,
+150,
+200
+],
+"parts": [
+"MSM3764A-12",
+"MSM3764A-15",
+"MSM3764A-20"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Samsung",
+"root": "KM4164B",
+"kb": 64,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"KM4164B-10",
+"KM4164B-12",
+"KM4164B-15"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Sanyo",
+"root": "LM3364",
+"kb": 64,
+"dies": 1,
+"ns": [
+150,
+200
+],
+"parts": [
+"LM3364-15",
+"LM3364-20"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Sharp",
+"root": "LH2164",
+"kb": 64,
+"dies": 1,
+"ns": [
+120,
+150,
+200
+],
+"parts": [
+"LH2164-12",
+"LH2164-15",
+"LH2164-20"
+],
+"tech": [
+"?"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Siemens",
+"root": "HYB4164",
+"kb": 64,
+"dies": 1,
+"ns": [
+120,
+150,
+200
+],
+"parts": [
+"HYB4164-P1",
+"HYB4164-P2",
+"HYB4164-P3"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Siemens",
+"root": "8493286",
+"kb": 64,
+"dies": 1,
+"ns": [],
+"parts": [
+"8493286"
+],
+"tech": [
+"?"
+],
+"page": "4164.htm"
+},
+{
+"maker": "소련",
+"root": "КP565РУ5",
+"kb": 64,
+"dies": 1,
+"ns": [],
+"parts": [
+"КP565РУ5"
+],
+"tech": [
+"?"
+],
+"page": "4164.htm"
+},
+{
+"maker": "TI",
+"root": "SMJ4164",
+"kb": 64,
+"dies": 1,
+"ns": [
+120,
+150,
+200
+],
+"parts": [
+"SMJ4164-12",
+"SMJ4164-15",
+"SMJ4164-20"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "TI",
+"root": "TMS4164",
+"kb": 64,
+"dies": 1,
+"ns": [
+120,
+150,
+200,
+250
+],
+"parts": [
+"TMS4164-12",
+"TMS4164-15",
+"TMS4164-20",
+"TMS4164-25"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Thomson",
+"root": "MKB4564",
+"kb": 64,
+"dies": 1,
+"ns": [
+150,
+200
+],
+"parts": [
+"MKB4564P-82",
+"MKB4564P-83"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Toshiba",
+"root": "TMM4164",
+"kb": 64,
+"dies": 1,
+"ns": [
+120,
+150,
+200
+],
+"parts": [
+"TMM4164C-3",
+"TMM4164C-4",
+"TMM4164P-2",
+"TMM4164P-3",
+"TMM4164P-4"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Toshiba",
+"root": "TMM4164A",
+"kb": 64,
+"dies": 1,
+"ns": [
+120,
+150,
+200
+],
+"parts": [
+"TMM4164AP-12",
+"TMM4164AP-15",
+"TMM4164AP-20"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "Toshiba",
+"root": "TMMS4164",
+"kb": 64,
+"dies": 1,
+"ns": [
+200
+],
+"parts": [
+"TMMS4164-20"
+],
+"tech": [
+"NMOS"
+],
+"page": "4164.htm"
+},
+{
+"maker": "SK hynix",
+"root": "HY5164",
+"kb": 64,
+"dies": 1,
+"ns": [
+100,
+120,
+150
+],
+"parts": [
+"HY5164-10",
+"HY5164-12",
+"HY5164-15",
+"HY5164L-10",
+"HY5164L-12",
+"HY5164L-15",
+"HY5164S-10",
+"HY5164S-12",
+"HY5164S-15"
+],
+"tech": [
+"CMOS"
+],
+"page": "5164.htm"
+}
+]

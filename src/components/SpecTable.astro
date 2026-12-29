@@ -1,18 +1,20 @@
 ---
-// 제품 비교표. src/data/specs/*.json (scripts/specs/build.py 가 만든다)을 받아 검색 · 거르기 · 정렬 · 열 묶음 · 상세 창을 붙인다.
+// 제품 비교표. src/data/specs/*.json (scripts/specs/build.py · mem.py 가 만든다)을 받아 검색 · 거르기 · 정렬 · 열 묶음 · 상세 창을 붙인다.
 import '../styles/spec-table.css';
 import cpu from '../data/specs/cpu.json';
 import gpu from '../data/specs/gpu.json';
 import gpuai from '../data/specs/gpuai.json';
+import dram from '../data/specs/dram.json';
+import hbm from '../data/specs/hbm.json';
 import gems from '../data/specs/gems.json';
 import chipPhotos from '../data/chip-photos.json';
 import gemPhotos from '../data/gem-photos.json';
 const photos = { ...chipPhotos, gems: gemPhotos };
-interface Props { data: 'cpu' | 'gpu' | 'gpuai' | 'gems'; label: string }
+interface Props { data: 'cpu' | 'gpu' | 'gpuai' | 'dram' | 'hbm' | 'gems'; label: string }
 const { data, label } = Astro.props;
 // ui: 표마다 다른 말과 거르개. 없으면 칩 표의 기본값을 쓴다
 const CHIP = { home: 'rel', book: '', photos: 'chips', noun: '제품', first: '출시순', find: '이름 · 설계 · 메모 찾기', filters: [['maker', '만든 곳'], ['use', '용도'], ['pt', '패키지']] };
-const doc: any = { cpu, gpu, gpuai, gems }[data];
+const doc: any = { cpu, gpu, gpuai, dram, hbm, gems }[data];
 const ui = { ...CHIP, ...doc.ui };
 const marked = doc.rows.some((r: any) => r[1] || r[2].length);
 const pics = (photos as Record<string, Record<string, unknown[]>>)[data] ?? {};
@@ -32,7 +34,7 @@ const json = JSON.stringify({ ...doc, ui, photos: pics, base: import.meta.env.BA
   <div class="spec-scroll" tabindex="0" role="region" aria-label={`${label}. 가로와 세로로 밀어서 본다`}>
     <table><thead></thead><tbody></tbody></table>
   </div>
-  <p class="spec-k">{marked && <><span class="dot"></span> 이 책이 보탠 값 · </>}제목을 누르면 그 열로 줄을 세우고, 한 번 더 누르면 거꾸로, 세 번째에는 처음 순서({ui.first})로 돌아간다. 이름을 누르면 {ui.noun === '제품' ? '전체 사양' : '모든 항목'}이 나온다. 이름 옆에 사진기 표시가 있는 {ui.noun}은 실물 사진도 함께 나온다.</p>
+  <p class="spec-k">{marked && <><span class="dot"></span> 이 책이 보탠 값 · </>}제목을 누르면 그 열로 줄을 세우고, 한 번 더 누르면 거꾸로, 세 번째에는 처음 순서({ui.first})로 돌아간다. 이름을 누르면 {ui.noun === '제품' ? '전체 사양' : '모든 항목'}이 나온다.{Object.keys(pics).length > 0 && ` 이름 옆에 사진기 표시가 있는 ${ui.noun}은 실물 사진도 함께 나온다.`}</p>
   <noscript><p>이 표는 자바스크립트를 켜야 보인다.</p></noscript>
   <dialog class="spec-d"><button type="button" class="spec-x">닫기</button><div></div></dialog>
   <script type="application/json" set:html={json}></script>
@@ -48,6 +50,7 @@ const json = JSON.stringify({ ...doc, ui, photos: pics, base: import.meta.env.BA
     if (t === 'd') { const m = v.match(/(\d{4})(?:-(Q\d|H\d|\d\d))?(?:-(\d\d))?/); if (!m) return 9999; const q = m[2] ?? ''; const mo = q[0] === 'Q' ? +q[1] * 3 - 1 : q[0] === 'H' ? +q[1] * 6 - 3 : q ? +q : 6; return +m[1] + mo / 13 + (+(m[3] ?? 0)) / 400; }
     if (t === 'c') { const a = [...v.matchAll(/(\d+(?:\.\d+)?)\s*(MHz|GHz)?/g)].map((m) => +m[1] * (m[2] === 'MHz' ? 1 : m[2] === 'GHz' || /GHz/.test(v) ? 1000 : 1)); return a.length ? Math.max(...a) : NaN; }
     if (t === 'g') return unit(v, { 'TB/s': 1000, 'GB/s': 1, 'MB/s': 0.001 }); if (t === 'b') return unit(v, { KB: 1, MB: 1024, GB: 1048576, TB: 1073741824 });
+    if (t === 'x') return unit(v, { Kb: 1, Mb: 1024, Gb: 1048576 }); // 비트로 세는 다이 용량
     if (t === 'f') return unit(v, { PFLOPS: 1000, TFLOPS: 1, GFLOPS: 0.001 }) || NaN; if (t === 'w') return unit(v, { kW: 1000, W: 1 });
     if (t === 'n') { if (/µm/.test(v)) return num(v) * 1000; if (/\d+A\b/.test(v) && /Intel/.test(v)) return num(v) / 10; return num(v); }
     return v;
@@ -63,7 +66,7 @@ const json = JSON.stringify({ ...doc, ui, photos: pics, base: import.meta.env.BA
     const doc: Doc = JSON.parse($('script[type="application/json"]').textContent!), C = doc.columns, at = (id: string) => C.findIndex((c) => c.id === id);
     const q = $<HTMLInputElement>('[data-q]'), vw = $<HTMLSelectElement>('[data-vw]'), dlg = $<HTMLDialogElement>('dialog');
     const vals = (r: Row, i: number) => C[i].type === 'k' ? String(r[0][i]).split(' · ') : [String(r[0][i])]; // k: 여러 값을 가진 열
-    const cnt = (i: number) => { const m = new Map<string, number>(); doc.rows.forEach((r) => vals(r, i).forEach((x) => m.set(x, (m.get(x) ?? 0) + 1))); return [...m].sort((a, b) => b[1] - a[1]); };
+    const cnt = (i: number) => { const m = new Map<string, number>(); doc.rows.forEach((r) => vals(r, i).forEach((x) => m.set(x, (m.get(x) ?? 0) + 1))); const t = C[i].type, big = (x: string) => +key(x, t) || 1e12; return [...m].sort((a, b) => (['s', 'k'].includes(t) ? b[1] - a[1] : big(a[0]) - big(b[0]))); }; // 글자는 많은 순, 크기는 작은 순
     // 만든 곳 · 용도: 체크한 것끼리는 "또는", 두 목록 사이는 "그리고"
     const picks = [...root.querySelectorAll<HTMLElement>('[data-ms]')].map((box) => {
       const i = at(box.dataset.ms!), name = box.dataset.name!, on = new Set<string>();
@@ -81,7 +84,7 @@ const json = JSON.stringify({ ...doc, ui, photos: pics, base: import.meta.env.BA
       return { i, on };
     });
     doc.views.forEach((v) => vw.add(new Option(v.label, v.id)));
-    const home = at(doc.ui.home); let sort = home, dir = 1; // 처음 순서 = 출시가 이른 것부터
+    const home = at(doc.ui.home); /* 비어 있으면 -1: 자료에 적힌 순서 그대로 */ let sort = home, dir = 1; // 처음 순서 = 출시가 이른 것부터
     const right = (t: string) => !['s', 'd', 'u', 'k', 'h'].includes(t), nowrap = (x: string | number, t: string) => t === 'd' ? String(x).length < 13 : !['s', 'k'].includes(t) && String(x).length < 18;
     const link = (u: string) => /^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace(/^www\./, ''))}</a>` : '—';
     const chap = (x: string) => `<a href="${doc.base}${doc.ui.book}/${doc.chapters![x]}/">${esc(x)}</a>`;
@@ -92,7 +95,7 @@ const json = JSON.stringify({ ...doc, ui, photos: pics, base: import.meta.env.BA
     function draw() {
       const v = doc.views.find((x) => x.id === vw.value)!, ix = v.cols.map(at), s = q.value.trim().toLowerCase();
       const rows = doc.rows.filter((r) => (!only || doc.photos[String(r[0][0])]) && picks.every((p) => !p.on.size || vals(r, p.i).some((x) => p.on.has(x))) && (!s || r[0].some((x) => String(x).toLowerCase().includes(s))));
-      const t = C[sort].type, K = new Map(rows.map((r) => [r, key(r[0][sort], t)])), nil = (x: unknown) => x === '' || (typeof x === 'number' && isNaN(x));
+      const t = C[sort]?.type ?? '', K = new Map(rows.map((r) => [r, sort < 0 ? 0 : key(r[0][sort], t)])), nil = (x: unknown) => x === '' || (typeof x === 'number' && isNaN(x));
       rows.sort((a, b) => { const x = K.get(a)!, y = K.get(b)!; if (nil(x) || nil(y)) return +nil(x) - +nil(y); return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'ko', { numeric: true })) * dir; });
       $('thead').innerHTML = `<tr>${ix.map((i) => `<th scope="col" class="${right(C[i].type) ? 'r' : ''}" aria-sort="${i === sort ? (dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-s="${i}">${C[i].label}${i === sort ? (dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr>`;
       $('tbody').innerHTML = rows.map((r) => `<tr>${ix.map((i, k) => {

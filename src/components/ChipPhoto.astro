@@ -4,7 +4,7 @@ import chipPhotos from '../data/chip-photos.json';
 import gemPhotos from '../data/gem-photos.json';
 import gamePhotos from '../data/game-photos.json';
 const photos = { ...chipPhotos, gems: gemPhotos, games: Object.fromEntries(Object.entries(gamePhotos).map(([k, v]) => [k, [v]])) };
-interface Props { data: 'cpu' | 'gpu' | 'gpuai' | 'gems' | 'games'; name: string; n?: number }
+interface Props { data: 'cpu' | 'gpu' | 'gpuai' | 'dram' | 'hbm' | 'gems' | 'games'; name: string; n?: number }
 const { data, name, n = 0 } = Astro.props;
 const p = (photos as Record<string, Record<string, any[]>>)[data]?.[name]?.[n];
 if (!p) throw new Error(`사진이 없다: ${data} / ${name} / ${n}`);

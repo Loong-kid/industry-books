@@ -6,6 +6,8 @@ import { books } from '../data/books';
 import cpuSpec from '../data/specs/cpu.json';
 import gpuSpec from '../data/specs/gpu.json';
 import aiSpec from '../data/specs/gpuai.json';
+import dramSpec from '../data/specs/dram.json';
+import hbmSpec from '../data/specs/hbm.json';
 import drugMeta from '../data/drugs-meta.json';
 const base = import.meta.env.BASE_URL;
 const all = await getCollection('chapters');
@@ -65,8 +67,8 @@ const stats = Object.fromEntries(books.map((b) => {
                 <a class="book-card" href={`${base}chips/`}>
                   <span class="eyebrow">비교표 모음</span>
                   <h3>반도체 제품 리스트</h3>
-                  <p class="sub">CPU · GPU 탭에서 실제 제품의 사양 · 공정 · 전력 · 값을 찾아 견준다</p>
-                  <p class="meta">CPU {cpuSpec.rows.length}개 · GPU {gpuSpec.rows.length}개 · AI 가속기 {aiSpec.rows.length}개</p>
+                  <p class="sub">CPU · GPU · D램 · HBM 탭에서 실제 제품의 사양 · 공정 · 패키지를 찾아 견준다</p>
+                  <p class="meta">CPU {cpuSpec.rows.length}개 · GPU {gpuSpec.rows.length}개 · AI 가속기 {aiSpec.rows.length}개 · D램 {dramSpec.rows.length}줄 · HBM {hbmSpec.rows.length}개</p>
                 </a>
               )}
               {sh === '바이오' && (
