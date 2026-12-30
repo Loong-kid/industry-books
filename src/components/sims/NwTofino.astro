@@ -1,0 +1,82 @@
+---
+// 네트워크 칩 9장: 표의 크기 · 차례로 따지는 규칙의 수 · 얹는 기능을 고르면 처리 칸 열두 개에 채워 보고, 메모리와 칸 가운데 무엇이 먼저 모자라는지 보여 준다.
+---
+<div class="sim" id="ntf-sim">
+  <div class="sim-head"><span class="tag">실험</span><h4>열두 칸에 실릴까</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>주소표의 크기<output id="ntf-a-o"></output><input id="ntf-a" type="range" min="5" max="120" step="5" value="30" /></label>
+      <label>앞의 답을 보고 차례로 따지는 규칙<output id="ntf-r-o"></output><input id="ntf-r" type="range" min="0" max="13" step="1" value="4" /></label>
+    </div>
+    <div class="ntf-opts">
+      <label><input type="checkbox" data-k="b" /> 막을 패킷 고르기(막)</label>
+      <label><input type="checkbox" data-k="t" /> 기다린 시간 적기(시)</label>
+      <label><input type="checkbox" data-k="h" /> 인기 데이터 담아 두고 답하기(답)</label>
+    </div>
+    <svg viewBox="0 0 360 206" role="img" aria-label="처리 칸 열두 개에 표가 채워진 모습"><g id="ntf-d"></g></svg>
+    <div class="sim-out">
+      <div><span>필요한 칸</span><strong id="ntf-s"></strong></div>
+      <div><span>쓴 메모리</span><strong id="ntf-m"></strong></div>
+      <div><span>컴파일</span><strong id="ntf-c"></strong></div>
+      <div><span>속도</span><strong id="ntf-v"></strong></div>
+    </div>
+    <p class="ntf-why" id="ntf-why" aria-live="polite"></p>
+    <ol class="sim-try">
+      <li>기능 셋을 모두 켜자. 서로 상관없는 표는 빈 자리에 함께 들어가서 필요한 칸이 늘지 않고, 속도도 그대로다.</li>
+      <li>셋을 끄고 차례로 따지는 규칙을 10개로 늘리자. 메모리는 대부분 비었는데 칸이 모자라 실리지 않는다.</li>
+      <li>규칙을 0개로 줄이고 주소표를 끝까지 키우자. 메모리를 꽉 채워 열두 칸에 딱 들어간다. 여기에 규칙을 하나만 더해도 넘친다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">칸 하나의 메모리를 10으로 놓은 모형이고 기능마다 필요한 크기는 지어낸 값이다. 큰 표는 여러 칸에 나눠 담는다. 진짜 컴파일러는 필드 묶음과 계산 회로의 수도 함께 맞춘다. 글자는 표의 이름이다: 주(주소표), 규(차례로 따지는 규칙), 막, 시, 답.</p>
+</div>
+<style is:global>
+  #ntf-sim svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+  #ntf-sim svg text { font-family: var(--sans); font-size: 10px; fill: var(--ink); }
+  #ntf-sim svg text.on { fill: var(--bg); font-weight: 700; }
+  #ntf-sim svg text.n { font-size: 11px; fill: var(--ink-2); }
+  .ntf-opts { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; font-size: .92rem; }
+  .ntf-opts label { display: inline-flex; align-items: center; gap: .4rem; }
+  .ntf-why { margin: 0; padding: .7rem 1rem; background: var(--bg); border-radius: 8px; font-size: .92rem; line-height: 1.65; }
+</style>
+<script>
+  const root = document.getElementById('ntf-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const NS = 'http://www.w3.org/2000/svg', S = 12, C = 10;
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; $('ntf-d').appendChild(e); };
+    // [이름, 순서대로 놓을 표의 크기]: 뒤의 표는 앞의 표가 끝난 다음 칸부터 놓는다
+    const extra: Record<string, [string, number[]]> = { b: ['막', [6]], t: ['시', [1, 1]], h: ['답', [2, 14, 1]] };
+    const look: Record<string, [string, string, string]> = { '주': ['var(--accent)', 'var(--accent)', 'on'], '규': ['var(--accent-soft)', 'var(--accent)', ''], '막': ['var(--ink-3)', 'var(--ink-3)', 'on'], '시': ['var(--surface-2)', 'var(--ink-2)', ''], '답': ['var(--surface)', 'var(--ink-2)', ''] };
+    function upd() {
+      const A = +($('ntf-a') as HTMLInputElement).value, Rn = +($('ntf-r') as HTMLInputElement).value;
+      $('ntf-a-o').textContent = `${A}`; $('ntf-r-o').textContent = `${Rn}개`;
+      const st: string[][] = [];
+      const cell = (i: number) => (st[i] ??= []);
+      const place = (name: string, chain: number[]) => {
+        let from = 0;
+        for (const size of chain) { let left = size, i = from; for (; left > 0; i++) { const c = cell(i), k = Math.min(left, C - c.length); for (let j = 0; j < k; j++) c.push(name); left -= k; } from = i; }
+      };
+      place('주', [A]);
+      if (Rn) { let from = Math.ceil(A / C); for (let i = 0; i < Rn; i++) cell(from + i).push('규'); }
+      root!.querySelectorAll<HTMLInputElement>('.ntf-opts input').forEach((c) => { if (c.checked) place(...extra[c.dataset.k!]); });
+      for (let i = 0; i < st.length; i++) cell(i);
+      const need = st.length, mem = st.reduce((a, c) => a + c.length, 0), ok = need <= S, pct = Math.round((mem / (S * C)) * 100);
+      $('ntf-d').innerHTML = '';
+      const w = 27, g = 2.6, h = 15;
+      for (let i = 0; i < S; i++) {
+        const x = 3 + i * (w + g);
+        el('rect', { x, y: 22, width: w, height: C * h, rx: 3, fill: 'var(--bg)', stroke: 'var(--line)' });
+        el('text', { x: x + w * 0.5, y: 14, 'text-anchor': 'middle', class: 'n' }, String(i + 1));
+        (st[i] ?? []).forEach((n, j) => { const [f, s, c] = look[n], y = 22 + (C - 1 - j) * h; el('rect', { x: x + 1, y: y + 1, width: w - 2, height: h - 2, rx: 2, fill: f, stroke: s }); el('text', { x: x + w * 0.5, y: y + 11, 'text-anchor': 'middle', class: c }, n); });
+      }
+      el('text', { x: 180, y: 194, 'text-anchor': 'middle', class: 'n' }, ok ? (need < S ? `${need + 1}번 칸부터는 빈 채로 지나간다` : '열두 칸을 다 썼다') : `넘친 칸 ${need - S}개: 놓을 자리가 없다`);
+      $('ntf-s').textContent = `${need}칸 / 12칸`; $('ntf-m').textContent = `${pct}%`;
+      $('ntf-c').textContent = ok ? '성공' : '실패'; $('ntf-v').textContent = ok ? '최고 속도' : '돌지 않음';
+      $('ntf-why').textContent = ok ? '열두 칸에 들어갔다. 칸을 적게 쓰든 많이 쓰든 패킷은 열두 칸을 똑같이 지나므로 속도가 같다.'
+        : mem > S * C ? '표를 다 합친 크기가 칩의 메모리를 넘었다. 표를 줄여야 한다.'
+        : `메모리는 ${100 - pct}% 남았는데 칸이 모자란다. 앞의 답을 기다리는 일은 다음 칸으로 가야 하기 때문이다.`;
+    }
+    root.querySelectorAll('input').forEach((i) => i.addEventListener('input', upd));
+    upd();
+  }
+</script>
