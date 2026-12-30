@@ -1,31 +1,31 @@
 ---
-// 네트워크 칩 5장: GPU 수 · 칩의 문 수 · 속도 · 위로 올리는 문을 고르면 한두 층(많으면 세 층) 그물을 정수로 설계해 풀이를 한 줄씩 보여 준다.
+// 네트워크 칩 5장: 서버 수 · 칩의 문 수 · 속도 · 위로 올리는 문을 고르면 한두 층(많으면 세 층) 그물을 정수로 설계해 풀이를 한 줄씩 보여 준다.
 ---
 <div class="sim" id="nds-sim">
-  <div class="sim-head"><span class="tag">설계해 보기</span><h4>GPU 몇 개를 어떤 칩으로 이을까</h4></div>
+  <div class="sim-head"><span class="tag">설계해 보기</span><h4>서버 몇 대를 어떤 칩으로 이을까</h4></div>
   <div class="sim-body">
     <div class="sim-controls">
-      <label>이을 GPU의 수<output id="nds-n-o"></output><input id="nds-n" type="range" min="8" max="512" step="4" value="100" /></label>
+      <label>이을 서버의 수<output id="nds-n-o"></output><input id="nds-n" type="range" min="8" max="512" step="4" value="100" /></label>
       <label>스위치 칩 하나의 문<output id="nds-k-o"></output><input id="nds-k" type="range" min="0" max="5" step="1" value="3" /></label>
-      <label>GPU와 문 하나의 속도<output id="nds-s-o"></output><input id="nds-s" type="range" min="0" max="2" step="1" value="1" /></label>
+      <label>서버와 문 하나의 속도<output id="nds-s-o"></output><input id="nds-s" type="range" min="0" max="2" step="1" value="1" /></label>
       <label>아래층에서 위로 올리는 문<output id="nds-u-o"></output><input id="nds-u" type="range" min="0" max="2" step="1" value="0" /></label>
     </div>
     <svg viewBox="0 0 360 232" role="img" aria-label="설계한 그물의 모양"><g id="nds-d"></g></svg>
     <ol class="nds-steps" id="nds-steps" aria-live="polite"></ol>
     <div class="sim-out">
       <div><span>스위치 칩</span><strong id="nds-c"></strong></div>
-      <div><span>GPU 하나의 속도</span><strong id="nds-v"></strong></div>
-      <div><span>40GB를 보내는 시간</span><strong id="nds-t"></strong></div>
+      <div><span>서버 하나의 속도</span><strong id="nds-v"></strong></div>
+      <div><span>처리하는 요청(초당)</span><strong id="nds-t"></strong></div>
       <div><span>지나는 스위치(가장 먼 길)</span><strong id="nds-h"></strong></div>
     </div>
     <ol class="sim-try">
       <li>처음 값은 본문의 설계다. 문 64개짜리 칩 여섯 개가 나온다.</li>
       <li>문을 128개로 늘리자. 한 층, 칩 하나로 끝난다. 속도는 그대로다.</li>
-      <li>문을 8개로 줄이자. 세 층이 되고 칩이 69개로 는다. 이때도 GPU 하나의 속도는 줄지 않는다.</li>
-      <li>문을 64개로 되돌리고 위로 올리는 문을 4분의 1로 줄이자. 칩 두 개를 아끼는 대신 GPU 하나의 속도가 절반 아래로 떨어진다.</li>
+      <li>문을 8개로 줄이자. 세 층이 되고 칩이 69개로 는다. 이때도 서버 하나의 속도는 줄지 않는다.</li>
+      <li>문을 64개로 되돌리고 위로 올리는 문을 4분의 1로 줄이자. 칩 두 개를 아끼는 대신 서버 하나의 속도와 처리하는 요청이 절반 아래로 떨어진다.</li>
     </ol>
   </div>
-  <p class="sim-assume">GPU 하나의 속도는 모든 GPU가 동시에 다른 스위치의 GPU에게 보내고, 위로 가는 선이 고르게 쓰일 때의 값이다. 위층의 수는 아래층마다 올린 선을 위층 스위치에 똑같이 나눌 수 있게 맞췄다.</p>
+  <p class="sim-assume">서버 하나의 속도는 모든 서버가 동시에 다른 스위치의 서버에게 보내고, 위로 가는 선이 고르게 쓰일 때의 값이다. 위층의 수는 아래층마다 올린 선을 위층 스위치에 똑같이 나눌 수 있게 맞췄다. 요청은 하나에 100킬로바이트, 선은 3분의 2까지 채우고, 서버의 CPU는 초당 2만 건까지 처리한다고 보았다.</p>
 </div>
 <style is:global>
   #nds-sim svg { display: block; width: 100%; max-width: 500px; height: auto; margin: 0 auto; }
@@ -41,7 +41,7 @@
   if (root) {
     const $ = (id: string) => document.getElementById(id)!;
     const v = (id: string) => +($(id) as HTMLInputElement).value;
-    const K = [8, 16, 32, 64, 128, 256], S = [400, 800, 1600], U = [2, 4, 8], UN = ['절반', '4분의 1', '8분의 1'];
+    const K = [8, 16, 32, 64, 128, 256], S = [10, 25, 100], U = [2, 4, 8], UN = ['절반', '4분의 1', '8분의 1'];
     const NS = 'http://www.w3.org/2000/svg';
     const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; $('nds-d').appendChild(e); };
     const div = (a: number, b: number) => { const q = a / b; return Number.isInteger(q) ? `${q}` : `${q.toFixed(1)} → 올려서 ${Math.ceil(q)}`; };
@@ -57,41 +57,41 @@
     const link = (a: number[], ya: number, b: number[], yb: number, on: (i: number, j: number) => boolean = () => true) => a.forEach((x, i) => b.forEach((z, j) => { if (on(i, j)) el('line', { x1: x, y1: ya, x2: z, y2: yb, stroke: 'var(--ink-3)', 'stroke-width': 1.1, opacity: 0.6 }); }));
     function upd() {
       const N = v('nds-n'), k = K[v('nds-k')], s = S[v('nds-s')], uf = U[v('nds-u')], cap = (k * s) / 1000;
-      $('nds-n-o').textContent = `${N}개`; $('nds-k-o').textContent = `${k}개`; $('nds-s-o').textContent = `${s.toLocaleString('ko-KR')}기가비트`;
+      $('nds-n-o').textContent = `${N}대`; $('nds-k-o').textContent = `${k}개`; $('nds-s-o').textContent = `${s.toLocaleString('ko-KR')}기가비트`;
       $('nds-u-o').textContent = `문의 ${UN[v('nds-u')]}(${k / uf}개)`;
       $('nds-d').innerHTML = ''; labs = [];
-      const st = [`칩의 크기: 문 ${k}개 × ${s.toLocaleString('ko-KR')}기가 = <b>초당 ${cap.toLocaleString('ko-KR')}테라비트</b>${cap > 102.4 ? '. 2026년에 살 수 있는 가장 큰 칩(102.4)을 넘는다' : ''}`];
+      const st = [`칩의 크기: 문 ${k}개 × ${s.toLocaleString('ko-KR')}기가 = <b>초당 ${cap.toLocaleString('ko-KR')}테라비트</b>`];
       let chips = 0, sp = s, hop = 0;
       const u = k / uf, d = k - u, L = Math.ceil(N / d), T = tops(L, u, k);
       if (N <= k) {
-        chips = 1; hop = 1; st.push(`한 층: GPU ${N}개 ≤ 문 ${k}개. <b>칩 하나로 된다.</b> 남는 문은 ${k - N}개`);
-        const a = row(1, 70, '스위치', 'var(--accent)', 'on'); el('line', { x1: a[0], y1: 96, x2: a[0], y2: 136, stroke: 'var(--ink-3)', 'stroke-width': 3 }); el('text', { x: a[0], y: 154, 'text-anchor': 'middle' }, `GPU ${N}개`);
+        chips = 1; hop = 1; st.push(`한 층: 서버 ${N}대 ≤ 문 ${k}개. <b>칩 하나로 된다.</b> 남는 문은 ${k - N}개`);
+        const a = row(1, 70, '스위치', 'var(--accent)', 'on'); el('line', { x1: a[0], y1: 96, x2: a[0], y2: 136, stroke: 'var(--ink-3)', 'stroke-width': 3 }); el('text', { x: a[0], y: 154, 'text-anchor': 'middle' }, `서버 ${N}대`);
       } else if (T) {
         const g = Math.ceil(N / L); chips = L + T; hop = 3; sp = Math.min(s, (u * s) / g);
-        st.push(`한 층: GPU ${N}개 > 문 ${k}개라 안 된다. 두 층으로 쌓는다`);
-        st.push(`문 나누기: 아래층 하나의 문 ${k}개를 GPU 쪽 ${d}개, 위쪽 ${u}개로 나눈다`);
-        st.push(`아래층: ${N} ÷ ${d} = ${div(N, d)}. <b>${L}개</b>, 하나에 GPU ${Number.isInteger(N / L) ? '' : '많게는 '}${g}개`);
+        st.push(`한 층: 서버 ${N}대 > 문 ${k}개라 안 된다. 두 층으로 쌓는다`);
+        st.push(`문 나누기: 아래층 하나의 문 ${k}개를 서버 쪽 ${d}개, 위쪽 ${u}개로 나눈다`);
+        st.push(`아래층: ${N} ÷ ${d} = ${div(N, d)}. <b>${L}개</b>, 하나에 서버 ${Number.isInteger(N / L) ? '' : '많게는 '}${g}대`);
         st.push(`위층: 올라온 선 ${L} × ${u} = ${L * u}가닥 ÷ ${k} = ${div(L * u, k)}${T > Math.ceil((L * u) / k) ? `. 선을 고르게 나누려면 ${T}개` : ''}. <b>${T}개</b>`);
-        st.push(sp < s ? `속도: GPU ${g}개가 위로 가는 ${u}가닥을 나눠 쓴다. ${u} × ${s.toLocaleString('ko-KR')} ÷ ${g} = <b>${Math.round(sp).toLocaleString('ko-KR')}기가비트</b>` : `속도: GPU ${g}개에 위로 가는 선이 ${u}가닥이라 모자라지 않는다. <b>${s.toLocaleString('ko-KR')}기가비트 그대로</b>`);
+        st.push(sp < s ? `속도: 서버 ${g}대가 위로 가는 ${u}가닥을 나눠 쓴다. ${u} × ${s.toLocaleString('ko-KR')} ÷ ${g} = <b>${(+sp.toFixed(1)).toLocaleString('ko-KR')}기가비트</b>` : `속도: 서버 ${g}대에 위로 가는 선이 ${u}가닥이라 모자라지 않는다. <b>${s.toLocaleString('ko-KR')}기가비트 그대로</b>`);
         const b = row(T, 28, '위층', 'var(--accent)', 'on'), a = row(L, 128, '아래층', 'var(--accent-soft)', ''); link(a, 128, b, 54);
-        el('text', { x: 180, y: 178, 'text-anchor': 'middle' }, `아래층 하나에 GPU ${Number.isInteger(N / L) ? '' : '최대 '}${g}개`); el('text', { x: 180, y: 200, 'text-anchor': 'middle', class: 'dim' }, `아래층 하나에서 위층 하나로 가는 선은 ${u / T}가닥`);
+        el('text', { x: 180, y: 178, 'text-anchor': 'middle' }, `아래층 하나에 서버 ${Number.isInteger(N / L) ? '' : '최대 '}${g}대`); el('text', { x: 180, y: 200, 'text-anchor': 'middle', class: 'dim' }, `아래층 하나에서 위층 하나로 가는 선은 ${u / T}가닥`);
       } else if (uf === 2 && N <= 2 * (k / 2) ** 3) {
         const h = k / 2, P = Math.ceil(N / (h * h)), le = Math.ceil(N / h), ag = P * h, co = h * tops(P, h, k); chips = le + ag + co; hop = 5;
-        st.push(`두 층: 이을 수 있는 최대가 ${h} × ${k} = ${h * k}개라 모자란다. 세 층으로 쌓는다`);
-        st.push(`묶음: 아래층 ${h}개와 가운데층 ${h}개를 엮은 두 층짜리 묶음 하나에 GPU ${h * h}개. ${N} ÷ ${h * h} = ${div(N, h * h)}. <b>${P}묶음</b>`);
+        st.push(`두 층: 이을 수 있는 최대가 ${h} × ${k} = ${h * k}대라 모자란다. 세 층으로 쌓는다`);
+        st.push(`묶음: 아래층 ${h}개와 가운데층 ${h}개를 엮은 두 층짜리 묶음 하나에 서버 ${h * h}대. ${N} ÷ ${h * h} = ${div(N, h * h)}. <b>${P}묶음</b>`);
         st.push(`아래층 ${N} ÷ ${h} = ${div(N, h)}. <b>${le}개</b>, 가운데층 ${P} × ${h} = <b>${ag}개</b>, 묶음끼리 잇는 위층 <b>${co}개</b>`);
         st.push(`속도: 층마다 올라가는 선이 모자라지 않으므로 <b>${s.toLocaleString('ko-KR')}기가비트 그대로</b>`);
         const c = row(co, 24, '위층', 'var(--accent)', 'on'), b = row(ag, 112, '가운데층', 'var(--accent-soft)', ''), a = row(le, 200, '아래층', 'var(--accent-soft)', '');
         // 아래층은 제 묶음의 가운데층하고만, 가운데층은 제 차례의 위층하고만 이어진다
         link(b, 112, c, 50, (i, j) => i % h === Math.floor(j / (co / h))); link(a, 200, b, 138, (i, j) => Math.floor(i / h) === Math.floor(j / h));
       } else {
-        st.push(uf === 2 ? `세 층으로도 ${2 * (k / 2) ** 3}개까지다. 네 층을 쌓거나 문이 더 많은 칩을 써야 한다` : `두 층으로는 ${d} × ${k} = ${(d * k).toLocaleString('ko-KR')}개까지다. 문이 더 많은 칩을 쓰거나 위로 올리는 문을 절반으로 되돌려 층을 더 쌓아야 한다`);
+        st.push(uf === 2 ? `세 층으로도 ${2 * (k / 2) ** 3}대까지다. 네 층을 쌓거나 문이 더 많은 칩을 써야 한다` : `두 층으로는 ${d} × ${k} = ${(d * k).toLocaleString('ko-KR')}대까지다. 문이 더 많은 칩을 쓰거나 위로 올리는 문을 절반으로 되돌려 층을 더 쌓아야 한다`);
         el('text', { x: 180, y: 110, 'text-anchor': 'middle' }, '이 칩으로는 이을 수 없다');
       }
       labs.forEach(([y, t]) => el('text', { x: 6, y, class: 'lab' }, t));
       $('nds-steps').innerHTML = st.map((x) => `<li>${x}</li>`).join('');
-      $('nds-c').textContent = chips ? `${chips}개` : '-'; $('nds-v').textContent = chips ? `${Math.round(sp).toLocaleString('ko-KR')}기가비트` : '-';
-      $('nds-t').textContent = chips ? `${(320 / sp).toFixed(2)}초` : '-'; $('nds-h').textContent = chips ? `${hop}개` : '-';
+      $('nds-c').textContent = chips ? `${chips}개` : '-'; $('nds-v').textContent = chips ? `${(+sp.toFixed(1)).toLocaleString('ko-KR')}기가비트` : '-';
+      $('nds-t').textContent = chips ? `${(Math.round(Math.min(20000, (sp * 1e4) / 12) / 100) * 100).toLocaleString('ko-KR')}건` : '-'; $('nds-h').textContent = chips ? `${hop}개` : '-';
     }
     root.querySelectorAll('input').forEach((i) => i.addEventListener('input', upd));
     upd();
