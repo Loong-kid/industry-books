@@ -1205,7 +1205,7 @@ export const books: Book[] = [
       { layer: '스위치 칩 · 카드', who: '브로드컴 · 엔비디아 · 시스코 · 마벨 · AMD(펜산도) · 아스테라 랩스 · 센텍', to: 'tomahawk' },
       { layer: '신호와 케이블', who: '광 DSP(마벨 · 브로드컴), AEC(크레도), 리타이머(아스테라 랩스)', to: 'dsp' },
       { layer: '빛', who: '트랜시버(이노라이트 · 코히런트 · 이옵토링크), 레이저와 거울 스위치(루멘텀 · 코히런트)', to: 'cpo' },
-      { layer: '원리', who: '패킷 · 서데스 · PAM4 · 클로 그물 · 문의 수', to: 'clos' },
+      { layer: '원리', who: '패킷 · SerDes · PAM4 · 클로 그물 · 문의 수', to: 'clos' },
     ],
     thread: {
       title: 'GPU 10만 개를 잇는 계산서',

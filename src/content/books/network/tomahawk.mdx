@@ -45,7 +45,7 @@ asOf: 2026-12-22
 
 브로드컴에는 고집이 하나 있었다. 경쟁사들이 칩을 여러 조각으로 나눠 붙일 때도 **한 덩어리**를 지켰다. 스위치에서는 어느 문으로 들어온 패킷이든 어느 문으로도 나갈 수 있어야 한다. 칩을 둘로 쪼개면 그 사이를 오가는 데이터가 전체의 절반이다. 그 다리에 전기와 시간이 든다. 담당자는 전력과 성능을 생각하면 한 덩어리가 낫다고 말했다.[^np4]
 
-토마호크 5까지 이 원칙을 지켰다. 토마호크 6에서는 문의 신호 회로를 따로 떼어 냈다. 200기가비트 서데스가 차지하는 넓이가 너무 커졌고, 구리용 · 빛용으로 다른 조각을 붙일 수 있어야 했기 때문이다.
+토마호크 5까지 이 원칙을 지켰다. 토마호크 6에서는 문의 신호 회로를 따로 떼어 냈다. 200기가비트 SerDes가 차지하는 넓이가 너무 커졌고, 구리용 · 빛용으로 다른 조각을 붙일 수 있어야 했기 때문이다.
 
 ## 전기는 두 배가 되지 않았다
 
@@ -120,7 +120,7 @@ asOf: 2026-12-22
   why="칩은 500와트 아래다. 트랜시버 하나가 16~18와트씩 쓰고 64개가 꽂히면 1킬로와트를 넘긴다."
 />
 
-[^np4]: The Next Platform, "Broadcom Launches Another Tomahawk Into The Datacenter"(2019-12-12, 토마호크 1~4의 공정 · 트랜지스터 · 서데스). https://www.nextplatform.com/2019/12/12/broadcom-launches-another-tomahawk-into-the-datacenter/
+[^np4]: The Next Platform, "Broadcom Launches Another Tomahawk Into The Datacenter"(2019-12-12, 토마호크 1~4의 공정 · 트랜지스터 · SerDes). https://www.nextplatform.com/2019/12/12/broadcom-launches-another-tomahawk-into-the-datacenter/
 [^np5]: The Next Platform, "Like A Drumbeat, Broadcom Doubles Ethernet Bandwidth With Tomahawk 5"(2022-08-16). https://www.nextplatform.com/2022/08/16/like-a-drumbeat-broadcom-doubles-ethernet-bandwidth-with-tomahawk-5
 [^reg]: The Register(2022-08-16, 500W 미만 · 공랭) https://www.theregister.com/2022/08/16/broadcom_nvidia_switch/ · 토마호크 1을 48개 대신한다는 비교는 Broadcom 발표. https://investors.broadcom.com/news-releases/news-release-details/broadcom-ships-tomahawk-5-industrys-highest-bandwidth-switch
 [^th6]: ServeTheHome, "Broadcom Tomahawk 6 Launched for 1.6TbE Generation"(2025-06-03, 51.2T 스위치 2.4~3kW 포함). https://www.servethehome.com/broadcom-tomahawk-6-launched-for-1-6tbe-generation/
