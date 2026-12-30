@@ -1,0 +1,337 @@
+---
+type Topic = { title:string; note:string; steps: [string,string,string,string][] };
+const topics:Record<string,Topic> = {
+  secretin:{
+    title:'십이지장에서 췌장까지, 그리고 다시 장으로',
+    note:'같은 식사에서 일어나는 내분비와 외분비를 나누어 그렸다.',
+    steps:[
+      ['장 → 췌장','십이지장의 S세포','혈액 속 세크레틴','산성 내용물에 반응한 S세포가 신호를 내놓는다. 혈액이 이 물질을 췌장에 전한다.'],
+      ['췌장 → 장','췌관 세포','관 속 중탄산염과 물','세크레틴의 자극을 받은 세포가 분비물을 관으로 보낸다. 십이지장에 도착한 중탄산염이 산을 중화한다.'],
+    ],
+  },
+  receptors:{
+    title:'어디에서 처음 만날까',
+    note:'막 수용체와 세포 안 수용체의 대표 경로다. 세포의 실제 크기와 비율은 생략했다.',
+    steps:[
+      ['인슐린','세포막 수용체','단백질에 인산기 부착','막을 가로지르는 수용체가 바깥의 결합을 안쪽의 화학 반응으로 바꾼다.'],
+      ['코르티솔','세포 안 수용체','핵에서 유전자 조절','세포막을 통과한 호르몬이 수용체와 만나 유전자에서 RNA를 만드는 과정에 영향을 준다.'],
+    ],
+  },
+  pituitary:{
+    title:'시상하부 아래에서 갈라지는 두 길',
+    note:'신호가 전해지는 순서를 그렸다. 전엽에 도착하는 신호와 전신 혈액으로 나가는 신호의 이름에 주목하자.',
+    steps:[
+      ['전엽으로','TRH가 문맥을 따라 이동','전엽 세포가 TSH 방출','시상하부와 전엽 사이의 짧은 혈관을 거쳐 신호의 주인공이 바뀐다.'],
+      ['후엽으로','바소프레신이 축삭을 따라 이동','후엽 말단이 바소프레신 방출','시상하부에서 만든 호르몬이 신경 말단까지 이동해 그곳에서 혈액으로 나온다.'],
+    ],
+  },
+  pulses:{
+    title:'평균은 같아도 다른 신호',
+    note:'같은 길이의 여덟 구간을 가정한 그림이다. 높이는 임의 단위이며 실제 혈액 농도와 무관하다.',
+    steps:[
+      ['고르게','평균 2','각 구간 2','모든 구간에서 같은 값이 이어진다. 여덟 구간의 합은 16이다.'],
+      ['긴 간격','평균 2','두 번의 큰 박동','높이 8인 구간이 두 번이다. 합계는 여전히 16이지만 신호 사이에 긴 간격이 생겼다.'],
+      ['짧은 간격','평균 2','네 번의 작은 박동','높이 4인 구간이 네 번이다. 총합은 같아도 앞의 신호를 받은 뒤 회복할 시간이 다르다.'],
+    ],
+  },
+  assay:{
+    title:'항체에 붙은 표지만 센다면',
+    note:'결합 자리를 모두 채운 가상 예시다. 실제 농도는 표준 곡선으로 추정한다.',
+    steps:[
+      ['시료 속 인슐린이 적을 때','7','표지 7개','항체에 붙은 여덟 분자 가운데 표지가 없는 것은 하나다. 측정기에서 읽는 신호가 크다.'],
+      ['시료 속 인슐린이 많을 때','2','표지 2개','표지 없는 분자가 여섯 자리를 차지한다. 결합한 표지에서 나오는 신호가 작아진다.'],
+    ],
+  },
+  stress:{
+    title:'같은 부신에 이르는 다른 경로',
+    note:'놀랐을 때 여러 경로가 겹쳐 작동할 수 있다. 그림은 각 경로의 일부다.',
+    steps:[
+      ['속질','교감신경의 직접 자극','아드레날린 등 방출','저장해 둔 물질이 신경 자극을 받아 혈액으로 나온다. 심장과 혈관에 빠르게 영향을 줄 수 있다.'],
+      ['겉질','시상하부 CRH → 전엽 ACTH','다발층의 코르티솔 합성','전엽 호르몬이 겉질에 신호를 전한다. 결과로 나온 코르티솔이 앞쪽의 분비를 다시 조절한다.'],
+    ],
+  },
+  thyroid:{
+    title:'두 검사값을 한 쌍으로 읽기',
+    note:'원리를 설명하는 전형적인 예다. 개인의 진단에는 약물과 질환, 검사 조건을 함께 살핀다.',
+    steps:[
+      ['갑상선 반응 저하','TSH 상승','유리 T4 감소','되먹임 억제가 약해져 전엽이 자극을 늘렸지만 갑상선에서 충분한 양을 내지 못한 경우다.'],
+      ['상위 자극 부족','TSH가 충분히 오르지 않음','유리 T4 감소','유리 T4가 낮은데도 자극이 늘지 않았다. 상위 기관의 반응도 살핀다.'],
+      ['운반 단백질 증가','총 T4 상승 가능','유리 T4 유지 가능','결합한 몫이 늘어 총량만 많아 보일 수 있다. 이 조건에서는 왼쪽이 총 T4다.'],
+    ],
+  },
+  beta:{
+    title:'포도당이 들어온 뒤 베타세포의 막',
+    note:'대표적인 분비 경로를 단계별로 나눴다. 색을 입힌 통로는 열린 상태다.',
+    steps:[
+      ['기본 상태','칼륨 유출','칼슘 통로 닫힘','세포 안에서 양전하가 빠져나가 막 안쪽이 바깥에 비해 상대적으로 음성을 띤다.'],
+      ['ATP 증가','칼륨 유출 감소','막의 탈분극','ATP에 반응하는 칼륨 통로가 닫힌다. 양전하가 밖으로 덜 빠져나간다.'],
+      ['칼슘 유입','칼륨 통로 닫힘','칼슘 유입','전압에 반응하는 칼슘 통로가 열린다. 세포 안으로 들어온 칼슘이 인슐린 과립의 분비를 돕는다.'],
+    ],
+  },
+  fuel:{
+    title:'식탁을 떠난 뒤 연료의 방향',
+    note:'간과 근육이 하는 일 가운데 상대적으로 두드러지는 흐름을 골랐다.',
+    steps:[
+      ['식후 근육','혈액의 포도당','근육의 이용과 저장','인슐린 신호에 따라 근육 표면의 GLUT4가 늘고 포도당을 받아들이기 쉬워진다.'],
+      ['식후 간','간의 포도당 생산 억제','혈액으로 나오는 양 감소','식후에는 간에서 글리코겐을 만드는 방향도 강해진다.'],
+      ['공복 간','글리코겐 분해와 당신생','혈액에 포도당 공급','인슐린의 영향이 줄고 글루카곤의 영향이 상대적으로 커지면서 간이 혈당을 지탱한다.'],
+    ],
+  },
+  incretin:{
+    title:'혈당은 맞췄는데 인슐린 반응이 다르다',
+    note:'나우크 외(1986)가 보고한 평균 기여율이다. 각 집단의 경구 반응을 100으로 두고 나머지는 100에서 기여율을 빼서 나타냈다.',
+    steps:[
+      ['대조군','72.8','27.2','경구 반응에서 정맥 조건과의 차이가 차지한 몫이 평균 72.8%였다.'],
+      ['제2형 당뇨병 집단','36.0','64.0','같은 방식으로 비교한 차이가 평균 36.0%였다. 두 막대의 실제 인슐린 총량이 같다는 의미는 아니다.'],
+    ],
+  },
+  water:{
+    title:'집합관에서 물이 돌아가는 길',
+    note:'콩팥 안의 농도 차는 유지한 채 집합관의 물 투과성이 달라지는 모습이다.',
+    steps:[
+      ['바소프레신 신호가 약할 때','안쪽 물 통로가 적음','비교적 많은 소변','관 안에 남는 물이 상대적으로 많다.'],
+      ['신호가 강할 때','안쪽 물 통로가 늘어남','물 회수가 늘어남','아쿠아포린 2가 관을 향한 세포막으로 이동한다. 물이 농도 차를 따라 혈액 쪽으로 돌아가기 쉬워진다.'],
+    ],
+  },
+  raas:{
+    title:'나트륨을 붙잡는 길과 보내는 길',
+    note:'한쪽 경로의 작용을 강조한 개념도다. 여러 조절이 동시에 작용할 수 있다.',
+    steps:[
+      ['공급 압력이 낮을 때','콩팥의 레닌 증가','안지오텐신 II 증가','레닌과 ACE가 순서대로 작용한다. 안지오텐신 II는 혈관을 수축시키고 알도스테론 분비를 자극한다.'],
+      ['부신에서 이어서','토리층의 알도스테론','나트륨 회수 증가','나트륨을 더 회수하고 칼륨을 배설하는 방향으로 콩팥이 반응한다.'],
+      ['심방이 늘어날 때','심방에서 ANP 분비','나트륨 배설 증가','심방의 늘어남이 콩팥과 혈관에 전달된다. 나트륨 보유를 줄이는 쪽이다.'],
+    ],
+  },
+  bone:{
+    title:'인산 배설 방향만 보면 놓치는 것',
+    note:'콩팥에서 일어나는 두 가지 작용을 나란히 비교했다.',
+    steps:[
+      ['PTH','인산 배설 ↑','칼시트리올 생산 ↑','부갑상선의 신호를 받으면 콩팥에서 활성 비타민 D를 만드는 경로가 촉진된다.'],
+      ['FGF23','인산 배설 ↑','칼시트리올 생산 ↓','뼈에서 온 신호도 인산 배설을 돕지만 칼시트리올을 만드는 경로는 억제한다.'],
+    ],
+  },
+  cycle:{
+    title:'배란을 기준으로 본 되먹임의 변화',
+    note:'각 곡선은 서로 다른 상대적 척도다. 실제 농도나 배란일을 계산하기 위한 그림은 아니다.',
+    steps:[
+      ['난포 성장','에스트라디올','LH','난포가 자라면서 에스트라디올이 증가한다. 평소에는 상위 기관을 억제하는 방향으로 작용한다.'],
+      ['배란 무렵','에스트라디올','LH','높은 에스트라디올 신호가 지속되면 LH가 급증한다. LH 급증이 배란에 앞선다는 점을 보자.'],
+      ['황체기','에스트라디올','프로게스테론','배란 뒤 황체에서 프로게스테론이 증가한다. 임신이 이어지지 않으면 황체 기능과 호르몬 농도가 낮아진다.'],
+    ],
+  },
+  milk:{
+    title:'같은 감각 자극에서 출발한 두 경로',
+    note:'젖을 만드는 분비세포와 이를 둘러싼 근상피세포가 각기 다른 신호에 반응한다.',
+    steps:[
+      ['젖 생산','전엽의 프로락틴 증가','분비세포에서 합성','시상하부에서 전엽으로 가던 도파민의 억제 작용이 약해진다.'],
+      ['젖 사출','후엽의 옥시토신 방출','근상피세포 수축','이미 만들어진 젖을 관 쪽으로 내보내는 반사가 일어난다.'],
+    ],
+  },
+  whi:{
+    title:'정맥혈전증 발생률과 두 집단의 차이',
+    note:'여성건강계획의 특정 경구 병용요법 연구다. 막대는 1,000인년당 발생 건수다.',
+    steps:[
+      ['발생률 비교','위약 1.7건','병용 3.5건','각 집단에서 관찰한 시간을 1,000인년 기준으로 맞췄다.'],
+      ['절대 차이','위약 1.7건','차이 1.8건','병용군의 3.5건에서 위약군의 1.7건을 빼면 1,000인년당 1.8건 차이다.'],
+    ],
+  },
+  aging:{
+    title:'체성분이 바뀌면 생활도 달라졌을까',
+    note:'건강한 고령자의 성장호르몬 연구들을 모은 2007년 문헌고찰의 평균 차이다.',
+    steps:[
+      ['체성분','지방량 −2.1kg','제지방량 +2.1kg','반대 방향의 변화가 비슷한 크기다. 체중만 보면 이 차이를 놓칠 수 있다.'],
+      ['기능','제지방량 증가','근력은 별도 측정','제지방에는 수분도 포함된다. 손으로 쥐는 힘이나 계단을 오르는 시간은 직접 재야 한다.'],
+      ['장기 결과','단기 체성분 변화','건강수명은 별도 추적','오래 독립적으로 생활했는지, 부작용으로 치료를 중단한 사람이 얼마나 되는지도 살핀다.'],
+    ],
+  },
+};
+
+const organs:[string,string,string,string,number,number][]=[
+  ['뇌','시상하부·뇌하수체·송과샘','TRH·TSH·멜라토닌 등','시상하부와 그 밑의 뇌하수체는 여러 내분비기관을 조절한다. 송과샘은 밤의 길이를 전한다.',145,33],
+  ['목','갑상선과 부갑상선','T4·T3와 PTH','목 앞쪽에는 나비 모양의 갑상선이 있다. 대개 그 뒤에 붙은 작은 부갑상선들은 혈중 칼슘 변화에 민감하다.',145,73],
+  ['심장','심장의 위쪽 방','ANP','심방 근육이 늘어나면 콩팥에 나트륨 배설을 늘리라는 신호를 보낸다.',157,103],
+  ['간','오른쪽 윗배의 간','IGF-1','간은 성장호르몬에 반응해 혈액 속 IGF-1의 상당 부분을 만든다. 다른 여러 조직도 가까운 세포에 작용하는 IGF-1을 만든다.',124,133],
+  ['부신','양쪽 콩팥 위의 부신','코르티솔·아드레날린 등','바깥 겉질과 안쪽 속질은 발생 기원과 분비 신호가 다르다.',177,158],
+  ['콩팥','등 쪽에 놓인 두 콩팥','레닌·EPO 등','혈압 조절에 관여하는 레닌을 내보내고 산소가 부족할 때 골수에 적혈구 생산을 요청한다.',108,178],
+  ['췌장','위 뒤쪽의 췌장섬','인슐린·글루카곤','가로로 긴 췌장 안에 작은 세포 집단이 흩어져 있다. 췌장섬에서 나온 신호는 혈액을 타고 간으로 간다.',151,163],
+  ['장','장 점막의 내분비세포','세크레틴·GIP·GLP-1 등','음식물과 소화액이 지나가면서 장의 여러 세포를 자극한다. 장에서 췌장으로 가는 신호만 해도 여러 종류다.',144,207],
+  ['생식샘','난소 또는 고환','에스트라디올·테스토스테론 등','난소는 골반 안에, 고환은 골반 아래 음낭 안에 있다. 그림에는 난소의 위치를 예로 들었다.',168,247],
+  ['뼈','전신의 뼈','FGF23','넓적다리뼈를 예로 들었다. 뼈 안에 묻혀 사는 골세포가 콩팥의 인산 회수에 영향을 미친다.',114,303],
+  ['지방','피부 밑과 내장 주변의 지방','렙틴·아디포넥틴','옆구리의 피하 지방을 표시했다. 지방세포는 에너지를 저장하며 다른 조직에 대사 상태를 알린다.',94,223],
+];
+topics.atlas={
+  title:'호르몬을 만드는 곳을 찾아보자',
+  note:'정면에서 본 위치도다. 보는 이의 왼쪽이 몸의 오른쪽이다. 겹치는 기관을 구분하려고 크기와 높이를 조정했다.',
+  steps:organs.map(([name,a,b,desc])=>[name,a,b,desc]),
+};
+const {mode}=Astro.props as {mode:string};
+const {title,note,steps}=topics[mode];
+const patterns=[[2,2,2,2,2,2,2,2],[0,8,0,0,0,8,0,0],[4,0,4,0,4,0,4,0]];
+---
+<figure class="hormones" data-mode={mode}>
+  <div class="heading">{title}</div>
+  <div class="options" role="group" aria-label={title}>
+    {steps.map(([name],i)=><button type="button" aria-pressed={i===0}>{name}</button>)}
+  </div>
+  <div aria-live="polite">
+    {steps.map(([name,a,b,explain],i)=>(
+      <div class="panel" hidden={i!==0}>
+        <strong class="print">{name}</strong>
+        {mode==='atlas' && (
+          <svg class="bodymap" viewBox="0 0 290 324" aria-hidden="true">
+            <path fill="var(--surface-2)" stroke="var(--line)" stroke-width="2" d="M134 61 C108 44 113 3 145 3 S182 44 156 61 L158 73 Q171 80 200 86 Q216 89 219 110 L239 225 L221 229 L197 139 Q185 179 198 207 Q214 255 188 320 L151 320 L145 272 L139 320 L102 320 Q76 255 92 207 Q105 179 93 139 L69 229 L51 225 L71 110 Q74 89 90 86 Q119 80 132 73Z"/>
+            <g fill="var(--ink-2)" opacity=".58">
+              <path d="M124 31 C115 22 131 10 139 13 C149 6 169 18 167 28 Q174 39 153 38 L150 45 L141 42 L138 37 Q125 40 124 31Z"/>
+              <path d="M145 72 Q129 55 133 77 Q136 88 145 78 Q154 88 157 77 Q161 55 145 72Z"/>
+              <path d="M153 103 C151 92 138 97 140 109 Q142 122 164 126 Q178 103 164 99 Q158 97 153 103Z"/>
+              <path d="M101 132 Q119 120 165 135 Q155 144 105 152Z"/>
+              <path d="M97 162 Q106 144 117 158Z M173 158 Q184 144 193 162Z" fill="var(--money)"/>
+              <path d="M117 168 C100 152 94 191 108 193 Q119 194 114 183 Q110 179 117 177Z M173 168 C190 152 196 191 182 193 Q171 194 176 183 Q180 179 173 177Z"/>
+              <path d="M122 167 Q121 157 133 159 Q152 160 173 152 Q178 164 144 168 Q128 180 122 167Z" fill="var(--accent)"/>
+              <g fill="none" stroke="var(--ink-2)" stroke-width="7" stroke-linecap="round">
+                <path d="M117 224 V202 Q117 194 124 194 H166 Q173 194 173 202 V217 Q173 229 147 229 V236 M132 205 H157 Q164 205 159 213 L132 218"/>
+                <path d="M114 281 V316 M176 281 V316 M105 214 L103 231 M185 214 L187 231" />
+              </g>
+              <ellipse cx="122" cy="247" rx="7" ry="5"/><ellipse cx="168" cy="247" rx="7" ry="5"/>
+            </g>
+            <g transform={`translate(${organs[i][4]} ${organs[i][5]})`}>
+              <circle r="11" fill="var(--surface)" fill-opacity=".65" stroke="var(--accent)" stroke-width="2"/>
+              <circle r="5" fill="var(--accent)"/>
+              <path d={organs[i][4] < 145?'M-11 0 h-29 l-9 -10 h-42':'M11 0 h29 l9 -10 h42'} fill="none" stroke="var(--accent)" stroke-width="2"/>
+              <text class="teal" y="-17" x={organs[i][4] < 145?-67:67} text-anchor="middle">{name}</text>
+            </g>
+          </svg>
+        )}
+        {mode==='pulses' && (
+          <svg viewBox="0 0 320 148" aria-hidden="true">
+            {patterns[i].map((val,j)=><g>
+              <rect x={34+35*j} y={119-13*val} width="26" height={13*val} rx="3" fill="var(--accent)"/>
+              <text x={47+35*j} y="140" text-anchor="middle">{j+1}</text>
+            </g>)}
+            {[0,2,4,8].map(n=><text x="6" y={125-13*n}>{n}</text>)}
+            <path d="M28 8V119 H315" fill="none" stroke="var(--ink-2)"/>
+            <path d="M28 93H315" stroke="var(--money)" stroke-dasharray="5 3" stroke-width="2.5"/>
+          </svg>
+        )}
+        {mode==='assay' && (
+          <div>
+            <svg viewBox="0 0 320 76" aria-hidden="true">
+              {Array.from({length:8},(_,j)=><g transform={`translate(${20+j*40} 21)`}>
+                <path d="M-12 8 L0 24 L12 8 M0 24V42" fill="none" stroke="var(--ink-2)" stroke-width="5" stroke-linecap="round"/>
+                <circle r="11" stroke="var(--accent)" stroke-width="2" fill={j < Number(a)?'var(--accent)':'var(--surface)'} />
+                {j < Number(a) && <path d="M-6 0 H6 M0 -6 V6" stroke="var(--surface)" stroke-width="3"/>}
+              </g>)}
+            </svg>
+            <div class="road"><b>{b}</b><b>표지 없음 {8-Number(a)}개</b></div>
+          </div>
+        )}
+        {mode==='beta' && (
+          <svg viewBox="0 0 320 155" aria-hidden="true">
+            <rect x="0" y="68" width="320" height="80" fill="var(--accent-soft)"/>
+            <path d="M0 68 H320" stroke="var(--ink-2)" stroke-width="9"/>
+            <text x="0" y="44">세포 밖</text><text x="0" y="103">세포 안</text>
+            {[i===0,i===2].map((open,j)=><g transform={`translate(${98+j*81} 68)`}>
+              <rect x="-20" y="-16" width="40" height="32" rx="8" fill={open?'var(--accent)':'var(--ink-2)'}/>
+              {open?<g transform={j?'rotate(180)':''}>
+                <rect x="-9" y="-16" width="18" height="32" fill="var(--surface)"/>
+                <path d="M0 39 V-35 M-7 -27 L0 -36 L7 -27" stroke="var(--money)" stroke-width="4" fill="none"/>
+              </g>:<path d="M-6 -6 L6 6 M6 -6 L-6 6" stroke="var(--surface)" stroke-width="3"/>}
+              <text y="-46" text-anchor="middle">{j?'Ca²⁺':'K⁺'}</text>
+            </g>)}
+            <g transform={`translate(267 ${i===2?77:113})`}>
+              <circle r="23" fill="var(--surface)" stroke="var(--money)" stroke-width="2"/>
+              <path d="M-9 -5h6 M4 0h7 M-6 9h7" stroke="var(--money)" stroke-width="5"/>
+            </g>
+            {i===2 && <g>
+              <path d="M244 68 C244 109 290 109 290 68" stroke="var(--ink-2)" stroke-width="6" fill="var(--surface)"/>
+              <path d="M259 58h6 M272 43h6 M254 35h7" stroke="var(--money)" stroke-width="5"/>
+              <text x="236" y="20" class="amber">인슐린</text>
+            </g>}
+          </svg>
+        )}
+        {mode==='incretin' && (
+          <div>
+            <div class="stack"><b style={`width:${a}%`}>{a}%</b><b style={`width:${b}%`}>{b}%</b></div>
+            <div class="road"><b>경구와 정맥의 차이</b><b>정맥 반응의 몫</b></div>
+          </div>
+        )}
+
+        {mode==='water' && (
+          <svg viewBox="0 0 320 158" aria-hidden="true">
+            <rect x="110" y="32" width="100" height="120" rx="3" fill="var(--accent-soft)" stroke="var(--ink-2)" stroke-width="4"/>
+            <text x="10" y="21">관 안의 물</text><text x="160" y="21" text-anchor="middle">집합관 세포</text><text x="250" y="21">혈액 쪽</text>
+            {[52,92,132].map((y,j)=><g transform={`translate(0 ${y})`}>
+              <circle cx="39" r="7" fill="var(--accent)"/>
+              <rect x="200" y="-10" width="20" height="20" rx="4" fill="var(--money)"/>
+              <rect x={i||j===1?100:142} y="-10" width="20" height="20" rx="4" fill="var(--accent)"/>
+              {(i||j===1)&&<path d="M58 0 H284 M275 -7 L285 0 L275 7" stroke="var(--ink)" stroke-width="3" fill="none"/>}
+            </g>)}
+          </svg>
+        )}
+        {mode==='cycle' && (
+          <svg viewBox="0 0 320 159" aria-hidden="true">
+            <rect x={[10,111,164][i]} y="32" width={[101,53,146][i]} height="116" fill="var(--accent-soft)" rx="5"/>
+            <path d="M164 28V149" stroke-dasharray="4 3" stroke="var(--ink-2)" stroke-width="2"/>
+            <text x="164" y="20" text-anchor="middle">배란</text>
+            <path d="M10 149 H310" stroke="var(--ink-2)"/>
+            <path d="M10 136 C105 136 109 42 128 42 S145 126 177 117 S234 56 267 97 Q290 130 310 137" fill="none" stroke="var(--accent)" stroke-width="4"/>
+            <path d={i===2?'M10 142 C131 143 162 145 177 126 C202 102 201 48 237 48 S275 138 310 142':'M10 129 C84 132 121 134 133 119 C138 112 139 36 147 36 S153 126 174 132 Q220 143 310 135'} fill="none" stroke="var(--money)" stroke-width="4" stroke-dasharray="7 3"/>
+          </svg>
+        )}
+        {mode==='whi' && (
+          <div class="bars">
+            <div><span>위약</span><i><i style="width:42.5%"></i></i>1.7건</div>
+            <div><span>병용</span><i><i style="width:87.5%;background:var(--money)">{i===1 && <i style="width:48.57%"></i>}</i></i>3.5건</div>
+          </div>
+        )}
+        {!['incretin','assay'].includes(mode) &&
+          <div class="road">
+            <b>{a}</b>
+            {!['thyroid','bone','aging','whi','pulses','cycle'].includes(mode) && <span aria-hidden="true">→</span>}
+            <b>{b}</b>
+          </div>
+        }
+        <div class="explain">{explain}</div>
+      </div>
+    ))}
+  </div>
+  <figcaption>{note}</figcaption>
+</figure>
+<script>
+  document.querySelectorAll<HTMLElement>('figure.hormones').forEach(fig => {
+    const buttons=fig.querySelectorAll('button');
+    const panels=fig.querySelectorAll<HTMLElement>('.panel');
+    buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+      buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+      panels.forEach((panel,j)=>panel.hidden=i!==j);
+    }));
+  });
+</script>
+<style>
+  .hormones {margin:1.7rem 0; padding:clamp(.8rem,3vw,1.5rem); font: .96rem/1.6 var(--sans); color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); word-break:keep-all; overflow-wrap:anywhere}
+  .heading {font-size:1.12rem;font-weight:750}
+  .options,.road {display:flex;align-items:center;gap:.45rem}
+  .options {flex-wrap:wrap;margin:.8rem 0 1.3rem}
+  button {background:var(--surface);color:var(--accent);border:1px solid var(--line);border-radius:2rem;padding:.4rem .74rem;font:600 .89rem/1.4 var(--sans);cursor:pointer;min-height:2.5rem}
+  button[aria-pressed=true] {color:var(--bg);background:var(--accent);border-color:var(--accent)}
+  button:focus-visible {outline:3px solid var(--money);outline-offset:2px}
+  .road {text-align:center;margin-top:.65rem}
+  .print {display:none}
+  .teal {fill:var(--accent);font-weight:750}
+  .amber {fill:var(--money);font-weight:750}
+  .bars>div {display:grid;grid-template-columns:2.6rem minmax(0,1fr) 3.1rem;align-items:center;gap:.5rem;margin:.4rem 0}
+  .bars i {background:var(--surface-2);height:1.3rem;display:block;border-radius:.25rem}
+  .bars i i {background:var(--accent)}
+  .stack {display:flex;text-align:center;overflow:hidden;border-radius:.45rem}
+  .stack b {background:var(--accent);color:var(--bg);padding:.75rem 0}
+  .stack b+b {background:var(--money)}
+  .bodymap {max-width:19rem}
+  [data-mode="cycle"] .road b:last-child {text-decoration:underline dashed;text-underline-offset:4px}
+  .road b {flex:1;padding:.8rem .4rem;color:var(--accent);background:var(--accent-soft);border-radius:.4rem}
+  .road b:last-child {background:var(--money-soft);color:var(--money)}
+
+  svg {display:block;width:100%;max-width:29rem;margin:auto;font-size:16px;fill:var(--ink)}
+  .explain {margin-top:1rem}
+  figcaption {margin-top:.75rem;padding-top:.7rem;border-top:1px solid var(--line);color:var(--ink-2);font-size:.86rem}
+  @media print { .print{display:block} .options{display:none} .panel[hidden] {display:block;margin-top:1rem} }
+</style>

@@ -1,0 +1,65 @@
+---
+title: "몸은 농도 사이의 쉼표도 읽는다"
+part: p1
+order: 4
+question: "하루 총량을 알면 세포가 받은 메시지까지 알 수 있을까?"
+goals: ["박동성 분비와 일주기 리듬을 구별한다","한 번의 채혈과 반복 관찰이 답하는 질문을 비교한다"]
+status: draft
+updated: 2026-12-31
+asOf: 2026-12-31
+---
+
+import HormoneFigure from '../../../components/HormoneFigure.astro'
+
+기차 안에서 해진은 여행 경비를 정리한다. 똑같은 돈을 여러 번 나눠 내든 한꺼번에 내든 지출 합계는 같다. 그런데 호르몬을 받아들이는 세포는 신호 사이에 쉴 시간이 있었는지에 따라서도 다음 반응이 달라진다.
+
+분비가 짧게 늘었다가 다시 낮아지기를 반복하는 현상을 <Term en="Pulsatile secretion" tip="호르몬이 일정한 농도로 유지되지 않고 짧은 분비와 간격을 반복하는 양상">박동성 분비</Term>라고 한다. 박동의 높이와 빈도, 그 사이 바탕 농도는 따로 달라질 수 있다.
+
+<HormoneFigure mode="pulses" />
+
+## 붉은털원숭이가 보여 준 시간의 역할
+
+1978년 연구자들은 시상하부의 손상으로 뇌하수체가 생식샘을 자극하는 호르몬을 제대로 분비하지 못하는 붉은털원숭이를 연구했다. 시상하부가 보내던 생식샘자극호르몬 방출호르몬(GnRH)을 외부에서 계속 공급했을 때는 전엽의 분비가 지속적으로 회복되지 않았다. 이 동물에서 생리적인 빈도에 맞춰 한 시간 간격으로 신호를 보냈을 때는 분비가 다시 나타났다.[^hpulse] <Claim level="peer" />
+
+시상하부가 하던 일에는 물질을 만들고 내보내는 일과 내보낼 때를 조절하는 일이 함께 있었다. 위 그림은 간격의 의미를 보여 주는 산술 예다. 이 연구의 원자료나 사람의 치료 일정을 나타내지 않는다.
+
+## 하루의 큰 물결 안에 더 작은 물결
+
+코르티솔은 보통 밤에 자는 사람에게서 생물학적 아침 무렵 높고 밤에는 낮아진다. 그런데 하루 동안 촘촘히 재면 그 큰 곡선 위에서 더 짧은 오르내림이 반복된다. 하루보다 짧은 주기로 되풀이되는 리듬을 울트라디안 리듬이라고 한다.[^htime] <Claim level="peer" /> [^htime2] <Claim level="peer" />
+
+건강한 남성 지원자에게 코르티솔을 서로 다른 시간 패턴으로 전달한 실험에서는 수면의 질과 작업기억 과제, 정서 자극의 처리 양상에 차이가 관찰됐다.[^hgcomp1] <Claim level="peer" /> 특정한 실험 조건에서 전달 방식의 차이를 비교한 연구다. 일상의 기분을 보고 그 사람의 분비 파형을 추정할 수 있다는 결과는 아니다.
+
+## 한 번의 채혈은 어디를 잘랐을까
+
+두 사람이 같은 주기로 오르내리는 신호를 가졌다고 하자. 한 사람은 꼭대기에서, 다른 사람은 바닥에서 피를 뽑았다. 결과가 다르더라도 하루 분비량이 다르다고 단정할 수 없다. 반대로 같은 값도 오르는 중과 내려오는 중에 모두 만날 수 있다.
+
+[성장호르몬](../growth/)처럼 박동이 큰 신호는 더 오래 남는 하류 신호를 함께 본다. 다음 장에서는 그 작은 농도 자체를 어떻게 잴 수 있게 됐는지 살핀다.
+
+<Box kind="summary">
+
+1. 분비량과 시간 패턴은 다른 정보다.
+2. 박동의 높이와 빈도는 따로 변할 수 있다.
+3. GnRH 동물 연구에서 전엽의 반응은 시간 패턴에 따라 달랐다.
+4. 일주기 곡선 안에 더 짧은 리듬이 겹친다.
+5. 한 시점의 농도로 하루 전체를 복원하기 어렵다.
+
+</Box>
+
+<Quiz
+  q="같은 하루 평균 농도를 보인 두 사람의 호르몬 신호가 다를 수 있는 이유는?"
+  choices={['박동의 높이와 간격이 다를 수 있다', '같은 평균이면 모든 채혈 결과가 같다', '짧은 박동은 하루 평균에 포함되지 않는다', '평균값이 같으면 분비 시점도 같다']}
+  answer={0}
+  why="평균은 시간에 따른 배열을 잃는다. 높은 박동과 긴 휴지기가 일정한 신호와 같은 평균을 만들 수 있다."
+/>
+
+<Quiz
+  q="원숭이의 전엽이 지속 신호와 간헐적 신호에 다르게 반응했다. 어떤 해석이 가능한가?"
+  choices={['전엽이 받는 신호의 시간 패턴도 중요하다', '모든 호르몬은 같은 간격으로 나온다', '하루 총량만 알면 전엽의 반응을 안다', '사람에게도 같은 간격이 가장 적합하다']}
+  answer={0}
+  why="GnRH 실험은 간격이 반응에 중요하다는 단서다. 다른 호르몬이나 사람에게 같은 간격이 적용된다는 뜻은 아니다."
+/>
+
+[^hpulse]: Hypophysial responses to continuous and intermittent delivery of hypopthalamic gonadotropin-releasing hormone (2026-12-31 확인). https://pubmed.ncbi.nlm.nih.gov/100883/
+[^htime]: Sleep and Circadian Regulation of Cortisol: A Short Review (2026-12-31 확인). https://pmc.ncbi.nlm.nih.gov/articles/PMC8813037/
+[^htime2]: Characterizing Dynamic Interactions between Ultradian Glucocorticoid Rhythmicity and Acute Stress Using the Phase Response Curve (2026-12-31 확인). https://pmc.ncbi.nlm.nih.gov/articles/PMC3283588/
+[^hgcomp1]: Ultradian rhythmicity of plasma cortisol is necessary for normal emotional and cognitive responses in man (2026-12-31 확인). https://pubmed.ncbi.nlm.nih.gov/29632168/

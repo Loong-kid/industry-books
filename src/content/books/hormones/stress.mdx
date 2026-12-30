@@ -1,0 +1,66 @@
+---
+title: "놀란 심장과 뒤늦게 오는 코르티솔"
+part: p2
+order: 7
+question: "플랫폼에서 가방을 잃어버린 순간 몸에서는 어떤 순서로 일이 벌어질까?"
+goals: ["부신 속질과 겉질의 경로를 구분한다","코르티솔의 하루 리듬과 스트레스 반응을 나눠 읽는다"]
+status: draft
+updated: 2026-12-31
+asOf: 2026-12-31
+---
+
+import HormoneFigure from '../../../components/HormoneFigure.astro'
+
+기차가 움직이는 순간 해진이 가방이 없어진 걸 알아차렸다. 심장이 뛰고 손이 축축해졌다. 뒤에 앉은 아버지가 가방을 들어 보일 때까지 걸린 시간은 짧았다. 사건이 끝났다고 몸의 반응도 그 순간 한꺼번에 멎는 것은 아니다.
+
+콩팥 위에 하나씩 얹힌 부신을 잘라 보면 겉을 두른 부분과 안쪽의 구성이 다르다. 같은 이름 아래 서로 다른 경로가 한데 모여 있다.
+
+## 신경이 직접 닿는 속질
+
+교감신경의 신호가 부신 속질의 크롬친화세포에 도착하면 저장돼 있던 아드레날린과 노르아드레날린이 혈액으로 나온다. 심장의 베타 수용체에 신호가 닿으면 박동이 빨라지고 수축력이 커질 수 있다. 혈관에서는 부위별로 어떤 수용체가 많은지에 따라 반응이 달라진다.[^hadren] <small>교과서</small> [^hane] <small>교과서</small>
+
+한편 교감신경 말단은 심장에도 직접 신호를 보낸다. 심장이 빨라진 사실만 보고 부신에서 나온 아드레날린의 양을 거꾸로 계산하기는 어렵다. 신경 말단에서 작용하는 노르아드레날린과 혈류를 타고 간 노르아드레날린은 같은 분자이면서 전달 경로가 다르다.
+
+<HormoneFigure mode="stress" />
+
+## 뇌하수체를 거치는 겉질
+
+위협 정보를 받은 시상하부에서 부신피질자극호르몬 방출호르몬(CRH)이 문맥으로 들어간다. 뇌하수체 전엽이 부신피질자극호르몬(ACTH)을 분비하고 부신 겉질의 다발층은 콜레스테롤에서 코르티솔을 합성한다. 이 연결을 <Term en="Hypothalamic–pituitary–adrenal axis" tip="시상하부와 뇌하수체 전엽과 부신 겉질이 코르티솔 분비를 조절하는 경로">시상하부·뇌하수체·부신 축</Term>(HPA 축)이라 부른다.[^hadren1] <small>교과서</small> [^htime] <Claim level="peer" />
+
+코르티솔은 간이 포도당을 만들어 공급하는 과정과 혈관 반응, 면역세포의 활동을 조절한다. 농도가 오르면 시상하부와 전엽에 돌아가 앞단의 자극을 줄인다. 위협을 느끼지 않는 날에도 에너지와 순환을 유지하는 데 쓰인다.[^hadd] <Claim level="official" />
+
+## 아침의 높은 값은 무엇을 뜻할까
+
+잠에서 깨기 전부터 코르티솔은 오를 수 있다. 기상 전후의 변화를 연구할 때는 생물학적 시각과 실제로 깬 시점을 구분한다.[^htime] <Claim level="peer" /> 같은 아침 채혈이라도 야간 근무를 끝낸 동생과 아침 잠자리에서 일어난 해진은 조건이 다르다.
+
+여행 내내 불안했다고 말하는 사람이 한 번의 검사에서 낮은 값을 받는 일도 가능하다. 주관적 경험과 호르몬 분비의 시간표를 일대일로 대응시키면 놓치는 것이 많다.
+
+<Box kind="summary">
+
+1. 부신 속질은 교감신경의 직접 신호를 받는다.
+2. 심장에는 신경과 혈액 두 경로가 닿는다.
+3. 부신 겉질의 코르티솔 분비에는 ACTH가 관여한다.
+4. 코르티솔은 평소 대사와 순환에도 필요하다.
+5. 채혈 시각과 수면 이력을 함께 확인한다.
+
+</Box>
+
+<Quiz
+  q="부신 속질과 겉질의 신호를 구분하려 한다. 뇌하수체 전엽에서 다발층으로 가는 것은?"
+  choices={['부신피질자극호르몬', '노르아드레날린', '시상하부의 방출호르몬', '속질에서 나온 아드레날린']}
+  answer={0}
+  why="전엽에서 나온 ACTH가 겉질을 자극한다. CRH는 시상하부에서 전엽까지 가는 앞 단계의 신호다."
+/>
+
+<Quiz
+  q="가방이 없어진 줄 알고 놀라 심장이 빨리 뛰었다. 아드레날린 분비량을 이 사실만으로 모르는 이유는?"
+  choices={['심장에 직접 닿는 교감신경도 함께 작용해서', '부신에서 나온 호르몬은 혈관에만 작용해서', '심장에서는 코르티솔의 영향만 측정돼서', '속질의 신호는 항상 간에서만 쓰여서']}
+  answer={0}
+  why="심장에는 교감신경이 직접 닿고 혈액을 통해서도 신호가 온다. 심박수만으로 각 경로의 몫을 구분하기 어렵다."
+/>
+
+[^hadren]: The adrenal gland (2026-12-31 확인). https://www.ncbi.nlm.nih.gov/books/NBK26/
+[^hane]: Physiology, Catecholamines (2026-12-31 확인). https://www.ncbi.nlm.nih.gov/books/NBK507716/
+[^hadren1]: Adrenal Cortex: Embryonic Development, Anatomy, Histology and Physiology (2026-12-31 확인). https://www.ncbi.nlm.nih.gov/books/NBK278945/
+[^htime]: Sleep and Circadian Regulation of Cortisol: A Short Review (2026-12-31 확인). https://pmc.ncbi.nlm.nih.gov/articles/PMC8813037/
+[^hadd]: Symptoms & Causes of Adrenal Insufficiency & Addison's Disease - NIDDK (2026-12-31 확인). https://www.niddk.nih.gov/health-information/endocrine-diseases/adrenal-insufficiency-addisons-disease/symptoms-causes
