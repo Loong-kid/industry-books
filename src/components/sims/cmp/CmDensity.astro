@@ -1,0 +1,46 @@
+---
+// 23장: 무늬 밀도에 따라 깎이는 두 자리. 솟은 것이 남은 동안 빠르기 = K/밀도, 그 뒤에는 K (Stine 1997).
+import '../quant/qt.css';
+---
+<div class="sim qts" id="cmde-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>성긴 곳과 촘촘한 곳을 함께 갈면</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>왼쪽의 무늬 밀도<output id="cmde-a-out"></output><input id="cmde-a" type="range" min="10" max="90" step="5" value="30" /></label>
+      <label>오른쪽의 무늬 밀도<output id="cmde-b-out"></output><input id="cmde-b" type="range" min="10" max="90" step="5" value="70" /></label>
+      <label>처음 솟은 높이<output id="cmde-h-out"></output><input id="cmde-h" type="range" min="100" max="800" step="50" value="500" /></label>
+      <label>간 시간<output id="cmde-t-out"></output><input id="cmde-t" type="range" min="0" max="4" step="0.05" value="0" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 290" role="img" aria-label="무늬 밀도가 다른 두 자리의 단면. 시간이 지나며 성긴 쪽이 먼저 평평해진다"><g id="cmde-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>왼쪽이 평평해지는 때</span><strong id="cmde-x"></strong></div>
+      <div><span>오른쪽이 평평해지는 때</span><strong id="cmde-y"></strong></div>
+      <div><span>솟은 곳끼리의 차이</span><strong id="cmde-z"></strong></div>
+      <div><span>끝에 남을 차이</span><strong id="cmde-w"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"시작"에서 시간을 천천히 밀어 보자. 성긴 왼쪽이 두 배 넘게 빨리 내려간다.</li>
+      <li>"둘 다 끝날 때"를 지나 더 밀면 두 쪽이 나란히 내려간다. <strong>차이는 아무리 더 갈아도 그대로다.</strong></li>
+      <li>"더미를 채우면"은 왼쪽의 빈 땅에 네모를 넣어 밀도를 60%로 올린 때다. 남는 차이가 4분의 1로 준다.</li>
+      <li>차이를 줄이는 다른 손잡이가 하나 더 있다. 처음 솟은 높이를 바꾸어 보자.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">평평한 산화막을 1분에 250nm 깎는 조건이다. 솟은 곳이 남은 동안에는 솟은 곳만 깎이고 빠르기가 밀도에 반비례한다고 놓았다. 두 자리가 패드의 평탄화 길이보다 멀리 떨어져 서로 영향을 주지 않는다고 보았다. 실제로는 패드가 휘어 낮은 곳도 조금 깎인다.</p>
+</div>
+<script>
+  import { mount, T, L, fx } from '../quant/lib';
+  mount('cmde', ['a', 'b', 'h', 't'], [['시작', [30, 70, 500, 0]], ['왼쪽이 끝날 때', [30, 70, 500, 0.6]], ['둘 다 끝날 때', [30, 70, 500, 1.4]], ['더 갈기', [30, 70, 500, 2.8]], ['더미를 채우면', [60, 70, 500, 1.4]]], (v, set, draw) => {
+    const K = 250, Z = 1800, base = 250, k = 0.115, end = (r: number) => (r * v.h) / K, lev = (r: number) => (v.t < end(r) ? [Z - (K * v.t) / r, Z - v.h] : [Z - v.h - K * (v.t - end(r)), Z - v.h - K * (v.t - end(r))]);
+    const Y = (z: number) => base - z * k; let s = '';
+    [[v.a / 100, 60, '왼쪽'], [v.b / 100, 330, '오른쪽']].forEach(([r, x, t]) => {
+      const [u, d] = lev(r as number), n = 5, w = 230 / n, X = x as number; let p = `M${X} ${base}`; for (let i = 0; i < n; i++) { const g = (w * (1 - (r as number))) / 2, q = X + i * w; p += `L${q} ${Y(d)}L${q + g} ${Y(d)}L${q + g} ${Y(u)}L${q + w - g} ${Y(u)}L${q + w - g} ${Y(d)}L${q + w} ${Y(d)}`; }
+      const flat = u === d; s += `<path d="${p}L${X + 230} ${base}Z" class="key"/>` + T(X + 115, 274, `${t}, 밀도 ${Math.round((r as number) * 100)}%`, 'b', 'middle') + T(X + 115, Y(u) - 8, flat ? '평평해졌다' : `솟은 높이 ${fx(u - d, 0)}nm`, flat ? 'acc' : 'hot', 'middle');
+    });
+    const A = lev(v.a / 100)[0], B = lev(v.b / 100)[0]; s += L(60, base, 560, base, 'ax'); if (Math.abs(A - B) > 1) s += L(290, Y(A), 330, Y(A), 'dash') + L(290, Y(B), 330, Y(B), 'dash') + L(310, Y(A), 310, Y(B), 'dash'); draw(s);
+    set('a-out', `${v.a}%`); set('b-out', `${v.b}%`); set('h-out', `${v.h}nm`); set('t-out', `${fx(v.t, 2)}분`); set('x', `${fx(end(v.a / 100), 2)}분`); set('y', `${fx(end(v.b / 100), 2)}분`); set('z', `${fx(Math.abs(A - B), 0)}nm`); set('w', `${fx((Math.abs(v.a - v.b) / 100) * v.h, 0)}nm`);
+  });
+</script>

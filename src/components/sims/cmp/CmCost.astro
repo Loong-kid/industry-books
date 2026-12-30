@@ -1,0 +1,47 @@
+---
+// 40장: 한 번 가는 값 + 흠집으로 잃는 칩의 값.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="cmco-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>비싼 연마액은 언제 본전을 찾을까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>연마액 1L의 값<output id="cmco-s-out"></output><input id="cmco-s" type="range" min="4000" max="40000" step="500" value="8500" /></label>
+      <label>한 번에 붓는 양<output id="cmco-q-out"></output><input id="cmco-q" type="range" min="50" max="600" step="10" value="300" /></label>
+      <label>웨이퍼 한 장의 값<output id="cmco-w-out"></output><input id="cmco-w" type="range" min="1.7" max="3.7" step="0.001" value="3.176" /></label>
+      <label>흠집으로 죽는 칩<output id="cmco-c-out"></output><input id="cmco-c" type="range" min="0" max="2" step="0.05" value="0.5" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 220" role="img" aria-label="기준과 지금의 두 막대. 가는 값과 잃는 칩의 값을 이어 붙였다"><g id="cmco-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>한 번 가는 값</span><strong id="cmco-x"></strong></div>
+      <div><span>잃는 칩의 값</span><strong id="cmco-y"></strong></div>
+      <div><span>더 살려야 할 칩</span><strong id="cmco-m"></strong></div>
+      <div><span>기준과 견주면</span><strong id="cmco-z"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"두 배 비싼 액"은 가는 값이 오르지만 칩을 덜 잃어 <strong>전체는 싸다.</strong></li>
+      <li>"싼 웨이퍼, 비싼 액"을 누르면 답이 뒤집힌다. 액도 흠집도 같은데 칩 하나의 값만 달라졌다.</li>
+      <li>"반만 붓기"는 연마액을 절반으로 줄인 대신 칩이 0.1개 더 죽는 때다. 아낀 돈보다 잃은 돈이 크다. 죽는 칩을 조금씩 줄여 본전이 되는 자리를 찾아보자.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">기계 1,790원, 패드 1,170원, 원판과 링 500원, 물 200원은 고정했다. 웨이퍼 한 장의 칩은 600개다. 기준은 같은 웨이퍼를 1L 8,500원짜리 액 300mL로 갈아 칩 0.5개를 잃는 때다. 모두 40장에서 밝힌 이 책의 어림이고, 죽는 칩의 수는 보기로 둔 숫자다.</p>
+</div>
+<script>
+  import { mount, T, L, R, fx } from '../quant/lib';
+  const won = (x: number) => (x >= 1e5 ? `${fx(x / 1e4, 0)}만 원` : `${fx(Math.round(x / 10) * 10, 0)}원`);
+  mount('cmco', ['s', 'q', 'w', 'c'], [['기준', [8500, 300, 3.176, 0.5]], ['두 배 비싼 액', [17000, 300, 3.176, 0.2]], ['싼 웨이퍼, 비싼 액', [17000, 300, 2, 0.2]], ['반만 붓기', [8500, 150, 3.176, 0.6]]], (v, set, draw) => {
+    const fix = 1790 + 1170 + 500 + 200, W = 10 ** v.w * 1e4, chip = W / 600, sl = (v.s * v.q) / 1000, a = fix + sl, b = v.c * chip, a0 = fix + 2550, b0 = 0.5 * chip, k = 440 / Math.max(a + b, a0 + b0); let s = '';
+    ([['기준', 2550, b0], ['지금', sl, b]] as [string, number, number][]).forEach(([t, m, c], i) => {
+      const y = 28 + i * 82; let x = 60; s += T(50, y + 27, t, 'b', 'end') + R(x, y, fix * k, 42, 'dim'); x += fix * k; s += R(x, y, m * k, 42, 'key'); x += m * k; s += R(x, y, c * k, 42, 'hotb'); x += c * k; s += T(x + 8, y + 26, won(fix + m + c), 'b');
+      if (m * k > 46) s += T(60 + (fix + m / 2) * k, y + 26, '연마액', 'acc', 'middle'); if (c * k > 60) s += T(60 + (fix + m + c / 2) * k, y + 26, '잃는 칩', 'hot', 'middle'); if (fix * k > 70) s += T(60 + (fix * k) / 2, y + 26, '기계, 패드 등', '', 'middle');
+    });
+    s += L(60, 20, 60, 160, 'ax') + T(60, 194, '회색: 기계와 패드 등, 파랑: 연마액, 주황: 흠집으로 잃는 칩의 값'); draw(s);
+    const need = (sl - 2550) / chip, d = a + b - a0 - b0;
+    set('s-out', won(v.s)); set('q-out', `${v.q}mL`); set('w-out', `${fx(Math.round(10 ** v.w / 10) * 10, 0)}만 원`); set('c-out', `${fx(v.c, 2)}개`);
+    set('x', won(a)); set('y', won(b)); set('m', need > 0.0005 ? `${fx(need, need < 1 ? 2 : 1)}개` : '없다'); set('z', Math.abs(d) < 5 ? '같다' : d < 0 ? `${won(-d)} 싸다` : `${won(d)} 비싸다`);
+  });
+</script>

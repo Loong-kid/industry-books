@@ -1,0 +1,46 @@
+---
+// 3장: 층마다 남은 높낮이가 더해져 초점 깊이를 넘는지.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="cmfo-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>몇 층까지 또렷하게 찍을 수 있을까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>초점이 맞는 폭<output id="cmfo-d-out"></output><input id="cmfo-d" type="range" min="40" max="1000" step="10" value="1000" /></label>
+      <label>한 층이 만드는 높낮이<output id="cmfo-h-out"></output><input id="cmfo-h" type="range" min="50" max="800" step="10" value="800" /></label>
+      <label>그 가운데 펴는 비율<output id="cmfo-p-out"></output><input id="cmfo-p" type="range" min="0" max="99" step="1" value="70" /></label>
+      <label>쌓을 층수<output id="cmfo-n-out"></output><input id="cmfo-n" type="range" min="1" max="15" step="1" value="4" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 290" role="img" aria-label="쌓은 층의 언덕과 골짜기. 언덕이 파란 띠를 벗어나면 흐려진다"><g id="cmfo-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>층마다 남는 높낮이</span><strong id="cmfo-r"></strong></div>
+      <div><span>맨 위의 높낮이</span><strong id="cmfo-s"></strong></div>
+      <div><span>쌓을 수 있는 층</span><strong id="cmfo-m"></strong></div>
+      <div><span>맨 위층은</span><strong id="cmfo-z"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"1980년대 말"은 70%를 펴는 방법으로 네 층이 한도다. "여섯 층으로"를 누르면 언덕이 띠를 벗어난다.</li>
+      <li>거기서 펴는 비율만 올려 보자. 80%, 90%, 95%로 갈수록 <strong>층수가 두 배씩</strong> 는다. 남는 비율이 절반이 되기 때문이다.</li>
+      <li>"얕은 초점"은 좋은 렌즈를 쓴 때다. 90%를 펴도 모자란다. 몇 %까지 올려야 열두 층이 될까?</li>
+    </ol>
+  </div>
+  <p class="sim-assume">층마다 남은 높낮이가 같은 자리에서 그대로 더해진다고 놓은 가장 나쁜 경우다. 실제로는 언덕의 자리가 층마다 달라 조금 낫다. 대신 초점의 폭을 웨이퍼의 휨과 기계의 오차가 함께 쓰므로 높낮이의 몫은 더 작다.</p>
+</div>
+<script>
+  import { mount, T, L, R, path, fx } from '../quant/lib';
+  mount('cmfo', ['d', 'h', 'p', 'n'], [['1980년대 말', [1000, 800, 70, 4]], ['여섯 층으로', [1000, 800, 70, 6]], ['거의 다 펴면', [1000, 800, 95, 12]], ['얕은 초점', [150, 200, 90, 12]]], (v, set, draw) => {
+    const r = v.h * (1 - v.p / 100), sum = r * v.n, max = Math.floor(v.d / r + 1e-9), bad = sum > v.d + 1e-9, B = 62, px = Math.min(110, (sum / v.d) * B), base = 250, t = 74 / v.n, x0 = 60, x1 = 430;
+    let s = ''; const top = base - v.n * t; const line = (k: number): [number, number][] => { const y = base - k * t, e = (px * k) / v.n; return [[x0, y], [130, y], [150, y - e], [250, y - e], [270, y], [x1, y]]; };
+    s += `<path d="M${line(v.n).map((q) => q.map((z) => z.toFixed(1)).join(' ')).join('L')}L${x1} ${base}L${x0} ${base}Z" class="dim"/>`; for (let k = 1; k <= v.n; k++) s += path(line(k), k === v.n ? 'l' : 'ax cmfo-n');
+    s += R(x0, top - B, x1 - x0, B, 'cmfo-b') + L(x0, base, x1, base, 'ax') + T(x1 + 10, top - B / 2 + 4, '초점이 맞는 폭', 'acc') + T(200, top - px - 8, bad ? '벗어났다: 흐리다' : '띠 안: 또렷하다', bad ? 'hot' : 'acc', 'middle') + T(350, top - 6, '골짜기', '', 'middle') + T(245, 276, `${v.n}층을 쌓은 단면`, 'b', 'middle'); draw(s);
+    set('d-out', `${fx(v.d, 0)}nm`); set('h-out', `${v.h}nm`); set('p-out', `${v.p}%`); set('n-out', `${v.n}층`); set('r', `${fx(r, r < 10 ? 1 : 0)}nm`); set('s', `${fx(sum, sum < 10 ? 1 : 0)}nm`); set('m', max > 99 ? '99층 넘게' : `${max}층`); set('z', bad ? '흐리게 찍힌다' : '또렷하게 찍힌다');
+  });
+</script>
+<style is:global>
+  #cmfo-sim .cmfo-b { fill: var(--accent); fill-opacity: 0.14; stroke: var(--accent); stroke-dasharray: 5 3; }
+  #cmfo-sim .cmfo-n { fill: none; stroke-width: 0.8; }
+</style>
