@@ -1,0 +1,41 @@
+---
+// 5장: 올레드 구동 트랜지스터의 들쭉날쭉함과 보상.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="ddmura-sim">
+  <div class="sim-head">
+    <span class="tag">시뮬레이션</span>
+    <h4>같은 전압을 걸었는데 왜 얼룩이 보일까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>문턱을 넘긴 전압(클수록 밝은 화면)<output id="ddmura-o-out"></output><input id="ddmura-o" type="range" min="0.2" max="2" step="0.1" value="1" /></label>
+      <label>화소마다 다른 문턱의 폭<output id="ddmura-s-out"></output><input id="ddmura-s" type="range" min="0" max="60" step="5" value="30" /></label>
+      <label>보상이 지우는 몫<output id="ddmura-c-out"></output><input id="ddmura-c" type="range" min="50" max="99" step="1" value="95" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="같은 밝기를 시킨 화소 128개를 보상 전과 보상 뒤로 나란히 그렸다"><g id="ddmura-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>보상 전 밝기의 들쭉날쭉</span><strong id="ddmura-a"></strong></div>
+      <div><span>보상 뒤</span><strong id="ddmura-b"></strong></div>
+      <div><span>보상 전 눈에</span><strong id="ddmura-x"></strong></div>
+      <div><span>보상 뒤 눈에</span><strong id="ddmura-y"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"밝은 화면"과 "어두운 화면"을 번갈아 눌러 보자. 트랜지스터는 그대로인데 어두울 때 왼쪽 얼룩이 훨씬 심하다.</li>
+      <li>"어두운 화면"에서 보상을 80%까지 낮춰 보자. 밝은 화면에서 충분하던 보상이 <strong>어두운 화면에서는 모자란다.</strong></li>
+    </ol>
+  </div>
+  <p class="sim-assume">전류가 문턱을 넘긴 전압의 제곱에 비례한다고 셈했다. 아주 어두운 화면에서는 이 식이 맞지 않아 0.2볼트에서 멈췄다. 밝기 차이가 2%를 넘으면 보인다고 쳤는데, 실제로는 얼룩의 크기와 주변 밝기에 따라 다르다. 그림의 밝고 어두움은 화면 평균을 기준으로 그렸다.</p>
+</div>
+<script>
+  import { mount, T, fx, pct, rng, gauss } from '../quant/lib';
+  const r = rng(11), z = Array.from({ length: 128 }, () => Math.max(-2.4, Math.min(2.4, gauss(r))));
+  mount('ddmura', ['o', 's', 'c'], [['밝은 화면', [1.5, 30, 95]], ['중간', [0.8, 30, 95]], ['어두운 화면', [0.2, 30, 95]]], (v, set, draw) => {
+    const lum = (k: number) => z.map((g) => Math.max(0, v.o - (g * v.s * k) / 1000) ** 2 / v.o ** 2), sd = (a: number[]) => { const m = a.reduce((x, y) => x + y, 0) / a.length; return (100 * Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / a.length)) / m; };
+    const A = lum(1), B = lum(1 - v.c / 100), grid = (a: number[], x0: number) => a.map((l, i) => { const g = Math.round(Math.max(20, Math.min(245, 140 * l ** 0.8))); return `<rect x="${x0 + (i % 16) * 17}" y="${40 + Math.floor(i / 16) * 23}" width="16" height="22" style="fill:rgb(${g},${g},${g})"/>`; }).join('');
+    draw(T(150, 26, '보상 전', 'hot', 'middle') + T(470, 26, '보상 뒤', 'acc', 'middle') + grid(A, 14) + grid(B, 334) + T(310, 244, '모든 화소에 똑같은 밝기를 시켰다', '', 'middle'));
+    const a = sd(A), b = sd(B), w = (x: number) => (x < 1e-6 ? '고르다' : x < 2 ? '안 보인다' : x < 5 ? '희미하게 보인다' : '뚜렷이 보인다');
+    set('o-out', `${fx(v.o, 1)}V`); set('s-out', `±${v.s}mV`); set('c-out', pct(v.c, 0)); set('a', `±${pct(a, 1)}`); set('b', `±${pct(b, 1)}`); set('x', w(a)); set('y', w(b));
+  });
+</script>

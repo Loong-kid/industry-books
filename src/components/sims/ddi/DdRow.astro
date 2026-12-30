@@ -1,0 +1,43 @@
+---
+// 2장: 화면의 줄 수, 주사율, 세로선의 무게와 한 줄의 시간.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="ddrow-sim">
+  <div class="sim-head">
+    <span class="tag">시뮬레이션</span>
+    <h4>한 줄의 시간 안에 화소를 다 채울 수 있을까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>가로줄 수<output id="ddrow-n-out"></output><input id="ddrow-n" type="range" min="480" max="4320" step="120" value="2160" /></label>
+      <label>1초에 그리는 화면<output id="ddrow-h-out"></output><input id="ddrow-h" type="range" min="60" max="240" step="60" value="120" /></label>
+      <label>세로선의 굼뜬 정도(시정수)<output id="ddrow-t-out"></output><input id="ddrow-t" type="range" min="0.05" max="1" step="0.05" value="0.5" /></label>
+      <label>세로선을 몇 벌 까나<output id="ddrow-k-out"></output><input id="ddrow-k" type="range" min="1" max="2" step="1" value="1" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="가로는 줄이 열린 뒤 흐른 시간, 세로는 화소에 찬 전압. 줄이 닫히는 순간 곡선이 목표에 얼마나 가까운지 보여 준다"><g id="ddrow-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>한 줄에 주어진 시간</span><strong id="ddrow-r"></strong></div>
+      <div><span>닫힐 때까지 찬 전압</span><strong id="ddrow-f"></strong></div>
+      <div><span>밝기 256칸으로 치면</span><strong id="ddrow-e"></strong></div>
+      <div><span>판정</span><strong id="ddrow-j"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"4K TV 120Hz"에서 시작해 그리는 횟수를 240으로 올려 보자. 시간이 절반이 되면 오차는 두 배가 아니라 <strong>수십 배</strong>로 뛴다.</li>
+      <li>"8K TV 120Hz"를 고르고 세로선을 두 벌로 바꿔 보자. 두 줄을 한꺼번에 채우니 시간이 두 배가 되고 화면이 살아난다. 대신 칩의 출력도 두 배가 든다.</li>
+      <li>"24인치 모니터"에서는 240Hz로 올려도 넉넉하다. 유리가 작으면 선이 짧아 빨리 찬다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">끝에서 끝까지 전압을 바꾸는 가장 나쁜 경우다. 화면 사이의 쉬는 시간은 넣지 않았고, 시정수(65인치 4K 0.5µs, 8K 0.6µs, 24인치 0.05µs)는 선의 저항과 전기 용량을 어림한 이 책의 가정이다. 오차가 반 칸보다 작으면 괜찮다고 판정한다. 실제 화면은 미리 채우기와 전압을 더 세게 거는 방법으로 이 한계를 조금 넘는다.</p>
+</div>
+<script>
+  import { mount, T, L, R, C, path, fx, pct } from '../quant/lib';
+  mount('ddrow', ['n', 'h', 't', 'k'], [['4K TV 120Hz', [2160, 120, 0.5, 1]], ['8K TV 60Hz', [4320, 60, 0.6, 1]], ['8K TV 120Hz', [4320, 120, 0.6, 1]], ['24인치 모니터', [1080, 60, 0.05, 1]]], (v, set, draw) => {
+    const t = (1e6 / (v.n * v.h)) * v.k, miss = Math.exp(-t / v.t), e = 255 * miss, M = Math.max(4, Math.min(16, t * 1.25)), X = (x: number) => 60 + (x / M) * 520, Y = (y: number) => 216 - y * 1.76, ok = e < 0.5;
+    let s = R(60, 40, X(Math.min(t, M)) - 60, 176, 'key'); [0, 50, 100].forEach((y) => { s += L(60, Y(y), 580, Y(y), y ? 'gr' : 'ax') + T(54, Y(y) + 4, `${y}%`, '', 'end'); });
+    for (let i = 0; i <= 4; i++) s += T(X((M * i) / 4), 234, `${fx((M * i) / 4, 1)}µs`, '', 'middle');
+    const p: [number, number][] = []; for (let i = 0; i <= 200; i++) { const x = (M * i) / 200; p.push([X(x), Y(100 * (1 - Math.exp(-x / v.t)))]); }
+    s += path(p, 'l2') + L(X(t), 30, X(t), 216, 'dash') + C(X(t), Y(100 * (1 - miss)), 6) + T(X(t) + (t > M * 0.7 ? -8 : 8), 24, '줄이 닫힌다', 'hot', t > M * 0.7 ? 'end' : 'start') + T(320, 260, '줄이 열린 뒤 흐른 시간', '', 'middle'); draw(s);
+    set('n-out', `${fx(v.n, 0)}줄`); set('h-out', `${v.h}번`); set('t-out', `${fx(v.t, 2)}µs`); set('k-out', `${v.k}벌`); set('r', `${fx(t, 2)}µs`); set('f', pct(Math.floor(1e4 * (1 - miss)) / 100, 2)); set('e', e < 0.01 ? '0.01칸도 안 모자란다' : `${fx(e, e < 1 ? 2 : 1)}칸 모자란다`); set('j', ok ? '괜찮다' : e < 1.5 ? '아슬아슬하다' : '못 채운다');
+  });
+</script>

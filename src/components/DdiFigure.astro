@@ -1,0 +1,118 @@
+---
+// 디스플레이 구동 칩의 그림. 파랑 = 신호와 칩, 주황 = 눈여겨볼 곳, 회색 = 유리와 배경. 크기는 뜻을 보이려고 과장했다.
+type M = 'scan' | 'chain' | 'gamma' | 'inversion' | 'oled' | 'link' | 'package' | 'pleshko' | 'rowtime' | 'share' | 'himax';
+interface Props { mode: M }
+const { mode } = Astro.props;
+const f = (x: number) => (Math.round(x * 10) / 10).toString();
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 0) => `<rect class="${c}" x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${rx}"/>`;
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="qf-t ${c}" x="${f(x)}" y="${f(y)}" text-anchor="${a}">${t}</text>`;
+const L = (a: number, b: number, c: number, d: number, k = 'qf-ln') => `<line class="${k}" x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(d)}"/>`;
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+const poly = (p: [number, number][], c: string, z = true) => P('M' + p.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L') + (z ? ' Z' : ''), c);
+const C = (x: number, y: number, r: number, c = 'qf-pt') => `<circle class="${c}" cx="${f(x)}" cy="${f(y)}" r="${f(r)}"/>`;
+const arrow = (x1: number, y1: number, x2: number, y2: number, hot = false) => {
+  const a = Math.atan2(y2 - y1, x2 - x1), q = (s: number) => `${f(x2 - 8 * Math.cos(a + 0.42 * s))} ${f(y2 - 8 * Math.sin(a + 0.42 * s))}`;
+  return L(x1, y1, x2, y2, hot ? 'qf-hot' : 'qf-acc') + P(`M${f(x2)} ${f(y2)} L${q(1)} L${q(-1)} Z`, hot ? 'qf-hh' : 'qf-ha');
+};
+const mid = (x: number, y: number, t: string, c = '') => T(x, y, t, c, 'middle');
+let svg = '', vb = '0 0 640 240', aria = '', cap = '';
+if (mode === 'scan') {
+  vb = '0 0 640 300'; aria = '위쪽 소스 칩이 세로선에 전압을 걸고 왼쪽 게이트 칩이 가로줄을 한 줄씩 연다. 지금은 셋째 줄이 열려 있다';
+  svg += R(150, 14, 400, 34, 'qf-key', 5) + mid(350, 36, '소스 드라이버: 세로선마다 다른 전압', 'acc') + R(20, 74, 88, 196, 'qf-key', 5) + mid(64, 166, '게이트', 'acc') + mid(64, 184, '드라이버', 'acc');
+  for (let c = 0; c < 8; c++) svg += L(175 + c * 50, 48, 175 + c * 50, 270, 'qf-acc');
+  for (let r = 0; r < 5; r++) { const y = 92 + r * 38, h = r === 2; svg += L(108, y, 560, y, h ? 'qf-hot' : 'qf-ln'); for (let c = 0; c < 8; c++) svg += R(181 + c * 50, y + 6, 26, 20, h ? 'qf-hotbox' : 'dd-gray', 2); svg += T(568, y + 5, h ? '열린 줄' : r < 2 ? '채운 줄' : '기다린다', h ? 'hot' : 'sm'); }
+  svg += mid(350, 292, '한 줄을 열고, 세로선 전부가 한꺼번에 채우고, 닫고, 다음 줄로 간다', 'sm');
+  cap = '실제 4K 화면은 가로줄이 2,160개, 세로선이 11,520개다.';
+} else if (mode === 'chain') {
+  vb = '0 0 640 214'; aria = '숫자가 시프트 레지스터, 래치, 레벨 시프터, 변환기, 버퍼를 거쳐 전압이 되어 세로선으로 나간다';
+  const b: [string, string, string][] = [['시프트', '레지스터', '차례로 받는다'], ['래치', '두 벌', '모아서 기다린다'], ['레벨', '시프터', '높은 전압으로'], ['변환기', '(DAC)', '계단을 고른다'], ['버퍼', '(증폭기)', '힘껏 밀어낸다']];
+  b.forEach(([t, u, d], i) => { const x = 14 + i * 126, h = i > 1; svg += R(x, 56, 106, 70, h ? 'qf-hotbox' : 'qf-key', 6) + mid(x + 53, 86, t, 'b') + mid(x + 53, 106, u, 'b') + mid(x + 53, 148, d, 'sm'); if (i < 4) svg += arrow(x + 107, 91, x + 125, 91, h); });
+  svg += L(14, 172, 246, 172, 'qf-acc') + mid(130, 192, '낮은 전압: 숫자의 세계', 'acc') + L(266, 172, 624, 172, 'qf-hot') + mid(445, 192, '높은 전압: 전압의 세계', 'hot') + T(14, 34, '화면 숫자가 들어온다', 'sm') + T(624, 34, '세로선으로 나간다', 'sm', 'end');
+  cap = '변환기와 버퍼는 세로선마다 하나씩 있다. 출력이 960개인 칩이면 이 줄이 960벌이다.';
+} else if (mode === 'gamma') {
+  vb = '0 0 640 268'; aria = '전압과 밝기의 관계가 S자로 휘어 있어서 밝기를 고르게 나누려면 전압 간격이 가운데는 좁고 양 끝은 넓어야 한다';
+  const X = (v: number) => 90 + v * 88, Y = (b: number) => 214 - b * 180, g = (v: number) => 1 / (1 + Math.exp((v - 2.5) * 2.4)), inv = (b: number) => 2.5 + Math.log(1 / b - 1) / 2.4, p: [number, number][] = [];
+  for (let v = 0; v <= 5.001; v += 0.05) p.push([X(v), Y(g(v))]);
+  [0.05, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95].forEach((b) => { const x = X(inv(b)); svg += L(90, Y(b), x, Y(b)) + L(x, Y(b), x, 214, 'qf-hot') + C(x, Y(b), 4); });
+  svg += L(90, 214, 550, 214) + L(90, 214, 90, 22) + poly(p, 'qf-l', false) + mid(310, 252, '액정에 거는 전압: 간격이 들쭉날쭉하다', 'hot') + T(82, 28, '밝다', 'sm', 'end') + T(82, 212, '어둡다', 'sm', 'end') + T(100, 232, '0V', 'sm', 'middle') + T(530, 232, '5V', 'sm', 'middle') + T(440, 60, '밝기의 간격은 같다', 'b');
+  cap = '전압을 걸수록 어두워지는 액정의 보기다. 곡선은 뜻을 보이려고 단순한 식으로 그렸다.';
+} else if (mode === 'inversion') {
+  vb = '0 0 640 214'; aria = '프레임, 줄, 세로줄, 점 뒤집기에서 더하기와 빼기 극성이 놓이는 무늬';
+  const s: [string, string, (r: number, c: number) => boolean][] = [['프레임 뒤집기', '화면이 통째로', () => true], ['줄 뒤집기', '가로줄마다', (r) => r % 2 === 0], ['세로줄 뒤집기', '세로줄마다', (_, c) => c % 2 === 0], ['점 뒤집기', '이웃마다', (r, c) => (r + c) % 2 === 0]];
+  s.forEach(([t, d, fn], i) => { const x = 14 + i * 158; svg += mid(x + 68, 20, t, i === 3 ? 'hot' : 'b'); for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const p = fn(r, c); svg += R(x + c * 34, 34 + r * 34, 32, 32, p ? 'qf-key' : 'qf-hotbox') + mid(x + c * 34 + 16, 55 + r * 34, p ? '+' : '−', 'b'); } svg += mid(x + 68, 196, d, 'sm'); });
+  cap = '다음 화면에서는 모든 칸의 더하기와 빼기가 뒤바뀐다.';
+} else if (mode === 'oled') {
+  vb = '0 0 640 262'; aria = '액정 화소는 축전기에 담긴 전압이 빛의 문을 여닫고, 올레드 화소는 저장한 전압이 구동 트랜지스터를 지나는 전류를 정한다';
+  svg += mid(150, 20, '액정 화소', 'acc') + L(30, 60, 270, 60) + T(228, 52, '가로선', 'sm') + L(60, 36, 60, 236, 'qf-acc') + T(66, 232, '세로선', 'sm') + R(94, 82, 72, 34, 'qf-key', 4) + mid(130, 104, '스위치', 'b') + L(60, 99, 94, 99, 'qf-acc') + L(130, 60, 130, 82) + L(166, 99, 214, 99, 'qf-acc') + L(214, 99, 214, 142, 'qf-acc') + R(176, 142, 84, 40, 'qf-hotbox', 4) + mid(218, 167, '액정', 'hot') + mid(190, 206, '담긴 전압이', 'sm') + mid(190, 222, '빛을 막는 만큼을 정한다', 'sm');
+  svg += mid(470, 20, '올레드 화소', 'hot') + L(340, 60, 620, 60) + T(448, 52, '가로선', 'sm') + L(366, 36, 366, 236, 'qf-acc') + T(372, 232, '세로선', 'sm') + R(388, 82, 66, 34, 'qf-key', 4) + mid(421, 104, '스위치', 'b') + L(366, 99, 388, 99, 'qf-acc') + L(421, 60, 421, 82) + arrow(454, 99, 492, 99) + R(494, 80, 96, 38, 'qf-hotbox', 4) + mid(542, 104, '구동 TR', 'hot') + T(610, 84, '전원', 'sm') + L(604, 68, 604, 99, 'qf-hot') + L(590, 99, 604, 99, 'qf-hot') + arrow(542, 118, 542, 152, true) + T(552, 140, '전류', 'hot') + R(500, 154, 84, 34, 'dd-gray', 4) + mid(542, 176, '유기물', 'b') + mid(500, 206, '흐르는 전류만큼 빛난다', 'sm');
+  cap = '올레드에는 저장 축전기가 하나 더 있지만 그림에서는 뺐다. 실제 스마트폰 화소는 트랜지스터가 7개 안팎이다.';
+} else if (mode === 'link') {
+  vb = '0 0 640 268'; aria = 'TV는 타이밍 컨트롤러와 여러 개의 소스 칩이 나뉘어 있고, 스마트폰은 한 칩에 모두 들어 있다';
+  svg += T(14, 20, 'TV와 모니터: 여러 칩으로 나눈다', 'acc') + R(14, 38, 92, 44, 'dd-gray', 5) + mid(60, 65, '그림 칩', 'b') + arrow(108, 60, 142, 60) + R(144, 38, 92, 44, 'qf-key', 5) + mid(190, 65, 'T-CON', 'acc') + arrow(238, 60, 268, 60);
+  for (let i = 0; i < 6; i++) svg += R(270 + i * 60, 38, 50, 44, 'qf-key', 4) + mid(295 + i * 60, 65, '소스', 'b');
+  svg += R(270, 92, 350, 34, 'dd-gray', 2) + mid(445, 114, '유리(게이트 회로를 유리에 새기기도 한다)', 'sm');
+  svg += T(14, 164, '스마트폰: 한 칩에 넣는다', 'hot') + R(14, 182, 92, 44, 'dd-gray', 5) + mid(60, 209, '그림 칩', 'b') + arrow(108, 204, 142, 204, true) + R(144, 180, 360, 48, 'qf-hotbox', 5) + mid(324, 209, 'T-CON · 화면 메모리 · 소스 · 전원', 'hot') + arrow(506, 204, 532, 204, true) + R(534, 180, 86, 48, 'dd-gray', 4) + mid(577, 209, '화면', 'b') + T(144, 250, '손톱보다 좁고 긴 칩 하나', 'sm');
+  cap = 'T-CON은 어느 줄을 언제 열고 어느 칩에 무엇을 보낼지 시각을 맞추는 칩이다.';
+} else if (mode === 'package') {
+  vb = '0 0 640 254'; aria = '칩을 유리에 바로 붙이는 COG, 필름에 붙여 접는 COF, 화면의 플라스틱 바탕을 접는 COP의 옆모습';
+  const nm: [string, string][] = [['COG', '유리에 바로'], ['COF', '필름에 붙여 접는다'], ['COP', '화면 바탕째 접는다']];
+  nm.forEach(([a, b], i) => { const x = 14 + i * 212; svg += mid(x + 94, 20, a, i === 2 ? 'hot' : 'acc') + mid(x + 94, 38, b, 'sm'); });
+  svg += R(20, 116, 176, 12, 'dd-gray') + R(20, 100, 116, 16, 'qf-key') + mid(78, 90, '화면', 'acc') + R(148, 104, 34, 12, 'qf-hotf') + mid(166, 94, '칩', 'hot') + L(142, 178, 196, 178, 'qf-hot') + L(142, 172, 142, 184, 'qf-hot') + L(196, 172, 196, 184, 'qf-hot') + mid(150, 202, '아래 테두리가 넓다', 'sm');
+  svg += R(232, 116, 156, 12, 'dd-gray') + R(232, 100, 138, 16, 'qf-key') + P('M378 114 H392 Q412 114 412 132 Q412 150 392 150 H318', 'qf-or') + R(330, 152, 34, 11, 'qf-hotf') + mid(347, 180, '칩', 'hot') + L(370, 210, 412, 210, 'qf-hot') + L(370, 204, 370, 216, 'qf-hot') + L(412, 204, 412, 216, 'qf-hot') + mid(364, 234, '필름이 도는 만큼만', 'sm');
+  svg += R(446, 100, 152, 14, 'qf-key') + P('M446 118 H598 Q616 118 616 134 Q616 150 598 150 H536', 'qf-or') + R(548, 152, 34, 11, 'qf-hotf') + mid(565, 180, '칩', 'hot') + L(598, 210, 616, 210, 'qf-hot') + L(598, 204, 598, 216, 'qf-hot') + L(616, 204, 616, 216, 'qf-hot') + mid(574, 234, '가장 좁다', 'sm');
+  cap = '주황 자가 화면 아래에 남는 폭이다. 두께와 폭은 과장했다.';
+} else if (mode === 'pleshko') {
+  vb = '0 0 640 264'; aria = '가로줄이 늘수록 켠 칸과 끈 칸의 전압 비가 1에 다가간다. 16줄 1.29, 64줄 1.13, 240줄 1.07, 480줄 1.05';
+  const X = (n: number) => 80 + (Math.log2(n) - 1) * 62, Y = (r: number) => 216 - (r - 1) * 130, q = (n: number) => Math.sqrt((Math.sqrt(n) + 1) / (Math.sqrt(n) - 1)), p: [number, number][] = []; for (let k = 1; k <= 9; k += 0.1) p.push([X(2 ** k), Y(q(2 ** k))]);
+  svg += L(80, 216, 590, 216) + T(74, 220, '1.0배', 'sm', 'end') + T(74, Y(1.5) + 4, '1.5배', 'sm', 'end') + T(74, Y(2) + 4, '2.0배', 'sm', 'end') + L(80, Y(1.5), 590, Y(1.5)) + L(80, Y(2), 590, Y(2)) + poly(p, 'qf-l', false);
+  ([[2, '2.41배'], [16, '1.29배'], [64, '1.13배'], [240, '1.07배'], [480, '1.05배']] as [number, string][]).forEach(([n, t], i) => { svg += C(X(n), Y(q(n)), 5) + T(X(n) + (i ? 0 : 12), Y(q(n)) - (i ? 12 : -4), t, 'hot', i ? 'middle' : 'start') + mid(X(n), 236, `${n}줄`, 'sm'); });
+  svg += mid(335, 258, '화면의 가로줄 수', 'b');
+  cap = '켠 칸과 끈 칸이 받는 전압의 비. 알트와 플레시코의 식으로 이 책이 셈했다.';
+} else if (mode === 'rowtime') {
+  vb = '0 0 640 300'; aria = '한 줄의 시간이 문자 액정의 780마이크로초에서 8K 120헤르츠의 1.9마이크로초까지 줄었다';
+  const d: [string, number][] = [['16줄 문자 액정, 1980년대', 781], ['QVGA 휴대전화 60Hz, 2005년 무렵', 52.1], ['XGA 노트북 60Hz, 1990년대 후반', 21.7], ['FHD TV 60Hz, 2000년대', 15.4], ['4K TV 60Hz, 2010년대', 7.72], ['4K TV 120Hz', 3.86], ['고해상도 스마트폰 120Hz', 2.67], ['8K TV 120Hz', 1.93]];
+  d.forEach(([t, v], i) => { const y = 10 + i * 34, w = Math.log10(v) * 112; svg += T(238, y + 16, t, 'sm', 'end') + R(248, y, w, 24, i === d.length - 1 ? 'qf-hotbox' : 'qf-key', 3) + T(256 + w, y + 17, v > 100 ? '약 780µs' : `${v}µs`, 'b'); });
+  [[10, '10µs'], [100, '100µs']].forEach(([v, t]) => { const x = 248 + Math.log10(+v) * 112; svg += L(x, 4, x, 278, 'qf-gh') + mid(x, 294, String(t), 'sm'); }); svg += T(248, 294, '1µs', 'sm');
+  cap = '눈금 하나를 지날 때마다 10배인 로그 눈금이다. 쉬는 시간을 빼지 않고 1초를 화면 수와 줄 수로 나눈 값이다. 문자 액정은 1초에 80번 그린다고 보았다.';
+} else if (mode === 'share') {
+  vb = '0 0 640 236'; aria = '2019년 2분기와 2026년 1분기의 회사별 점유율. 삼성 30과 30, 노바텍 20과 18, LX세미콘 8과 10, 하이맥스 8과 7, 시트로닉스 6과 6';
+  const d: [string, number, number][] = [['삼성전자', 29.9, 30], ['노바텍', 20.2, 18], ['LX세미콘', 7.5, 10], ['하이맥스', 7.5, 7], ['시트로닉스', 5.7, 6]];
+  d.forEach(([t, a, b], i) => { const y = 32 + i * 40; svg += T(100, y + 19, t, 'b', 'end') + R(112, y, a * 14, 13, 'dd-dk', 2) + T(118 + a * 14, y + 11, `${a}%`, 'sm') + R(112, y + 15, b * 14, 13, 'qf-key', 2) + T(118 + b * 14, y + 27, `${b}%`, 'sm'); });
+  svg += R(112, 8, 14, 12, 'dd-dk', 2) + T(132, 18, '2019년 2분기', 'sm') + R(232, 8, 14, 12, 'qf-key', 2) + T(252, 18, '2026년 1분기', 'sm');
+  cap = 'LX세미콘의 2019년 이름은 실리콘웍스다. 매출 기준이며 조사 회사가 이름을 바꿔 이어진 자료(IHS 마킷, 옴디아)다.';
+} else if (mode === 'himax') {
+  vb = '0 0 640 262'; aria = '하이맥스의 매출과 칩 하나당 매출. 2021년에 매출이 15억 5천만 달러로 뛰었다가 2025년 8억 3천만 달러로 내려왔다';
+  const y0: [number, number, string][] = [[2017, 685, ''], [2018, 724, ''], [2019, 672, ''], [2020, 887, '0.71'], [2021, 1547, '1.33'], [2022, 1201, '1.69'], [2023, 945, '1.37'], [2024, 907, '1.35'], [2025, 832, '1.30']];
+  y0.forEach(([yr, v, u], i) => { const x = 30 + i * 66, h = v / 9.6; svg += R(x, 196 - h, 48, h, yr === 2021 ? 'qf-hotbox' : 'qf-key', 3) + mid(x + 24, 190 - h, v.toLocaleString('ko-KR'), 'b') + mid(x + 24, 214, String(yr), 'sm') + mid(x + 24, 236, u ? `$${u}` : '', 'sm'); });
+  svg += T(30, 18, '매출(백만 달러)', 'b') + T(222, 254, '판 칩 하나당 매출', 'sm');
+  cap = '칩 하나당 매출은 전체 매출을 판 개수로 나눈 값이다. 2019년 이전은 개수 자료를 읽지 못해 비웠다.';
+}
+---
+<figure class="dd-fig" aria-label={aria}>
+  <div class="qf-scroll"><svg viewBox={vb} role="img" aria-label={aria} set:html={svg} /></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .dd-fig { margin: 1.8rem 0; padding: 1rem 1rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .dd-fig svg { width: 100%; height: auto; display: block; }
+  .dd-fig .qf-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { .dd-fig svg { min-width: 580px; } }
+  .dd-fig figcaption { margin-top: .6rem; font-size: .84rem; color: var(--ink-2); }
+  .dd-fig .qf-t { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+  .dd-fig .qf-t.b { font-weight: 700; }
+  .dd-fig .qf-t.sm { font-size: 11.5px; fill: var(--ink-2); }
+  .dd-fig .qf-t.hot { font-weight: 700; fill: color-mix(in srgb, #d9730d 82%, var(--ink)); }
+  .dd-fig .qf-t.acc { font-weight: 700; fill: var(--accent); }
+  .dd-fig .qf-box { fill: var(--bg); stroke: var(--ink-3); }
+  .dd-fig .qf-key { fill: var(--accent-soft); stroke: var(--accent); }
+  .dd-fig .qf-hotbox { fill: color-mix(in srgb, #d9730d 22%, var(--bg)); stroke: #d9730d; }
+  .dd-fig .qf-hotf, .dd-fig .qf-pt, .dd-fig .qf-hh { fill: #d9730d; }
+  .dd-fig .qf-pt2, .dd-fig .qf-ha { fill: var(--accent); }
+  .dd-fig .qf-l { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; }
+  .dd-fig .qf-gh { fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .dd-fig .qf-ln { stroke: var(--ink-3); stroke-width: 1.4; }
+  .dd-fig .qf-acc { stroke: var(--accent); stroke-width: 2; }
+  .dd-fig .qf-hot { stroke: #d9730d; stroke-width: 2; }
+  .dd-fig .dd-gray { fill: color-mix(in srgb, var(--ink-3) 32%, var(--bg)); stroke: var(--ink-3); }
+  .dd-fig .dd-dk { fill: color-mix(in srgb, var(--ink-3) 65%, var(--bg)); stroke: var(--ink-3); }
+</style>
