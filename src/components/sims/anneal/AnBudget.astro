@@ -1,0 +1,44 @@
+---
+// 3장: 온도와 시간의 지도. 상처를 고치는 일과 붕소가 퍼지는 일이 다르게 빨라진다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="anbu-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>몇 도에서 몇 초면 고치고도 덜 퍼질까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>온도<output id="anbu-c-out"></output><input id="anbu-c" type="range" min="700" max="1400" step="5" value="900" /></label>
+      <label>뜨거운 시간<output id="anbu-t-out"></output><input id="anbu-t" type="range" min="-5" max="4" step="0.02" value="3.26" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="시간과 온도의 지도. 다 고쳐지는 선과 붕소가 8나노미터 퍼지는 선, 지금 고른 점"><g id="anbu-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>고친 정도 (1이면 다 고침)</span><strong id="anbu-x"></strong></div>
+      <div><span>붕소가 퍼지는 거리</span><strong id="anbu-y"></strong></div>
+      <div><span>이 온도에서 다 고치는 데</span><strong id="anbu-z"></strong></div>
+      <div><span>그때 붕소가 퍼지는 거리</span><strong id="anbu-w"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>온도만 올려 보자. 맨 오른쪽 칸의 거리가 <strong>뜨거울수록 짧아진다.</strong> 고치는 일이 퍼지는 일보다 온도를 더 타서다.</li>
+      <li>"화로"에서 시간만 줄여 보자. 붕소는 덜 퍼지지만 고치지도 못한다. 온도를 함께 올려야 창으로 들어간다.</li>
+      <li>온도를 800℃로 내리고 다 고칠 때까지 기다려 보자. 며칠이 걸리는 사이 붕소가 훨씬 멀리 간다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">고치는 언덕 5전자볼트, 붕소가 퍼지는 언덕 3.46전자볼트로 놓고 1,000℃ 10초를 다 고친 것으로 삼았다. 처음 잠깐 붕소가 유난히 빨리 퍼지는 현상과 붕소의 진하기는 넣지 않았다. 방향을 보는 셈이고 실제 공정의 숫자와는 다르다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx } from '../quant/lib';
+  const kB = 8.617e-5, K = (c: number, e: number) => Math.exp((e / kB) * (1 / 1273.15 - 1 / (c + 273.15))), D = (c: number) => 0.76 * Math.exp(-3.46 / kB / (c + 273.15)), len = (c: number, t: number) => 2 * Math.sqrt(D(c) * t) * 1e7;
+  const sec = (t: number) => (t < 1e-3 ? `${fx(t * 1e6, t < 1e-4 ? 0 : 0)}마이크로초` : t < 1 ? `${fx(t * 1e3, t < 0.01 ? 1 : 0)}밀리초` : t < 100 ? `${fx(t, t < 10 ? 1 : 0)}초` : t < 6000 ? `${fx(t / 60, 0)}분` : t < 172800 ? `${fx(t / 3600, 1)}시간` : `${fx(t / 86400, 0)}일`), nm = (x: number) => `${fx(x, x < 10 ? 1 : 0)}nm`;
+  const base = len(1000, 10);
+  mount('anbu', ['c', 't'], [['화로', [900, 3.26]], ['램프 10초', [1000, 1]], ['램프 1초', [1050, 0]], ['번개', [1300, -3]]], (v, set, draw) => {
+    const t = 10 ** v.t, X = (s: number) => 70 + (Math.log10(s) + 5) * 57, Y = (c: number) => 246 - (c - 700) * 0.31; let g = '';
+    [800, 1000, 1200, 1400].forEach((c) => { g += L(70, Y(c), 583, Y(c)) + T(62, Y(c) + 4, `${c}℃`, '', 'end'); }); ([[1e-5, '0.01밀리초'], [1e-3, '1밀리초'], [0.1, '0.1초'], [10, '10초'], [1000, '17분']] as [number, string][]).forEach(([s, n]) => { g += L(X(s), 246, X(s), 251, 'ax') + T(X(s), 266, n, '', 'middle'); });
+    const ln = (f: (c: number) => number) => { const p: [number, number][] = []; for (let c = 700; c <= 1400; c += 5) { const s = f(c); if (s >= 1e-5 && s <= 1e4) p.push([X(s), Y(c)]); } return p; };
+    g += path(ln((c) => 10 / K(c, 5)), 'l') + path(ln((c) => 10 * (D(1000) / D(c))), 'l2') + L(70, 20, 70, 246, 'ax') + L(70, 246, 583, 246, 'ax');
+    g += T(300, 32, '파란 선 오른쪽: 다 고쳐진다', 'acc') + T(300, 50, `주황 선 왼쪽: 붕소가 ${fx(base, 0)}nm보다 덜 퍼진다`, 'hot') + C(X(t), Y(v.c), 7) + L(X(t), Y(v.c), X(t), 246, 'dash') + T(327, 290, '뜨거운 시간 (한 칸에 백 배)', 'b', 'middle'); draw(g);
+    const h = (K(v.c, 5) * t) / 10, tf = 10 / K(v.c, 5); set('c-out', `${fx(v.c, 0)}℃`); set('t-out', sec(t)); set('x', h >= 100 ? '100 넘음' : h < 0.01 ? '0.01 아래' : fx(h, h < 0.1 ? 2 : 1)); set('y', nm(len(v.c, t))); set('z', sec(tf)); set('w', nm(len(v.c, tf)));
+  });
+</script>

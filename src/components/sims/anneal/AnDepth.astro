@@ -1,0 +1,46 @@
+---
+// 17장: 빛의 길이가 열의 깊이, 드는 힘, 웨이퍼에 걸리는 힘을 함께 정한다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="ande-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>빛을 짧게 하면 열은 어디까지 내려갈까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>빛을 비추는 시간<output id="ande-t-out"></output><input id="ande-t" type="range" min="-7" max="0.5" step="0.02" value="0" /></label>
+      <label>미리 데운 온도<output id="ande-b-out"></output><input id="ande-b" type="range" min="20" max="800" step="10" value="600" /></label>
+      <label>겉의 가장 뜨거운 온도<output id="ande-p-out"></output><input id="ande-p" type="range" min="900" max="1410" step="10" value="1300" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 260" role="img" aria-label="웨이퍼 두께를 따라 내려가며 본 온도"><g id="ande-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>열이 내려간 깊이</span><strong id="ande-d"></strong></div>
+      <div><span>웨이퍼 한 장에 드는 열</span><strong id="ande-e"></strong></div>
+      <div><span>한 번에 비추려면</span><strong id="ande-w"></strong></div>
+      <div><span>겉을 누르는 힘</span><strong id="ande-s"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>시간을 100분의 1로 줄여 보자. 깊이와 열은 10분의 1이 되는데 <strong>한 번에 비추는 힘은 10배</strong>가 된다. 웨이퍼를 나누어 쏘는 까닭이다.</li>
+      <li>"번개"에서 미리 데운 온도를 20℃로 내려 보자. 겉을 누르는 힘이 곱절 가까이 커진다.</li>
+      <li>시간을 1초로 늘리면 뒷면까지 뜨거워진다. 누르는 힘은 사라지지만 뒷면의 배선도 지킬 수 없다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">두께 0.775mm의 300mm 규소, 열이 퍼지는 빠르기 1초에 0.1㎠(뜨거운 규소의 어림)로 놓았다. 깊이는 온도 차이가 5분의 1쯤으로 줄어드는 자리다. 녹는 데 드는 열과 겉에서 되비치는 빛은 넣지 않았다. 누르는 힘은 겉만 뜨거울 때의 값에서 속까지 데워진 몫을 뺀 거친 어림이다.</p>
+</div>
+<script>
+  import { mount, T, L, R, path, fx } from '../quant/lib';
+  const sec = (t: number) => (t < 1e-6 ? `${fx(t * 1e9, 0)}나노초` : t < 1e-3 ? `${fx(t * 1e6, t < 1e-5 ? 1 : 0)}마이크로초` : t < 1 ? `${fx(t * 1e3, t < 0.01 ? 1 : 0)}밀리초` : `${fx(t, 1)}초`), A = 706.86;
+  const pw = (w: number) => (w >= 1e9 ? `${fx(w / 1e9, 1)}GW` : w >= 1e6 ? `${fx(w / 1e6, w < 1e7 ? 1 : 0)}MW` : `${fx(w / 1e3, 0)}kW`);
+  mount('ande', ['t', 'b', 'p'], [['번개 1밀리초', [-3, 600, 1300]], ['램프 1초', [0, 600, 1050]], ['훑는 레이저 0.2밀리초', [-3.7, 400, 1300]], ['펄스 0.16마이크로초', [-6.8, 20, 1410]]], (v, set, draw) => {
+    const t = 10 ** v.t, dt = Math.max(0, v.p - v.b), um = Math.sqrt(0.1 * t) * 1e4, thru = um >= 775, full = 2.33 * 0.9 * 0.0775 * dt, e = Math.min(0.72 * dt * Math.sqrt(t), full), q = full ? 1 - e / full : 0, st = (0.72 * dt * q) / 98;
+    const cp = (z: number) => { if (!dt) return v.b; const x = z / um, y = Math.exp(-1.05 * x - 0.55 * x * x), fl = e / full; return v.b + dt * (fl > 0.999 ? 1 : Math.max(y, 0) * (1 - fl) + fl); };
+    const plot = (x0: number, w: number, max: number, t0: string) => { const X = (z: number) => x0 + (z / max) * w, Y = (c: number) => 200 - (c / 1500) * 165; let g = T(x0 + w / 2, 18, t0, 'b', 'middle'); [0, 500, 1000, 1500].forEach((c) => { g += L(x0, Y(c), x0 + w, Y(c)) + T(x0 - 6, Y(c) + 4, String(c), '', 'end'); }); const p: [number, number][] = []; for (let i = 0; i <= 300; i++) p.push([X((i / 300) * max), Y(cp((i / 300) * max))]); g += path(p, 'l2') + L(x0, 35, x0, 200, 'ax') + L(x0, 200, x0 + w, 200, 'ax'); [0, 0.5, 1].forEach((k) => { const z = max * k; g += T(X(z), 217, z >= 100 || z === 0 ? fx(z, 0) : fx(z, z < 10 ? 1 : 0), '', 'middle'); }); return g; };
+    const zm = Math.min(775, um * 4); draw(plot(56, 236, 775, '웨이퍼 두께 전체') + plot(360, 236, zm, zm >= 775 ? '웨이퍼 두께 전체' : '겉을 크게 보면') + R(56, 35, 236 * Math.min(1, um / 775), 165, 'hotb an-ft') + T(320, 244, '겉에서부터 깊이 (µm), 세로는 온도 (℃)', 'b', 'middle'));
+    set('t-out', sec(t)); set('b-out', `${v.b}℃`); set('p-out', `${fx(v.p, 0)}℃`); set('d', thru ? '뒷면까지' : `${fx(um, um < 10 ? 1 : 0)}µm`); const j = e * A; set('e', j >= 1000 ? `${fx(j / 1000, 1)}kJ` : `${fx(j, 0)}J`); set('w', pw(j / t)); set('s', st < 0.05 ? '거의 없음' : `1㎠에 ${fx(st, 1)}톤`);
+  });
+</script>
+<style is:global>
+  .qts .an-ft { fill-opacity: .35; stroke: none; }
+</style>

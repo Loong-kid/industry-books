@@ -1,0 +1,45 @@
+---
+// 40장: 화로와 램프가 갈리는 시간. 백 장이 나누는 긴 시간과 한 장이 독차지하는 짧은 시간.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="anba-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>백 장을 오래, 한 장을 잠깐, 어느 쪽이 쌀까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>뜨겁게 머무는 시간<output id="anba-t-out"></output><input id="anba-t" type="range" min="0" max="4.2" step="0.02" value="0" /></label>
+      <label>화로에 한 번에 넣는 장수<output id="anba-n-out"></output><input id="anba-n" type="range" min="25" max="150" step="5" value="100" /></label>
+      <label>화로를 채우고 올리고 식히는 시간<output id="anba-o-out"></output><input id="anba-o" type="range" min="1" max="8" step="0.5" value="4" /></label>
+      <label>램프 기계의 값<output id="anba-p-out"></output><input id="anba-p" type="range" min="20" max="90" step="0.5" value="43.5" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="머무는 시간에 따른 화로와 램프의 한 장 값. 두 선이 만나는 곳이 갈리는 점이다"><g id="anba-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>화로로 한 장</span><strong id="anba-a"></strong></div>
+      <div><span>램프로 한 장</span><strong id="anba-b"></strong></div>
+      <div><span>갈리는 시간</span><strong id="anba-x"></strong></div>
+      <div><span>화로가 한 번 망치면</span><strong id="anba-l"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"스파이크"에서 머무는 시간을 천천히 늘려 보자. 램프의 선은 가파르게, 화로의 선은 <strong>거의 눕다시피</strong> 오른다.</li>
+      <li>화로에 넣는 장수를 25장으로 줄여 보자. 망쳤을 때 잃는 돈은 4분의 1이 되지만 갈리는 시간이 훌쩍 뒤로 밀린다.</li>
+      <li>화로의 준비 시간을 줄여 보자. 화로 회사가 빨리 데우고 빨리 식히는 기계에 매달린 까닭이 보인다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">화로 29억 원, 램프 기계는 방 둘, 넣고 빼고 오르내리는 데 방마다 61초로 놓았다. 5년 동안 85%를 돌리고 수리는 한 해에 기계값의 5%다. 전기와 기체는 40장의 값을 시간에 맞추어 늘렸다. 웨이퍼 한 장은 1,500만 원이다. 모두 이 책의 어림이다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx } from '../quant/lib';
+  const won = (x: number) => (x >= 1e8 ? `${fx(x / 1e8, 1)}억 원` : x >= 1e4 ? `${fx(x / 1e4, 1)}만 원` : `${fx(Math.round(x / 10) * 10, 0)}원`), sec = (t: number) => (t < 100 ? `${fx(t, 0)}초` : t < 5940 ? `${fx(t / 60, 1)}분` : `${fx(t / 3600, 1)}시간`);
+  const hr = (P: number) => P / (5 * 8760 * 0.85) + (P * 0.05) / (8760 * 0.85), fu = (t: number, n: number, o: number) => ((hr(29e8) + 4800) * (o + t / 3600)) / n, la = (t: number, p: number) => ((hr(p * 1e8) + 13900) * (61 + t)) / 3600 / 2;
+  mount('anba', ['t', 'n', 'o', 'p'], [['스파이크', [0, 100, 4, 43.5]], ['1분', [1.78, 100, 4, 43.5]], ['30분', [3.26, 100, 4, 43.5]], ['작은 화로 25장', [0, 25, 2, 43.5]]], (v, set, draw) => {
+    const t = 10 ** v.t, X = (s: number) => 70 + Math.log10(s) * 120, Y = (w: number) => 226 - (Math.log10(Math.min(1e6, Math.max(300, w))) - 2.477) * 56; let g = '';
+    ([[1000, '천 원'], [1e4, '1만 원'], [1e5, '10만 원'], [1e6, '100만 원']] as [number, string][]).forEach(([w, n]) => { g += L(70, Y(w), 580, Y(w)) + T(62, Y(w) + 4, n, '', 'end'); }); ([[1, '1초'], [10, '10초'], [60, '1분'], [600, '10분'], [3600, '1시간'], [14400, '4시간']] as [number, string][]).forEach(([s, n]) => { g += L(X(s), 226, X(s), 231, 'ax') + T(X(s), 246, n, '', 'middle'); });
+    const ln = (f: (s: number) => number) => { const p: [number, number][] = []; for (let q = 0; q <= 4.2; q += 0.05) p.push([X(10 ** q), Y(f(10 ** q))]); return p; }; const F = (s: number) => fu(s, v.n, v.o), M = (s: number) => la(s, v.p);
+    let x = 0; for (let q = 0; q <= 4.6; q += 0.002) if (M(10 ** q) >= F(10 ** q)) { x = 10 ** q; break; }
+    g += L(70, 14, 70, 226, 'ax') + L(70, 226, 580, 226, 'ax') + path(ln(F), 'l') + path(ln(M), 'l2') + L(X(t), 24, X(t), 226, 'dash') + C(X(t), Y(F(t)), 5, 'dot2') + C(X(t), Y(M(t)), 5) + T(574, Y(F(15800)) + 18, '화로', 'acc', 'end') + T(X(2600), Y(M(2600)) - 10, '램프', 'hot', 'end') + T(325, 264, '뜨겁게 머무는 시간', 'b', 'middle'); draw(g);
+    set('t-out', sec(t)); set('n-out', `${v.n}장`); set('o-out', `${v.o}시간`); set('p-out', `${fx(v.p, 1)}억 원`); set('a', won(F(t))); set('b', won(M(t))); set('x', x <= 1 ? '언제나 화로가 싸다' : x ? sec(x) : '언제나 램프가 싸다'); set('l', `${won(v.n * 1.5e7)}`);
+  });
+</script>
