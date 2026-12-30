@@ -7,7 +7,7 @@
     <div class="sim-controls">
       <label>스위치 칩의 크기<output id="ncl-c-o"></output><input id="ncl-c" type="range" min="0" max="7" step="1" value="5" /></label>
       <label>문 하나의 속도<output id="ncl-p-o"></output><input id="ncl-p" type="range" min="0" max="4" step="1" value="4" /></label>
-      <label>이을 GPU의 수(하나에 800기가비트)<output id="ncl-n-o"></output><input id="ncl-n" type="range" min="2" max="6" step="0.05" value="5" /></label>
+      <label>이을 GPU의 수(하나에 800기가비트)<output id="ncl-n-o"></output><input id="ncl-n" type="range" min="3" max="6" step="0.05" value="5" /></label>
     </div>
     <svg viewBox="0 0 620 220" role="img" aria-label="층수에 따라 이을 수 있는 최대 수"><g id="ncl-d"></g></svg>
     <div class="sim-out">
@@ -25,7 +25,7 @@
       <li>칩을 0.64테라비트(2010년)로 내리면 100기가 문이 여섯 개뿐이라 아무리 쌓아도 이을 수 없다고 나온다. 그때는 10기가 문을 썼다(7장).</li>
     </ol>
   </div>
-  <p class="sim-assume">막힘없는 클로 그물로 셈했다. 최대 수 = 2 × (문 ÷ 2)의 층수 제곱, 스위치 칩 = 평면 수 × GPU 수 × (2 × 층수 − 1) ÷ 문의 수. 트랜시버는 800기가비트 기준으로 모든 선의 양 끝에 하나씩 셌다. 실제로는 첫 칸을 구리로 잇거나 위층을 덜 까는 일이 많다.</p>
+  <p class="sim-assume">막힘없는 클로 그물에서 모든 문을 남김없이 쓴다고 보고 셈한 어림값이다. 최대 수 = 2 × (문 ÷ 2)의 층수 제곱, 스위치 칩 = 평면 수 × GPU 수 × (2 × 층수 − 1) ÷ 문의 수. 트랜시버는 800기가비트 기준으로 모든 선의 양 끝에 하나씩 셌다. 실제로는 첫 칸을 구리로 잇거나 위층을 덜 까는 일이 많다.</p>
 </div>
 <style is:global>
   #ncl-sim svg { width: 100%; height: auto; }
