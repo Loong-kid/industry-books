@@ -1,6 +1,6 @@
 ---
 // GPU의 역사의 그림. 파랑 = 기준, 주황 = 눈여겨볼 곳, 회색 = 배경. 색만으로 가르지 않고 글자를 함께 단다.
-interface Props { mode: 'cells' | 'trip' | 'sum' | 'sparse' | 'float' | 'gaps' | 'formats' }
+interface Props { mode: 'cells' | 'trip' | 'sum' | 'sparse' | 'float' | 'gaps' | 'formats' | 'accum' | 'reproj' | 'jitter' | 'between' }
 const { mode } = Astro.props;
 const f = (x: number) => (Math.round(x * 10) / 10).toString();
 const R = (x: number, y: number, w: number, h: number, c: string, rx = 4) => `<rect class="${c}" x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${rx}"/>`;
@@ -70,6 +70,45 @@ if (mode === 'cells') {
     if (m < 7) svg += T(x + (1 + e + m) * w + 10, y + 19, `지수 ${e}칸, 가수 ${m}칸`, 'sm', 'start'); });
   svg += T(66, 22, '부호 1칸', 'sm', 'start') + T(66 + w * 6.5 + 22, 22, '지수', 'hott') + T(66 + w * 38, 22, '가수', 'b');
   cap = '막대 길이가 비트 수다. BF16과 FP16은 길이가 같고 나누는 자리만 다르다. BF16은 지수가 길어 범위가 넓고, FP16은 가수가 길어 촘촘하다.';
+} else if (mode === 'accum') {
+  vb = '0 0 640 250'; aria = '점 하나의 밝기를 장면마다 광선 하나로 어림한 값은 위아래로 크게 흔들리지만, 앞 장면까지 모은 평균은 장면이 쌓일수록 참값 50에 다가간다';
+  const X = (i: number) => 62 + i * 14.6, Y = (v: number) => 206 - v * 1.7, N = 32; let s = 2495, sum = 0; const P: [number, number][] = [];
+  for (let i = 0; i < N; i++) { s = (s * 16807) % 2147483647; const v = i < 4 ? [80, 20, 65, 35][i] : 4 + (s / 2147483647) * 92; sum += v; P.push([v, sum / (i + 1)]); }
+  [0, 50, 100].forEach((v) => { svg += T(50, Y(v) + 4, String(v), 'sm', 'end') + (v === 50 ? '' : `<line class="gr" x1="56" y1="${f(Y(v))}" x2="${f(X(N - 1) + 8)}" y2="${f(Y(v))}"/>`); });
+  svg += `<line class="hl" stroke-dasharray="7 5" x1="56" y1="${f(Y(50))}" x2="${f(X(N - 1) + 8)}" y2="${f(Y(50))}"/>`;
+  svg += P.map(([v], i) => `<circle class="ring" cx="${f(X(i))}" cy="${f(Y(v))}" r="4"/>`).join('') + `<polyline class="ln" points="${P.map(([, m], i) => `${f(X(i))},${f(Y(m))}`).join(' ')}"/>`;
+  const L = 528; svg += `<circle class="ring" cx="${L + 8}" cy="62" r="4"/>` + T(L + 20, 66, '이번 광선의 답', 'sm', 'start') + `<line class="ln" x1="${L}" y1="90" x2="${L + 16}" y2="90"/>` + T(L + 20, 94, '모은 평균', 'b', 'start') + `<line class="hl" stroke-dasharray="5 3" x1="${L}" y1="118" x2="${L + 16}" y2="118"/>` + T(L + 20, 122, '참값', 'hott', 'start');
+  svg += T(14, 20, '점 하나의 밝기', 'sm', 'start'); [1, 4, 8, 16, 24, 32].forEach((n) => { svg += T(X(n - 1), 226, String(n), 'sm'); }); svg += T(X(15.5), 245, '모은 장면 수', 'sm');
+  cap = '이 책이 지어낸 수로 셈했다(앞의 넷은 표와 같다). 장면마다 광선은 하나뿐이고, 답은 끝까지 흔들린다. 화면에 내보내는 것은 파란 선이다.';
+} else if (mode === 'reproj') {
+  vb = '0 0 640 250'; aria = '공이 왼쪽에서 오른쪽으로 움직인 두 장면. 이번 장면의 공 위의 점은 앞 장면의 공 위로 되돌아가 평균을 가져오고, 공이 비켜나 드러난 벽의 점은 앞 장면에서 공에 가려 있어 가져올 것이 없다';
+  const F = (x: number, t: string, b: number) => T(x + 145, 22, t, 'b') + R(x, 32, 290, 150, 'cell', 6) + `<line class="ax" x1="${x}" y1="150" x2="${x + 290}" y2="150"/><circle class="key" cx="${x + b}" cy="116" r="34"/>`;
+  svg += F(12, '앞 장면', 92) + F(338, '이번 장면', 172);
+  svg += `<circle class="dot" cx="116" cy="100" r="5"/><circle class="dot" cx="522" cy="100" r="5"/>` + `<path class="al" fill="none" d="M514 94 C 430 40 210 40 126 92"/><path class="af" d="M122 95 L133 82 L137 94 Z"/>` + T(320, 22, '움직임 벡터를 따라 되돌아간다', 'b');
+  svg += `<path class="hl" d="M414 106 l12 12 m0 -12 l-12 12"/><path class="hl" d="M88 106 l12 12 m0 -12 l-12 12"/>` + `<path class="hl" fill="none" stroke-dasharray="6 4" d="M420 128 C 400 176 380 190 372 198"/>`;
+  svg += T(12, 204, '● 공 위의 점', 'b', 'start') + T(12, 222, '앞 장면의 공 위로 가서', 'sm', 'start') + T(12, 238, '모아 둔 평균을 가져온다', 'sm', 'start');
+  svg += T(338, 214, '× 방금 드러난 벽', 'hott', 'start') + T(338, 232, '앞 장면에서는 공에 가려 있었다. 모아 둔 답이 없어 새로 모은다', 'sm', 'start');
+  cap = '화면의 같은 자리를 평균하면 ×에서 공의 색과 벽의 색이 섞인다. 그래서 자리가 아니라 물건을 따라간다.';
+} else if (mode === 'jitter') {
+  vb = '0 0 640 226'; aria = '큰 화면의 점 네 개를 작은 화면의 점 하나가 맡는다. 네 장면이 저마다 왼쪽 위, 오른쪽 아래, 오른쪽 위, 왼쪽 아래를 재고, 네 장을 모으면 열여섯 칸이 모두 찬다';
+  const O = [[0, 0], [1, 1], [1, 0], [0, 1]], c = 22, P = (x: number, y: number, on: (i: number, j: number) => number) => { let q = ''; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const k = on(i, j); q += R(x + i * c, y + j * c, c, c, k ? 'key' : 'cell', 0) + (k ? T(x + i * c + c / 2, y + j * c + 16, String(k), 'b') : ''); } for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) q += `<rect class="thick" x="${x + i * 2 * c}" y="${y + j * 2 * c}" width="${2 * c}" height="${2 * c}"/>`; return q; };
+  O.forEach(([a, b], k) => { const x = 12 + k * 112; svg += T(x + 44, 24, `${k + 1}번째 장면`, 'b') + P(x, 36, (i, j) => (i % 2 === a && j % 2 === b ? k + 1 : 0)) + T(x + 44, 144, ['왼쪽 위', '오른쪽 아래', '오른쪽 위', '왼쪽 아래'][k] + '를 잰다', 'sm') + (k < 3 ? T(x + 100, 86, '+', 'b') : ''); });
+  svg += arrow(454, 80, 502, 80, true) + T(568, 24, '모은 그림', 'hott') + P(524, 36, (i, j) => O.findIndex(([a, b]) => a === i % 2 && b === j % 2) + 1) + T(568, 144, '빈칸이 없다', 'sm');
+  svg += `<rect class="thick" x="14" y="168" width="22" height="22"/>` + T(46, 184, '굵은 네모 = 작게 그린 화면의 점 하나. 장면마다 그 안의 한 자리만 색을 잰다', '', 'start') + R(18, 201, 14, 14, 'cell', 0) + T(46, 213, '작은 칸 = 큰 화면의 점 하나. 숫자는 몇 번째 장면에서 쟀는지', '', 'start');
+  cap = '장면마다 그린 점은 네 개로 똑같다. 재는 자리를 옮겼을 뿐이다. 이해하기 쉽게 네 자리만 돌아가며 재는 것으로 그렸다.';
+} else if (mode === 'between') {
+  vb = '0 0 640 384'; aria = '위: 장면 A에서 100번째, B에서 140번째에 있는 공을 사이 그림에서는 120번째에 놓고 두 장면에서 색을 가져온다. 아래: B를 다 그린 뒤 사이 그림을 먼저 보여 주므로 B는 8.3밀리초 늦게 나온다';
+  const F = (x: number, t: string, b: number, n: string, h = false) => T(x + 92, 20, t, h ? 'hott' : 'b') + R(x, 30, 184, 92, h ? 'hot' : 'cell', 6) + [40, 92, 144].map((q) => `<line class="gr" x1="${x + q}" y1="31" x2="${x + q}" y2="121"/>`).join('') + `<circle class="key" cx="${x + b}" cy="74" r="20"/>` + T(x + b, 79, '공', 'b') + T(x + b, 114, n, 'sm');
+  svg += F(12, '그린 장면 A', 40, '100번째') + F(228, '만든 그림', 92, '120번째', true) + F(444, '그린 장면 B', 144, '140번째');
+  svg += arrow(76, 74, 292, 74, true) + arrow(564, 74, 348, 74, true) + T(212, 142, 'A의 100번째에서 색을 가져오고', 'sm') + T(428, 142, 'B의 140번째에서도 가져와 섞는다', 'sm');
+  const X = (t: number) => 120 + t * 9.6, w = 72, D = 16.667;
+  svg += `<line class="ax" x1="12" y1="166" x2="628" y2="166"/>` + T(12, 190, '1초에 60장을 그리고 사이에 한 장씩 끼울 때', 'b', 'start');
+  svg += T(12, 226, 'GPU가 다 그린', 'sm', 'start') + T(12, 241, '순간', 'sm', 'start') + T(12, 300, '화면에', 'sm', 'start') + T(12, 315, '나온 순간', 'sm', 'start');
+  ['A', 'B', 'C'].forEach((n, i) => { svg += R(X(i * D), 210, w, 34, 'key') + T(X(i * D) + w / 2, 232, n, 'b'); });
+  (['A', '사이', 'B', '사이', 'C'] as const).forEach((n, i) => { const x = X((i + 1) * D / 2); svg += R(x, 288, w, 34, n === '사이' ? 'hot' : 'key') + T(x + w / 2, 310, n, n === '사이' ? 'hott' : 'b'); });
+  svg += arrow(X(D) + 6, 246, X(1.5 * D) + 6, 284, true) + T(X(1.5 * D) + 2, 264, 'B는 8.3밀리초 기다린다', 'hott', 'start');
+  svg += `<line class="ax" x1="${X(0)}" y1="338" x2="${X(2.5 * D) + w}" y2="338"/>`; [0, 1, 2, 3, 4, 5].forEach((i) => { const x = X(i * D * 0.5); svg += `<line class="tk" x1="${f(x)}" y1="334" x2="${f(x)}" y2="342"/>` + T(x, 358, (i * D * 0.5).toFixed(1).replace('.0', ''), 'sm'); }); svg += T(X(2.5 * D) + w, 376, '밀리초', 'sm', 'end');
+  cap = '위는 한 점이 색을 가져오는 길, 아래는 내보내는 순서다. 보이는 장수는 두 배가 되지만 B는 끼워 넣지 않을 때보다 늦게 나온다. 사이 그림을 만드는 시간은 뺐다.';
 } else {
   vb = '0 0 640 236'; aria = '숫자 백만 개의 합을 구하는 세 번의 줄이기. 백만 개가 3,907개, 16개, 1개로 준다';
   const S: [string, string][] = [['1,000,000개', '처음 숫자'], ['3,907개', '블록마다 합 하나'], ['16개', '그 합들을 다시 묶는다'], ['1개', '전체의 합']], w = [148, 128, 128, 88]; let x = 8;
@@ -101,6 +140,7 @@ if (mode === 'cells') {
   .gpfig .sg { fill: var(--surface-2); stroke: var(--ink-3); stroke-width: 1.4; }
   .gpfig .ax { stroke: var(--ink-2); stroke-width: 1.4; } .gpfig .tk { stroke: var(--ink); stroke-width: 1.3; }
   .gpfig .dot { fill: var(--accent); }
+  .gpfig .gr { stroke: var(--line); stroke-width: 1; } .gpfig .ln { fill: none; stroke: var(--accent); stroke-width: 2.6; } .gpfig .ring { fill: var(--surface); stroke: var(--ink-3); stroke-width: 1.5; } .gpfig .thick { fill: none; stroke: var(--ink); stroke-width: 2; }
   .gpfig .al { stroke: var(--accent); stroke-width: 2; } .gpfig .af { fill: var(--accent); }
   .gpfig .hl { stroke: #d9730d; stroke-width: 2; } .gpfig .hf { fill: #d9730d; }
   .gpfig figcaption { margin-top: .6rem; font-size: .84rem; color: var(--ink-2); }
