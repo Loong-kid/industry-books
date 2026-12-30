@@ -8,15 +8,17 @@ import gpu from '../../data/specs/gpu.json';
 import gpuai from '../../data/specs/gpuai.json';
 import dram from '../../data/specs/dram.json';
 import hbm from '../../data/specs/hbm.json';
+import sw from '../../data/specs/switch.json';
 const base = import.meta.env.BASE_URL;
 const tabs = [
   { id: 'cpu', label: 'CPU', n: cpu.rows.length },
   { id: 'gpu', label: 'GPU', n: gpu.rows.length + gpuai.rows.length },
   { id: 'dram', label: 'D램', n: dram.rows.length },
   { id: 'hbm', label: 'HBM', n: hbm.rows.length },
+  { id: 'switch', label: '스위치', n: sw.rows.length },
 ];
 ---
-<Base title="반도체 제품 리스트 — 리서치 서가" description="CPU와 GPU, AI 가속기, D램과 HBM 제품을 회사마다 사양 · 공정 · 패키지로 견주는 비교표" crumbs={[{ href: `${base}chips/`, text: '반도체 제품 리스트' }]}>
+<Base title="반도체 제품 리스트 — 리서치 서가" description="CPU와 GPU, AI 가속기, D램과 HBM, 네트워크 스위치 칩을 회사마다 사양 · 공정 · 패키지로 견주는 비교표" crumbs={[{ href: `${base}chips/`, text: '반도체 제품 리스트' }]}>
   <main class="shelf chips">
     <h1>반도체 제품 리스트</h1>
     <p class="intro">책마다 부록에 있던 제품 비교표를 한곳에 모았다. 탭을 골라 이름이나 설계로 찾고, 제목을 눌러 줄을 세운다. 이름을 누르면 전체 사양이 나온다. "실물 사진"이 있는 표에서는 그것을 눌러 사진이 있는 제품만 모아 본다. "패키지"에서는 칩을 담은 포장의 종류로 거른다.</p>
@@ -57,6 +59,13 @@ const tabs = [
       <SpecTable data="hbm" label="HBM 비교표" />
       <p class="chip-more">왜 쌓았고 어떻게 붙였는지는 <a href={`${base}dram/stack/`}>「D램과 HBM의 역사」의 HBM 장들</a>에, 읽는 법과 출처는 <a href={`${base}dram/specs/`}>부록 E</a>에 있다.</p>
     </section>
+
+    <section role="tabpanel" id="panel-switch" aria-labelledby="tab-switch" class="chip-panel">
+      <h2>스위치 칩</h2>
+      <p>서버와 서버, GPU와 GPU 사이에서 데이터를 받아 맞는 문으로 내보내는 칩이다. 이더넷, 인피니밴드, 엔비디아의 NVLink, 한 서버 안의 PCIe 스위치까지 함께 넣었다. 회사마다 나르는 양을 다르게 센다. 이더넷 회사는 들어오는 양만 세고, 인피니밴드와 NVLink는 들어오고 나가는 양을 더해 적는다. 그래서 <b>"한 방향" 열은 모두 한쪽으로 가는 양으로 맞췄고</b>, 다르게 센 값은 "회사가 적은 값"에 그대로 두었다.</p>
+      <SpecTable data="switch" label="스위치 칩 비교표" />
+      <p class="chip-more">"종류"의 깊은 버퍼는 칩 밖에 D램이나 HBM을 달아 많이 쌓아 둘 수 있는 라우터용이다. 왜 갈래가 나뉘는지는 <a href={`${base}network/switchchip/`}>「네트워크 칩」 3장</a>에, 회사들의 역사는 <a href={`${base}network/tomahawk/`}>8장</a> 앞뒤에 있다.</p>
+    </section>
   </main>
   <style is:global>
     .chips h2 { font-size: 1.2rem; margin: 2.2rem 0 .4rem; }
@@ -65,11 +74,11 @@ const tabs = [
     .chip-tabs { display: flex; gap: .3rem; margin-top: 2rem; border-bottom: 1px solid var(--line); }
     .chip-tabs button { padding: .7rem 1.4rem; margin-bottom: -1px; font: inherit; font-size: 1.05rem; font-weight: 700; color: var(--ink-3); background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer; }
     .chip-tabs button { white-space: nowrap; }
-    @media (max-width: 640px) { .chip-tabs { gap: 0; } .chip-tabs button { flex: 1 1 auto; padding: .7rem .3rem; font-size: 1rem; } }
     .chip-tabs button span { margin-left: .45rem; font-size: .8rem; font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums; }
     .chip-tabs button:hover { color: var(--ink); }
     .chip-tabs button[aria-selected='true'] { color: var(--accent); border-bottom-color: var(--accent); }
     .chip-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    @media (max-width: 640px) { .chip-tabs { gap: 0; } .chip-tabs button { flex: 1 1 auto; padding: .5rem .2rem; font-size: 1rem; } .chip-tabs button span { display: block; margin-left: 0; } }
   </style>
   <script is:inline>
     // 자바스크립트가 꺼져 있으면 묶음이 그대로 이어져 보인다
