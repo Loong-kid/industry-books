@@ -1,0 +1,42 @@
+---
+// 3장: 흠의 밀도, 칩의 넓이, 뭉침과 수율.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="mtyd-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>칩이 클수록 얼마나 불리할까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>1cm²에 떨어진 흠<output id="mtyd-d-out"></output><input id="mtyd-d" type="range" min="0.02" max="1" step="0.02" value="0.1" /></label>
+      <label>칩의 넓이<output id="mtyd-a-out"></output><input id="mtyd-a" type="range" min="0.2" max="8" step="0.2" value="8" /></label>
+      <label>뭉침의 수 α(작을수록 뭉친다)<output id="mtyd-k-out"></output><input id="mtyd-k" type="range" min="0.3" max="7" step="0.1" value="2" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 칩의 넓이, 세로는 수율. 뭉친 흠의 선이 흩어진 흠의 선보다 늘 위에 있다"><g id="mtyd-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>고르게 흩어졌다면</span><strong id="mtyd-p"></strong></div>
+      <div><span>뭉쳤다면</span><strong id="mtyd-n"></strong></div>
+      <div><span>뭉친 덕에 더 건진 몫</span><strong id="mtyd-g"></strong></div>
+      <div><span>흠이 절반으로 줄면(뭉침)</span><strong id="mtyd-h"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"큰 AI 칩"에서 두 선이 벌어진 폭을 보자. 뭉침이 큰 칩을 살린다.</li>
+      <li>"손톱만 한 칩"으로 바꾸면 두 선이 거의 겹친다. <strong>작은 칩은 흠이 어떻게 떨어지든 크게 상관없다.</strong></li>
+      <li>"흠이 많은 새 공정"에서 칩의 넓이를 줄여 보자. 새 공정에서 작은 칩부터 만드는 까닭이 보인다.</li>
+      <li>α를 7까지 올려 보자. 두 선이 붙는다. 고르게 흩어진 경우에 가까워지기 때문이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">흩어진 경우는 푸아송 식, 뭉친 경우는 음이항 식이다. 흠은 모두 칩을 죽이는 것으로 셈했다. 웨이퍼 가장자리에서 잘리는 칩은 넣지 않았다.</p>
+</div>
+<script>
+  import { mount, T, L, R, C, path, fx, pct, cdf } from '../quant/lib';
+  mount('mtyd', ['d', 'a', 'k'], [['큰 AI 칩', [0.1, 8, 2]], ['손톱만 한 칩', [0.1, 1, 2]], ['흠이 많은 새 공정', [0.5, 6, 2]]], (v, set, draw) => {
+    const P = (a: number, d = v.d) => 100 * Math.exp(-a * d), N = (a: number, d = v.d) => 100 * (1 + (a * d) / v.k) ** -v.k, X = (a: number) => 60 + a * 58, Y = (y: number) => 250 - y * 2.2;
+    let s = ''; [0, 25, 50, 75, 100].forEach((y) => { s += L(60, Y(y), 524, Y(y), y ? 'gr' : 'ax') + T(54, Y(y) + 4, `${y}%`, '', 'end'); }); [0, 2, 4, 6, 8].forEach((a) => { s += T(X(a), 268, `${a}cm²`, '', 'middle'); });
+    const line = (g: (a: number) => number) => { const p: [number, number][] = []; for (let a = 0; a <= 8.01; a += 0.1) p.push([X(a), Y(g(a))]); return p; }, p = P(v.a), n = N(v.a), gap = Math.max(16, Y(P(8)) - Y(N(8)));
+    s += path(line(P), 'l') + path(line(N), 'l2') + L(X(v.a), 28, X(v.a), 250, 'dash') + C(X(v.a), Y(p), 6).replace('/>', ' style="fill:var(--accent)"/>') + C(X(v.a), Y(n), 6) + T(532, Y(N(8)) + 4, '뭉쳤다', 'hot') + T(532, Y(N(8)) + 4 + gap, '흩어졌다', 'acc') + T(292, 292, '칩의 넓이', '', 'middle'); draw(s);
+    set('d-out', `${fx(v.d, 2)}개`); set('a-out', `${fx(v.a, 1)}cm²`); set('k-out', fx(v.k, 1)); set('p', pct(p, 0)); set('n', pct(n, 0)); set('g', `${fx(n - p, 0)}%포인트`); set('h', pct(N(v.a, v.d / 2), 0));
+  });
+</script>

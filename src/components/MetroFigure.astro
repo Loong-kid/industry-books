@@ -1,0 +1,206 @@
+---
+// 계측과 검사 장비의 역사의 그림. 파랑 = 바탕 · 유리 · 빛, 주황 = 흠과 눈여겨볼 곳, 회색 = 배경. 크기는 뜻을 보이려고 과장했다.
+type M = 'loop' | 'cluster' | 'chart' | 'probe' | 'ellipse' | 'grating' | 'compare' | 'fields' | 'sixth' | 'line' | 'vcontrast' | 'beams' | 'boxes' | 'phase' | 'cliff' | 'deep' | 'prints' | 'delay' | 'share' | 'levers';
+interface Props { mode: M }
+const { mode } = Astro.props;
+const f = (x: number) => (Math.round(x * 10) / 10).toString();
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 0) => `<rect class="${c}" x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${rx}"/>`;
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="qf-t ${c}" x="${f(x)}" y="${f(y)}" text-anchor="${a}">${t}</text>`;
+const L = (a: number, b: number, c: number, d: number, k = 'qf-ln') => `<line class="${k}" x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(d)}"/>`;
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+const poly = (p: [number, number][], c: string, z = true) => P('M' + p.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L') + (z ? ' Z' : ''), c);
+const C = (x: number, y: number, r: number, c = 'qf-pt') => `<circle class="${c}" cx="${f(x)}" cy="${f(y)}" r="${f(r)}"/>`;
+const arrow = (x1: number, y1: number, x2: number, y2: number, hot = false) => {
+  const a = Math.atan2(y2 - y1, x2 - x1), q = (s: number) => `${f(x2 - 8 * Math.cos(a + 0.42 * s))} ${f(y2 - 8 * Math.sin(a + 0.42 * s))}`;
+  return L(x1, y1, x2, y2, hot ? 'qf-hot' : 'qf-acc') + P(`M${f(x2)} ${f(y2)} L${q(1)} L${q(-1)} Z`, hot ? 'qf-hh' : 'qf-ha');
+};
+const mid = (x: number, y: number, t: string, c = '') => T(x, y, t, c, 'middle');
+let svg = '', vb = '0 0 640 240', aria = '', cap = '';
+const wafer = (x: number, y: number, r: number) => C(x, y, r, 'et-nit');
+if (mode === 'loop') {
+  vb = '0 0 640 262'; aria = '증착, 노광, 식각이 도는 고리의 가운데에서 계측과 검사가 결과를 보고 어긋남을 알려 준다';
+  ([[320, 44, '증착', '쌓는다'], [548, 206, '노광', '찍는다'], [92, 206, '식각', '깎는다']] as [number, number, string, string][]).forEach(([x, y, a, b]) => { svg += R(x - 62, y - 28, 124, 56, 'qf-key', 8) + mid(x, y - 4, a, 'b') + mid(x, y + 15, b, 'sm'); });
+  svg += arrow(388, 52, 536, 170) + arrow(480, 218, 162, 218) + arrow(104, 170, 252, 52);
+  svg += R(236, 112, 168, 64, 'qf-hotbox', 8) + mid(320, 138, '계측과 검사', 'hot') + mid(320, 159, '보고 알려 준다', 'sm') + arrow(320, 108, 320, 78, true) + arrow(408, 160, 480, 188, true) + arrow(232, 160, 160, 188, true) + mid(320, 246, '파랑: 웨이퍼가 가는 길, 주황: 알려 주는 길', 'sm');
+  cap = '실제로는 이 고리를 층마다 수십 번 돈다. 씻기와 갈아 내기 같은 걸음은 뺐다.';
+} else if (mode === 'cluster') {
+  vb = '0 0 640 262'; aria = '흠 스물네 개가 흩어진 웨이퍼는 칩 열아홉 개를 잃고 뭉친 웨이퍼는 아홉 개를 잃는다';
+  const s = 23, dies: [number, number][] = []; for (let r = -4; r < 4; r++) for (let c = -4; c < 4; c++) if (Math.max(Math.hypot(c, r), Math.hypot(c + 1, r), Math.hypot(c, r + 1), Math.hypot(c + 1, r + 1)) <= 4.5) dies.push([c, r]);
+  const at = (c: number, r: number) => dies.findIndex((d) => d[0] === c && d[1] === r);
+  const spread: [number, number, number][] = [[-3, -3, 1], [0, -4, 2], [2, -3, 1], [-1, -3, 1], [-4, -1, 1], [-2, -2, 2], [1, -2, 1], [3, -1, 1], [-3, 0, 1], [-1, -1, 1], [0, 0, 2], [2, 0, 1], [-4, 1, 1], [-2, 1, 1], [1, 1, 2], [3, 1, 1], [-1, 2, 2], [1, 3, 1], [-3, 2, 1]];
+  const clump: [number, number, number][] = [[1, -2, 3], [2, -2, 2], [0, -1, 2], [1, -1, 5], [2, -1, 4], [1, 0, 3], [2, 0, 3], [-3, 1, 1], [-1, 2, 1]];
+  ([[160, spread, '흩어졌다'], [480, clump, '뭉쳤다']] as [number, [number, number, number][], string][]).forEach(([x, set, t]) => {
+    if (set.reduce((a, d) => a + d[2], 0) !== 24 || set.some((d) => at(d[0], d[1]) < 0)) throw new Error('cluster');
+    svg += mid(x, 18, `${t}: 흠 24개`, 'b') + wafer(x, 134, 107); dies.forEach(([c, r]) => { const h = set.find((d) => d[0] === c && d[1] === r); svg += R(x + c * s + 1, 134 + r * s + 1, s - 2, s - 2, h ? 'qf-hotbox' : 'qf-key'); if (h) for (let k = 0; k < h[2]; k++) svg += C(x + c * s + [11.5, 6.5, 16.5, 7, 16][k], 134 + r * s + [11.5, 6.5, 16.5, 17, 6][k], 2.3, 'qf-pt'); });
+    svg += mid(x, 258, `죽은 칩 ${set.length}개 / ${dies.length}개`, 'hot');
+  });
+  cap = '점은 흠, 주황 칸은 흠이 하나라도 있는 칩이다. 흠의 수가 같아도 뭉치면 칩을 덜 잃는다.';
+} else if (mode === 'chart') {
+  vb = '0 0 640 222'; aria = '가운데 선과 위아래 한계선 사이를 오르내리던 점이 마지막에 위쪽 한계선을 넘는다';
+  const v = [0.2, -0.5, 0.9, -1.2, 0.4, 1.4, -0.3, -1.7, 0.6, 1.1, -0.8, 0.1, 1.5, -0.4, 0.7, 1.9, 2.2, 3.7], X = (i: number) => 70 + i * 26, Y = (z: number) => 112 - z * 22;
+  svg += L(50, Y(3), 540, Y(3), 'qf-hot') + L(50, Y(0), 540, Y(0)) + L(50, Y(-3), 540, Y(-3), 'qf-hot') + T(548, Y(3) + 4, '위 한계선', 'hot') + T(548, Y(0) + 4, '가운데 선', 'b') + T(548, Y(-3) + 4, '아래 한계선', 'hot');
+  svg += poly(v.map((z, i) => [X(i), Y(z)] as [number, number]), 'qf-l', false); v.forEach((z, i) => { svg += C(X(i), Y(z), i === v.length - 1 ? 6 : 3.6, i === v.length - 1 ? 'qf-pt' : 'qf-pt2'); });
+  svg += T(490, 22, '세우고 까닭을 찾는다', 'hot', 'end') + T(70, 212, '날마다 잰 값', 'sm');
+  cap = '선 안의 오르내림은 늘 있는 흔들림이다. 선을 넘은 점만 붙잡는다.';
+} else if (mode === 'probe') {
+  vb = '0 0 640 214'; aria = '바깥 두 바늘로 전류를 흘리고 안쪽 두 바늘로 전압을 잰다';
+  svg += R(70, 128, 500, 56, 'qf-key') + T(84, 176, '막', 'b'); [170, 270, 370, 470].forEach((x, i) => { const o = i === 0 || i === 3; svg += poly([[x - 9, 62], [x + 9, 62], [x, 128]], o ? 'qf-hotf' : 'qf-ha') + L(x, 62, x, o ? 34 : 50, o ? 'qf-hot' : 'qf-acc'); });
+  svg += L(170, 34, 286, 34, 'qf-hot') + L(354, 34, 470, 34, 'qf-hot') + mid(320, 38, '전류', 'hot') + L(270, 50, 286, 50, 'qf-acc') + L(354, 50, 370, 50, 'qf-acc') + mid(320, 62, '전압', 'acc');
+  svg += P('M176 134 Q320 196 458 138', 'qf-or') + arrow(440, 147, 462, 136, true) + mid(320, 206, '전류는 바깥 바늘에서 막을 지나 반대쪽 바깥 바늘로 간다', 'sm');
+  cap = '안쪽 바늘에는 전류가 거의 흐르지 않아 닿는 자리의 저항이 값에 섞이지 않는다.';
+} else if (mode === 'ellipse') {
+  vb = '0 0 640 214'; aria = '곧게 흔들리던 빛이 막에서 되비친 뒤 타원으로 도는 빛이 된다';
+  svg += R(90, 160, 460, 14, 'qf-hotbox') + R(90, 174, 460, 26, 'qf-key') + T(560, 171, '막', 'hot') + T(560, 192, '웨이퍼', 'b') + arrow(150, 56, 316, 156) + arrow(324, 156, 490, 56);
+  svg += L(96, 74, 140, 20, 'qf-acc') + mid(118, 100, '곧게 흔들린다', 'acc') + `<ellipse class="qf-or" cx="524" cy="48" rx="32" ry="16" transform="rotate(-32 524 48)"/>` + mid(524, 100, '타원을 그린다', 'hot') + mid(320, 60, '타원의 찌그러진 정도와 기울기가', 'sm') + mid(320, 78, '막의 두께를 말해 준다', 'sm');
+  cap = '밝기가 아니라 모양을 재기 때문에 등불이 흔들려도 값이 흔들리지 않는다.';
+} else if (mode === 'grating') {
+  vb = '0 0 640 236'; aria = '선이 나란한 과녁에 여러 색의 빛을 비추어 얻은 곡선을 미리 셈한 곡선들과 견준다';
+  svg += mid(130, 18, '1. 과녁에 비춘다', 'b') + R(20, 170, 220, 18, 'et-base'); for (let i = 0; i < 9; i++) svg += R(30 + i * 23, 122, 12, 48, 'qf-key'); svg += arrow(60, 40, 116, 112) + arrow(144, 112, 200, 40) + mid(130, 208, '똑같은 선 수백 개', 'sm');
+  svg += mid(330, 18, '2. 색마다 세기를 잰다', 'b') + L(270, 170, 400, 170) + L(270, 170, 270, 50); const w = (k: number, d: number) => { const p: [number, number][] = []; for (let i = 0; i <= 40; i++) p.push([k + i * 3.1, 112 - 30 * Math.sin(i / 5 + d) * Math.exp(-i / 60) + d * 6]); return p; };
+  svg += poly(w(272, 0), 'qf-or', false) + mid(334, 190, '빛의 색', 'sm') + arrow(412, 112, 440, 112, true) + mid(540, 18, '3. 닮은 곡선을 고른다', 'b');
+  [['너비 28nm', 0.9], ['너비 29nm', 0], ['너비 30nm', -0.9]].forEach(([t, d], i) => { const y = 34 + i * 60, p = w(0, +d).map(([a, b]) => [452 + a * 0.62, y + 26 + (b - 112) * 0.55] as [number, number]); svg += R(446, y, 180, 50, i === 1 ? 'qf-hotbox' : 'qf-box', 4) + poly(p, i === 1 ? 'qf-or' : 'qf-l', false) + T(620, y + 29, String(t), i === 1 ? 'hot' : 'sm', 'end'); });
+  svg += mid(536, 230, '미리 셈해 둔 도서관', 'sm');
+  cap = '사진을 찍지 않고 곡선으로 되짚는다. 실제 도서관에는 이런 곡선이 수십만 개 들어간다.';
+} else if (mode === 'compare') {
+  vb = '0 0 640 196'; aria = '같은 그림이어야 할 이웃한 칩 셋을 견주어 하나에만 있는 점을 찾는다';
+  ['칩 1', '칩 2', '칩 3'].forEach((t, i) => { const x = 20 + i * 142; svg += R(x, 32, 124, 116, 'qf-box', 4) + mid(x + 62, 22, t, 'b') + P(`M${x + 14} 50 H${x + 110} V62 H${x + 26} V96 H${x + 110} V108 H${x + 14} Z`, 'qf-key') + R(x + 14, 122, 96, 12, 'qf-key'); if (i === 1) svg += C(x + 78, 79, 6, 'qf-pt'); });
+  svg += arrow(442, 90, 478, 90, true) + R(488, 32, 124, 116, 'mt-dark', 4) + C(488 + 78, 79, 6, 'qf-pt') + mid(550, 22, '뺀 그림', 'hot') + mid(224, 176, '칩 1과 3은 같고 칩 2만 다르다', 'sm') + mid(550, 176, '다른 것만 남는다', 'sm');
+  cap = '컴퓨터는 회로가 무엇인지 모른다. 같아야 할 것이 다르다는 사실만으로 흠을 찾는다.';
+} else if (mode === 'fields') {
+  vb = '0 0 640 268'; aria = '밝은 시야는 똑바로 되돌아온 빛을, 어두운 시야는 옆으로 흩어진 빛만 모은다';
+  [0, 1].forEach((k) => {
+    const x = 20 + k * 320; svg += mid(x + 140, 18, k ? '어두운 시야: 흩어진 빛만 모은다' : '밝은 시야: 되돌아온 빛을 모은다', k ? 'hot' : 'acc') + R(x + 20, 146, 240, 14, 'qf-key') + C(x + 140, 140, 7, 'qf-pt') + R(x + 104, 32, 72, 20, 'et-mask', 4) + T(x + 184, 46, '렌즈', 'sm');
+    if (k) svg += arrow(x + 14, 78, x + 126, 134) + arrow(x + 154, 134, x + 262, 78) + arrow(x + 136, 128, x + 120, 60, true) + arrow(x + 144, 128, x + 160, 60, true) + T(x + 222, 128, '비껴간다', 'sm');
+    else svg += arrow(x + 112, 58, x + 112, 140) + arrow(x + 126, 140, x + 126, 58) + arrow(x + 156, 58, x + 156, 140) + arrow(x + 170, 140, x + 170, 58);
+    svg += R(x + 80, 176, 120, 66, k ? 'mt-dark' : 'mt-lit', 3); if (!k) [84, 106, 128, 150, 172].forEach((d) => { svg += R(x + d + 2, 182, 10, 54, 'mt-gray'); }); svg += C(x + 144, 209, 5, 'qf-pt') + mid(x + 140, 260, k ? '흠만 빛난다' : '무늬와 흠이 함께 보인다', 'b');
+  });
+  cap = '아래 네모가 카메라에 찍히는 그림이다. 주황 점이 흠이다.';
+} else if (mode === 'sixth') {
+  vb = '0 0 640 226'; aria = '먼지의 지름이 80, 40, 20nm로 줄면 흩는 빛은 1, 64분의 1, 4096분의 1로 준다';
+  svg += T(20, 24, '먼지의 지름', 'b') + T(20, 128, '흩는 빛의 양', 'b');
+  ([[80, 30, '1'], [40, 15, '1/64'], [20, 7.5, '1/4,096']] as [number, number, string][]).forEach(([d, r, t], i) => { const x = 210 + i * 170; svg += C(x, 60, r, 'qf-ha') + mid(x, 108, `${d}nm`, 'b') + (i === 0 ? R(x - 40, 122, 80, 80, 'qf-hotf') : i === 1 ? R(x - 5, 157, 10, 10, 'qf-hotf') : R(x - 0.7, 161.4, 1.4, 1.4, 'qf-hotf')) + mid(x, 220, t, 'hot'); });
+  svg += arrow(560, 146, 552, 158); cap = '주황 네모의 넓이가 빛의 양이다. 지름이 절반으로 줄 때마다 64분의 1이 된다. 맨 오른쪽 네모는 화살표 끝의 점이다.';
+} else if (mode === 'line') {
+  vb = '0 0 640 258'; aria = '전자빔이 선을 가로지르면 양쪽 모서리에서 신호가 솟고 두 봉우리 사이가 선의 너비다';
+  svg += R(60, 100, 420, 20, 'et-base') + poly([[210, 100], [218, 44], [322, 44], [330, 100]], 'qf-key') + mid(270, 78, '선', 'b') + arrow(110, 18, 110, 92) + arrow(134, 18, 174, 18) + T(180, 22, '전자빔이 훑는다', 'acc');
+  [[214, 70, 184, 46], [216, 58, 192, 30], [326, 70, 356, 46], [324, 58, 348, 30]].forEach(([a, b, c, d]) => { svg += arrow(a, b, c, d, true); }); svg += T(366, 44, '모서리에서 전자가 많이 나온다', 'hot');
+  svg += P('M60 220 H196 Q208 220 212 156 Q216 206 232 208 H308 Q324 206 328 156 Q332 220 344 220 H480', 'qf-or') + L(212, 128, 212, 152, 'qf-gh') + L(328, 128, 328, 152, 'qf-gh') + arrow(270, 142, 216, 142) + arrow(270, 142, 324, 142) + mid(270, 242, '두 봉우리 사이 = 선의 너비', 'b') + T(492, 214, '신호의 세기', 'hot');
+  cap = '봉우리의 어디를 모서리로 볼지는 규칙으로 정한다. 규칙이 다르면 같은 선의 너비가 몇 nm 달라진다.';
+} else if (mode === 'vcontrast') {
+  vb = '0 0 640 268'; aria = '금속 기둥 넷 가운데 하나는 바닥이 끊겨 전자가 올라오지 못하고 위에서 보면 어둡게 보인다';
+  svg += T(20, 24, '옆에서 자른 모습', 'b') + R(130, 40, 420, 100, 'qf-key') + R(130, 140, 420, 26, 'et-base') + T(560, 158, '바탕', 'sm');
+  [180, 280, 380, 480].forEach((x, i) => { const bad = i === 2; svg += R(x - 16, 40, 32, bad ? 88 : 100, 'qf-hotbox') + (bad ? '' : arrow(x, 134, x, 74)) + C(x, 226, 18, bad ? 'mt-dark' : 'mt-lit') + (bad ? mid(x, 66, '+ +', 'hot') : ''); });
+  svg += T(402, 112, '끊겼다', 'hot') + arrow(404, 120, 390, 134, true) + mid(230, 184, '밑에서 전자가 올라와 채운다', 'acc') + T(20, 230, '위에서 본 모습', 'b') + T(406, 216, '어둡다', 'hot') + T(504, 230, '밝다', 'sm');
+  cap = '위에서 빛으로 보면 네 기둥이 모두 똑같다. 전자로 보면 끊긴 기둥만 어둡다.';
+} else if (mode === 'beams') {
+  vb = '0 0 640 214'; aria = '한 줄기는 혼자 넓은 자리를 훑고 여러 줄기는 자리를 나누어 한꺼번에 훑는다';
+  [0, 1].forEach((k) => {
+    const x = 30 + k * 320; svg += mid(x + 130, 18, k ? '여러 줄기' : '한 줄기', k ? 'hot' : 'acc') + poly([[x, 180], [x + 60, 110], [x + 260, 110], [x + 200, 180]], 'qf-key');
+    if (k) { for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { const px = x + 66 + c * 58 - r * 18, py = 124 + r * 20; svg += L(px, 44, px, py - 2, 'qf-hot') + C(px, py, 3.4, 'qf-pt') + L(px, py, px + 34, py, 'qf-hot'); } svg += R(x + 24, 32, 176, 14, 'et-mask', 4); }
+    else { svg += R(x + 100, 32, 40, 14, 'et-mask', 4) + arrow(x + 120, 48, x + 80, 116); [120, 134, 148, 162].forEach((y, i) => { svg += L(x + 66 - i * 12, y, x + 240 - i * 12, y, 'qf-gh'); }); }
+    svg += mid(x + 120, 204, k ? '줄기마다 제 칸만 훑는다' : '혼자 넓은 자리를 모두 훑는다', 'sm');
+  });
+  cap = '한 줄기의 전류를 키우면 전자끼리 밀어 흐려진다. 그래서 세게 하는 대신 여럿으로 나눈다.';
+} else if (mode === 'boxes') {
+  vb = '0 0 640 236'; aria = '큰 네모 안의 작은 네모가 가운데에 있으면 잘 맞은 것이고, 치우치면 어긋난 것이다. 창살 과녁은 많은 선을 평균 낸다';
+  const bx = (x: number, d: number) => R(x, 36, 144, 144, 'qf-key') + R(x + 12, 48, 120, 120, 'et-void') + R(x + 44 + d, 80, 56, 56, 'qf-hotbox');
+  svg += mid(100, 20, '잘 맞았다', 'b') + bx(28, 0) + mid(304, 20, '오른쪽으로 어긋났다', 'b') + bx(232, 16) + arrow(290, 108, 246, 108) + arrow(246, 108, 290, 108) + arrow(350, 108, 362, 108) + mid(266, 100, '넓다', 'acc') + T(382, 112, '좁다', 'acc');
+  svg += mid(536, 20, '창살 과녁', 'b') + R(464, 36, 144, 144, 'qf-box'); for (let i = 0; i < 8; i++) svg += R(472 + i * 16.5, 44, 8, 60, 'qf-key') + R(475 + i * 16.5, 112, 8, 60, 'qf-hotbox');
+  svg += mid(536, 202, '많은 선을 평균 낸다', 'sm') + T(28, 222, '파랑: 아래층', 'acc') + T(130, 222, '주황: 위층', 'hot') + mid(304, 202, '두 틈의 차이 ÷ 2 = 어긋남', 'sm');
+  cap = '네모는 변이 넷뿐이라 하나가 상하면 값이 틀어진다. 창살은 한두 선이 상해도 평균에 묻힌다.';
+} else if (mode === 'phase') {
+  vb = '0 0 640 248'; aria = '보통 빛은 겉에서 되비쳐 흠을 못 보고 EUV는 막 속까지 들어가 박자의 어긋남을 드러낸다';
+  [0, 1].forEach((k) => {
+    const x = 20 + k * 320; svg += mid(x + 140, 18, k ? 'EUV: 속까지 들어간다' : '보통 빛: 겉에서 되비친다', k ? 'hot' : 'acc') + R(x, 196, 280, 22, 'et-base') + P(`M${x + 122} 196 Q${x + 140} 178 ${x + 158} 196 Z`, 'qf-hotf');
+    for (let i = 0; i < 9; i++) { const y = 186 - i * 10, h = 16 - i * 1.7; svg += P(`M${x} ${y} H${x + 104} Q${x + 122} ${y} ${x + 132} ${f(y - h * 0.8)} Q${x + 140} ${f(y - h * 1.1)} ${x + 148} ${f(y - h * 0.8)} Q${x + 158} ${y} ${x + 176} ${y} H${x + 280}`, 'qf-l'); }
+    if (k) [[60, 176], [140, 158], [226, 176]].forEach(([d, y]) => { svg += arrow(x + d - 10, 36, x + d - 10, y, true) + arrow(x + d + 6, y, x + d + 6, 40, true); }); else [60, 140, 226].forEach((d) => { svg += arrow(x + d - 10, 36, x + d - 10, 98) + arrow(x + d + 6, 98, x + d + 6, 40); });
+    svg += mid(x + 140, 240, k ? '가운데만 돌아오는 박자가 다르다' : '세 곳이 똑같아 보인다', 'b');
+  });
+  cap = '실제 막은 40쌍, 돌기의 높이는 1~2nm다. 알아보기 쉽게 크게 그렸다.';
+} else if (mode === 'cliff') {
+  vb = '0 0 640 264'; aria = '구멍이 작으면 막히고 크면 붙어서 실패가 치솟고, 그 사이에 좁은 골짜기가 있다';
+  const X = (d: number) => 90 + d * 46, Y = (p: number) => 216 - (p + 12) * 16.5, g = (d: number) => Math.log10(10 ** (-1 - 2.1 * d) + 10 ** (-1 - 2.1 * (10 - d)) + 10 ** -10.4), pts: [number, number][] = []; for (let d = 0; d <= 10.01; d += 0.25) pts.push([X(d), Y(g(d))]);
+  svg += R(X(4.1), 30, X(5.9) - X(4.1), 186, 'et-plasma') + L(90, 216, 560, 216) + L(90, 216, 90, 26); [[-2, '백에 하나'], [-6, '백만에 하나'], [-10, '백억에 하나']].forEach(([p, t]) => { svg += T(84, Y(+p) + 4, String(t), 'sm', 'end') + L(90, Y(+p), 560, Y(+p), 'qf-gh'); });
+  svg += poly(pts, 'qf-or', false) + T(192, 90, '막힌 구멍', 'hot') + T(448, 90, '붙은 구멍', 'hot', 'end') + mid(X(5), 76, '안전한 골짜기', 'acc') + arrow(X(5), 158, X(5), 184) + mid(X(5), 150, '바닥이 남는다', 'sm') + T(96, 234, '작다', 'sm') + mid(X(5), 234, '구멍의 크기', 'b') + T(556, 234, '크다', 'sm', 'end') + T(20, 18, '실패의 비율', 'b');
+  cap = '모양을 보이려고 그린 곡선이며 실제 자료가 아니다. 세로로 한 눈금 오르면 실패가 만 배 는다.';
+} else if (mode === 'deep') {
+  vb = '0 0 640 292'; aria = '빛은 깊은 구멍의 입구에서 되비치고, 엑스선은 웨이퍼를 통과해 구멍의 기울기까지 알려 준다';
+  [0, 1].forEach((k) => {
+    const x = 30 + k * 320; svg += mid(x + 125, 18, k ? '엑스선: 뚫고 지나간다' : '빛: 입구에서 멈춘다', k ? 'hot' : 'acc') + R(x, 60, 250, 130, 'qf-key') + R(x, 190, 250, 18, 'et-base');
+    for (let i = 0; i < 6; i++) svg += poly([[x + 28 + i * 38, 60], [x + 38 + i * 38, 60], [x + 48 + i * 38, 188], [x + 40 + i * 38, 188]], 'et-void');
+    if (k) { [70, 125, 180].forEach((d) => { svg += L(x + d, 26, x + d, 222, 'qf-hot'); }); svg += arrow(x + 125, 208, x + 125, 238, true) + R(x + 50, 242, 150, 14, 'et-mask', 3); [-34, -12, 10, 32, 54].forEach((d, i) => { svg += R(x + 128 + d, 243, 8, 12, i === 2 ? 'qf-hotf' : 'qf-hotbox'); }); svg += mid(x + 125, 278, '흩어진 무늬가 치우치면 구멍이 기운 것', 'sm'); }
+    else { [52, 128, 204].forEach((d) => { svg += arrow(x + d - 8, 28, x + d - 2, 68) + arrow(x + d + 6, 68, x + d + 16, 30); }); svg += mid(x + 125, 232, '바닥은 짐작할 수밖에 없다', 'sm'); }
+  });
+  cap = '구멍은 일부러 조금 기울여 그렸다. 실제는 지름의 백 배 깊이로 훨씬 가늘고 길다.';
+} else if (mode === 'prints') {
+  vb = '0 0 640 214'; aria = '긁힌 줄, 가장자리 고리, 칩마다 같은 자리, 고르게 흩어진 흠의 네 가지 지도';
+  ['활처럼 휜 줄', '가장자리의 고리', '칩마다 같은 자리', '고르게 흩어짐'].forEach((t, i) => {
+    const x = 84 + i * 158, y = 96; svg += mid(x, 16, t, 'b') + wafer(x, y, 66);
+    if (i === 0) for (let k = 0; k < 16; k++) { const a = 3.5 + k * 0.075; svg += C(x + 40 + 78 * Math.cos(a), y + 42 + 78 * Math.sin(a), 2.6); }
+    if (i === 1) for (let k = 0; k < 26; k++) { const a = k * 0.2417, r = 58 - (k % 3) * 3; svg += C(x + r * Math.cos(a), y + r * Math.sin(a), 2.6); }
+    if (i === 2) for (let c = -2; c < 2; c++) for (let r = -2; r < 2; r++) if (Math.hypot(c + 0.5, r + 0.5) < 2.13) svg += R(x + c * 25 + 1, y + r * 25 + 1, 23, 23, 'qf-key') + C(x + c * 25 + 7, y + r * 25 + 7, 2.6);
+    if (i === 3) [[-40, -20], [-18, -46], [8, -30], [34, -38], [50, -6], [22, 2], [-8, -6], [-34, 12], [-52, 2], [-20, 30], [4, 24], [30, 30], [44, 20], [-6, 52], [18, 50], [-34, 44], [-2, -58]].forEach(([a, b]) => { svg += C(x + a, y + b, 2.6); });
+    svg += mid(x, 184, ['긁혔다', '바깥쪽만 다르다', '마스크를 본다', '먼지나 약품'][i], 'hot') + mid(x, 203, ['연마, 옮기는 팔', '식각과 증착', '틀이 범인이다', '가장 찾기 어렵다'][i], 'sm');
+  });
+  cap = '주황 점이 흠이다. 셋째 그림만 칩의 경계를 함께 그렸다.';
+} else if (mode === 'delay') {
+  vb = '0 0 640 196'; aria = '고장이 난 뒤 다음 검사까지 평균 21장, 검사 뒤 결과를 기다리는 동안 50장이 지나간다';
+  const n = 71, w = 6.6, x0 = 110; for (let i = 0; i < 12; i++) svg += R(20 + i * 7.2, 74, 5, 40, 'qf-key'); for (let i = 0; i < n; i++) svg += R(x0 + i * w, 74, 5, 40, i < 21 ? 'et-stripe' : 'qf-hotbox');
+  const a = x0 + 21 * w, b = x0 + n * w; svg += arrow(x0 - 3, 40, x0 - 3, 70, true) + T(x0 - 3, 32, '고장', 'hot', 'middle') + arrow(a - 1, 40, a - 1, 70) + mid(a, 32, '검사', 'acc') + arrow(b, 40, b, 70) + T(b + 4, 32, '결과를 받고 세운다', 'acc', 'end');
+  svg += L(x0, 126, a - 4, 126) + mid((x0 + a) / 2, 146, '사이: 평균 21장', 'b') + L(a + 1, 126, b - 3, 126, 'qf-hot') + mid((a + b) / 2, 146, '기다림: 50장', 'hot') + mid((x0 + a) / 2, 166, '자주 보면 준다', 'sm') + mid((a + b) / 2, 166, '자주 보아도 그대로다', 'sm') + T(20, 146, '멀쩡', 'acc');
+  cap = '42장마다 볼 때의 예다. 막대 하나가 웨이퍼 한 장이고 노랑과 주황이 병든 웨이퍼다.';
+} else if (mode === 'share') {
+  vb = '0 0 640 336'; aria = '일곱 갈래의 시장 크기와 그 안에서 KLA가 가진 몫';
+  svg += R(130, 8, 14, 12, 'qf-hotbox') + T(150, 19, 'KLA의 몫', 'hot') + R(226, 8, 14, 12, 'et-nit') + T(246, 19, '다른 회사', 'sm') + T(322, 19, '막대의 길이 = 시장의 크기', 'sm');
+  ([['웨이퍼 흠 검사', 67, 85.9, 'KLA 86%'], ['막과 모양', 26, 45.6, 'KLA 46%, 노바 25%'], ['마스크', 22, 45.9, 'KLA 46%, 레이저텍 42%'], ['전자빔 계측', 13, 18.8, '어플라이드 45%, ASML 36%, KLA 19%'], ['선의 너비', 12, 0, '히타치 72%, 어플라이드 28%'], ['겹침', 9.9, 51.5, 'KLA 52%, ASML 48%'], ['흠 재확인', 7.3, 0, '회사별 몫은 옮겨 적지 못했다']] as [string, number, number, string][]).forEach(([n, s, p, t], i) => {
+    const y = 34 + i * 42, W = s * 5.4; svg += T(12, y + 13, n, 'b') + T(12, y + 29, `${s}억 달러`, 'sm') + R(130, y, W, 28, 'et-nit') + (p ? R(130, y, (W * p) / 100, 28, 'qf-hotbox') : '') + T(i ? 138 + W : 500, y + 18, t, i ? 'sm' : 'hot');
+  });
+  cap = '가장 큰 갈래를 거의 혼자 가진 것이 KLA의 힘이다. 자료: TechInsights, CSET 집계(2025).';
+} else if (mode === 'levers') {
+  vb = '0 0 640 256'; aria = '기계 값을 반으로 줄이는 것보다 기다린 장수를 줄이거나 고장을 줄이는 편이 값을 더 내린다';
+  svg += R(170, 8, 14, 12, 'qf-key') + T(190, 19, '보는 값 + 사이의 값', 'acc') + R(334, 8, 14, 12, 'qf-hotbox') + T(354, 19, '기다린 값', 'hot');
+  ([['지금', 3.81, 4.5], ['기계 값 절반', 2.69, 4.5], ['두 배 빠른 검사', 2.69, 4.5], ['기다린 장수 10장', 3.81, 0.9], ['고장이 절반', 2.69, 2.25]] as [string, number, number][]).forEach(([t, a, b], i) => { const y = 34 + i * 43, k = 44; svg += T(12, y + 20, t, 'b') + R(170, y, a * k, 30, 'qf-key') + R(170 + a * k, y, b * k, 30, 'qf-hotbox') + T(178 + (a + b) * k, y + 20, `${(Math.round((a + b) * 10) / 10).toFixed(1)}만 원`, i > 2 ? 'hot' : 'b'); });
+  cap = '웨이퍼 한 장이 지는 값이다. 줄마다 가장 싼 검사 간격을 다시 찾아 셈했다. 이 책의 어림이다.';
+}
+---
+<figure class="mt-fig" aria-label={aria}>
+  <div class="qf-scroll"><svg viewBox={vb} role="img" aria-label={aria} set:html={svg} /></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .mt-fig { margin: 1.8rem 0; padding: 1rem 1rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .mt-fig svg { width: 100%; height: auto; display: block; }
+  .mt-fig .qf-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { .mt-fig svg { min-width: 580px; } }
+  .mt-fig figcaption { margin-top: .6rem; font-size: .84rem; color: var(--ink-2); }
+  .mt-fig .qf-t { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+  .mt-fig .qf-t.b { font-weight: 700; }
+  .mt-fig .qf-t.sm { font-size: 11.5px; fill: var(--ink-2); }
+  .mt-fig .qf-t.hot { font-weight: 700; fill: color-mix(in srgb, #d9730d 82%, var(--ink)); }
+  .mt-fig .qf-t.acc { font-weight: 700; fill: var(--accent); }
+  .mt-fig .qf-t.et-w { font-size: 11px; font-weight: 700; fill: #fff; }
+  .mt-fig .qf-t.et-inv { font-size: 11px; font-weight: 700; fill: var(--surface); }
+  .mt-fig .qf-box { fill: var(--bg); stroke: var(--ink-3); }
+  .mt-fig .qf-key { fill: var(--accent-soft); stroke: var(--accent); }
+  .mt-fig .qf-hotbox { fill: color-mix(in srgb, #d9730d 22%, var(--bg)); stroke: #d9730d; }
+  .mt-fig .qf-hotf, .mt-fig .qf-pt, .mt-fig .qf-hh { fill: #d9730d; }
+  .mt-fig .qf-pt2, .mt-fig .qf-ha { fill: var(--accent); }
+  .mt-fig .qf-l { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; }
+  .mt-fig .qf-or, .mt-fig .et-film { fill: none; stroke: #d9730d; stroke-width: 2.6; }
+  .mt-fig .et-film { stroke-width: 3.4; }
+  .mt-fig .qf-gh { fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .mt-fig .qf-ln { stroke: var(--ink-3); stroke-width: 1.4; }
+  .mt-fig .qf-acc { stroke: var(--accent); stroke-width: 2; }
+  .mt-fig .qf-hot { stroke: #d9730d; stroke-width: 2; }
+  .mt-fig .et-base { fill: color-mix(in srgb, var(--ink-3) 45%, var(--bg)); stroke: var(--ink-3); }
+  .mt-fig .mt-dark { fill: #26262b; stroke: var(--ink-3); }
+  .mt-fig .mt-lit { fill: #f1eee6; stroke: var(--ink-3); }
+  .mt-fig .mt-gray { fill: #a9c0d8; }
+  .mt-fig .et-base2 { fill: var(--ink-2); }
+  .mt-fig .et-mask { fill: var(--ink-2); stroke: var(--ink-2); }
+  .mt-fig .et-nit { fill: color-mix(in srgb, var(--ink-3) 30%, var(--bg)); stroke: var(--ink-3); stroke-width: .8; }
+  .mt-fig .et-void { fill: var(--surface); stroke: var(--ink-3); stroke-width: .8; }
+  .mt-fig .et-plasma { fill: var(--accent); opacity: .13; }
+  .mt-fig .et-stripe { fill: color-mix(in srgb, #f0cc3c 40%, var(--bg)); stroke: var(--ink-3); }
+  .mt-fig .et-stripe2 { fill: color-mix(in srgb, #f0cc3c 40%, var(--bg)); stroke: var(--ink-3); stroke-dasharray: 4 3; }
+</style>

@@ -1,0 +1,42 @@
+---
+// 2장: 화소의 크기와 웨이퍼 한 장을 보는 시간.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="mtpx-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>작게 볼수록 얼마나 느려질까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>화소의 한 변<output id="mtpx-p-out"></output><input id="mtpx-p" type="range" min="5" max="100" step="5" value="50" /></label>
+      <label>1초에 읽는 화소<output id="mtpx-s-out"></output><input id="mtpx-s" type="range" min="8" max="11" step="0.1" value="9.9" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 화소의 한 변, 세로는 웨이퍼 한 장을 다 보는 시간. 화소가 작아질수록 가파르게 오른다"><g id="mtpx-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>웨이퍼 한 장의 화소</span><strong id="mtpx-n"></strong></div>
+      <div><span>다 보는 데</span><strong id="mtpx-t"></strong></div>
+      <div><span>한 시간에 보는 넓이</span><strong id="mtpx-a"></strong></div>
+      <div><span>화소를 절반으로 줄이면</span><strong id="mtpx-h"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"광학 검사기"에서 시작하자. 28조 칸을 한 시간 만에 읽는다.</li>
+      <li>"전자빔, 같은 화소"를 눌러 보자. 읽는 속도가 스무 배 느려 하루 가까이 걸린다.</li>
+      <li>"전자빔, 촘촘히"가 이 기계를 사는 까닭이다. 작은 것이 보이는 대신 <strong>웨이퍼 한 장에 석 달 가까이</strong> 걸린다. 그래서 고른 자리만 본다.</li>
+      <li>"백 배 빠른 전자빔"을 누르면 다시 하루 안으로 들어온다. 25장에서 여러 줄기 전자빔이 노리는 자리다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">지름 300mm 웨이퍼의 넓이 707cm²를 화소로 나누고 읽는 속도로 나누었다. 웨이퍼를 옮기고 맞추는 시간은 뺐다. 읽는 속도는 광학 80억, 전자빔 4억을 어림으로 두었다. 세로축은 한 눈금에 열 배씩 는다.</p>
+</div>
+<script>
+  import { mount, T, L, R, C, path, fx, pct, cdf } from '../quant/lib';
+  const dur = (h: number) => (h < 1 ? `${fx(h * 60, 0)}분` : h < 48 ? `${fx(h, 1)}시간` : `${fx(h / 24, 0)}일`), big = (n: number) => (n >= 1e12 ? `${fx(n / 1e12, n < 1e14 ? 1 : 0)}조` : `${fx(n / 1e8, n < 1e9 ? 1 : 0)}억`);
+  mount('mtpx', ['p', 's'], [['광학 검사기', [50, 9.9]], ['전자빔, 같은 화소', [50, 8.6]], ['전자빔, 촘촘히', [5, 8.6]], ['백 배 빠른 전자빔', [5, 10.6]]], (v, set, draw) => {
+    const N = (p: number) => 706.86e14 / (p * p), sp = 10 ** v.s, H = (p: number, s = sp) => N(p) / s / 3600, X = (p: number) => 80 + p * 4.5, Y = (h: number) => 250 - ((Math.log10(Math.min(1e4, Math.max(0.01, h))) + 2) / 6) * 222;
+    let s = ''; ([[0.1, '6분'], [1, '1시간'], [10, '10시간'], [100, '4일'], [1000, '42일'], [10000, '1년 남짓']] as [number, string][]).forEach(([h, t]) => { s += L(80, Y(h), 530, Y(h), 'gr') + T(74, Y(h) + 4, t, '', 'end'); }); s += L(80, 250, 530, 250, 'ax'); [5, 20, 40, 60, 80, 100].forEach((p) => { s += T(X(p), 268, `${p}nm`, '', 'middle'); });
+    const line = (q: number) => { const a: [number, number][] = []; for (let p = 5; p <= 100; p += 1) a.push([X(p), Y(H(p, q))]); return a; };
+    s += path(line(10 ** 9.9), 'thin') + path(line(10 ** 8.6), 'thin') + T(536, Y(H(100, 10 ** 9.9)) + 4, '광학', '') + T(536, Y(H(100, 10 ** 8.6)) + 4, '전자빔', '') + path(line(sp), 'l') + L(X(v.p), 28, X(v.p), 250, 'dash') + C(X(v.p), Y(H(v.p)), 6) + T(305, 292, '화소의 한 변', '', 'middle'); draw(s);
+    const h = H(v.p); set('p-out', `${v.p}nm`); set('s-out', `${big(sp)} 칸`); set('n', `${big(N(v.p))} 칸`); set('t', dur(h)); set('a', `${fx(706.86 / h, 706.86 / h < 10 ? 1 : 0)}cm²`); set('h', `네 배, ${dur(h * 4)}`);
+  });
+</script>

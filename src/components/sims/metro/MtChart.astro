@@ -1,0 +1,44 @@
+---
+// 4장: 한계선, 공정의 이동, 재는 오차.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="mtch-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>선을 어디에 그을까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>공정이 어긋난 크기<output id="mtch-m-out"></output><input id="mtch-m" type="range" min="0" max="4" step="0.1" value="1.5" /></label>
+      <label>한계선까지의 폭<output id="mtch-k-out"></output><input id="mtch-k" type="range" min="1.5" max="4.5" step="0.1" value="3" /></label>
+      <label>재는 기계의 흔들림<output id="mtch-e-out"></output><input id="mtch-e" type="range" min="0" max="1.5" step="0.1" value="0.1" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="평소의 종 모양과 어긋난 뒤의 종 모양. 한계선 밖으로 나온 넓이가 알아차릴 확률이다"><g id="mtch-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>거짓 경보</span><strong id="mtch-f"></strong></div>
+      <div><span>고장을 한 번에 알아볼 확률</span><strong id="mtch-p"></strong></div>
+      <div><span>알아차리기까지 평균</span><strong id="mtch-r"></strong></div>
+      <div><span>기계가 흔들리지 않았다면</span><strong id="mtch-z"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"작은 고장"에서는 고장이 났는데도 한 번에 알아보지 못한다. 평균 여러 번을 재야 선을 넘는다.</li>
+      <li>"선을 좁히면" 빨리 알지만 멀쩡할 때도 자주 울린다. 두 잘못은 서로 바꾸는 사이다.</li>
+      <li>"흔들리는 기계"를 누르자. 거짓 경보의 잦기는 그대로인데 <strong>알아차리기까지의 횟수만 는다.</strong> 정밀한 계측기를 사는 까닭이다.</li>
+      <li>흔들림을 0.1에서 0으로 줄여 보자. 거의 달라지지 않는다. 십 분의 일이면 넉넉하다는 오래된 규칙이 여기서 나온다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">공정의 평소 흔들림을 1로 놓고 모두 그 배수로 적었다. 한계선은 재는 오차까지 넣은 흔들림을 기준으로 다시 긋는다고 보았다. 잰 값이 정규분포를 따르고 서로 상관없다고 놓았다.</p>
+</div>
+<script>
+  import { mount, T, L, R, C, path, fx, pct, cdf } from '../quant/lib';
+  const times = (p: number) => (1 / p >= 1000 ? `${fx(Math.round(1 / p / 100) * 100, 0)}번` : `${fx(1 / p, 1 / p < 10 ? 1 : 0)}번`);
+  mount('mtch', ['m', 'k', 'e'], [['작은 고장', [1.5, 3, 0.1]], ['선을 좁히면', [1.5, 2, 0.1]], ['흔들리는 기계', [1.5, 3, 1]], ['큰 고장', [3.5, 3, 0.1]]], (v, set, draw) => {
+    const sg = Math.sqrt(1 + v.e * v.e), lim = v.k * sg, out = (m: number, q = sg) => cdf((-v.k * q - m) / q) + 1 - cdf((v.k * q - m) / q), X = (z: number) => 310 + z * 32, Y = (d: number) => 240 - d * 480;
+    const bell = (m: number) => { const p: [number, number][] = []; for (let z = -9; z <= 9; z += 0.1) p.push([X(z), Y(Math.exp(-(((z - m) / sg) ** 2) / 2) / (sg * 2.5066))]); return p; };
+    const area = (m: number, a: number, b: number) => { if (b <= a) return ''; let d = `M${X(a).toFixed(1)} 240`; for (let z = a; z <= b + 1e-6; z += (b - a) / 40) d += `L${X(z).toFixed(1)} ${Y(Math.exp(-(((z - m) / sg) ** 2) / 2) / (sg * 2.5066)).toFixed(1)}`; return `<path d="${d}L${X(b).toFixed(1)} 240Z" style="fill:#d9730d;opacity:.35"/>`; };
+    let s = L(22, 240, 598, 240, 'ax') + area(v.m, lim, 9) + path(bell(0), 'l') + path(bell(v.m), 'l2') + L(X(lim), 40, X(lim), 240, 'dash') + L(X(-lim), 40, X(-lim), 240, 'dash') + T(X(lim), 32, '위 한계선', 'hot', 'middle') + T(X(-lim), 32, '아래 한계선', 'hot', 'middle');
+    s += T(X(-1.6 * sg), Y(0.24 / sg), '평소', 'acc', 'end') + (v.m > 0.6 ? T(X(Math.max(v.m + 1.1 * sg, lim > v.m ? lim + 0.25 : 0)), Y(0.27 / sg), '고장 난 뒤', 'hot') : ''); [-8, -4, 0, 4, 8].forEach((z) => { s += T(X(z), 258, z ? `${z > 0 ? '+' : '−'}${Math.abs(z)}` : '0', '', 'middle'); }); s += T(310, 284, '가운데에서 떨어진 거리 (공정의 평소 흔들림의 배수)', '', 'middle'); draw(s);
+    set('m-out', `${fx(v.m, 1)}배`); set('k-out', `±${fx(v.k, 1)}배`); set('e-out', `${fx(v.e, 1)}배`); set('f', `${times(out(0))}에 한 번`); set('p', pct(100 * out(v.m), out(v.m) < 0.1 ? 1 : 0)); set('r', times(out(v.m))); set('z', times(out(v.m, 1)));
+  });
+</script>

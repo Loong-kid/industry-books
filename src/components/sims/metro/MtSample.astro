@@ -1,0 +1,45 @@
+---
+// 34장과 38장: 몇 장마다 볼까.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="mtsm-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>몇 장마다 한 장을 볼까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>몇 장마다<output id="mtsm-n-out"></output><input id="mtsm-n" type="range" min="0" max="66" step="0.5" value="32.5" /></label>
+      <label>기다리는 동안 지나가는 웨이퍼<output id="mtsm-d-out"></output><input id="mtsm-d" type="range" min="0" max="200" step="5" value="50" /></label>
+      <label>검사 한 번의 값<output id="mtsm-c-out"></output><input id="mtsm-c" type="range" min="10" max="300" step="1" value="81" /></label>
+      <label>고장이 나는 간격<output id="mtsm-f-out"></output><input id="mtsm-f" type="range" min="1000" max="20000" step="500" value="5000" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="가로는 검사 간격, 세로는 웨이퍼 한 장이 지는 값. 전체 값은 가운데가 낮은 골짜기 모양이다"><g id="mtsm-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>웨이퍼 한 장이 지는 값</span><strong id="mtsm-t"></strong></div>
+      <div><span>그 가운데 기다린 값</span><strong id="mtsm-w"></strong></div>
+      <div><span>가장 싼 간격</span><strong id="mtsm-o"></strong></div>
+      <div><span>그때의 값</span><strong id="mtsm-b"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"이 책의 계산서"에서 "몇 장마다"를 좌우로 끌어 보자. 바닥이 넓어 조금 벗어나도 값이 크게 뛰지 않는다.</li>
+      <li>"결과를 빨리"를 누르면 골짜기 전체가 내려간다. <strong>간격은 그대로 두고 기다림만 줄였는데 값이 절반 가까이 준다.</strong></li>
+      <li>"검사 값 네 배"에서 가장 싼 간격은 네 배가 되지 않고 두 배가 된다. 제곱근으로 움직인다.</li>
+      <li>"고장이 잦으면" 더 자주 보아야 하고 값도 크게 는다. 정비를 마친 날에 촘촘히 보는 까닭이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">한 장이 지는 값 = 검사 값 ÷ 간격 + (간격의 절반 + 기다린 장수) × 450만 원 ÷ 고장 간격. 검사기가 고장을 반드시 알아본다고 놓았다. 검사 값 81만 원, 고장 간격 5,000장, 기다린 장수 50장은 이 책의 어림이다.</p>
+</div>
+<script>
+  import { mount, T, L, R, C, path, fx, pct, cdf } from '../quant/lib';
+  const man = (x: number) => (x >= 10 ? `${fx(x, 0)}만 원` : `${fx(x, 1)}만 원`);
+  mount('mtsm', ['n', 'd', 'c', 'f'], [['이 책의 계산서', [32.5, 50, 81, 5000]], ['결과를 빨리', [32.5, 10, 81, 5000]], ['검사 값 네 배', [38.5, 50, 300, 5000]], ['고장이 잦으면', [26.5, 50, 81, 1500]], ['모두 본다', [0, 50, 81, 5000]]], (v, set, draw) => {
+    const N = Math.max(1, Math.round(10 ** (v.n / 20))), see = (n: number) => v.c / n, gap = (n: number) => ((n / 2) * 450) / v.f, wait = (v.d * 450) / v.f, all = (n: number) => see(n) + gap(n) + wait, best = Math.max(1, Math.round(Math.sqrt((2 * v.c * v.f) / 450)));
+    const hi = [15, 30, 60, 120].find((h) => h >= all(best) * 2.2) || 120, X = (n: number) => 70 + (Math.log10(n) / 3.3) * 440, Y = (y: number) => 250 - (Math.min(y, hi) / hi) * 216;
+    let s = R(70, Y(wait), 440, 250 - Y(wait), 'hotb'); [0, 0.25, 0.5, 0.75, 1].forEach((g) => { s += L(70, Y(g * hi), 510, Y(g * hi), g ? 'gr' : 'ax') + T(64, Y(g * hi) + 4, `${fx(g * hi, hi < 60 && g % 0.5 ? 1 : 0)}만`, '', 'end'); }); [1, 10, 100, 1000].forEach((n) => { s += T(X(n), 268, `${fx(n, 0)}장`, '', 'middle'); });
+    const line = (g: (n: number) => number) => { const p: [number, number][] = []; for (let l = 0; l <= 3.301; l += 0.03) { const y = g(10 ** l); if (y <= hi) p.push([X(10 ** l), Y(y)]); } return p; };
+    s += path(line((n) => see(n)), 'thin') + path(line((n) => gap(n)), 'thin') + path(line(all), 'l') + L(X(best), 34, X(best), 250, 'dash') + T(X(best), 26, `가장 싼 곳 ${best}장`, 'hot', 'middle') + C(X(N), Y(all(N)), 6) + T(516, Y(wait / 2) + 4, '기다린 값', 'hot') + T(516, Math.min(Y(all(1995)) + 4, Y(wait / 2) - 34), '전체', 'acc') + T(290, 292, '검사 간격 (한 눈금에 열 배)', '', 'middle'); draw(s);
+    set('n-out', `${fx(N, 0)}장`); set('d-out', `${v.d}장`); set('c-out', `${v.c}만 원`); set('f-out', `${fx(v.f, 0)}장에 한 번`); set('t', man(all(N))); set('w', `${man(wait)} (${pct((100 * wait) / all(N), 0)})`); set('o', `${best}장마다`); set('b', man(all(best)));
+  });
+</script>
