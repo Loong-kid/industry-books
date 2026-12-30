@@ -4931,6 +4931,456 @@
     "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "mod": "크기만 줄임"
    }
+  ],
+  "Samsung DDR4 4Gb E다이": [
+   {
+    "f": "samsung-k4a4g085we.webp",
+    "w": 698,
+    "h": 1100,
+    "alt": "금속 틀이 여덟 칸으로 나뉘고 칸마다 검은 칩이 하나씩 있다. SEC와 K4A4G08 5WE 글자가 찍혀 있다",
+    "cap": "마이크로소프트 서피스 스튜디오의 메모리 여덟 개. 번호 K4A4G085WE에서 끝의 E가 다이 세대다. 찍힌 634는 2016년 34주차에 만들었다는 표시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Microsoft+Surface+Studio+Teardown/74448",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 냄"
+   }
+  ],
+  "SK hynix GDDR5 4Gb A다이": [
+   {
+    "f": "skhynix-h5gc4h24ajr.webp",
+    "w": 1100,
+    "h": 392,
+    "alt": "검은 기판 위쪽에 검은 칩 네 개가 나란하다. SK hynix H5GC4H24AJR 글자가 세로로 찍혀 있다",
+    "cap": "마이크로소프트 서피스 스튜디오의 그래픽 메모리. 네 개로 2GB다. 찍힌 632는 2016년 32주차라는 표시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Microsoft+Surface+Studio+Teardown/74448",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 냄"
+   }
+  ],
+  "Samsung GDDR6 16Gb C다이": [
+   {
+    "f": "samsung-k4zaf325bc.webp",
+    "w": 436,
+    "h": 772,
+    "alt": "초록 기판에 검은 칩 두 개가 위아래로 있다. SAMSUNG K4ZAF325BC-SC20 글자가 찍혀 있다",
+    "cap": "플레이스테이션 5 프로의 메모리. 한 개가 2GB다. 찍힌 420은 2024년 20주차라는 표시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/PS5+Pro+Chip+ID/178952",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 내고 돌림"
+   }
+  ],
+  "SK hynix DDR5 16Gb A다이": [
+   {
+    "f": "skhynix-h5cg46agbdx017n.webp",
+    "w": 390,
+    "h": 297,
+    "alt": "초록 기판 위의 작은 검은 칩 하나. SK hynix H5CG46AGBD X017 글자가 찍혀 있다",
+    "cap": "플레이스테이션 5 프로에 하나 들어간 2GB DDR5다. 게임 화면은 GDDR6가 맡고, 이 칩은 따로 붙은 보조 메모리다. 찍힌 419는 2024년 19주차라는 표시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/PS5+Pro+Chip+ID/178952",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 내고 돌림"
+   }
+  ],
+  "Samsung DDR4 4Gb F다이": [
+   {
+    "f": "samsung-k4a4g085wf.webp",
+    "w": 1100,
+    "h": 939,
+    "alt": "초록 기판 가운데에 네모난 청록색 칩이 있고, 왼쪽 위와 아래에 큰 검은 칩, 오른쪽에 작은 검은 칩이 있다",
+    "cap": "플레이스테이션 5 프로의 저장장치 둘레. 오른쪽의 작은 칩이 512MB DDR4인 K4A4G085WF다. 가운데는 저장장치를 다루는 칩이고, 왼쪽 위와 아래의 큰 칩은 낸드플래시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/PS5+Pro+Chip+ID/178952",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 냄"
+   }
+  ],
+  "Samsung LPDDR4 K3RG2G20BM": [
+   {
+    "f": "samsung-k3rg2g20bm.webp",
+    "w": 822,
+    "h": 843,
+    "alt": "정사각형 검은 칩. SEC 625, K3RG2G2 0BMMGCJ 글자가 찍혀 있다",
+    "cap": "구글 픽셀 XL의 4GB 메모리. 스냅드래곤 칩 위에 얹혀 있어서 위에서 보면 메모리만 보인다. 찍힌 625는 2016년 25주차라는 표시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Google+Pixel+XL+Teardown/71237",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 내고 돌림"
+   }
+  ],
+  "Samsung LPDDR4 K3RG5G50MM": [
+   {
+    "f": "samsung-k3rg5g50mm.webp",
+    "w": 952,
+    "h": 885,
+    "alt": "금속 테두리 안의 정사각형 검은 칩. SEC 746, K3RG5G5 0MMFGCJ 글자가 찍혀 있다",
+    "cap": "머리에 쓰는 증강현실 기기 매직 리프 원의 메모리. 4GB짜리 두 개 가운데 하나다. 찍힌 746은 2017년 46주차라는 표시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Magic+Leap+One+Teardown/112245",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 냄"
+   }
+  ],
+  "Samsung LPDDR4X K3UH6H60AM": [
+   {
+    "f": "samsung-k3uh6h60am.webp",
+    "w": 920,
+    "h": 511,
+    "alt": "파란 기판에 검은 칩 두 개가 나란하다. 왼쪽 칩의 글자는 아주 옅고 오른쪽 칩에는 KLUDG4U1EA가 또렷하다",
+    "cap": "갤럭시 노트9의 기판. 왼쪽이 6GB 메모리이고 그 아래에 스냅드래곤 845가 깔려 있다. 번호는 옅게 찍혀 있다. 오른쪽은 저장장치다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+Note9+Teardown/112412",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 내고 밝기를 올림"
+   }
+  ],
+  "Samsung LPDDR4X K3UH5H50AM": [
+   {
+    "f": "samsung-k3uh5h50am.webp",
+    "w": 849,
+    "h": 383,
+    "alt": "검은 칩 두 개가 나란하다. SEC 931, K3UH5H5 0AMJGCL 글자가 세로로 찍혀 있다",
+    "cap": "마이크로소프트 서피스 프로 X의 메모리. 4GB짜리 두 개로 8GB다. 찍힌 931은 2019년 31주차라는 표시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Microsoft+Surface+Pro+X+Teardown/127703",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 냄"
+   }
+  ],
+  "Samsung LPDDR4X K3UH7H70AM": [
+   {
+    "f": "samsung-k3uh7h70am.webp",
+    "w": 659,
+    "h": 714,
+    "alt": "정사각형 검은 칩. SEC 925, K3UH7H7 0AMAGCL 글자가 찍혀 있다",
+    "cap": "갤럭시 Z 플립의 8GB 메모리. 스냅드래곤 855 위에 얹혀 있다. 찍힌 925는 2019년 25주차라는 표시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+Z+Flip+Teardown/131002",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 내고 돌림"
+   }
+  ],
+  "Samsung LPDDR4X K3UHAHA0AM": [
+   {
+    "f": "samsung-k3uhaha0am.webp",
+    "w": 715,
+    "h": 697,
+    "alt": "파란 기판 위의 정사각형 검은 칩. SEC 931, K3UHAHA 0AMAGCL 글자가 찍혀 있다",
+    "cap": "첫 갤럭시 폴드의 12GB 메모리. 스냅드래곤 855 위에 얹혀 있다. 찍힌 931은 2019년 31주차라는 표시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+Fold+Teardown/122600",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 내고 돌림"
+   }
+  ],
+  "Samsung LPDDR4X 12Gb A다이": [
+   {
+    "f": "samsung-k4uhe3d4aa.webp",
+    "w": 421,
+    "h": 391,
+    "alt": "검은 직사각형 칩. SEC 910, K4UHE3D 4AACGCJ 글자가 찍혀 있다",
+    "cap": "화웨이 메이트 20 X 5G에 들어간 3GB 메모리. 이 전화기에는 이것 말고도 메모리가 하나 더 있다. 찍힌 910은 2019년 10주차라는 표시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Huawei+Mate+20+X+5G+Teardown/124808",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 내고 돌림"
+   }
+  ],
+  "Samsung LPDDR4X 16Gb M다이": [
+   {
+    "f": "samsung-k4u6e3s4am.webp",
+    "w": 638,
+    "h": 477,
+    "alt": "검은 직사각형 칩. SEC 846, K4U6E3S 4AMMGCJ 글자가 찍혀 있다",
+    "cap": "닌텐도 스위치 라이트의 메모리. 2GB짜리 두 개 가운데 하나다. 찍힌 846은 2018년 46주차라는 표시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Nintendo+Switch+Lite+Teardown/126223",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 내고 돌림"
+   }
+  ],
+  "Samsung LPDDR4X 16Gb A다이": [
+   {
+    "f": "samsung-k4u6e3s4aa.webp",
+    "w": 809,
+    "h": 521,
+    "alt": "초록 기판 위의 검은 직사각형 칩. SEC 225, K4U6E3S 4AAMGCL 글자가 찍혀 있다",
+    "cap": "플레이스테이션 VR2의 2GB 메모리. 찍힌 225는 2022년 25주차라는 표시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/PlayStation+VR2+Chip+ID/158337",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 내고 돌림"
+   }
+  ],
+  "Samsung LPDDR5 K3LKBKB0BM": [
+   {
+    "f": "samsung-k3lkbkb0bm.webp",
+    "w": 1100,
+    "h": 382,
+    "alt": "빨간 기판에 검은 직사각형 칩 네 개가 나란하다. K3LKBKB0BM MGCP 글자가 세로로 찍혀 있다",
+    "cap": "손에 들고 하는 게임기 ASUS ROG 앨라이의 메모리. 4GB짜리 네 개로 16GB다. 찍힌 249는 2022년 49주차라는 표시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/ASUS+ROG+Ally+Chip+ID/162238",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 냄"
+   }
+  ],
+  "Samsung LPDDR5 8Gb E다이 (1y)": [
+   {
+    "f": "samsung-k3lk3k30em.webp",
+    "w": 463,
+    "h": 487,
+    "alt": "정사각형 검은 칩. SEC 025, K3LK3K3 0EMCGCN 글자가 옅게 찍혀 있다",
+    "cap": "화웨이 메이트 40 프로의 메모리. 기린 9000 위에 얹혀 있다. 찍힌 025는 2020년 25주차라는 표시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Huawei+Mate+40+Pro+Teardown/138729",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 내고 밝기를 올림"
+   }
+  ],
+  "Samsung LPDDR5 12Gb B다이 (1y)": [
+   {
+    "f": "samsung-k3lk4k40bm.webp",
+    "w": 584,
+    "h": 632,
+    "alt": "정사각형 검은 칩. K3LK4K40BM BGCN, SEC 952 글자가 찍혀 있다",
+    "cap": "갤럭시 S20 울트라의 12GB 메모리. 스냅드래곤 865 위에 얹혀 있다. 찍힌 952는 2019년 52주차라는 표시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+S20+Ultra+Teardown/131607",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 냄"
+   }
+  ],
+  "Samsung LPDDR5 K3LK4K40CM": [
+   {
+    "f": "samsung-k3lk4k40cm.webp",
+    "w": 659,
+    "h": 716,
+    "alt": "정사각형 검은 칩. 왼쪽 위에 SEC와 K3LK4K4 0CM 글자가 있고 일부는 옅다",
+    "cap": "갤럭시 S21 울트라의 12GB 메모리. 스냅드래곤 888 위에 얹혀 있다. 찍힌 글자 일부가 옅다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+S21+Ultra+Teardown/141188",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 내고 돌린 뒤 밝기를 올림"
+   }
+  ],
+  "Samsung LPDDR5 K3LK7K70BM": [
+   {
+    "f": "samsung-k3lk7k70bm.webp",
+    "w": 828,
+    "h": 839,
+    "alt": "초록 기판 위의 정사각형 검은 칩. K3LK7K7 0BM BGCP 149 글자가 찍혀 있다",
+    "cap": "갤럭시 S22 울트라의 8GB 메모리. 스냅드래곤 8 Gen 1 위에 얹혀 있다. 찍힌 149는 2021년 49주차라는 표시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Samsung+Galaxy+S22+Ultra+Chip+ID/148073",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 내고 돌림"
+   }
+  ],
+  "Samsung GDDR6 8Gb C다이": [
+   {
+    "f": "samsung-k4z80325bc.webp",
+    "w": 500,
+    "h": 282,
+    "alt": "검은 기판에 검은 칩 두 개가 서로 뒤집힌 방향으로 나란하다. SAMSUNG K4Z80325BC-HC14 글자가 찍혀 있다",
+    "cap": "16인치 맥북 프로(2019)의 그래픽 메모리. 1GB짜리 네 개 가운데 두 개다. 찍힌 937은 2019년 37주차라는 표시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/MacBook+Pro+16-Inch+2019+Teardown/128106",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 냄"
+   }
+  ],
+  "SK hynix DDR4 8Gb A다이": [
+   {
+    "f": "skhynix-h5an8g8nafr.webp",
+    "w": 1100,
+    "h": 428,
+    "alt": "검은 기판에 검은 칩 여덟 개가 두 줄로 있다. SK hynix H5AN8G8NAFR 글자가 찍혀 있다",
+    "cap": "15인치 맥북 프로(2019)의 메모리. 1GB짜리 열여섯 개로 16GB다. 찍힌 846은 2018년 46주차라는 표시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/MacBook+Pro+15-Inch+Touch+Bar+2019+Teardown/123653",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 냄"
+   }
+  ],
+  "SK hynix DDR4 8Gb C다이": [
+   {
+    "f": "skhynix-h5an8g6ncjr.webp",
+    "w": 1065,
+    "h": 319,
+    "alt": "검은 칩 네 개가 나란하다. SK hynix H5AN8G6NCJR 글자가 세로로 찍혀 있다",
+    "cap": "마이크로소프트 서피스 랩톱 3(15인치)의 메모리. 1GB짜리 여덟 개 가운데 네 개다. 찍힌 927은 2019년 27주차라는 표시다.",
+    "by": "iFixit",
+    "src": "https://www.ifixit.com/Teardown/Microsoft+Surface+Laptop+3+(15-inch)+Teardown/127277",
+    "lic": "CC BY-NC-SA 3.0",
+    "licUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "mod": "일부를 잘라 냄"
+   }
+  ],
+  "SK hynix GDDR7 16Gb M다이": [
+   {
+    "f": "skhynix-gddr7.webp",
+    "w": 1100,
+    "h": 619,
+    "alt": "왼쪽에 GDDR7이라 적힌 검은 칩, 오른쪽에 납 구슬이 줄지어 박힌 바닥면",
+    "cap": "SK하이닉스가 2024년 7월 GDDR7을 공개하며 낸 사진. 바닥의 납 구슬로 기판에 붙는다.",
+    "by": "SK하이닉스 뉴스룸",
+    "src": "https://news.skhynix.co.kr/gddr7-release/",
+    "lic": "뉴스룸 콘텐츠 이용 안내(출처 표시 · 비영리 · 변경 금지)",
+    "licUrl": "https://news.skhynix.co.kr/guideline",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix DDR5 16Gb C다이": [
+   {
+    "f": "skhynix-1c-ddr5.webp",
+    "w": 1100,
+    "h": 619,
+    "alt": "왼쪽에 납 구슬이 박힌 바닥면, 오른쪽에 1cnm DDR5라 적힌 검은 윗면",
+    "cap": "SK하이닉스가 2024년 8월 1c 공정 DDR5 개발을 알리며 낸 사진이다.",
+    "by": "SK하이닉스 뉴스룸",
+    "src": "https://news.skhynix.co.kr/1c-ddr5-development/",
+    "lic": "뉴스룸 콘텐츠 이용 안내(출처 표시 · 비영리 · 변경 금지)",
+    "licUrl": "https://news.skhynix.co.kr/guideline",
+    "mod": "크기만 줄임"
+   }
+  ]
+ },
+ "hbm": {
+  "SK hynix HBM4E 32GB": [
+   {
+    "f": "skhynix-hbm4e-32gb.webp",
+    "w": 1100,
+    "h": 619,
+    "alt": "왼쪽에 HBM4E라 적힌 검은 칩의 윗면, 오른쪽에 금빛 바닥면",
+    "cap": "SK하이닉스가 2026년 12월 양산을 알리며 낸 사진. 오른쪽 금빛 면이 실리콘 판에 붙는 바닥이다.",
+    "by": "SK하이닉스 뉴스룸",
+    "src": "https://news.skhynix.co.kr/mass-production-hbm4e/",
+    "lic": "뉴스룸 콘텐츠 이용 안내(출처 표시 · 비영리 · 변경 금지)",
+    "licUrl": "https://news.skhynix.co.kr/guideline",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix HBM4E 48GB": [
+   {
+    "f": "skhynix-hbm4e-48gb.webp",
+    "w": 1100,
+    "h": 825,
+    "alt": "HBM4E라 적힌 검은 칩과 금빛 바닥면이 비스듬히 놓여 있다",
+    "cap": "SK하이닉스가 2026년 6월 12단 시제품을 알리며 낸 사진이다.",
+    "by": "SK하이닉스 뉴스룸",
+    "src": "https://news.skhynix.co.kr/12-layer-hbm4e-sample/",
+    "lic": "뉴스룸 콘텐츠 이용 안내(출처 표시 · 비영리 · 변경 금지)",
+    "licUrl": "https://news.skhynix.co.kr/guideline",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix HBM4 36GB": [
+   {
+    "f": "skhynix-hbm4-36gb.webp",
+    "w": 1100,
+    "h": 619,
+    "alt": "HBM4라 적힌 은빛 칩 두 개가 서 있다",
+    "cap": "SK하이닉스가 2025년 9월 개발을 마치고 양산 채비를 갖췄다고 알리며 낸 사진이다.",
+    "by": "SK하이닉스 뉴스룸",
+    "src": "https://news.skhynix.co.kr/mass-production-hbm-4/",
+    "lic": "뉴스룸 콘텐츠 이용 안내(출처 표시 · 비영리 · 변경 금지)",
+    "licUrl": "https://news.skhynix.co.kr/guideline",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix HBM3E 36GB": [
+   {
+    "f": "skhynix-hbm3e-36gb.webp",
+    "w": 1100,
+    "h": 619,
+    "alt": "왼쪽에 36GB HBM3E라 적힌 검은 칩, 오른쪽에 금빛 바닥면",
+    "cap": "SK하이닉스가 2024년 9월 12단 양산을 알리며 낸 사진. 칩 윗면에 용량이 적혀 있다.",
+    "by": "SK하이닉스 뉴스룸",
+    "src": "https://news.skhynix.co.kr/12hi-hbm3e-production/",
+    "lic": "뉴스룸 콘텐츠 이용 안내(출처 표시 · 비영리 · 변경 금지)",
+    "licUrl": "https://news.skhynix.co.kr/guideline",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix HBM3E 24GB": [
+   {
+    "f": "skhynix-hbm3e-24gb.webp",
+    "w": 1100,
+    "h": 723,
+    "alt": "왼쪽에 HBM3E라 적힌 검은 칩, 오른쪽에 금빛 바닥면",
+    "cap": "SK하이닉스가 2024년 3월 8단 양산과 납품을 알리며 낸 사진이다.",
+    "by": "SK하이닉스 뉴스룸",
+    "src": "https://news.skhynix.co.kr/hbm3e-production/",
+    "lic": "뉴스룸 콘텐츠 이용 안내(출처 표시 · 비영리 · 변경 금지)",
+    "licUrl": "https://news.skhynix.co.kr/guideline",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix HBM3 24GB": [
+   {
+    "f": "skhynix-hbm3-24gb.webp",
+    "w": 1100,
+    "h": 791,
+    "alt": "왼쪽에 금빛 바닥면, 오른쪽에 HBM3 24GB라 적힌 은빛 윗면",
+    "cap": "SK하이닉스가 2023년 4월 12단 시제품을 알리며 낸 사진이다.",
+    "by": "SK하이닉스 뉴스룸",
+    "src": "https://news.skhynix.co.kr/sk-hynix-12-layer-hbm3-sample/",
+    "lic": "뉴스룸 콘텐츠 이용 안내(출처 표시 · 비영리 · 변경 금지)",
+    "licUrl": "https://news.skhynix.co.kr/guideline",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix HBM3 16GB": [
+   {
+    "f": "skhynix-hbm3-16gb.webp",
+    "w": 1100,
+    "h": 712,
+    "alt": "HBM3라 적힌 은빛 칩 하나와 금빛 바닥이 보이는 칩 두 개",
+    "cap": "SK하이닉스가 2022년 6월 HBM3 양산을 알리며 낸 사진이다.",
+    "by": "SK하이닉스 뉴스룸",
+    "src": "https://news.skhynix.co.kr/mass-production-of-hbm3-dram/",
+    "lic": "뉴스룸 콘텐츠 이용 안내(출처 표시 · 비영리 · 변경 금지)",
+    "licUrl": "https://news.skhynix.co.kr/guideline",
+    "mod": "크기만 줄임"
+   }
+  ],
+  "SK hynix HBM2E 16GB": [
+   {
+    "f": "skhynix-hbm2e-16gb.webp",
+    "w": 1100,
+    "h": 702,
+    "alt": "무늬가 비치는 웨이퍼 위에 HBM2E라 적힌 칩과 뒤집힌 칩 여섯 개가 놓여 있다",
+    "cap": "SK하이닉스가 2020년 7월 HBM2E 양산을 알리며 낸 사진. 칩을 웨이퍼 위에 올려놓고 찍었다.",
+    "by": "SK하이닉스 뉴스룸",
+    "src": "https://news.skhynix.co.kr/mass-production-of-high-speed-dram-hbm2e/",
+    "lic": "뉴스룸 콘텐츠 이용 안내(출처 표시 · 비영리 · 변경 금지)",
+    "licUrl": "https://news.skhynix.co.kr/guideline",
+    "mod": "크기만 줄임"
+   }
   ]
  }
 }
