@@ -1,0 +1,80 @@
+---
+// 네트워크 칩 3장: 네 자리 주소를 넣으면 TCAM의 모든 칸이 동시에 견주고, 어긋난 줄이 떨어지고, 남은 줄에서 맨 위를 고른다.
+const door = ['2번 문', '3번 문', '1번 문', '4번 문'];
+---
+<div class="sim" id="ntc-sim">
+  <div class="sim-head"><span class="tag">실험</span><h4>모든 줄이 한꺼번에 견준다</h4></div>
+  <div class="sim-body">
+    <div class="ntc-grid">
+      <span class="ntc-lab">찾는 주소</span>
+      {[0, 1, 2, 3].map((i) => <button type="button" class="ntc-in" data-i={i} aria-label={`찾는 주소의 ${i + 1}째 자리`}></button>)}
+      <span class="ntc-note">누르면 바뀐다</span>
+      {door.map((d, r) => (
+        <Fragment>
+          <span class="ntc-lab"><b>{r + 1}째 줄</b>{d}</span>
+          {[0, 1, 2, 3].map((c) => <button type="button" class="ntc-c" data-r={r} data-c={c}></button>)}
+          <span class="ntc-ml" data-r={r}></span>
+        </Fragment>
+      ))}
+    </div>
+    <div class="sim-out">
+      <div><span>동시에 일한 비교 회로</span><strong>16벌</strong></div>
+      <div><span>어긋난 칸</span><strong id="ntc-bad"></strong></div>
+      <div><span>남은 줄</span><strong id="ntc-left"></strong></div>
+      <div><span>고른 문</span><strong id="ntc-door"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>처음 주소 1011은 세 줄에 맞는다. 맨 위의 가장 자세한 줄이 뽑혀 2번 문으로 간다.</li>
+      <li>주소의 끝자리를 0으로 바꾸자. 첫 줄은 한 칸만 어긋났는데도 줄 전체가 떨어지고, 둘째 줄이 뽑힌다.</li>
+      <li>첫 자리를 0으로 바꾸자. 위의 두 줄이 떨어지고 셋째 줄이 뽑힌다.</li>
+      <li>표의 칸도 누르면 0, 1, *로 바뀐다. 첫 줄을 모두 *로 만들면 어떤 주소를 넣어도 첫 줄이 뽑힌다. 자세한 줄을 위에 두어야 하는 까닭이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">자리 수와 줄 수를 줄인 모형이다. 실제 표는 한 줄이 수십에서 백 자리가 넘고 줄이 수천에서 수십만이다. ×가 붙고 테두리가 굵은 칸이 어긋난 칸이다.</p>
+</div>
+<style is:global>
+  .ntc-grid { display: grid; grid-template-columns: 5.6rem repeat(4, minmax(0, 3.2rem)) minmax(0, 1fr); gap: .4rem; align-items: center; }
+  .ntc-lab { font-size: .82rem; color: var(--ink-2); line-height: 1.35; }
+  .ntc-lab b { display: block; color: var(--ink); }
+  .ntc-note { font-size: .78rem; color: var(--ink-3); padding-left: .5rem; }
+  .ntc-in, .ntc-c { position: relative; height: 2.7rem; border-radius: 6px; font: 700 1.05rem var(--sans); font-variant-numeric: tabular-nums; cursor: pointer; color: var(--ink); background: var(--bg); border: 1px solid var(--line); }
+  .ntc-in { background: var(--accent); color: var(--bg); border-color: var(--accent); margin-bottom: .35rem; }
+  .ntc-c.bad { background: var(--qday-soft); border: 2px solid var(--qday); }
+  .ntc-c.bad::after { content: '×'; position: absolute; top: 0; right: .28rem; font-size: .85rem; color: var(--qday); }
+  .ntc-ml { display: flex; align-items: center; gap: .5rem; font-size: .8rem; color: var(--ink-3); line-height: 1.3; }
+  .ntc-ml::before { content: ''; flex: 0 0 1.6rem; border-top: 2px dashed var(--ink-3); }
+  .ntc-ml.up { color: var(--ink); }
+  .ntc-ml.up::before { border-top: 4px solid var(--accent); }
+  .ntc-ml.win { font-weight: 700; color: var(--accent); }
+  @media (max-width: 520px) {
+    .ntc-grid { grid-template-columns: 3.7rem repeat(4, minmax(0, 1fr)) 4.6rem; gap: .3rem; }
+    .ntc-ml { gap: .3rem; font-size: .75rem; }
+    .ntc-ml::before { flex-basis: .8rem; }
+    .ntc-note { padding-left: 0; }
+  }
+</style>
+<script>
+  const root = document.getElementById('ntc-sim');
+  if (root) {
+    const addr = [1, 0, 1, 1];
+    const rows = ['1011', '10**', '0***', '****'].map((s) => s.split(''));
+    const doors = ['2번', '3번', '1번', '4번'];
+    const ins = [...root.querySelectorAll<HTMLButtonElement>('.ntc-in')], cs = [...root.querySelectorAll<HTMLButtonElement>('.ntc-c')], mls = [...root.querySelectorAll<HTMLElement>('.ntc-ml')];
+    const set = (id: string, t: string) => { document.getElementById(id)!.textContent = t; };
+    const upd = () => {
+      ins.forEach((b, i) => { b.textContent = String(addr[i]); });
+      let bad = 0;
+      cs.forEach((b) => {
+        const r = +b.dataset.r!, c = +b.dataset.c!, v = rows[r][c], x = v !== '*' && +v !== addr[c];
+        b.textContent = v; b.classList.toggle('bad', x); if (x) bad++;
+        b.setAttribute('aria-label', `${r + 1}째 줄 ${c + 1}째 자리 ${v === '*' ? '상관없음' : v}, ${x ? '어긋남' : '맞음'}`);
+      });
+      const ok = rows.map((row) => row.every((v, c) => v === '*' || +v === addr[c])), win = ok.indexOf(true);
+      mls.forEach((m, r) => { m.className = `ntc-ml${ok[r] ? ' up' : ''}${r === win ? ' win' : ''}`; m.textContent = r === win ? '맨 위라 뽑힘' : ok[r] ? '맞지만 아래' : '떨어짐'; });
+      set('ntc-bad', `${bad}칸`); set('ntc-left', `${ok.filter(Boolean).length}줄`); set('ntc-door', win < 0 ? '없음' : doors[win]);
+    };
+    ins.forEach((b, i) => b.addEventListener('click', () => { addr[i] = 1 - addr[i]; upd(); }));
+    cs.forEach((b) => b.addEventListener('click', () => { const r = +b.dataset.r!, c = +b.dataset.c!; rows[r][c] = ({ '0': '1', '1': '*', '*': '0' } as Record<string, string>)[rows[r][c]]; upd(); }));
+    upd();
+  }
+</script>

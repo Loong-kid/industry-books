@@ -1,6 +1,6 @@
 ---
-// 네트워크 칩 책의 개념도. mode: switch(허브와 스위치) · pipeline(스위치 칩 안) · pam(NRZ와 PAM4) · clos(네 문짜리로 여덟 잇기) · reach(거리별 연결) · cpo(전기선의 길이) · ocs(거울 스위치)
-interface Props { mode: 'switch' | 'pipeline' | 'pam' | 'clos' | 'reach' | 'cpo' | 'ocs' }
+// 네트워크 칩 책의 개념도. mode: switch(허브와 스위치) · pipeline(스위치 칩 안) · tcam(S램 칸과 TCAM 칸) · pam(NRZ와 PAM4) · clos(네 문짜리로 여덟 잇기) · reach(거리별 연결) · cpo(전기선의 길이) · ocs(거울 스위치)
+interface Props { mode: 'switch' | 'pipeline' | 'tcam' | 'pam' | 'clos' | 'reach' | 'cpo' | 'ocs' }
 const { mode } = Astro.props;
 const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
 const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="nf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
@@ -42,6 +42,22 @@ if (mode === 'switch') {
   svg += T(136, 138, '몇 나노초', 'sm', 'middle') + T(228, 138, '가장 어려운 일', 'sm acc', 'middle') + T(412, 138, '막히면 여기서 쌓인다', 'sm', 'middle') + T(504, 138, '', 'sm');
   svg += T(320, 160, '패킷 하나는 수백 나노초 걸리지만, 수백 개가 함께 흘러 1나노초마다 여러 개가 나온다', 'sm', 'middle');
   cap = '색은 패킷의 목적지를 나타낸다. 단계의 이름과 순서는 이해하기 쉽게 줄인 것이다.';
+} else if (mode === 'tcam') {
+  vb = '0 0 640 330'; aria = 'S램 한 칸은 트랜지스터 6개로 값 하나를 기억할 뿐이고, TCAM 한 칸은 기억 두 개와 비교 회로 두 벌이 들어가 트랜지스터가 16개다';
+  svg += T(120, 18, 'S램 한 칸', 'b', 'middle') + T(436, 18, 'TCAM 한 칸', 'b', 'middle');
+  svg += L(44, 44, 44, 176) + L(196, 44, 196, 176) + L(26, 58, 214, 58) + T(120, 50, '줄 고르는 선', 'xs', 'middle');
+  svg += R(58, 72, 124, 84, 'nf-key') + T(120, 108, '기억 하나', 'b', 'middle') + T(120, 127, '트랜지스터 6개', 'sm', 'middle') + T(120, 194, '세로 선 둘로 값을 읽고 쓴다', 'sm', 'middle') + T(120, 212, '견주는 회로는 칸 안에 없다', 'sm', 'middle');
+  [[290, '1이 오면 어긋남', '찾는 값 1', 272], [454, '0이 오면 어긋남', '찾는 값 0', 602]].forEach(([x, t, s, sx]) => {
+    const X = x as number, S = sx as number, m = X + 64;
+    svg += L(S, 44, S, 224, 'nf-acc') + T(S, 38, s as string, 'xs', 'middle');
+    svg += R(X, 50, 128, 50, 'nf-key') + T(m, 71, t as string, 'b', 'middle') + T(m, 89, '기억: 트랜지스터 6개', 'xs', 'middle') + arrow(m, 100, m, 117);
+    svg += R(X, 118, 128, 50, 'nf-hotbox') + T(m, 139, '비교 회로', 'b', 'middle') + T(m, 157, '트랜지스터 2개', 'xs', 'middle') + arrow(m, 168, m, 191, 'nf-hot', 'nf-hh');
+    svg += S < X ? L(S, 143, X, 143, 'nf-acc') : L(X + 128, 143, S, 143, 'nf-acc');
+  });
+  svg += L(248, 194, 626, 194, 'nf-hot') + T(437, 212, '일치선: 줄의 모든 칸이 함께 쓴다', 'sm', 'middle');
+  const u = 22, bars = (x: number, t: string, n: number, a: string, b: string, more = 0) => T(x, 250, t, 'b') + R(x + 44, 260, u, 20, 'nf-key', 3) + T(x + 38, 274, 'S램', 'sm', 'end') + T(x + 50 + u, 274, a, 'sm') + (more ? R(x + 44, 290, u * more, 20, 'nf-hotbox', 3) : '') + R(x + 44, 290, u * n, 20, 'nf-p2', 3) + T(x + 38, 304, 'TCAM', 'sm', 'end') + T(x + 50 + u * (more || n), 304, b, 'sm');
+  svg += bars(24, '트랜지스터의 수', 16 / 6, '6개', '16개(2.7배)') + bars(334, '같은 양을 담는 넓이', 6, '1', '6~7배', 7);
+  cap = '아래 막대는 S램을 같은 길이로 놓고 견준 것이다. TCAM 칸에도 S램처럼 읽고 쓰는 선과 줄 고르는 선이 있지만 그림에서는 뺐다. 넓이가 트랜지스터의 수보다 더 벌어지는 것은 칸을 지나는 선이 늘고 칸을 덜 촘촘하게 짜기 때문이다.';
 } else if (mode === 'pam') {
   vb = '0 0 640 214'; aria = 'NRZ는 두 단으로 한 비트, PAM4는 네 단으로 두 비트를 보낸다. 단 사이의 간격이 3분의 1이 된다';
   const top = 48, bot = 138;
