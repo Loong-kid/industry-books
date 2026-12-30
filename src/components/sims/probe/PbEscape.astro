@@ -1,0 +1,45 @@
+---
+// 38장: 수율과 고장 검출률이 놓친 불량을 정한다. 윌리엄스와 브라운의 식.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="pbes-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>합격품 백만 개에 불량이 몇 개 섞일까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>진짜 수율<output id="pbes-y-out"></output><input id="pbes-y" type="range" min="10" max="99" step="1" value="90" /></label>
+      <label>놓치는 고장의 비율<output id="pbes-m-out"></output><input id="pbes-m" type="range" min="-4" max="-0.7" step="0.02" value="-2" /></label>
+      <label>물건 하나에 넣는 칩<output id="pbes-k-out"></output><input id="pbes-k" type="range" min="0" max="3.2" step="0.05" value="3" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="고장 검출률에 따른 놓친 불량. 수율이 낮을수록 선이 위에 있다"><g id="pbes-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>고장 검출률</span><strong id="pbes-a"></strong></div>
+      <div><span>합격품 백만 개 속 불량</span><strong id="pbes-b"></strong></div>
+      <div><span>불량이 든 물건</span><strong id="pbes-c"></strong></div>
+      <div><span>백만 개에 하나까지 가려면</span><strong id="pbes-d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>놓치는 비율을 1%에 두고 수율만 90%에서 40%로 내려 보자. 검사는 그대로인데 <strong>불량은 아홉 배쯤</strong>이 된다.</li>
+      <li>"자동차"를 눌러 보자. 99%를 잡아도 칩이 천 개쯤 든 차는 셋 가운데 둘에 불량이 들어간다.</li>
+      <li>마지막 칸을 보자. 백만 개에 하나로 가려면 거의 모든 고장을 잡아야 한다. 그래서 둘레가 다 죽은 칩까지 버리는 꾀가 함께 쓰인다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">윌리엄스와 브라운의 식 1 − Y^(1−T)를 썼다. 고장이 아무 데나 따로따로 생긴다고 놓은 식이라, 실제처럼 고장이 뭉쳐 생기면 불량이 이보다 적다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx } from '../quant/lib';
+  const n0 = (x: number) => (x >= 100 ? `${(Math.round(x / 10) * 10).toLocaleString('ko-KR')}개` : `${fx(x, x < 10 ? 1 : 0)}개`);
+  mount('pbes', ['y', 'm', 'k'], [['스마트폰', [90, -2, 1.7]], ['자동차', [90, -2, 3]], ['수율이 낮은 새 공정', [40, -2, 1.7]], ['더 촘촘한 검사', [90, -3, 3]]], (v, set, draw) => {
+    const D = (y: number, m: number) => 1 - (y / 100) ** m, m = 10 ** v.m, d = D(v.y, m), k = Math.round(10 ** v.k); const X = (q: number) => 70 + (-0.7 - q) * 150, Y = (p: number) => 220 - Math.min(5.4, Math.max(0, Math.log10(p))) * 37; let g = '';
+    ([[1, '1개'], [10, '10개'], [100, '100개'], [1000, '1천 개'], [10000, '1만 개'], [100000, '10만 개']] as [number, string][]).forEach(([p, t]) => { g += L(70, Y(p), 565, Y(p)) + T(64, Y(p) + 4, t, '', 'end'); });
+    ([[-1, '90%'], [-2, '99%'], [-3, '99.9%'], [-4, '99.99%']] as [number, string][]).forEach(([q, t]) => { g += L(X(q), 220, X(q), 225, 'ax') + T(X(q), 240, t, '', 'middle'); });
+    const ln = (y: number) => { const p: [number, number][] = []; for (let q = -0.7; q >= -4; q -= 0.05) p.push([X(q), Y(D(y, 10 ** q) * 1e6)]); return p; }; g += L(70, 14, 70, 220, 'ax') + L(70, 220, 565, 220, 'ax');
+    [30, 90].forEach((y) => { if (Math.abs(y - v.y) > 2) g += path(ln(y), 'dash') + T(558, Y(D(y, 1e-4) * 1e6) + (y > 60 ? 16 : -22), `수율 ${y}%`, '', 'end'); });
+    g += path(ln(v.y), 'l') + C(X(v.m), Y(d * 1e6), 6) + T(317, 260, '고장 검출률', 'b', 'middle') + T(317, 16, '백만 개에 섞인 불량', 'b', 'middle'); draw(g);
+    const need = Math.log(1 - 1e-6) / Math.log(v.y / 100);
+    set('y-out', `${v.y}%`); set('m-out', `${fx(m * 100, m < 0.001 ? 3 : m < 0.01 ? 2 : 1)}%`); set('k-out', `${k.toLocaleString('ko-KR')}개`); set('a', `${fx(100 - m * 100, m < 0.001 ? 3 : m < 0.01 ? 2 : 1)}%`); set('b', n0(d * 1e6)); set('c', `${fx((1 - (1 - d) ** k) * 100, 1)}%`); set('d', `${fx(100 - need * 100, 4)}%`);
+  });
+</script>

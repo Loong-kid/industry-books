@@ -1,0 +1,44 @@
+---
+// 33장: 함께 재는 칩을 늘려도 칩당 시간이 바닥에서 멈춘다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="pbmu-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>함께 재는 칩을 늘리면 어디까지 빨라질까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>칩 하나만 잴 때의 시간<output id="pbmu-t-out"></output><input id="pbmu-t" type="range" min="-0.5" max="3" step="0.02" value="2.78" /></label>
+      <label>함께 재는 칩<output id="pbmu-n-out"></output><input id="pbmu-n" type="range" min="0" max="10" step="1" value="6" /></label>
+      <label>병렬 효율<output id="pbmu-e-out"></output><input id="pbmu-e" type="range" min="90" max="100" step="0.1" value="99" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="함께 재는 칩의 수에 따른 칩당 시간. 처음에는 곧게 내려가다가 바닥에서 눕는다"><g id="pbmu-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>한 번 대는 시간</span><strong id="pbmu-a"></strong></div>
+      <div><span>칩 하나에 드는 시간</span><strong id="pbmu-b"></strong></div>
+      <div><span>아무리 늘려도 남는 시간</span><strong id="pbmu-c"></strong></div>
+      <div><span>칩 1,000개 웨이퍼 한 장</span><strong id="pbmu-d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"D램"에서 함께 재는 칩을 1개부터 하나씩 올려 보자. 처음에는 두 배마다 반으로 줄다가 <strong>100개를 넘으면 두 배로 늘려도 4분의 1쯤만 준다.</strong></li>
+      <li>칩을 64개로 되돌리고 효율만 99%에서 99.9%로 올려 보자. 칩을 두 배로 늘리는 것보다 많이 준다.</li>
+      <li>"작은 전원 칩"을 눌러 보자. 칩이 1,000개인 웨이퍼라면 옮기는 시간이 재는 시간과 맞먹는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">한 번 대는 시간은 하나를 잴 때의 시간에, 칩이 하나 늘 때마다 (1 − 효율)만큼을 더한 것이다. 웨이퍼 한 장의 시간에는 옮기고 대는 0.5초를 한 번마다 더했다. 가장자리에서 노는 바늘은 넣지 않았다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx } from '../quant/lib';
+  const s = (t: number) => (t < 0.1 ? `${fx(t * 1000, 0)}밀리초` : t < 10 ? `${fx(t, 1)}초` : t < 100 ? `${fx(t, 0)}초` : t < 5940 ? `${fx(t / 60, 0)}분` : `${fx(t / 3600, 1)}시간`);
+  mount('pbmu', ['t', 'n', 'e'], [['D램', [2.78, 6, 99]], ['스마트폰 칩', [1.7, 3, 95]], ['작은 전원 칩', [-0.5, 3, 97]], ['웨이퍼 전체', [2.78, 10, 99.9]]], (v, set, draw) => {
+    const t1 = 10 ** v.t, n = 2 ** v.n, e = v.e / 100, F = (k: number) => t1 * (1 + (k - 1) * (1 - e)), per = (k: number) => F(k) / k; const X = (k: number) => 70 + Math.log2(k) * 50, Y = (r: number) => 24 + Math.min(4, -Math.log10(r)) * 49; let g = '';
+    [[1, '하나만 잴 때'], [0.1, '10분의 1'], [0.01, '100분의 1'], [0.001, '1,000분의 1'], [0.0001, '']].forEach(([r, t]) => { g += L(70, Y(r as number), 580, Y(r as number)) + T(76, Y(r as number) - 5, t as string, ''); });
+    [1, 4, 16, 64, 256, 1024].forEach((k) => { g += L(X(k), 220, X(k), 225, 'ax') + T(X(k), 240, `${k.toLocaleString('ko-KR')}개`, '', 'middle'); });
+    const p: [number, number][] = [], q: [number, number][] = []; for (let k = 0; k <= 10.01; k += 0.1) { p.push([X(2 ** k), Y(per(2 ** k) / t1)]); q.push([X(2 ** k), Y(1 / 2 ** k)]); }
+    g += L(70, 14, 70, 220, 'ax') + L(70, 220, 580, 220, 'ax') + path(q, 'dash') + path(p, 'l'); if (e < 0.9999) g += L(70, Y(1 - e), 580, Y(1 - e), 'dash') + T(576, Y(1 - e) + 15, '바닥', 'hot', 'end');
+    g += C(X(n), Y(per(n) / t1), 6) + T(325, 260, '함께 재는 칩', 'b', 'middle') + T(576, Y(1) + 18, '파란 선: 실제, 비스듬한 점선: 줄이 없을 때', 'acc', 'end'); draw(g);
+    set('t-out', s(t1)); set('n-out', `${n.toLocaleString('ko-KR')}개`); set('e-out', `${fx(v.e, 1)}%`); set('a', s(F(n))); set('b', s(per(n))); set('c', e >= 0.99999 ? '없음' : s(t1 * (1 - e))); set('d', s(Math.ceil(1000 / n) * (F(n) + 0.5)));
+  });
+</script>

@@ -1,0 +1,44 @@
+---
+// 40장: 재고 쌓을까, 그냥 쌓을까. 산 묶음 하나에 드는 값을 견준다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="pbga-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>재고 쌓을까, 그냥 쌓을까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>쌓는 층<output id="pbga-n-out"></output><input id="pbga-n" type="range" min="1" max="16" step="1" value="12" /></label>
+      <label>칩의 진짜 수율<output id="pbga-y-out"></output><input id="pbga-y" type="range" min="50" max="99.8" step="0.2" value="90" /></label>
+      <label>칩 하나의 값<output id="pbga-c-out"></output><input id="pbga-c" type="range" min="1.3" max="6" step="0.02" value="4.477" /></label>
+      <label>층마다 붙이고 포장하는 값<output id="pbga-p-out"></output><input id="pbga-p" type="range" min="0" max="5" step="0.02" value="0" /></label>
+      <label>칩 하나를 재는 값<output id="pbga-t-out"></output><input id="pbga-t" type="range" min="0" max="4.6" step="0.02" value="2.767" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="층수에 따른 산 묶음 하나의 값. 재지 않은 쪽이 층수와 함께 가파르게 오른다"><g id="pbga-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>그냥 쌓으면 산 묶음</span><strong id="pbga-a"></strong></div>
+      <div><span>그냥 쌓은 산 묶음 하나의 값</span><strong id="pbga-b"></strong></div>
+      <div><span>재고 쌓은 산 묶음 하나의 값</span><strong id="pbga-d"></strong></div>
+      <div><span>이로운 쪽</span><strong id="pbga-e"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"HBM"에서 층을 1로 내려 보자. 한 층에서는 <strong>재지 않는 쪽이 조금 싸다.</strong> 불량을 쌓지 않으면 함께 버릴 것이 없기 때문이다. 둘째 층부터 뒤집힌다.</li>
+      <li>"HBM"에서 재는 값을 열 배로 올려 보자. 그래도 재는 쪽이 이긴다.</li>
+      <li>"작은 전원 칩"을 누르고 수율을 내려 보자. 어디까지 떨어져야 재는 값 1원을 갚을 수 있는지 찾아보자.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">웨이퍼 검사는 불량 열 개 가운데 아홉을 잡고 멀쩡한 칩은 버리지 않는다고 놓았다. 쌓는 과정의 실수는 넣지 않았다. 어느 쪽이든 다 만든 뒤에 한 번은 재므로 그 값은 뺐다. 칩값과 붙이는 값은 이 책의 어림이다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx } from '../quant/lib';
+  const won = (x: number) => (x >= 1e8 ? `${fx(x / 1e8, 1)}억 원` : x >= 1e6 ? `${fx(x / 1e4, 0)}만 원` : x >= 1e4 ? `${fx(x / 1e4, x % 1e4 < 1 ? 0 : 1)}만 원` : x >= 100 ? `${fx(Math.round(x / 10) * 10, 0)}원` : `${fx(x, 1)}원`);
+  mount('pbga', ['n', 'y', 'c', 'p', 't'], [['HBM', [12, 90, 4.477, 0, 2.767]], ['칩 둘 묶음', [2, 80, 5.6, 4.6, 4.35]], ['작은 전원 칩', [1, 99, 1.7, 1.48, 0]]], (v, set, draw) => {
+    const y = v.y / 100, c = 10 ** v.c, p = v.p < 0.01 ? 0 : 10 ** v.p, t = 10 ** v.t, ps = y + (1 - y) * 0.1, q = y / ps; const A = (n: number) => (n * (c + p)) / y ** n, B = (n: number) => (n * ((c + t) / ps + p)) / q ** n; const top = Math.log10(Math.max(A(16), B(16)) * 1.2), bot = Math.log10(Math.min(A(1), B(1)) * 0.85); const X = (n: number) => 84 + (n - 1) * 31, Y = (w: number) => 220 - ((Math.log10(w) - bot) / (top - bot)) * 196; let g = '';
+    for (let k = Math.ceil(bot); k <= top; k++) g += L(84, Y(10 ** k), 560, Y(10 ** k)) + T(78, Y(10 ** k) + 4, won(10 ** k), '', 'end'); [1, 4, 8, 12, 16].forEach((n) => { g += T(X(n), 240, `${n}층`, '', 'middle'); });
+    const a: [number, number][] = [], b: [number, number][] = []; for (let n = 1; n <= 16; n++) { a.push([X(n), Y(A(n))]); b.push([X(n), Y(B(n))]); } const hi = A(16) > B(16) * 1.15;
+    g += L(84, 14, 84, 220, 'ax') + L(84, 220, 560, 220, 'ax') + path(b, 'l') + path(a, 'l2') + L(X(v.n), 20, X(v.n), 220, 'dash') + C(X(v.n), Y(B(v.n)), 5, 'dot2') + C(X(v.n), Y(A(v.n)), 5) + T(X(16) - 4, Y(A(16)) + (hi ? -8 : 18), '그냥 쌓기', 'hot', 'end') + T(X(16) - 4, Y(B(16)) + (hi ? 20 : -8), '재고 쌓기', 'acc', 'end') + T(322, 260, '쌓는 층', 'b', 'middle'); draw(g);
+    set('n-out', `${v.n}층`); set('y-out', `${fx(v.y, 1)}%`); set('c-out', won(c)); set('p-out', p ? won(p) : '0원'); set('t-out', won(t)); set('a', `${fx(100 * y ** v.n, 1)}%`); set('b', won(A(v.n))); set('d', won(B(v.n))); set('e', A(v.n) > B(v.n) ? '재고 쌓는다' : '그냥 간다');
+  });
+</script>
