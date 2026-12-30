@@ -1,0 +1,46 @@
+---
+// 14장: 자석이 고르는 것과 못 고르는 것.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="imma-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>자석을 날카롭게 하면 다 가를 수 있을까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>고를 값(무게를 전기로 나눈 값)<output id="imma-m-out"></output><input id="imma-m" type="range" min="8" max="52" step="0.5" value="11" /></label>
+      <label>가르는 힘<output id="imma-r-out"></output><input id="imma-r" type="range" min="5" max="150" step="1" value="70" /></label>
+      <label>이온원에 섞인 몰리브데넘<output id="imma-c-out"></output><input id="imma-c" type="range" min="0" max="3" step="0.1" value="1" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="이온원에서 나온 이온들의 막대. 파란 띠 안에 든 것만 웨이퍼로 간다"><g id="imma-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>지나가는 이온</span><strong id="imma-x"></strong></div>
+      <div><span>전체 가운데 지나가는 몫</span><strong id="imma-y"></strong></div>
+      <div><span>그 속의 몰리브데넘</span><strong id="imma-z"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"무딘 자석"은 붕소-11을 고르려다 10까지 함께 보낸다. 가르는 힘을 조금씩 올리면 어디에서 10이 빠질까?</li>
+      <li>"플루오린 둘"은 무게 49를 고른 때다. 가르는 힘을 150까지 올려도 <strong>몰리브데넘이 빠지지 않는다.</strong></li>
+      <li>이번에는 몰리브데넘을 0으로 내려 보자. 자석이 못 한 일을 재료가 한다. 같은 양이 섞여도 붕소-11을 고를 때는 왜 괜찮을까?</li>
+    </ol>
+  </div>
+  <p class="sim-assume">삼불화붕소에서 나오는 이온의 비율(붕소 20, 플루오린 10, 플루오린 하나 붙은 것 20, 둘 붙은 것 50)은 보기로 둔 숫자다. 붕소와 몰리브데넘의 무게별 비율은 자연의 값이고, 몰리브데넘은 모두 전기를 둘 띤다고 놓았다.</p>
+</div>
+<script>
+  import { mount, T, L, R, fx } from '../quant/lib';
+  const B: [number, number][] = [[10, 0.2], [11, 0.8]], MO: [number, number][] = [[92, 14.6], [94, 9.2], [95, 15.9], [96, 16.7], [97, 9.6], [98, 24.3], [100, 9.7]];
+  const NM: Record<string, string> = { b: '붕소', f: '플루오린', bf: '붕소+플루오린', bf2: '붕소+플루오린 둘', mo: '몰리브데넘' };
+  mount('imma', ['m', 'r', 'c'], [['붕소-11', [11, 70, 1]], ['무딘 자석', [11, 5, 1]], ['플루오린 둘', [49, 70, 1]], ['플루오린 둘, 최고의 자석', [49, 150, 1]]], (v, set, draw) => {
+    const q = 1 - v.c / 100, P: [number, number, string][] = []; B.forEach(([m, a]) => { P.push([m, 20 * a * q, 'b'], [m + 19, 20 * a * q, 'bf'], [m + 38, 50 * a * q, 'bf2']); }); P.push([19, 10 * q, 'f']); MO.forEach(([m, a]) => { P.push([m / 2, (v.c * a) / 100, 'mo']); });
+    const w = v.m / v.r / 2, ok = (m: number) => Math.abs(m - v.m) <= w + 1e-9, X = (m: number) => 40 + (m - 6) * 12, H = (a: number) => (a <= 0 ? 0 : Math.max(3, (Math.log10(a) + 2) * 46)); let s = R(X(v.m) - Math.max(1.5, w * 12), 26, Math.max(3, w * 24), 190, 'imma-w') + L(34, 216, 610, 216, 'ax');
+    [10, 20, 30, 40, 50].forEach((m) => { s += T(X(m), 233, String(m), '', 'middle'); }); P.forEach(([m, a, k]) => { if (a <= 0) return; const mo = k === 'mo', h = H(a); s += R(X(m) - (mo ? -1 : 4), 216 - h, 4, h, mo ? 'hotb' : ok(m) ? 'key' : 'dim'); });
+    s += T(X(10.5), 36, '붕소', 'b', 'middle') + T(X(19), 60, '플루오린', '', 'middle') + T(X(29.5), 40, '하나 붙은 것', '', 'middle') + T(X(45), 20, '둘 붙은 것', 'b', 'middle') + T(320, 258, '무게를 전기로 나눈 값', 'b', 'middle'); if (v.c > 0) s += T(X(45.2), 150, '몰리브데넘', 'hot', 'end'); draw(s);
+    const go = P.filter(([m, a]) => a > 0 && ok(m)), tot = go.reduce((z, p) => z + p[1], 0), mo = go.filter((p) => p[2] === 'mo').reduce((z, p) => z + p[1], 0), nm = [...new Set(go.map((p) => (p[2] === 'mo' ? '몰리브데넘' : p[2] === 'f' ? '플루오린' : `${NM[p[2]]} (${p[0]})`)))];
+    set('m-out', fx(v.m, v.m % 1 ? 1 : 0)); set('r-out', fx(v.r, 0)); set('c-out', `${fx(v.c, 1)}%`); set('x', nm.length ? nm.join(', ') : '없다'); set('y', `${fx(tot, tot < 1 ? 2 : 0)}%`); set('z', tot ? (mo ? `${fx((mo / tot) * 100, 2)}%` : '없다') : '없다');
+  });
+</script>
+<style is:global>
+  #imma-sim .imma-w { fill: var(--accent); fill-opacity: 0.18; stroke: var(--accent); stroke-dasharray: 4 3; }
+</style>

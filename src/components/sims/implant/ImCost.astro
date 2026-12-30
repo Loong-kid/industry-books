@@ -1,0 +1,45 @@
+---
+// 42장: 한 번 쏘는 값. 바꾸는 시간과 쏘는 시간 가운데 무엇이 값을 정하는가.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="imco-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>센 이온원과 빠른 로봇, 어느 쪽이 값을 내릴까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>1㎠에 쏘는 수<output id="imco-d-out"></output><input id="imco-d" type="range" min="11" max="17" step="0.01" value="12" /></label>
+      <label>이온의 전류<output id="imco-i-out"></output><input id="imco-i" type="range" min="-1" max="1.7" step="0.01" value="0" /></label>
+      <label>웨이퍼를 바꾸고 맞추는 시간<output id="imco-t-out"></output><input id="imco-t" type="range" min="3" max="30" step="1" value="12" /></label>
+      <label>기계의 값<output id="imco-p-out"></output><input id="imco-p" type="range" min="35" max="175" step="1" value="58" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 190" role="img" aria-label="웨이퍼 한 장이 기계를 붙드는 시간. 바꾸는 시간과 쏘는 시간을 이어 붙인 막대"><g id="imco-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>1시간에</span><strong id="imco-n"></strong></div>
+      <div><span>한 번 쏘는 값</span><strong id="imco-x"></strong></div>
+      <div><span>전류를 두 배로 하면</span><strong id="imco-a"></strong></div>
+      <div><span>바꾸는 시간을 반으로 하면</span><strong id="imco-b"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"문턱 맞추기"에서 전류를 열 배로 올려 보자. 값이 <strong>거의 꼼짝하지 않는다.</strong> 줄일 것은 바꾸는 시간이다.</li>
+      <li>"소스와 드레인"에서는 거꾸로다. 아래 두 칸을 견주면 어느 쪽에 돈을 써야 할지 보인다.</li>
+      <li>"웨이퍼 쪼개기"는 한 장에 몇 분이 걸린다. 한 번 쏘는 값이 얼마나 뛰는지 보자. 여러 장을 한꺼번에 돌리는 기계가 남은 까닭이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">300mm 웨이퍼, 줄기의 60%가 웨이퍼에 닿고, 기계를 5년 동안 85% 돌린다고 놓았다. 수리는 한 해에 기계값의 5%, 재료 80원, 전기 30kW에 1kWh 180원이다. 모두 42장에서 밝힌 이 책의 어림이다. 이온원과 웨이퍼의 열이 견디는 한도는 넣지 않았다.</p>
+</div>
+<script>
+  import { mount, T, L, R, fx } from '../quant/lib';
+  const won = (x: number) => (x >= 1e4 ? `${fx(x / 1e4, 1)}만 원` : `${fx(Math.round(x / 10) * 10, 0)}원`), sec = (t: number) => (t < 1 ? `${fx(t, 2)}초` : t < 120 ? `${fx(t, 0)}초` : `${fx(t / 60, 1)}분`);
+  const cost = (d: number, i: number, t: number, p: number) => { const q = (d * 706.86 * 1.602e-19) / i / 0.6, all = q + t, n = 3600 / all, P = p * 1e8; return { q, n, c: P / (5 * 8760 * 0.85) / n + (P * 0.05) / (8760 * 0.85) / n + 80 + 5400 / n }; };
+  mount('imco', ['d', 'i', 't', 'p'], [['문턱 맞추기', [12, 0, 12, 58]], ['소스와 드레인', [15.7, 1.3, 12, 58]], ['웨이퍼 쪼개기', [16.7, 1.3, 12, 58]], ['비싼 고에너지 기계', [13, -0.3, 12, 145]]], (v, set, draw) => {
+    const d = 10 ** v.d, i = 10 ** v.i, r = cost(d, i / 1000, v.t, v.p), all = r.q + v.t, max = [20, 60, 120, 300, 900, 3600, 36000, 360000, 3600000].find((m) => m >= all) ?? all, k = 540 / max; let s = '';
+    s += R(40, 46, v.t * k, 52, 'dim') + R(40 + v.t * k, 46, r.q * k, 52, 'hotb') + L(40, 110, 580, 110, 'ax'); [0, 0.5, 1].forEach((q) => { s += T(40 + 540 * q, 128, q ? sec(max * q) : '0', '', 'middle'); });
+    if (v.t * k > 70) s += T(40 + (v.t * k) / 2, 77, '바꾸고 맞춘다', '', 'middle'); if (r.q * k > 46) s += T(40 + (v.t + r.q / 2) * k, 77, '쏜다', 'b', 'middle'); s += T(40, 32, `웨이퍼 한 장에 ${sec(all)}: 바꾸기 ${sec(v.t)}, 쏘기 ${sec(r.q)}`, 'b') + T(40, 164, '회색은 웨이퍼를 바꾸고 맞추는 시간, 주황은 이온이 닿는 시간'); draw(s);
+    const ex = Math.floor(v.d + 1e-9), mt = 10 ** (v.d - ex), up = (x: number) => { const z = (1 - x / r.c) * 100; return z < 0.5 ? '거의 그대로' : `${fx(z, 0)}% 싸진다`; };
+    set('d-out', `${mt < 1.02 ? '' : `${fx(mt, 1)}×`}10${[...String(ex)].map((q) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+q]).join('')}개`); set('i-out', `${fx(i, i < 10 ? 1 : 0)}mA`); set('t-out', `${v.t}초`); set('p-out', `${v.p}억 원`);
+    set('n', `${fx(r.n, r.n < 10 ? 1 : 0)}장`); set('x', won(r.c)); set('a', up(cost(d, i / 500, v.t, v.p).c)); set('b', up(cost(d, i / 1000, v.t / 2, v.p).c));
+  });
+</script>
