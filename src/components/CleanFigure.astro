@@ -1,0 +1,239 @@
+---
+// 세정 장비의 역사의 그림. 파랑 = 물과 옮기는 길, 주황 = 더러움과 눈여겨볼 곳, 회색 = 규소. 크기는 뜻을 보이려고 과장했다.
+type M = 'between' | 'four' | 'forces' | 'layer' | 'lift' | 'order' | 'bench' | 'maran' | 'sonic' | 'brush' | 'chuck' | 'cross' | 'window' | 'acid' | 'lean' | 'phase' | 'pull' | 'salt' | 'back' | 'share' | 'ledger';
+interface Props { mode: M }
+const { mode } = Astro.props;
+const f = (x: number) => (Math.round(x * 10) / 10).toString();
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 0) => `<rect class="${c}" x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${rx}"/>`;
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="qf-t ${c}" x="${f(x)}" y="${f(y)}" text-anchor="${a}">${t}</text>`;
+const L = (a: number, b: number, c: number, d: number, k = 'qf-ln') => `<line class="${k}" x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(d)}"/>`;
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+const poly = (p: [number, number][], c: string, z = true) => P('M' + p.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L') + (z ? ' Z' : ''), c);
+const C = (x: number, y: number, r: number, c = 'qf-pt') => `<circle class="${c}" cx="${f(x)}" cy="${f(y)}" r="${f(r)}"/>`;
+const arrow = (x1: number, y1: number, x2: number, y2: number, hot = false) => {
+  const a = Math.atan2(y2 - y1, x2 - x1), q = (s: number) => `${f(x2 - 8 * Math.cos(a + 0.42 * s))} ${f(y2 - 8 * Math.sin(a + 0.42 * s))}`;
+  return L(x1, y1, x2, y2, hot ? 'qf-hot' : 'qf-acc') + P(`M${f(x2)} ${f(y2)} L${q(1)} L${q(-1)} Z`, hot ? 'qf-hh' : 'qf-ha');
+};
+const mid = (x: number, y: number, t: string, c = '') => T(x, y, t, c, 'middle');
+let svg = '', vb = '0 0 640 240', aria = '', cap = '';
+const cap3 = (x: number, y: number, a: string, b = '') => mid(x, y, a, 'b') + (b ? mid(x, y + 17, b, 'sm') : '');
+if (mode === 'between') {
+  vb = '0 0 640 150'; aria = '쌓기, 찍기, 깎기, 심기, 갈기 사이마다 씻기가 네 번 끼어 있다';
+  const s: [string, string][] = [['씻기', '바닥'], ['쌓기', ''], ['찍기', ''], ['깎기', ''], ['씻기', '찌꺼기'], ['심기', ''], ['씻기', '감광액'], ['쌓기', ''], ['갈기', ''], ['씻기', '가루']];
+  s.forEach(([a, b], i) => { const x = 4 + i * 64; svg += R(x, 40, 56, 48, b ? 'qf-hotbox' : 'qf-key', 6) + mid(x + 28, 69, a, b ? 'hot' : 'b') + (b ? mid(x + 28, 107, b, 'sm') : ''); if (i < 9) svg += L(x + 57, 64, x + 63, 64, 'qf-ln'); });
+  svg += mid(320, 22, '한 층을 만드는 동안의 순서 보기', 'sm') + mid(320, 136, '주황 칸 아래의 글은 그때 씻어 내는 것', 'sm');
+  cap = '순서는 간추린 보기다. 실제로는 층마다 다르고 씻기가 더 자주 들어간다.';
+} else if (mode === 'four') {
+  vb = '0 0 640 210'; aria = '웨이퍼에 묻는 네 가지 더러움. 먼지, 금속 원자, 기름기, 자연 산화막';
+  (['먼지', '금속', '기름기', '산화막'] as const).forEach((t, i) => {
+    const x = 12 + i * 158; svg += R(x, 118, 142, 34, 'et-base');
+    if (i === 0) svg += C(x + 44, 104, 14, 'qf-hotf') + C(x + 92, 112, 6, 'qf-hotf');
+    if (i === 1) [18, 41, 60, 88, 103, 126].forEach((d) => { svg += C(x + d, 115, 2.8, 'qf-hotf'); });
+    if (i === 2) svg += P(`M${x} 118 L${x} 110 Q${x + 20} 100 ${x + 40} 109 T${x + 80} 107 T${x + 142} 110 L${x + 142} 118 Z`, 'et-stripe');
+    if (i === 3) svg += R(x, 109, 142, 9, 'qf-hotbox');
+    svg += cap3(x + 71, 176, t, ['밀어내야 한다', '녹여야 한다', '태워야 한다', '깎아야 한다'][i]);
+  });
+  svg += mid(320, 40, '회색은 규소 웨이퍼의 단면, 색이 있는 것이 더러움', 'sm');
+  cap = '크기는 알아보기 쉽게 과장했다. 금속 원자는 이 그림의 점보다 훨씬 작다.';
+} else if (mode === 'forces') {
+  vb = '0 0 640 330'; aria = '먼지 지름에 따른 힘. 붙잡는 힘은 지름에, 물이 미는 힘은 제곱에, 무게는 세제곱에 비례한다. 10마이크로미터 아래에서는 붙잡는 힘이 가장 크다';
+  const X = (n: number) => 92 + (Math.log10(n) - 1) * 125, Y = (F: number) => 268 - (Math.log10(F) + 20) * 15.2;
+  [[10, '10nm'], [100, '0.1µm'], [1000, '1µm'], [1e4, '10µm'], [1e5, '100µm']].forEach(([n, t]) => { svg += L(X(n as number), 40, X(n as number), 268, 'qf-gl') + mid(X(n as number), 286, t as string, 'sm'); });
+  svg += L(92, 268, 592, 268) + L(92, 40, 92, 268) + R(X(10), 40, X(1e4) - X(10), 228, 'cl-band');
+  const ln = (g: (n: number) => number, c: string) => poly([[X(10), Y(g(10))], [X(1e5), Y(g(1e5))]], c, false);
+  svg += ln((n) => 5.2e-10 * (n / 100), 'qf-or') + ln((n) => 5.3e-12 * (n / 100) ** 2, 'qf-l') + ln((n) => 1.13e-17 * (n / 100) ** 3, 'qf-gh');
+  svg += T(X(14), Y(5.2e-10 * 0.14) - 10, '붙잡는 힘', 'hot') + T(X(30), Y(5.3e-12 * 0.09) + 22, '물이 미는 힘', 'acc') + T(X(250), Y(1.13e-17 * 15.6) + 22, '무게', 'sm') + mid(X(320), 58, '칩을 죽이는 먼지는 모두 이 안에 있다', 'sm') + mid(342, 312, '먼지의 지름', 'sm') + `<text class="qf-t sm" transform="translate(30 154) rotate(-90)" text-anchor="middle">힘 (한 칸 위는 열 배 단위)</text>` + C(X(1e4), Y(5.2e-8), 5);
+  cap = '점은 붙잡는 힘과 물이 미는 힘이 비기는 10µm 언저리다. 가로와 세로 모두 열 배씩 커지는 눈금이다. 1분에 1,000번 도는 웨이퍼 가장자리의 물로 셈했다.';
+} else if (mode === 'layer') {
+  vb = '0 0 640 250'; aria = '웨이퍼 위를 흐르는 물은 위쪽이 빠르고 바닥에서는 거의 멈춘다. 작은 먼지는 바닥의 느린 층에 잠긴다';
+  svg += R(20, 200, 270, 26, 'et-base') + R(20, 60, 270, 140, 'cl-water');
+  [0.05, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95].forEach((h) => { const u = 2 * h - h * h, y = 200 - 140 * h; svg += u * 200 > 14 ? arrow(50, y, 50 + 200 * u, y) : L(50, y, 50 + 200 * u, y, 'qf-acc'); });
+  svg += mid(155, 44, '물 두께 전체 약 40µm', 'b') + T(286, 106, '빠르다', 'acc', 'end');
+  svg += L(292, 196, 348, 62, 'qf-gh') + L(292, 200, 348, 200, 'qf-gh') + R(350, 200, 270, 26, 'et-base') + R(350, 60, 270, 140, 'cl-water') + C(480, 170, 30, 'qf-hotf') + mid(480, 175, '먼지', 'et-w');
+  [30, 65, 100, 130].forEach((h) => { svg += L(368, 200 - h, 368 + h * 0.16, 200 - h, 'qf-acc') + C(368 + h * 0.16, 200 - h, 2.4, 'qf-pt2'); });
+  svg += mid(485, 44, '바닥의 0.2µm만 확대', 'b') + T(400, 92, '거의 멈춰 있다', 'acc');
+  cap = '화살표의 길이가 물의 빠르기다. 0.1µm 먼지의 허리께에서 물은 1초에 약 3mm만 흐른다.';
+} else if (mode === 'lift') {
+  vb = '0 0 640 215'; aria = '먼지 밑의 규소가 깎이면 먼지가 떠오르고 먼지와 바닥이 같은 음전기를 띠어 도로 붙지 않는다';
+  [0, 1, 2].forEach((i) => {
+    const x = 14 + i * 208, d = [0, 9, 16][i]; svg += R(x, 118 + d, 196, 48 - d, 'et-base') + (d ? L(x, 118, x + 196, 118, 'qf-gh') : '');
+    if (i === 1) svg += R(x + 84, 118, 28, 9, 'et-base');
+    svg += C(x + 98, [100, 100, 74][i], 18, 'qf-hotf');
+    if (i === 2) { [30, 64, 98, 132, 166].forEach((q) => { svg += mid(x + q, 130, '−', 'acc'); }); [[98, 70], [90, 84], [106, 84]].forEach(([a, b]) => { svg += L(x + a - 4, b - 4, x + a + 4, b - 4, 'cl-neg'); }); svg += arrow(x + 98, 122, x + 98, 98); }
+    svg += cap3(x + 98, 188, ['붙어 있다', '밑이 깎인다', '떠서 밀려난다'][i]);
+  });
+  svg += mid(320, 28, '점선은 처음 규소가 있던 높이', 'sm');
+  cap = '깎이는 양은 크게 과장했다. 실제로는 원자 몇 층도 되지 않는다.';
+} else if (mode === 'order') {
+  vb = '0 0 640 190'; aria = '황산으로 감광액을, 묽은 불산으로 산화막을, SC-1로 먼지를, SC-2로 금속을 차례로 없앤다';
+  ([['뜨거운 황산', '감광액, 기름기'], ['묽은 불산', '산화막'], ['SC-1', '먼지'], ['SC-2', '금속'], ['묽은 불산', '남은 산화막']] as [string, string][]).forEach(([a, b], i) => {
+    const x = 8 + i * 127; svg += R(x, 40, 112, 50, i === 4 ? 'qf-box' : 'qf-key', 6) + mid(x + 56, 70, a, 'b') + arrow(x + 56, 94, x + 56, 120, true) + mid(x + 56, 140, b, 'hot'); if (i < 4) svg += L(x + 113, 65, x + 126, 65);
+  });
+  svg += mid(320, 24, '쓰는 약', 'sm') + mid(320, 168, '없어지는 것', 'sm');
+  cap = '마지막 회색 칸은 규소 맨살이 필요할 때만 한다. 약 사이마다 물로 헹군다.';
+} else if (mode === 'bench') {
+  vb = '0 0 640 225'; aria = '웨이퍼 수십 장이 약품 통과 헹굼 통을 차례로 지나 말리는 칸으로 간다';
+  ['약 1', '헹굼', '약 2', '헹굼', '말리기'].forEach((t, i) => {
+    const x = 14 + i * 126, dry = i === 4; svg += R(x, 92, 104, 86, dry ? 'qf-box' : i % 2 ? 'cl-water' : 'qf-hotbox') + (dry ? '' : L(x, 92, x, 178) + L(x + 104, 92, x + 104, 178) + L(x, 178, x + 104, 178));
+    for (let k = 0; k < 9; k++) svg += L(x + 20 + k * 8, 108, x + 20 + k * 8, 166, 'cl-waf'); svg += mid(x + 52, 202, t, 'b'); if (i < 4) svg += P(`M${x + 52} 84 C${x + 70} 44 ${x + 160} 44 ${x + 172} 74`, 'qf-l') + P(`M${x + 175} 84 L${x + 167} 73 L${x + 179} 71 Z`, 'qf-ha');
+  });
+  svg += mid(320, 28, '로봇이 웨이퍼 25장이나 50장을 함께 옮긴다', 'sm');
+  cap = '주황은 약품 통, 파랑은 헹굼 통, 세로줄은 웨이퍼다. 실제로는 통이 더 많다.';
+} else if (mode === 'maran') {
+  vb = '0 0 640 270'; aria = '그냥 들어 올리면 물막이 따라 올라오고, 아이소프로필알코올 증기를 불면 물이 아래로 끌려 내려가 마른 채 나온다';
+  [0, 1].forEach((i) => {
+    const x = 20 + i * 320, w = x + 130; svg += R(x, 170, 280, 72, 'cl-water');
+    if (i === 0) svg += P(`M${w - 9} 60 L${w - 9} 140 Q${w - 10} 166 ${w - 52} 170 L${w + 72} 170 Q${w + 30} 166 ${w + 29} 140 L${w + 29} 60 Z`, 'cl-water'); else svg += P(`M${w} 152 Q${w - 6} 168 ${w - 40} 170 L${w + 60} 170 Q${w + 26} 168 ${w + 20} 152 Z`, 'cl-water');
+    svg += R(w, 44, 20, 176, 'et-base') + arrow(w + 10, 40, w + 10, 16) + T(w + 24, 26, '천천히 올린다', 'sm');
+    if (i) { [[w - 60, 118], [w - 44, 132], [w - 72, 138], [w - 52, 104], [w + 64, 118], [w + 78, 134], [w + 50, 132], [w + 70, 102]].forEach(([a, b]) => { svg += C(a, b, 3.4, 'cl-ipa'); }); svg += arrow(w - 8, 146, w - 34, 164, true) + arrow(w + 28, 146, w + 54, 164, true) + T(x + 6, 86, 'IPA 증기', 'sm') + T(w + 60, 158, '끌려 내려간다', 'hot'); }
+    else svg += T(w + 40, 100, '물막이 따라온다', 'acc');
+    svg += mid(x + 140, 262, i ? 'IPA 증기를 불 때' : '그냥 들어 올릴 때', 'b');
+  });
+  cap = '노란 점이 증기다. 물의 끝자락은 IPA가 빨리 스며 표면장력이 작아지고, 표면장력이 센 통 쪽으로 물이 끌려간다.';
+} else if (mode === 'sonic') {
+  vb = '0 0 640 245'; aria = '4만 번 흔들면 바닥의 느린 층이 두껍고 거품이 크다. 100만 번 흔들면 느린 층이 얇고 거품이 작다';
+  [0, 1].forEach((i) => {
+    const x = 16 + i * 316, h = i ? 16 : 82; svg += R(x, 48, 292, 142, 'cl-water') + R(x, 190 - h, 292, h, 'cl-slow') + R(x, 190, 292, 20, 'et-base') + [40, 130, 236].map((d) => C(x + d, 185, 5, 'qf-hotf')).join('');
+    if (i) [[50, 90], [92, 122], [150, 84], [196, 128], [240, 96], [120, 150], [262, 146]].forEach(([a, b]) => { svg += C(x + a, b, 4.5, 'cl-bub'); }); else svg += C(x + 86, 84, 25, 'cl-bub') + C(x + 216, 92, 28, 'cl-bub');
+    svg += T(x + 286, i ? 168 : 150, i ? '느린 층 약 0.6µm' : '느린 층 약 3µm', 'b', 'end') + mid(x + 146, 32, i ? '1초에 100만 번' : '1초에 4만 번', 'b');
+  });
+  svg += mid(320, 234, '주황: 먼지, 빈 동그라미: 거품, 짙은 파랑: 물이 느린 층', 'sm');
+  cap = '느린 층의 두께는 물의 끈끈함과 흔드는 빠르기로 셈한 값이다. 먼지와 거품은 크기를 맞추지 않았다.';
+} else if (mode === 'brush') {
+  vb = '0 0 640 250'; aria = '돌기가 난 무른 솔 두 개가 웨이퍼 앞뒤를 문지른다. 확대하면 돌기가 물막을 사이에 두고 먼지를 민다';
+  [[88, 1], [186, -1]].forEach(([y, s]) => { svg += C(150, y, 34, 'qf-key'); for (let k = 0; k < 14; k++) { const a = (k / 14) * 6.2832; svg += C(150 + 38 * Math.cos(a), y + 38 * Math.sin(a), 6, 'qf-key'); } svg += mid(150, y + 5, '솔', 'b'); });
+  svg += R(24, 132, 252, 9, 'et-base') + T(26, 124, '웨이퍼', 'sm') + mid(150, 24, '앞뒤를 함께 문지른다', 'b');
+  svg += L(280, 132, 336, 70, 'qf-gh') + L(280, 141, 336, 196, 'qf-gh') + R(340, 180, 284, 26, 'et-base') + R(340, 132, 284, 48, 'cl-water') + P('M360 60 L600 60 L600 96 L540 96 Q532 160 500 166 L452 166 Q420 160 412 96 L360 96 Z', 'qf-key') + mid(476, 126, '돌기', 'b') + C(518, 171, 9, 'qf-hotf') + arrow(532, 171, 582, 171, true) + mid(482, 24, '확대', 'b') + T(346, 150, '물', 'acc') + mid(482, 232, '무른 돌기가 먼지에 직접 닿아 밀어낸다', 'sm');
+  cap = '물만 흘릴 때와 달리 고체가 먼지에 힘을 준다. 물막의 두께와 먼지의 크기는 과장했다.';
+} else if (mode === 'chuck') {
+  vb = '0 0 640 250'; aria = '질소를 비스듬히 뿜어 웨이퍼를 띄운 채 붙들고 위로 향한 뒷면에 산을 붓는다';
+  svg += R(150, 160, 340, 34, 'qf-box', 4) + R(290, 194, 60, 40, 'qf-box') + R(120, 126, 400, 12, 'et-base') + P('M308 46 L332 46 L332 92 Q352 114 520 118 L520 126 L120 126 L120 118 Q288 114 308 92 Z', 'cl-acid');
+  svg += arrow(300, 176, 236, 146) + arrow(340, 176, 404, 146) + arrow(236, 148, 120, 148) + arrow(404, 148, 520, 148);
+  svg += mid(320, 34, '산을 붓는다', 'hot') + T(530, 122, '뒷면', 'b') + T(530, 142, '앞면(칩)', 'b') + T(108, 152, '질소', 'acc', 'end') + mid(222, 216, '도는 판', 'sm') + P('M356 222 A34 10 0 1 1 284 222', 'qf-gh') + T(366, 222, '돈다', 'sm');
+  cap = '질소가 빠르게 지나가는 틈은 압력이 낮아 웨이퍼를 끌어당기고, 기체 층이 있어 앞면은 판에 닿지 않는다.';
+} else if (mode === 'cross') {
+  vb = '0 0 640 310'; aria = '웨이퍼 값이 쌀 때는 통이, 비쌀 때는 한 장씩 씻기가 싸다. 두 선이 한 번 만난다';
+  const X = (w: number) => 92 + (Math.log10(w) - 4) * 166, Y = (c: number) => 250 - (Math.log10(c) - 2.4) * 80, pts = (g: (w: number) => number): [number, number][] => Array.from({ length: 61 }, (_, i) => { const w = 10 ** (4 + i / 20); return [X(w), Y(g(w))]; });
+  svg += L(92, 250, 592, 250) + L(92, 40, 92, 250) + poly(pts((w) => 425 + w * 0.005), 'qf-or', false) + poly(pts((w) => 1475 + w * 0.00025), 'qf-l', false);
+  const w0 = 1050 / 0.00475; svg += L(X(w0), 60, X(w0), 250, 'qf-gh') + C(X(w0), Y(425 + w0 * 0.005), 5) + mid((92 + X(w0)) / 2, 72, '통이 낫다', 'hot') + mid((X(w0) + 592) / 2, 72, '한 장씩이 낫다', 'acc') + T(470, Y(425 + 10 ** 6.3 * 0.005) - 4, '통', 'hot', 'end') + T(590, Y(1475 + 1e7 * 0.00025) + 42, '한 장씩', 'acc', 'end');
+  svg += T(92, 272, '싼 웨이퍼', 'sm') + T(592, 272, '비싼 웨이퍼', 'sm', 'end') + mid(342, 294, '웨이퍼 한 장의 값', 'sm') + `<text class="qf-t sm" transform="translate(56 146) rotate(-90)" text-anchor="middle">씻는 값 + 잃는 값</text>`;
+  cap = '세로는 한 번 씻는 값에 남은 먼지로 잃는 칩의 값을 더한 것이다. 숫자와 가정은 40장에 있다.';
+} else if (mode === 'window') {
+  vb = '0 0 640 285'; aria = '물방울의 센 정도가 넓게 퍼지면 일부가 선을 부러뜨리는 한계를 넘는다. 좁게 맞추면 두 한계 사이에 들어온다';
+  const bell = (m: number, s: number, h: number): [number, number][] => Array.from({ length: 101 }, (_, i) => { const x = 60 + i * 5.2; return [x, 214 - h * Math.exp(-(((x - m) / s) ** 2) / 2)]; });
+  svg += R(210, 48, 190, 166, 'cl-band') + L(60, 214, 590, 214) + L(210, 48, 210, 214, 'qf-gh') + L(400, 48, 400, 214, 'qf-hot');
+  const wide = bell(305, 82, 78); svg += poly([[400, 214], ...wide.filter((p) => p[0] >= 400), [580, 214]], 'cl-over') + poly(wide, 'cl-gray', false) + poly(bell(305, 27, 136), 'qf-l', false);
+  svg += mid(305, 40, '쓸 수 있는 폭', 'b') + T(204, 64, '먼지가 안 떨어진다', 'sm', 'end') + T(408, 64, '선이 부러진다', 'hot') + T(338, 104, '고른 방울', 'acc') + T(150, 176, '섞인 방울', 'sm', 'end') + T(424, 158, '선을 부러뜨리는 방울', 'hot') + mid(320, 240, '물방울 하나의 센 정도', 'sm') + mid(320, 266, '높이는 그런 방울의 수', 'sm');
+  cap = '두 곡선의 평균은 같다. 크기를 고르게 맞추면 오른쪽 끝의 센 방울이 없어진다.';
+} else if (mode === 'acid') {
+  vb = '0 0 640 230'; aria = '하루 황산은 한 장씩 1800리터에서 통과 한 장을 합친 방식 200리터 아래로 줄고, 먼지는 통만 쓸 때 200~400개에서 15개 아래로 준다';
+  const bar = (x: number, y: number, w: number, t: string, v: string, c: string) => T(x, y - 6, t, 'sm') + R(x, y, w, 26, c, 2) + T(x + w + 8, y + 18, v, 'b');
+  svg += T(20, 32, '하루에 쓰는 황산 (2,000장)', 'b') + bar(20, 66, 190, '한 장씩만', '약 1,800L', 'qf-hotf') + bar(20, 132, 21, '통 + 한 장씩', '200L 아래', 'qf-pt2');
+  svg += T(350, 32, '한 장에 늘어난 먼지 (40nm 이상)', 'b') + bar(350, 66, 170, '통만', '200~400개', 'qf-hotf') + bar(350, 132, 8, '통 + 한 장씩', '15개 아래', 'qf-pt2') + mid(320, 206, '황산은 한 장씩의 약점, 먼지는 통의 약점이다', 'sm');
+  cap = 'ACM 리서치와 화리의 2020년 논문 값이다. 황산 1,800L는 줄인 양에서 거꾸로 셈했다.';
+} else if (mode === 'lean') {
+  vb = '0 0 640 260'; aria = '기둥 사이의 물이 마르며 겉이 오목해지고 기둥을 가운데로 당긴다. 닿은 기둥은 물이 말라도 떨어지지 않는다';
+  const pil = (x: number, b: number) => P(`M${x} 206 Q${x} 130 ${x + b} 62 L${x + 20 + b} 62 Q${x + 20} 130 ${x + 20} 206 Z`, 'et-base');
+  [0, 1, 2].forEach((i) => {
+    const x = 20 + i * 210, a = x + 46, c = x + 106, b = [0, 9, 20][i]; svg += R(x, 206, 180, 18, 'et-base');
+    if (i < 2) { const top = i ? 116 : 62, k = i ? 5 : 0; svg += P(`M${a + 20 + k * (i ? 0.6 : 0)} ${top} Q${(a + 20 + c) / 2} ${top + (i ? 26 : 4)} ${c - k * (i ? 0.6 : 0)} ${top} L${c} 206 L${a + 20} 206 Z`, 'cl-water'); }
+    svg += pil(a, b) + pil(c, -b); if (i === 1) svg += arrow(a - 26, 100, a + 2, 100, true) + arrow(c + 48, 100, c + 20, 100, true); svg += cap3(x + 90, 244, ['물이 차 있다', '겉이 휘며 당긴다', '붙어 버린다'][i]);
+  });
+  svg += mid(320, 30, '파랑: 물, 회색: 규소 기둥', 'sm');
+  cap = '가운데 그림의 오목한 겉이 안쪽 압력을 낮춘다. 마지막 그림에서는 물이 없어도 맞닿은 끝끼리 붙어 있다.';
+} else if (mode === 'phase') {
+  vb = '0 0 640 340'; aria = '액체에서 기체로 가는 세 길. 그냥 말리면 경계선을 넘고, 초임계는 끝점을 돌아가고, 얼려서 날리기는 고체를 거친다';
+  svg += L(80, 286, 600, 286) + L(80, 30, 80, 286) + P('M80 276 Q170 262 214 222', 'cl-gray') + P('M214 222 Q340 196 430 112', 'cl-gray') + P('M214 222 L236 36', 'cl-gray') + C(430, 112, 5.5) + R(430, 34, 168, 78, 'cl-band');
+  svg += T(110, 90, '고체', 'b') + T(268, 70, '액체', 'b') + T(490, 262, '기체', 'b') + T(446, 58, '초임계', 'b') + T(442, 130, '끝점', 'hot') + T(442, 147, '31도, 73기압', 'hot');
+  svg += arrow(300, 150, 392, 240) + T(398, 236, '1 그냥 말리기', 'b') + P('M300 142 C300 60 370 50 480 78 C560 98 560 150 540 214', 'qf-or') + P('M537 226 L534 212 L547 215 Z', 'qf-hh') + T(552, 190, '2 초임계', 'hot') + P('M292 150 C230 150 180 160 160 190', 'cl-dash2') + arrow(160, 190, 190, 272) + T(92, 160, '3 얼려서 날리기', 'b') + C(296, 146, 5, 'qf-pt2') + T(306, 138, '출발', 'acc');
+  svg += mid(340, 316, '온도가 높아진다', 'sm') + `<text class="qf-t sm" transform="translate(52 158) rotate(-90)" text-anchor="middle">압력이 높아진다</text>`;
+  cap = '회색 선이 두 상태의 경계다. 1번만 액체와 기체의 경계를 넘고, 그때 휜 겉이 생긴다. 이산화탄소의 그림을 간추렸다.';
+} else if (mode === 'pull') {
+  vb = '0 0 640 215'; aria = '떠 있어야 할 규소 다리가 말리는 동안 물에 끌려 바닥에 붙는다';
+  [0, 1, 2].forEach((i) => {
+    const x = 16 + i * 210; svg += R(x, 156, 186, 16, 'et-base') + R(x, 84, 26, 72, 'et-base') + (i === 0 ? '' : i === 1 ? P(`M${x + 70} 100 Q${x + 90} 128 ${x + 74} 156 L${x + 176} 156 Q${x + 160} 132 ${x + 178} 109 Z`, 'cl-water') : '');
+    svg += P(i === 0 ? `M${x} 84 L${x + 180} 84 L${x + 180} 98 L${x} 98 Z` : i === 1 ? `M${x} 84 Q${x + 90} 84 ${x + 180} 98 L${x + 178} 111 Q${x + 90} 98 ${x} 98 Z` : `M${x} 84 Q${x + 60} 84 ${x + 100} 142 L${x + 180} 142 L${x + 180} 156 L${x + 92} 156 Q${x + 54} 98 ${x} 98 Z`, 'qf-key');
+    if (i === 1) svg += arrow(x + 130, 62, x + 130, 88, true); svg += cap3(x + 93, 196, ['떠 있어야 한다', '물이 끌어내린다', '바닥에 붙었다'][i]);
+  });
+  svg += mid(320, 32, '파란 막대가 움직여야 하는 다리', 'sm');
+  cap = 'MEMS의 다리를 옆에서 본 모습이다. 휘는 정도는 과장했다.';
+} else if (mode === 'salt') {
+  vb = '0 0 640 270'; aria = '규소 성분이 모자라면 산화막 선반이 닳고 알맞으면 그대로 남고 너무 많으면 선반 끝에 산화물이 쌓여 입구가 막힌다';
+  [0, 1, 2].forEach((i) => {
+    const x = 16 + i * 210; svg += R(x, 48, 186, 166, 'cl-water') + R(x, 48, 20, 166, 'et-base');
+    [0, 1, 2, 3].forEach((k) => { const y = 62 + k * 42; svg += i === 0 ? P(`M${x + 20} ${y} L${x + 60} ${y + 2} L${x + 128} ${y + 8} L${x + 60} ${y + 15} L${x + 20} ${y + 17} Z`, 'qf-hotbox') : R(x + 20, y, 118, 17, 'qf-hotbox'); if (i === 2) svg += C(x + 138, y + 8.5, 16, 'qf-hotbox'); });
+    svg += cap3(x + 93, 236, ['모자랄 때', '알맞을 때', '너무 많을 때'][i], ['선반까지 닳는다', '선반이 남는다', '끝이 부풀어 막힌다'][i]);
+  });
+  svg += mid(320, 28, '인산에 녹여 둔 규소 성분의 양', 'b');
+  cap = '주황은 남겨야 할 산화막 선반, 파랑은 인산이다. 선반 사이는 질화막이 녹아 나간 자리다.';
+} else if (mode === 'back') {
+  vb = '0 0 640 245'; aria = '뒷면의 작은 먼지가 웨이퍼를 넓게 밀어 올려 앞면이 초점이 맞는 깊이를 벗어난다';
+  svg += R(40, 180, 560, 24, 'qf-box'); for (let k = 0; k < 19; k++) svg += R(52 + k * 30, 168, 8, 12, 'qf-box');
+  svg += R(40, 136, 560, 20, 'cl-band') + P('M40 146 L190 146 C260 146 270 122 320 122 C370 122 380 146 450 146 L600 146 L600 168 L450 168 C380 168 370 144 320 144 C270 144 260 168 190 168 L40 168 Z', 'et-base') + C(320, 156, 11, 'qf-hotf');
+  svg += L(40, 136, 600, 136, 'qf-gh') + L(40, 156, 600, 156, 'qf-gh') + T(600, 126, '초점이 맞는 깊이', 'acc', 'end') + mid(320, 100, '여기는 초점에서 벗어난다', 'hot') + arrow(320, 80, 320, 54, true) + T(46, 224, '웨이퍼를 붙드는 판', 'sm') + mid(320, 224, '먼지', 'hot') + T(46, 126, '웨이퍼', 'b');
+  cap = '세로는 크게 늘여 그렸다. 언덕의 너비는 먼지보다 훨씬 넓다.';
+} else if (mode === 'share') {
+  vb = '0 0 640 250'; aria = '2022년 세정 장비는 스크린, 도쿄일렉트론, 램리서치가 75%쯤, 세메스, 나우라, ACM이 20%쯤이다. 2025년 식각과 세정은 미국 52.6, 일본 32.6, 중국 10.1%다';
+  const row = (y: number, d: [number, string, string, string][]) => { let x = 20; d.forEach(([v, t, c, k]) => { const w = v * 6; svg += R(x, y, w, 46, c) + (w > 50 ? mid(x + w / 2, y + 20, t, k) + mid(x + w / 2, y + 37, `${v}%`, k) : ''); x += w; }); };
+  svg += T(20, 32, '세정 장비, 2022년 (회사)', 'b'); row(44, [[75, 'SCREEN · 도쿄일렉트론 · 램리서치', 'qf-key', 'b'], [20, '세메스 등 셋', 'qf-hotbox', 'b'], [5, '', 'qf-box', '']]);
+  svg += T(20, 134, '식각과 세정을 묶은 장비, 2025년 (나라)', 'b'); row(146, [[52.6, '미국', 'qf-key', 'b'], [32.6, '일본', 'et-stripe', 'b'], [10.1, '중국', 'qf-hotbox', 'b'], [4.7, '', 'qf-box', '']]);
+  svg += T(20, 222, '빈 칸은 나머지. 두 막대는 세는 것이 달라 서로 견줄 수 없다.', 'sm');
+  cap = '위의 20%는 세메스, 나우라, ACM 리서치를 더한 것이다. 위는 업계 기사가 옮긴 어림값, 아래는 CSET이 집계한 값이다. 아래에서 미국이 큰 것은 식각이 섞여 있어서다.';
+} else {
+  vb = '0 0 640 250'; aria = '한 장씩은 씻는 값 약 1500원과 잃는 칩 3750원, 통은 씻는 값 약 430원과 잃는 칩 7만 5천 원이다';
+  const k = 470 / 75425, row = (y: number, t: string, w: number, l: number, a: string, b: string) => { svg += T(20, y - 10, t, 'b') + R(20, y, w * k, 34, 'qf-pt2') + R(20 + w * k, y, l * k, 34, 'qf-hotf') + T(20 + (w + l) * k + 10, y + 15, a, 'acc') + T(20 + (w + l) * k + 10, y + 32, b, 'hot'); };
+  row(56, '한 장씩', 1475, 3750, '씻는 값 1,500원', '잃는 칩 3,750원'); row(142, '통', 425, 75000, '씻는 값 430원', '잃는 칩 7만 5천 원');
+  svg += T(20, 212, '파랑: 씻는 데 드는 값, 주황: 남은 먼지로 잃는 칩의 값', 'sm') + T(20, 232, '웨이퍼 1,500만 원, 먼지 100개에 하나가 칩을 죽일 때', 'sm');
+  cap = '통의 파란 칸은 너무 얇아 거의 보이지 않는다. 씻는 값을 아끼는 일이 전체에서 얼마나 작은지 보여 준다.';
+}
+---
+<figure class="cl-fig" aria-label={aria}>
+  <div class="qf-scroll"><svg viewBox={vb} role="img" aria-label={aria} set:html={svg} /></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<style is:global>
+  .cl-fig { margin: 1.8rem 0; padding: 1rem 1rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .cl-fig svg { width: 100%; height: auto; display: block; }
+  .cl-fig .qf-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { .cl-fig svg { min-width: 580px; } }
+  .cl-fig figcaption { margin-top: .6rem; font-size: .84rem; color: var(--ink-2); }
+  .cl-fig .qf-t { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+  .cl-fig .qf-t.b { font-weight: 700; }
+  .cl-fig .qf-t.sm { font-size: 11.5px; fill: var(--ink-2); }
+  .cl-fig .qf-t.hot { font-weight: 700; fill: color-mix(in srgb, #d9730d 82%, var(--ink)); }
+  .cl-fig .qf-t.acc { font-weight: 700; fill: var(--accent); }
+  .cl-fig .qf-t.et-w { font-size: 11px; font-weight: 700; fill: #fff; }
+  .cl-fig .qf-t.et-inv { font-size: 11px; font-weight: 700; fill: var(--surface); }
+  .cl-fig .qf-box { fill: var(--bg); stroke: var(--ink-3); }
+  .cl-fig .qf-key { fill: var(--accent-soft); stroke: var(--accent); }
+  .cl-fig .qf-hotbox { fill: color-mix(in srgb, #d9730d 22%, var(--bg)); stroke: #d9730d; }
+  .cl-fig .qf-hotf, .cl-fig .qf-pt, .cl-fig .qf-hh { fill: #d9730d; }
+  .cl-fig .qf-pt2, .cl-fig .qf-ha { fill: var(--accent); }
+  .cl-fig .qf-l { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; }
+  .cl-fig .qf-or, .cl-fig .et-film { fill: none; stroke: #d9730d; stroke-width: 2.6; }
+  .cl-fig .et-film { stroke-width: 3.4; }
+  .cl-fig .qf-gh { fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .cl-fig .qf-ln { stroke: var(--ink-3); stroke-width: 1.4; }
+  .cl-fig .qf-acc { stroke: var(--accent); stroke-width: 2; }
+  .cl-fig .qf-hot { stroke: #d9730d; stroke-width: 2; }
+  .cl-fig .et-base { fill: color-mix(in srgb, var(--ink-3) 45%, var(--bg)); stroke: var(--ink-3); }
+  .cl-fig .et-base2 { fill: var(--ink-2); }
+  .cl-fig .et-mask { fill: var(--ink-2); stroke: var(--ink-2); }
+  .cl-fig .et-nit { fill: color-mix(in srgb, var(--ink-3) 30%, var(--bg)); stroke: var(--ink-3); stroke-width: .8; }
+  .cl-fig .et-void { fill: var(--surface); stroke: var(--ink-3); stroke-width: .8; }
+  .cl-fig .et-plasma { fill: var(--accent); opacity: .13; }
+  .cl-fig .et-stripe { fill: color-mix(in srgb, #f0cc3c 40%, var(--bg)); stroke: var(--ink-3); }
+  .cl-fig .et-stripe2 { fill: color-mix(in srgb, #f0cc3c 40%, var(--bg)); stroke: var(--ink-3); stroke-dasharray: 4 3; }
+  .cl-fig .cl-water { fill: color-mix(in srgb, var(--accent) 16%, var(--bg)); stroke: color-mix(in srgb, var(--accent) 45%, var(--bg)); stroke-width: .8; }
+  .cl-fig .cl-slow { fill: color-mix(in srgb, var(--accent) 34%, var(--bg)); }
+  .cl-fig .cl-band { fill: var(--accent); opacity: .08; }
+  .cl-fig .cl-acid { fill: color-mix(in srgb, #d9730d 30%, var(--bg)); stroke: #d9730d; stroke-width: .8; }
+  .cl-fig .cl-neg { stroke: #fff; stroke-width: 2; }
+  .cl-fig .cl-over { fill: #d9730d; opacity: .5; }
+  .cl-fig .cl-gray { fill: none; stroke: var(--ink-3); stroke-width: 2.2; }
+  .cl-fig .cl-dash2 { fill: none; stroke: var(--accent); stroke-width: 2; }
+  .cl-fig .cl-waf { stroke: var(--ink-2); stroke-width: 2.4; }
+  .cl-fig .cl-ipa { fill: #f0cc3c; stroke: var(--ink-3); stroke-width: .8; }
+  .cl-fig .cl-bub { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.2; }
+  .cl-fig .qf-gl { stroke: var(--line); }
+</style>

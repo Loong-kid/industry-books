@@ -1,0 +1,50 @@
+---
+// 24장: 말릴 때 버티는 기둥의 높이. H^4 = E S^2 W^3 / (6 γ cosθ), 틈 S = 두께 W.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="clco-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>얼마나 높은 기둥까지 버틸까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>벽의 두께와 틈<output id="clco-w-out"></output><input id="clco-w" type="range" min="8" max="60" step="1" value="18" /></label>
+      <label>벽의 높이<output id="clco-h-out"></output><input id="clco-h" type="range" min="40" max="1000" step="10" value="190" /></label>
+      <label>액체의 표면장력<output id="clco-g-out"></output><input id="clco-g" type="range" min="0" max="73" step="1" value="72" /></label>
+      <label>액체가 벽과 이루는 각<output id="clco-a-out"></output><input id="clco-a" type="range" min="0" max="92" step="1" value="0" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="규소 벽 여섯 개가 줄지어 서 있다. 한계를 넘으면 둘씩 붙는다. 점선이 버티는 높이다"><g id="clco-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>옆에서 당기는 압력</span><strong id="clco-p"></strong></div>
+      <div><span>버티는 높이</span><strong id="clco-l"></strong></div>
+      <div><span>두께로 나누면</span><strong id="clco-r"></strong></div>
+      <div><span>이 벽은</span><strong id="clco-z"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"물"에서 쓰러지던 벽이 "IPA"에서는 선다. 당기는 압력은 3분의 1 아래로 줄었는데 버티는 높이는 조금만 늘었다.</li>
+      <li>"더 높은 벽"을 누르면 IPA로도 붙는다. 여기서 표면장력을 더 낮추어 보자. 절반으로 줄여도 한계는 19%밖에 오르지 않는다.</li>
+      <li>"물을 튕기게"는 액체가 물 그대로다. 각을 90도 쪽으로 밀면 <strong>당기는 힘 자체가 사라진다.</strong></li>
+      <li>"초임계"는 표면장력이 0이다. 높이를 끝까지 올려도 이 셈에서는 붙지 않는다.</li>
+      <li>두께와 틈을 줄여 보자. 같은 액체인데 압력이 커지고 버티는 높이가 낮아진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">바닥에 박힌 긴 벽이 줄지어 있고 틈과 두께가 같다고 놓았다. 규소의 단단한 정도는 112GPa로 두었다. 벽 끝이 틈의 절반을 넘게 휘면 이웃과 붙는다고 보았다. 둥근 기둥이나 받침이 있는 기둥은 값이 다르다. 각이 90도를 넘으면 밀어내는 힘이 되는데, 크기만 같게 셈했다.</p>
+</div>
+<script>
+  import { mount, T, L, fx } from '../quant/lib';
+  mount('clco', ['w', 'h', 'g', 'a'], [['물', [18, 190, 72, 0]], ['IPA', [18, 190, 22, 0]], ['더 높은 벽', [18, 320, 22, 0]], ['물을 튕기게', [18, 320, 72, 92]], ['초임계', [18, 1000, 0, 0]]], (v, set, draw) => {
+    const gc = (v.g / 1000) * Math.abs(Math.cos((v.a * Math.PI) / 180)), w = v.w * 1e-9, atm = (2 * gc) / w / 101325, free = gc < 1e-5;
+    const lim = free ? Infinity : ((112e9 * w ** 5) / (6 * gc)) ** 0.25 * 1e9, fall = v.h > lim, d = free ? 0 : Math.min(1, (v.h / lim) ** 4) * 0.5;
+    const k = 190 / Math.max(v.h, Number.isFinite(lim) ? Math.min(lim, 1000) : 0, 200), pw = 26, base = 250, H = v.h * k; let s = L(60, base, 560, base, 'ax');
+    for (let i = 0; i < 6; i++) {
+      const x = 175 + i * 52, dir = (i % 2 ? -1 : 1) * (d >= 0.5 ? 0.5 : d) * pw, top = base - H;
+      s += `<path d="M${x} ${base} Q${x} ${(base - H * 0.55).toFixed(1)} ${(x + dir).toFixed(1)} ${top.toFixed(1)} L${(x + dir + pw).toFixed(1)} ${top.toFixed(1)} Q${x + pw} ${(base - H * 0.55).toFixed(1)} ${x + pw} ${base} Z" class="${fall ? 'hotb' : 'key'}"/>`;
+    }
+    if (Number.isFinite(lim) && lim <= 1000) s += L(80, base - lim * k, 540, base - lim * k, 'dash') + T(548, base - lim * k + 4, '버티는 높이', 'hot'); else s += T(548, 60, '한계가 화면 밖', '');
+    s += T(120, base - H / 2, `${v.h}nm`, 'b', 'end') + L(134, base, 134, base - H, 'ax') + T(310, 280, fall ? '이웃한 벽끼리 붙었다' : '모두 서 있다', fall ? 'hot' : 'acc', 'middle'); draw(s);
+    set('w-out', `${v.w}nm`); set('h-out', `${v.h}nm`); set('g-out', v.g ? `${v.g} (물은 72)` : '0 (겉이 없다)'); set('a-out', `${v.a}도`);
+    set('p', free ? '없음' : `${fx(atm, atm < 10 ? 1 : 0)}기압`); set('l', free ? '끝이 없다' : `${fx(lim, 0)}nm`); set('r', free ? '끝이 없다' : `${fx(lim / v.w, 1)}배`); set('z', fall ? '붙어 버린다' : '서 있다');
+  });
+</script>

@@ -1,0 +1,48 @@
+---
+// 40장: 통과 한 장씩, 씻는 값 + 잃는 칩의 값.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="clch-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>통이 나을까, 한 장씩이 나을까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>웨이퍼 한 장의 값<output id="clch-w-out"></output><input id="clch-w" type="range" min="1" max="3.6" step="0.02" value="3.18" /></label>
+      <label>칩을 죽이는 먼지<output id="clch-k-out"></output><input id="clch-k" type="range" min="1" max="4.7" step="0.1" value="2" /></label>
+      <label>통에서 늘어나는 먼지<output id="clch-b-out"></output><input id="clch-b" type="range" min="20" max="400" step="10" value="300" /></label>
+      <label>한 장씩 쓰는 황산<output id="clch-s-out"></output><input id="clch-s" type="range" min="0.1" max="1.5" step="0.1" value="0.9" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 300" role="img" aria-label="웨이퍼 값에 따라 통과 한 장씩의 전체 값이 변하는 두 선"><g id="clch-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>통, 전체 값</span><strong id="clch-x"></strong></div>
+      <div><span>한 장씩, 전체 값</span><strong id="clch-y"></strong></div>
+      <div><span>갈리는 웨이퍼 값</span><strong id="clch-m"></strong></div>
+      <div><span>이 공장에는</span><strong id="clch-z"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"앞선 로직"에서는 한 장씩의 씻는 값이 세 배 넘게 비싼데도 전체 값은 통의 14분의 1쯤이다.</li>
+      <li>"굵은 선"을 누르면 답이 뒤집힌다. 기계와 약은 그대로이고 <strong>먼지가 칩을 죽이는 비율만</strong> 달라졌다.</li>
+      <li>"앞선 로직"에서 황산을 0.1L까지 줄여 보자. 전체 값은 얼마 줄지 않는다. 통에서 늘어나는 먼지를 줄이는 쪽이 훨씬 크게 듣는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">기계값은 한 장씩 280원, 통 180원, 초순수는 둘 다 125원, 황산은 1L에 1,190원으로 두었다. 통은 한 장에 황산 0.1L를 쓴다. 한 장씩에서 늘어나는 먼지는 15개, 웨이퍼 한 장의 칩은 600개다. 모두 40장에서 밝힌 이 책의 어림이다. 먼지 하나가 칩 하나를 죽인다고 보았다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx } from '../quant/lib';
+  const man = (x: number) => { const m = x / 1e4; return m >= 1000 ? `${fx(Math.round(m / 10) * 10, 0)}만 원` : m >= 100 ? `${fx(Math.round(m), 0)}만 원` : `${fx(m, m < 10 ? 1 : 0)}만 원`; };
+  const won = (x: number) => (x >= 1e4 ? man(x) : `${fx(Math.round(x / 10) * 10, 0)}원`);
+  mount('clch', ['w', 'k', 'b', 's'], [['앞선 로직', [3.18, 2, 300, 0.9]], ['굵은 선', [2, 4, 300, 0.9]], ['값비싼 굵은 선', [3, 4, 300, 0.9]], ['잘 다스린 통', [3.18, 2, 20, 0.9]]], (v, set, draw) => {
+    const W = 10 ** v.w * 1e4, kill = 10 ** -v.k, A = 180 + 119 + 125, B = 280 + 1190 * v.s + 125, a = (w: number) => A + (w / 600) * v.b * kill, b = (w: number) => B + (w / 600) * 15 * kill;
+    const X = (w: number) => 80 + (Math.log10(w / 1e4) - 1) * 196, Y = (c: number) => 236 - (Math.log10(c) - 2.3) * 54, pts = (g: (w: number) => number) => Array.from({ length: 53 }, (_, i) => { const w = 10 ** (5 + i * 0.05); return [X(w), Y(g(w))] as [number, number]; });
+    let s = L(80, 236, 592, 236, 'ax'); [[1e5, '10만 원'], [1e6, '100만 원'], [1e7, '1,000만 원']].forEach(([w, t]) => { s += L(X(w as number), 30, X(w as number), 236) + T(X(w as number), 254, t as string, '', 'middle'); });
+    [[1e3, '1천 원'], [1e4, '1만 원'], [1e5, '10만 원']].forEach(([c, t]) => { s += L(80, Y(c as number), 592, Y(c as number)) + T(74, Y(c as number) + 4, t as string, '', 'end'); });
+    s += path(pts(a), 'l2') + path(pts(b), 'l') + L(X(W), 30, X(W), 236, 'dash') + C(X(W), Y(a(W))) + C(X(W), Y(b(W)));
+    const e = 10 ** 7.6, near = Math.abs(Y(a(e)) - Y(b(e))) < 16, up = a(e) > b(e); s += T(588, Y(a(e)) + (near ? (up ? -10 : 20) : -8), '통', 'hot', 'end') + T(588, Y(b(e)) + (near ? (up ? 20 : -10) : 34), '한 장씩', 'acc', 'end') + T(336, 284, '웨이퍼 한 장의 값 (세로는 한 번 씻는 전체 값, 열 배씩)', '', 'middle'); draw(s);
+    const m = ((B - A) * 600) / ((v.b - 15) * kill), n = Math.round(1 / kill);
+    set('w-out', man(W)); set('k-out', `${n < 1000 ? n : fx(Math.round(n / 10 ** Math.floor(v.k - 1)) * 10 ** Math.floor(v.k - 1), 0)}개에 하나`); set('b-out', `${v.b}개`); set('s-out', `${fx(v.s, 1)}L`);
+    set('x', won(a(W))); set('y', won(b(W))); set('m', m <= 0 ? '늘 한 장씩' : man(m)); set('z', a(W) < b(W) ? '통이 낫다' : '한 장씩이 낫다');
+  });
+</script>
