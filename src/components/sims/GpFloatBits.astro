@@ -1,5 +1,5 @@
 ---
-// GPU의 역사 4장: 비트를 하나씩 눌러 부동소수점 숫자가 어떻게 적히는지 본다. 수를 넣으면 그 형식이 적을 수 있는 가장 가까운 값과 옆 눈금까지의 간격을 보여 준다.
+// GPU의 역사 4장: 비트를 하나씩 눌러 부동소수점 숫자가 어떻게 적히는지 본다. 수를 넣으면 이진수 → 지수 → 칸의 순서를, 비트를 누르면 거꾸로 읽는 순서를 이진수로 보여 주고, 그 형식이 적을 수 있는 가장 가까운 값과 옆 눈금까지의 간격을 보여 준다.
 ---
 <div class="sim" id="gfb-sim">
   <div class="sim-head">
@@ -16,13 +16,14 @@
       <span class="gfb-pre" role="group" aria-label="보기 숫자"><button type="button" data-x="0.1">0.1</button><button type="button" data-x="6.5">6.5</button><button type="button" data-x="1000">1000</button><button type="button" data-x="16777217">16777217</button><button type="button" data-x="100000">100000</button></span>
     </div>
     <div class="gfb-bits" id="gfb-bits"></div>
-    <p class="gfb-read" id="gfb-read" aria-live="polite"></p>
+    <div class="gfb-read" id="gfb-read" aria-live="polite"></div>
     <div class="sim-out">
       <div><span>실제로 적힌 수</span><strong id="gfb-v"></strong></div>
       <div><span>적고 싶은 수와의 차이</span><strong id="gfb-d"></strong></div>
       <div><span>바로 다음 수까지의 간격</span><strong id="gfb-g"></strong></div>
     </div>
     <ol class="sim-try">
+      <li>6.5를 눌러 세 걸음을 본문과 맞춰 보자. 그다음 가수 칸을 아무거나 누르면 칸에서 십진수로 거꾸로 읽는 순서가 나온다.</li>
       <li>0.1을 FP32에서 FP4까지 차례로 적어 보자. 어느 형식도 정확히 0.1을 적지 못하고, 짧을수록 멀리 빗나간다. FP4에서는 0이 된다.</li>
       <li>지수 칸의 맨 오른쪽 비트를 눌러 보자. 값이 두 배나 절반이 된다. 가수 칸의 비트는 그 안에서 조금씩만 움직인다.</li>
       <li>16777217을 FP32로 적어 보자. 하나 모자란 16777216이 적힌다. 이 크기에서는 다음 수까지의 간격이 2라 홀수를 적을 자리가 없다.</li>
@@ -43,7 +44,15 @@
   #gfb-sim .gfb-g button { width: 1.55rem; height: 2rem; padding: 0; font: inherit; font-size: .92rem; font-variant-numeric: tabular-nums; border-radius: 4px; cursor: pointer; background: var(--bg); color: var(--ink-3); border: 1.5px solid var(--c); }
   #gfb-sim .gfb-g button[aria-pressed='true'] { background: var(--c); color: var(--bg); font-weight: 700; }
   #gfb-sim .gfb-s { --c: var(--ink-3); } #gfb-sim .gfb-e { --c: #d9730d; } #gfb-sim .gfb-m { --c: var(--accent); }
-  #gfb-sim .gfb-read { margin: 0; font-size: .95rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  #gfb-sim .gfb-read { font-size: .92rem; font-variant-numeric: tabular-nums; }
+  #gfb-sim .gfb-read p { margin: 0 0 .5rem; }
+  #gfb-sim .gfb-read ol { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
+  #gfb-sim .gfb-read li { margin: 0; padding: .1rem 0 .1rem .7rem; border-left: 3px solid var(--line); }
+  #gfb-sim .gfb-read li > b { display: block; font-size: .8rem; color: var(--ink-2); }
+  #gfb-sim .gfb-read li > span { display: block; overflow-wrap: anywhere; }
+  #gfb-sim .gfb-read li > span.n { font-size: .84rem; color: var(--ink-2); }
+  #gfb-sim .gfb-read i { font-style: normal; font-weight: 700; } #gfb-sim .gfb-read i.x { color: #d9730d; } #gfb-sim .gfb-read i.m { color: var(--accent); }
+  #gfb-sim .gfb-read s { color: var(--ink-3); }
   #gfb-sim .sim-out strong { font-size: 1.1rem; overflow-wrap: anywhere; }
   @media (max-width: 480px) { #gfb-sim .sim-out strong { font-size: .95rem; } }
 </style>
@@ -54,7 +63,7 @@
     const FM: Record<string, F> = { FP32: { e: 8, m: 23, bias: 127, inf: true }, BF16: { e: 8, m: 7, bias: 127, inf: true }, FP16: { e: 5, m: 10, bias: 15, inf: true }, FP8: { e: 4, m: 3, bias: 7, inf: false }, FP4: { e: 2, m: 1, bias: 1, inf: false } };
     const $ = (i: string) => document.getElementById(i)!;
     const inp = $('gfb-x') as HTMLInputElement;
-    let name = 'FP32', S = 0, E = 0, M = 0, want: number | null = 0.1;
+    let name = 'FP32', S = 0, E = 0, M = 0, want: number | null = 0.1, src: string | null = '0.1';
     const sup = (n: number) => String(n).split('').map((c) => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
     const show = (v: number) => {
       if (Number.isNaN(v)) return '숫자 아님(NaN)';
@@ -87,6 +96,63 @@
       if (be > last || (name === 'FP8' && be === last && n - mx === mx - 1)) { full(); return; }
       E = be; M = n - mx;
     }
+    // 정확한 분수로 이진수 자리를 뽑는다. 넣은 글자가 있으면 그 십진수 그대로, 없으면 지금 값에서.
+    function frac(): [bigint, bigint] | null {
+      const t = src?.replace(/,/g, '').replace('−', '-').trim().match(/^[-+]?(\d*)\.?(\d*)(?:e([-+]?\d+))?$/i);
+      if (t && (t[1] || t[2])) { const p = Number(t[3] || 0) - t[2].length; if (Math.abs(p) > 400) return null; const n = BigInt(t[1] + t[2]); return p >= 0 ? [n * 10n ** BigInt(p), 1n] : [n, 10n ** BigInt(-p)]; }
+      let a = Math.abs(want!), d = 1n; if (!Number.isFinite(a)) return null;
+      while (!Number.isInteger(a)) { a *= 2; d *= 2n; }
+      return [BigInt(a), d];
+    }
+    const cut = (ip: string, fr: string, more = false) => {
+      const z = fr.match(/^0*/)![0].length;
+      const a = ip.length > 44 ? `${ip.slice(0, 28)}…(정수 부분 ${ip.length}자리)` : ip || '0';
+      if (ip.length > 44) return a;
+      return a + (fr ? '.' + (!+ip && z > 20 ? `000…(0이 ${z}개)…${fr.slice(z)}` : fr) : '') + (more ? '…' : '') + '₂';
+    };
+    const neg = (n: number) => String(n).replace('-', '−');
+    const plus = (n: number, b: number) => `${neg(n)} + ${b} = ${n + b}`;
+    const move = (e: number) => e === 0 ? '소수점이 이미 맨 앞의 1 뒤에 있어 옮기지 않는다.' : `소수점을 ${e > 0 ? '왼쪽' : '오른쪽'}으로 ${Math.abs(e)}칸 옮겨 맨 앞의 1 바로 뒤에 둔다.`;
+    const li = (h: string, body: string, note = '') => `<li><b>${h}</b><span>${body}</span>${note ? `<span class="n">${note}</span>` : ''}</li>`;
+    // 칸 → 이진수 → 십진수
+    function back(f: F) {
+      const e = (E || 1) - f.bias, ms = M.toString(2).padStart(f.m, '0').replace(/0+$/, ''), D = (E ? '1' : '0') + ms;
+      const ip = e >= 0 ? D.slice(0, e + 1).padEnd(e + 1, '0') : '0', fr = e >= 0 ? D.slice(e + 1) : '0'.repeat(-e - 1) + D;
+      const pos = [...D].map((c, i) => c === '1' ? e - i : null).filter((p): p is number => p !== null);
+      const sum = pos.length > 1 && pos.length <= 7 && pos.every((p) => p <= 20 && p >= -8) ? pos.map((p) => (2 ** p).toLocaleString('en-US', { maximumFractionDigits: 10 })).join(' + ') + ' = ' : '';
+      return { e, one: `${D[0]}${ms ? '.' + ms : ''}`, plain: cut(ip.replace(/^0+(?=\d)/, ''), fr), sum };
+    }
+    function steps(f: F, v: number) {
+      const sg = S ? '−' : '', bin = E.toString(2).padStart(f.e, '0');
+      if (want == null) {
+        const b = back(f);
+        return '<p><b>칸을 거꾸로 읽는 순서</b> (작은 ₂가 붙은 것이 이진수)</p><ol>'
+          + li('1. 지수 칸을 읽는다', `<i class="x">${bin}</i>₂ = ${E}${E ? `, ${E} − ${f.bias} = ${neg(b.e)}` : ''}`, E ? '' : `지수 칸이 모두 0일 때의 약속: 지수는 ${neg(b.e)}, 앞에 붙이는 숫자는 1이 아니라 0.`)
+          + li(`2. 가수 칸 앞에 ${E ? 1 : 0}을 붙인다`, `${sg}${b.one[0]}<i class="m">${b.one.slice(1)}</i>₂ × 2<i class="x">${sup(b.e)}</i>`)
+          + li('3. 소수점을 되돌린다', sg + b.plain, b.e ? `소수점을 ${b.e > 0 ? '오른쪽' : '왼쪽'}으로 ${Math.abs(b.e)}칸 옮긴다.` : '지수가 0이라 옮기지 않는다.')
+          + li('4. 자리의 값을 더해 십진수로', `${sg && b.sum ? '−(' + b.sum.slice(0, -3) + ') = ' : b.sum}${show(v)}`) + '</ol>';
+      }
+      const q = frac(); if (!q || q[0] === 0n) return '<p>0은 지수와 가수를 모두 0으로 적는 약속이다.</p>';
+      const [n, d] = q, keep = Math.max(f.m + 7, 12), ip = n / d ? (n / d).toString(2) : ''; let r = n % d, fr = '', sig = ip.length;
+      while (r && sig < keep) { r *= 2n; const b = r >= d; if (b) r -= d; fr += b ? '1' : '0'; if (sig || b) sig++; }
+      const more = r > 0n, e = ip ? ip.length - 1 : -(fr.indexOf('1') + 1), dg = (ip + fr).replace(/^0+/, ''), tail = dg.slice(1).replace(more ? /$^/ : /0+$/, '');
+      const tl = tail.length > 40 ? tail.slice(0, 32) + '…' : tail + (more ? '…' : '');
+      const dec = src && /^[-+−]?[\d,]*\.?\d*$/.test(src.trim()) ? src.trim().replace(/^[-+−]/, '') : show(Math.abs(want));
+      let h = '<p><b>십진수를 칸에 넣는 순서</b> (작은 ₂가 붙은 것이 이진수)</p><ol>'
+        + li('1. 십진수를 이진수로', `${sg}${dec} = ${sg}${cut(ip, fr, more)}`, more ? '이진수로는 끝나지 않는다.' : '')
+        + li('2. 소수점을 옮겨 지수로', `${sg}1${tl ? `.<i class="m">${tl}</i>` : ''}₂ × 2<i class="x">${sup(e)}</i>`, move(e));
+      const lo = 1 - f.bias, hi = (f.inf ? top(f) - 1 : top(f)) - f.bias, big = `이 형식이 적을 수 있는 가장 큰 수를 넘는다. ${f.inf ? '무한대를 뜻하는 모양으로 적는다.' : '무한대가 없는 형식이라 가장 큰 수에서 멈춘다.'}`;
+      const maxv = (name === 'FP8' ? 2 - 2 / 2 ** f.m : 2 - 1 / 2 ** f.m) * 2 ** hi;
+      if (!Number.isFinite(v) || (!f.inf && Math.abs(want) > maxv)) return h + li('3. 칸에 넣는다', big) + '</ol>';
+      if (e < lo) {
+        const b = back(f);
+        return h + li('3. 칸에 넣는다', E === 0 && M === 0 ? '가장 가까운 눈금이 0이다.' : `${sg}${E ? '1' : '0'}.<i class="m">${M.toString(2).padStart(f.m, '0')}</i>₂ × 2<i class="x">${sup(b.e)}</i>`, `${name}의 지수는 ${neg(lo)}보다 낮출 수 없다. ${E ? '반올림하니 이 지수로 적을 수 있는 가장 작은 보통 수가 됐다.' : '지수 칸을 모두 0으로 두고, 앞의 1 대신 0으로 시작하는 모양으로 적는다.'}`) + '</ol>';
+      }
+      const kept = dg.slice(1, 1 + f.m).padEnd(f.m, '0'), drop = dg.slice(1 + f.m), exact = !more && !drop.includes('1'), fin = M.toString(2).padStart(f.m, '0'), carry = E - f.bias !== e, up = carry || fin !== kept, tie = !more && /^10*$/.test(drop);
+      h += exact ? li(`3. 가수 ${f.m}칸에 맞춘다`, `${sg}1.<i class="m">${fin}</i>₂ × 2<i class="x">${sup(e)}</i>`, tail.length < f.m ? '버릴 자리가 없다. 남는 칸은 0으로 채운다.' : '딱 맞아 버릴 자리가 없다.')
+        : li(`3. 가수 ${f.m}칸에서 자르고 반올림`, `${sg}1.<i class="m">${kept}</i> <s>${drop.slice(0, 8)}${more || drop.length > 8 ? '…' : ''}</s> → ${sg}1.<i class="m">${fin}</i>₂ × 2<i class="x">${sup(E - f.bias)}</i>`, `줄을 그은 부분을 버린다. ${tie ? '딱 한 눈금의 절반이라 끝자리가 0이 되는 쪽을 고른다.' : up ? '한 눈금의 절반보다 커서 끝자리를 올린다.' : '한 눈금의 절반보다 작아 그냥 버린다.'}${carry ? ' 올림이 맨 앞까지 번져 지수가 1 커졌다.' : ''}`);
+      return h + li('4. 칸에 나누어 넣는다', `부호 ${S} · 지수 ${plus(E - f.bias, f.bias)} = <i class="x">${bin}</i>₂ · 가수 <i class="m">${fin}</i>`, '가수 칸에는 맨 앞의 1을 적지 않는다.') + '</ol>';
+    }
     function draw() {
       const f = FM[name], v = decode(f), box = $('gfb-bits'); box.textContent = '';
       root!.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => { const on = b.dataset.f === name; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
@@ -94,7 +160,7 @@
         const g = document.createElement('div'); g.className = `gfb-g ${c}`; const s = document.createElement('span'); s.textContent = label; const d = document.createElement('div');
         for (let i = n - 1; i >= 0; i--) {
           const b = document.createElement('button'), on = Math.floor(get() / 2 ** i) % 2 === 1; b.type = 'button'; b.textContent = on ? '1' : '0'; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', `${label} 왼쪽에서 ${n - i}번째 비트`); b.dataset.k = `${c}${i}`;
-          b.onclick = () => { set(get() + (on ? -1 : 1) * 2 ** i); want = null; const w = decode(FM[name]); inp.value = Number.isFinite(w) ? String(+w.toPrecision(12)) : ''; draw(); (box.querySelector(`[data-k="${c}${i}"]`) as HTMLElement)?.focus(); };
+          b.onclick = () => { set(get() + (on ? -1 : 1) * 2 ** i); want = null; src = null; const w = decode(FM[name]); inp.value = Number.isFinite(w) ? String(+w.toPrecision(12)) : ''; draw(); (box.querySelector(`[data-k="${c}${i}"]`) as HTMLElement)?.focus(); };
           d.append(b);
         }
         g.append(s, d); box.append(g);
@@ -102,19 +168,18 @@
       grp('gfb-s', '부호', 1, () => S, (x) => { S = x; });
       grp('gfb-e', `지수 ${f.e}칸`, f.e, () => E, (x) => { E = x; });
       grp('gfb-m', `가수 ${f.m}칸`, f.m, () => M, (x) => { M = x; });
-      const mx = 2 ** f.m;
-      $('gfb-read').textContent = Number.isNaN(v) ? '지수와 가수가 정해진 모양으로 1이면 "숫자 아님"이라는 약속이다.' : !Number.isFinite(v) ? '지수가 모두 1이고 가수가 모두 0이면 무한대라는 약속이다.'
-        : E === 0 && M === 0 ? '지수와 가수가 모두 0이면 0이라는 약속이다.'
-        : `${S ? '−' : '+'} ${+((E ? 1 : 0) + M / mx).toPrecision(9)} × 2${sup(E ? E - f.bias : 1 - f.bias)}  (지수 칸 ${E || 1} − 기준값 ${f.bias} = ${String((E || 1) - f.bias).replace('-', '−')})${E ? '' : ' · 지수 칸이 모두 0이면 앞의 1을 붙이지 않는다'}`;
+      $('gfb-read').innerHTML = Number.isNaN(v) ? '<p>지수와 가수가 정해진 모양으로 1이면 "숫자 아님"이라는 약속이다.</p>' : !Number.isFinite(v) && want == null ? '<p>지수가 모두 1이고 가수가 모두 0이면 무한대라는 약속이다.</p>'
+        : E === 0 && M === 0 && !want ? '<p>지수와 가수가 모두 0이면 0이라는 약속이다.</p>'
+        : steps(f, v);
       $('gfb-v').textContent = show(v);
       const d = want == null ? null : v - want;
       $('gfb-d').textContent = d == null ? '비트로 고름' : d === 0 ? '없음' : Number.isFinite(d) ? show(d) : '적을 수 없음';
       $('gfb-g').textContent = Number.isFinite(v) ? show(2 ** ((E || 1) - f.bias - f.m)) : '없음';
     }
-    const read = () => { const x = Number(inp.value.replace(/,/g, '').replace('−', '-').trim()); if (inp.value.trim() === '' || Number.isNaN(x)) return; want = x; encode(x, FM[name]); draw(); };
+    const read = () => { const x = Number(inp.value.replace(/,/g, '').replace('−', '-').trim()); if (inp.value.trim() === '' || Number.isNaN(x)) return; want = x; src = inp.value; encode(x, FM[name]); draw(); };
     inp.addEventListener('input', read);
     root.querySelectorAll<HTMLButtonElement>('[data-x]').forEach((b) => b.addEventListener('click', () => { inp.value = b.dataset.x!; read(); }));
-    root.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.addEventListener('click', () => { const v = want ?? decode(FM[name]); name = b.dataset.f!; if (Number.isNaN(v)) { want = 0.1; inp.value = '0.1'; } else want = v; encode(want!, FM[name]); draw(); }));
+    root.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.addEventListener('click', () => { const v = want ?? decode(FM[name]); name = b.dataset.f!; if (Number.isNaN(v)) { want = 0.1; src = inp.value = '0.1'; } else want = v; encode(want!, FM[name]); draw(); }));
     encode(0.1, FM[name]); draw();
   }
 </script>
