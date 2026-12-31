@@ -1,0 +1,40 @@
+---
+// 21장: 층마다의 작은 실패가 곱해지고, 늦게 깨질수록 많이 버린다. 붙이는 값과 버리는 값을 견준다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="dbst-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>쌓을수록 비싸지는 실수</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>쌓는 장수<output id="dbst-n-out"></output><input id="dbst-n" type="range" min="1" max="32" step="1" value="16" /></label>
+      <label>만 번에 깨지는 수<output id="dbst-f-out"></output><input id="dbst-f" type="range" min="1" max="100" step="1" value="10" /></label>
+      <label>칩 하나의 값<output id="dbst-v-out"></output><input id="dbst-v" type="range" min="10" max="300" step="5" value="60" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 200" role="img" aria-label="포장 하나를 만드는 데 드는 붙이는 값과 깨져 버리는 칩의 값"><g id="dbst-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>모두 성공하는 비율</span><strong id="dbst-a"></strong></div>
+      <div><span>포장 하나에 드는 붙이는 값</span><strong id="dbst-b"></strong></div>
+      <div><span>평균으로 버리는 칩의 값</span><strong id="dbst-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"여덟 장"과 "서른두 장"을 번갈아 눌러 보자. 장수는 네 배인데 버리는 값은 <strong>열네 배쯤</strong> 뛴다. 더 자주 깨지고, 깨질 때 더 많이 버리기 때문이다.</li>
+      <li>"서른두 장"에서 깨지는 수를 1까지 내려 보자. 버리는 값이 붙이는 값 아래로 내려간다.</li>
+      <li>장수를 16에 두고 칩의 값만 올려 보자. 비싼 칩을 쌓을수록 떼고 놓는 솜씨에 돈을 쓸 까닭이 커진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">한 층을 붙이는 값은 28장의 38원으로 놓았다. 어느 층에서 깨지면 그때까지 쌓은 칩을 모두 버리고 바로 멈춘다고 보았다. 깨진 것을 끝까지 모르고 쌓으면 손해는 더 커진다. 이 책의 어림이다.</p>
+</div>
+<script>
+  import { mount, T, R, L, fx } from '../quant/lib';
+  const won = (x: number) => x < 10 ? `${fx(x, 1)}원` : `${Math.round(x).toLocaleString()}원`;
+  mount('dbst', ['n', 'f', 'v'], [['여덟 장', [8, 10, 60]], ['열여섯 장', [16, 10, 60]], ['서른두 장', [32, 10, 60]]], (v, set, draw) => {
+    const y = 1 - v.f / 10000, V = v.v * 100, b = v.n * 38; let c = 0; for (let k = 1; k <= v.n; k++) c += Math.pow(y, k - 1) * (1 - y) * k * V;
+    const q = 340 / Math.max(b, c);
+    draw(T(168, 63, '붙이는 값', 'b', 'end') + R(180, 40, Math.max(1, b * q), 36, 'key') + T(188 + b * q, 63, won(b), 'acc') + T(168, 133, '버리는 칩의 값', 'b', 'end') + R(180, 110, Math.max(1, c * q), 36, 'hotb') + T(188 + c * q, 133, won(c), 'hot') + L(180, 26, 180, 160, 'ax') + T(310, 188, c > b ? '깨지는 칩을 줄이는 일이 먼저다' : '붙이는 값을 줄이는 일이 먼저다', 'big', 'middle'));
+    set('n-out', `${v.n}장`); set('f-out', `${v.f}번`); set('v-out', `${V.toLocaleString()}원`); set('a', `${fx(Math.pow(y, v.n) * 100, 1)}%`); set('b', won(b)); set('c', won(c));
+  });
+</script>

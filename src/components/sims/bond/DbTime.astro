@@ -1,0 +1,40 @@
+---
+// 5장: 누르는 시간이 길면 빠른 팔이 쓸모없고, 짧으면 팔을 늘려도 떼는 자리가 막힌다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="dbti-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>빠른 팔과 많은 팔</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>팔이 오가는 시간<output id="dbti-m-out"></output><input id="dbti-m" type="range" min="5" max="60" step="1" value="20" /></label>
+      <label>누르고 기다리는 시간<output id="dbti-h-out"></output><input id="dbti-h" type="range" min="2" max="300" step="2" value="4" /></label>
+      <label>팔의 수<output id="dbti-n-out"></output><input id="dbti-n" type="range" min="1" max="4" step="1" value="1" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 200" role="img" aria-label="지금 기계, 팔을 두 배 빠르게 한 기계, 팔을 하나 늘린 기계가 한 시간에 붙이는 수"><g id="dbti-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>한 시간에 붙이는 수</span><strong id="dbti-a"></strong></div>
+      <div><span>팔을 두 배 빠르게 하면</span><strong id="dbti-b"></strong></div>
+      <div><span>팔을 하나 늘리면</span><strong id="dbti-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"풀, 팔 하나"에서 아래 두 막대를 견주어 보자. 빠른 팔도 많은 팔도 도움이 된다.</li>
+      <li>"필름, 팔 하나"를 눌러 보자. 빠른 팔은 거의 쓸모가 없고 <strong>팔을 늘리면 두 배</strong>가 된다.</li>
+      <li>"풀, 팔 넷"을 눌러 보자. 이번에는 팔을 더 늘려도, 더 빠르게 해도 그대로다. 테이프에서 떼는 자리가 하나뿐이라 거기서 줄을 선다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">칩을 찾아 테이프에서 떼는 일은 한 자리에서 하나씩 하고 0.12초가 걸린다고 놓았다. 팔마다 따로 움직인다고 보았다. 웨이퍼와 기판을 갈아 끼우는 시간은 뺐다. 이 책의 어림이다.</p>
+</div>
+<script>
+  import { mount, T, R, L, fx } from '../quant/lib';
+  const U = (m: number, h: number, n: number) => 3600 * Math.min(n / (m + h), 1 / 0.12);
+  const num = (x: number) => `${(Math.round(x / 10) * 10).toLocaleString()}개`;
+  mount('dbti', ['m', 'h', 'n'], [['풀, 팔 하나', [20, 4, 1]], ['필름, 팔 하나', [20, 100, 1]], ['필름, 팔 넷', [20, 100, 4]], ['풀, 팔 넷', [20, 4, 4]]], (v, set, draw) => {
+    const m = v.m / 100, h = v.h / 100, a = U(m, h, v.n), b = U(m / 2, h, v.n), c = U(m, h, v.n + 1), q = 360 / Math.max(a, b, c), up = (x: number) => x / a < 1.005 ? '그대로' : `${fx((x / a - 1) * 100, 0)}% 늘어남`;
+    draw(T(148, 45, '지금', 'b', 'end') + R(160, 24, a * q, 32, 'key') + T(168 + a * q, 45, num(a), 'acc') + T(148, 95, '팔을 두 배 빠르게', 'b', 'end') + R(160, 74, b * q, 32, 'hotb') + T(168 + b * q, 95, up(b), 'hot') + T(148, 145, '팔을 하나 더', 'b', 'end') + R(160, 124, c * q, 32, 'hotb') + T(168 + c * q, 145, up(c), 'hot') + L(160, 14, 160, 166, 'ax') + T(310, 190, Math.abs(b - c) < a * 0.02 ? (b / a < 1.02 ? '떼는 자리가 막고 있다' : '둘이 비슷하다') : b > c ? '팔을 빠르게 하는 쪽이 낫다' : '팔을 늘리는 쪽이 낫다', 'big', 'middle'));
+    set('m-out', `${fx(m, 2)}초`); set('h-out', `${fx(h, 2)}초`); set('n-out', `${v.n}개`); set('a', num(a)); set('b', num(b)); set('c', num(c));
+  });
+</script>
