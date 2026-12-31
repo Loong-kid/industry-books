@@ -1,0 +1,377 @@
+---
+// 웨이퍼 연삭 장비의 역사의 그림. 파랑 = 기계와 앞면, 주황 = 상처와 구리, 노랑 = 다이아몬드와 풀, 회색 = 규소. 크기는 뜻을 보이려고 과장했다.
+type M = 'idea' | 'why' | 'thick' | 'brittle' | 'damage' | 'flat' | 'lap' | 'pen' | 'creep' | 'spin' | 'tilt' | 'wheel' | 'tape' | 'wire' | 'double' | 'relief' | 'strength' | 'getter' | 'dbg' | 'taiko' | 'carrier' | 'inline' | 'phone' | 'power' | 'sic' | 'image' | 'hbm' | 'zero' | 'focus' | 'rivals' | 'america' | 'korea' | 'china' | 'water' | 'ledger' | 'next'
+interface Props { mode: M }
+const { mode } = Astro.props;
+const f = (x: number) => (Math.round(x * 10) / 10).toString();
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 0) => `<rect class="${c}" x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${rx}"/>`;
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="qf-t ${c}" x="${f(x)}" y="${f(y)}" text-anchor="${a}">${t}</text>`;
+const L = (a: number, b: number, c: number, d: number, k = 'qf-ln') => `<line class="${k}" x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(d)}"/>`;
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+const poly = (p: [number, number][], c: string, z = true) => P('M' + p.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L') + (z ? ' Z' : ''), c);
+const C = (x: number, y: number, r: number, c = 'qf-hotf') => `<circle class="${c}" cx="${f(x)}" cy="${f(y)}" r="${f(r)}"/>`;
+const arrow = (x1: number, y1: number, x2: number, y2: number, hot = false) => {
+  const a = Math.atan2(y2 - y1, x2 - x1), q = (s: number) => `${f(x2 - 8 * Math.cos(a + 0.42 * s))} ${f(y2 - 8 * Math.sin(a + 0.42 * s))}`;
+  return L(x1, y1, x2, y2, hot ? 'qf-hot' : 'qf-acc') + P(`M${f(x2)} ${f(y2)} L${q(1)} L${q(-1)} Z`, hot ? 'qf-hh' : 'qf-ha');
+};
+const mid = (x: number, y: number, t: string, c = '') => T(x, y, t, c, 'middle');
+const cap3 = (x: number, y: number, a: string, b = '') => mid(x, y, a, 'b') + (b ? mid(x, y + 17, b, 'sm') : '');
+const next = (x: number, y: number) => arrow(x, y, x + 16, y);
+let svg = '', vb = '0 0 640 240', aria = '', cap = '';
+const ion = (x: number, y: number) => C(x, y, 3.4, 'qf-pt2');
+const rnd = (s: number) => { let k = s; return () => { k = (k * 16807) % 2147483647; return k / 2147483647; }; };
+const down = (x: number, y: number, n: number, dx: number, len = 22) => { let s = ''; for (let i = 0; i < n; i++) s += arrow(x + i * dx, y, x + i * dx, y + len); return s; };
+const bar = (x: number, y: number, w: number, h: number, c: string, t: string, tc = '') => R(x, y, w, h, c) + mid(x + w / 2, y + h / 2 + 5, t, tc);
+const lab = (x: number, y: number, w: number, t: string, c = '') => `<rect class="im-lab" x="${f(x - w / 2)}" y="${f(y - 13)}" width="${w}" height="18" rx="3"/>` + mid(x, y, t, c);
+// 옆에서 본 컵 숫돌: 파란 몸통 아래 두 테두리에 노란 다이아몬드 층
+const cup = (x: number, y: number, w: number, h = 26) => R(x + w / 2 - 9, y - 22, 18, 22, 'et-base') + R(x, y, w, h, 'cp-b1', 4) + R(x + 3, y + h, 16, 10, 'et-stripe') + R(x + w - 19, y + h, 16, 10, 'et-stripe');
+const chuck = (x: number, y: number, w: number, h = 22) => R(x, y, w, h, 'et-base', 3);
+const si = (x: number, y: number, w: number, h = 14) => R(x, y, w, h, 'et-nit');
+const cir = (x: number, y: number, r: number, c: string) => `<circle class="${c}" cx="${f(x)}" cy="${f(y)}" r="${f(r)}"/>`;
+const cross = (x: number, y: number, q = 5, k = 'qf-hot') => L(x - q, y - q, x + q, y + q, k) + L(x - q, y + q, x + q, y - q, k);
+const bx = (x: number, y: number, w: number, h: number, a: string, b = '', c = 'qf-box') => R(x, y, w, h, c, 6) + mid(x + w / 2, y + h / 2 + (b ? -2 : 5), a, 'b') + (b ? mid(x + w / 2, y + h / 2 + 16, b, 'sm') : '');
+if (mode === 'idea') {
+  vb = '0 0 640 250'; aria = '뒤집은 웨이퍼를 받침대에 붙이고 컵 모양 숫돌이 위에서 내려와 뒷면을 간다. 775마이크로미터가 100마이크로미터가 된다';
+  svg += cup(70, 52, 190) + si(130, 92, 220, 26) + R(130, 118, 220, 6, 'cp-p') + chuck(122, 124, 236, 28) + arrow(44, 46, 44, 92, true) + mid(165, 70, '숫돌', 'b') + T(276, 84, '뒷면이 위로', 'sm') + mid(240, 110, '웨이퍼', 'b') + T(366, 125, '테이프', 'sm') + mid(240, 143, '받침대', 'et-inv') + mid(240, 180, '둘 다 돌면서 간다', 'acc');
+  svg += R(450, 40, 60, 155, 'et-nit') + mid(480, 32, '775', 'b') + R(550, 175, 60, 20, 'qf-hotbox') + R(550, 40, 60, 135, 'pb-off') + mid(580, 32, '100', 'hot') + arrow(516, 118, 544, 118) + mid(580, 108, '가루', 'sm') + mid(530, 216, '두께(마이크로미터)', 'sm') + mid(530, 236, '87%를 버린다', 'hot');
+  cap = '왼쪽의 테이프와 숫돌은 실제보다 두껍게 그렸다. 오른쪽 막대는 두께의 비율대로다.';
+} else if (mode === 'why') {
+  vb = '0 0 640 230'; aria = '얇게 하는 네 까닭. 열이 빨리 빠지고, 저항이 줄고, 높이가 낮아지고, 뚫을 구멍이 얕아진다';
+  ['열', '저항', '높이', '구멍'].forEach((t, k) => {
+    const x = 14 + k * 156; svg += R(x, 14, 144, 150, 'qf-box', 6) + mid(x + 72, 188, t, 'b') + mid(x + 72, 207, ['짧은 길로 빠진다', '전류의 길이 짧다', '여러 장을 쌓는다', '가늘게 뚫을 수 있다'][k], 'sm');
+    if (k === 0) svg += si(x + 14, 60, 50, 76) + si(x + 80, 116, 50, 20) + R(x + 14, 52, 50, 8, 'qf-hotbox') + R(x + 80, 108, 50, 8, 'qf-hotbox') + arrow(x + 39, 64, x + 39, 132, true) + arrow(x + 105, 116, x + 105, 134, true) + mid(x + 39, 40, '두껍다', 'sm') + mid(x + 105, 96, '얇다', 'sm');
+    if (k === 1) svg += si(x + 14, 60, 50, 76) + si(x + 80, 116, 50, 20) + [0, 1, 2].map((i) => arrow(x + 25 + i * 14, 48, x + 25 + i * 14, 146)).join('') + [0, 1, 2].map((i) => arrow(x + 91 + i * 14, 102, x + 91 + i * 14, 146)).join('');
+    if (k === 2) svg += si(x + 14, 48, 50, 43) + si(x + 14, 93, 50, 43) + [...Array(8)].map((_, i) => si(x + 80, 48 + i * 11.1, 50, 9.4)).join('') + L(x + 8, 46, x + 136, 46, 'cp-stop');
+    if (k === 3) svg += si(x + 14, 56, 50, 80) + R(x + 32, 56, 14, 80, 'cp-b3') + si(x + 80, 96, 50, 40) + [0, 1, 2].map((i) => R(x + 86 + i * 15, 96, 7, 40, 'cp-b3')).join('');
+  });
+  cap = '구멍의 깊이와 지름의 비율이 같다면, 얇은 규소에는 더 가는 기둥을 더 촘촘히 세울 수 있다.';
+} else if (mode === 'thick') {
+  vb = '0 0 640 230'; aria = '반지름 1센티미터로 구부릴 때 100마이크로미터 규소는 845메가파스칼, 775마이크로미터는 6500메가파스칼을 받는다';
+  const arc = (cx: number, h: number, c: string) => P(`M${cx - 90} ${150} Q${cx} ${40} ${cx + 90} ${150} L${cx + 90} ${150 + h} Q${cx} ${40 + h} ${cx - 90} ${150 + h} Z`, c);
+  svg += arc(130, 7, 'cp-b1') + arc(420, 44, 'et-nit') + P('M418 93 l-7 14 l8 8 l-6 16', 'pb-crk') + mid(130, 70, '100마이크로미터', 'b') + mid(420, 62, '775마이크로미터', 'b') + mid(130, 186, '겉면이 845MPa를 받는다', 'acc') + mid(420, 216, '6,500MPa를 넘어 먼저 부러진다', 'hot') + mid(130, 128, '종이처럼 휜다', 'sm');
+  svg += T(536, 118, '같은', 'sm') + T(536, 134, '반지름 1cm로', 'sm') + T(536, 150, '구부렸다', 'sm');
+  cap = '굽힘에서 겉면이 받는 힘은 두께에 비례한다. 두께와 굽은 정도는 과장해서 그렸다.';
+} else if (mode === 'brittle') {
+  vb = '0 0 640 240'; aria = '깊이 파고든 알갱이는 금을 내며 조각을 떼고, 얕게 스친 알갱이는 재료를 밀어낸다';
+  [0, 1].forEach((k) => {
+    const x = 20 + k * 312, d = k ? 7 : 26; svg += si(x, 110, 288, 74) + poly([[x + 118, 110 + d - 62], [x + 172, 110 + d - 62], [x + 186, 110 + d - 30], [x + 145, 110 + d], [x + 104, 110 + d - 30]], 'et-stripe') + mid(x + 145, 110 + d - 34, '다이아몬드', 'et-w') + arrow(x + 196, 84, x + 246, 84);
+    if (!k) svg += P(`M${x + 145} 136 l-4 14 l7 10 l-5 18`, 'pb-crk') + P(`M${x + 140} 134 l-26 4 l-20 -18`, 'pb-crk') + P(`M${x + 150} 134 l24 6 l22 -20`, 'pb-crk') + poly([[x + 206, 100], [x + 222, 92], [x + 228, 104]], 'et-nit') + poly([[x + 78, 92], [x + 92, 84], [x + 96, 98]], 'et-nit') + T(x + 158, 172, '남는 금', 'hot');
+    else svg += P(`M${x + 178} 110 q14 -22 30 -8 q6 10 -8 12`, 'pb-v') + T(x + 214, 104, '밀려난 규소', 'acc');
+    svg += mid(x + 144, 208, k ? '얕게 스칠 때' : '깊이 파고들 때', 'b') + mid(x + 144, 226, k ? '느리지만 금이 거의 없다' : '빠르지만 금이 아래로 남는다', 'sm');
+  });
+  cap = '웨이퍼를 두껍게 깎는 거친 연삭은 왼쪽에 가깝다.';
+} else if (mode === 'damage') {
+  vb = '0 0 640 262'; aria = '거친 연삭은 금이 5마이크로미터, 눌린 힘이 40마이크로미터까지 간다. 고운 연삭은 0.2와 10마이크로미터, 닦은 뒤에는 거의 없다';
+  const q = 3.8; L(0, 0, 0, 0);
+  ['거친 연삭', '고운 연삭', '닦은 뒤'].forEach((t, k) => {
+    const x = 74 + k * 190, a = [5, .2, .01][k], b = [40, 10, 0][k]; svg += si(x, 40, 160, 180) + (b ? R(x, 40, 160, b * q, 'cp-dof') : '') + (k < 2 ? R(x, 40, 160, Math.max(2.4, a * q), 'qf-hotf') : '') + mid(x + 80, 30, t, 'b');
+    if (!k) svg += [20, 52, 88, 130].map((d, i) => P(`M${x + d} 58 l${i % 2 ? 4 : -4} 7 l4 6`, 'pb-crk')).join('') + mid(x + 80, 96, '금 5', 'hot') + mid(x + 80, 182, '눌린 힘 40', 'acc');
+    if (k === 1) svg += mid(x + 80, 64, '금 0.2', 'hot') + mid(x + 80, 98, '눌린 힘 10', 'acc');
+    if (k === 2) svg += mid(x + 80, 66, '금 0.01', 'hot') + mid(x + 80, 84, '눌린 힘은 안 보인다', 'sm');
+  });
+  [0, 10, 20, 30, 40].forEach((d) => { svg += L(64, 40 + d * q, 72, 40 + d * q) + T(60, 44 + d * q, String(d), 'sm', 'end'); });
+  svg += T(20, 26, '깊이(마이크로미터)', 'sm') + mid(354, 244, '겉면에서 아래로 내려간 깊이를 같은 자로 그렸다', 'sm');
+  cap = '주황은 부서지고 금이 간 층, 파란 점선 칸은 눌린 힘이 닿는 곳이다. 고운 연삭의 금은 너무 얇아 실제보다 두껍게 그렸다.';
+} else if (mode === 'flat') {
+  vb = '0 0 640 240'; aria = '두께가 고르면 구리 기둥 끝 바로 앞에서 멈출 수 있지만, 고르지 않으면 한쪽은 기둥이 갈리고 한쪽은 묻힌 채로 남는다';
+  [0, 1].forEach((k) => {
+    const x = 20 + k * 312; svg += (k ? poly([[x, 92], [x + 288, 58], [x + 288, 176], [x, 176]], 'et-nit') : si(x, 74, 288, 102)); for (let i = 0; i < 6; i++) { const px = x + 24 + i * 46; svg += R(px, 82, 12, 94, 'cp-b3'); if (k && i < 2) svg += R(px - 5, 82, 22, 11, 'qf-hotf', 3); }
+    svg += L(x - 6, k ? 92 : 74, x + 294, k ? 57 : 74, 'cp-stop') + mid(x + 144, 200, k ? '두께가 고르지 않을 때' : '두께가 고를 때', 'b') + mid(x + 144, 218, k ? '갈리는 기둥과 묻힌 기둥이 함께 생긴다' : '기둥 끝 바로 앞에서 멈춘다', 'sm');
+  });
+  svg += R(332, 60, 60, 22, 'cp-gone') + T(332, 54, '구리가 번진다', 'hot') + T(620, 46, '드러나지 않는다', 'acc', 'end') + T(20, 62, '숫돌이 지나간 면', 'sm');
+  cap = '주황 기둥이 규소에 묻힌 구리다. 기울기는 크게 과장했다. 실제의 차이는 몇 마이크로미터다.';
+} else if (mode === 'lap') {
+  vb = '0 0 640 230'; aria = '돌아가는 무쇠 판 위에 가루 물을 붓고, 강철판에 왁스로 붙인 웨이퍼를 엎어 눌러 문지른다';
+  svg += R(60, 150, 520, 34, 'et-base', 4) + mid(320, 172, '돌아가는 무쇠 판', 'et-inv') + R(170, 80, 260, 26, 'cp-b1', 3) + mid(300, 98, '강철판', 'b') + [0, 1, 2, 3].map((i) => R(182 + i * 62, 106, 50, 5, 'et-stripe') + si(182 + i * 62, 111, 50, 24)).join('') + arrow(300, 40, 300, 76, true) + T(312, 54, '누른다', 'hot');
+  const r = rnd(5); for (let i = 0; i < 62; i++) svg += C(80 + r() * 480, 140 + r() * 7, 1.6 + r() * 1.4, 'pb-hole'); svg += P('M520 60 C520 100 500 110 500 138', 'pb-v') + T(470, 48, '가루를 섞은 물', 'acc') + T(438, 128, '웨이퍼', 'b') + T(60, 104, '왁스로 붙인다', 'sm') + L(140, 106, 180, 108, 'qf-gl') + arrow(110, 204, 190, 204) + T(198, 209, '돈다', 'sm');
+  cap = '가루는 웨이퍼와 무쇠 사이에서 구르며 규소를 뜯어낸다. 한 장이 깨지면 조각이 판 위를 굴러 옆의 것까지 부순다.';
+} else if (mode === 'pen') {
+  vb = '0 0 640 210'; aria = '숫돌의 두께가 자석용 1.2밀리미터에서 만년필촉용 0.13밀리미터, 반도체를 자를 0.04밀리미터로 얇아졌다';
+  svg += R(60, 40, 240, 90, 'cp-b1', 2) + mid(180, 90, '1.2mm', 'b') + mid(180, 154, '계량기 자석의 틈', 'b') + mid(180, 172, '전쟁이 끝난 뒤', 'sm') + R(410, 40, 26, 90, 'cp-b1') + mid(423, 32, '0.13mm', 'b') + mid(423, 154, '만년필촉의 틈', 'b') + mid(423, 172, '1956년', 'sm') + R(556, 40, 8, 90, 'qf-hotbox') + mid(560, 32, '0.04mm', 'hot') + mid(560, 154, '반도체 자르기', 'b') + mid(560, 172, '1968년', 'sm') + arrow(316, 85, 396, 85) + arrow(450, 85, 540, 85);
+  cap = '숫돌을 옆에서 본 두께를 같은 비율로 크게 그렸다.';
+} else if (mode === 'creep') {
+  vb = '0 0 640 270'; aria = '원판 위의 웨이퍼가 숫돌 아래를 지나간다. 가운데를 지날 때 닿는 길이가 길어 가운데가 두껍게 남는다';
+  svg += cir(150, 128, 108, 'qf-box'); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + .3; svg += cir(150 + 76 * Math.cos(a), 128 + 76 * Math.sin(a), 25, 'et-nit'); } svg += cir(238, 96, 44, 'cp-dof') + T(276, 62, '숫돌', 'acc') + P('M112 128 A38 38 0 0 1 172 96', 'pb-v') + poly([[178, 92], [166, 92], [174, 104]], 'qf-ha') + mid(150, 134, '돈다', 'sm') + mid(150, 258, '웨이퍼가 숫돌 아래를 지나간다', 'b');
+  [18, 60, 24].forEach((h, i) => { const x = 372 + i * 90; svg += cir(x, 74, 32, 'et-nit') + L(x + [-24, 0, 24][i], 74 - h / 2, x + [-24, 0, 24][i], 74 + h / 2, 'pb-bo2') + mid(x, 124, ['들어설 때', '가운데', '나갈 때'][i], 'sm'); });
+  svg += T(326, 30, '주황 줄이 닿는 길이', 'hot') + P('M340 218 L340 186 Q462 150 584 186 L584 218 Z', 'et-nit') + mid(462, 200, '가운데가 두껍다', 'b') + mid(462, 240, '갈고 난 웨이퍼의 옆모습', 'sm');
+  cap = '닿는 길이가 길면 숫돌이 큰 힘을 받아 조금 밀리고, 그만큼 덜 깎인다.';
+} else if (mode === 'spin') {
+  vb = '0 0 640 250'; aria = '웨이퍼와 숫돌이 각자 제 축으로 돈다. 숫돌의 테두리가 늘 웨이퍼의 중심을 지나 닿는 길이가 바뀌지 않는다';
+  const rx = 160, ry = 124, r = 84; svg += cir(rx, ry, r, 'et-nit') + cir(rx + r, ry, r, 'pb-wring') + P(`M${rx} ${ry} A${r} ${r} 0 0 1 ${rx + r / 2} ${ry - r * .866}`, 'pb-bo3') + C(rx, ry, 4, 'pb-hole') + lab(rx - 34, ry + 22, 72, '웨이퍼 중심', 'sm') + T(rx + r + 8, ry + 6, '숫돌', 'acc') + T(rx - 10, 26, '닿는 활', 'hot') + mid(rx + 40, 236, '위에서 본 모습', 'sm');
+  svg += cup(430, 66, 170) + si(370, 102, 150, 16) + chuck(362, 118, 166) + arrow(620, 50, 620, 104, true) + mid(445, 164, '1분에 300번쯤', 'sm') + mid(515, 34, '1분에 3,000번쯤', 'sm') + mid(480, 200, '숫돌은 옆으로 가지 않고', 'b') + mid(480, 218, '곧장 내려온다', 'b') + mid(480, 240, '옆에서 본 모습', 'sm');
+  cap = '주황 활의 길이는 어느 순간에나 같다. 힘이 흔들리지 않아 두께가 고르다.';
+} else if (mode === 'tilt') {
+  vb = '0 0 640 240'; aria = '받침대가 아주 납작한 원뿔이라 웨이퍼가 살짝 뿔이 되고, 기울인 숫돌은 반쪽에서만 닿는다. 풀어 주면 납작해진다';
+  svg += poly([[40, 176], [180, 138], [320, 176], [320, 196], [40, 196]], 'et-base') + poly([[40, 160], [180, 122], [320, 160], [320, 176], [180, 138], [40, 176]], 'et-nit') + poly([[176, 78], [340, 122], [334, 146], [170, 102]], 'cp-b1') + poly([[174, 102], [192, 107], [189, 124], [171, 119]], 'et-stripe') + poly([[316, 141], [334, 146], [331, 162], [313, 157]], 'et-stripe') + T(214, 82, '기울인 숫돌', 'acc') + T(40, 120, '이쪽은 안 닿는다', 'sm') + T(338, 178, '이쪽만', 'hot') + T(338, 194, '닿는다', 'hot') + mid(180, 220, '원뿔 받침대에 빨려 붙었을 때', 'b');
+  svg += arrow(408, 150, 446, 150) + si(460, 142, 160, 14) + mid(540, 180, '공기를 끊으면', 'b') + mid(540, 198, '납작하게 펴진다', 'sm');
+  cap = '받침대의 높이 차이는 지름 300밀리미터에 십몇 마이크로미터쯤이다. 여기서는 천 배 넘게 과장했다.';
+} else if (mode === 'wheel') {
+  vb = '0 0 640 240'; aria = '풀이 너무 단단하면 무뎌진 알갱이가 남고, 알맞으면 떨어져 새 알갱이가 드러나고, 너무 무르면 멀쩡한 것까지 떨어진다';
+  ['너무 단단하다', '알맞다', '너무 무르다'].forEach((t, k) => {
+    const x = 16 + k * 210; svg += R(x, 30, 188, 90, 'cp-p', 3) + si(x, 150, 188, 26); const r = rnd(11 + k); for (let i = 0; i < 9; i++) svg += cir(x + 14 + r() * 160, 42 + r() * 40, 5 + r() * 4, 'cp-pore');
+    [28, 78, 128, 166].forEach((d, i) => { const g = (y: number, dull: boolean) => dull ? poly([[x + d - 9, y - 12], [x + d + 9, y - 12], [x + d + 9, y], [x + d - 9, y]], 'et-stripe') : poly([[x + d - 9, y - 12], [x + d + 9, y - 12], [x + d, y + 7]], 'et-stripe'); if (k === 0) svg += g(122, true); if (k === 1) svg += i === 1 ? g(141, true) + arrow(x + d, 143, x + d + 22, 143) : g(122, false); if (k === 2) svg += i % 2 ? g(141, false) : g(122, false); });
+    svg += mid(x + 94, 202, t, 'b') + mid(x + 94, 220, ['무뎌져 누르기만 한다', '무딘 것만 떨어진다', '멀쩡한 것까지 떨어진다'][k], 'sm');
+  });
+  svg += T(16, 20, '풀과 구멍', 'sm') + T(230, 20, '노랑이 다이아몬드 알갱이', 'sm');
+  cap = '끝이 뾰족하면 새 알갱이, 납작하면 무뎌진 알갱이다.';
+} else if (mode === 'tape') {
+  vb = '0 0 640 240'; aria = '자외선을 쬐기 전에는 풀이 앞면에 꽉 붙고, 쬐면 굳어 쉽게 떨어진다. 튀어나온 공이 있으면 받쳐진 자리만 얇게 갈린다';
+  const x1 = 16; svg += si(x1, 60, 180, 20) + R(x1, 80, 180, 10, 'cp-soft') + R(x1, 90, 180, 6, 'cp-p') + mid(x1 + 90, 130, '갈 때', 'b') + mid(x1 + 90, 148, '말랑한 풀이 꽉 붙는다', 'sm') + T(x1, 50, '웨이퍼 앞면이 아래로', 'sm');
+  const x2 = 226; svg += si(x2, 60, 180, 20) + P(`M${x2} 84 L${x2 + 90} 84 Q${x2 + 140} 86 ${x2 + 176} 116`, 'pb-tape') + [0, 1, 2, 3].map((i) => arrow(x2 + 26 + i * 34, 118, x2 + 26 + i * 34, 94)).join('') + mid(x2 + 90, 150, '뗄 때', 'b') + mid(x2 + 90, 168, '자외선에 굳어 놓아준다', 'sm') + T(x2 + 4, 134, '자외선', 'acc');
+  const x3 = 436; svg += P(`M${x3} 58 Q${x3 + 24} 58 ${x3 + 34} 66 Q${x3 + 44} 58 ${x3 + 92} 57 Q${x3 + 140} 58 ${x3 + 150} 66 Q${x3 + 160} 58 ${x3 + 186} 58 L${x3 + 186} 84 L${x3} 84 Z`, 'et-nit') + cir(x3 + 34, 92, 9, 'pb-ball') + cir(x3 + 150, 92, 9, 'pb-ball') + R(x3, 100, 186, 8, 'cp-soft') + R(x3, 108, 186, 6, 'cp-p') + mid(x3 + 92, 97, '빈틈', 'sm') + T(x3 + 14, 46, '얇아진 자리', 'hot') + arrow(x3 + 34, 50, x3 + 34, 62, true) + mid(x3 + 92, 140, '공이 솟아 있을 때', 'b') + mid(x3 + 92, 158, '공의 무늬가 뒷면에 밴다', 'sm');
+  svg += mid(320, 214, '두꺼운 풀은 공을 감싸지만 말랑해서 두께가 흔들린다', 'sm');
+  cap = '회색이 웨이퍼, 파란 두 줄이 풀과 테이프, 노란 공이 납땜 공이다.';
+} else if (mode === 'wire') {
+  vb = '0 0 640 230'; aria = '물결친 판을 빨아 붙이면 납작해지고, 윗면을 갈아도 놓으면 물결이 되살아난다';
+  const w = (x: number, y: number, a: number, h: number) => { let u = `M${x} ${y}`, d = ''; for (let i = 0; i <= 24; i++) { const q = a * Math.sin(i / 24 * Math.PI * 4); u += ` L${f(x + i * 7)} ${f(y + q)}`; d = ` L${f(x + i * 7)} ${f(y + h + q)}` + d; } return P(u + d + ' Z', 'et-nit'); };
+  svg += w(20, 96, 9, 24) + mid(104, 162, '자른 판', 'b') + mid(104, 180, '긴 물결이 있다', 'sm') + arrow(196, 108, 222, 108);
+  svg += si(232, 90, 168, 26) + L(226, 90, 406, 90, 'cp-stop') + chuck(226, 118, 180, 20) + [0, 1, 2, 3].map((i) => arrow(256 + i * 40, 140, 256 + i * 40, 154)).join('') + mid(316, 76, '윗면을 간다', 'hot') + mid(316, 178, '빨아 붙이면 납작하다', 'b') + mid(316, 196, '이때는 완벽하게 평평하다', 'sm') + arrow(414, 108, 440, 108);
+  svg += w(452, 100, 9, 17) + mid(536, 162, '놓으면', 'b') + mid(536, 180, '물결이 되살아난다', 'hot');
+  cap = '실제 물결은 눈에 보이지 않을 만큼 완만하다. 크게 과장해서 그렸다.';
+} else if (mode === 'double') {
+  vb = '0 0 640 240'; aria = '세워 둔 웨이퍼를 물로 띄워 붙들고 두 숫돌이 양쪽에서 같은 속도로 다가와 간다';
+  svg += R(312, 24, 16, 176, 'et-nit') + mid(320, 218, '웨이퍼', 'b');
+  [-1, 1].forEach((s) => { const X = (d: number, w: number) => s > 0 ? 320 + d : 320 - d - w; svg += R(X(20, 14), 26, 70 - 56, 60, 'cl-water') + R(X(36, 40), 26, 40, 60, 'cp-b2', 3); [36, 56, 76].forEach((y) => { svg += arrow(320 + s * 38, y, 320 + s * 12, y); }); svg += R(X(9, 10), 104, 10, 18, 'et-stripe') + R(X(9, 10), 178, 10, 18, 'et-stripe') + R(X(19, 34), 100, 34, 100, 'cp-b1', 3) + R(X(53, 70), 140, 70, 20, 'et-base') + arrow(320 + s * 190, 180, 320 + s * 130, 180, true); });
+  svg += T(410, 50, '물로 띄워 붙든다', 'acc') + T(230, 50, '단단한 것은', 'sm', 'end') + T(230, 66, '닿지 않는다', 'sm', 'end') + T(520, 156, '숫돌', 'b') + T(120, 156, '숫돌', 'b', 'end');
+  cap = '눌러 붙이지 않으므로 판의 물결이 숨지 않고 갈려 나간다.';
+} else if (mode === 'relief') {
+  vb = '0 0 640 220'; aria = '상처를 걷어 내는 네 방법. 산으로 녹이기, 플라스마로 깎기, 가루 물로 닦기, 마른 채로 닦기';
+  ['젖은 식각', '플라스마', '젖은 닦기', '마른 닦기'].forEach((t, k) => {
+    const x = 14 + k * 156; svg += R(x, 14, 144, 144, 'qf-box', 6) + si(x + 14, 112, 116, 34) + R(x + 14, 106, 116, 6, 'qf-hotf');
+    if (k === 0) svg += R(x + 14, 62, 116, 44, 'cl-water') + mid(x + 72, 88, '산', 'acc');
+    if (k === 1) for (let i = 0; i < 5; i++) svg += arrow(x + 28 + i * 22, 50, x + 28 + i * 22, 98);
+    if (k > 1) svg += R(x + 30, 48, 84, 28, 'cp-b1', 3) + R(x + 30, 76, 84, 14, k === 2 ? 'cp-p' : 'et-stripe') + (k === 2 ? R(x + 14, 92, 116, 12, 'cp-slurry') + mid(x + 72, 40, '패드와 가루 물', 'sm') : mid(x + 72, 40, '펠트 휠', 'sm'));
+    svg += mid(x + 72, 182, t, 'b') + mid(x + 72, 200, ['독한 약품이 든다', '진공 장치가 든다', '가루 물과 폐수', '물이 없고 열이 난다'][k], 'sm');
+  });
+  cap = '주황 띠가 연삭이 남긴 상한 층이다. 닦기로는 2마이크로미터쯤 걷어 낸다.';
+} else if (mode === 'strength') {
+  vb = '0 0 640 250'; aria = '숫돌 자국과 나란하게 구부린 칩은 줄을 따라 벌어지고, 직각으로 구부린 칩은 가장 약한 칩의 강도가 2.3배다';
+  [0, 1].forEach((k) => { const x = 24 + k * 170; svg += R(x, 60, 140, 90, 'et-nit'); if (!k) for (let i = 1; i < 10; i++) svg += L(x + i * 14, 62, x + i * 14, 148, 'qf-ln'); else for (let i = 1; i < 7; i++) svg += L(x + 2, 60 + i * 13, x + 138, 60 + i * 13, 'qf-ln'); svg += R(x + 65, 46, 10, 118, 'cp-dof') + mid(x + 70, 38, '누르는 막대', 'acc') + (k ? '' : P(`M${x + 70} 60 L${x + 70} 150`, 'pb-crk')) + mid(x + 70, 188, k ? '줄과 직각' : '줄과 나란히', 'b') + mid(x + 70, 206, k ? '줄을 가로질러야 한다' : '줄 하나가 통째로 벌어진다', 'sm'); });
+  svg += L(410, 190, 620, 190) + R(440, 190 - 56, 56, 56, 'qf-hotbox') + R(540, 190 - 56 * 2.3, 56, 56 * 2.3, 'cp-b1') + mid(468, 126, '1', 'hot') + mid(568, 54, '2.3', 'acc') + mid(468, 208, '나란히', 'sm') + mid(568, 208, '직각', 'sm') + mid(518, 30, '가장 약한 칩의 강도', 'b');
+  cap = '2000번으로 간 200마이크로미터 칩을 스무 개씩 부러뜨린 디스코의 시험이다. 왼쪽 값을 1로 놓았다.';
+} else if (mode === 'getter') {
+  vb = '0 0 640 260'; aria = '상한 층이 있으면 구리가 뒷면에서 붙잡히고, 말끔히 닦으면 구리가 규소를 지나 트랜지스터까지 간다';
+  [0, 1].forEach((k) => {
+    const x = 20 + k * 312; svg += si(x, 60, 288, 120) + R(x, 48, 288, 12, 'cp-b1') + (k ? '' : R(x, 172, 288, 8, 'qf-hotbox')); for (let i = 0; i < 7; i++) { const px = x + 24 + i * 40; if (k) { const h = [100, 74, 112, 60, 98, 84, 106][i]; svg += L(px, 192, px, 192 - h, 'qf-gh') + C(px, 192 - h, 6, 'pb-cu'); } else svg += C(px, 176, 6, 'pb-cu'); }
+    svg += T(x, 40, '트랜지스터가 있는 앞면', 'sm') + lab(x + 144, k ? 166 : 124, k ? 88 : 0, k ? '구리가 떠돈다' : '구리가 여기서 멈춘다', k ? 'hot' : 'acc') + mid(x + 144, 214, k ? '말끔히 닦은 뒷면' : '얕은 상한 층을 남긴 뒷면', 'b') + mid(x + 144, 232, k ? '튼튼하지만 구리를 막지 못한다' : '구리를 붙잡는다', 'sm');
+  });
+  cap = '노란 점이 뒷면에 묻은 구리다. 왼쪽 아래의 주황 띠가 구리를 붙잡는 결함의 층이다.';
+} else if (mode === 'dbg') {
+  vb = '0 0 640 240'; aria = '앞면에 홈을 파고, 테이프를 붙여 뒤집고, 뒷면을 갈면 홈에 닿는 순간 칩이 나뉜다';
+  ['1 홈을 판다', '2 뒤집는다', '3 뒷면을 간다', '4 저절로 나뉜다'].forEach((t, k) => {
+    const x = 14 + k * 156, W = 140; svg += mid(x + 70, 190, t, 'b');
+    if (k === 0) svg += si(x, 80, W, 60) + R(x, 74, W, 6, 'cp-b1') + [1, 2, 3].map((i) => R(x + i * 35 - 2, 73, 4, 28, 'cp-gone')).join('') + R(x + 68, 32, 4, 66, 'et-stripe') + mid(x + 70, 26, '톱', 'sm') + mid(x + 70, 210, '끝까지 자르지 않는다', 'sm');
+    if (k === 1 || k === 2) { const h = k === 1 ? 60 : 38; svg += si(x, 140 - h, W, h) + R(x, 140, W, 6, 'cp-b1') + [1, 2, 3].map((i) => R(x + i * 35 - 2, 118, 4, 29, 'cp-gone')).join('') + R(x, 146, W, 7, 'cp-p') + (k === 1 ? mid(x + 70, 210, '앞면에 테이프', 'sm') : cup(x + 24, 60, 92, 22) + mid(x + 70, 210, '숫돌이 홈으로 다가간다', 'sm')); }
+    if (k === 3) svg += [0, 1, 2, 3].map((i) => si(x + i * 35 + 2, 122, 31, 18) + R(x + i * 35 + 2, 140, 31, 6, 'cp-b1')).join('') + R(x, 146, W, 7, 'cp-p') + mid(x + 70, 108, '얇은 칩 넷', 'hot') + mid(x + 70, 210, '얇은 웨이퍼가 생기지 않는다', 'sm');
+  });
+  cap = '파란 띠가 회로가 있는 앞면이다. 두꺼운 웨이퍼였다가 곧장 얇은 칩이 된다.';
+} else if (mode === 'taiko') {
+  vb = '0 0 640 230'; aria = '전체를 얇게 간 웨이퍼는 처지고, 가장자리를 두껍게 남긴 웨이퍼는 빳빳하다';
+  svg += P('M30 70 Q150 122 270 70 L270 77 Q150 129 30 77 Z', 'qf-hotbox') + mid(150, 58, '전체를 얇게', 'b') + mid(150, 144, '제 무게로 처진다', 'hot') + R(20, 78, 14, 30, 'et-base') + R(266, 78, 14, 30, 'et-base');
+  svg += R(330, 66, 280, 8, 'cp-b1') + R(330, 66, 18, 40, 'cp-b1') + R(592, 66, 18, 40, 'cp-b1') + mid(470, 58, '테두리를 남기고', 'b') + mid(470, 96, '안쪽만 얇다', 'acc') + mid(470, 144, '테두리가 휨을 붙든다', 'acc') + T(330, 124, '3mm쯤', 'sm');
+  svg += mid(320, 184, '뜨거운 공정과 진공 장치에 그대로 넣을 수 있고, 마지막에 테두리를 떼어 낸다', 'sm');
+  cap = '옆에서 자른 모습이다. 테두리의 폭과 두께는 과장했다.';
+} else if (mode === 'carrier') {
+  vb = '0 0 640 240'; aria = '유리판에 풀로 웨이퍼를 붙이고, 뒷면을 갈고, 유리 쪽에서 레이저를 쬐어 떼어 낸다';
+  ['1 붙인다', '2 간다', '3 단자를 만든다', '4 떼어 낸다'].forEach((t, k) => {
+    const x = 14 + k * 156, W = 140, h = k ? 9 : 44; svg += mid(x + 70, 196, t, 'b');
+    if (k < 3) svg += R(x, 126, W, 30, 'cl-water') + R(x, 118, W, 8, 'et-stripe') + si(x, 118 - h, W, h) + mid(x + 70, 146, '유리판', 'sm');
+    if (k === 0) svg += mid(x + 70, 100, '웨이퍼', 'b') + mid(x + 70, 214, '회로가 풀을 본다', 'sm');
+    if (k === 1) svg += cup(x + 24, 64, 92, 22) + mid(x + 70, 214, '두 장이 한 장처럼', 'sm');
+    if (k === 2) svg += [0, 1, 2, 3, 4].map((i) => R(x + 14 + i * 26, 109, 5, 9, 'cp-b3') + cir(x + 16.5 + i * 26, 104, 5, 'pb-ball')).join('') + mid(x + 70, 214, '구리 끝을 드러낸다', 'sm');
+    if (k === 3) svg += si(x, 72, W, 9) + [0, 1, 2, 3, 4].map((i) => cir(x + 16.5 + i * 26, 67, 5, 'pb-ball')).join('') + R(x, 112, W, 30, 'cl-water') + L(x, 110, x + W, 110, 'qf-hot') + [0, 1, 2, 3].map((i) => arrow(x + 22 + i * 32, 172, x + 22 + i * 32, 114, true)).join('') + mid(x + 70, 100, '타는 얇은 막', 'hot') + mid(x + 70, 214, '레이저를 유리 쪽에서', 'sm');
+  });
+  svg += T(14, 34, '노랑이 풀이다. 풀이 고르지 않으면 규소도 고르지 않다', 'sm');
+  cap = '유리는 빛을 통과시키고 유리 안쪽의 막은 빛을 먹는다. 그래서 웨이퍼는 뜨거워지지 않는다.';
+} else if (mode === 'inline') {
+  vb = '0 0 640 270'; aria = '연삭기에서 넓은 손이 웨이퍼를 통째로 들어 새 테이프에 옮긴다. 아래는 가장자리를 미리 깎아 칼날을 없애는 방법';
+  svg += bx(14, 30, 150, 60, '갈고 닦기', '받침대가 붙든다', 'qf-key') + arrow(170, 60, 196, 60) + bx(202, 30, 150, 60, '넓은 손', '웨이퍼만 한 크기') + arrow(358, 60, 384, 60) + bx(390, 30, 110, 60, '새 테이프', '쇠테에 붙인다') + arrow(506, 60, 530, 60) + bx(534, 30, 94, 60, '옛 테이프', '떼어 낸다');
+  svg += T(14, 128, '그대로 갈면', 'b') + P('M20 150 L230 150 Q262 150 262 176 Q262 204 230 204 L20 204 Z', 'pb-off') + P('M20 150 L230 150 Q254 151 260 168 L20 168 Z', 'et-nit') + T(222, 142, '칼날이 남는다', 'hot') + mid(120, 192, '갈려 나간 규소', 'sm');
+  svg += T(340, 128, '앞면 가장자리를 미리 깎으면', 'b') + P('M346 150 L536 150 L536 172 L588 172 Q588 204 556 204 L346 204 Z', 'pb-off') + R(346, 150, 190, 18, 'et-nit') + T(546, 164, '곧은 벽', 'acc') + mid(440, 192, '갈려 나간 규소', 'sm') + mid(320, 240, '웨이퍼의 앞면을 위로 놓고 그렸다. 아래쪽이 갈려 나간다', 'sm');
+  cap = '위는 얇은 웨이퍼가 혼자 있는 때를 없앤 순서, 아래는 둥근 가장자리의 문제와 해법이다.';
+} else if (mode === 'phone') {
+  vb = '0 0 640 260'; aria = '쌓을 높이를 1밀리미터로 두면 4장은 한 장에 250마이크로미터, 8장은 125, 16장은 63, 32장은 31마이크로미터다';
+  svg += L(20, 34, 620, 34, 'cp-stop') + L(20, 194, 620, 194) + T(20, 24, '쌓을 수 있는 높이 1밀리미터', 'hot');
+  [4, 8, 16, 32].forEach((n, k) => { const x = 40 + k * 150, h = 160 / n, um = Math.round(1000 / n); for (let i = 0; i < n; i++) svg += R(x, 34 + i * h + .4, 100, h - .8, i % 2 ? 'cp-b2' : 'cp-b1'); svg += mid(x + 50, 216, `${n}장`, 'b') + mid(x + 50, 235, `한 장에 ${um}`, k === 3 ? 'hot' : 'acc'); });
+  cap = '단위는 마이크로미터다. 풀의 두께까지 이 안에 들어야 하므로 실제 칩은 더 얇다.';
+} else if (mode === 'power') {
+  vb = '0 0 640 260'; aria = '전력 칩의 두께. 1200볼트짜리는 약 180마이크로미터, 낮은 전압용은 40마이크로미터에서 20마이크로미터로 얇아졌다';
+  const y0 = 212; [['1,200볼트용', '2000년 이전의 예', 180], ['낮은 전압용', '2016년', 40], ['낮은 전압용', '2024년', 20]].forEach(([a, b, h], k) => { const x = 60 + k * 200, H = +h * .85; svg += R(x, y0 - H, 110, H, k === 2 ? 'qf-hotbox' : 'et-nit') + R(x, y0 - H - 8, 110, 8, 'cp-b1') + R(x, y0, 110, 6, 'cp-b1') + [0, 1, 2].map((i) => arrow(x + 25 + i * 30, y0 - H - 24, x + 25 + i * 30, y0 + 14)).join('') + T(x + 116, y0 - H / 2 + 5, String(h), k === 2 ? 'hot' : 'b') + mid(x + 55, y0 + 32, String(a), 'b') + mid(x + 55, y0 + 48 - 1, String(b), 'sm'); });
+  svg += T(230, 40, '파란 화살이 전류다. 규소가 짧을수록 덜 뜨거워진다', 'acc') + T(230, 60, '두께의 단위는 마이크로미터, 같은 비율로 그렸다', 'sm');
+  cap = '왼쪽은 높은 전압을 막아야 해서 두꺼워야 한다. 막을 전압이 다르므로 왼쪽과 오른쪽을 곧바로 견줄 수는 없다.';
+} else if (mode === 'sic') {
+  vb = '0 0 640 220'; aria = '한 장을 가는 데 규소 300밀리미터는 149초, 탄화규소 150밀리미터는 480초. 숫돌값은 400원과 8300원';
+  const g = (x: number, t: string, v: number[], u: string[], m: number) => { svg += T(x, 28, t, 'b'); ['규소', '탄화규소'].forEach((n, i) => { const y = 48 + i * 52, w = v[i] * (200 / m); svg += T(x, y + 21, n, 'sm') + R(x + 54, y, Math.max(3, w), 34, i ? 'qf-hotbox' : 'cp-b1') + T(x + 60 + Math.max(3, w), y + 22, u[i], i ? 'hot' : 'acc'); }); };
+  svg += L(318, 20, 318, 150, 'qf-gl'); g(16, '한 장을 가는 시간', [149, 480], ['149초', '480초'], 520); g(334, '한 장에 드는 숫돌값', [400, 8300], ['400원', '8,300원'], 9800);
+  svg += mid(320, 178, '규소는 지름 300mm에서 675마이크로미터를, 탄화규소는 150mm에서 250마이크로미터를 간다', 'sm') + mid(320, 196, '깎는 부피는 규소가 열 배쯤 많다', 'b');
+  cap = '이 책의 어림이다. 조건은 35장에 적었다.';
+} else if (mode === 'image') {
+  vb = '0 0 640 260'; aria = '앞면으로 빛을 받으면 배선에 막히고, 뒤집어 규소를 얇게 갈면 빛이 곧장 칸에 닿는다';
+  [0, 1].forEach((k) => {
+    const x = 20 + k * 312; 
+    if (!k) { svg += R(x, 60, 288, 60, 'cp-ox2') + [0, 1, 2].map((j) => [0, 1].map((i) => R(x + 66 + i * 112 + (j % 2) * 6, 68 + j * 17, 40, 7, 'et-base')).join('')).join('') + si(x, 120, 288, 90) + [0, 1, 2, 3, 4].map((i) => R(x + 10 + i * 56, 122, 40, 22, 'cp-co')).join('') + mid(x + 144, 184, '두꺼운 규소', 'sm') ; }
+    else { svg += si(x, 76, 288, 26) + [0, 1, 2, 3, 4].map((i) => R(x + 10 + i * 56, 78, 40, 22, 'cp-co')).join('') + R(x, 102, 288, 60, 'cp-ox2') + [0, 1, 2].map((j) => [0, 1].map((i) => R(x + 66 + i * 112 + (j % 2) * 6, 110 + j * 17, 40, 7, 'et-base')).join('')).join('') + R(x, 162, 288, 48, 'cp-b2') + mid(x + 144, 191, '영영 붙인 받침 웨이퍼', 'sm'); }
+    for (let i = 0; i < 5; i++) { const px = x + 30 + i * 56, bad = !k && i % 2 === 1; svg += arrow(px, 24, px, k ? 74 : bad ? 66 : 118, true) + (bad ? cross(px, 74) : ''); } svg += mid(x + 144, 230, k ? '뒷면으로 받기' : '앞면으로 받기', 'b') + mid(x + 144, 248, k ? '얇게 간 규소만 지난다' : '일부가 배선에 막힌다', k ? 'acc' : 'hot');
+  });
+  cap = '파란 칸이 빛을 전기로 바꾸는 자리, 짙은 회색 줄이 배선이다.';
+} else if (mode === 'hbm') {
+  vb = '0 0 640 270'; aria = '갈지 않은 AI 칩 775마이크로미터와 같은 높이 안에 바닥 칩 하나와 D램 열여섯 장이 들어간다';
+  const y0 = 214, H = 155; svg += R(60, 40, 520, 19, 'et-base', 3) + mid(320, 54, '식히는 판', 'et-inv') + si(90, y0 - H, 210, H) + mid(195, y0 - H / 2, 'AI 칩', 'b') + mid(195, y0 - H / 2 + 18, '갈지 않은 두께 775', 'sm');
+  const b = 12, n = 16, p = (H - b) / n; svg += R(350, y0 - b, 180, b, 'cp-b3'); for (let i = 0; i < n; i++) svg += R(350, y0 - H + i * p, 180, p * .78, i % 2 ? 'cp-b2' : 'cp-b1') + [0, 1, 2, 3, 4, 5].map((j) => cir(364 + j * 30, y0 - H + i * p + p * .89, .9, 'pb-hole')).join('');
+  svg += R(40, y0, 560, 14, 'cp-ox2') + T(540, y0 - H / 2, 'D램 16장', 'acc') + T(540, y0 - 2, '바닥 칩', 'hot') + T(34, y0 - H / 2, '같은', 'b') + T(34, y0 - H / 2 + 17, '높이', 'b') + mid(320, 250, '둘의 윗면이 나란해야 판이 두 칩에 함께 닿는다', 'sm');
+  cap = 'HBM4의 높이 규격을 비율대로 그렸다. 바닥 칩 60, 칩 사이의 틈 10마이크로미터로 놓은 어림이다.';
+} else if (mode === 'zero') {
+  vb = '0 0 640 250'; aria = '앞면을 맞대어 붙인 뒤 숫돌, 닦기, 약품이 차례로 규소를 없애고, 깔아 둔 층에서 멈춘다';
+  ['1 엎어 붙인다', '2 숫돌', '3 닦기', '4 약품'].forEach((t, k) => {
+    const x = 14 + k * 156, W = 140, h = [92, 30, 16, 0][k]; svg += R(x, 150, W, 30, 'cp-b2') + R(x, 138, W, 12, 'cp-b1') + R(x, 134, W, 4, 'et-stripe') + (h ? si(x, 134 - h, W, h) : '') + mid(x + 70, 206, t, 'b') + mid(x + 70, 224, ['700마이크로미터 넘게', '수십까지 빨리', '몇까지, 상처 없애기', '노란 층에서 멈춘다'][k], 'sm');
+    if (k === 1) svg += R(x + 24, 72, 92, 18, 'cp-b1', 3) + R(x + 27, 90, 14, 10, 'et-stripe') + R(x + 99, 90, 14, 10, 'et-stripe'); if (k === 2) svg += R(x + 24, 88, 92, 18, 'cp-b1', 3) + R(x + 24, 106, 92, 8, 'cp-p'); if (k === 3) svg += [0, 1, 2, 3].map((i) => arrow(x + 25 + i * 30, 92, x + 25 + i * 30, 128)).join('') + mid(x + 70, 82, '0.5 아래', 'hot');
+  });
+  svg += T(14, 24, '노란 줄이 미리 깔아 둔, 약품에 잘 녹지 않는 층이다', 'sm') + mid(84, 170, '받침 웨이퍼', 'sm') + mid(84, 92, '없앨 규소', 'b');
+  cap = '남은 두께의 단위는 마이크로미터다. 빠른 것부터 정확한 것으로 차례로 넘긴다.';
+} else if (mode === 'focus') {
+  vb = '0 0 640 250'; aria = '디스코는 자르기, 갈기, 닦기 셋만 한다. 매출에서 그라인더의 몫은 18퍼센트에서 27퍼센트로, 절단기는 39에서 32로 바뀌었다는 분석이 있다';
+  [['자르기', 90, 84], ['갈기', 170, 84], ['닦기', 130, 146]].forEach(([t, x, y], k) => { svg += cir(+x, +y, 48, ['im-g1', 'im-g2', 'im-g3'][k]) + mid(+x + [-10, 10, 0][k], +y + [0, 0, 16][k], String(t), 'b'); }); svg += R(222, 160, 96, 44, 'pb-off', 6) + mid(270, 180, '가열로', 'sm2') + mid(270, 196, '1987~1993', 'sm') + cross(310, 166, 6) + mid(150, 228, '하기로 한 세 가지', 'b');
+  svg += T(372, 28, '매출에서 차지한 몫(%)', 'b'); [['절단기', 39, 32], ['그라인더', 18, 27]].forEach(([t, a, b], k) => { const x = 380 + k * 130, q = 3.2; svg += R(x, 190 - +a * q, 40, +a * q, 'cp-b2') + R(x + 50, 190 - +b * q, 40, +b * q, k ? 'qf-hotbox' : 'cp-b1') + mid(x + 20, 184 - +a * q, String(a), 'b') + mid(x + 70, 184 - +b * q, String(b), k ? 'hot' : 'acc') + mid(x + 20, 206, '2022', 'sm') + mid(x + 70, 206, '2026', 'sm') + mid(x + 45, 228, String(t), 'b'); }); svg += L(370, 190, 626, 190);
+  cap = '해는 3월에 끝나는 회계연도다. 몫은 회사 밖의 한 분석을 따랐다.';
+} else if (mode === 'rivals') {
+  vb = '0 0 640 230'; aria = '디스코는 숫돌에서, 도쿄정밀은 계측기에서, 오카모토는 공작기계에서 출발해 웨이퍼를 가는 기계로 모였다';
+  [['디스코', '1937년 숫돌', '1980년 첫 그라인더'], ['도쿄정밀', '1949년 계측기', '2000년 갈고 닦는 기계'], ['오카모토', '1926년 공작기계', '1992년 시바야마 인수']].forEach(([a, b, c], k) => { const y = 20 + k * 66; svg += bx(16, y, 150, 50, a, b) + arrow(172, y + 25, 216, y + 25) + R(222, y + 6, 180, 38, 'qf-key', 6) + mid(312, y + 30, c, 'acc') + arrow(408, y + 25, 478, 109 + (k - 1) * 14); });
+  svg += R(484, 74, 140, 74, 'qf-hotbox', 8) + mid(554, 106, '웨이퍼를', 'b') + mid(554, 124, '얇게 가는 기계', 'b'); cap = '숫돌을 알던 회사, 잴 줄 알던 회사, 쇠를 평평하게 갈던 회사가 한 시장에서 만났다.';
+} else if (mode === 'america') {
+  vb = '0 0 640 190'; aria = '스트래스보는 1948년에 시작해 1980년대에 회전 연삭기를 내놓았고, 2016년 사업이 팔려 레바섬이 되었다';
+  const X = (y: number) => 40 + (y - 1945) * 7; svg += L(30, 104, 610, 104); [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020].forEach((y) => { svg += L(X(y), 100, X(y), 108) + mid(X(y), 124, String(y), 'sm'); });
+  svg += C(X(1948), 104, 6, 'qf-pt2') + T(X(1948) - 12, 84, '1948 렌즈를 가는 기계', 'b') + R(X(1982), 96, X(1989) - X(1982), 16, 'qf-key', 4) + mid(X(1985.5), 84, '1980년대 회전 연삭기', 'acc') + C(X(2016.9), 104, 6) + T(X(2025), 60, '2016 사업이 팔려 레바섬으로', 'hot', 'end') + L(X(2016.9), 66, X(2016.9), 96, 'qf-hot') + R(X(1993), 142, X(2010) - X(1993), 20, 'cp-b2', 4) + mid(X(2001.5), 157, '아시아의 공장이 커진다', 'sm2');
+  cap = '큰 시장이 열린 때와 장소가 회사의 자리와 어긋났다.';
+} else if (mode === 'korea') {
+  vb = '0 0 640 230'; aria = '숫돌은 몇 장 갈아 보고 되돌릴 수 있지만 기계는 십 년을 쓰므로 틀리면 되돌리기 어렵다';
+  [0, 1].forEach((k) => { const x = 20 + k * 312; svg += R(x, 14, 288, 196, k ? 'qf-box' : 'qf-key', 8) + mid(x + 144, 40, k ? '기계' : '숫돌', 'b'); if (!k) svg += R(x + 84, 62, 120, 20, 'cp-b1', 4) + R(x + 88, 82, 18, 12, 'et-stripe') + R(x + 182, 82, 18, 12, 'et-stripe'); else svg += R(x + 94, 54, 100, 46, 'et-base', 5) + R(x + 112, 64, 34, 16, 'cl-water');
+    [['시험', k ? '한 대를 사야 한다' : '몇 장만 갈아 본다'], ['틀리면', k ? '십 년을 안고 간다' : '도로 빼면 된다'], ['그래서', k ? '일본 회사가 7~8할' : '한국 회사도 들어갔다']].forEach(([a, b], i) => { svg += T(x + 30, 130 + i * 26, a, 'sm') + T(x + 90, 130 + i * 26, b, i === 2 ? (k ? 'hot' : 'acc') : 'b'); }); });
+  cap = '되돌리는 값이 작은 것부터 국산으로 바뀐다. 7~8할은 삼성전자와 SK하이닉스를 다룬 2026년 보도의 숫자다.';
+} else if (mode === 'china') {
+  vb = '0 0 640 230'; aria = '화하이칭커의 얇게 가는 장비 등의 매출은 2024년 3065만 위안, 2025년 1억 2100만 위안, 2026년은 1분기만 9230만 위안이다. 2025년 매출은 세계 시장의 1.5퍼센트쯤이다';
+  svg += T(20, 24, '갈기 장비 등의 매출(백만 위안)', 'b') + L(20, 190, 310, 190); [[30.65, '2024년', '31'], [121, '2025년', '121'], [92.3, '2026년 1분기만', '92']].forEach(([v, t, s], k) => { const x = 36 + k * 94; svg += R(x, 190 - +v * 1.15, 60, +v * 1.15, ['cp-b2', 'cp-b1', 'qf-hotbox'][k]) + mid(x + 30, 183 - +v * 1.15, String(s), k === 2 ? 'hot' : 'b') + mid(x + 30, 208, String(t), 'sm'); });
+  svg += T(372, 24, '2025년 세계 시장에서 본 크기', 'b'); for (let i = 0; i < 200; i++) svg += R(372 + (i % 20) * 12, 44 + Math.floor(i / 20) * 14, 10, 12, i < 3 ? 'qf-hotf' : 'cp-b2'); svg += T(372, 206, '200칸 가운데 3칸, 1.5%쯤', 'hot');
+  cap = '한 해에 네 배가 되었지만 아직 작다. 두 그림을 함께 보아야 한다. 세계 시장은 조사 회사의 짐작이다.';
+} else if (mode === 'water') {
+  vb = '0 0 640 240'; aria = '웨이퍼 한 장을 갈면 물 55리터와 규소 111그램이 섞여 나온다. 걸러서 물은 되돌리고 규소 가루는 모은다';
+  svg += bx(20, 80, 130, 60, '연삭기', '한 장을 간다', 'qf-key') + arrow(156, 110, 226, 110) + mid(191, 98, '회색 물', 'sm') + bx(232, 70, 150, 80, '거르는 장치', '막과 약한 전기') + arrow(388, 126, 452, 158, true) + bx(458, 140, 164, 60, '규소 가루 111g', '쇠나 다른 원료로', 'qf-hotbox') + P('M307 66 L307 34 L85 34 L85 70', 'pb-v') + poly([[85, 78], [79, 66], [91, 66]], 'qf-ha') + mid(196, 26, '물 55리터를 되쓴다', 'acc') + arrow(388, 92, 452, 66) + bx(458, 38, 164, 56, '수소', '모이지 않게 빼낸다') + mid(190, 176, '물은 숫돌을 식히고', 'sm') + mid(190, 193, '가루를 씻어 낸다', 'sm');
+  cap = '물의 양은 TSMC가 밝힌 물과 규소의 비율로 셈한 어림이다.';
+} else if (mode === 'ledger') {
+  vb = '0 0 640 270'; aria = '한 장의 값. 로직은 8800원으로 기계가 가장 크고, HBM용은 3만 2천 원으로 붙이고 떼기가 가장 크고, 탄화규소는 2만 원으로 기계와 숫돌이 비슷하다';
+  const cl = ['cp-b1', 'et-stripe', 'cp-b2', 'cp-b3', 'cl-water'], nm = ['기계', '숫돌', '테이프', '붙이고 떼기', '물과 닦기'], q = .0142; [['로직', '8,800원', [5300, 400, 2500, 0, 600]], ['HBM용', '3만 2천 원', [5700, 400, 0, 25000, 900]], ['탄화규소', '2만 원', [10300, 8300, 1500, 0, 300]]].forEach(([t, s, v], k) => { let x = 80; const y = 50 + k * 58; svg += T(16, y + 23, String(t), 'b'); (v as number[]).forEach((a, i) => { if (!a) return; svg += R(x, y, a * q, 36, cl[i]) + (a * q > 60 ? mid(x + a * q / 2, y + 23, nm[i], 'sm2') : ''); x += a * q; }); svg += T(x + 8, y + 23, String(s), 'hot'); });
+  let lx = 80; nm.forEach((t, i) => { svg += R(lx, 236, 14, 14, cl[i]) + T(lx + 19, 248, t, 'sm'); lx += 34 + t.length * 12 + 14; }); svg += T(16, 26, '웨이퍼 한 장을 얇게 하는 값', 'b');
+  cap = '이 책의 어림이다. 세 줄의 가장 긴 칸이 서로 다르다.';
+} else if (mode === 'next') {
+  vb = '0 0 640 270'; aria = '남기는 두께가 1980년 무렵 수백 마이크로미터에서 2004년 70, 2020년 20, 뒷면으로 전기를 넣는 칩의 0.5마이크로미터 아래까지 내려왔다';
+  const X = (y: number) => 60 + (y - 1978) * 11, Y = (u: number) => 30 + (Math.log10(1000) - Math.log10(u)) * 58; [1000, 100, 10, 1].forEach((u) => { svg += L(56, Y(u), 620, Y(u), 'qf-gl') + T(50, Y(u) + 4, u.toLocaleString('en-US'), 'sm', 'end'); }); [1980, 1990, 2000, 2010, 2020].forEach((y) => { svg += mid(X(y), 262, String(y), 'sm'); });
+  ([[1980, 300, '수백', 14, -8, 'start', 0], [2004, 70, '70 쌓은 메모리', 10, -8, 'start', 0], [2009, 5, '몇 카메라 칩', -10, 5, 'end', 0], [2016, 4, '4 연구', 10, -6, 'start', 1], [2020, 20, '20 메모리', 10, -8, 'start', 0], [2024, 20, '20 전력', 8, 18, 'start', 0], [2025, .5, '0.5 아래', -12, 5, 'end', 0]] as [number, number, string, number, number, 'start' | 'end', number][]).forEach(([y, u, t, dx, dy, a, o]) => { svg += (o ? cir(X(y), Y(u), 6, 'an-open') : C(X(y), Y(u), 6, u < 1 ? 'qf-hotf' : 'qf-pt2')) + T(X(y) + dx, Y(u) + dy, t, u < 1 ? 'hot' : 'b', a); });
+  svg += T(66, 18, '남기는 두께(마이크로미터), 한 칸에 10분의 1', 'sm') + T(X(2025) - 12, Y(.5) + 21, '뒷면으로 전기를 넣는 칩', 'sm', 'end');
+  cap = '속이 빈 점은 연구, 채운 점은 제품이나 공개된 공정이다. 1980년의 값과 카메라 칩의 값은 대강의 자리다.';
+}
+
+---
+<figure class="gr-fig" aria-label={aria}>
+  <div class="qf-scroll"><svg viewBox={vb} role="img" aria-label={aria} set:html={svg} /></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+
+<style is:global>
+  .gr-fig { margin: 1.8rem 0; padding: 1rem 1rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .gr-fig svg { width: 100%; height: auto; display: block; }
+  .gr-fig .qf-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { .gr-fig svg { min-width: 580px; } }
+  .gr-fig figcaption { margin-top: .6rem; font-size: .84rem; color: var(--ink-2); }
+  .gr-fig .qf-t { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+  .gr-fig .qf-t.b { font-weight: 700; }
+  .gr-fig .qf-t.sm { font-size: 11.5px; fill: var(--ink-2); }
+  .gr-fig .qf-t.sm2 { font-size: 11.5px; font-weight: 700; fill: var(--ink); }
+  .gr-fig .qf-t.hot { font-weight: 700; fill: color-mix(in srgb, #d9730d 82%, var(--ink)); }
+  .gr-fig .qf-t.acc { font-weight: 700; fill: var(--accent); }
+  .gr-fig .qf-t.et-w { font-size: 12px; font-weight: 700; fill: #1b1b1b; }
+  .gr-fig .qf-t.et-inv { font-size: 11.5px; font-weight: 700; fill: var(--ink); }
+  .gr-fig .qf-box { fill: var(--bg); stroke: var(--ink-3); }
+  .gr-fig .qf-key { fill: var(--accent-soft); stroke: var(--accent); }
+  .gr-fig .qf-hotbox { fill: color-mix(in srgb, #d9730d 22%, var(--bg)); stroke: #d9730d; }
+  .gr-fig .qf-hotf, .gr-fig .qf-hh { fill: #d9730d; }
+  .gr-fig .qf-pt2, .gr-fig .qf-ha { fill: var(--accent); }
+  .gr-fig .qf-l { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; }
+  .gr-fig .qf-or { fill: none; stroke: #d9730d; stroke-width: 2.6; }
+  .gr-fig .qf-gh { fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .gr-fig .qf-gl { stroke: var(--line); stroke-width: 1; }
+  .gr-fig .qf-ln { stroke: var(--ink-3); stroke-width: 1.4; }
+  .gr-fig .qf-acc { stroke: var(--accent); stroke-width: 2; }
+  .gr-fig .qf-hot { stroke: #d9730d; stroke-width: 2; }
+  .gr-fig .et-base { fill: color-mix(in srgb, var(--ink-3) 55%, var(--bg)); stroke: var(--ink-3); }
+  .gr-fig .et-mask { fill: var(--ink-2); stroke: var(--ink-2); }
+  .gr-fig .et-nit { fill: color-mix(in srgb, var(--ink-3) 24%, var(--bg)); stroke: var(--ink-3); stroke-width: .8; }
+  .gr-fig .cp-ox2 { fill: color-mix(in srgb, var(--ink-3) 13%, var(--bg)); stroke: var(--ink-3); stroke-width: .8; }
+  .gr-fig .et-void { fill: var(--surface); stroke: none; }
+  .gr-fig .et-stripe { fill: color-mix(in srgb, #f0cc3c 62%, var(--bg)); stroke: var(--ink-3); stroke-width: .8; }
+  .gr-fig .cl-water { fill: color-mix(in srgb, var(--accent) 16%, var(--bg)); stroke: color-mix(in srgb, var(--accent) 45%, var(--bg)); stroke-width: .8; }
+  .gr-fig .cl-band { fill: var(--accent); opacity: .1; }
+  .gr-fig .cp-dof { fill: var(--accent); fill-opacity: .2; stroke: var(--accent); stroke-dasharray: 5 3; }
+  .gr-fig .cp-soft { fill: color-mix(in srgb, var(--accent) 40%, var(--bg)); }
+  .gr-fig .cp-gone { fill: var(--surface); }
+  .gr-fig .cp-ceria, .gr-fig .cp-grain { fill: color-mix(in srgb, #f0cc3c 72%, var(--bg)); stroke: var(--ink-3); }
+  .gr-fig .cp-pore { fill: var(--surface); stroke: var(--accent); }
+  .gr-fig .cp-pipe { fill: none; stroke: var(--ink-3); stroke-width: 7; stroke-linecap: round; }
+  .gr-fig .cp-stop { stroke: #d9730d; stroke-width: 1.8; stroke-dasharray: 6 4; }
+  .gr-fig .cp-bar { fill: none; stroke: var(--ink); stroke-width: 2.4; }
+  .gr-fig .cp-co { fill: color-mix(in srgb, var(--accent) 48%, var(--bg)); stroke: var(--accent); }
+  .gr-fig .cp-p { fill: color-mix(in srgb, var(--accent) 30%, var(--bg)); stroke: var(--ink-3); }
+  .gr-fig .cp-n { fill: color-mix(in srgb, #f0cc3c 45%, var(--bg)); stroke: var(--ink-3); }
+  .gr-fig .cp-light { fill: none; stroke: #f0cc3c; stroke-width: 3; }
+  .gr-fig .cp-slurry { fill: color-mix(in srgb, var(--accent) 45%, var(--bg)); }
+  .gr-fig .cp-corner { fill: #d9730d; opacity: .75; }
+  .gr-fig .cp-b1 { fill: color-mix(in srgb, var(--accent) 46%, var(--bg)); stroke: var(--accent); }
+  .gr-fig .cp-b2 { fill: color-mix(in srgb, var(--ink-3) 30%, var(--bg)); stroke: var(--ink-3); }
+  .gr-fig .cp-b3 { fill: color-mix(in srgb, #d9730d 55%, var(--bg)); stroke: #d9730d; }
+  .gr-fig .cp-lost { fill: color-mix(in srgb, #f0cc3c 60%, var(--bg)); stroke: var(--ink-3); }
+  .gr-fig .im-lab { fill: var(--surface); }
+  .gr-fig .im-si { fill: color-mix(in srgb, var(--ink-3) 60%, var(--bg)); stroke: var(--ink-3); }
+  .gr-fig .im-oth { fill: color-mix(in srgb, var(--ink-3) 85%, var(--bg)); }
+  .gr-fig .im-c { fill: #f0cc3c; stroke: var(--ink-3); }
+  .gr-fig .im-w { fill: color-mix(in srgb, #f0cc3c 55%, var(--bg)); stroke: var(--ink-3); }
+  .gr-fig .im-hole { fill: var(--bg); stroke: var(--accent); stroke-width: 2; stroke-dasharray: 3 2; }
+  .gr-fig .im-dope, .gr-fig .im-d1 { fill: color-mix(in srgb, #d9730d 24%, var(--bg)); }
+  .gr-fig .im-d2 { fill: color-mix(in srgb, #d9730d 46%, var(--bg)); }
+  .gr-fig .im-d3 { fill: color-mix(in srgb, #d9730d 78%, var(--bg)); }
+  .gr-fig .im-ntd { fill: color-mix(in srgb, #d9730d 18%, var(--bg)); stroke: #d9730d; }
+  .gr-fig .im-g1 { fill: color-mix(in srgb, var(--accent) 30%, transparent); stroke: var(--accent); }
+  .gr-fig .im-g2 { fill: color-mix(in srgb, var(--ink-3) 40%, transparent); stroke: var(--ink-2); }
+  .gr-fig .im-g3 { fill: color-mix(in srgb, #d9730d 40%, transparent); stroke: #d9730d; }
+  .gr-fig .im-beam { fill: var(--accent); fill-opacity: .28; stroke: var(--accent); stroke-width: 1; }
+  .gr-fig .im-beamc { fill: var(--accent); }
+  .gr-fig .im-cab { fill: none; stroke: var(--accent); stroke-width: 3; }
+  .gr-fig .im-chuck { fill: none; stroke: var(--ink-3); stroke-width: 12; }
+  .gr-fig .im-waf { fill: none; stroke: #d9730d; stroke-width: 4; }
+  .gr-fig .im-shade { fill: var(--ink-3); fill-opacity: .28; }
+  .gr-fig .im-crack { stroke: #d9730d; stroke-width: 2.4; stroke-dasharray: 3 4; }
+  .gr-fig .an-open { fill: var(--bg); stroke: #d9730d; stroke-width: 2; }
+  .gr-fig .pb-n { fill: color-mix(in srgb, var(--accent) 55%, var(--bg)); stroke: var(--accent); stroke-width: 1; }
+  .gr-fig .pb-no { fill: color-mix(in srgb, #d9730d 60%, var(--bg)); stroke: #d9730d; stroke-width: 1; }
+  .gr-fig .pb-x { stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+  .gr-fig .pb-w { fill: none; stroke: #d9730d; stroke-width: 2.2; }
+  .gr-fig .pb-wh { fill: none; stroke: #d9730d; stroke-width: 2.4; }
+  .gr-fig .pb-v { fill: none; stroke: var(--accent); stroke-width: 2.2; }
+  .gr-fig .pb-w2 { fill: none; stroke: #d9730d; stroke-width: 1.8; }
+  .gr-fig .pb-sp { fill: none; stroke: var(--accent); stroke-width: 2; }
+  .gr-fig .pb-ring { fill: none; stroke: #f0cc3c; stroke-width: 7; }
+  .gr-fig .pb-bend { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .gr-fig .pb-bend2 { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; }
+  .gr-fig .pb-bo { fill: none; stroke: #d9730d; stroke-width: 6; stroke-linecap: round; }
+  .gr-fig .pb-wire { stroke: var(--accent); stroke-width: 2; }
+  .gr-fig .pb-thin { stroke: var(--accent); stroke-width: .8; opacity: .7; }
+  .gr-fig .pb-au { stroke: #e0b91f; stroke-width: 4; }
+  .gr-fig .pb-au2 { fill: none; stroke: #e0b91f; stroke-width: 4; stroke-linecap: round; }
+  .gr-fig .pb-coat { fill: none; stroke: var(--accent); stroke-width: 11; stroke-linecap: round; }
+  .gr-fig .pb-ball { fill: color-mix(in srgb, #f0cc3c 80%, var(--bg)); stroke: var(--ink-3); }
+  .gr-fig .pb-crk { fill: none; stroke: #d9730d; stroke-width: 2.6; }
+  .gr-fig .pb-hole { fill: var(--ink); }
+  .gr-fig .pb-bo2 { stroke: #d9730d; stroke-width: 5; stroke-linecap: round; }
+  .gr-fig .pb-bo3 { fill: none; stroke: #d9730d; stroke-width: 6; stroke-linecap: round; }
+  .gr-fig .pb-wring { fill: none; stroke: var(--accent); stroke-width: 7; opacity: .55; }
+  .gr-fig .pb-tape { fill: none; stroke: var(--accent); stroke-width: 8; opacity: .6; }
+  .gr-fig .pb-cu { fill: #f0cc3c; stroke: var(--ink-2); stroke-width: 1; }
+  .gr-fig .pb-off { fill: var(--surface); stroke: var(--ink-3); stroke-dasharray: 3 2; }
+</style>

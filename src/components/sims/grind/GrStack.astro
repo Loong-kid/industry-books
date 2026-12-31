@@ -1,0 +1,39 @@
+---
+// 27장: 정해진 높이 안에 D램을 몇 장 넣으려면 한 장이 얼마나 얇아야 하나. 틈도 높이를 먹는다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="grst-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>천장 아래에 몇 장을 넣을까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>정해진 높이<output id="grst-h-out"></output><input id="grst-h" type="range" min="700" max="1000" step="5" value="720" /></label>
+      <label>쌓는 D램<output id="grst-n-out"></output><input id="grst-n" type="range" min="4" max="24" step="4" value="12" /></label>
+      <label>칩 사이의 틈<output id="grst-g-out"></output><input id="grst-g" type="range" min="0" max="20" step="1" value="10" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 230" role="img" aria-label="정해진 높이 안에 쌓은 바닥 칩과 D램, 그리고 틈"><g id="grst-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>D램 한 장의 두께</span><strong id="grst-a"></strong></div>
+      <div><span>틈이 먹은 높이</span><strong id="grst-b"></strong></div>
+      <div><span>775짜리 웨이퍼에서 갈아 버리는 몫</span><strong id="grst-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"12장, 720"에서 "16장, 775"로 넘겨 보자. 천장을 올렸는데도 한 장은 더 얇아진다.</li>
+      <li>"16장, 틈 없이"를 눌러 보자. 한 장이 10마이크로미터 두꺼워져 12장을 쌓던 때와 비슷해진다. <strong>틈을 없애는 접합이 칩의 두께를 되찾아 준다.</strong></li>
+      <li>20장을 놓고 천장을 775에서 900으로 올려 보자. 틈을 없앤 것과 견주어 어느 쪽이 한 장을 더 두껍게 해 주는지 보자.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">바닥 칩을 60마이크로미터로 놓고, D램마다 아래에 틈이 하나씩 있다고 보았다. 맨 위의 D램도 같은 두께로 셈했다. 실제 제품에서는 맨 위 칩을 더 두껍게 남기기도 한다. 모두 이 책의 어림이다.</p>
+</div>
+<script>
+  import { mount, T, L, R, fx } from '../quant/lib';
+  mount('grst', ['h', 'n', 'g'], [['12장, 720', [720, 12, 10]], ['16장, 775', [775, 16, 10]], ['16장, 틈 없이', [775, 16, 0]], ['20장, 775', [775, 20, 10]]], (v, set, draw) => {
+    const t = (v.h - 60 - v.n * v.g) / v.n, q = 0.18, y0 = 204, top = y0 - v.h * q; let s = L(120, top, 500, top, 'ax') + T(506, top + 4, `천장 ${v.h}`, 'b') + R(200, y0 - 60 * q, 220, 60 * q, 'hotb') + T(430, y0 - 2, '바닥 칩', 'hot'); let y = y0 - 60 * q;
+    for (let i = 0; i < v.n; i++) { y -= v.g * q + t * q; s += R(200, y, 220, Math.max(0.6, t * q), 'key'); }
+    draw(s + L(120, y0, 500, y0, 'ax') + T(190, (top + y0) / 2 - 4, `D램 ${v.n}장`, 'acc', 'end') + T(190, (top + y0) / 2 + 14, `한 장에 ${fx(t, 1)}`, 'b', 'end'));
+    set('h-out', `${v.h}마이크로미터`); set('n-out', `${v.n}장`); set('g-out', v.g ? `${v.g}마이크로미터` : '없음'); set('a', `${fx(t, 1)}마이크로미터`); set('b', `${fx(v.n * v.g / v.h * 100, 0)}%`); set('c', `${fx((775 - t) / 775 * 100, 0)}%`);
+  });
+</script>

@@ -1,0 +1,39 @@
+---
+// 4장: 거친 숫돌과 고운 숫돌에 몫을 나누기. 두 자리가 동시에 돌아 느린 쪽이 속도를 정한다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="grsp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>고운 숫돌에 얼마를 맡길까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>고운 숫돌이 깎는 두께<output id="grsp-f-out"></output><input id="grsp-f" type="range" min="2" max="140" step="2" value="30" /></label>
+      <label>고운 숫돌이 내려오는 속도<output id="grsp-v-out"></output><input id="grsp-v" type="range" min="0.2" max="1" step="0.1" value="0.6" /></label>
+      <label>거친 숫돌이 남긴 금의 깊이<output id="grsp-c-out"></output><input id="grsp-c" type="range" min="2" max="12" step="1" value="5" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="고운 숫돌의 몫에 따른 거친 자리와 고운 자리의 시간. 두 선이 만나는 곳이 가장 빠르다"><g id="grsp-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>한 시간에 가는 웨이퍼</span><strong id="grsp-a"></strong></div>
+      <div><span>속도를 정하는 자리</span><strong id="grsp-b"></strong></div>
+      <div><span>거친 숫돌이 낸 금</span><strong id="grsp-d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"30을 맡기면"에서 고운 몫을 70까지 늘려 보자. 고운 숫돌이 훨씬 느린데도 <strong>장수가 오히려 는다.</strong> 놀고 있던 자리에 일을 나누어 준 셈이다.</li>
+      <li>더 늘려 보자. 두 선이 만난 뒤로는 고운 자리가 막혀 장수가 뚝 떨어진다.</li>
+      <li>"아주 고운 숫돌"을 눌러 보자. 만나는 자리가 왼쪽으로 가서 여유가 준다. "금보다 얕게"를 누르면 장수는 비슷한데 금이 남는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">775에서 100마이크로미터로 675를 깎는다고 놓았다. 거친 숫돌은 1초에 5마이크로미터 내려오고, 웨이퍼를 옮기고 자리를 돌리는 데 20초가 더 든다. 두 자리에서 웨이퍼 두 장을 동시에 간다.</p>
+</div>
+<script>
+  import { mount, T, L, path, fx } from '../quant/lib';
+  mount('grsp', ['f', 'v', 'c'], [['30을 맡기면', [30, 0.6, 5]], ['둘을 맞추면', [72, 0.6, 5]], ['아주 고운 숫돌', [30, 0.2, 5]], ['금보다 얕게', [2, 0.6, 5]]], (v, set, draw) => {
+    const X = (f: number) => 60 + f * 3.7, Y = (t: number) => 200 - Math.min(t, 240) * 0.68, rough = (f: number) => (675 - f) / 5, fine = (f: number) => f / v.v; const a: [number, number][] = [], b: [number, number][] = []; for (let f = 0; f <= 140; f += 2) { a.push([X(f), Y(rough(f))]); if (fine(f) <= 240) b.push([X(f), Y(fine(f))]); }
+    const m = Math.max(rough(v.f), fine(v.f)), bal = 675 * v.v / (5 + v.v), ok = v.f > v.c, e = b[b.length - 1];
+    draw([0, 60, 120, 180, 240].map((t) => L(60, Y(t), 580, Y(t)) + T(54, Y(t) + 4, String(t), '', 'end')).join('') + [0, 20, 40, 60, 80, 100, 120, 140].map((f) => T(X(f), 218, String(f), '', 'middle')).join('') + path(a, 'l') + path(b, 'l2') + L(X(v.f), 34, X(v.f), 200, 'ax') + L(X(bal), Y(rough(bal)) - 14, X(bal), Y(rough(bal)) + 14, 'ax') + T(X(bal), Y(rough(bal)) + 30, '가장 빠른 자리', 'b', 'middle') + T(574, Y(rough(140)) + 18, '거친 자리', 'acc', 'end') + (e[0] > 520 ? T(X(110) - 8, Y(fine(110)) - 8, '고운 자리', 'hot', 'end') : T(e[0] + 8, 50, '고운 자리', 'hot')) + T(16, 22, '걸리는 시간(초)', 'b') + T(320, 240, '고운 숫돌이 깎는 두께(마이크로미터)', 'b', 'middle'));
+    set('f-out', `${v.f}마이크로미터`); set('v-out', `1초에 ${fx(v.v, 1)}`); set('c-out', `${v.c}마이크로미터`); set('a', `${fx(3600 / (m + 20), 1)}장`); set('b', Math.abs(rough(v.f) - fine(v.f)) < 3 ? '둘이 비긴다' : rough(v.f) > fine(v.f) ? '거친 자리' : '고운 자리'); set('d', ok ? '걷어 낸다' : `${v.c - v.f ? fx(v.c - v.f, 0) + '마이크로미터가' : '끝이'} 남는다`);
+  });
+</script>

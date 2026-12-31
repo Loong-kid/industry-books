@@ -1,0 +1,39 @@
+---
+// 3장: 웨이퍼를 가장자리만 받쳐 들었을 때 제 무게로 처지는 모습. 두께의 세제곱과 무게가 겨룬다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="grbe-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>얇아지면 얼마나 처질까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>웨이퍼의 두께<output id="grbe-t-out"></output><input id="grbe-t" type="range" min="30" max="775" step="5" value="775" /></label>
+      <label>웨이퍼의 지름<output id="grbe-d-out"></output><input id="grbe-d" type="range" min="100" max="300" step="50" value="300" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 230" role="img" aria-label="가장자리만 받친 웨이퍼가 제 무게로 처지는 옆모습"><g id="grbe-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>가운데가 처지는 깊이</span><strong id="grbe-a"></strong></div>
+      <div><span>775마이크로미터보다</span><strong id="grbe-b"></strong></div>
+      <div><span>반지름 1cm로 굽힐 때 겉면이 받는 힘</span><strong id="grbe-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"새 웨이퍼"에서 "100까지 갈면"으로 넘겨 보자. 무게는 8분의 1 가까이로 줄었는데도 훨씬 많이 처진다. <strong>가벼워지는 것보다 물러지는 것이 빠르다.</strong></li>
+      <li>"작은 웨이퍼라면"을 눌러 보자. 같은 두께라도 지름이 절반이면 처짐은 16분의 1이다. 큰 웨이퍼가 얇게 갈기 어려운 까닭이다.</li>
+      <li>얇게 하면서 마지막 칸을 보자. 처짐은 커지지만 굽힐 때 겉면이 받는 힘은 줄어든다. 얇은 규소는 무르면서도 잘 휜다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">가장자리 둘레를 받치기만 한 둥근 규소판의 처짐 공식으로 셈했다. 앞면의 막이 당기는 힘과 연삭의 상처로 휘는 것은 넣지 않아, 실제로 간 웨이퍼는 더 크게 휜다. 처짐이 두께의 몇 배가 넘으면 판이 스스로 버티기 시작해 실제는 이 값보다 작다.</p>
+</div>
+<script>
+  import { mount, T, L, path, fx } from '../quant/lib';
+  const E = 130e9, nu = 0.28;
+  mount('grbe', ['t', 'd'], [['새 웨이퍼', [775, 300]], ['200까지 갈면', [200, 300]], ['100까지 갈면', [100, 300]], ['작은 웨이퍼라면', [100, 150]]], (v, set, draw) => {
+    const sag = (t: number, d: number) => { const h = t * 1e-6, R = d / 2000, D = E * h ** 3 / 12 / (1 - nu * nu); return (5 + nu) / (1 + nu) * 2330 * 9.8 * h * R ** 4 / 64 / D * 1000; };
+    const s = sag(v.t, v.d), w = v.d * 1.6, x0 = 310 - w / 2, k = 6.5, px = Math.min(s * k, 150), p: [number, number][] = []; for (let i = 0; i <= 40; i++) { const u = i / 20 - 1; p.push([310 + u * w / 2, 44 + px * (1 - u * u) * (1 - u * u / 5.2)]); }
+    draw([0, 5, 10, 15, 20].map((m) => L(56, 44 + m * k, 580, 44 + m * k) + T(50, 48 + m * k, String(m), '', 'end')).join('') + T(16, 22, '처진 깊이(mm)', 'b') + path(p, 'l2') + L(x0, 44, x0, 200, 'ax') + L(x0 + w, 44, x0 + w, 200, 'ax') + T(x0 + 6, 194, '받침', '') + T(x0 + w - 6, 194, '받침', '', 'end') + T(310, Math.min(44 + px + 22, 216), s * k > 150 ? '그림 밖까지 처진다' : `${fx(s, s < 1 ? 2 : 1)}mm`, 'hot', 'middle'));
+    set('t-out', `${v.t}마이크로미터`); set('d-out', `${v.d}mm`); set('a', `${fx(s, s < 1 ? 2 : 1)}mm`); set('b', v.t === 775 ? '기준' : `${fx((775 / v.t) ** 3, (775 / v.t) ** 3 < 10 ? 1 : 0)}배 무르다`); const f = 169e9 * v.t * 1e-6 / 0.02 / 1e6; set('c', `${fx(Math.round(f / 5) * 5, 0)}MPa`);
+  });
+</script>
