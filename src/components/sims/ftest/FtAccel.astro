@@ -1,0 +1,43 @@
+---
+// 25장: 가속 번인. 같은 오븐이라도 언덕(활성화 에너지)을 얼마로 놓느냐에 따라 답이 열 배 넘게 바뀐다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="ftac-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>구운 시간을 쓴 시간으로</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>굽는 온도<output id="ftac-b-out"></output><input id="ftac-b" type="range" min="70" max="150" step="1" value="125" /></label>
+      <label>쓸 때의 온도<output id="ftac-u-out"></output><input id="ftac-u" type="range" min="25" max="105" step="1" value="55" /></label>
+      <label>굽는 시간<output id="ftac-h-out"></output><input id="ftac-h" type="range" min="1" max="336" step="1" value="168" /></label>
+      <label>고장의 언덕<output id="ftac-e-out"></output><input id="ftac-e" type="range" min="0.2" max="1.2" step="0.05" value="0.7" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="언덕의 높이에 따라 같은 번인이 몇 시간을 산 것과 같은지. 언덕이 높을수록 가파르게 늘어난다"><g id="ftac-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>빨라지는 배수</span><strong id="ftac-a"></strong></div>
+      <div><span>쓴 시간으로 치면</span><strong id="ftac-c"></strong></div>
+      <div><span>언덕이 0.1 낮다면</span><strong id="ftac-d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"표준 번인"에서 언덕을 0.7에서 0.3으로 내려 보자. <strong>한 해 반이 한 달 반이 된다.</strong> 같은 오븐, 같은 시간이다.</li>
+      <li>"AI 칩"은 쓸 때도 뜨겁다. 굽는 온도와 쓰는 온도가 가까우면 배수가 얼마 안 된다. 오래 앉히는 까닭의 하나다.</li>
+      <li>굽는 온도를 10℃ 올리는 것과 시간을 두 배로 늘리는 것을 견주어 보자.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">온도의 효과만 넣었다. 전압을 높이는 효과와 칩이 스스로 내는 열은 빠져 있다. 온도가 오르내려야 나는 고장에는 이 식을 쓸 수 없다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx } from '../quant/lib';
+  const af = (e: number, u: number, b: number) => Math.exp((e / 8.617e-5) * (1 / (u + 273.15) - 1 / (b + 273.15)));
+  const du = (h: number) => (h < 48 ? `${fx(h, 0)}시간` : h < 24 * 60 ? `${fx(h / 24, 0)}일` : h < 8760 ? `${fx(h / 730, 1)}달` : `${fx(h / 8760, h < 87600 ? 1 : 0)}년`);
+  mount('ftac', ['b', 'u', 'h', 'e'], [['표준 번인', [125, 55, 168, 0.7]], ['메모리', [125, 55, 4, 0.7]], ['AI 칩', [110, 85, 8, 0.7]]], (v, set, draw) => {
+    const Hh = (e: number) => v.h * af(e, v.u, v.b), X = (e: number) => 84 + (e - 0.2) * 440, Y = (h: number) => 206 - (Math.max(0, Math.min(6, Math.log10(Math.max(1, h)))) / 6) * 180; let g = '';
+    ([[1, '1시간'], [24, '하루'], [730, '한 달'], [8760, '1년'], [87600, '10년'], [876000, '100년']] as [number, string][]).forEach(([h, s]) => { g += L(84, Y(h), 524, Y(h)) + T(78, Y(h) + 4, s, '', 'end'); }); [0.2, 0.4, 0.6, 0.8, 1, 1.2].forEach((e) => { g += T(X(e), 224, fx(e, 1), '', 'middle'); });
+    const p: [number, number][] = []; for (let e = 0.2; e <= 1.201; e += 0.02) p.push([X(e), Y(Hh(e))]); const w = Hh(v.e);
+    g += L(84, 206, 524, 206, 'ax') + path(p, 'l2') + L(84, Y(v.h), 524, Y(v.h), 'dash') + T(530, Y(v.h) + 4, '구운 시간', '') + L(X(v.e), Y(w), X(v.e), 206, 'dash') + C(X(v.e), Y(w), 6) + T(X(v.e) + (v.e > 0.9 ? -10 : 10), Y(w) + (v.e > 0.9 ? -10 : 18), du(w), 'hot', v.e > 0.9 ? 'end' : 'start') + T(304, 244, '고장의 언덕(전자볼트)', 'b', 'middle') + T(84, 16, '쓴 시간으로 치면', 'b'); draw(g);
+    set('b-out', `${v.b}℃`); set('u-out', `${v.u}℃`); set('h-out', v.h < 48 ? `${v.h}시간` : `${fx(v.h / 24, 1)}일`); set('e-out', `${fx(v.e, 2)}`); const a = af(v.e, v.u, v.b); set('a', v.b <= v.u ? '빨라지지 않는다' : `${fx(a, a < 10 ? 1 : 0)}배`); set('c', du(w)); set('d', du(Hh(v.e - 0.1)));
+  });
+</script>

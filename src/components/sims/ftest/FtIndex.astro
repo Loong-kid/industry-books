@@ -1,0 +1,43 @@
+---
+// 11장: 터릿과 집어 옮기는 기계와 메모리 핸들러. 재는 시간이 길어지면 이기는 기계가 바뀐다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="ftix-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>어느 핸들러가 많이 재나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>칩 하나를 재는 시간<output id="ftix-t-out"></output><input id="ftix-t" type="range" min="-1.5" max="3" step="0.02" value="-1" /></label>
+      <label>집어 옮기는 기계가 함께 앉히는 수<output id="ftix-n-out"></output><input id="ftix-n" type="range" min="1" max="32" step="1" value="16" /></label>
+      <label>집어 옮기는 기계가 바꾸는 시간<output id="ftix-h-out"></output><input id="ftix-h" type="range" min="0.2" max="10" step="0.1" value="0.5" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 270" role="img" aria-label="재는 시간에 따른 세 핸들러의 시간당 처리량. 아주 짧으면 터릿, 조금 길면 집어 옮기는 기계, 길면 512개짜리가 앞선다"><g id="ftix-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>터릿</span><strong id="ftix-a"></strong></div>
+      <div><span>집어 옮기는 기계</span><strong id="ftix-b"></strong></div>
+      <div><span>512개짜리</span><strong id="ftix-c"></strong></div>
+      <div><span>집어 옮기는 기계를 붙드는 벽</span><strong id="ftix-d"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"전원 칩"에서 시간을 조금씩 늘려 보자. <strong>0.17초</strong>쯤에서 터릿과 집어 옮기는 기계의 순서가 바뀐다.</li>
+      <li>"두뇌 칩"에서 함께 앉히는 수를 두 배로 올려 보자. 재는 수도 두 배가 된다. "전원 칩"에서 같은 일을 하면 거의 그대로다.</li>
+      <li>"AI 칩"에서 바꾸는 시간을 0.5초에서 10초로 늘려 보자. 재는 수가 거의 줄지 않는다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">터릿은 한 자리에서 재고 걸음마다 0.072초, 집어 옮기는 기계의 손은 많아야 한 시간에 1만 5천 개, 512개짜리는 바꾸는 데 44초로 놓았다. 512개짜리는 단자가 적은 메모리에만 쓸 수 있어 다른 칩에서는 견줄 뜻이 없다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx } from '../quant/lib';
+  const tm = (t: number) => (t < 1 ? `${fx(t, 2)}초` : t < 60 ? `${fx(t, t < 10 ? 1 : 0)}초` : `${fx(t / 60, 1)}분`), ct = (n: number) => `${fx(n >= 1000 ? Math.round(n / 100) * 100 : n, n < 10 ? 1 : 0)}개`;
+  mount('ftix', ['t', 'n', 'h'], [['전원 칩', [-1, 16, 0.5]], ['두뇌 칩', [1.66, 8, 0.5]], ['AI 칩', [2.78, 2, 0.5]]], (v, set, draw) => {
+    const t = 10 ** v.t, A = (x: number) => 3600 / (x + 0.072), raw = (x: number) => (3600 * v.n) / (x + v.h), B = (x: number) => Math.min(15000, raw(x)), D = (x: number) => (3600 * 512) / (x + 44);
+    const X = (l: number) => 84 + ((l + 1.5) / 4.5) * 440, Y = (n: number) => 210 - (Math.log10(Math.max(1, n)) / 5) * 180; let g = '';
+    [1, 10, 100, 1000, 10000, 100000].forEach((n) => { g += L(84, Y(n), 524, Y(n)) + T(78, Y(n) + 4, n >= 10000 ? `${n / 10000}만` : fx(n, 0), '', 'end'); }); ([[-1, '0.1초'], [0, '1초'], [1, '10초'], [1.778, '1분'], [2.778, '10분']] as [number, string][]).forEach(([l, s]) => { g += T(X(l), 230, s, '', 'middle'); });
+    const c = (f: (x: number) => number) => { const p: [number, number][] = []; for (let l = -1.5; l <= 3.001; l += 0.02) p.push([X(l), Y(f(10 ** l))]); return p; };
+    g += path(c(D), 'dash') + path(c(A), 'l') + path(c(B), 'l2') + L(X(v.t), 24, X(v.t), 210, 'ax') + C(X(v.t), Y(A(t)), 5, 'dot2') + C(X(v.t), Y(B(t)), 5) + T(530, Y(A(1000)) + 4, '터릿', 'acc') + T(530, Y(B(1000)) + 4 - (v.n < 3 ? 6 : 0), '집어 옮기기', 'hot') + T(530, Y(D(1000)) + 4, '512개짜리', '') + T(84, 16, '한 시간에 재는 칩', 'b') + T(304, 258, '재는 시간', 'b', 'middle'); draw(g);
+    set('t-out', tm(t)); set('n-out', `${v.n}개`); set('h-out', `${fx(v.h, 1)}초`); set('a', ct(A(t))); set('b', ct(B(t))); set('c', ct(D(t))); set('d', raw(t) > 15000 ? '손의 최고 속도' : '시험 자리의 수');
+  });
+</script>
