@@ -1,0 +1,86 @@
+---
+// 5장: 진짜 LDPC. 데이터 1,024비트(32x32 그림) + 검산 비트 512개. 검산 한 줄이 8비트를 본다. min-sum(0.75), 줄마다 바로 반영.
+---
+<div class="sim" id="wll-sim">
+  <div class="sim-head"><span class="tag">시뮬레이터</span><h4>검산 512줄이 그림을 되살린다</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>잡음에 뒤집힌 비트<output id="wll-p-out"></output><input id="wll-p" type="range" min="1" max="12" step="0.5" value="7" /></label>
+      <label>짐작을 주고받은 횟수<output id="wll-k-out"></output><input id="wll-k" type="range" min="0" max="20" step="1" value="0" /></label>
+    </div>
+    <svg viewBox="0 0 360 344" role="img" aria-labelledby="wll-msg"><g id="wll-g"></g></svg>
+    <div class="sim-out">
+      <div><span>틀린 비트(1,024개 가운데)</span><strong id="wll-e"></strong></div>
+      <div><span>맞지 않는 검산(512줄 가운데)</span><strong id="wll-c"></strong></div>
+    </div>
+    <p id="wll-msg" class="wl-msg" aria-live="polite"></p>
+    <ol class="sim-try">
+      <li>7%에서 횟수를 하나씩 올려 보자. 얼룩이 한 바퀴마다 줄다가 사라진다.</li>
+      <li>횟수를 20에 두고 잡음을 천천히 올려 보자. 8%까지는 말끔히 고치다가 8.5%부터는 끝내 풀지 못한다. 3장의 천장이 가까이 있다는 표시다.</li>
+      <li>받는 쪽은 무엇이 틀렸는지 모른다. 아는 것은 맞지 않는 검산의 수뿐이다. 그것이 0이 되면 멈춘다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">실제로 부호를 만들고 푼 결과다. 그림 1,024비트에 검산 비트 512개를 붙였고, 검산 한 줄은 비트 여덟 개(첫 줄만 일곱)를 본다. 검산 회로는 가장 약한 짐작을 0.75배 해서 돌려준다. 잡음의 모양은 하나로 고정했다. 다른 잡음이면 무너지는 자리가 조금 달라진다. 5G의 부호는 훨씬 길고 줄마다 보는 비트의 수도 다르다.</p>
+</div>
+<style is:global>
+  #wll-sim svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+  #wll-sim svg text { font: 12px var(--sans); fill: var(--ink-2); }
+  #wll-sim svg text.b { font-weight: 700; fill: var(--ink); }
+  .sim .wl-msg { margin: 0; font-size: .95rem; font-weight: 600; min-height: 3.2em; }
+</style>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('wll-sim')) {
+    const K = 1024, M = 512, N = K + M, IT = 20; let s = 4242; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    // 검산표: 데이터 비트마다 검산 셋, 검산마다 데이터 여섯 + 검산 비트 둘(계단)
+    const H: number[][] = Array.from({ length: M }, () => []);
+    for (let t = 0; t < 200; t++) {
+      H.forEach((r) => (r.length = 0)); const cap = new Array(M).fill(6), pair = new Set<number>(); let ok = true;
+      for (let c = 0; c < K && ok; c++) {
+        let pick: number[] | null = null;
+        for (let tr = 0; tr < 400 && !pick; tr++) {
+          const a: number[] = []; for (let q = 0; q < 2000 && a.length < 3; q++) { const r = Math.floor(R() * M); if (cap[r] > 0 && !a.includes(r)) a.push(r); }
+          if (a.length < 3) continue; a.sort((x, y) => x - y); if (a[1] - a[0] < 2 || a[2] - a[1] < 2) continue;
+          const ps = [a[0] * M + a[1], a[0] * M + a[2], a[1] * M + a[2]]; if (tr < 350 && ps.some((p) => pair.has(p))) continue; ps.forEach((p) => pair.add(p)); pick = a;
+        }
+        if (pick) pick.forEach((r) => { H[r].push(c); cap[r]--; }); else ok = false;
+      }
+      if (ok) break;
+    }
+    // 그림: 안테나에서 퍼지는 전파
+    const x: number[] = new Array(N).fill(0);
+    for (let y = 0; y < 32; y++) for (let c = 0; c < 32; c++) { const dx = c - 15.5, dy = 26 - y, r = Math.hypot(dx, dy), up = dy >= Math.abs(dx) * .75; if (r < 2.7 || (up && ((r > 6.4 && r < 9.2) || (r > 12.8 && r < 15.6) || (r > 19.2 && r < 22)))) x[y * 32 + c] = 1; }
+    let acc = 0; H.forEach((r, i) => { r.forEach((c) => (acc ^= x[c])); x[K + i] = acc; }); H.forEach((r, i) => { r.push(K + i); if (i) r.push(K + i - 1); });
+    s = 90210; const z = Array.from({ length: N }, () => Math.sqrt(-2 * Math.log(R())) * Math.cos(2 * Math.PI * R()));
+    // 뒤집힐 비율에 맞춰 잡음의 크기를 정한다
+    const srt = z.slice(0, K).sort((a, b) => a - b);
+    type St = { b: Uint8Array; e: number; c: number };
+    const cache = new Map<number, St[]>();
+    const solve = (p: number): St[] => {
+      if (cache.has(p)) return cache.get(p)!;
+      const n = Math.round(K * p / 100), sig = -2 / (srt[n - 1] + srt[n]), post = z.map((v, i) => ((1 - 2 * x[i]) * (1 + sig * v)) * 2 / sig / sig), msg = H.map((r) => new Float64Array(r.length)), out: St[] = [];
+      const snap = () => { const b = Uint8Array.from(post, (v) => (v < 0 ? 1 : 0)); let e = 0; for (let i = 0; i < K; i++) if (b[i] !== x[i]) e++; out.push({ b, e, c: H.filter((r) => r.reduce((q, c) => q ^ b[c], 0)).length }); };
+      snap();
+      for (let k = 0; k < IT; k++) {
+        if (!out[out.length - 1].c) { out.push(out[out.length - 1]); continue; }
+        H.forEach((r, i) => { const m = msg[i], v = r.map((c, j) => post[c] - m[j]); let sg = 1, a = 1e9, b = 1e9, at = -1; v.forEach((q, j) => { if (q < 0) sg = -sg; const w = Math.abs(q); if (w < a) { b = a; a = w; at = j; } else if (w < b) b = w; }); v.forEach((q, j) => { m[j] = .75 * (j === at ? b : a) * (q < 0 ? -sg : sg); post[r[j]] = q + m[j]; }); });
+        snap();
+      }
+      cache.set(p, out); return out;
+    };
+    const p = inp('wll-p'), k = inp('wll-k'), g = $('wll-g'), put = (t: string, a: Record<string, string | number>, q?: string) => g.appendChild(el(t, a, q));
+    const pic = (b: Uint8Array, X: number, t: string) => { put('text', { x: X, y: 13, class: 'b' }, t); put('rect', { x: X, y: 20, width: 168, height: 168, fill: 'var(--bg)', stroke: 'var(--line)' }); let d = ''; for (let i = 0; i < K; i++) if (b[i]) d += `M${(X + 4 + (i % 32) * 5).toFixed(0)} ${24 + Math.floor(i / 32) * 5}h5v5h-5z`; put('path', { d, fill: 'var(--ink)', 'shape-rendering': 'crispEdges' }); };
+    const upd = () => {
+      const P = +p.value, n = +k.value, r = solve(P), q = r[n], done = r.findIndex((v) => !v.c); g.innerHTML = '';
+      pic(r[0].b, 6, '받은 그대로'); pic(q.b, 186, n ? `${n}번 주고받은 뒤` : '아직 고치기 전');
+      const top = Math.max(20, Math.ceil(r[0].e / 20) * 20), hi = Math.max(top, ...r.map((v) => v.e)), X = (i: number) => 40 + i / IT * 306, Y = (v: number) => 316 - v / hi * 86;
+      put('text', { x: 6, y: 216, class: 'b' }, '주고받을 때마다 남은 틀린 비트'); [0, hi].forEach((v) => { put('line', { x1: 40, x2: 346, y1: Y(v), y2: Y(v), stroke: 'var(--line)' }); put('text', { x: 34, y: Y(v) + 4, 'text-anchor': 'end' }, num(v)); });
+      [0, 5, 10, 15, 20].forEach((i) => put('text', { x: X(i), y: 336, 'text-anchor': 'middle' }, `${i}번`));
+      put('path', { d: r.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v.e).toFixed(1)}`).join(''), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.4, 'stroke-linejoin': 'round' });
+      put('circle', { cx: X(n), cy: Y(q.e), r: 6, fill: 'var(--qday)', stroke: 'var(--surface)', 'stroke-width': 2 });
+      $('wll-p-out').textContent = `${P}%`; $('wll-k-out').textContent = `${n}번`; $('wll-e').textContent = q.e ? `${num(q.e)}개` : '없음'; $('wll-c').textContent = q.c ? `${num(q.c)}줄` : '없음';
+      $('wll-msg').textContent = !q.c ? `검산 512줄이 모두 맞았다. ${done}번 만에 그림이 돌아왔다. 받는 쪽은 여기서 멈춘다.` : n === IT ? `${IT}번을 주고받아도 ${q.c}줄이 맞지 않는다. 포기하고 다시 보내 달라고 한다.` : n ? `아직 ${q.c}줄이 맞지 않는다. 더 주고받는다.` : `검산 ${q.c}줄이 맞지 않는다. 어디가 틀렸는지는 아직 모른다.`;
+    };
+    [p, k].forEach((i) => i.addEventListener('input', upd)); upd();
+  }
+</script>

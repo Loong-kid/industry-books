@@ -1,0 +1,58 @@
+---
+// 7장: AM 라디오. 안쪽 파도 = 방송 + 중간 주파수. 그림자 = 방송 + 2 x 중간 주파수. 앞 체는 Q=30 인 공진 회로 하나.
+---
+<div class="sim" id="wlh-sim">
+  <div class="sim-head"><span class="tag">시뮬레이터</span><h4>다이얼을 돌리면 무엇이 옮겨 오나</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>듣고 싶은 방송(다이얼)<output id="wlh-f-out"></output><input id="wlh-f" type="range" min="0" max="15" step="1" value="2" /></label>
+      <label>옮겨 놓을 낮은 자리<output></output><select id="wlh-i" class="geo-sel"><option value="45">45kHz(1924년의 첫 제품)</option><option value="455" selected>455kHz(뒤에 굳어진 표준)</option></select></label>
+      <label>섞기 전에 거르는 무딘 체<output></output><select id="wlh-q" class="geo-sel"><option value="0" selected>없음</option><option value="1">있음(다이얼을 따라 움직임)</option></select></label>
+    </div>
+    <svg viewBox="0 0 360 306" role="img" aria-labelledby="wlh-msg"><defs><pattern id="wlh-h" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="var(--qday-soft)" /><line x1="0" y1="0" x2="0" y2="4" stroke="var(--qday)" stroke-width="2.2" /></pattern></defs><g id="wlh-g"></g></svg>
+    <div class="sim-out">
+      <div><span>안쪽 파도</span><strong id="wlh-l"></strong></div>
+      <div><span>그림자 자리</span><strong id="wlh-m"></strong></div>
+      <div><span>내 방송에 견준 그림자의 세기</span><strong id="wlh-r"></strong></div>
+    </div>
+    <p id="wlh-msg" class="wl-msg" aria-live="polite"></p>
+    <ol class="sim-try">
+      <li>다이얼을 돌려 보자. 아래 그림에서 좁은 체는 꼼짝하지 않고, 방송들이 통째로 밀려와 고른 방송만 체에 들어온다.</li>
+      <li>640kHz로 돌아와 빗금 막대를 보자. 1,550kHz 방송도 같은 자리로 내려왔다. 좁은 체로는 가를 수 없다.</li>
+      <li>무딘 체를 켜 보자. 그림자가 거의 사라진다. 이제 낮은 자리를 45kHz로 바꿔 보자. 그림자가 바로 옆이라 무딘 체로는 다 막지 못한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모델. 방송 열여섯 곳과 그 세기는 꾸며 낸 것이다. 무딘 체는 코일과 축전기로 된 공진 회로 하나(Q = 30)로, 좁은 체는 위아래 5kHz만 통과시키는 이상적인 것으로 놓았다. 섞을 때 나오는 합의 주파수는 좁은 체에 걸리므로 그리지 않았다.</p>
+</div>
+<style is:global>
+  #wlh-sim svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+  #wlh-sim svg text { font: 12px var(--sans); fill: var(--ink-2); }
+  #wlh-sim svg text.b { font-weight: 700; fill: var(--ink); }
+  .sim .wl-msg { margin: 0; font-size: .95rem; font-weight: 600; min-height: 3.2em; }
+</style>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('wlh-sim')) {
+    const F = [540, 600, 640, 690, 730, 780, 860, 950, 1030, 1120, 1210, 1300, 1390, 1450, 1510, 1550], A = [.6, .8, .5, .7, .9, .5, .6, .9, .7, 1, .6, .8, .5, .9, .6, .8];
+    const f = inp('wlh-f'), i = $('wlh-i') as unknown as HTMLSelectElement, q = $('wlh-q') as unknown as HTMLSelectElement, g = $('wlh-g'), put = (t: string, a: Record<string, string | number>, s?: string) => g.appendChild(el(t, a, s));
+    const upd = () => {
+      const n = +f.value, f0 = F[n], IF = +i.value, lo = f0 + IF, im = f0 + 2 * IF, soft = q.value === '1', pre = (v: number) => soft ? 1 / Math.hypot(1, 30 * (v / f0 - f0 / v)) : 1, at = F.indexOf(im), ratio = at < 0 ? 0 : A[at] * pre(im) / A[n]; g.innerHTML = '';
+      const X = (v: number) => 14 + (v - 450) / 1650 * 332, Z = (v: number) => 14 + v / 1650 * 332, kind = (k: number) => k === n ? 'var(--accent)' : k === at ? 'url(#wlh-h)' : 'var(--ink-3)', st = (k: number) => k === at ? 'var(--qday)' : 'none';
+      put('text', { x: 14, y: 14, class: 'b' }, soft ? '안테나에 온 방송(점선 = 무딘 체가 통과시키는 만큼)' : '안테나에 온 방송'); put('line', { x1: 14, x2: 346, y1: 100, y2: 100, stroke: 'var(--ink-3)' });
+      F.forEach((v, k) => { const h = A[k] * 62, p = h * pre(v); if (soft) put('rect', { x: X(v) - 3, y: 100 - h, width: 6, height: h, fill: 'none', stroke: 'var(--line)' }); put('rect', { x: X(v) - 3, y: 100 - p, width: 6, height: Math.max(p, .5), fill: kind(k), stroke: st(k) }); });
+      if (soft) { let d = ''; for (let v = 450; v <= 2100; v += 5) d += `${d ? 'L' : 'M'}${X(v).toFixed(1)} ${(100 - 66 * pre(v)).toFixed(1)}`; put('path', { d, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }); }
+      put('line', { x1: X(lo), x2: X(lo), y1: 28, y2: 106, stroke: 'var(--ink)', 'stroke-width': 1.8, 'stroke-dasharray': '6 3' });
+      const lab = (v: number, y: number, t: string, c = '') => { const w = t.length * 5.5; put('text', { x: Math.max(14 + w, Math.min(346 - w, X(v))), y, 'text-anchor': 'middle', class: c }, t); };
+      lab(f0, 116, `${num(f0)}`, 'b'); lab(lo, IF < 100 ? 130 : 116, `안쪽 파도 ${num(lo)}`); if (at >= 0) lab(im, IF < 100 ? 144 : 130, `그림자 ${num(im)}`, 'b');
+      put('path', { d: 'M180 150v14m-5 -5l5 6l5 -6', fill: 'none', stroke: 'var(--ink-3)', 'stroke-width': 2 }); put('text', { x: 194, y: 162 }, '안쪽 파도와 섞는다');
+      put('text', { x: 14, y: 188, class: 'b' }, '섞은 뒤: 저마다 안쪽 파도와의 차이로 옮겨 온다'); put('line', { x1: 14, x2: 346, y1: 278, y2: 278, stroke: 'var(--ink-3)' });
+      put('rect', { x: Z(IF) - 5.5, y: 200, width: 11, height: 78, fill: 'var(--accent-soft)', stroke: 'var(--accent)' });
+      F.forEach((v, k) => { if (k === n || k === at) return; const p = A[k] * 62 * pre(v); put('rect', { x: Z(Math.abs(v - lo)) - 1.5, y: 278 - p, width: 3, height: p, fill: 'var(--ink-3)', opacity: .55 }); });
+      put('rect', { x: Z(IF) - 4.5, y: 278 - A[n] * 62, width: at < 0 ? 9 : 4.2, height: A[n] * 62, fill: 'var(--accent)' }); if (at >= 0) { const p = A[at] * 62 * pre(im); put('rect', { x: Z(IF) + .5, y: 278 - p, width: 4, height: Math.max(p, .5), fill: 'url(#wlh-h)', stroke: 'var(--qday)' }); }
+      put('text', { x: Math.max(48, Z(IF)), y: 296, 'text-anchor': 'middle', class: 'b' }, `좁은 체 ${IF}`); put('text', { x: 346, y: 296, 'text-anchor': 'end' }, '1,650kHz');
+      const pc = ratio * 100; $('wlh-f-out').textContent = `${num(f0)}kHz`; $('wlh-l').textContent = `${num(lo)}kHz`; $('wlh-m').textContent = `${num(im)}kHz`; $('wlh-r').textContent = at < 0 ? '방송 없음' : `${num(pc, pc < 10 ? 1 : 0)}%`;
+      $('wlh-msg').textContent = at < 0 ? `${num(f0)}kHz 방송만 좁은 체에 들어왔다. 그림자 자리에는 마침 방송이 없다.` : pc < 5 ? `그림자 방송이 ${num(pc, 1)}%로 줄었다. 거의 들리지 않는다.` : pc < 50 ? `그림자 방송이 ${num(pc)}% 세기로 남아 뒤에서 웅얼거린다.` : `${num(f0)}kHz와 ${num(im)}kHz 방송이 같은 자리에 겹쳤다. 두 방송이 함께 들린다.`;
+    };
+    f.addEventListener('input', upd); [i, q].forEach((e) => e.addEventListener('change', upd)); upd();
+  }
+</script>

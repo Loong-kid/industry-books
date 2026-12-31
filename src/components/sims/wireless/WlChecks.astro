@@ -1,0 +1,27 @@
+---
+// 5장 그림: 비트 여섯과 검산 셋. 1·2·5번이 지워졌다. 검산 하나에 물음표가 하나면 풀린다.
+const bits = ['?', '?', '1', '1', '?', '0'], X = (i: number) => 40 + i * 56;
+const ck = [{ n: '가', on: [0, 1, 3], x: 68 }, { n: '나', on: [1, 2, 4], x: 180 }, { n: '다', on: [0, 2, 5], x: 292 }];
+const dash = ['', '7 4', '2 3'];
+---
+<figure class="wlc">
+  <svg viewBox="0 0 360 210" role="img" aria-label="위에 비트 여섯, 아래에 검산 셋. 검산 가는 1 · 2 · 4번, 나는 2 · 3 · 5번, 다는 1 · 3 · 6번 비트를 본다. 1 · 2 · 5번이 지워져 물음표다">
+    {ck.map((c, j) => c.on.map((i) => <line x1={X(i)} y1="62" x2={c.x} y2="146" stroke-dasharray={dash[j]} class="ln" />))}
+    {bits.map((b, i) => <g><text x={X(i)} y="18" text-anchor="middle">{i + 1}번</text><circle cx={X(i)} cy="44" r="18" class={b === '?' ? 'q' : 'k'} /><text x={X(i)} y="50" text-anchor="middle" class={b === '?' ? 'v' : 'v on'}>{b}</text></g>)}
+    {ck.map((c) => <g><rect x={c.x - 48} y="146" width="96" height="48" rx="6" class="bx" /><text x={c.x} y="166" text-anchor="middle" class="b">검산 {c.n}</text><text x={c.x} y="184" text-anchor="middle">1이 짝수 개</text></g>)}
+  </svg>
+  <figcaption>비트 여섯(위)과 검산 셋(아래). 선은 검산이 어느 비트를 보는지다. 물음표는 잡음에 지워진 비트다.</figcaption>
+</figure>
+<style>
+  .wlc { margin: 2rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .wlc svg { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; }
+  .wlc text { font: 12px var(--sans); fill: var(--ink-2); }
+  .wlc text.b { font-weight: 700; fill: var(--ink); }
+  .wlc text.v { font-size: 17px; font-weight: 700; fill: var(--ink); }
+  .wlc text.on { fill: var(--bg); }
+  .wlc .ln { stroke: var(--ink-3); stroke-width: 1.6; }
+  .wlc .k { fill: var(--accent); }
+  .wlc .q { fill: var(--surface); stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 3; }
+  .wlc .bx { fill: var(--accent-soft); stroke: var(--accent); }
+  .wlc figcaption { margin-top: .7rem; font-size: .85rem; color: var(--ink-2); }
+</style>
