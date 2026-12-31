@@ -128,6 +128,8 @@ asOf: 2026-12-01         # 본문 숫자의 기준일 (숫자가 있으면 필�
 - 만든 이, 원본 주소, 라이선스, 고친 내용(크기만 줄임 등)을 빠짐없이 적는다.
 - 긴 변 1,000픽셀 안팎, 한 장 250KB 아래.
 
+네트워크 부품(트랜시버 · 케이블) 사진은 `src/data/net-photos.json` 과 `public/photos/net/*.webp`, 본문에는 `<ChipPhoto data="net" name="module" />`. CPO · AEC · 트랜시버용 DSP는 자유 이용 사진을 찾지 못해 그림과 기사 링크로 대신했다(2026-12-31).
+
 ## 게임기 사진과 시연 영상 (게임 책)
 
 - 사진: 자료 `src/data/game-photos.json`, 그림 `public/photos/games/*.webp`, 본문 `<GamePhoto name="nes" />`. 두 장을 나란히 놓으려면 `<div class="photo-pair">`로 감싼다. 규칙은 칩 사진과 같다.

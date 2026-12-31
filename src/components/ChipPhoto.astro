@@ -1,14 +1,16 @@
 ---
-// 실물 사진 한 장(본문용). 칩은 chip-photos.json과 public/photos/chips/, 보석은 gem-photos.json과 public/photos/gems/, 게임기는 game-photos.json과 public/photos/games/. 표의 상세 창(SpecTable)도 같은 자료를 쓴다.
+// 실물 사진 한 장(본문용). 칩은 chip-photos.json과 public/photos/chips/, 보석은 gem-photos.json과 public/photos/gems/, 게임기는 game-photos.json과 public/photos/games/, 네트워크 부품은 net-photos.json과 public/photos/net/. 표의 상세 창(SpecTable)도 같은 자료를 쓴다.
 import chipPhotos from '../data/chip-photos.json';
 import gemPhotos from '../data/gem-photos.json';
 import gamePhotos from '../data/game-photos.json';
-const photos = { ...chipPhotos, gems: gemPhotos, games: Object.fromEntries(Object.entries(gamePhotos).map(([k, v]) => [k, [v]])) };
-interface Props { data: 'cpu' | 'gpu' | 'gpuai' | 'dram' | 'hbm' | 'gems' | 'games'; name: string; n?: number }
+import netPhotos from '../data/net-photos.json';
+const one = (o: object) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, [v]]));
+const photos = { ...chipPhotos, gems: gemPhotos, games: one(gamePhotos), net: one(netPhotos) };
+interface Props { data: 'cpu' | 'gpu' | 'gpuai' | 'dram' | 'hbm' | 'gems' | 'games' | 'net'; name: string; n?: number }
 const { data, name, n = 0 } = Astro.props;
 const p = (photos as Record<string, Record<string, any[]>>)[data]?.[name]?.[n];
 if (!p) throw new Error(`사진이 없다: ${data} / ${name} / ${n}`);
-const dir = `${import.meta.env.BASE_URL}photos/${data === 'gems' || data === 'games' ? data : 'chips'}/`;
+const dir = `${import.meta.env.BASE_URL}photos/${['gems', 'games', 'net'].includes(data) ? data : 'chips'}/`;
 ---
 <figure class="chip-photo">
   <a class="chip-zoom" href={`${dir}${p.f}`} target="_blank" rel="noopener" title="크게 보기"><img src={`${dir}${p.f}`} width={p.w} height={p.h} alt={p.alt} loading="lazy" decoding="async" /></a>
