@@ -1,0 +1,44 @@
+---
+// 4장: 칩의 가장자리에서 기판과 어긋나는 거리. 오븐과 칩만 데우기를 돌기 간격 위에 겹쳐 본다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="tcsp-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>칩의 끝에서 얼마나 어긋날까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>칩의 한 변<output id="tcsp-l-out"></output><input id="tcsp-l" type="range" min="5" max="60" step="1" value="10" /></label>
+      <label>기판의 온도<output id="tcsp-t-out"></output><input id="tcsp-t" type="range" min="50" max="217" step="1" value="100" /></label>
+      <label>돌기의 간격<output id="tcsp-p-out"></output><input id="tcsp-p" type="range" min="20" max="200" step="5" value="150" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 230" role="img" aria-label="칩 끝의 돌기가 아래 단자에서 벗어난 거리를 오븐과 칩만 데울 때로 견준다"><g id="tcsp-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>오븐에서 어긋나는 거리</span><strong id="tcsp-a"></strong></div>
+      <div><span>칩만 데울 때</span><strong id="tcsp-b"></strong></div>
+      <div><span>돌기 간격에 견주면</span><strong id="tcsp-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"작은 옛 칩"에서는 오븐이어도 돌기가 단자 위에 있다. "큰 AI 칩"을 누르면 오븐의 돌기가 <strong>단자를 벗어난다.</strong></li>
+      <li>기판의 온도를 217까지 올려 보자. 칩만 데우는 뜻이 사라져 두 줄이 같아진다.</li>
+      <li>기판의 온도를 50쯤으로 내려 보자. 아랫줄의 돌기가 0에 가까워졌다가 <strong>반대쪽으로</strong> 어긋난다. 차갑게 둘수록 좋은 것은 아니다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">1℃에 규소는 100만분의 2.6, 기판은 100만분의 15씩 늘어난다고 보았다. 땜납은 217℃에서 굳고 방 온도는 25℃다. 실제로는 판이 휘고 땜납이 늘어나 일부를 받아 내므로 이만큼 벌어지지는 않는다.</p>
+</div>
+<script>
+  import { mount, T, L, R, fx } from '../quant/lib';
+  mount('tcsp', ['l', 't', 'p'], [['작은 옛 칩', [8, 100, 200]], ['스마트폰 칩', [10, 100, 50]], ['노트북 칩', [20, 100, 90]], ['큰 AI 칩', [55, 100, 45]]], (v, set, draw) => {
+    const half = v.l * 500, a = (15 - 2.6) * 1e-6 * 192 * half, b = (15 * (v.t - 25) - 2.6 * 192) * 1e-6 * half;
+    const k = 150 / v.p, row = (y: number, d: number, name: string, c: string) => {
+      let s = T(16, y + 4, name, 'b');
+      for (let i = 0; i < 3; i++) s += R(200 + i * 150 - 30, y + 22, 60, 10, 'dim') + R(200 + i * 150 - 22 + d * k, y - 14, 44, 34, c);
+      return s;
+    };
+    const w = (x: number) => Math.max(-130, Math.min(130, x));
+    draw(row(58, w(a), '오븐', Math.abs(a) > v.p * 0.35 ? 'hotb' : 'key') + row(154, w(b), '칩만 데움', Math.abs(b) > v.p * 0.35 ? 'hotb' : 'key') + L(200, 104, 350, 104, 'ax') + T(275, 118, `간격 ${v.p}µm`, '', 'middle') + T(350, 216, '칩 끝의 돌기 셋과 아래 단자', 'b', 'middle'));
+    set('l-out', `${v.l}mm`); set('t-out', `${v.t}℃`); set('p-out', `${v.p}µm`); set('a', `${fx(a, 1)}µm`); set('b', `${fx(Math.abs(b), 1)}µm`); set('c', `${Math.round((a / v.p) * 100)}% · ${Math.round((Math.abs(b) / v.p) * 100)}%`);
+  });
+</script>

@@ -1,0 +1,40 @@
+---
+// 22장: 두 배 빠른 기계와 실수가 절반인 기계 가운데 무엇이 더 아끼는지, 칩값과 층수에 따라 답이 뒤집히는 것을 본다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="tclo-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>빠른 기계와 정확한 기계 가운데 무엇을 살까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>쌓는 층<output id="tclo-n-out"></output><input id="tclo-n" type="range" min="1" max="20" step="1" value="12" /></label>
+      <label>칩 한 장의 값<output id="tclo-c-out"></output><input id="tclo-c" type="range" min="5" max="400" step="5" value="200" /></label>
+      <label>1,000번에 실수<output id="tclo-p-out"></output><input id="tclo-p" type="range" min="1" max="100" step="1" value="20" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 210" role="img" aria-label="더미 하나에서 두 배 빠른 기계와 실수가 절반인 기계가 아끼는 돈"><g id="tclo-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>다 성공한 더미</span><strong id="tclo-y"></strong></div>
+      <div><span>더미 하나에 버리는 값</span><strong id="tclo-w"></strong></div>
+      <div><span>살 기계</span><strong id="tclo-g"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"싼 칩 넉 장"에서는 빠른 기계가 이긴다. "HBM 열두 장"을 누르면 <strong>답이 뒤집힌다.</strong> 기계는 그대로인데 붙이는 것이 비싸졌다.</li>
+      <li>"HBM 열두 장"에서 층을 하나씩 늘려 보자. 빠른 기계의 이득은 층에 비례해 늘고, 정확한 기계의 이득은 그보다 빨리 는다.</li>
+      <li>"HBM 열두 장"에서 실수를 1,000번에 0.5번 아래로 줄여 보자. 충분히 정확해진 뒤에는 다시 속도가 값을 정한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">기계 몫은 한 장에 176원, 필름은 100원으로 놓았다. 다 쌓은 뒤에야 불량을 알고 더미째 버린다고 보았다. 층마다 바로 알아채면 버리는 값이 이보다 적다. 이 책의 어림이다.</p>
+</div>
+<script>
+  import { mount, T, R, fx } from '../quant/lib';
+  const cost = (n: number, c: number, p: number, b: number) => (n * (c + b)) / (1 - p) ** n;
+  const won = (x: number) => `${(Math.round(x / 10) * 10).toLocaleString()}원`;
+  mount('tclo', ['n', 'c', 'p'], [['싼 칩 넉 장', [4, 20, 20]], ['HBM 여덟 장', [8, 200, 20]], ['HBM 열두 장', [12, 200, 20]], ['HBM 열여섯 장', [16, 200, 20]]], (v, set, draw) => {
+    const c = v.c * 100, p = v.p / 10000, now = cost(v.n, c, p, 276), fast = now - cost(v.n, c, p, 188), fine = now - cost(v.n, c, p / 2, 276), top = Math.max(fast, fine, 1), q = 330 / top;
+    draw(T(150, 30, '더미 하나에서 아끼는 돈', 'b') + T(140, 78, '두 배 빠른 기계', 'b', 'end') + R(150, 56, Math.max(2, fast * q), 34, fast >= fine ? 'key' : 'dim') + T(160 + fast * q, 79, won(fast), 'big') + T(140, 142, '실수가 절반인 기계', 'b', 'end') + R(150, 120, Math.max(2, fine * q), 34, fine > fast ? 'key' : 'dim') + T(160 + fine * q, 143, won(fine), 'big') + T(320, 192, fine > fast ? `정확한 쪽이 ${fx(fine / fast, 1)}배 더 아낀다` : `빠른 쪽이 ${fx(fast / fine, 1)}배 더 아낀다`, 'acc', 'middle'));
+    set('n-out', `${v.n}장`); set('c-out', `${c.toLocaleString()}원`); set('p-out', `${fx(v.p / 10, 1)}번`); set('y', `${fx((1 - p) ** v.n * 100, 1)}%`); set('w', won(now - v.n * (c + 276))); set('g', fine > fast ? '정확한 기계' : '빠른 기계');
+  });
+</script>

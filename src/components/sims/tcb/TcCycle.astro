@@ -1,0 +1,40 @@
+---
+// 15장: 모터, 히터, 넘겨받는 온도 가운데 무엇을 고치면 한 시간에 붙이는 수가 가장 느는지 본다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="tccy-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>무엇을 고치면 가장 빨라질까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>넘겨받는 온도<output id="tccy-t-out"></output><input id="tccy-t" type="range" min="50" max="200" step="5" value="80" /></label>
+      <label>1초에 데우는 온도<output id="tccy-r-out"></output><input id="tccy-r" type="range" min="100" max="500" step="10" value="350" /></label>
+      <label>움직이는 시간<output id="tccy-m-out"></output><input id="tccy-m" type="range" min="8" max="24" step="1" value="17" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 230" role="img" aria-label="한 칩을 붙이는 동안의 머리 온도 곡선"><g id="tccy-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>식히는 시간</span><strong id="tccy-c"></strong></div>
+      <div><span>한 바퀴</span><strong id="tccy-s"></strong></div>
+      <div><span>머리 둘이 한 시간에</span><strong id="tccy-n"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"처음 기계"에서 "빠른 히터"와 "빠른 모터"를 차례로 눌러 보자. 둘 다 조금 빨라진다. "차가운 손"은 히터도 모터도 그대로인데 <strong>더 많이</strong> 는다.</li>
+      <li>넘겨받는 온도를 50까지 내려 보자. 곡선의 꼬리가 길게 늘어진다. 방 온도에 가까울수록 식는 것이 느리다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">꼭대기 온도 280℃, 머무는 시간 0.5초, 25℃ 공기로 식힌다고 놓았다. 식는 빠르기는 둘레와의 온도 차이에 비례하고 1.4초마다 차이가 2.7분의 1로 준다. 쿨리케앤드소파가 2016년에 밝힌 식는 빠르기에 맞춘 값이다. 회사의 실제 생산량은 이 셈보다 15%쯤 적다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx } from '../quant/lib';
+  const parts = (t: number, r: number) => [(280 - t) / r, 0.5, 1.4 * Math.log(255 / (t - 25))];
+  mount('tccy', ['t', 'r', 'm'], [['처음 기계', [80, 350, 17]], ['빠른 히터', [80, 500, 17]], ['빠른 모터', [80, 350, 15]], ['차가운 손', [150, 350, 17]]], (v, set, draw) => {
+    const [h, d, c] = parts(v.t, v.r), m = v.m / 10, all = h + d + c + m, X = (s: number) => 60 + s * 76, Y = (g: number) => 190 - (g - 25) * 0.56;
+    const pts: [number, number][] = [[X(0), Y(v.t)], [X(m), Y(v.t)], [X(m + h), Y(280)], [X(m + h + d), Y(280)]];
+    for (let i = 1; i <= 30; i++) { const s = (c * i) / 30; pts.push([X(m + h + d + s), Y(25 + 255 * Math.exp(-s / 1.4))]); }
+    draw([25, 100, 200, 280].map((g) => L(60, Y(g), 600, Y(g)) + T(52, Y(g) + 4, `${g}℃`, '', 'end')).join('') + [1, 2, 3, 4, 5, 6, 7].map((s) => T(X(s), 208, `${s}초`, '', 'middle')).join('') + path(pts) + C(X(all), Y(v.t), 7) + T(Math.min(X(all) + 12, 560), Y(v.t) - 12, `${fx(all, 1)}초`, 'big', all > 6.4 ? 'end' : 'start') + T(X(m / 2), Y(v.t) - 10, '움직임', 'b', 'middle') + T(X(m + h + d) + 8, Y(280) - 8, '식히기', 'b'));
+    set('t-out', `${v.t}℃`); set('r-out', `${v.r}℃`); set('m-out', `${fx(m, 1)}초`); set('c', `${fx(c, 2)}초`); set('s', `${fx(all, 2)}초`); set('n', `${(Math.round(7200 / all / 10) * 10).toLocaleString()}개`);
+  });
+</script>
