@@ -1,0 +1,43 @@
+---
+// 7장: 먼지의 밀도가 한 면의 성공률과 쌓은 더미의 수율로 바뀌는 셈. 1µm 먼지의 빈틈 반지름 230µm(첸 · 굽타 2025).
+import '../quant/qt.css';
+---
+<div class="sim qts" id="hbdu-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>얼마나 깨끗해야 쌓을 수 있을까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>면에 앉은 먼지<output id="hbdu-k-out"></output><input id="hbdu-k" type="range" min="0" max="30" step="1" value="20" /></label>
+      <label>칩의 한 변<output id="hbdu-a-out"></output><input id="hbdu-a" type="range" min="3" max="28" step="1" value="12" /></label>
+      <label>붙이는 면의 수<output id="hbdu-n-out"></output><input id="hbdu-n" type="range" min="1" max="20" step="1" value="1" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 250" role="img" aria-label="먼지가 줄수록 수율이 오르는 선. 한 면과 쌓은 더미를 견준다"><g id="hbdu-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>한 면이 성공할 확률</span><strong id="hbdu-o"></strong></div>
+      <div><span>더미 전체의 수율</span><strong id="hbdu-y"></strong></div>
+      <div><span>더미 100개에서 버리는 수</span><strong id="hbdu-b"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"카메라 칩"과 "HBM 열두 장"은 같은 깨끗함이다. 한쪽은 백 개에 다섯을, 다른 쪽은 <strong>여든 개 넘게</strong> 버린다.</li>
+      <li>"HBM 스무 장"에서 먼지를 0.01개까지 줄여 보자. 열 배 깨끗해졌는데도 넷 가운데 하나를 버린다.</li>
+      <li>칩의 한 변을 28로 늘려 보자. 큰 칩은 한 면만 붙여도 먼지를 피하기 어렵다. 큰 칩을 여러 조각으로 나누는 까닭 하나다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">먼지는 키가 1마이크로미터이고 어디에나 고르게 앉는다고 보았다. 먼지 하나가 반지름 0.23밀리미터의 빈틈을 만들고, 빈틈이 칩에 걸치면 그 칩은 못 쓴다고 놓았다. 점선은 같은 논문이 방의 등급에 맞춘 값이다. 남는 단자로 고치는 기술이 있으면 이보다 낫다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx } from '../quant/lib';
+  mount('hbdu', ['k', 'a', 'n'], [['카메라 칩', [20, 7, 1]], ['프로세서의 캐시', [20, 9, 1]], ['HBM 열두 장', [20, 12, 12]], ['HBM 스무 장', [20, 12, 20]]], (v, set, draw) => {
+    const den = (k: number) => 10 ** (k * 0.1 - 3), side = (v.a + 0.46) * 0.1, area = side * side, one = (k: number) => Math.exp(-den(k) * area), all = (k: number) => one(k) ** v.n;
+    const X = (k: number) => 70 + (30 - k) * 17.6, Y = (y: number) => 200 - y * 170;
+    const a: [number, number][] = [], b: [number, number][] = []; for (let k = 30; k >= 0; k -= 1) { a.push([X(k), Y(one(k))]); b.push([X(k), Y(all(k))]); }
+    let s = [0, 0.25, 0.5, 0.75, 1].map((y) => L(70, Y(y), 598, Y(y)) + T(62, Y(y) + 4, `${y * 100}%`, '', 'end')).join('') + ([[30, '1개'], [20, '0.1개'], [10, '0.01개'], [0, '0.001개']] as [number, string][]).map(([k, t]) => T(X(k), 218, t, '', 'middle')).join('');
+    s += L(X(20), 30, X(20), 200, 'dash') + T(X(20) + 5, 26, 'ISO 3쯤', 'hot') + L(X(10), 30, X(10), 200, 'dash') + T(X(10) + 5, 26, 'ISO 2쯤', 'hot');
+    s += (v.n > 1 ? path(a, 'thin') + T(X(24), Y(one(24)) - 10, '한 면', '', 'middle') : '') + path(b) + C(X(v.k), Y(all(v.k)), 7) + T(334, 240, '1제곱센티미터에 앉은 먼지 (오른쪽일수록 깨끗하다)', 'b', 'middle');
+    draw(s); const d = den(v.k), y = all(v.k);
+    set('k-out', `${d >= 0.1 ? fx(d, 2) : d >= 0.01 ? fx(d, 3) : fx(d, 4)}개/cm²`); set('a-out', `${v.a}밀리미터`); set('n-out', `${v.n}면`); set('o', `${fx(one(v.k) * 100, 1)}%`); set('y', `${fx(y * 100, 1)}%`); set('b', `${Math.round((1 - y) * 100)}개`);
+  });
+</script>

@@ -1,0 +1,46 @@
+---
+// 4장: 낮게 갈아 둔 구리가 데우면 솟아 만나는 온도. 두께 1µm · 50℃마다 1nm 로 셈한다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="hbre-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>구리는 몇 도에서 만날까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>구리가 파인 깊이<output id="hbre-d-out"></output><input id="hbre-d" type="range" min="1" max="10" step="0.5" value="4" /></label>
+      <label>구리의 두께<output id="hbre-h-out"></output><input id="hbre-h" type="range" min="3" max="20" step="1" value="10" /></label>
+      <label>오븐의 온도<output id="hbre-t-out"></output><input id="hbre-t" type="range" min="100" max="400" step="5" value="300" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 240" role="img" aria-label="왼쪽은 마주 본 두 구리 사이의 틈, 오른쪽은 온도에 따라 솟는 높이의 선이다"><g id="hbre-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>한쪽이 솟는 높이</span><strong id="hbre-g"></strong></div>
+      <div><span>두 구리 사이에 남은 틈</span><strong id="hbre-r"></strong></div>
+      <div><span>처음 만나는 온도</span><strong id="hbre-m"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"얇은 구리"를 누르면 깊이도 온도도 그대로인데 <strong>만나지 못한다.</strong> 솟는 높이가 두께를 따라 줄기 때문이다.</li>
+      <li>"낮은 온도"에서도 틈이 1나노미터 남는다. 깊이를 3.5로 줄여 보자. 원자 두어 개만큼 덜 파면 만난다.</li>
+      <li>두께를 2마이크로미터로 늘리면 낮은 온도에서도 쉽게 만난다. 대신 파인 깊이가 조금만 얕아도 구리가 너무 솟아 막을 밀어낸다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">EV그룹의 2026년 글에 나온 어림 규칙을 썼다. 두께 1마이크로미터의 구리가 50℃마다 1나노미터 솟고, 위아래가 똑같이 솟는다고 보았다. 방 온도는 25℃다. 실제로는 구리의 결정과 둘레의 막에 따라 다르다.</p>
+</div>
+<script>
+  import { mount, T, L, R, C, path, fx } from '../quant/lib';
+  mount('hbre', ['d', 'h', 't'], [['권하는 깊이', [4, 10, 300]], ['얇은 구리', [4, 5, 300]], ['낮은 온도', [4, 10, 200]], ['덜 파고 낮은 온도', [3, 10, 200]]], (v, set, draw) => {
+    const h = v.h * 0.1, g = (h * (v.t - 25)) * 0.02, left = Math.max(0, v.d - g), meet = 25 + (v.d * 50) / h, ok = left <= 0.001;
+    const y0 = 112, q = 7, e = Math.max(0, left * q);
+    let s = R(20, y0 - 84, 220, 84, 'dim') + R(20, y0, 220, 84, 'dim') + R(85, y0 - 60, 90, 60 - e, ok ? 'key' : 'hotb') + R(85, y0 + e, 90, 60 - e, ok ? 'key' : 'hotb');
+    if (!ok) s += R(85, y0 - e, 90, 2 * e, 'dash');
+    s += L(20, y0, 240, y0, 'ax') + T(130, y0 - 34, '위 구리', 'b', 'middle') + T(130, y0 + 42, '아래 구리', 'b', 'middle') + T(28, y0 - 68, '막') + T(130, 222, ok ? '만나서 서로 누른다' : `틈 ${fx(left * 2, 1)}나노미터`, ok ? 'acc' : 'hot', 'middle');
+    const X = (t: number) => 310 + (t - 100) * 0.95, Y = (n: number) => 190 - Math.min(n, 15) * 11.4;
+    s += [0, 5, 10, 15].map((n) => L(310, Y(n), 595, Y(n)) + T(302, Y(n) + 4, `${n}`, '', 'end')).join('') + [100, 200, 300, 400].map((t) => T(X(t), 208, `${t}℃`, '', 'middle')).join('');
+    const pts: [number, number][] = []; for (let t = 100; t <= 400; t += 5) { const n = h * (t - 25) * 0.02; if (n <= 15) pts.push([X(t), Y(n)]); }
+    s += path(pts) + L(310, Y(v.d), 595, Y(v.d), 'dash') + T(592, Y(v.d) - 6, '파인 깊이', 'hot', 'end') + (g <= 15 ? C(X(v.t), Y(g), 6) : '') + T(452, 230, '온도에 따라 솟는 높이(나노미터)', 'b', 'middle');
+    draw(s);
+    set('d-out', `${fx(v.d, 1)}나노미터`); set('h-out', `${fx(h, 1)}마이크로미터`); set('t-out', `${v.t}℃`); set('g', `${fx(g, 1)}nm`); set('r', ok ? '없음' : `${fx(left * 2, 1)}nm`); set('m', meet > 400 ? '400℃ 넘음' : `${Math.round(meet)}℃`);
+  });
+</script>

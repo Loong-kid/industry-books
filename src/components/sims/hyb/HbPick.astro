@@ -1,0 +1,39 @@
+---
+// 18장: 웨이퍼째 붙이기와 칩을 하나씩 붙이기 가운데 멀쩡한 물건 하나의 값이 싼 쪽을 고른다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="hbpi-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>웨이퍼째 붙일까, 하나씩 붙일까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>칩 한 장의 값<output id="hbpi-c-out"></output><input id="hbpi-c" type="range" min="5" max="800" step="5" value="10" /></label>
+      <label>좋은 칩의 비율<output id="hbpi-y-out"></output><input id="hbpi-y" type="range" min="50" max="99" step="1" value="95" /></label>
+      <label>겹치는 층<output id="hbpi-n-out"></output><input id="hbpi-n" type="range" min="2" max="16" step="1" value="2" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 190" role="img" aria-label="멀쩡한 물건 하나를 얻는 데 드는 값을 두 방식으로 견준 막대"><g id="hbpi-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>웨이퍼째 붙여 모두 좋을 확률</span><strong id="hbpi-p"></strong></div>
+      <div><span>하나를 고를 때 아끼는 돈</span><strong id="hbpi-s"></strong></div>
+      <div><span>고를 방식</span><strong id="hbpi-w"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"낸드"에서 칩의 값을 1만 원으로 올려 보자. 비율도 층도 그대로인데 <strong>답이 뒤집힌다.</strong></li>
+      <li>"캐시 얹은 프로세서"에서 좋은 비율을 99까지 올려 보자. 두 막대가 거의 같아진다. 잘 만들어지는 칩이라면 웨이퍼째도 고를 만하다.</li>
+      <li>"HBM 열두 장"에서 층을 2까지 줄여 보자. 웨이퍼째 붙이는 쪽의 손해가 층마다 불어난 것임이 보인다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">한 번 붙이는 값을 웨이퍼째는 칩 하나에 30원, 하나씩은 800원으로 놓았다. 붙이는 일은 두 방식 모두 한 번에 99% 성공한다. 하나씩 붙일 때는 나쁜 칩을 미리 모두 골라낸다고 보았고 시험하는 값은 넣지 않았다. 이 책의 어림이다.</p>
+</div>
+<script>
+  import { mount, T, R, fx } from '../quant/lib';
+  const won = (x: number) => x >= 100000 ? `${fx(x * 0.0001, 1)}만 원` : `${(Math.round(x * 0.1) * 10).toLocaleString()}원`;
+  mount('hbpi', ['c', 'y', 'n'], [['카메라 칩', [10, 95, 2]], ['낸드', [25, 95, 2]], ['캐시 얹은 프로세서', [600, 80, 2]], ['HBM 열두 장', [200, 95, 12]]], (v, set, draw) => {
+    const c = v.c * 100, y = v.y * 0.01, all = y ** v.n, b = 0.99 ** (v.n - 1), w = (v.n * c + (v.n - 1) * 30) / (all * b), d = ((v.n * c) / y + (v.n - 1) * 800) / b, q = 330 / Math.max(w, d), win = w < d;
+    draw(T(150, 26, '멀쩡한 물건 하나를 얻는 데 드는 값', 'b') + T(140, 73, '웨이퍼째', 'b', 'end') + R(150, 50, w * q, 36, win ? 'key' : 'dim') + T(158 + w * q, 74, won(w), 'big') + T(140, 133, '하나씩', 'b', 'end') + R(150, 110, d * q, 36, win ? 'dim' : 'key') + T(158 + d * q, 134, won(d), 'big') + T(315, 178, `${win ? '웨이퍼째' : '하나씩'} 붙이는 쪽이 ${fx(Math.abs(w - d) * 100 / Math.max(w, d), 1)}% 싸다`, 'acc', 'middle'));
+    set('c-out', won(c)); set('y-out', `${v.y}%`); set('n-out', `${v.n}층`); set('p', `${fx(all * 100, 1)}%`); set('s', won(Math.abs(w - d))); set('w', win ? '웨이퍼째' : '하나씩');
+  });
+</script>
