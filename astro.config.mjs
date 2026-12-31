@@ -10,6 +10,8 @@ export default defineConfig({
   trailingSlash: 'always',
   // 2026-12-23 「HBM과 첨단 패키징」을 「D램과 HBM의 역사」에 합치면서 옛 주소를 새 장으로 돌린다
   redirects: {
+    // 2027-01-01 「식욕·수면욕·성욕」의 두 장을 하나로 합쳤다
+    '/drives/variation': '/industry-books/drives/together/',
     '/hbm': '/industry-books/dram/',
     '/dram/hbm': '/industry-books/dram/package/',
     '/hbm/overview': '/industry-books/dram/package/',

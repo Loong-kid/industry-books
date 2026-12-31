@@ -1,0 +1,160 @@
+---
+// 식욕·수면욕·성욕 4부의 그림. 진한 파랑 = 눈여겨볼 곳, 주황 = 누르거나 줄이는 것, 노랑 = 성호르몬. 뇌와 몸의 위치와 크기는 알아보기 쉽게 바꿨다.
+type M = 'loops' | 'map' | 'lesion' | 'circuit' | 'dose' | 'arms' | 'cycle' | 'axis' | 'pd' | 'brem' | 'mc4r' | 'ssri' | 'nerve' | 'cgmp' | 'satiety'
+interface Props { mode: M }
+const { mode } = Astro.props;
+const f = (x: number) => (Math.round(x * 10) / 10).toString();
+const R = (x: number, y: number, w: number, h: number, c: string, rx = 0) => `<rect class="${c}" x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${rx}"/>`;
+const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="qf-t ${c}" x="${f(x)}" y="${f(y)}" text-anchor="${a}">${t}</text>`;
+const L = (a: number, b: number, c: number, d: number, k = 'qf-ln') => `<line class="${k}" x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(d)}"/>`;
+const P = (d: string, c: string) => `<path class="${c}" d="${d}"/>`;
+const poly = (p: [number, number][], c: string, z = true) => P('M' + p.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L') + (z ? ' Z' : ''), c);
+const C = (x: number, y: number, r: number, c = 'qf-hotf') => `<circle class="${c}" cx="${f(x)}" cy="${f(y)}" r="${f(r)}"/>`;
+const arrow = (x1: number, y1: number, x2: number, y2: number, hot = false) => {
+  const a = Math.atan2(y2 - y1, x2 - x1), q = (s: number) => `${f(x2 - 8 * Math.cos(a + 0.42 * s))} ${f(y2 - 8 * Math.sin(a + 0.42 * s))}`;
+  return L(x1, y1, x2, y2, hot ? 'qf-hot' : 'qf-acc') + P(`M${f(x2)} ${f(y2)} L${q(1)} L${q(-1)} Z`, hot ? 'qf-hh' : 'qf-ha');
+};
+const mid = (x: number, y: number, t: string, c = '') => T(x, y, t, c, 'middle');
+let svg = '', vb = '0 0 640 240', aria = '', cap = '';
+const bx = (x: number, y: number, w: number, h: number, a: string, b = '', c = 'qf-box') => R(x, y, w, h, c, 6) + mid(x + w / 2, y + h / 2 + (b ? -2 : 5), a, 'b') + (b ? mid(x + w / 2, y + h / 2 + 16, b, 'sm') : '');
+const cir = (x: number, y: number, r: number, c: string) => C(x, y, r, c);
+const ok = (x: number, y: number) => P(`M${x - 6} ${y} L${x - 1} ${y + 6} L${x + 8} ${y - 6}`, 'lb-ok');
+const no = (x: number, y: number) => L(x - 6, y - 6, x + 6, y + 6, 'lb-no') + L(x - 6, y + 6, x + 6, y - 6, 'lb-no');
+if (mode === 'loops') {
+  vb = '0 0 640 250'; aria = '배고픔은 에너지가 줄면 커지고 먹으면 줄어든다. 졸음은 깨어 있으면 커지고 자면 줄어든다. 성욕은 호르몬이 준비한 회로를 단서가 켜고 억제가 누른다';
+  svg += [['배고픔', '에너지가 준다', '먹으면 채워진다'], ['졸음', '깨어 있다', '자면 풀린다']].map(([n, a, b], i) => { const y = 20 + i * 112; return T(20, y + 16, n, 'b') + R(20, y + 28, 56, 56, 'lb-tank', 4) + R(22, y + 28 + (i ? 14 : 36), 52, i ? 40 : 18, i ? 'lb-hot' : 'lb-cool') + T(88, y + 48, a, 'sm') + T(88, y + 68, i ? '수면압이 찬다' : '재고가 빈다', 'b') + arrow(182, y + 56, 210, y + 56) + T(218, y + 60, b, 'b'); }).join('');
+  svg += L(330, 14, 330, 236, 'qf-gl') + T(350, 36, '성욕', 'b') + bx(446, 92, 100, 48, '뇌의 회로', '', 'lb-key');
+  svg += bx(352, 24 + 30, 74, 34, '호르몬') + T(352, 106, '며칠 ~ 몇 주', 'sm') + arrow(428, 76, 446, 94) + bx(352, 146, 74, 34, '단서') + T(352, 198, '몇 초', 'sm') + arrow(428, 158, 446, 138) + bx(566, 98, 60, 36, '억제', '', 'lb-hot') + arrow(564, 116, 549, 116, true) + mid(594, 152, '몇 분 ~ 며칠', 'sm') + arrow(496, 142, 496, 184) + mid(496, 204, '원하는 마음', 'acc');
+  svg += mid(496, 230, '비거나 차는 통이 없다', 'sm');
+  cap = '왼쪽 둘은 몸이 재고를 센다. 오른쪽은 준비된 회로를 단서가 켜고 억제가 누른다.';
+} else if (mode === 'map') {
+  vb = '0 0 640 330'; aria = '고환과 난소와 부신에서 나온 호르몬이 뇌의 시상하부에 닿고, 뇌의 신호가 척수를 거쳐 생식기의 혈관으로 내려가며, 닿는 감각은 다시 척수로 올라온다';
+  svg += R(196, 16, 250, 158, 'lb-brain', 60) + mid(321, 40, '뇌', 'b') + bx(212, 48, 106, 46, '편도체', '의미를 가늠한다') + bx(324, 48, 106, 46, '줄무늬체', '다가가게 한다') + bx(250, 106, 142, 44, '시상하부', '시각앞구역 · 키스펩틴', 'lb-key');
+  svg += R(296, 180, 50, 78, 'qf-box', 10) + mid(321, 206, '척수', 'b') + mid(321, 224, '반사', 'sm') + arrow(321, 152, 321, 178) + arrow(321, 260, 321, 282) + bx(236, 284, 170, 38, '생식기의 혈관', '', 'qf-box');
+  svg += bx(22, 196, 130, 62, '고환 · 난소', '부신', 'lb-warm') + P('M86 194 L86 128 L240 128', 'lb-w') + P('M250 128 L240 123 L240 133 Z', 'lb-wf') + T(22, 118, '성호르몬', 'b') + P('M268 151 L268 234 L160 234', 'lb-d') + P('M154 234 L164 229 L164 239 Z', 'qf-ha') + mid(212, 206, 'LH · FSH', 'b') + mid(212, 224, '만들라는 신호', 'sm');
+  svg += bx(478, 40, 140, 56, '단서', '보기 · 냄새 · 상상') + arrow(476, 68, 448, 68) + P('M408 303 L440 303 L440 246 L352 246', 'lb-d') + P('M348 246 L358 241 L358 251 Z', 'qf-ha') + T(448, 290, '닿는 감각', 'b');
+  cap = '위치와 크기는 알아보기 쉽게 바꿔 그렸다. 노란 줄은 핏줄을 타고 뇌로 가는 성호르몬이다. LH와 FSH는 뇌 밑의 뇌하수체에서 나와 핏줄로 간다.';
+} else if (mode === 'lesion') {
+  vb = '0 0 640 236'; aria = '시각앞구역이 망가지면 교미가 사라지고 다가가려는 행동은 대체로 남는다. 배쪽 줄무늬체의 도파민을 건드리면 다가가려는 행동이 줄고 교미는 남는다. 원숭이는 시각앞구역이 망가져도 자위를 했다';
+  const c = [300, 424, 548]; svg += ['다가가려 한다', '교미한다', '자위한다'].map((t, i) => mid(c[i], 28, t, 'b')).join('') + L(16, 42, 624, 42, 'qf-gl');
+  [['쥐', '시각앞구역이 망가졌다', 1, 0, 9], ['쥐', '배쪽 줄무늬체의 도파민을 막았다', 0, 1, 9], ['원숭이', '시각앞구역이 망가졌다', 9, 0, 1]].forEach(([w, t, ...v], i) => { const y = 76 + i * 60; svg += T(16, y - 4, w as string, 'acc') + T(16, y + 15, t as string, 'sm2') + (v as number[]).map((k, j) => k === 9 ? mid(c[j], y + 6, '재지 않음', 'sm') : k ? ok(c[j] - 22, y + 2) + T(c[j] - 6, y + 7, '남는다', 'b') : no(c[j] - 22, y + 2) + T(c[j] - 8, y + 7, '준다', 'hot')).join('') + L(16, y + 30, 624, y + 30, 'qf-gl'); });
+  cap = '건드린 곳에 따라 빠지는 행동이 다르다. 큰 흐름만 옮긴 것이고, 시각앞구역이 동기에도 관여한다는 반론이 있다.';
+} else if (mode === 'circuit') {
+  vb = '0 0 640 210'; aria = '상대의 냄새가 분계조침대핵의 세포로 들어가고, P 물질을 거쳐 시각앞구역의 세포를 켜면 교미 동작과 도파민 보상이 함께 일어난다';
+  svg += bx(14, 78, 104, 52, '상대의 냄새', '단서') + arrow(120, 104, 146, 104) + bx(150, 72, 142, 64, '분계조침대핵', '상대를 알아본다', 'lb-cool') + arrow(294, 104, 356, 104) + mid(324, 94, 'P 물질', 'acc') + bx(360, 72, 124, 64, '시각앞구역', '켜면 시작된다', 'lb-key') + arrow(486, 90, 520, 58) + arrow(486, 118, 520, 150) + bx(522, 30, 106, 52, '교미 동작') + bx(522, 128, 106, 52, '도파민', '보상') + arrow(422, 178, 422, 140, true) + mid(422, 196, '여기를 빛으로 켜면 지친 수컷도 다시 시작했다', 'hot');
+  cap = '수컷 생쥐에서 찾은 회로다. 사람에게 같은 회로가 있는지는 확인되지 않았다.';
+} else if (mode === 'dose') {
+  vb = '0 0 640 290'; aria = '테스토스테론 농도가 253에서 2370까지 다섯 단계로 달라졌을 때 근육은 위의 세 단계에서 3.4, 5.2, 7.9킬로그램 늘었고 성기능은 어느 단계에서도 뚜렷이 변하지 않았다';
+  const x = [170, 262, 354, 446, 538], v = [253, 306, 542, 1345, 2370], m = [0, 0, 3.4, 5.2, 7.9];
+  svg += T(16, 36, '지방을 뺀', 'b') + T(16, 54, '몸무게의 변화', 'b') + L(130, 150, 610, 150, 'qf-ln') + m.map((k, i) => k ? R(x[i] - 24, 150 - k * 14, 48, k * 14, 'lb-bar') + mid(x[i], 142 - k * 14, `+${k}kg`, 'b') : mid(x[i], 142, '뚜렷이 늘지 않음', 'sm')).join('');
+  svg += T(16, 194, '성기능', 'b') + L(130, 192, 610, 192, 'lb-flat') + x.map((p) => cir(p, 192, 6, 'qf-ha')).join('') + mid(354, 216, '다섯 단계 모두 뚜렷한 변화가 없었다', 'acc');
+  svg += L(130, 236, 610, 236, 'qf-gl') + v.map((k, i) => mid(x[i], 256, k.toLocaleString('en-US'), 'b')).join('') + T(16, 256, '테스토스테론', 'b') + T(16, 273, '1데시리터에 나노그램', 'sm') + mid(354, 278, '건강한 젊은 남성 61명, 20주', 'sm');
+  cap = '바신 외 2001년의 숫자다. 이보다 훨씬 낮은 44나노그램까지 내린 2013년 실험에서는 성욕이 떨어졌다.';
+} else if (mode === 'arms') {
+  vb = '0 0 640 250'; aria = '테스토스테론과 에스트라디올이 모두 있으면 근육과 체지방과 성기능이 유지되고, 에스트라디올만 없으면 체지방이 늘고 성기능이 떨어지며, 둘 다 없으면 셋이 모두 나빠진다';
+  const c = [330, 446, 562]; svg += ['근육', '체지방', '성기능'].map((t, i) => mid(c[i], 30, t, 'b')).join('') + T(16, 30, '몸에 남긴 호르몬', 'b') + L(16, 44, 624, 44, 'qf-gl');
+  [['테스토스테론 + 에스트라디올', '충분한 용량의 겔', ['유지', '유지', '유지'], 1, 1], ['테스토스테론만', '겔 + 아로마타아제 억제제', ['유지', '는다', '떨어진다'], 1, 0], ['둘 다 거의 없음', '가짜 겔', ['준다', '는다', '더 떨어진다'], 0, 0]].forEach(([a, b, r, t, e], i) => { const y = 66 + i * 60; svg += R(16, y - 6, 16, 30, t ? 'lb-bar' : 'lb-empty') + R(36, y - 6, 16, 30, e ? 'lb-yel' : 'lb-empty') + T(62, y + 6, a as string, 'b') + T(62, y + 24, b as string, 'sm') + (r as string[]).map((s, j) => mid(c[j], y + 14, s, s === '유지' ? '' : 'hot')).join('') + L(16, y + 38, 624, y + 38, 'qf-gl'); });
+  cap = '왼쪽의 칸은 차례로 테스토스테론과 에스트라디올이다. 핑컬스타인 외 2013년 실험의 결론을 간추린 것으로, 실제로는 용량을 다섯 단계로 나눴다.';
+} else if (mode === 'cycle') {
+  vb = '0 0 640 270'; aria = '배란 앞에서 에스트라디올이 오르고 성욕도 오르며, 배란 뒤 프로게스테론이 오르면 성욕이 내려간다';
+  svg += R(316, 24, 40, 206, 'lb-band') + mid(336, 18, '배란 무렵', 'acc') + L(110, 126, 610, 126, 'qf-gl') + L(110, 230, 610, 230, 'qf-ln');
+  svg += P('M110 118 C200 116 250 104 300 50 C318 34 330 60 344 96 C380 112 420 84 470 86 C530 88 570 114 610 118', 'qf-l') + P('M110 122 L330 121 C380 118 420 44 470 42 C530 42 570 108 610 121', 'lb-l2') + T(176, 60, '에스트라디올', 'acc') + T(500, 40, '프로게스테론', 'hot');
+  svg += P('M110 212 C200 210 260 196 326 166 C372 164 420 212 470 214 C530 216 570 212 610 212', 'lb-l3') + T(16, 86, '호르몬', 'b') + T(16, 196, '성욕', 'b') + T(110, 252, '월경 시작', 'sm') + T(610, 252, '다음 월경', 'sm', 'end');
+  cap = '여러 사람의 평균이 움직이는 방향을 그린 개념도다. 높이는 임의이고, 성욕의 변화는 보기 쉽게 키웠다. 한 사람의 곡선은 이것과 다를 수 있다.';
+} else if (mode === 'axis') {
+  vb = '0 0 640 270'; aria = '키스펩틴이 GnRH를, GnRH가 LH와 FSH를, LH와 FSH가 성호르몬을 부르고 성호르몬은 뇌로 돌아간다. 굶주림, 아편 계열 진통제, 높은 프로락틴, 전립선암 치료제가 이 길을 누른다';
+  const n = [['키스펩틴', '시상하부'], ['GnRH', '시상하부'], ['LH · FSH', '뇌하수체'], ['성호르몬', '고환 · 난소']]; n.forEach(([a, b], i) => { const x = 20 + i * 156; svg += bx(x, 96, 116, 54, a, b, i === 0 ? 'lb-key' : i === 3 ? 'lb-warm' : 'qf-box') + (i < 3 ? arrow(x + 118, 123, x + 152, 123) : ''); });
+  svg += P('M546 152 L546 196 L78 196 L78 158', 'lb-d') + P('M78 152 L73 162 L83 162 Z', 'qf-ha') + mid(312, 214, '뇌로 돌아가 앞의 신호를 조절하고, 욕구의 회로를 준비시킨다', 'acc');
+  svg += [[78, '오래 굶은 몸', ''], [234, '아편 계열 진통제', '높은 프로락틴'], [390, '전립선암', '호르몬 차단제']].map(([x, a, b]) => mid(x as number, b ? 34 : 50, a as string, 'hot') + (b ? mid(x as number, 52, b as string, 'hot') : '') + arrow(x as number, 60, x as number, 92, true)).join('') + mid(312, 246, '앞이 막히면 뒤가 모두 줄어든다', 'b');
+  cap = '주황 글씨는 이 길을 누르는 것들이다. 누르는 자리는 하나만 표시했고 실제로는 여러 곳에 걸칠 수 있다.';
+} else if (mode === 'pd') {
+  vb = '0 0 640 200'; aria = '도파민 작용제를 쓰는 파킨슨병 환자의 17.1퍼센트, 쓰지 않는 환자의 6.9퍼센트가 충동을 조절하지 못하는 증상을 보였다';
+  svg += [['도파민 작용제를 쓴다', 17.1, 'lb-hot'], ['쓰지 않는다', 6.9, 'lb-bar']].map(([t, v, c], i) => T(176, 44 + i * 56, t as string, 'b', 'end') + R(190, 24 + i * 56, (v as number) * 21, 32, c as string) + T(200 + (v as number) * 21, 46 + i * 56, `${v}%`, 'b')).join('');
+  svg += L(190, 14, 190, 126, 'qf-ln') + T(190, 152, '도박 · 성행동 · 쇼핑 · 폭식 가운데 하나라도 문제가 된 비율', 'sm') + T(190, 174, '전체 3,090명 가운데 성행동이 문제가 된 사람은 3.5%', 'b');
+  cap = '와인트라우브 외 2010년의 단면 조사다. 같은 시점에 비교한 값이라 순서는 알 수 없지만, 뒤에 나온 추적 연구에서 약을 끊자 증상이 차츰 사라졌다.';
+} else if (mode === 'brem') {
+  vb = '0 0 640 230'; aria = '성욕 점수의 전체 범위는 1.2에서 6이다. 약을 쓴 쪽은 2.1에서 2.6으로, 2.0에서 2.6으로 올랐고 가짜 약은 2.0에서 2.2로, 2.1에서 2.3으로 올랐다';
+  const X = (v: number) => 150 + (v - 1.2) * 96; svg += [1.2, 2, 3, 4, 5, 6].map((v) => L(X(v), 26, X(v), 184, 'qf-gl') + mid(X(v), 204, `${v}`, 'sm')).join('') + mid(X(3.6), 224, '성욕 점수, 높을수록 강하다', 'sm');
+  [['시험 1', '약', 2.1, 0.5], ['', '가짜 약', 2.0, 0.2], ['시험 2', '약', 2.0, 0.6], ['', '가짜 약', 2.1, 0.2]].forEach(([g, n, b, d], i) => { const y = 44 + i * 36 + (i > 1 ? 12 : 0), a = b as number, e = d as number, on = n === '약'; svg += T(16, y + 5, g as string, 'b') + T(136, y + 5, n as string, on ? 'acc' : '', 'end') + L(X(a), y, X(a + e), y, on ? 'lb-ar' : 'lb-ar2') + cir(X(a), y, 5, 'lb-open') + cir(X(a + e), y, 6, on ? 'qf-ha' : 'lb-gray') + T(X(a + e) + 12, y + 5, `+${e}`, 'b'); });
+  cap = '빈 동그라미가 시작, 채운 동그라미가 반년 뒤의 평균이다. 가로 폭이 점수의 전체 범위여서 달라진 크기를 바로 견줄 수 있다. 미국 처방 정보의 숫자다.';
+} else if (mode === 'mc4r') {
+  vb = '0 0 640 256'; aria = '같은 MC4R 수용체가 식사를 맡은 세포에서는 식욕을 줄이고 성반응을 맡은 세포와 척수에서는 성욕과 발기를 늘린다. 세트멜라노타이드는 비만에, 브레멜라노타이드는 성욕 저하에 쓴다';
+  svg += bx(20, 28, 150, 48, 'α-MSH', '몸이 만드는 신호', 'lb-cool') + bx(20, 104, 150, 48, '세트멜라노타이드', '비만 치료제') + bx(20, 180, 150, 48, '브레멜라노타이드', '성욕 치료제') + arrow(172, 52, 246, 112) + arrow(172, 128, 246, 128) + arrow(172, 204, 246, 144) + bx(250, 98, 100, 60, 'MC4R', '수용체', 'lb-key');
+  svg += arrow(352, 116, 412, 74) + arrow(352, 140, 412, 182) + bx(416, 44, 204, 58, '식사를 맡은 세포', '덜 먹는다') + bx(416, 154, 204, 58, '성반응을 맡은 세포와 척수', '성욕과 발기가 는다', 'lb-hot') + mid(518, 238, '비만 치료제에서는 부작용', 'hot');
+  cap = '수용체는 같고 그것이 달린 세포가 다르다. 브레멜라노타이드는 다른 멜라노코르틴 수용체에도 작용한다.';
+} else if (mode === 'ssri') {
+  vb = '0 0 640 326'; aria = '성기능에 문제가 생긴 비율은 시탈로프람 73, 파록세틴 71, 벤라팍신 67, 서트랄린 63, 플루옥세틴 58, 미르타자핀 24, 네파조돈 8, 모클로베미드 4퍼센트다';
+  svg += [['시탈로프람', 72.7, 66, 1], ['파록세틴', 70.7, 208, 1], ['벤라팍신', 67.3, 55, 1], ['서트랄린', 62.9, 159, 1], ['플루옥세틴', 57.7, 279, 1], ['미르타자핀', 24.4, 49, 0], ['네파조돈', 8, 50, 0], ['모클로베미드', 3.9, 26, 0]].map(([n, v, k, s], i) => { const y = 34 + i * 32 + (i > 4 ? 26 : 0), w = (v as number) * 5; return T(136, y + 16, n as string, 'b', 'end') + R(148, y, w, 22, s ? 'lb-hot' : 'lb-bar') + T(156 + w, y + 16, `${Math.round(v as number)}%`, 'b') + T(624, y + 16, `${k}명`, 'sm', 'end'); }).join('');
+  svg += T(148, 24, '세로토닌이 거둬지는 것을 막는 약', 'hot') + T(148, 214, '다른 길로 작용하는 약', 'acc');
+  cap = '약을 먹기 전에 성기능 문제가 없던 환자에게 직접 물은 결과다. 몬테호 외 2001년. 가짜 약과 견준 조사가 아니고, 아래쪽 약은 사람 수가 적다.';
+} else if (mode === 'nerve') {
+  vb = '0 0 640 300'; aria = '보기와 상상은 뇌에서 척수의 등 아래와 허리 위쪽으로 내려오고, 닿는 감각은 엉치 척수로 들어가 바로 반사를 일으킨다. 두 길이 생식기의 혈관에서 만난다';
+  svg += bx(262, 10, 116, 44, '뇌', '보기 · 상상', 'lb-key') + R(296, 62, 48, 226, 'qf-box', 14) + R(296, 118, 48, 44, 'lb-cool') + R(296, 176, 48, 34, 'lb-yel') + R(296, 224, 48, 44, 'lb-hot') + arrow(320, 56, 320, 114);
+  svg += T(284, 136, '등 아래 ~ 허리 위', 'b', 'end') + T(284, 154, '마음에서 시작한 반응이 지난다', 'sm', 'end') + T(284, 192, '허리 셋째 ~ 다섯째', 'b', 'end') + T(284, 209, '사정 회로로 추정되는 곳', 'sm', 'end') + T(284, 242, '엉치', 'b', 'end') + T(284, 260, '닿는 자극의 반사', 'sm', 'end');
+  svg += bx(500, 166, 124, 62, '생식기', '혈관이 풀린다') + arrow(346, 140, 498, 182) + arrow(346, 238, 498, 208) + P('M562 230 L562 284 L380 284 L352 262', 'lb-d') + P('M346 256 L357 260 L350 268 Z', 'qf-ha') + T(470, 276, '닿는 감각', 'b', 'middle') + T(392, 132, '위에서 온 신호', 'acc');
+  cap = '척수의 높이를 셋으로 간추렸다. 목이나 등 위쪽을 다치면 뇌에서 오는 길이 끊겨도 엉치의 반사는 남을 수 있다.';
+} else if (mode === 'cgmp') {
+  vb = '0 0 640 262'; aria = '자극이 산화질소를 내고 산화질소가 cGMP를 늘려 혈관이 풀리며 PDE5가 cGMP를 없앤다. 산화질소만 주면 cGMP가 5퍼센트 미만, 실데나필을 함께 주면 35퍼센트 늘었다';
+  svg += [['자극', '뇌 또는 닿음'], ['산화질소', '신경에서 나온다'], ['cGMP', '근육 안에 쌓인다'], ['혈관이 풀린다', '피가 찬다']].map(([a, b], i) => bx(16 + i * 158, 20, 132, 50, a, b, i === 2 ? 'lb-key' : 'qf-box') + (i < 3 ? arrow(150 + i * 158, 45, 172 + i * 158, 45) : '')).join('');
+  svg += arrow(398, 72, 398, 98, true) + mid(398, 116, 'PDE5가 없앤다', 'hot') + T(470, 116, '실데나필이 막는 곳', 'acc') + L(466, 112, 456, 112, 'lb-no');
+  svg += T(16, 156, '사람 세포에서 늘어난 cGMP', 'b') + T(196, 188, '산화질소만', 'b', 'end') + R(208, 172, 45, 24, 'lb-gray2') + T(262, 189, '5% 미만', 'b') + T(196, 226, '산화질소 + 실데나필', 'b', 'end') + R(208, 210, 315, 24, 'lb-bar') + T(532, 227, '35%', 'b');
+  cap = '실데나필은 첫 신호를 만들지 않는다. 아래 막대는 몰랜드 외 1998년의 세포 실험이다.';
+} else if (mode === 'satiety') {
+  vb = '0 0 640 270'; aria = '사정한 뒤 억제 세포가 며칠 동안 쉽게 흥분하고 그동안 교미 동기가 낮다. 세포를 잠재우면 동기가 더 빨리 돌아온다';
+  svg += L(150, 118, 620, 118, 'qf-ln') + L(150, 234, 620, 234, 'qf-ln') + L(214, 20, 214, 240, 'lb-dash') + mid(214, 16, '사정', 'hot') + T(16, 66, '억제 세포의', 'b') + T(16, 84, '흥분하기 쉬운 정도', 'b') + T(16, 176, '교미하려는', 'b') + T(16, 194, '동기', 'b');
+  svg += P('M150 106 L212 106 C222 60 230 44 260 42 C400 44 470 100 620 106', 'lb-l2') + P('M150 158 L212 158 C218 210 226 222 260 222 C420 222 480 172 620 160', 'qf-l') + P('M260 222 C290 218 306 172 350 162 L420 158', 'lb-d') + T(300, 38, '며칠 동안 이어진다', 'hot') + T(300, 150, '세포를 잠재웠을 때', 'acc') + T(476, 212, '그냥 두었을 때', 'b') + T(620, 256, '며칠 뒤', 'sm', 'end');
+  cap = '생쥐 실험의 결과를 옮긴 개념도다. 높이와 시간의 간격은 임의다. 저우 외 2023년.';
+}
+---
+<figure class="lb-fig" aria-label={aria}>
+  <div class="qf-scroll"><svg viewBox={vb} role="img" aria-label={aria} set:html={svg} /></div>
+  <figcaption>{cap}</figcaption>
+</figure>
+
+<style is:global>
+  .lb-fig { margin: 1.8rem 0; padding: 1rem 1rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .lb-fig svg { width: 100%; height: auto; display: block; }
+  .lb-fig .qf-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { .lb-fig svg { min-width: 580px; } }
+  .lb-fig figcaption { margin-top: .6rem; font-size: .84rem; color: var(--ink-2); }
+  .lb-fig .qf-t { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+  .lb-fig .qf-t.b { font-weight: 700; }
+  .lb-fig .qf-t.sm { font-size: 11.5px; fill: var(--ink-2); }
+  .lb-fig .qf-t.sm2 { font-size: 11.5px; font-weight: 700; fill: var(--ink); }
+  .lb-fig .qf-t.hot { font-weight: 700; fill: color-mix(in srgb, #d9730d 82%, var(--ink)); }
+  .lb-fig .qf-t.acc { font-weight: 700; fill: var(--accent); }
+  .lb-fig .qf-box { fill: var(--bg); stroke: var(--ink-3); }
+  .lb-fig .qf-key { fill: var(--accent-soft); stroke: var(--accent); }
+  .lb-fig .qf-hotbox { fill: color-mix(in srgb, #d9730d 22%, var(--bg)); stroke: #d9730d; }
+  .lb-fig .qf-hotf, .lb-fig .qf-hh { fill: #d9730d; }
+  .lb-fig .qf-pt2, .lb-fig .qf-ha { fill: var(--accent); }
+  .lb-fig .qf-l { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; }
+  .lb-fig .qf-or { fill: none; stroke: #d9730d; stroke-width: 2.6; }
+  .lb-fig .qf-gh { fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .lb-fig .qf-gl { stroke: var(--line); stroke-width: 1; }
+  .lb-fig .qf-ln { stroke: var(--ink-3); stroke-width: 1.4; }
+  .lb-fig .qf-acc { stroke: var(--accent); stroke-width: 2; }
+  .lb-fig .qf-hot { stroke: #d9730d; stroke-width: 2; }
+  .lb-fig .lb-key { fill: color-mix(in srgb, var(--accent) 18%, var(--bg)); stroke: var(--accent); stroke-width: 1.6; }
+  .lb-fig .lb-cool { fill: color-mix(in srgb, var(--accent) 12%, var(--bg)); stroke: var(--accent); }
+  .lb-fig .lb-hot { fill: color-mix(in srgb, #d9730d 26%, var(--bg)); stroke: #d9730d; }
+  .lb-fig .lb-warm, .lb-fig .lb-yel { fill: color-mix(in srgb, #f0cc3c 42%, var(--bg)); stroke: #b8941f; }
+  .lb-fig .lb-bar { fill: color-mix(in srgb, var(--accent) 46%, var(--bg)); stroke: var(--accent); }
+  .lb-fig .lb-gray { fill: var(--ink-3); }
+  .lb-fig .lb-gray2 { fill: color-mix(in srgb, var(--ink-3) 34%, var(--bg)); stroke: var(--ink-3); }
+  .lb-fig .lb-tank, .lb-fig .lb-open { fill: var(--bg); stroke: var(--ink-3); stroke-width: 1.6; }
+  .lb-fig .lb-empty { fill: none; stroke: var(--ink-3); stroke-dasharray: 3 3; }
+  .lb-fig .lb-brain { fill: color-mix(in srgb, var(--ink-3) 10%, var(--bg)); stroke: var(--ink-3); }
+  .lb-fig .lb-band { fill: var(--accent); fill-opacity: .12; }
+  .lb-fig .lb-w { fill: none; stroke: #d2ab22; stroke-width: 4; }
+  .lb-fig .lb-wf { fill: #d2ab22; }
+  .lb-fig .lb-d { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-dasharray: 5 4; }
+  .lb-fig .lb-l2 { fill: none; stroke: #d9730d; stroke-width: 2.6; }
+  .lb-fig .lb-l3 { fill: none; stroke: var(--ink); stroke-width: 2.8; }
+  .lb-fig .lb-flat { stroke: var(--accent); stroke-width: 2.4; }
+  .lb-fig .lb-dash { stroke: #d9730d; stroke-width: 1.8; stroke-dasharray: 6 4; }
+  .lb-fig .lb-ok { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+  .lb-fig .lb-no { stroke: #d9730d; stroke-width: 3; stroke-linecap: round; }
+  .lb-fig .lb-ar { stroke: var(--accent); stroke-width: 5; }
+  .lb-fig .lb-ar2 { stroke: var(--ink-3); stroke-width: 5; }
+</style>
