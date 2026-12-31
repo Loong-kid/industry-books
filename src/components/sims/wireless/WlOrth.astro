@@ -1,0 +1,60 @@
+---
+// 4장: 3번 줄을 듣는 받는 쪽에 다른 줄이 얼마나 섞이나. 때를 π/4 만큼 옮겨 두면 곱해서 더한 값이 꼭 sinc(f-3)
+---
+<div class="sim" id="wlo-sim">
+  <div class="sim-head"><span class="tag">시뮬레이터</span><h4>옆줄은 왜 안 들리나</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>들어온 파도가 한 글자 동안 출렁이는 횟수<output id="wlo-f-out"></output><input id="wlo-f" type="range" min="1" max="6" step="0.1" value="4" /></label>
+    </div>
+    <svg viewBox="0 0 360 372" role="img" aria-labelledby="wlo-msg"><defs><pattern id="wlo-h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--qday-soft)" /><line x1="0" y1="0" x2="0" y2="5" stroke="var(--qday)" stroke-width="2.4" /></pattern></defs><g id="wlo-g"></g></svg>
+    <div class="sim-out">
+      <div><span>더한 쪽(파란 면)</span><strong id="wlo-p"></strong></div>
+      <div><span>뺀 쪽(빗금 면)</span><strong id="wlo-m"></strong></div>
+      <div><span>3번 줄에 들리는 크기</span><strong id="wlo-s"></strong></div>
+    </div>
+    <p id="wlo-msg" class="wl-msg" aria-live="polite"></p>
+    <ol class="sim-try">
+      <li>4.0에서 시작한다. 파란 면과 빗금 면이 똑같아 0이다. 1, 2, 5, 6으로 옮겨도 0이다.</li>
+      <li>3.0으로 옮겨 보자. 내 줄이다. 곱한 값이 모두 0보다 위라 깎이는 것이 없다.</li>
+      <li>3.5에 놓아 보자. 글자 안에서 출렁임이 딱 끝나지 않으면 짝이 맞지 않아 남는다. 이것이 줄끼리 섞이는 것이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 계산. 두 파도의 크기는 같고, 글자의 한가운데에서 때가 맞았다고 놓았다. 면의 크기는 내 줄(3.0)의 파란 면을 100으로 센 것이다.</p>
+</div>
+<style is:global>
+  #wlo-sim svg, #wle-sim svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+  #wlo-sim svg text, #wle-sim svg text { font: 12px var(--sans); fill: var(--ink-2); }
+  #wlo-sim svg text.b, #wle-sim svg text.b { font-weight: 700; fill: var(--ink); }
+  #wle-sim svg text.on { font-weight: 700; fill: var(--bg); }
+  .sim .wl-msg { margin: 0; font-size: .95rem; font-weight: 600; min-height: 3.2em; }
+</style>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('wlo-sim')) {
+    const r = inp('wlo-f'), g = $('wlo-g'), PI = Math.PI, N = 600, X0 = 14, W = 332;
+    const cw = (f: number, t: number) => Math.cos(2 * PI * f * (t - .5) + PI / 4), sinc = (x: number) => Math.abs(x) < 1e-9 ? 1 : Math.sin(PI * x) / (PI * x);
+    const heard = (f: number) => sinc(f - 3), X = (t: number) => X0 + t * W;
+    const put = (t: string, a: Record<string, string | number>, s?: string) => g.appendChild(el(t, a, s));
+    const path = (fn: (t: number) => number, y: number, h: number) => { let s = ''; for (let i = 0; i <= N; i++) s += `${i ? 'L' : 'M'}${X(i / N).toFixed(1)} ${(y - fn(i / N) * h).toFixed(1)}`; return s; };
+    const upd = () => {
+      const f = +r.value, whole = Math.abs(f - Math.round(f)) < .01, mine = Math.abs(f - 3) < .01, v = heard(f); let p = 0, m = 0;
+      for (let i = 0; i < N; i++) { const q = cw(3, (i + .5) / N) * cw(f, (i + .5) / N); if (q > 0) p += q; else m -= q; }
+      p = p * 200 / N; m = m * 200 / N; g.innerHTML = '';
+      const zero = (y: number) => put('line', { x1: X0, x2: X0 + W, y1: y, y2: y, stroke: 'var(--line)' });
+      put('text', { x: X0, y: 14, class: 'b' }, '내가 듣는 줄: 3번 출렁임'); zero(40); put('path', { d: path((t) => cw(3, t), 40, 18), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.2 });
+      put('text', { x: X0, y: 82, class: 'b' }, `들어온 파도: ${num(f, 1)}번 출렁임`); zero(108); put('path', { d: path((t) => cw(f, t), 108, 18), fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 2.2, 'stroke-dasharray': '6 3' });
+      put('text', { x: X0, y: 150, class: 'b' }, '둘을 곱한 값: 위는 더하고 아래는 뺀다');
+      const pr = (sg: number) => path((t) => { const q = cw(3, t) * cw(f, t); return sg * q > 0 ? q : 0; }, 188, 28) + `L${X(1)} 188L${X(0)} 188Z`;
+      put('path', { d: pr(1), fill: 'var(--accent)', opacity: .8 }); put('path', { d: pr(-1), fill: 'url(#wlo-h)', stroke: 'var(--qday)', 'stroke-width': 1 }); put('line', { x1: X0, x2: X0 + W, y1: 188, y2: 188, stroke: 'var(--ink-3)' });
+      const fx = (q: number) => 24 + (q - 1) / 5 * 312, fy = (q: number) => 330 - q * 74;
+      put('text', { x: X0, y: 242, class: 'b' }, '횟수마다 3번 줄에 들리는 크기'); put('line', { x1: 24, x2: 336, y1: 330, y2: 330, stroke: 'var(--ink-3)' });
+      let s = ''; for (let i = 0; i <= 250; i++) { const q = 1 + i / 50; s += `${i ? 'L' : 'M'}${fx(q).toFixed(1)} ${fy(Math.abs(heard(q))).toFixed(1)}`; } put('path', { d: s, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2 });
+      [1, 2, 3, 4, 5, 6].forEach((k) => { put('line', { x1: fx(k), x2: fx(k), y1: 326, y2: 334, stroke: 'var(--ink-2)', 'stroke-width': 1.6 }); put('text', { x: fx(k), y: 350, 'text-anchor': 'middle' }, `${k}번 줄`); });
+      put('line', { x1: fx(f), x2: fx(f), y1: 330, y2: fy(Math.abs(v)), stroke: 'var(--qday)', 'stroke-width': 2, 'stroke-dasharray': '3 3' }); put('circle', { cx: fx(f), cy: fy(Math.abs(v)), r: 6, fill: 'var(--qday)', stroke: 'var(--surface)', 'stroke-width': 2 });
+      $('wlo-f-out').textContent = `${f.toFixed(1)}번`; $('wlo-p').textContent = num(p); $('wlo-m').textContent = m < .5 ? '0' : `−${num(m)}`; $('wlo-s').textContent = `${num(Math.abs(v) < .005 ? 0 : Math.abs(v) * 100)}%`;
+      $('wlo-msg').textContent = mine ? '내 줄이다. 곱한 값이 모두 위쪽이라 고스란히 더해진다.' : whole ? `${Math.round(f)}번 줄은 옆에서 함께 울려도 더한 만큼 빼져 0이다. 3번 줄에는 들리지 않는다.` : `글자 안에서 출렁임이 딱 끝나지 않는다. 3번 줄에 ${num(Math.abs(v) * 100)}%가 새어 들어온다.`;
+    };
+    r.addEventListener('input', upd); upd();
+  }
+</script>

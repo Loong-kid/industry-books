@@ -1,0 +1,83 @@
+---
+// 4장: 메아리 하나가 있는 길로 16QAM 을 실제로 보내고 받아 본다. 20MHz, 줄 64개, 표본 0.05µs(= 15m).
+---
+<div class="sim" id="wle-sim">
+  <div class="sim-head"><span class="tag">시뮬레이터</span><h4>메아리 속에서 보내 보기</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>보내는 방법<output></output><select id="wle-m" class="geo-sel"><option value="0">① 줄 하나로 빠르게</option><option value="1">② 줄 64개, 글자를 바로 이어 붙임</option><option value="2">③ 줄 64개, 글자 사이를 비움</option><option value="3">④ 줄 64개, 글자 끝을 복사해 앞에 붙임</option></select></label>
+      <label>메아리가 더 돌아온 거리<output id="wle-d-out"></output><input id="wle-d" type="range" min="1" max="24" step="1" value="8" /></label>
+    </div>
+    <svg viewBox="0 0 360 356" role="img" aria-labelledby="wle-msg"><defs><pattern id="wle-h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--qday-soft)" /><line x1="0" y1="0" x2="0" y2="5" stroke="var(--qday)" stroke-width="2.4" /></pattern></defs><g id="wle-g"></g></svg>
+    <div class="sim-out">
+      <div><span>메아리가 늦는 시간</span><strong id="wle-t"></strong></div>
+      <div><span>잘못 읽은 점</span><strong id="wle-e"></strong></div>
+      <div><span>비트를 싣지 못하는 시간</span><strong id="wle-l"></strong></div>
+    </div>
+    <p id="wle-msg" class="wl-msg" aria-live="polite"></p>
+    <ol class="sim-try">
+      <li>①에서 거리를 15m로 줄여 보자. 그래도 점이 뭉개진다. 글자가 워낙 짧아 15m면 벌써 다음 글자다.</li>
+      <li>②로 바꾸고 15m에서 천천히 늘려 보자. 짧은 메아리는 거뜬히 견디다가 멀어질수록 흐려진다.</li>
+      <li>같은 거리에서 ③과 ④를 견줘 보자. 앞 글자가 들어오지 않는 것은 둘이 같은데 ③은 흐리고 ④는 또렷하다.</li>
+      <li>④에서 240m를 넘겨 보자. 복사해 둔 길이보다 늦게 온 메아리는 막지 못한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">교육용 모델. 폭 20MHz, 별자리는 점 16개, 메아리는 하나이고 크기는 곧장 온 신호의 절반이다. 점 768개를 실제로 보내고 받은 결과다. 줄 64개를 모두 썼고(실제 와이파이는 52개), ②~④는 줄마다 메아리의 영향을 알고 바로잡았다. ①은 메아리를 계산으로 지우는 회로 없이 읽었다.</p>
+</div>
+<script>
+  import { $, inp, el, num } from '../geo/kit';
+  if (document.getElementById('wle-sim')) {
+    const m = $('wle-m') as unknown as HTMLSelectElement, d = inp('wle-d'), g = $('wle-g'), N = 64, S = 12, A = .5, G = 16, q = 1 / Math.sqrt(10), C = Float64Array.from({ length: N }, (_, i) => Math.cos(2 * Math.PI * i / N)), I = Float64Array.from({ length: N }, (_, i) => Math.sin(2 * Math.PI * i / N));
+    let k = 20261; const rnd = () => (k = (k * 16807) % 2147483647) / 2147483647, lv = () => (Math.floor(rnd() * 4) * 2 - 3) * q, gs = () => .03 * Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd());
+    type P = [number, number];
+    const data: P[] = Array.from({ length: N * (S + 1) }, () => [lv(), lv()]), noise: P[] = Array.from({ length: (N + G) * (S + 2) }, () => [gs(), gs()]);
+    const near = (v: number) => Math.max(-3, Math.min(3, Math.round((v / q + 3) / 2) * 2 - 3)) * q;
+    // sg=1 이면 줄 → 파도, -1 이면 파도 → 줄
+    const ft = (x: P[], sg: number): P[] => Array.from({ length: N }, (_, a) => { let r = 0, i = 0; for (let b = 0; b < N; b++) { const w = a * b % N, c = C[w], s = sg * I[w]; r += x[b][0] * c - x[b][1] * s; i += x[b][0] * s + x[b][1] * c; } return [r / 8, i / 8]; });
+    const body = Array.from({ length: S + 1 }, (_, s) => ft(data.slice(s * N, s * N + N), 1));
+    const run = (mode: number, D: number): [P, P][] => {
+      const out: [P, P][] = [];
+      if (!mode) { for (let n = N; n < N * (S + 1); n++) out.push([[data[n][0] + A * data[n - D][0] + noise[n][0], data[n][1] + A * data[n - D][1] + noise[n][1]], data[n]]); return out; }
+      const gd = mode > 1 ? G : 0, tx: P[] = [];
+      body.forEach((b) => { for (let i = N - gd; i < N; i++) tx.push(mode === 3 ? b[i] : [0, 0]); tx.push(...b); });
+      for (let s = 1; s <= S; s++) {
+        const at = s * (N + gd) + gd, y: P[] = Array.from({ length: N }, (_, i) => [0, 1].map((c) => tx[at + i][c] + A * tx[at + i - D][c] + noise[at + i][c]) as P), Y = ft(y, -1);
+        Y.forEach(([r, i], f) => { const w = f * D % N, hr = 1 + A * C[w], hi = -A * I[w], z = hr * hr + hi * hi; out.push([[(r * hr + i * hi) / z, (i * hr - r * hi) / z], data[s * N + f]]); });
+      }
+      return out;
+    };
+    const put = (t: string, a: Record<string, string | number>, s?: string) => g.appendChild(el(t, a, s));
+    const upd = () => {
+      const mode = +m.value, D = +d.value, late = D * .05, res = run(mode, D), gd = mode > 1 ? .8 : 0; g.innerHTML = '';
+      put('text', { x: 4, y: 14, class: 'b' }, mode ? '받는 쪽이 듣는 시간: 글자 하나 3.2µs' : '받는 쪽이 듣는 시간: 글자 하나 0.05µs');
+      put('text', { x: 4, y: 48 }, '곧장'); put('text', { x: 4, y: 88 }, '메아리');
+      const x0 = 48, x1 = 354, box = (a: number, b: number, y: number, h: number, fill: string, stroke: string, t = '', c = 'on') => { const p = Math.max(x0, a), r = Math.min(x1, b); if (r - p < .6) return; put('rect', { x: p, y, width: r - p, height: h, fill, stroke, 'stroke-width': 1 }); if (t && r - p > t.length * 9 + 4) put('text', { x: (p + r) / 2, y: y + h / 2 + 4, 'text-anchor': 'middle', class: c }, t); };
+      let wa = 0, wb = 0;
+      if (mode) {
+        const X = (t: number) => x0 + (t + 1.3) / 5.9 * (x1 - x0); wa = X(0); wb = X(3.2);
+        [0, late].forEach((o, r) => {
+          const y = r ? 74 : 30, h = r ? 22 : 28;
+          box(X(-gd - 3.2 + o), X(-gd + o), y, h, 'var(--surface-2)', 'var(--ink-3)', '앞 글자', '');
+          if (gd) { box(X(-gd + o), X(o), y, h, mode === 3 ? 'var(--accent-soft)' : 'var(--bg)', mode === 3 ? 'var(--accent)' : 'var(--ink-3)', mode === 3 ? '복사' : '빔', ''); box(X(3.2 + o), X(4 + o), y, h, mode === 3 ? 'var(--accent-soft)' : 'var(--bg)', 'var(--ink-3)', '', ''); }
+          box(X(o), X(3.2 + o), y, h, 'var(--accent)', 'var(--accent)', '이 글자'); box(X(3.2 + gd + o), X(7 + o), y, h, 'var(--surface-2)', 'var(--ink-3)', '뒤', '');
+        });
+        if (late > gd) box(X(0), X(late - gd), 74, 22, 'url(#wle-h)', 'var(--qday)');
+      } else {
+        const w = (x1 - x0) / 9; wa = x0 + 4 * w; wb = wa + w;
+        for (let i = 0; i < 9; i++) { const me = i === 4, X = x0 + i * w, n = 41 + i; box(X, X + w, 30, 28, me ? 'var(--accent)' : 'var(--surface-2)', 'var(--ink-3)', `${n}`, me ? 'on' : ''); box(X, X + w, 74, 22, me ? 'url(#wle-h)' : 'var(--surface-2)', me ? 'var(--qday)' : 'var(--ink-3)', me ? '' : `${n - D}`, ''); }
+        put('text', { x: (wa + wb) / 2, y: 118, 'text-anchor': 'middle', class: 'b' }, `${45 - D}번 글자의 메아리`);
+      }
+      put('rect', { x: wa, y: 23, width: wb - wa, height: 80, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2, 'stroke-dasharray': '5 3' }); if (mode) put('text', { x: (wa + wb) / 2, y: 118, 'text-anchor': 'middle' }, '점선 안만 듣는다');
+      const c0 = 108, cy = 244, u = 62, px = (v: number) => c0 + Math.max(-1.6, Math.min(1.6, v)) * u, py = (v: number) => cy - Math.max(-1.6, Math.min(1.6, v)) * u;
+      put('rect', { x: c0 - 102, y: cy - 102, width: 204, height: 204, fill: 'var(--bg)', stroke: 'var(--line)' }); [-2, 0, 2].forEach((v) => { put('line', { x1: px(v * q), x2: px(v * q), y1: cy - 102, y2: cy + 102, stroke: 'var(--line)' }); put('line', { x1: c0 - 102, x2: c0 + 102, y1: py(v * q), y2: py(v * q), stroke: 'var(--line)' }); });
+      let bad = 0, ok = '', no = '';
+      res.forEach(([[a, b], [s, t]]) => { const x = px(a), y = py(b); if (Math.abs(near(a) - s) > .01 || Math.abs(near(b) - t) > .01) { bad++; no += `M${(x - 2.6).toFixed(1)} ${(y - 2.6).toFixed(1)}l5.2 5.2m0 -5.2l-5.2 5.2`; } else ok += `M${(x - 1.6).toFixed(1)} ${y.toFixed(1)}a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0`; });
+      put('path', { d: ok, fill: 'var(--accent)' }); put('path', { d: no, fill: 'none', stroke: 'var(--qday)', 'stroke-width': 1.4 });
+      put('text', { x: 226, y: 158, class: 'b' }, '받은 점 768개'); put('circle', { cx: 232, cy: 180, r: 3.4, fill: 'var(--accent)' }); put('text', { x: 244, y: 184 }, '제대로 읽음'); put('path', { d: 'M228 200l8 8m0 -8l-8 8', stroke: 'var(--qday)', 'stroke-width': 2 }); put('text', { x: 244, y: 208 }, '잘못 읽음'); put('text', { x: 226, y: 240 }, '칸 16개의 가운데에'); put('text', { x: 226, y: 257 }, '모일수록 또렷하다.');
+      const pc = bad / res.length * 100; $('wle-d-out').textContent = `${D * 15}m`; $('wle-t').textContent = `${num(late, 2)}µs`; $('wle-e').textContent = bad ? `${num(pc, pc < 10 ? 1 : 0)}%` : '없음'; $('wle-l').textContent = mode > 1 ? '20%' : '없음';
+      const over = late - gd;
+      $('wle-msg').textContent = !mode ? `45번 글자를 듣는 동안 ${D}글자 앞의 메아리가 통째로 겹친다.` : over > .001 ? `앞 글자의 끝 ${num(over, 2)}µs가 점선 안에 들어왔다. 글자의 ${num(over / 3.2 * 100, 1)}%다.` : mode === 2 ? `앞 글자는 막았다. 하지만 메아리의 앞 ${num(late, 2)}µs가 비어 파도가 잘렸고, 줄끼리 섞인다.` : '점선 안에 이 글자의 파도만 온전히 들어 있다. 줄끼리 섞이지 않는다.';
+    };
+    m.addEventListener('change', upd); d.addEventListener('input', upd); upd();
+  }
+</script>
