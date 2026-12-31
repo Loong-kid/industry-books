@@ -1,6 +1,6 @@
 ---
-// 네트워크 칩 책의 개념도. mode: switch(허브와 스위치) · pipeline(스위치 칩 안) · tcam(S램 칸과 TCAM 칸) · tofino(고정 칩과 토피노) · shapes(스위치를 엮는 다섯 모양) · pam(NRZ와 PAM4) · clos(네 문짜리로 여덟 잇기) · reach(거리별 연결) · cpo(전기선의 길이) · ocs(거울 스위치)
-interface Props { mode: 'switch' | 'pipeline' | 'tcam' | 'tofino' | 'shapes' | 'pam' | 'clos' | 'reach' | 'cpo' | 'ocs' }
+// 네트워크 칩 책의 개념도. mode: switch(허브와 스위치) · pipeline(스위치 칩 안) · tcam(S램 칸과 TCAM 칸) · tofino(고정 칩과 토피노) · shapes(스위치를 엮는 다섯 모양) · module(트랜시버 속) · ends(케이블 끝 네 가지) · dsp(DSP 앞뒤 신호) · cpotop(위에서 본 CPO) · pam(NRZ와 PAM4) · clos(네 문짜리로 여덟 잇기) · reach(거리별 연결) · cpo(전기선의 길이) · ocs(거울 스위치)
+interface Props { mode: 'switch' | 'pipeline' | 'tcam' | 'tofino' | 'shapes' | 'module' | 'ends' | 'dsp' | 'cpotop' | 'pam' | 'clos' | 'reach' | 'cpo' | 'ocs' }
 const { mode } = Astro.props;
 const R = (x: number, y: number, w: number, h: number, c: string, rx = 6) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
 const T = (x: number, y: number, t: string, c = '', a = 'start') => `<text class="nf-t ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
@@ -108,6 +108,76 @@ if (mode === 'switch') {
     svg += R(346, 206, 268, 202, 'nf-pick', 12) + pan(480, 224, '클로 그물', '두 번: 길이 여럿이다'); for (const a of u) for (const b of l) svg += ln(a, b);
     svg += way([l[0], u[1], l[3]], 'nf-way2') + way([l[0], u[2], l[3]], 'nf-way2') + way([l[0], u[0], l[3]]) + u.map((p) => sw(p)).join('') + l.map((p, i) => sw(p, i === 0 ? 'A' : i === 3 ? 'B' : '')).join(''); }
   cap = '네모는 스위치이고 서버는 뺐다. 굵은 선은 A에서 B까지 가는 길, 클로의 굵은 점선은 대신 쓸 수 있는 다른 길이다. 토러스의 판 밖으로 나간 점선은 반대쪽 끝과 이어진다. 횟수는 이 작은 그림에서 센 것이다.';
+} else if (mode === 'module') {
+  vb = '0 0 640 262'; aria = '트랜시버 속. 전기 신호가 금색 단자로 들어와 DSP와 레이저를 거쳐 빛으로 나가고, 들어온 빛은 광검출기와 증폭기와 DSP를 거쳐 전기로 나간다';
+  svg += T(60, 18, '스위치 안쪽(전기)', 'sm', 'middle') + T(580, 18, '바깥(빛)', 'sm', 'middle') + T(320, 18, '트랜시버', 'b', 'middle');
+  svg += R(112, 30, 412, 172, 'nf-area', 14);
+  // 금색 단자
+  for (let i = 0; i < 8; i++) svg += R(96, 44 + i * 18.6, 30, 11, 'nf-gold', 2);
+  svg += R(6, 40, 78, 152, 'nf-box', 6) + T(45, 112, '스위치의', 'sm', 'middle') + T(45, 129, '소켓', 'sm', 'middle');
+  svg += R(158, 46, 92, 140, 'nf-chip', 8) + T(204, 110, 'DSP', 'b on', 'middle') + T(204, 130, '신호 다듬기', 'xs on', 'middle');
+  svg += R(300, 46, 156, 56, 'nf-key') + T(378, 70, '레이저와 변조기', 'b', 'middle') + T(378, 89, '전기 → 빛', 'sm', 'middle');
+  svg += R(300, 130, 66, 56, 'nf-box') + T(333, 163, '증폭기', 'sm', 'middle') + R(386, 130, 70, 56, 'nf-key') + T(421, 154, '광검출기', 'sm', 'middle') + T(421, 172, '빛 → 전기', 'xs', 'middle');
+  svg += R(488, 42, 34, 148, 'nf-box', 4) + T(505, 112, '광섬유', 'xs', 'middle') + T(505, 126, '소켓', 'xs', 'middle');
+  const E = 'nf-hot', EH = 'nf-hh', O = 'nf-lt', OH = 'nf-lh';
+  svg += arrow(128, 74, 156, 74, E, EH) + arrow(250, 74, 298, 74, E, EH) + arrow(456, 74, 486, 74, O, OH) + arrow(522, 74, 622, 74, O, OH);
+  svg += arrow(622, 158, 524, 158, O, OH) + arrow(488, 158, 458, 158, O, OH) + arrow(386, 158, 368, 158, E, EH) + arrow(300, 158, 252, 158, E, EH) + arrow(158, 158, 130, 158, E, EH);
+  svg += T(574, 64, '보내는 빛', 'xs', 'middle') + T(574, 148, '받는 빛', 'xs', 'middle') + T(111, 216, '금색 단자', 'xs', 'middle');
+  svg += L(190, 240, 226, 240, E) + T(234, 244, '전기(굵은 실선)', 'sm') + L(370, 240, 406, 240, O) + T(414, 244, '빛(점선)', 'sm');
+  cap = '위쪽이 보내는 길, 아래쪽이 받는 길이다. 부품의 자리와 크기는 알아보기 쉽게 줄여 그렸다. 진짜 제품에는 전원 칩과 제어 칩도 있고, 한 방향에 여러 줄이 나란히 간다.';
+} else if (mode === 'ends') {
+  vb = '0 0 640 330'; aria = '같은 구멍에 꽂는 네 가지 선의 끝 속. DAC는 단자뿐, AEC는 신호를 되살리는 칩, AOC와 트랜시버는 칩과 광 부품이 들어 있다';
+  const plug = (x: number, y: number, flip: boolean, inside: [string, string][]) => {
+    let s = R(x, y, 128, 46, 'nf-area', 6) + R(flip ? x + 122 : x - 12, y + 9, 18, 28, 'nf-gold', 2);
+    const it = flip ? [...inside].reverse() : inside;
+    it.forEach(([t, c], i) => { const w = it.length > 1 ? 56 : 84, X = x + (it.length > 1 ? 6 + i * 60 : 22); s += R(X, y + 8, w, 30, c, 4) + T(X + w / 2, y + 27, t, c === 'nf-chip' ? 'xs on' : 'xs', 'middle'); });
+    return s;
+  };
+  const row = (y: number, n: string, d: string, inside: [string, string][], c: string, mid: string, split = false) => {
+    let s = T(8, y + 20, n, 'b') + T(8, y + 38, d, 'xs') + plug(150, y, false, inside) + plug(494, y, true, inside);
+    if (!inside.length) s += T(214, y + 28, '비어 있다', 'xs', 'middle') + T(558, y + 28, '비어 있다', 'xs', 'middle');
+    s += `<line class="${c}" x1="${split ? 292 : 278}" y1="${y + 23}" x2="${split ? 480 : 494}" y2="${y + 23}"/>` + T(386, y + 14, mid, 'sm', 'middle');
+    if (split) s += R(280, y + 14, 14, 18, 'nf-box', 2) + R(478, y + 14, 14, 18, 'nf-box', 2) + T(386, y + 40, '뽑을 수 있다', 'xs', 'middle');
+    return s;
+  };
+  svg += T(214, 18, '이쪽 끝의 속', 'sm', 'middle') + T(558, 18, '저쪽 끝의 속', 'sm', 'middle') + T(386, 18, '선', 'sm', 'middle');
+  svg += row(32, 'DAC', '전원 없는 구리', [], 'nf-elec', '구리: 전기');
+  svg += row(102, 'AEC', '칩을 넣은 구리', [['되살리는 칩', 'nf-chip']], 'nf-elec2', '가는 구리: 전기');
+  svg += row(172, 'AOC', '광 케이블', [['칩', 'nf-chip'], ['광 부품', 'nf-key']], 'nf-lt', '광섬유: 빛');
+  svg += row(242, '트랜시버', '광섬유와 따로', [['DSP', 'nf-chip'], ['광 부품', 'nf-key']], 'nf-lt', '광섬유: 빛', true);
+  svg += T(320, 318, '아래로 갈수록 멀리 가고, 전기를 더 쓰고, 비싸진다', 'sm acc', 'middle');
+  cap = '바깥쪽의 노란 네모가 스위치 구멍에 물리는 금색 단자다. 네 가지 모두 단자의 모양이 같아 같은 구멍에 꽂힌다. 굵은 실선은 전기, 점선은 빛이다.';
+} else if (mode === 'dsp') {
+  vb = '0 0 640 210'; aria = 'DSP에 들어가는 신호는 단이 뭉개져 있고, 나오는 신호는 네 단이 다시 뚜렷하다';
+  const sy = [0, 3, 1, 2, 0, 3, 3, 1, 0, 2, 3, 0], top = 52, bot = 152, w = 15, yy = (v: number) => bot - (v / 3) * (bot - top);
+  const lines = (x: number) => [0, 1, 2, 3].map((v) => L(x, yy(v), x + sy.length * w, yy(v), 'nf-grid')).join('');
+  // 앞 신호의 꼬리가 뒤에 남는 모양: 1차 지연 회로를 두 번 거친 값
+  let a = 0.8, b = 1.1, d1 = ''; const n = 16;
+  sy.forEach((v, i) => { for (let k = 0; k < n; k++) { a += (v - a) / 13; b += (a - b) / 7; d1 += `${d1 ? 'L' : 'M'}${(16 + (i + k / n) * w).toFixed(1)} ${yy(b).toFixed(1)} `; } });
+  let d2 = ''; sy.forEach((v, i) => { d2 += `${i ? 'L' : 'M'}${444 + i * w + 2} ${yy(v)} L${444 + (i + 1) * w - 2} ${yy(v)} `; });
+  svg += T(106, 24, '들어온 신호', 'b', 'middle') + lines(16) + `<path class="nf-path" d="${d1}"/>` + T(106, 178, '네 단 가운데 어디인지 흐릿하다', 'sm', 'middle');
+  svg += arrow(204, 102, 238, 102) + R(242, 54, 156, 96, 'nf-chip', 10) + T(320, 78, 'DSP', 'b on', 'middle') + T(320, 98, '재서 숫자로 바꾸고', 'xs on', 'middle') + T(320, 115, '꼬리를 빼고', 'xs on', 'middle') + T(320, 132, '몇째 단인지 정한다', 'xs on', 'middle') + arrow(400, 102, 436, 102);
+  svg += T(534, 24, '새로 만든 신호', 'b', 'middle') + lines(444) + `<path class="nf-wave" d="${d2}"/>` + T(534, 178, '네 단이 다시 뚜렷하다', 'sm', 'middle');
+  cap = '점선 네 줄이 PAM4의 네 단이다. 왼쪽은 오른쪽과 같은 신호가 앞 신호의 꼬리에 겹쳐 뭉개진 모습을 셈해 그린 것이다.';
+} else if (mode === 'cpotop') {
+  vb = '0 0 640 318'; aria = '위에서 본 보통 스위치와 CPO 스위치. 보통 스위치는 칩에서 앞면 트랜시버까지 전기선이 길고, CPO는 칩 둘레의 광 부품 여덟 개에서 앞면까지 광섬유가 간다';
+  const box = (x: number, t: string) => T(x + 145, 18, t, 'b', 'middle') + R(x, 28, 290, 232, 'nf-area', 10);
+  svg += box(16, '보통 스위치') + box(334, 'CPO 스위치');
+  const cx1 = 161, cx2 = 479, cy = 100;
+  for (let i = 0; i < 8; i++) { const x = 36 + i * 32.4, X = x + 12; svg += `<path class="nf-elec3" d="M${(cx1 - 28 + i * 8).toFixed(1)} ${cy + 36} L${(cx1 - 28 + i * 8).toFixed(1)} ${150 + Math.abs(i - 3.5) * 9} L${X.toFixed(1)} ${150 + Math.abs(i - 3.5) * 9} L${X.toFixed(1)} 206"/>` + R(x, 206, 24, 66, 'nf-key', 3) + `<line class="nf-lt" x1="${X.toFixed(1)}" y1="272" x2="${X.toFixed(1)}" y2="294"/>`; }
+  svg += R(cx1 - 40, cy - 36, 80, 72, 'nf-chip') + T(cx1, cy + 5, '스위치 칩', 'sm on', 'middle') + `<text class="nf-t sm lab" x="${cx1}" y="192" text-anchor="middle">전기로 20~30cm</text>` + T(cx1, 310, '꽂는 트랜시버가 앞면에 줄지어 선다', 'sm', 'middle');
+  // CPO: 네 변에 둘씩 광 부품
+  const oe: [number, number, number, number][] = [[-30, -62, 26, 20], [4, -62, 26, 20], [-30, 42, 26, 20], [4, 42, 26, 20], [-64, -30, 20, 26], [-64, 4, 20, 26], [44, -30, 20, 26], [44, 4, 20, 26]];
+  const px = [403, 425, 447, 469, 491, 513, 535, 557];
+  const go = [[cx2 - 17, cy + 62], [cx2 + 17, cy + 62]];
+  ([[cx2 - 17, cy - 62, 379, 2], [cx2 + 17, cy - 62, 579, 5], [cx2 - 64, cy - 17, 388, 1], [cx2 - 64, cy + 17, 397, 0], [cx2 + 64, cy - 17, 570, 6], [cx2 + 64, cy + 17, 561, 7]] as [number, number, number, number][]).forEach(([x, y, r, p], i) => {
+    const t = i < 2 ? `M${x} ${y} L${x} ${y - 6 - (i ? 0 : 0)} L${r} ${y - 6} L${r} ${190 - i * 2} L${px[p]} 206` : `M${x} ${y} L${r} ${y} L${r} ${184 + (i % 2) * 8} L${px[p]} 206`; svg += `<path class="nf-lt" fill="none" d="${t}"/>`; });
+  go.forEach(([x, y], i) => { svg += `<path class="nf-lt" fill="none" d="M${x} ${y} L${px[3 + i]} 206"/>`; });
+  svg += `<rect class="nf-pkg" x="${cx2 - 70}" y="${cy - 68}" width="140" height="136" rx="8"/>` + R(cx2 - 40, cy - 38, 80, 76, 'nf-chip') + T(cx2, cy + 5, '스위치 칩', 'sm on', 'middle') + oe.map(([x, y, w, h]) => R(cx2 + x, cy + y, w, h, 'nf-key', 3)).join('');
+  svg += px.map((x) => R(x - 8, 206, 16, 66, 'nf-box', 3) + `<line class="nf-lt" x1="${x}" y1="272" x2="${x}" y2="294"/>`).join('');
+  svg += R(344, 206, 40, 66, 'nf-hotbox', 3) + T(364, 236, '레이저', 'xs', 'middle') + T(364, 250, '상자', 'xs', 'middle') + R(574, 206, 40, 66, 'nf-hotbox', 3) + T(594, 236, '레이저', 'xs', 'middle') + T(594, 250, '상자', 'xs', 'middle');
+  svg += T(cx2, 310, '광섬유 구멍과 레이저 상자만 앞면에 있다', 'sm', 'middle');
+  cap = '아래쪽이 앞면이다. 굵은 실선은 전기, 점선은 빛이다. 왼쪽의 파란 테두리 네모는 꽂는 트랜시버, 오른쪽 칩 둘레의 파란 테두리 네모 여덟 개는 광 부품이다. 레이저 상자에서 광 부품으로 가는 광섬유와 문의 수는 줄여 그렸다.';
 } else if (mode === 'pam') {
   vb = '0 0 640 214'; aria = 'NRZ는 두 단으로 한 비트, PAM4는 네 단으로 두 비트를 보낸다. 단 사이의 간격이 3분의 1이 된다';
   const top = 48, bot = 138;
@@ -211,6 +281,12 @@ if (mode === 'switch') {
   .nf-way2 { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 5 4; stroke-linejoin: round; }
   .nf-wrap { stroke: var(--ink-3); stroke-width: 1.3; stroke-dasharray: 3 3; }
   .nf-pick { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+  .nf-gold { fill: #e0a92e; stroke: #8a6410; stroke-width: .8; }
+  .nf-lt { stroke: var(--accent); stroke-width: 2.2; stroke-dasharray: 5 4; }
+  .nf-lh { fill: var(--accent); }
+  .nf-elec2 { stroke: var(--qday); stroke-width: 2.6; }
+  .nf-elec3 { fill: none; stroke: var(--qday); stroke-width: 2.2; }
+  .nf-t.lab { stroke: var(--surface-2); stroke-width: 6px; paint-order: stroke; }
   .nf-p1 { fill: var(--accent); }
   .nf-p2 { fill: var(--qday); }
   .nf-p3 { fill: var(--ink-3); }

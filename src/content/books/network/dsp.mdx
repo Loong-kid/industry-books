@@ -8,11 +8,11 @@ goals:
   - "DSP를 빼는 방식(LPO)이 무엇을 얻고 잃는지 설명한다"
   - "마벨과 브로드컴이 나눠 가진 시장이 어떻게 생겼는지 안다"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-31
 asOf: 2026-12-22
 ---
 
-스위치 앞면에 꽂힌 광 트랜시버를 만져 보면 뜨겁다. 초당 800기가비트짜리 하나가 16~18와트를 쓴다.[^np] <Claim level="press" /> 요즘 방 하나를 밝히는 LED 전구보다 많다. 이런 것이 스위치 하나에 64개 꽂힌다. 스위치 칩보다 앞면이 더 많은 전기를 쓴다(8장).
+스위치 앞면에 꽂힌 광 트랜시버(전기와 빛을 서로 바꾸는 부품, 16장)를 만져 보면 뜨겁다. 초당 800기가비트짜리 하나가 16~18와트를 쓴다.[^np] <Claim level="press" /> 요즘 방 하나를 밝히는 LED 전구보다 많다. 이런 것이 스위치 하나에 64개 꽂힌다. 스위치 칩보다 앞면이 더 많은 전기를 쓴다(8장).
 
 레이저가 뜨거워서일까? 레이저는 일부다. 가장 큰 몫은 신호를 다듬는 칩, <Term en="Digital signal processor" tip="트랜시버 안에서 찌그러진 고속 신호를 계산으로 되살리고 오류를 고치는 칩">DSP</Term>가 쓴다.
 
@@ -27,7 +27,13 @@ asOf: 2026-12-22
 3. 광섬유를 수백 미터 간다.
 4. 상대 트랜시버가 빛을 전기로 바꾸고, 기판을 지나 스위치 칩에 닿는다.
 
-DSP는 2번과 4번의 문 앞에 서 있다. 들어온 신호를 1초에 천억 번 넘게 재서 숫자로 바꾸고, 메아리를 빼고, 단을 판정하고, 깨끗한 신호를 새로 만든다. 4장의 SerDes와 같은 일을 더 심한 조건에서 한다. 이 부품이 있으면 **어떤 스위치에 꽂아도, 어떤 회사의 트랜시버와 만나도** 통한다. 업계가 비싼 값과 열을 감수한 까닭이다.
+DSP는 2번과 4번의 문 앞에 서 있다. 들어온 신호를 1초에 천억 번 넘게 재서 숫자로 바꾸고, 메아리를 빼고, 단을 판정하고, 깨끗한 신호를 새로 만든다. 4장의 SerDes와 같은 일을 더 심한 조건에서 한다.
+
+<NetFigure mode="dsp" />
+
+실물은 손톱만 한 네모난 칩이다. 엔비디아의 800기가비트 트랜시버를 [뜯어 본 기사의 사진](https://www.chargerlab.com/teardown-of-the-nvidia-800g-dual-port-osfp-optical-transceiver-mma4z00-ns/)을 보면, 금색 단자 쪽에 마벨이 만든 DSP가 앉아 있고 그 옆에 레이저 부품 둘이 나란히 있다. DSP 위에는 열을 옮기는 재료를 채우고, 금속 껍데기에 방열 핀을 새겨 식힌다. 이 제품은 많게는 17와트를 쓴다.[^cl] <Claim level="media" />
+
+DSP가 있으면 **어떤 스위치에 꽂아도, 어떤 회사의 트랜시버와 만나도** 통한다. 업계가 비싼 값과 열을 감수한 까닭이다.
 
 ## 어쩌다 만들어진 과점
 
@@ -113,6 +119,7 @@ DSP 쪽도 가만있지 않는다. 마벨은 3나노 공정의 1.6테라비트 D
   why="둘이 따로 팔리던 시대가 끝나면 한쪽만 가진 회사는 불리하다. 루멘텀은 레이저와 광 회로 스위치를 만든다."
 />
 
+[^cl]: ChargerLAB, "Teardown of the NVIDIA 800G Dual-Port OSFP Optical Transceiver MMA4Z00-NS"(DSP와 레이저의 실물 사진이 있다). https://www.chargerlab.com/teardown-of-the-nvidia-800g-dual-port-osfp-optical-transceiver-mma4z00-ns/
 [^np]: The Next Platform, "The Third Time Will Be The Charm For Broadcom Switch Co-Packaged Optics"(2025-10-17, 800G 꽂는 광 16~18W · LPO 약 10W). https://nextplatform.com/2025/10/17/the-third-time-will-be-the-charm-for-broadcom-switch-co-packaged-optics
 [^share]: Ben Pouladian, "AI Optical Interconnect Landscape 2026" https://bepresearch.substack.com/p/the-quiet-architect · 36Kr, "Rising Emerging Players in the Optical Chip Sector" https://eu.36kr.com/en/p/3870758441178373 (서로 다른 추정, 권위 있는 집계 아님)
 [^cis]: WWT, "Light Speed Ahead - Optical Networking Trends in 2026"(시스코 800G LPO 절감률). https://www.wwt.com/blog/light-speed-ahead-optical-networking-trends-in-2026
