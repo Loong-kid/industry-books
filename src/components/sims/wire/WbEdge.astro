@@ -1,0 +1,40 @@
+---
+// 24장: 칩의 크기는 회로, 가장자리 패드, 돌기 가운데 가장 큰 것이 정한다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="wbed-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>무엇이 칩의 크기를 정하나</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>단자의 수<output id="wbed-n-out"></output><input id="wbed-n" type="range" min="20" max="5000" step="10" value="60" /></label>
+      <label>회로가 차지하는 한 변<output id="wbed-s-out"></output><input id="wbed-s" type="range" min="10" max="250" step="5" value="30" /></label>
+      <label>선의 패드 간격<output id="wbed-p-out"></output><input id="wbed-p" type="range" min="35" max="130" step="5" value="50" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 210" role="img" aria-label="회로, 선의 패드, 돌기가 저마다 필요로 하는 칩의 한 변"><g id="wbed-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>선으로 이을 때 한 변</span><strong id="wbed-w"></strong></div>
+      <div><span>돌기로 이을 때 한 변</span><strong id="wbed-b"></strong></div>
+      <div><span>돌기로 바꾸면 넓이가</span><strong id="wbed-r"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"전원 칩"을 보자. 회로가 가장 크다. 돌기로 바꾸어도 <strong>칩은 조금도 작아지지 않는다</strong>.</li>
+      <li>"오늘의 프로세서"를 눌러 보자. 가장자리에 패드를 다 놓으려면 칩이 회로보다 몇 배 커야 한다. 선으로는 만들 수 없는 칩이다.</li>
+      <li>"1993년의 프로세서"에서 패드 간격을 100에서 50으로 줄여 보자. 돌기 없이도 칩이 회로 크기로 돌아온다. 플립칩이 늦게 퍼진 까닭 하나가 여기 있다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">패드는 네 변에 한 줄로, 돌기는 0.13밀리미터 간격으로 앞면 전체에 놓는다고 보았다. 전원에 쓰는 단자도 신호와 똑같이 세었다. 예시의 숫자는 이 책이 고른 값이다.</p>
+</div>
+<script>
+  import { mount, T, R, L, fx } from '../quant/lib';
+  mount('wbed', ['n', 's', 'p'], [['전원 칩', [60, 30, 50]], ['1993년의 프로세서', [500, 100, 100]], ['오늘의 프로세서', [5000, 150, 50]]], (v, set, draw) => {
+    const s = v.s / 10, w = (v.n * v.p) / 4000, b = Math.sqrt(v.n) * 0.13, W = Math.max(s, w), B = Math.max(s, b), q = 330 / Math.max(s, w, b);
+    const row = (y: number, n: string, x: number, c: string, t: string) => T(178, y + 21, n, 'b', 'end') + R(190, y, x * q, 32, c) + T(198 + x * q, y + 21, `${fx(x, 1)}mm`, t);
+    const top = W === s && B === s ? '회로가 크기를 정한다. 싼 쪽을 고르면 된다' : W > B ? '가장자리가 모자라 칩이 커진다' : '돌기 쪽이 더 넓은 칩을 요구한다';
+    draw(row(20, '회로가 필요한 변', s, 'dim', 'b') + row(70, '패드가 필요한 변', w, 'key', 'acc') + row(120, '돌기가 필요한 변', b, 'hotb', 'hot') + L(190, 12, 190, 160, 'ax') + T(310, 190, top, 'big', 'middle'));
+    const r = (B * B) / (W * W); set('n-out', `${v.n.toLocaleString()}개`); set('s-out', `${fx(s, 1)}mm`); set('p-out', `${v.p}µm`); set('w', `${fx(W, 1)}mm`); set('b', `${fx(B, 1)}mm`); set('r', Math.abs(r - 1) < 0.01 ? '그대로다' : r < 1 ? `${fx((1 - r) * 100, 0)}% 준다` : `${fx((r - 1) * 100, 0)}% 는다`);
+  });
+</script>

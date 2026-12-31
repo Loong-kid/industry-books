@@ -1,0 +1,41 @@
+---
+// 17장: 가속을 두 배로 올려도 한 바퀴는 조금만 준다. 붙는 시간을 줄이는 쪽이 낫다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="wbti-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>두 배로 밀기와 절반만 누르기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>머리의 가속<output id="wbti-g-out"></output><input id="wbti-g" type="range" min="2" max="200" step="1" value="100" /></label>
+      <label>한 번 누르는 시간<output id="wbti-b-out"></output><input id="wbti-b" type="range" min="2" max="60" step="1" value="10" /></label>
+      <label>선의 길이<output id="wbti-d-out"></output><input id="wbti-d" type="range" min="5" max="60" step="1" value="20" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 200" role="img" aria-label="지금 기계, 가속을 두 배로 올린 기계, 누르는 시간을 절반으로 줄인 기계의 한 바퀴"><g id="wbti-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>한 가닥</span><strong id="wbti-a"></strong></div>
+      <div><span>가속을 두 배로</span><strong id="wbti-p"></strong></div>
+      <div><span>누르는 시간을 절반으로</span><strong id="wbti-q"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"지금 기계"를 보자. 힘을 두 배로 써도 한 바퀴는 <strong>10%도 줄지 않는다</strong>.</li>
+      <li>"덜 빠른 기계"를 눌러 보자. 가속이 10분의 1이면 두 방법의 이득이 비슷하다. 기계가 빨라질수록 더 세게 미는 이득이 줄어든 것이다.</li>
+      <li>선의 길이를 끝까지 늘려 보자. 세 배로 길어져도 시간은 그만큼 늘지 않는다. 멀리 갈수록 더 빨라질 틈이 있기 때문이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">한 바퀴에 옆으로 두 번, 위아래로 0.5밀리미터씩 네 번 움직이고 두 번 누른다고 놓았다. 거리의 반은 속도를 올리고 반은 줄인다. 불꽃과 자리 잡기에 0.008초를 더했다. 이 책의 어림이다.</p>
+</div>
+<script>
+  import { mount, T, R, L, fx } from '../quant/lib';
+  const M = (g: number, d: number) => { const t = (m: number) => 2 * Math.sqrt(m / (g * 9.8)) * 1000; return 2 * t(d / 1000) + 4 * t(0.0005); };
+  mount('wbti', ['g', 'b', 'd'], [['지금 기계', [100, 10, 20]], ['덜 빠른 기계', [10, 10, 20]], ['긴 선', [100, 10, 60]]], (v, set, draw) => {
+    const d = v.d / 10, m = M(v.g, d), m2 = M(v.g * 2, d), b = v.b * 2, a = m + b + 8, p = m2 + b + 8, q = m + b / 2 + 8, k = 370 / a;
+    const row = (y: number, n: string, x: number, z: number, s: string, c: string) => T(148, y + 21, n, 'b', 'end') + R(160, y, x * k, 32, 'key') + R(160 + x * k, y, z * k, 32, 'hotb') + R(160 + (x + z) * k, y, 8 * k, 32, 'dim') + T(168 + (x + z + 8) * k, y + 21, s, c);
+    const cut = (x: number) => `${fx((1 - x / a) * 100, 0)}% 줄어듦`;
+    draw(row(34, '지금', m, b, `${fx(a / 1000, 3)}초`, 'acc') + row(82, '가속 두 배', m2, b, cut(p), 'hot') + row(130, '누르기 절반', m, b / 2, cut(q), 'hot') + L(160, 26, 160, 170, 'ax') + T(160, 18, '파랑: 움직이기', 'acc') + T(300, 18, '주황: 누르기', 'hot') + T(310, 192, Math.abs(p - q) < a * 0.02 ? '두 방법이 비슷하다' : p < q ? '더 세게 미는 쪽이 낫다' : '덜 누르는 쪽이 낫다', 'big', 'middle'));
+    set('g-out', `중력의 ${v.g}배`); set('b-out', `${fx(v.b / 1000, 3)}초`); set('d-out', `${fx(d, 1)}mm`); set('a', `${fx(a / 1000, 3)}초`); set('p', `${fx(p / 1000, 3)}초`); set('q', `${fx(q / 1000, 3)}초`);
+  });
+</script>

@@ -1,0 +1,42 @@
+---
+// 19장: 금값이 오르면 구리용 새 기계의 본전을 찾는 때가 1년 넘던 데서 몇 달로 줄어든다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="wbgo-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>구리로 바꾸면 언제 본전일까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>금 한 온스<output id="wbgo-u-out"></output><input id="wbgo-u" type="range" min="250" max="5400" step="1" value="400" /></label>
+      <label>선의 굵기<output id="wbgo-d-out"></output><input id="wbgo-d" type="range" min="15" max="30" step="1" value="20" /></label>
+      <label>기계 한 대<output id="wbgo-m-out"></output><input id="wbgo-m" type="range" min="3" max="30" step="1" value="10" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 230" role="img" aria-label="금값에 따라 새 기계의 본전을 찾는 데 걸리는 달 수"><g id="wbgo-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>금선 한 가닥의 금값</span><strong id="wbgo-w"></strong></div>
+      <div><span>한 시간에 아끼는 돈</span><strong id="wbgo-s"></strong></div>
+      <div><span>본전까지</span><strong id="wbgo-t"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>네 단추를 차례로 눌러 보자. 기계도 칩도 그대로인데 <strong>금값만으로</strong> 1년 넘던 본전이 한 달 남짓으로 준다.</li>
+      <li>"2004년"에서 선의 굵기를 30까지 올려 보자. 굵은 선을 쓰는 공장은 금값이 쌀 때에도 바꿀 만했다.</li>
+      <li>"2026년"에서 굵기를 15로 내려 보자. 금선 공장이 선을 가늘게 해 버티는 방법이다. 본전이 다시 멀어진다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">선의 길이 2밀리미터, 한 가닥 0.06초, 한 해의 85%를 돌린다고 놓았다. 환율은 1,400원, 구리선은 한 가닥 0.06원으로 굵기와 관계없이 두었다. 조건을 다시 찾고 시험하는 값은 넣지 않아 실제 본전은 더 늦다. 이 책의 어림이다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx } from '../quant/lib';
+  const W = (u: number, d: number) => Math.PI * (d / 20000) ** 2 * 0.2 * 19.32 * u * 1400 / 31.1035;
+  const S = (u: number, d: number) => (W(u, d) - 0.06) * 60000;
+  const N = (u: number, d: number, m: number) => { const s = S(u, d); return s <= 0 ? 99 : (m * 1e7) / s / (7446 / 12); };
+  mount('wbgo', ['u', 'd', 'm'], [['2004년, 400달러', [400, 20, 10]], ['2009년, 1,000달러', [1000, 20, 10]], ['2011년, 1,772달러', [1772, 20, 10]], ['2026년, 3,600달러', [3600, 20, 10]]], (v, set, draw) => {
+    const X = (u: number) => 60 + (u / 5400) * 530, Y = (n: number) => 190 - Math.min(n, 24) * 6.5, n = N(v.u, v.d, v.m), pts: [number, number][] = [];
+    for (let u = 250; u <= 5400; u += 25) { const k = N(u, v.d, v.m); if (k <= 24) pts.push([X(u), Y(k)]); }
+    draw([0, 6, 12, 18, 24].map((k) => L(60, Y(k), 590, Y(k)) + T(52, Y(k) + 4, `${k}달`, '', 'end')).join('') + [1000, 2000, 3000, 4000, 5000].map((u) => T(X(u), 208, `${u.toLocaleString()}달러`, '', 'middle')).join('') + (pts.length > 1 ? path(pts) : '') + (n <= 24 ? L(X(v.u), Y(n), X(v.u), 190, 'ax') + C(X(v.u), Y(n), 7) + T(X(v.u) + (v.u > 4200 ? -12 : 12), Y(n) - 10, `${fx(n, 1)}달`, 'big', v.u > 4200 ? 'end' : 'start') : T(320, 60, '두 해가 지나도 본전을 못 찾는다', 'big', 'middle')) + T(320, 226, '금 한 온스의 값', 'b', 'middle'));
+    set('u-out', `${v.u.toLocaleString()}달러`); set('d-out', `${v.d}µm`); set('m-out', `${fx(v.m / 10, 1)}억 원`); set('w', `${fx(W(v.u, v.d), 2)}원`); set('s', S(v.u, v.d) > 0 ? `${(Math.round(S(v.u, v.d) / 1000) * 1000).toLocaleString()}원` : '없음'); set('t', n > 24 ? '두 해 넘게' : `${fx(n, 1)}달`);
+  });
+</script>
