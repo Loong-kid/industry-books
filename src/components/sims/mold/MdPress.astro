@@ -1,0 +1,49 @@
+---
+// 16장: 프레스를 여럿 두면 나르는 팔이 가득 찰 때까지만 빨라진다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="mdpr-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>프레스를 몇 개까지 붙일까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>프레스의 수<output id="mdpr-p-out"></output><input id="mdpr-p" type="range" min="1" max="8" step="1" value="1" /></label>
+      <label>굳히는 시간<output id="mdpr-c-out"></output><input id="mdpr-c" type="range" min="30" max="180" step="10" value="90" /></label>
+      <label>팔이 한 번 나르는 시간<output id="mdpr-h-out"></output><input id="mdpr-h" type="range" min="10" max="50" step="5" value="25" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 262" role="img" aria-label="프레스마다 나르는 때와 굳히는 때와 노는 때를 막대로 늘어놓았다"><g id="mdpr-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>한 시간에 누르는 횟수</span><strong id="mdpr-n"></strong></div>
+      <div><span>팔이 일하는 시간</span><strong id="mdpr-a"></strong></div>
+      <div><span>프레스를 하나 더 붙이면</span><strong id="mdpr-x"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"하나"에서 "넷"으로 바꾸면 횟수가 네 배가 된다. 팔은 <strong>노는 시간</strong>만 줄였을 뿐이다.</li>
+      <li>"여섯"을 누르면 점선 막대가 보인다. 프레스가 팔을 기다리며 노는 시간이다.</li>
+      <li>여섯을 둔 채 굳히는 시간을 30초로 줄여 보자. 횟수가 그대로다. 막힌 곳이 팔이기 때문이다. 이번에는 나르는 시간을 줄여 보자.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">팔은 하나이고 한 번에 프레스 하나만 돌본다고 보았다. 90초와 25초는 이 책이 고른 값이다. 틀을 닦는 시간과 수지를 데우는 시간은 넣지 않았다.</p>
+</div>
+<script>
+  import { mount, T, L, R, fx } from '../quant/lib';
+  mount('mdpr', ['p', 'c', 'h'], [['하나', [1, 90, 25]], ['넷', [4, 90, 25]], ['여섯', [6, 90, 25]], ['넷, 느린 수지', [4, 160, 25]]], (v, set, draw) => {
+    const rate = (p: number) => 3600 * Math.min(p / (v.c + v.h), 1 / v.h), n = rate(v.p), more = rate(v.p + 1) - n;
+    const cyc = Math.max(v.c + v.h, v.p * v.h), span = 400, X = (t: number) => 92 + (t / span) * 510;
+    const dy = 200 / Math.max(v.p, 4), bh = Math.min(30, dy - 8);
+    let g = '';
+    for (let i = 0; i < v.p; i++) {
+      const y = 14 + i * dy; g += T(84, y + bh / 2 + 4, `프레스 ${i + 1}`, 'b', 'end');
+      const bar = (a: number, b: number, c: string) => { const s = Math.max(0, a), e = Math.min(span, b); return e > s ? R(X(s), y, X(e) - X(s), bh, c) : ''; };
+      for (let k = -2; k * cyc < span; k++) { const t0 = k * cyc + i * v.h; g += bar(t0, t0 + v.h, 'hotb') + bar(t0 + v.h, t0 + v.h + v.c, 'key') + bar(t0 + v.h + v.c, t0 + cyc, 'dash'); }
+    }
+    g += L(92, 218, 602, 218, 'ax') + [0, 100, 200, 300, 400].map((t) => T(X(t), 234, `${t}초`, '', 'middle')).join('');
+    g += R(150, 244, 16, 12, 'hotb') + T(172, 254, '팔이 넣고 뺀다') + R(290, 244, 16, 12, 'key') + T(312, 254, '굳힌다') + R(390, 244, 16, 12, 'dash') + T(412, 254, '팔을 기다린다');
+    draw(g);
+    set('p-out', `${v.p}개`); set('c-out', `${v.c}초`); set('h-out', `${v.h}초`);
+    set('n', `${Math.round(n)}번`); set('a', `${Math.round(Math.min(1, (v.p * v.h) / (v.c + v.h)) * 100)}%`); set('x', more < 0.5 ? '늘지 않는다' : `${fx(more, 0)}번 는다`);
+  });
+</script>

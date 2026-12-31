@@ -1,0 +1,48 @@
+---
+// 23장: 수지를 붙인 웨이퍼가 식으며 휘는 정도. 티모셴코의 두 겹 식.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="mdwa-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>얼마나 휠까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>규소의 두께<output id="mdwa-s-out"></output><input id="mdwa-s" type="range" min="100" max="775" step="25" value="775" /></label>
+      <label>수지의 두께<output id="mdwa-e-out"></output><input id="mdwa-e" type="range" min="50" max="800" step="50" value="400" /></label>
+      <label>수지가 1℃에 늘어나는 정도<output id="mdwa-a-out"></output><input id="mdwa-a" type="range" min="3" max="20" step="1" value="10" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 240" role="img" aria-label="왼쪽은 옆에서 본 웨이퍼의 휨, 오른쪽은 규소의 두께에 따라 휘는 정도의 곡선이다"><g id="mdwa-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>가장자리가 들린 높이</span><strong id="mdwa-b"></strong></div>
+      <div><span>기계가 집을 수 있을까(1mm 기준)</span><strong id="mdwa-k"></strong></div>
+      <div><span>규소와 늘어남의 차이</span><strong id="mdwa-r"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"얇게 간 규소"를 누르면 수지는 그대로인데 휨이 <strong>네 배 넘게</strong> 커진다.</li>
+      <li>"모래를 늘린 수지"를 누르면 절반 넘게 준다. 채움재가 무게의 90%까지 가는 까닭이다.</li>
+      <li>얇게 간 규소를 둔 채 수지도 100마이크로미터로 줄여 보자. 휨이 절반 아래로 준다. 규소를 갈수록 수지도 함께 얇아야 한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">300밀리미터 웨이퍼, 규소는 1℃에 100만분의 2.6 늘고 뻣뻣함은 169기가파스칼, 수지는 14기가파스칼로 놓았다. 85℃를 식힌다. 실제 수지는 천천히 풀어지고, 크게 휠 때는 이 식보다 덜 휜다.</p>
+</div>
+<script>
+  import { mount, T, L, C, path, fx } from '../quant/lib';
+  mount('mdwa', ['s', 'e', 'a'], [['두꺼운 규소', [775, 400, 10]], ['얇게 간 규소', [300, 400, 10]], ['모래를 늘린 수지', [775, 400, 6]], ['얇게 바른 수지', [775, 100, 10]]], (v, set, draw) => {
+    const bow = (s: number) => { const m = v.e / s, n = 14 / 169, h = (s + v.e) / 1000, e = (v.a - 2.6) * 85e-6, k = (6 * e * (1 + m) ** 2) / (h * (3 * (1 + m) ** 2 + (1 + m * n) * (m * m + 1 / (m * n)))); return (k * 150 * 150) / 2; };
+    const b = bow(v.s), up = Math.min(b, 26) * 3.2, x0 = 24, w = 230, y0 = 150, ts = 6 + v.s / 60, te = 4 + v.e / 50;
+    const arc = (o: number) => { const p: [number, number][] = []; for (let i = 0; i <= 40; i++) { const u = i / 20 - 1; p.push([x0 + (w * i) / 40, y0 + o - up * u * u]); } return p; };
+    const shape = (a: number, c: number, cls: string) => `<path class="${cls}" d="M${[...arc(a), ...arc(c).reverse()].map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}Z"/>`;
+    let g = L(x0, y0 + ts + 1, x0 + w, y0 + ts + 1, 'dash') + shape(0, ts, 'dim') + shape(-te, 0, 'key') + T(x0 + w / 2, y0 + ts + 22, '규소', 'b', 'middle') + T(x0 + w / 2, y0 - te - 10, '수지', 'b', 'middle') + T(x0 + w / 2, 222, b > 1 ? '가장자리가 들린다' : '거의 평평하다', b > 1 ? 'hot' : 'acc', 'middle');
+    const X = (s: number) => 330 + ((s - 100) / 675) * 262, Y = (n: number) => 190 - Math.min(n, 30) * 5.4;
+    g += [0, 10, 20, 30].map((n) => L(330, Y(n), 592, Y(n)) + T(322, Y(n) + 4, `${n}`, '', 'end')).join('') + [100, 300, 500, 775].map((s) => T(X(s), 208, `${s}`, '', 'middle')).join('');
+    const pts: [number, number][] = []; for (let s = 100; s <= 775; s += 15) if (bow(s) <= 30) pts.push([X(s), Y(bow(s))]);
+    if (pts.length > 1) g += path(pts);
+    g += (b <= 30 ? C(X(v.s), Y(b), 6) : '') + T(461, 230, '규소의 두께(µm)에 따라 들린 높이(mm)', 'b', 'middle');
+    draw(g);
+    set('s-out', `${v.s}마이크로미터`); set('e-out', `${v.e}마이크로미터`); set('a-out', `100만분의 ${v.a}`);
+    set('b', `${fx(b, 1)}mm`); set('k', b > 1 ? '어렵다' : '집는다'); set('r', `${fx((v.a - 2.6) / 2.6, 1)}배`);
+  });
+</script>

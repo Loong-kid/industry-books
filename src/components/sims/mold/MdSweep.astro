@@ -1,0 +1,54 @@
+---
+// 7장: 수지가 칸을 채우는 시간과 선이 눕는 정도. 빠르면 물살이, 느리면 끈끈함이 선을 민다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="mdsw-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>몇 초에 채우면 덜 쓰러질까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>선의 굵기<output id="mdsw-d-out"></output><input id="mdsw-d" type="range" min="15" max="33" step="1" value="25" /></label>
+      <label>선의 길이<output id="mdsw-l-out"></output><input id="mdsw-l" type="range" min="1" max="6" step="0.5" value="3" /></label>
+      <label>채우는 시간<output id="mdsw-t-out"></output><input id="mdsw-t" type="range" min="2" max="25" step="1" value="8" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 240" role="img" aria-label="왼쪽은 위에서 본 선의 휨, 오른쪽은 채우는 시간에 따라 선이 눕는 정도의 곡선이다"><g id="mdsw-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>선이 눕는 정도</span><strong id="mdsw-s"></strong></div>
+      <div><span>옆으로 간 거리</span><strong id="mdsw-m"></strong></div>
+      <div><span>5%를 넘지 않는 시간</span><strong id="mdsw-w"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"너무 빨리"와 "너무 천천히"를 번갈아 눌러 보자. <strong>둘 다</strong> 보통보다 많이 눕는다. 바닥은 가운데에 있다.</li>
+      <li>"가는 선"을 누르면 곡선 전체가 위로 올라간다. 시간을 아무리 옮겨도 5% 선 밑으로 내려오지 않는다.</li>
+      <li>가는 선을 둔 채 길이를 2밀리미터로 줄이면 다시 쓸 수 있다. 굵기를 못 바꾸면 선을 짧게 해야 한다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">미는 힘은 빠르기와 끈끈함에, 버티는 힘은 굵기의 네제곱과 길이의 세제곱에 달렸다고 보았다. 수지는 8초마다 2.7배씩 끈끈해진다. 굵기 25마이크로미터, 길이 3밀리미터, 8초에 2%가 되도록 맞춘 어림이다. 실제 값은 수지와 틀에 따라 크게 다르다.</p>
+</div>
+<script>
+  import { mount, T, L, R, C, path, fx } from '../quant/lib';
+  mount('mdsw', ['d', 'l', 't'], [['보통의 선', [25, 3, 8]], ['너무 빨리', [25, 3, 2]], ['너무 천천히', [25, 3, 25]], ['가는 선', [15, 3, 8]]], (v, set, draw) => {
+    const sw = (t: number) => 2 * ((Math.exp(t / 8) / t) / (Math.E / 8)) * Math.pow(v.l / 3, 3) * Math.pow(25 / v.d, 4);
+    const s = sw(v.t), bad = s > 5, mm = (s / 100) * v.l * 1000;
+    let g = R(24, 40, 60, 160, 'dim') + R(214, 40, 40, 160, 'dim') + T(54, 30, '칩', 'b', 'middle') + T(234, 30, '다리', 'b', 'middle');
+    const k = Math.min(s, 22) * 2.4;
+    [70, 120, 170].forEach((y) => {
+      g += L(84, y, 214, y, 'dash') + C(84, y, 4) + C(214, y, 4);
+      const p: [number, number][] = []; for (let i = 0; i <= 26; i++) p.push([84 + i * 5, y + k * Math.sin((Math.PI * i) / 26)]);
+      g += path(p);
+    });
+    g += T(149, 222, bad ? '옆 선에 닿을 수 있다' : '아직 떨어져 있다', bad ? 'hot' : 'acc', 'middle');
+    const X = (t: number) => 320 + (t - 2) * 11.6, Y = (n: number) => 190 - Math.min(n, 20) * 8;
+    g += [0, 5, 10, 15, 20].map((n) => L(320, Y(n), 590, Y(n)) + T(312, Y(n) + 4, `${n}%`, '', 'end')).join('') + [2, 8, 14, 20, 25].map((t) => T(X(t), 208, `${t}초`, '', 'middle')).join('');
+    const pts: [number, number][] = []; for (let t = 2; t <= 25; t += 0.5) if (sw(t) <= 20) pts.push([X(t), Y(sw(t))]);
+    if (pts.length > 1) g += path(pts);
+    g += L(320, Y(5), 590, Y(5), 'dash') + T(455, Y(5) - 6, '5% 선', 'hot', 'middle') + (s <= 20 ? C(X(v.t), Y(s), 6) : T(455, 30, '그림 밖으로 나갔다', 'hot', 'middle')) + T(455, 230, '채우는 시간에 따라 눕는 정도', 'b', 'middle');
+    draw(g);
+    const ok: number[] = []; for (let t = 2; t <= 25; t++) if (sw(t) <= 5) ok.push(t);
+    set('d-out', `${v.d}마이크로미터`); set('l-out', `${fx(v.l, 1)}밀리미터`); set('t-out', `${v.t}초`);
+    set('s', `${fx(s, 1)}%`); set('m', `${Math.round(mm)}µm`); set('w', ok.length ? `${ok[0]}~${ok[ok.length - 1]}초` : '없다');
+  });
+</script>
