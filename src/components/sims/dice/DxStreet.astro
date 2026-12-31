@@ -1,0 +1,39 @@
+---
+// 2장: 길을 좁히면 웨이퍼 한 장에서 칩이 몇 개 더 나오나. 칩이 작을수록 효과가 크다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="dxst-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>길을 좁히면 칩이 몇 개 늘까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>칩의 한 변<output id="dxst-w-out"></output><input id="dxst-w" type="range" min="3" max="200" step="1" value="10" /></label>
+      <label>지금의 길<output id="dxst-a-out"></output><input id="dxst-a" type="range" min="40" max="120" step="5" value="80" /></label>
+      <label>좁힌 길<output id="dxst-b-out"></output><input id="dxst-b" type="range" min="5" max="80" step="5" value="15" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 236" role="img" aria-label="칩과 길을 같은 배율로 그린 두 그림. 왼쪽은 지금의 길, 오른쪽은 좁힌 길"><g id="dxst-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>지금 나오는 칩</span><strong id="dxst-a1"></strong></div>
+      <div><span>좁힌 뒤에 나오는 칩</span><strong id="dxst-b1"></strong></div>
+      <div><span>늘어난 몫</span><strong id="dxst-c1"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"1mm 칩"과 "10mm 칩"을 번갈아 눌러 보자. 길을 똑같이 65마이크로미터 좁혔는데 늘어나는 몫은 열 배 가까이 다르다.</li>
+      <li>칩의 한 변을 0.3밀리미터까지 줄여 보자. 길을 좁히는 것만으로 웨이퍼를 반 장쯤 더 산 셈이 된다. <strong>작은 칩을 만드는 회사가 새 기계를 먼저 찾은 까닭이다.</strong></li>
+    </ol>
+  </div>
+  <p class="sim-assume">지름 300밀리미터 웨이퍼의 가장자리 3밀리미터는 쓰지 않는다고 보았고, 칩은 정사각형으로 놓았다. 칩의 수는 어림식이다. 셈은 부록 A에 있다.</p>
+</div>
+<script>
+  import { mount, T, R, fx } from '../quant/lib';
+  const N = (w: number, s: number) => { const A = (w + s) * (w + s); return Math.round(Math.PI * 294 * 294 / 4 / A - Math.PI * 294 / Math.sqrt(2 * A)); };
+  mount('dxst', ['w', 'a', 'b'], [['0.5mm 칩', [5, 80, 15]], ['1mm 칩', [10, 80, 15]], ['5mm 칩', [50, 80, 15]], ['10mm 칩', [100, 80, 15]]], (v, set, draw) => {
+    const w = v.w / 10, a = v.a / 1000, b = Math.min(v.a, v.b) / 1000, na = N(w, a), nb = N(w, b), k = 176 / (3 * w + 4 * a);
+    const pic = (x: number, s: number) => { let o = R(x, 24, 176, 176, 'hotb'); const p = (w + s) * k; for (let i = 0; i * p < 176; i++) for (let j = 0; j * p < 176; j++) { const X = i * p + s * k, Y = j * p + s * k, W = Math.min(w * k, 176 - X), H = Math.min(w * k, 176 - Y); if (W > 0.3 && H > 0.3) o += R(x + X, 24 + Y, W, H, 'key'); } return o; };
+    draw(pic(60, a) + pic(380, b) + T(148, 16, `길 ${v.a}`, 'b', 'middle') + T(468, 16, `길 ${fx(b * 1000, 0)}`, 'b', 'middle') + T(308, 116, '같은 넓이', 'b', 'middle') + T(310, 226, '파랑이 칩, 주황이 톱밥이 되는 길이다', '', 'middle'));
+    set('w-out', `${fx(w, 1)}밀리미터`); set('a-out', `${v.a}마이크로미터`); set('b-out', `${fx(b * 1000, 0)}마이크로미터`); set('a1', `${na.toLocaleString()}개`); set('b1', `${nb.toLocaleString()}개`); set('c1', `${fx((nb / na - 1) * 100, 1)}%`);
+  });
+</script>

@@ -1,0 +1,40 @@
+---
+// 31장: 좁은 길이 벌어 주는 칩의 값과 더 드는 자르는 값을 견준다. 비싼 웨이퍼에서는 큰 칩도 이득으로 나온다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="dxpk-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>좁은 길은 제값을 할까</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>다 만든 웨이퍼 한 장의 값<output id="dxpk-p-out"></output><input id="dxpk-p" type="range" min="50" max="3000" step="50" value="100" /></label>
+      <label>칩의 한 변<output id="dxpk-w-out"></output><input id="dxpk-w" type="range" min="5" max="200" step="5" value="10" /></label>
+      <label>플라스마에 더 드는 값<output id="dxpk-e-out"></output><input id="dxpk-e" type="range" min="1" max="200" step="1" value="10" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 200" role="img" aria-label="좁은 길로 더 얻은 칩의 값과 더 드는 자르는 값의 비교"><g id="dxpk-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>더 나오는 칩</span><strong id="dxpk-a"></strong></div>
+      <div><span>그 칩들의 값</span><strong id="dxpk-b"></strong></div>
+      <div><span>한 장의 이득</span><strong id="dxpk-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"싼 웨이퍼, 큰 칩"을 눌러 보자. 더 얻은 칩의 값이 더 드는 값에 못 미친다.</li>
+      <li>그대로 웨이퍼값만 2,000만 원으로 올려 보자. 칩은 똑같이 하나쯤 늘 뿐인데 이득이 10만 원을 넘는다.</li>
+      <li>"비싼 웨이퍼, 큰 칩"에서 더 드는 값을 열 배인 10만 원까지 올려 보자. 그래도 남는다. <strong>큰 칩에 쓰이지 않는 까닭은 자르는 값에 있지 않다.</strong></li>
+    </ol>
+  </div>
+  <p class="sim-assume">지름 300밀리미터 웨이퍼에서 길을 80에서 15마이크로미터로 좁힌다고 보았다. 칩의 값은 웨이퍼값을 지금 나오는 칩의 수로 나눈 것이다. 불량, 설계를 고치는 값, 새 방법을 시험하는 값은 넣지 않았다. 모두 이 책의 어림이다.</p>
+</div>
+<script>
+  import { mount, T, R, L, fx } from '../quant/lib';
+  const N = (w: number, s: number) => { const A = (w + s) * (w + s); return Math.PI * 294 * 294 / 4 / A - Math.PI * 294 / Math.sqrt(2 * A); };
+  const won = (x: number) => `${x < 0 ? '−' : ''}${fx(Math.abs(x), Math.abs(x) < 10 ? 1 : 0)}만 원`;
+  mount('dxpk', ['p', 'w', 'e'], [['싼 웨이퍼, 작은 칩', [100, 10, 10]], ['싼 웨이퍼, 큰 칩', [100, 200, 10]], ['비싼 웨이퍼, 큰 칩', [2000, 200, 10]]], (v, set, draw) => {
+    const w = v.w / 10, a = N(w, 0.08), b = N(w, 0.015), g = (b - a) / a * v.p, e = v.e / 10, m = Math.max(g, e), q = 340 / m;
+    draw(T(168, 63, '더 얻은 칩의 값', 'b', 'end') + R(180, 40, Math.max(1, g * q), 36, 'key') + T(188 + g * q, 63, won(g), 'acc') + T(168, 133, '더 드는 자르는 값', 'b', 'end') + R(180, 110, Math.max(1, e * q), 36, 'hotb') + T(188 + e * q, 133, won(e), 'hot') + L(180, 26, 180, 160, 'ax') + T(310, 188, g > e ? '좁은 길이 이긴다' : '넓은 길이 낫다', 'big', 'middle'));
+    set('p-out', `${v.p.toLocaleString()}만 원`); set('w-out', `${fx(w, 1)}밀리미터`); set('e-out', won(e)); set('a', `${Math.round(b - a).toLocaleString()}개`); set('b', won(g)); set('c', won(g - e));
+  });
+</script>

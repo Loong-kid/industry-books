@@ -1,0 +1,39 @@
+---
+// 11장: 한 줄씩 자르는 톱의 시간은 줄의 수를 따르고, 한꺼번에 파는 기계의 시간은 두께만 따른다.
+import '../quant/qt.css';
+---
+<div class="sim qts" id="dxti-sim">
+  <div class="sim-head">
+    <span class="tag">계산기</span>
+    <h4>한 줄씩 자르기와 한꺼번에 파기</h4>
+  </div>
+  <div class="sim-body">
+    <div class="qts-btns" role="group" aria-label="예시 고르기"></div>
+    <div class="sim-controls">
+      <label>칩의 한 변<output id="dxti-w-out"></output><input id="dxti-w" type="range" min="5" max="200" step="5" value="100" /></label>
+      <label>웨이퍼의 두께<output id="dxti-t-out"></output><input id="dxti-t" type="range" min="50" max="775" step="25" value="100" /></label>
+      <label>톱이 나아가는 빠르기<output id="dxti-v-out"></output><input id="dxti-v" type="range" min="10" max="150" step="10" value="50" /></label>
+    </div>
+    <div class="qts-scroll"><svg viewBox="0 0 620 200" role="img" aria-label="웨이퍼 한 장을 톱으로 자르는 시간과 한꺼번에 파는 시간의 비교"><g id="dxti-draw"></g></svg></div>
+    <div class="sim-out">
+      <div><span>톱이 지나는 줄</span><strong id="dxti-a"></strong></div>
+      <div><span>톱의 시간</span><strong id="dxti-b"></strong></div>
+      <div><span>한꺼번에 파는 시간</span><strong id="dxti-c"></strong></div>
+    </div>
+    <ol class="sim-try">
+      <li>"얇고 작은 칩"과 "두껍고 큰 칩"을 번갈아 눌러 보자. 이기는 쪽이 바뀐다.</li>
+      <li>"얇고 작은 칩"에서 톱의 빠르기를 끝까지 올려 보자. 세 배로 밀어도 시간은 3분의 1까지 줄지 않는다. 다음 줄로 옮기는 시간이 줄마다 붙기 때문이다.</li>
+      <li>칩의 한 변만 움직여 보자. <strong>아래 막대는 꿈쩍도 하지 않는다.</strong> 두께만 보는 기계이기 때문이다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">지름 300밀리미터 웨이퍼, 길 80마이크로미터로 놓았다. 줄마다 앞뒤로 20밀리미터를 더 지나고 다음 줄로 옮기는 데 1초를 쳤다. 한꺼번에 파는 기계는 20장의 플라스마이고 1분에 20마이크로미터를 판다고 보았다. 넣고 빼고 씻는 시간은 뺐다. 톱은 두꺼운 웨이퍼에서 더 천천히 밀어야 하지만 여기서는 직접 고르게 했다.</p>
+</div>
+<script>
+  import { mount, T, R, L, fx } from '../quant/lib';
+  const say = (m: number) => m < 60 ? `${fx(m, m < 10 ? 1 : 0)}분` : `${Math.floor(Math.round(m) / 60)}시간 ${Math.round(m) % 60}분`;
+  mount('dxti', ['w', 't', 'v'], [['얇고 작은 칩', [10, 100, 50]], ['얇고 큰 칩', [100, 100, 50]], ['두껍고 큰 칩', [100, 700, 50]]], (v, set, draw) => {
+    const w = v.w / 10, n = Math.round(600 / (w + 0.08)), a = n * ((Math.PI * 75 + 20) / v.v + 1) / 60, b = v.t / 20, m = Math.max(a, b), q = 380 / m;
+    draw(T(128, 63, '톱', 'b', 'end') + R(140, 40, Math.max(1, a * q), 36, 'hotb') + T(148 + a * q, 63, say(a), 'hot') + T(128, 133, '한꺼번에', 'b', 'end') + R(140, 110, Math.max(1, b * q), 36, 'key') + T(148 + b * q, 133, say(b), 'acc') + L(140, 26, 140, 160, 'ax') + T(310, 188, a > b ? `한꺼번에 파는 쪽이 ${fx(a / b, 1)}배 빠르다` : `톱이 ${fx(b / a, 1)}배 빠르다`, 'big', 'middle'));
+    set('w-out', `${fx(w, 1)}밀리미터`); set('t-out', `${v.t}마이크로미터`); set('v-out', `1초에 ${v.v}밀리미터`); set('a', `${n.toLocaleString()}줄`); set('b', say(a)); set('c', say(b));
+  });
+</script>
