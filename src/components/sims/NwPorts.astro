@@ -1,0 +1,75 @@
+---
+// 네트워크 칩 5장: 문 네 개짜리 칩으로 아래층을 하나씩 달며 위층의 문이 차는 모습만 보여 준다. 스위치 수 · 속도 셈은 NwDesign 이 맡으므로 여기에 넣지 않는다.
+---
+<div class="sim" id="npt-sim">
+  <div class="sim-head"><span class="tag">꽂아 보기</span><h4>문 네 개짜리 칩에 아래층을 하나씩</h4></div>
+  <div class="sim-body">
+    <div class="sim-controls">
+      <label>아래층 스위치의 수<output id="npt-a-o"></output><input id="npt-a" type="range" min="1" max="5" step="1" value="1" /></label>
+    </div>
+    <svg viewBox="0 0 360 236" role="img" aria-label="아래층 스위치의 위쪽 문이 위층 스위치의 문에 꽂힌 모습"><g id="npt-d"></g></svg>
+    <p class="npt-key"><span><i class="f"></i>선이 꽂힌 문</span><span><i></i>빈 문</span><span><i class="s"></i>서버를 단 문</span><span><b></b>방금 단 아래층의 선</span></p>
+    <p class="npt-why" id="npt-why" aria-live="polite"></p>
+    <ol class="sim-try">
+      <li>아래층을 하나씩 늘리자. 하나를 달 때마다 위층 스위치마다 문이 딱 하나씩 찬다.</li>
+      <li>넷을 달면 위층의 문이 모두 찬다. 다섯째는 꽂을 곳이 없다.</li>
+    </ol>
+  </div>
+  <p class="sim-assume">가장 크게 키울 때의 모습이라 아래층의 위쪽 문을 서로 다른 위층에 하나씩 꽂았다. 아래층이 몇 개뿐이면 같은 위층에 여러 가닥을 모아 꽂아 위층의 수를 줄일 수 있다.</p>
+</div>
+<style is:global>
+  #npt-sim svg { display: block; width: 100%; max-width: 540px; height: auto; margin: 0 auto; }
+  #npt-sim svg text { font-family: var(--sans); font-size: 11.5px; fill: var(--ink); }
+  #npt-sim svg text.on { fill: var(--bg); font-weight: 700; }
+  #npt-sim svg text.sm { fill: var(--ink-2); font-size: 11px; }
+  .npt-key { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: 0; justify-content: center; font-size: .82rem; color: var(--ink-2); }
+  .npt-key span { display: inline-flex; align-items: center; gap: .4rem; }
+  .npt-key i { width: .7rem; height: .7rem; border-radius: 50%; border: 1.5px solid var(--ink-2); background: var(--surface); }
+  .npt-key i.f { background: var(--ink); border-color: var(--ink); }
+  .npt-key i.s { border-radius: 1px; background: var(--ink-3); border-color: var(--ink-3); }
+  .npt-key b { width: 1.4rem; height: 3px; background: var(--accent); }
+  .npt-why { margin: 0; padding: .7rem 1rem; background: var(--bg); border-radius: 8px; font-size: .92rem; line-height: 1.65; }
+</style>
+<script>
+  const root = document.getElementById('npt-sim');
+  if (root) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const ai = $('npt-a') as HTMLInputElement;
+    const k = 4, h = 2, NS = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, a: Record<string, string | number>, t?: string) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, String(a[k])); if (t) e.textContent = t; $('npt-d').appendChild(e); };
+    function upd() {
+      const a = +ai.value, over = a > k, on = Math.min(a, k);
+      $('npt-a-o').textContent = `${a}개`;
+      $('npt-d').innerHTML = '';
+      const sw = 352 / h, sX = (j: number) => 4 + (j + 0.5) * sw, bw = Math.min(sw - 8, 110), sp = (j: number, i: number) => sX(j) - bw / 2 + ((i + 0.5) * bw) / k;
+      const lw = 352 / (k + 1), lX = (i: number) => 4 + (i + 0.5) * lw, cw = Math.min(lw - 5, 52), lp = (i: number, j: number) => lX(i) - cw / 2 + ((j + 0.5) * cw) / h;
+      const r = 3.4, yU = 54, yL = 150;
+      // 방금 단 아래층의 선을 맨 위에 그린다
+      for (let i = 0; i < on; i++) for (let j = 0; j < h; j++) { const last = i === a - 1; el('line', { x1: lp(i, j), y1: yL, x2: sp(j, i), y2: yU, stroke: last ? 'var(--accent)' : 'var(--ink-3)', 'stroke-width': last ? 2.6 : 1, opacity: last ? 1 : 0.55 }); }
+      for (let j = 0; j < h; j++) {
+        el('rect', { x: sX(j) - bw / 2, y: 24, width: bw, height: 30, rx: 5, fill: 'var(--accent)' });
+        el('text', { x: sX(j), y: 43, 'text-anchor': 'middle', class: 'on' }, `위층 ${j + 1}`);
+        for (let i = 0; i < k; i++) el('circle', { cx: sp(j, i), cy: yU, r, fill: i < on ? 'var(--ink)' : 'var(--surface)', stroke: i < on ? 'var(--ink)' : 'var(--ink-2)', 'stroke-width': 1.3 });
+      }
+      for (let i = 0; i < a; i++) {
+        const bad = i >= k;
+        el('rect', { x: lX(i) - cw / 2, y: yL, width: cw, height: 28, rx: 5, fill: bad ? 'none' : 'var(--accent-soft)', stroke: 'var(--accent)', 'stroke-dasharray': bad ? '3 3' : '0' });
+        el('text', { x: lX(i), y: yL + 19, 'text-anchor': 'middle' }, `${i + 1}`);
+        for (let j = 0; j < h; j++) {
+          if (bad) el('line', { x1: lp(i, j), y1: yL, x2: lp(i, j), y2: yL - 22, stroke: 'var(--accent)', 'stroke-width': 1.6, 'stroke-dasharray': '3 3' });
+          el('circle', { cx: lp(i, j), cy: yL, r, fill: bad ? 'var(--surface)' : 'var(--ink)', stroke: bad ? 'var(--ink-2)' : 'var(--ink)', 'stroke-width': 1.3 });
+          el('rect', { x: lp(i, j) - 3, y: yL + 25, width: 6, height: 6, fill: bad ? 'var(--surface)' : 'var(--ink-3)', stroke: bad ? 'var(--ink-2)' : 'var(--ink-3)' });
+        }
+        if (bad) el('text', { x: 356, y: yL - 28, 'text-anchor': 'end', style: 'font-weight:700;stroke:var(--surface);stroke-width:5px;paint-order:stroke' }, '꽂을 문이 없다');
+      }
+      el('text', { x: 4, y: 14, class: 'sm' }, `위층 스위치 ${h}개: 문 ${k}개를 모두 아래로 쓴다`);
+      el('text', { x: 4, y: 204, class: 'sm' }, `아래층 스위치: 문 ${k}개 가운데 ${h}개는 서버에, ${h}개는 위로 쓴다`);
+      el('text', { x: 4, y: 224, class: 'sm' }, `올라온 선 ${on} × ${h} = ${on * h}가닥, 위층의 문 ${h} × ${k} = ${h * k}개`);
+      $('npt-why').textContent = over ? `위층 스위치마다 문 ${k}개가 이미 아래층 ${k}개에 하나씩 쓰였다. 서버는 그대로 ${h * k}대다.`
+        : a === k ? `위층의 문이 모두 찼다. 서버는 아래층마다 ${h}대씩 ${h} × ${k} = ${h * k}대, 이것이 두 층의 최대다.`
+        : `서버 ${h} × ${a} = ${h * a}대. 위층 스위치마다 문이 ${a}개 찼고 ${k - a}개 남았으니 아래층을 ${k - a}개 더 달 수 있다.`;
+    }
+    ai.addEventListener('input', upd);
+    upd();
+  }
+</script>
