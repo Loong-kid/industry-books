@@ -1,0 +1,118 @@
+---
+// 성욕과 관련된 다섯 부위를 표준 뇌 MRI 위에 얹은 그림. 영상은 public/brain/mni152.nii.gz 에서 뽑은 단면이고,
+// 윤곽은 앞맞교차 · 셋째뇌실 · 시신경 · 속섬유막을 기준으로 손으로 그렸다. 좌표는 mm(관상면 = 옆, 위 · 시상면 = 앞, 위).
+type P = [number, number];
+const R: Record<string, Record<string, P[]>> = {
+  front: { vs: [[6.5,-4],[9,-5.5],[11.5,-7],[14,-9],[16.5,-9],[18,-11],[16.5,-14],[13,-15],[9.5,-13.5],[7.3,-10.5],[6.2,-7]] },
+  middle: {
+    bn: [[4.6,.5],[5.6,3.5],[6.8,4],[7.8,1],[8.3,-2],[7.4,-4.2],[4.6,-4],[3.9,-1.8]],
+    po: [[1.6,-7.5],[3.6,-7.3],[5.6,-8.2],[6.2,-11],[5.4,-14.6],[3.4,-15.6],[1.9,-14.5]],
+  },
+  back: {
+    am: [[17,-16.5],[20,-14.3],[23.5,-13],[27,-13],[30.5,-15],[32,-20],[31.5,-25],[28.5,-29.5],[24,-30.5],[20,-28.5],[18,-25],[15,-24],[12.8,-21.5],[14,-18.5]],
+    hy: [[1.5,-3.5],[3.5,-3.5],[5.4,-6],[6.4,-10],[6,-14],[4,-16.5],[1.8,-17]],
+  },
+  side: {
+    hy: [[4,-7],[3,-7],[1.5,-5],[-1,-3.5],[-5,-3.5],[-9,-5.5],[-11.5,-9],[-11.7,-13.5],[-9,-15.5],[-7,-15],[-5,-16],[-2,-17.3],[1,-17.3],[3,-15.5],[4,-12]],
+    po: [[4,-7],[3,-7],[1,-6.8],[0,-9.5],[-.3,-13],[1,-16],[3,-15.5],[4,-12]],
+  },
+};
+const W = 360, H = 288;
+const view = (whole: boolean) => whole ? { k: 1.875, h: 80, v: 82 } : { k: 4.5, h: 40, v: 28 };
+// 점을 지나는 부드러운 닫힌 곡선
+function path(pts: P[], m: number, { k, h, v }: { k: number; h: number; v: number }) {
+  const q = pts.map(([a, b]) => [(h - a * m) * k, (v - b) * k]), n = q.length, f = (z: number) => z.toFixed(1);
+  let d = `M${f(q[0][0])} ${f(q[0][1])}`;
+  for (let i = 0; i < n; i++) {
+    const [a, b, c, e] = [q[(i + n - 1) % n], q[i], q[(i + 1) % n], q[(i + 2) % n]];
+    d += `C${f(b[0] + (c[0] - a[0]) / 6)} ${f(b[1] + (c[1] - a[1]) / 6)} ${f(c[0] - (e[0] - b[0]) / 6)} ${f(c[1] - (e[1] - b[1]) / 6)} ${f(c[0])} ${f(c[1])}`;
+  }
+  return d + 'Z';
+}
+const shapes = (key: string, whole = false) => Object.entries(R[key]).flatMap(([c, p]) =>
+  (key === 'side' ? [1] : [1, -1]).map((m) => ({ c, d: path(p, m, view(whole)) })));
+// 이름표: [글, 가운데 x, y, 가리킬 점 x, y, 색 갈래]
+type L = [string, number, number, number?, number?, string?];
+const panels: { key: string; title: string; note: string; marks: L[]; small: L[] }[] = [
+  { key: 'side', title: '가운데를 옆에서 확대한 모습', note: '시각앞구역은 시상하부의 맨 앞이다. 위에는 앞맞교차, 아래에는 시신경이 있다.',
+    marks: [['시각앞구역', 86, 258, 167, 188, 'po'], ['시상하부', 226, 258, 206, 180, 'hy']],
+    small: [['앞맞교차', 112, 92, 164, 141], ['시상', 232, 92], ['뇌량', 44, 116]] },
+  { key: 'front', title: '① 앞쪽 단면', note: '꼬리핵과 조가비핵이 바닥에서 이어지는 곳이 배쪽 줄무늬체다. 중심이 되는 부분을 측좌핵이라고 부른다.',
+    marks: [['배쪽 줄무늬체', 180, 262, 222, 182, 'vs']],
+    small: [['꼬리핵', 232, 78], ['조가비핵', 290, 128]] },
+  { key: 'middle', title: '② 가운데 단면', note: '앞맞교차 위가 분계조침대핵, 아래가 시각앞구역이다. 둘은 1cm도 떨어져 있지 않다.',
+    marks: [['분계조침대핵', 72, 36, 150, 122, 'bn'], ['시각앞구역', 180, 262, 197, 182, 'po']],
+    small: [['앞맞교차', 306, 214, 262, 159], ['가쪽뇌실', 292, 36, 203, 78]] },
+  { key: 'back', title: '③ 뒤쪽 단면', note: '시상하부는 셋째뇌실의 양쪽 벽이다. 편도체는 관자엽 안쪽에 따로 떨어져 있다.',
+    marks: [['시상하부', 180, 262, 199, 180, 'hy'], ['편도체', 290, 223, undefined, undefined, 'am']],
+    small: [['셋째뇌실', 84, 42, 178, 128]] },
+];
+const sizes = [['편도체', 1420, '1,420', 'am', 46], ['시상하부', 416, '420', 'hy', 126], ['측좌핵', 398, '400', 'vs', 196], ['분계조침대핵', 57, '57~113', 'bn', 265], ['안쪽 시각앞핵', 8.84, '9', 'po', 328]] as const;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/brain/';
+const wide = (t: string) => [...t].reduce((s, c) => s + (c === ' ' ? 4 : 12.5), 0) + 12;
+---
+<figure class="dan">
+  <div class="grid">
+    <div>
+      <b>머리 전체에서 본 자리</b>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="뇌를 가운데에서 자른 옆모습. 시상하부는 뇌 한가운데 바닥에 있고 세 관상면의 위치가 세로선으로 표시돼 있다.">
+        <image href={base + 'desire/whole.webp'} width={W} height={H} />
+        <rect x="75" y="101" width="150" height="120" class="win" />
+        {shapes('side', true).map((s) => <path d={s.d} class={'r ' + s.c} />)}
+        {[[9, 118, '①'], [2, 146, '②'], [-3, 174, '③']].map(([y, x, n]) => { const X = (80 - +y) * 1.875; return <g><path d={`M${x} 82L${X} 104V218`} class="cut" /><circle cx={+x} cy="72" r="11" class="num" /><text x={+x} y="76.5" class="n">{n === '①' ? 1 : n === '②' ? 2 : 3}</text></g>; })}
+        <text x="14" y="278" class="s st">앞</text><text x="346" y="278" class="s en">뒤</text>
+      </svg>
+      <p>네모는 다음 그림에서 확대한 자리다. 세 세로선은 아래 세 단면을 자른 곳이고, 맨 앞과 맨 뒤의 거리는 12mm다.</p>
+    </div>
+    {panels.map((p) => (
+      <div>
+        <b>{p.title}</b>
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${p.title}. ${p.note}`}>
+          <image href={`${base}desire/${p.key}.webp`} width={W} height={H} />
+          {shapes(p.key).map((s) => <path d={s.d} class={'r ' + s.c} />)}
+          {p.small.map(([t, x, y, a, b]) => <g>{a != null && <path d={`M${x} ${y}L${a} ${b}`} class="thin" />}<rect x={x - wide(t) / 2} y={y - 10} width={wide(t)} height="19" rx="4" class="bg" /><text x={x} y={y + 4} class="s">{t}</text></g>)}
+          {p.marks.map(([t, x, y, a, b, c]) => <g>{a != null && <path d={`M${x} ${y}L${a} ${b}`} class={'lead ' + c} />}<rect x={x - wide(t) / 2 - 3} y={y - 12} width={wide(t) + 6} height="23" rx="5" class={'tag ' + c} /><text x={x} y={y + 4.5} class="m">{t}</text></g>)}
+        </svg>
+        <p>{p.note}</p>
+      </div>
+    ))}
+    <div>
+      <b>한쪽의 부피를 공으로 바꾸면</b>
+      <svg viewBox={`0 0 ${W} ${H}`} class="size" role="img" aria-label="한쪽 부피. 편도체 1,420, 시상하부 420, 측좌핵 400, 분계조침대핵 57에서 113, 안쪽 시각앞핵 9 세제곱밀리미터.">
+        {sizes.map(([t, vol, txt, c, x]) => <g><circle cx={x} cy="120" r={Math.cbrt(6 * vol / Math.PI) * 2.25} class={'r ' + c} />{t.split(' ').map((w, i, a) => <text x={x} y={184 + i * 15 - (a.length - 1) * 15} class="k">{w}</text>)}<text x={x} y="206" class="v">{txt}</text></g>)}
+        <text x={W / 2} y="238" class="v">단위 mm³</text>
+      </svg>
+      <p>공의 크기는 확대한 단면들과 같은 배율이고, 분계조침대핵은 작은 쪽 값으로 그렸다. 시각앞구역 안의 안쪽 시각앞핵은 지름 2.6mm 공만 하다.</p>
+    </div>
+  </div>
+  <figcaption>
+    사람 152명의 MRI를 평균한 표준 뇌다. 윤곽은 이 책에서 기준점을 보고 손으로 얹은 것이라 진단이나 경계 판정에 쓸 수 없다. ①~③은 얼굴 쪽에서 본 방향이어서 화면의 왼쪽이 그 사람의 오른쪽이다.
+    영상 <a href="https://www.mcgill.ca/bic/icbm152-152-nonlinear-atlases-version-2009">ICBM 152, 2009c</a> · <a href={base + 'LICENSE.txt'}>자료 이용 조건</a>. © 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.
+  </figcaption>
+</figure>
+<style>
+  .dan { margin: 1.6rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--surface); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1rem; }
+  .grid > div { min-width: 0; }
+  b { display: block; font-size: .9rem; color: var(--ink); margin-bottom: .35rem; }
+  p { margin: .4rem 0 0; font-size: .84rem; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+  svg { display: block; width: 100%; height: auto; border-radius: .4rem; background: #080b10; }
+  svg.size { background: var(--surface-2); }
+  text { font-size: 12.5px; text-anchor: middle; fill: #fff; font-weight: 700; }
+  .s { font-weight: 500; fill: #e6ebf2; font-size: 11.5px; }
+  .s.st { text-anchor: start; } .s.en { text-anchor: end; }
+  .size .k { fill: var(--ink); font-size: 11.5px; } .size .v { fill: var(--ink-2); font-weight: 500; font-size: 11.5px; }
+  .vs { --c: #4ea3ff; } .bn { --c: #ff8a1f; } .po { --c: #7ff3e4; } .am { --c: #ffd94a; } .hy { --c: #ffffff; }
+  .r { fill: var(--c); fill-opacity: .34; stroke: var(--c); stroke-width: 1.8; }
+  .r.hy { fill-opacity: .14; stroke-dasharray: 5 3; }
+  .size .r { fill-opacity: .6; stroke: var(--ink-2); stroke-width: 1.2; }
+  .lead { fill: none; stroke: var(--c); stroke-width: 1.6; }
+  .tag { fill: #0b1119; stroke: var(--c); stroke-width: 1.5; }
+  .bg { fill: #0b1119; fill-opacity: .78; }
+  .thin { fill: none; stroke: #e6ebf2; stroke-width: 1; }
+  .win { fill: none; stroke: #e6ebf2; stroke-width: 1.2; }
+  .cut { fill: none; stroke: #ffd94a; stroke-width: 1.3; }
+  .num { fill: #ffd94a; } .n { fill: #14181f; }
+  figcaption { margin: 1rem 0 0; padding-top: .7rem; border-top: 1px solid var(--line); font-size: .78rem; line-height: 1.65; color: var(--ink-2); word-break: keep-all; }
+  @media (max-width: 600px) { .dan { padding: .8rem; } .grid { grid-template-columns: 1fr; } }
+</style>
