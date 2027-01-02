@@ -1,0 +1,128 @@
+---
+// 수용체와 보상 학습 개념도(도파민 1 · 7 · 11 · 12 · 13장). 그림 코드는 reward-figure.ts 에 있다.
+import { rewardFigure, type RewardMode } from './reward-figure';
+interface Props { mode: RewardMode }
+const html = rewardFigure(Astro.props.mode);
+---
+<figure class="drwd" set:html={html} />
+<style is:global>
+.drwd {margin:1.6rem 0;border:1px solid var(--line);background:var(--surface);border-radius:.65rem;overflow:hidden;font-size:.92rem;line-height:1.55;word-break:keep-all;--rw-or:#d9730d;--rw-ye:#f0cc3c}
+.drwd figcaption {padding:.9rem 1rem;margin:0;font-weight:700;color:var(--ink);background:var(--surface-2);border-bottom:1px solid var(--line)}
+.drwd figcaption small {display:block;font-weight:400;color:var(--ink-2);font-size:.82rem}
+.drwd svg {width:100%;height:auto;display:block;color:var(--ink);user-select:none}
+.drwd small {color:var(--ink-2);font-size:.82rem}
+.drwd-one {padding:.9rem 1rem}
+.drwd-one svg {max-width:34rem;margin:0 auto}
+.drwd-one.monkey svg {max-width:25rem}
+.drwd-two,.drwd-three {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.drwd-three {grid-template-columns:repeat(3,minmax(0,1fr))}
+.drwd-two > div,.drwd-three > div {padding:.8rem 1rem .9rem}
+.drwd-two > div + div,.drwd-three > div + div {border-left:1px solid var(--line)}
+.drwd-two svg {max-width:19rem;margin:0 auto}
+.drwd-two.keep svg {max-width:14rem}
+.drwd-three svg {max-width:15rem;margin:0 auto}
+.drwd-two small,.drwd-three small {display:block;text-align:center;margin-top:.4rem}
+.drwd-h {display:block;margin-bottom:.5rem;text-align:center}
+.drwd .drwd-foot,.drwd .drwd-read {margin:0;padding:.7rem 1rem;border-top:1px solid var(--line);color:var(--ink-2);font-size:.84rem}
+.drwd .drwd-read b {color:var(--ink);margin-right:.35rem}
+.drwd .drwd-read.mid {border-bottom:1px solid var(--line);background:var(--surface-2)}
+.drwd-row {display:grid;grid-template-columns:9.5rem minmax(0,1fr);align-items:center;gap:.4rem;padding:.8rem 1rem;border-top:1px solid var(--line)}
+.drwd-row b {display:block;font-size:.9rem}
+.drwd-tag {display:inline-block;margin-bottom:.3rem;border:1px solid var(--line);border-radius:.35rem;padding:.05rem .5rem;background:var(--surface-2);font-size:.8rem;color:var(--ink-2)}
+.drwd .drwd-t {fill:var(--ink-2);font-family:var(--sans);font-size:13.5px}
+.drwd .drwd-t.b {font-weight:700;fill:var(--ink)}
+.drwd .drwd-t.bl {fill:var(--accent)}
+.drwd .drwd-t.or {fill:var(--rw-or)}
+.drwd .drwd-t.drwd-w {fill:var(--surface);font-weight:700}
+.drwd .drwd-hd {fill:var(--ink)}
+.drwd .drwd-ho {fill:var(--rw-or)}
+.drwd .drwd-pb {fill:var(--surface)}
+.drwd .drwd-pl {fill:var(--rw-or)}
+.drwd .drwd-b1 {fill:var(--accent)}
+.drwd .drwd-b2 {stroke:var(--rw-or);stroke-width:1.6}
+.drwd .drwd-ax {stroke:var(--ink-2);stroke-width:1.4}
+.drwd .drwd-box {fill:var(--surface-2);stroke:var(--ink-2);stroke-width:2.2}
+.drwd .drwd-hot {fill:color-mix(in srgb,var(--rw-or) 20%,var(--surface));stroke:var(--rw-or);stroke-width:1.4;stroke-dasharray:4 4}
+.drwd .drwd-zap {fill:var(--rw-or)}
+.drwd .drwd-trail {fill:none;stroke:var(--ink-2);stroke-width:2;stroke-dasharray:5 5}
+.drwd .drwd-rat {fill:var(--surface);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.drwd .drwd-tail,.drwd .drwd-leg {fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+.drwd .drwd-leg {stroke-width:5}
+.drwd .drwd-eye {fill:var(--ink)}
+.drwd .drwd-dev {fill:var(--surface);stroke:var(--ink-2);stroke-width:1.8}
+.drwd .drwd-wire {fill:none;stroke:var(--rw-or);stroke-width:2.4}
+.drwd .drwd-wire.dash {stroke:var(--ink-2);stroke-width:1.8;stroke-dasharray:5 4}
+.drwd .drwd-lever {fill:var(--rw-or)}
+.drwd .drwd-brain {fill:var(--surface-2);stroke:var(--ink-3);stroke-width:2.2}
+.drwd .drwd-path {fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;opacity:.75}
+.drwd .drwd-node {fill:var(--surface);stroke:var(--accent);stroke-width:3}
+.drwd .drwd-miss {fill:none;stroke:var(--ink-2);stroke-width:2;stroke-dasharray:4 3}
+.drwd .drwd-lead {stroke:var(--ink-3);stroke-width:1.5;stroke-dasharray:4 4}
+.drwd .drwd-probe {stroke:var(--rw-or);stroke-width:2.6}
+.drwd .drwd-hit {fill:var(--rw-or)}
+.drwd .drwd-sig {fill:none;stroke:var(--accent);stroke-width:1.6}
+.drwd .drwd-fur {fill:var(--ink-3);stroke:var(--ink-2);stroke-width:1.6}
+.drwd .drwd-face {fill:var(--surface-2);stroke:var(--ink-2);stroke-width:1.4}
+.drwd .drwd-mouth {fill:none;stroke:var(--ink-2);stroke-width:1.6}
+.drwd .drwd-tube {fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round}
+.drwd .drwd-drop {fill:var(--accent)}
+.drwd .drwd-pel {fill:var(--rw-or)}
+.drwd .drwd-lamp {fill:var(--rw-ye);stroke:var(--ink-2);stroke-width:1.6}
+.drwd .drwd-ray {stroke:var(--ink-2);stroke-width:2;stroke-linecap:round}
+.drwd .drwd-frame {fill:none;stroke:var(--ink-3);stroke-width:1.2}
+.drwd .drwd-spk {fill:var(--ink)}
+.drwd .drwd-band {fill:var(--accent-soft)}
+.drwd .drwd-band.or {fill:color-mix(in srgb,var(--rw-or) 20%,var(--surface))}
+.drwd .drwd-ev {stroke:var(--ink-2);stroke-width:1.4}
+.drwd .drwd-ev.off {stroke-dasharray:4 4}
+.drwd .drwd-tri {fill:var(--ink)}
+.drwd .drwd-tri.off {fill:none;stroke:var(--ink-2);stroke-width:1.5}
+.drwd .drwd-cell {fill:var(--surface-2);stroke:var(--line);stroke-width:1.4}
+.drwd .drwd-cell.on {fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.drwd .drwd-cell.or {fill:var(--surface);stroke:var(--rw-or);stroke-width:2.2}
+.drwd .drwd-arc {fill:none;stroke:var(--ink-2);stroke-width:1.8}
+.drwd .drwd-arc.bl {stroke:var(--accent);stroke-width:2.6}
+.drwd .drwd-evt,.drwd .drwd-ex {stroke:var(--ink);stroke-width:2}
+.drwd .drwd-mean {stroke:var(--rw-or);stroke-width:2;stroke-dasharray:6 4}
+.drwd .drwd-pt {fill:var(--accent)}
+.drwd .drwd-grid {stroke:var(--line);stroke-width:1}
+.drwd .drwd-stem {stroke:var(--ink-3);stroke-width:2}
+.drwd .drwd-cellb {fill:var(--accent)}
+.drwd .drwd-loop {fill:none;stroke:var(--ink-2);stroke-width:2.4}
+.drwd .drwd-tm {fill:var(--surface);stroke:var(--ink-2);stroke-width:1.8}
+.drwd .drwd-tm.on {fill:var(--accent-soft);stroke:var(--accent)}
+.drwd .drwd-memb {fill:var(--surface-2)}
+.drwd .drwd-ml {stroke:var(--ink-3);stroke-width:1.5}
+.drwd .drwd-ga {fill:var(--surface);stroke:var(--ink-2);stroke-width:2}
+.drwd .drwd-ga.on {fill:color-mix(in srgb,var(--rw-or) 22%,var(--surface));stroke:var(--rw-or);stroke-width:2.6}
+.drwd .drwd-gb {fill:var(--surface-2);stroke:var(--ink-2);stroke-width:2}
+.drwd .drwd-t.drwd-sm {font-size:11.5px;fill:var(--ink)}
+.drwd .drwd-ac {fill:var(--surface);stroke:var(--ink-3);stroke-width:2;stroke-dasharray:5 4}
+.drwd .drwd-ac.on {fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.6;stroke-dasharray:none}
+.drwd .drwd-arc.orr {stroke:var(--rw-or);stroke-width:2.8}
+.drwd .drwd-arc.orr.fat {stroke-width:5}
+.drwd .drwd-camp {fill:var(--rw-or)}
+.drwd .drwd-sp {fill:var(--surface);stroke:var(--accent);stroke-width:2.4}
+.drwd-five {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.drwd-five.d1 {grid-template-columns:repeat(2,minmax(0,1fr))}
+.drwd-five > div {padding:.8rem .9rem .9rem}
+.drwd-five > div + div {border-left:1px solid var(--line)}
+.drwd-five svg {max-width:11rem;margin:0 auto}
+.drwd .drwd-five dl {display:grid;grid-template-columns:auto 1fr;gap:.1rem .6rem;margin:.5rem auto 0;max-width:16rem;font-size:.84rem}
+.drwd .drwd-five dt {margin:0;font-weight:400;color:var(--ink-2)}
+.drwd .drwd-five dd {margin:0}
+@media(max-width:700px){
+  .drwd-two:not(.keep),.drwd-three {grid-template-columns:1fr}
+  .drwd-two:not(.keep) > div + div,.drwd-three > div + div {border-left:0;border-top:1px solid var(--line)}
+  .drwd-two.keep > div {padding:.7rem .45rem .8rem}
+  .drwd-five,.drwd-five.d1 {grid-template-columns:1fr}
+  .drwd-five > div {display:grid;grid-template-columns:8rem minmax(0,1fr);column-gap:.8rem;align-items:center}
+  .drwd-five > div + div {border-left:0;border-top:1px solid var(--line)}
+  .drwd-five .drwd-h {grid-column:1/-1;text-align:left;margin-bottom:.2rem}
+  .drwd .drwd-five dl {margin:0}
+  .drwd-row {grid-template-columns:1fr;padding:.8rem .5rem}
+  .drwd-row b {display:inline;margin-left:.45rem}
+  .drwd-one {padding:.7rem .4rem}
+  .drwd-one .drwd-t,.drwd-row .drwd-t,.drwd-two.keep .drwd-t {font-size:15.5px}
+}
+</style>
