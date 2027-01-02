@@ -1,0 +1,258 @@
+---
+// 도파민 회수와 분해 개념도(도파민 4장). mode="map": DAT와 VMAT2가 있는 두 막, "cycle": DAT가 도파민 하나를 옮기는 네 장면, "fate": 도파민 → DOPAC · 3-MT → HVA 구조식, "tonic": 긴장성 · 위상성 발화와 농도(5장).
+interface Props { mode: 'map' | 'cycle' | 'fate' | 'tonic' }
+const { mode } = Astro.props;
+type P = [number, number];
+
+// 입자: 도파민 = 동그라미, 나트륨 = 네모, 염화 이온 = 세모, 수소 이온 = 작은 고리
+const da = (x: number, y: number, r = 5) => `<circle class="dclr-da" cx="${x}" cy="${y}" r="${r}"/>`;
+const na = (x: number, y: number) => `<rect class="dclr-na" x="${x - 4.2}" y="${y - 4.2}" width="8.4" height="8.4"/>`;
+const cl = (x: number, y: number) => `<path class="dclr-cl" d="M${x} ${y - 5.2} L${x + 5.2} ${y + 4} L${x - 5.2} ${y + 4} Z"/>`;
+const arrow = (d: string, c = '') => `<path class="dclr-ar ${c}" d="${d}" marker-end="url(#dclr-h${c ? '-' + c : ''})"/>`;
+const defs = `<defs>${['', 'o'].map((c) => `<marker id="dclr-h${c ? '-' + c : ''}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path class="dclr-hd ${c}" d="M0 0 L10 5 L0 10 Z"/></marker>`).join('')}</defs>`;
+const num = (n: number, x: number, y: number) => `<circle class="dclr-nb" cx="${x}" cy="${y}" r="9.5"/><text class="dclr-nt" x="${x}" y="${y + 0.5}" text-anchor="middle" dominant-baseline="central">${n}</text>`;
+
+// DAT: 가운데를 사이에 둔 두 덩이. 바깥이나 안쪽 가운데 한쪽만 벌어진다
+function lobes(cx: number, top: number, bot: number, state: 'out' | 'occ' | 'in', w = 40): string {
+  const m = (top + bot) / 2, g = 21, h = 17;
+  return [-1, 1].map((s) => {
+    const X = (v: number) => cx + s * v;
+    const upper = state === 'out' ? `L${X(26)} ${top} L${X(g)} ${m - 4}` : `L${X(0.8)} ${top} L${X(0.8)} ${m - h - 1} Q${X(g)} ${m - h} ${X(g)} ${m}`;
+    const lower = state === 'in' ? `L${X(26)} ${bot}` : `Q${X(g)} ${m + h} ${X(0.8)} ${m + h + 1} L${X(0.8)} ${bot}`;
+    return `<path class="dclr-dat" d="M${X(w)} ${top} ${upper} L${X(g)} ${m + (state === 'in' ? 4 : 0)} ${lower} L${X(w)} ${bot} Z"/>`;
+  }).join('');
+}
+
+function mapSvg(): string {
+  let s = defs + `<rect class="dclr-in" x="0" y="82" width="460" height="208"/>`;
+  s += `<rect class="dclr-mem" x="0" y="76" width="460" height="12"/>`;
+  s += `<text class="dclr-t b" x="10" y="20">세포 바깥</text><text class="dclr-t b" x="10" y="280">세포질</text><text class="dclr-t" x="452" y="68" text-anchor="end">세포막</text>`;
+  s += [[96, 32], [132, 24], [150, 48], [70, 50], [186, 30], [226, 46]].map(([x, y]) => da(x, y)).join('');
+  s += lobes(110, 56, 108, 'out', 32) + da(110, 72);
+  s += `<text class="dclr-t b bl" x="150" y="108">DAT</text>` + num(1, 66, 100);
+  s += da(110, 140) + da(140, 158) + da(118, 172);
+  s += arrow('M110 112 L110 130');
+  // 소포와 VMAT2
+  s += `<circle class="dclr-ves" cx="248" cy="196" r="52"/>`;
+  s += [[240, 180], [262, 174], [252, 200], [272, 204], [238, 218], [262, 224]].map(([x, y]) => da(x, y)).join('');
+  s += `<rect class="dclr-vm" x="184" y="184" width="24" height="24" rx="5"/><text class="dclr-t b bl" x="179" y="226" text-anchor="end">VMAT2</text>`;
+  s += arrow('M150 166 L178 188') + arrow('M204 196 L224 196') + num(2, 166, 200);
+  s += `<text class="dclr-t b" x="248" y="264" text-anchor="middle">저장 소포</text>`;
+  s += `<rect class="dclr-pump" x="200" y="222" width="22" height="22" rx="5" transform="rotate(45 211 233)"/><text class="dclr-t" x="194" y="249" text-anchor="end">양성자 펌프</text><text class="dclr-t" x="194" y="266" text-anchor="end">H⁺를 안으로</text>`;
+  // 미토콘드리아와 MAO
+  s += `<ellipse class="dclr-mito" cx="398" cy="216" rx="46" ry="26"/><path class="dclr-cri" d="M368 216 q7 -14 14 0 t14 0 t14 0 t14 0"/>`;
+  s += `<rect class="dclr-mao" x="386" y="182" width="26" height="14" rx="4"/><text class="dclr-t b or" x="399" y="176" text-anchor="middle">MAO</text>`;
+  s += `<text class="dclr-t b" x="398" y="258" text-anchor="middle">미토콘드리아</text>`;
+  s += arrow('M146 148 C210 104, 320 104, 380 178', 'o') + num(3, 268, 115);
+  return `<svg viewBox="0 0 460 290" role="img" aria-label="세포 바깥의 도파민이 세포막의 DAT를 지나 세포질로 들어오고, VMAT2를 거쳐 소포에 담기거나 미토콘드리아의 MAO에서 분해되는 그림">${s}</svg>`;
+}
+
+function frame(n: number): string {
+  const cx = 85, T = 44, B = 100;
+  let s = defs + `<rect class="dclr-in" x="0" y="76" width="170" height="74"/><rect class="dclr-mem" x="0" y="62" width="170" height="20"/>`;
+  s += `<text class="dclr-t" x="6" y="14">바깥</text><text class="dclr-t" x="6" y="144">세포질</text>`;
+  if (n === 1) s += lobes(cx, T, B, 'out') + na(75, 66) + na(95, 66) + cl(85, 79) + da(85, 24) + arrow('M85 32 L85 48') + na(28, 30) + na(34, 50) + na(140, 26) + na(154, 50) + cl(138, 50) + cl(14, 48);
+  if (n === 2) s += lobes(cx, T, B, 'occ') + na(74, 70) + na(96, 70) + da(85, 80) + cl(85, 62) + na(28, 30) + na(34, 50) + na(140, 26) + na(154, 50) + cl(14, 48);
+  if (n === 3) s += lobes(cx, T, B, 'in') + da(85, 122) + na(66, 118) + na(104, 118) + cl(85, 138) + arrow('M85 86 L85 110') + na(28, 30) + na(34, 50) + na(140, 26) + na(154, 50) + cl(14, 48);
+  if (n === 4) s += lobes(cx, T, B, 'occ') + arrow('M134 112 C154 98, 154 48, 132 32') + da(50, 128) + na(28, 30) + na(36, 48) + na(158, 22);
+  return `<svg viewBox="0 0 170 150" role="img" aria-label="DAT 작동 ${n}단계">${s}</svg>`;
+}
+const steps = [
+  ['바깥쪽이 열려 있다', '나트륨 이온 둘과 염화 이온 하나가 붙고 도파민 하나가 들어온다.'],
+  ['바깥쪽이 닫힌다', '넷이 모두 자리를 잡으면 DAT의 모양이 바뀌어 바깥쪽 입구를 막는다.'],
+  ['안쪽이 열린다', '이온과 도파민이 세포질로 풀려난다.'],
+  ['빈 채로 돌아간다', '다시 바깥쪽을 열고 다음 도파민을 기다린다.'],
+];
+
+// 골격 구조식: CatecholPath와 같은 뼈대 배치
+const L = 30, rx = 82, ry = 64, r3 = Math.sqrt(3);
+const add = (p: P, dx: number, dy: number): P => [p[0] + dx * L, p[1] + dy * L];
+const pos: Record<string, P> = {};
+for (let i = 0; i < 6; i++) pos['c' + (i + 1)] = [rx + L * Math.cos(i * Math.PI / 3), ry - L * Math.sin(i * Math.PI / 3)];
+pos.o3 = add(pos.c3, -0.5, -r3 / 2); pos.o4 = add(pos.c4, -1, 0);
+pos.cb = add(pos.c1, r3 / 2, -0.5); pos.ca = add(pos.cb, r3 / 2, 0.5); pos.ck = add(pos.ca, r3 / 2, -0.5); pos.n = add(pos.ca, 0, 1);
+const f = (v: number) => v.toFixed(1);
+function bond(a: string, b: string, cls = '', lab = false, off = 0): string {
+  const [x1, y1] = pos[a]; let [x2, y2] = pos[b];
+  const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+  if (lab) { x2 -= ux * 9; y2 -= uy * 9; }
+  return `<line class="dclr-bd ${cls}" x1="${f(x1 - uy * off)}" y1="${f(y1 + ux * off)}" x2="${f(x2 - uy * off)}" y2="${f(y2 + ux * off)}"/>`;
+}
+function inner(a: string, b: string): string {
+  const [x1, y1] = pos[a], [x2, y2] = pos[b], mx = (x1 + x2) / 2, my = (y1 + y2) / 2, k = 5 / Math.hypot(rx - mx, ry - my);
+  const tx = (rx - mx) * k, ty = (ry - my) * k;
+  return `<line class="dclr-bd" x1="${f(x1 + (x2 - x1) * .16 + tx)}" y1="${f(y1 + (y2 - y1) * .16 + ty)}" x2="${f(x2 - (x2 - x1) * .16 + tx)}" y2="${f(y2 - (y2 - y1) * .16 + ty)}"/>`;
+}
+const label = (k: string, t: string, side: 'end' | 'start' | 'middle', cls = '') => `<text class="dclr-lb ${cls}" x="${f(pos[k][0] + (side === 'end' ? 5.5 : side === 'start' ? -5.5 : 0))}" y="${f(pos[k][1])}" text-anchor="${side}" dominant-baseline="central">${t}</text>`;
+const halo = (k: string, x: number, w: number, cls: string) => `<rect class="dclr-ha ${cls}" x="${f(x)}" y="${f(pos[k][1] - 12)}" width="${w}" height="24" rx="12"/>`;
+function mol(name: string, methyl: boolean, acid: boolean): string {
+  let s = '';
+  if (methyl) s += halo('o3', 5, 54, 'or');
+  if (acid) s += `<path class="dclr-hl" d="M${f(pos.n[0])} ${f(pos.n[1])} L${f(pos.ca[0])} ${f(pos.ca[1])} L${f(pos.ck[0] + 8)} ${f(pos.ck[1])}"/>`;
+  for (let i = 1; i <= 6; i++) s += bond('c' + i, 'c' + (i % 6 + 1)) + (i % 2 === 0 ? inner('c' + i, 'c' + (i % 6 + 1)) : '');
+  s += bond('c4', 'o4', '', true) + bond('c3', 'o3', methyl ? 'or' : '', true) + bond('c1', 'cb') + bond('cb', 'ca');
+  s += label('o4', 'HO', 'end') + label('o3', methyl ? 'H₃CO' : 'HO', 'end', methyl ? 'or' : '');
+  s += acid
+    ? bond('ca', 'n', 'bl', true, 2.4) + bond('ca', 'n', 'bl', true, -2.4) + bond('ca', 'ck', 'bl', true) + label('n', 'O', 'middle', 'bl') + label('ck', 'OH', 'start', 'bl')
+    : bond('ca', 'n', '', true) + label('n', 'NH₂', 'start');
+  return `<svg viewBox="0 0 216 110" role="img" aria-label="${name} 골격 구조식">${s}</svg>`;
+}
+
+// 긴장성 · 위상성: 4초 동안의 발화와, 발화마다 조금씩 더해지고 지수로 줄어드는 바깥 농도
+function tonicSvg(): string {
+  const X = (t: number) => 20 + t * 105;
+  const slow = [-1.3, -1.05, -0.78, -0.55, -0.27, 0.05, 0.28, 0.58, 0.8, 1.1, 1.36, 2.35, 2.66, 2.9, 3.2, 3.43, 3.74, 3.95];
+  const fast = [1.6, 1.64, 1.68, 1.72, 1.77, 1.83];
+  const all = [...slow, ...fast];
+  const conc = (t: number) => all.reduce((a, s) => a + (t > s ? (1 - Math.exp(-(t - s) / .03)) * Math.exp(-(t - s) / .3) : 0), 0);
+  const Y = (c: number) => 232 - c * 17;
+  let d = ''; for (let i = 0; i <= 400; i++) d += `${i ? 'L' : 'M'}${X(i / 100).toFixed(1)} ${Y(conc(i / 100)).toFixed(1)}`;
+  let s = `<rect class="dclr-ev" x="${X(1.52)}" y="26" width="${X(1.92) - X(1.52)}" height="206"/><text class="dclr-t b or" x="${X(1.72)}" y="18" text-anchor="middle">뜻밖의 보상</text>`;
+  s += `<text class="dclr-t b" x="20" y="44">발화</text><line class="dclr-ax" x1="20" y1="92" x2="440" y2="92"/>`;
+  s += slow.filter((t) => t > 0).map((t) => `<line class="dclr-sp" x1="${X(t)}" y1="92" x2="${X(t)}" y2="58"/>`).join('') + fast.map((t) => `<line class="dclr-sp f" x1="${X(t)}" y1="92" x2="${X(t)}" y2="58"/>`).join('');
+  s += `<text class="dclr-t b" x="20" y="130">바깥 도파민 농도</text><line class="dclr-ax" x1="20" y1="232" x2="440" y2="232"/>`;
+  s += `<path class="dclr-co" d="${d} L440 232 L20 232 Z"/><path class="dclr-cl2" d="${d}"/>`;
+  s += `<text class="dclr-t b" x="${X(.62)}" y="254" text-anchor="middle">긴장성 tonic</text><text class="dclr-t b or" x="${X(1.72)}" y="254" text-anchor="middle">위상성 phasic</text><text class="dclr-t b" x="${X(3.1)}" y="254" text-anchor="middle">긴장성 tonic</text>`;
+  return `<svg viewBox="0 0 460 264" role="img" aria-label="느린 발화가 이어지며 낮은 농도를 유지하다가, 뜻밖의 보상에 여러 발이 몰리며 농도가 짧게 솟았다가 내려온다">${s}</svg>`;
+}
+---
+{mode === 'map' && (
+  <figure class="dclr">
+    <figcaption>두 막과 두 운반체 <small>팽대부 한 곳의 안팎을 그린 개념도다. 동그라미가 도파민이다. 크기와 개수는 실제 비율이 아니다.</small></figcaption>
+    <div class="dclr-map"><Fragment set:html={mapSvg()} /></div>
+    <ol class="dclr-list">
+      <li><b>DAT가 세포막을 넘긴다.</b> 바깥의 도파민이 세포질로 들어온다.</li>
+      <li><b>VMAT2가 소포막을 넘긴다.</b> 소포에 담긴 도파민은 다시 방출할 수 있다.</li>
+      <li><b>담기지 못한 도파민은 MAO를 만난다.</b> 미토콘드리아 바깥막에서 분해가 시작된다.</li>
+    </ol>
+  </figure>
+)}
+{mode === 'tonic' && (
+  <figure class="dclr">
+    <figcaption>긴장성 신호와 위상성 신호 <small>약 4초 동안의 모습을 그린 개념도다. 세로선 하나가 발화 한 번이고, 아래는 그에 따라 달라지는 세포 바깥의 도파민 농도다. 농도의 눈금은 임의로 정했다.</small></figcaption>
+    <div class="dclr-map"><Fragment set:html={tonicSvg()} /></div>
+  </figure>
+)}
+{mode === 'cycle' && (
+  <figure class="dclr">
+    <figcaption>DAT가 도파민 하나를 옮기는 네 장면 <small>바깥쪽과 안쪽이 번갈아 열린다. 모양을 단순하게 줄인 개념도다.</small></figcaption>
+    <div class="dclr-steps">
+      {steps.map(([t, d], i) => (
+        <div class="dclr-step"><Fragment set:html={frame(i + 1)} /><b><span>{i + 1}</span>{t}</b><small>{d}</small></div>
+      ))}
+    </div>
+    <ul class="dclr-key">
+      <li><svg viewBox="0 0 14 14"><Fragment set:html={da(7, 7)} /></svg>도파민</li>
+      <li><svg viewBox="0 0 14 14"><Fragment set:html={na(7, 7)} /></svg>나트륨 이온 Na⁺</li>
+      <li><svg viewBox="0 0 14 14"><Fragment set:html={cl(7, 7.6)} /></svg>염화 이온 Cl⁻</li>
+    </ul>
+  </figure>
+)}
+{mode === 'fate' && (
+  <figure class="dclr">
+    <figcaption>도파민이 HVA가 되는 두 길 <small>가로로 가면 MAO와 ALDH가 오른쪽 끝을 바꾸고, 세로로 가면 COMT가 왼쪽 위를 바꾼다. 색을 칠한 자리가 바뀐 곳이다.</small></figcaption>
+    <div class="dclr-sq">
+      <div class="dclr-mol a"><Fragment set:html={mol('도파민', false, false)} /><b>도파민</b></div>
+      <div class="dclr-h a"><i>→</i><b>MAO · ALDH</b><small>끝을 산으로</small></div>
+      <div class="dclr-mol a"><Fragment set:html={mol('DOPAC', false, true)} /><b>DOPAC</b></div>
+      <div class="dclr-v"><i>↓</i><span><b>COMT</b><small>메틸기를 붙임</small></span></div>
+      <div class="dclr-v gap"></div>
+      <div class="dclr-v"><i>↓</i><span><b>COMT</b><small>메틸기를 붙임</small></span></div>
+      <div class="dclr-mol"><Fragment set:html={mol('3-MT', true, false)} /><b>3-MT</b></div>
+      <div class="dclr-h"><i>→</i><b>MAO · ALDH</b><small>끝을 산으로</small></div>
+      <div class="dclr-mol"><Fragment set:html={mol('HVA', true, true)} /><b>HVA</b></div>
+    </div>
+    <div class="dclr-end">
+      <b>가로 화살표 안에서 일어나는 일</b>
+      <p><span class="g">–CH₂–NH₂<small>도파민</small></span><i>MAO →</i><span class="g w">–CHO<small>DOPAL</small></span><i>ALDH →</i><span class="g on">–COOH<small>DOPAC</small></span></p>
+      <small>MAO가 아민기를 떼면 반응성이 큰 알데하이드가 잠깐 생기고, 알데하이드 탈수소효소(ALDH)가 곧바로 산으로 바꾼다.</small>
+    </div>
+    <p class="dclr-foot">위쪽 길(도파민 → DOPAC → HVA)이 주된 길이다. DOPAC까지는 도파민 뉴런 안에서 만들어지고, COMT는 주로 아교세포처럼 도파민 뉴런이 아닌 세포에 있다.</p>
+  </figure>
+)}
+<style is:global>
+.dclr {margin:1.6rem 0;border:1px solid var(--line);background:var(--surface);border-radius:.65rem;overflow:hidden;font-size:.92rem;line-height:1.55;word-break:keep-all;--dclr-or:#d9730d;--dclr-ye:#f0cc3c}
+.dclr figcaption {padding:.9rem 1rem;margin:0;font-weight:700;color:var(--ink);background:var(--surface-2)}
+.dclr figcaption small {display:block;font-weight:400;color:var(--ink-2);font-size:.82rem}
+.dclr svg {width:100%;height:auto;display:block;color:var(--ink);user-select:none}
+.dclr-map {border-top:1px solid var(--line);padding:.8rem 1rem}
+.dclr-map svg {max-width:36rem;margin:0 auto}
+.dclr .dclr-list {list-style:none;counter-reset:c;margin:0;padding:.7rem 1rem;border-top:1px solid var(--line);display:grid;gap:.4rem;color:var(--ink-2);font-size:.86rem}
+.dclr-list li {counter-increment:c;display:block;margin:0;padding-left:1.8rem;position:relative}
+.dclr-list li::before {content:counter(c);position:absolute;left:0;top:.1rem;display:grid;place-items:center;width:1.25rem;height:1.25rem;border-radius:50%;background:var(--ink);color:var(--surface);font-size:.74rem;font-weight:700}
+.dclr-list b {color:var(--ink)}
+.dclr-steps {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.dclr-step {padding:.7rem .7rem .8rem;border-left:1px solid var(--line)}
+.dclr-step:first-child {border-left:0}
+.dclr-step b {display:flex;align-items:center;gap:.4rem;margin-top:.4rem;font-size:.9rem}
+.dclr-step b span {flex:none;display:inline-grid;place-items:center;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--accent);color:var(--surface);font-size:.75rem}
+.dclr-step small {display:block;color:var(--ink-2);font-size:.8rem;margin-top:.2rem}
+.dclr .dclr-key {list-style:none;margin:0;padding:.7rem 1rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;color:var(--ink-2);font-size:.84rem}
+.dclr-key li {display:flex;align-items:center;gap:.4rem;margin:0}
+.dclr-key svg {width:1rem;flex:none}
+.dclr .dclr-foot {margin:0;padding:.7rem 1rem;border-top:1px solid var(--line);color:var(--ink-2);font-size:.84rem}
+.dclr .dclr-in {fill:var(--surface-2)}
+.dclr .dclr-mem {fill:var(--line);stroke:var(--ink-3);stroke-width:1}
+.dclr .dclr-da {fill:var(--accent)}
+.dclr .dclr-na {fill:var(--dclr-or)}
+.dclr .dclr-cl {fill:var(--surface);stroke:var(--ink-2);stroke-width:1.5}
+.dclr .dclr-dat {fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round}
+.dclr .dclr-ves {fill:var(--surface);stroke:var(--ink-2);stroke-width:3}
+.dclr .dclr-vm {fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+.dclr .dclr-pump {fill:var(--surface-2);stroke:var(--ink-2);stroke-width:1.6}
+.dclr .dclr-mito {fill:var(--surface);stroke:var(--ink-2);stroke-width:2.4}
+.dclr .dclr-cri {fill:none;stroke:var(--ink-3);stroke-width:1.8}
+.dclr .dclr-mao {fill:var(--dclr-or)}
+.dclr .dclr-ar {fill:none;stroke:var(--ink);stroke-width:2}
+.dclr .dclr-ar.o {stroke:var(--dclr-or);stroke-dasharray:6 4}
+.dclr .dclr-hd {fill:var(--ink)}
+.dclr .dclr-hd.o {fill:var(--dclr-or)}
+.dclr .dclr-nb {fill:var(--ink)}
+.dclr .dclr-nt {fill:var(--surface);font:700 12px var(--sans)}
+.dclr .dclr-t {fill:var(--ink-2);font-family:var(--sans);font-size:12.5px}
+.dclr .dclr-t.b {font-weight:700;fill:var(--ink)}
+.dclr .dclr-t.bl {fill:var(--accent)}
+.dclr .dclr-t.or {fill:var(--dclr-or)}
+.dclr .dclr-ev {fill:var(--dclr-or);opacity:.13}
+.dclr .dclr-ax {stroke:var(--ink-3);stroke-width:1}
+.dclr .dclr-sp {stroke:var(--ink);stroke-width:2}
+.dclr .dclr-sp.f {stroke:var(--dclr-or);stroke-width:2.4}
+.dclr .dclr-co {fill:var(--accent-soft)}
+.dclr .dclr-cl2 {fill:none;stroke:var(--accent);stroke-width:2.2}
+.dclr-sq {display:grid;grid-template-columns:minmax(0,1fr) 7.5rem minmax(0,1fr);align-items:center;gap:.3rem;padding:1rem;border-top:1px solid var(--line)}
+.dclr-mol {text-align:center;padding:.5rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface-2)}
+.dclr-mol svg {max-width:15rem;margin:0 auto}
+.dclr-mol b {font-size:1rem}
+.dclr-h {text-align:center;line-height:1.3}
+.dclr-h i,.dclr-v i {font-style:normal;font-size:1.7rem;line-height:1;display:block}
+.dclr-h i,.dclr-h b {color:var(--accent)}
+.dclr-v i,.dclr-v b {color:var(--dclr-or)}
+.dclr-h b,.dclr-v b {display:block;font-size:.86rem}
+.dclr-h small,.dclr-v small {display:block;color:var(--ink-2);font-size:.78rem}
+.dclr-v {display:flex;justify-content:center;align-items:center;gap:.5rem;padding:.35rem 0;line-height:1.3}
+.dclr .dclr-bd {stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.dclr .dclr-bd.bl {stroke:var(--accent);stroke-width:2.2}
+.dclr .dclr-bd.or {stroke:var(--dclr-or);stroke-width:2.2}
+.dclr .dclr-lb {fill:currentColor;font-family:var(--sans);font-size:15px;font-weight:600}
+.dclr .dclr-lb.bl {fill:var(--accent)}
+.dclr .dclr-lb.or {fill:var(--dclr-or)}
+.dclr .dclr-ha.or {fill:var(--dclr-or);opacity:.18}
+.dclr .dclr-hl {fill:none;stroke:var(--accent);opacity:.18;stroke-width:22;stroke-linecap:round;stroke-linejoin:round}
+.dclr-end {padding:.8rem 1rem;border-top:1px solid var(--line);font-size:.88rem}
+.dclr-end p {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem;margin:.5rem 0}
+.dclr-end p i {font-style:normal;font-weight:700;color:var(--accent);font-size:.84rem;white-space:nowrap}
+.dclr-end .g {border:1px solid var(--line);border-radius:.4rem;padding:.25rem .6rem;background:var(--surface-2);text-align:center;font-weight:700;white-space:nowrap}
+.dclr-end .g.w {border:2px dashed var(--ink-3)}
+.dclr-end .g.on {border:2px solid var(--accent)}
+.dclr-end small {display:block;color:var(--ink-2);font-weight:400;font-size:.8rem}
+@media(max-width:700px){
+  .dclr-steps {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dclr-step:nth-child(3) {border-left:0}
+  .dclr-step:nth-child(n+3) {border-top:1px solid var(--line)}
+  .dclr-sq {grid-template-columns:minmax(0,1fr) 3.6rem minmax(0,1fr);padding:.7rem .5rem;gap:.2rem}
+  .dclr-mol {padding:.35rem .15rem}
+  .dclr-map .dclr-t {font-size:15px}
+  .dclr-h b {font-size:.74rem}
+  .dclr-h small {font-size:.7rem}
+}
+</style>
