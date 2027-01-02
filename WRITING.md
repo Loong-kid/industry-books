@@ -130,6 +130,8 @@ asOf: 2026-12-01         # 본문 숫자의 기준일 (숫자가 있으면 필�
 
 네트워크 부품(트랜시버 · 케이블) 사진은 `src/data/net-photos.json` 과 `public/photos/net/*.webp`, 본문에는 `<ChipPhoto data="net" name="module" />`. CPO · AEC · 트랜시버용 DSP는 자유 이용 사진을 찾지 못해 그림과 기사 링크로 대신했다(2026-12-31).
 
+현미경 사진(뇌 · 몸 책)은 `src/data/bio-photos.json` 과 `public/photos/bio/*.webp`, 본문에는 `<ChipPhoto data="bio" name="da-axon-beads" />`. 그림까지 CC BY로 공개한 논문에서 한 칸만 잘라 쓰고, 초록과 자홍을 겹친 형광 사진은 필요한 신호만 뽑아 흑백으로 바꾼다.
+
 ## 게임기 사진과 시연 영상 (게임 책)
 
 - 사진: 자료 `src/data/game-photos.json`, 그림 `public/photos/games/*.webp`, 본문 `<GamePhoto name="nes" />`. 두 장을 나란히 놓으려면 `<div class="photo-pair">`로 감싼다. 규칙은 칩 사진과 같다.
